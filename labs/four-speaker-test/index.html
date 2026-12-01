@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d15">
+  <meta name="description" content="Listen to four real speakers at matched and original recorded levels, then discover which speaker you preferred.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Sound Question">
+  <meta property="og:title" content="Four-Speaker Blind Listening Test | The Sound Question">
+  <meta property="og:description" content="Compare four real speakers at matched and original recorded levels, and learn how to read their measured tonal differences.">
+  <meta property="og:url" content="https://thesoundquestion.com/labs/four-speaker-test/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://thesoundquestion.com/labs/four-speaker-test/">
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/labs/four-speaker-test/player.css">
+  <title>Four-Speaker Blind Listening Test | The Sound Question</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="site-shell">
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/" aria-label="The Sound Question home"><img src="/assets/mark.svg" width="42" height="42" alt=""><span>The Sound <b>Question</b></span></a>
+<nav class="main-nav" aria-label="Primary navigation"><a href="/decoder/">Lessons</a><a href="/labs/" aria-current="location">Labs</a><a href="/tools/">Tools</a><a href="/library/">Library</a><a href="/about/">About</a><a href="/connect/">Connect</a></nav><details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile primary navigation"><a href="/decoder/">Lessons</a><a href="/labs/" aria-current="location">Labs</a><a href="/tools/">Tools</a><a href="/library/">Library</a><a href="/about/">About</a><a href="/connect/">Connect</a></nav></details>
+</div></header>
+<main id="main">
+<section class="page-intro container">
+<p class="section-kicker">EXPERIMENT 05 / SPEAKER COMPARISON</p>
+<h1>Can you really hear the <span class="gradient-text">difference between speakers?</span></h1>
+<p class="lead">Four speakers. The same music. Two ways to listen. One question: is the sound you prefer really better for you, or did a change in level make it stand out?</p>
+<p>Our video experiment explores how different loudspeakers present the same recording, and why the speaker with the flattest response is not necessarily the one you enjoy most.</p>
+<p><a class="button button-secondary" href="https://www.youtube.com/@TheSoundQuestion" rel="noopener noreferrer">Visit our YouTube channel</a></p>
+<p>The listening recordings and episode link are being prepared. The reveal below contains spoilers.</p>
+</section>
+<section class="section section-border" id="listen"><div class="container narrow-content">
+<h2>Listen first, look later</h2>
+<section class="speaker-player" aria-labelledby="playback-heading">
+<h3 id="playback-heading">Four anonymous speakers</h3>
+<div class="speaker-stage" id="speaker-stage" aria-label="Speaker A, identity hidden">
+<img id="speaker-card" alt="" hidden width="1920" height="1080">
+<div id="speaker-placeholder" class="speaker-placeholder"><span class="feature-index">BLIND LISTENING</span><strong id="speaker-letter">A</strong><span>Identity hidden</span></div>
+</div>
+<p id="speaker-status" class="speaker-status" aria-live="polite">Choose a speaker to explore the visual controls. Audio is not available yet.</p>
+<div class="speaker-options" role="group" aria-label="Select speaker">
+<button type="button" data-speaker="A" aria-pressed="true">A</button><button type="button" data-speaker="B" aria-pressed="false">B</button><button type="button" data-speaker="C" aria-pressed="false">C</button><button type="button" data-speaker="D" aria-pressed="false">D</button>
+</div>
+<div class="speaker-modes" role="group" aria-label="Playback level">
+<button type="button" data-mode="matched" aria-pressed="true">Level matched</button><button type="button" data-mode="original" aria-pressed="false">Original levels</button>
+</div>
+<div id="speaker-transport" hidden>
+<div class="speaker-transport"><button type="button" id="speaker-prepare">Prepare audio</button><button type="button" id="speaker-play" disabled>Play</button><button type="button" id="speaker-reset" disabled>Restart</button></div>
+<label for="speaker-seek">Position <output id="speaker-time">0:00</output></label><input id="speaker-seek" type="range" min="0" max="7.5" step=".01" value="0" disabled>
+</div>
+<p class="small-intro" id="speaker-pending">Design preview: the original video cards and listening recordings are awaiting media verification. No audio is simulated.</p>
+<button type="button" id="speaker-reveal" aria-pressed="false">Reveal speaker identities</button>
+</section>
+<p>Listen at a comfortable volume. In the first comparison, the music recordings are adjusted to approximately the same measured average loudness. In the second, the original relative recorded levels are retained. The final round reveals the models at matched levels. Try to keep your own playback volume unchanged during each round.</p>
+<p>Ask yourself: which sounds fuller, more forward or more airy? Which would you enjoy listening to for an entire album? Does your preference change when one example is no longer louder than another?</p>
+<p>This is a blind listening demonstration, not a randomized ABX identification test or proof of a universally best speaker. For an introduction to repeatable blind identification, try the <a href="/labs/abx/">ABX Lab</a>.</p>
+</div></section>
+<section class="section section-border" id="reveal"><div class="container narrow-content">
+<h2>Ready to see which was which?</h2>
+<details class="lab-source-details"><summary>Reveal the four speakers</summary>
+<p><strong>A:</strong> Paradigm Phantom V1<br><strong>B:</strong> Edifier MR3<br><strong>C:</strong> PSB Image B5<br><strong>D:</strong> Paradigm Titan V3</p>
+</details>
+<p>Different speakers can emphasize different parts of the same recording. The room, microphone and your own playback equipment affect what you hear in these examples. There is no correct preference.</p>
+<p><a class="button button-secondary" href="/library/behind-the-experiments/#speakers">Explore the graphs and how we made the comparison →</a></p>
+<p class="small-intro">The deeper explanation covers original recorded levels, 2–4 kHz graph normalization, the listening impressions and the measurement limitations.</p>
+<p><a href="/labs/">Back to Listening Labs</a></p>
+</div></section>
+</main>
+<footer class="site-footer tsq-footer-compact"><div class="container tsq-footer-inner"><span>© 2026 The Sound Question · Free to explore</span><nav aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/content-use/">Content Use &amp; Attribution</a></nav></div></footer>
+</div><script defer src="/labs/four-speaker-test/player.js"></script>
+</body></html>
