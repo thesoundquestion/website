@@ -70,7 +70,14 @@ test('responsive layout and no live deployment placeholder on homepage', () => {
 
 test('About is prominent and evidence explanations contain no private listening testimony',()=>{
  assert.match(home,/<a href="\/about\/">\s*<strong>About<\/strong>/);
- assert.doesNotMatch(article,/Grado|Paradigm Phantom|During informal listening|my headphones|my speakers/i);
+ // Preserve the historical exclusion of unrelated private testimony. The new
+ // documented four-speaker experiment explicitly includes these named models.
+ const speakerStart=article.indexOf('<section class="section section-border" id="speakers">');
+ const speakerEnd=article.indexOf('<section class="section section-border" id="method">',speakerStart);
+ assert.ok(speakerStart>=0 && speakerEnd>speakerStart);
+ const originalEvidence=article.slice(0,speakerStart)+article.slice(speakerEnd);
+ assert.doesNotMatch(originalEvidence,/Grado|Paradigm Phantom|During informal listening|my headphones|my speakers/i);
+ assert.match(article.slice(speakerStart,speakerEnd),/Those are listening impressions, not conclusions proved by the graphs/);
  assert.match(article,/Why playback can change the sense of space/);
  assert.match(labs,/href="\/lab\/mastering\/"/);
 });
