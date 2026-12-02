@@ -108,7 +108,8 @@ test('ordinary curated passive recommendations carry exact model identities into
   }
   assert.match(app,/item\.curatedPairing\?\.amplifierModel/);
   assert.match(app,/item\.curatedPairing\?\.speakerModel/);
-  assert.match(app,/if\(headroomModels\.amplifierModel&&headroomModels\.speakerModel\)/);
+  assert.match(app,/const checkerPresets=Boolean\(headroomModels\.amplifierModel&&headroomModels\.speakerModel/);
+  assert.match(app,/if\(checkerPresets&&item\.architecture==='passive_separates'\)/);
 });
 
 test('exact Q Acoustics 2020i and 3030i source-backed presets enable A-720 embedded headroom',()=>{

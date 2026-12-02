@@ -71,7 +71,7 @@ test('Builder cards render the evidence note and never send powered users into p
  assert.match(app,/sourceBackedPassiveCheck\(item,request,inventory\)/);
  assert.match(app,/poweredCheckerLinkFor\(item,request\)/);
  assert.match(app,/sb-simple-checker/);
- assert.match(app,/if\(!item.poweredHeadroomModel\)/);
+ assert.match(app,/if\(!item\.poweredHeadroomModel&&item\.architecture==='passive_separates'&&checkerPresets\)/);
  assert.doesNotMatch(app,/Confirm clean output at your listening distance and level/);
 });
 
