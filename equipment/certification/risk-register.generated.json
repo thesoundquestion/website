@@ -9,8 +9,8 @@
     "medium": 57,
     "lower": 34,
     "grandfathered": 195,
-    "certified": 5,
-    "reviewRequired": 36,
+    "certified": 8,
+    "reviewRequired": 33,
     "removed": 0
   },
   "removed": [],
@@ -3092,8 +3092,8 @@
       ],
       "risk": "lower",
       "baseline": "new",
-      "certification": "review_required",
-      "recommendationStatus": "block_new_or_changed_recommendations",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "6e0068da2b2421a6"
@@ -3106,8 +3106,8 @@
       ],
       "risk": "lower",
       "baseline": "new",
-      "certification": "review_required",
-      "recommendationStatus": "block_new_or_changed_recommendations",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "f4437f8354dc6d3c"
@@ -3134,8 +3134,8 @@
       ],
       "risk": "lower",
       "baseline": "new",
-      "certification": "review_required",
-      "recommendationStatus": "block_new_or_changed_recommendations",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "95dd08a426f2ef2a"

@@ -559,12 +559,17 @@
       "fingerprint": "37ce02a8",
       "model": "Audio-Technica AT-VM95C",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1249",
           "claims": "VM dual moving magnet; 4 mV at 1 kHz/5 cm/s; 47 kΩ; 100–200 pF; 1.8–2.2 g, 2 g standard; bonded conical; AT-VMN95C replacement. Manufacturer exact-model specification table."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.audio-technica.com/en-us/at-vm95c",
+          "claims": "Exact model table: dual magnet, 4 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g with 2 g standard, bonded conical, AT-VMN95C; half-inch mount."
         }
       ],
       "checks": {
@@ -576,28 +581,32 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual tonearm fit, alignment, tracking adjustment, combined cable plus phono-input capacitance, overload margin and regional price are unverified. No universal compatibility or recommendation.",
-        "Catalogue freshness and earlier general vinyl comparison tests passed in workflow 46853518671; new exact-model comparison assertions require fresh CI."
+        "Actual tonearm fit, alignment, tracking adjustment, combined cable plus phono-input capacitance, overload margin and regional price are unverified. No universal compatibility or recommendation."
       ],
       "reviewScope": "Manufacturer-stated MM cartridge comparison facts only. Raw cartridge signal needs compatible MM phono equalization; no direct line input, no automatic cartridge fit approval.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "Prior head 296ff5585069484ad3994f5e4f8745e20915ff50: catalogue consistency and browser smoke passed; new exact-model tests pending."
+      "regressionEvidence": "GitHub Actions 46855003067 at 194491ca84ea4abce6bae252dbfbc90edb40ddca: exact-model cartridge comparison test passed (1067), catalogue freshness and desktop/mobile smoke passed, 1065/1067 full tests passed; remaining failures were admission and dependent packaging."
     },
     "research/cartridge/at-vm95e": {
       "fingerprint": "5a34eb1c",
       "model": "Audio-Technica AT-VM95E",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1250",
           "claims": "VM dual moving magnet; 4 mV at 1 kHz/5 cm/s; 47 kΩ; 100–200 pF; 1.8–2.2 g, 2 g standard; bonded elliptical; AT-VMN95E replacement. Manufacturer exact-model specification table."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.audio-technica.com/en-us/at-vm95e",
+          "claims": "Exact model table: dual magnet, 4 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g with 2 g standard, bonded elliptical, AT-VMN95E; half-inch mount."
         }
       ],
       "checks": {
@@ -609,17 +618,16 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual tonearm fit, alignment, tracking adjustment, combined cable plus phono-input capacitance, overload margin and regional price are unverified. No universal compatibility or recommendation.",
-        "Catalogue freshness and earlier general vinyl comparison tests passed in workflow 46853518671; new exact-model comparison assertions require fresh CI."
+        "Actual tonearm fit, alignment, tracking adjustment, combined cable plus phono-input capacitance, overload margin and regional price are unverified. No universal compatibility or recommendation."
       ],
       "reviewScope": "Manufacturer-stated MM cartridge comparison facts only. Raw cartridge signal needs compatible MM phono equalization; no direct line input, no automatic cartridge fit approval.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "Prior head 296ff5585069484ad3994f5e4f8745e20915ff50: catalogue consistency and browser smoke passed; new exact-model tests pending."
+      "regressionEvidence": "GitHub Actions 46855003067 at 194491ca84ea4abce6bae252dbfbc90edb40ddca: exact-model cartridge comparison test passed (1067), catalogue freshness and desktop/mobile smoke passed, 1065/1067 full tests passed; remaining failures were admission and dependent packaging."
     },
     "research/cartridge/at95e": {
       "fingerprint": "936e826f",
@@ -653,12 +661,22 @@
       "fingerprint": "3afad014",
       "model": "Ortofon OM 10",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://ortofon.com/pages/om-series",
           "claims": "OM series table, OM 10 column (not Super OM or OMP): 4 mV at 1 kHz/5 cm/s; 47 kΩ; 200–500 pF; 1.25–1.75 g, 1.5 g recommended; elliptical."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://ortofon.com/pages/om-series",
+          "claims": "OM 10 column: 4 mV at 1 kHz/5 cm/s, 47 kΩ, 200–500 pF, 1.25–1.75 g with 1.5 g recommended, elliptical; tonearm-dependent removable weight."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://ortofon.com/products/stylus-10",
+          "claims": "Manufacturer explicitly lists OM 10 among compatible Stylus 10 cartridges; recommended tracking 1.5 g."
         }
       ],
       "checks": {
@@ -670,18 +688,16 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual tonearm fit, alignment, tracking adjustment, combined cable plus phono-input capacitance, overload margin and regional price are unverified. No universal compatibility or recommendation.",
-        "Replacement stylus naming still requires exact manufacturer accessory confirmation.",
-        "Catalogue freshness and earlier general vinyl comparison tests passed in workflow 46853518671; new exact-model comparison assertions require fresh CI."
+        "Actual tonearm fit, alignment, tracking adjustment, combined cable plus phono-input capacitance, overload margin and regional price are unverified. No universal compatibility or recommendation."
       ],
       "reviewScope": "Manufacturer-stated MM cartridge comparison facts only. Raw cartridge signal needs compatible MM phono equalization; no direct line input, no automatic cartridge fit approval.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "Prior head 296ff5585069484ad3994f5e4f8745e20915ff50: catalogue consistency and browser smoke passed; new exact-model tests pending."
+      "regressionEvidence": "GitHub Actions 46855003067 at 194491ca84ea4abce6bae252dbfbc90edb40ddca: exact-model cartridge comparison test passed (1067), catalogue freshness and desktop/mobile smoke passed, 1065/1067 full tests passed; remaining failures were admission and dependent packaging."
     },
     "research/amp/wiim-amp-pro": {
       "fingerprint": "cbb4093b",

@@ -107,6 +107,76 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Documented RCA line-level route with WiiM Sub Out and explicit main-bass mode only; speaker-level wiring blocked from direct verification. Internal electrical watts never become acoustic SPL. Approval applies to displayed source facts and evaluated conditional routes only; unresolved checks remain explicit. Not independent measurement, complete system certification or release approval."
+    },
+    "research/cartridge/at-vm95c": {
+      "fingerprint": "6e0068da2b2421a6",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1249",
+          "fields": "VM dual moving magnet; 4 mV at 1 kHz/5 cm/s; 47 kΩ; 100–200 pF; 1.8–2.2 g, 2 g standard; bonded conical; AT-VMN95C replacement. Manufacturer exact-model specification table."
+        },
+        {
+          "url": "https://www.audio-technica.com/en-us/at-vm95c",
+          "fields": "Exact model table: dual magnet, 4 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g with 2 g standard, bonded conical, AT-VMN95C; half-inch mount."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval applies to displayed manufacturer comparison facts and evaluated conditional use only. MM cartridge signal requires compatible MM phono stage. Actual tonearm fit, loading, tracking, overload and regional cost remain unverified; no automatic purchase recommendation, independent measurement or deployment approval."
+    },
+    "research/cartridge/at-vm95e": {
+      "fingerprint": "f4437f8354dc6d3c",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1250",
+          "fields": "VM dual moving magnet; 4 mV at 1 kHz/5 cm/s; 47 kΩ; 100–200 pF; 1.8–2.2 g, 2 g standard; bonded elliptical; AT-VMN95E replacement. Manufacturer exact-model specification table."
+        },
+        {
+          "url": "https://www.audio-technica.com/en-us/at-vm95e",
+          "fields": "Exact model table: dual magnet, 4 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g with 2 g standard, bonded elliptical, AT-VMN95E; half-inch mount."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval applies to displayed manufacturer comparison facts and evaluated conditional use only. MM cartridge signal requires compatible MM phono stage. Actual tonearm fit, loading, tracking, overload and regional cost remain unverified; no automatic purchase recommendation, independent measurement or deployment approval."
+    },
+    "research/cartridge/ortofon-om10": {
+      "fingerprint": "95dd08a426f2ef2a",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ortofon.com/pages/om-series",
+          "fields": "OM series table, OM 10 column (not Super OM or OMP): 4 mV at 1 kHz/5 cm/s; 47 kΩ; 200–500 pF; 1.25–1.75 g, 1.5 g recommended; elliptical."
+        },
+        {
+          "url": "https://ortofon.com/pages/om-series",
+          "fields": "OM 10 column: 4 mV at 1 kHz/5 cm/s, 47 kΩ, 200–500 pF, 1.25–1.75 g with 1.5 g recommended, elliptical; tonearm-dependent removable weight."
+        },
+        {
+          "url": "https://ortofon.com/products/stylus-10",
+          "fields": "Manufacturer explicitly lists OM 10 among compatible Stylus 10 cartridges; recommended tracking 1.5 g."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval applies to displayed manufacturer comparison facts and evaluated conditional use only. MM cartridge signal requires compatible MM phono stage. Actual tonearm fit, loading, tracking, overload and regional cost remain unverified; no automatic purchase recommendation, independent measurement or deployment approval."
     }
   },
   "approvedRemovals": {}
