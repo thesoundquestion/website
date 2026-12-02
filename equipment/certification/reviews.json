@@ -859,6 +859,50 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Manufacturer manual printed p.6 lists 25 ohms and 91 dB without reference; current product page lists 32 ohms and 91 dB. Revision not resolved. Both values retained; impedance, sensitivity and basis remain null for drive calculations. Not a complete system or deployment approval."
+    },
+    "research/amp/fosi-za3": {
+      "fingerprint": "5248174c68cf3265",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "fields": "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
+        },
+        {
+          "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
+          "fields": "manufacturer model reference"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Scope limited to accurate source display and evaluated behavior. Preserves both conflicting manufacturer stereo ratings and separates mono mode; no continuous power or automatic pairing verdict. Unknowns remain explicit; no deployment approval."
+    },
+    "research/phono_preamp/schiit-mani-3": {
+      "fingerprint": "03d316c364efd3c0",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.schiit.com/guides?gad=1&guide=4",
+          "fields": "MM fixed loading; adjustable MC resistance and capacitance"
+        },
+        {
+          "url": "https://www.schiit.com/products/mani-3",
+          "fields": "manufacturer model reference"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Scope limited to accurate source display and evaluated behavior. Fixed MM loading and separate adjustable MC settings; verify the installed cartridge and cable, gain and complete signal route. Unknowns remain explicit; no deployment approval."
     }
   },
   "approvedRemovals": {}

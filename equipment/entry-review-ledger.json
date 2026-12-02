@@ -979,7 +979,7 @@
       "fingerprint": "4afe404e",
       "model": "Fosi Audio ZA3",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -1001,7 +1001,7 @@
         "regionalPricing": "unknown",
         "soundClaims": "unknown",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "155 and 180 W/channel stereo figures conflict; neither is verified continuous. Mono 235 W is mode-specific; no inferred mono load floor or main-speaker filtering.",
@@ -1011,7 +1011,8 @@
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "Canonical pure catalogue generator reproduced old output exactly; changed only two records. Targeted CI pending."
+      "regressionEvidence": "Canonical catalog regenerated and matched; all five regional pricing outputs and legacy projections unchanged. Community equipment test assertions executed using actual JavaScript modules in isolated harness; Node CI and browser release validation pending.",
+      "reviewScope": "Preserves both conflicting manufacturer stereo ratings and separates mono mode; no continuous power or automatic pairing verdict."
     },
     "research/amp/3e-audio-a5": {
       "fingerprint": "d45ffd69",
@@ -1413,7 +1414,7 @@
       "fingerprint": "ecf4dbf4",
       "model": "Schiit Mani 3",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -1435,7 +1436,7 @@
         "regionalPricing": "unknown",
         "soundClaims": "unknown",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "MM loading fixed at 47 kΩ/50 pF; MC adjustable separately. Exact installed cartridge, cable capacitance, gain/overload and total system cost still need checking."
@@ -1444,7 +1445,8 @@
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "Canonical pure catalogue generator reproduced old output exactly; changed only two records. Targeted CI pending."
+      "regressionEvidence": "Canonical catalog regenerated and matched; all five regional pricing outputs and legacy projections unchanged. Community equipment test assertions executed using actual JavaScript modules in isolated harness; Node CI and browser release validation pending.",
+      "reviewScope": "Fixed MM loading and separate adjustable MC settings; verify the installed cartridge and cable, gain and complete signal route."
     },
     "research/turntable/pro-ject-debut-evo-2": {
       "fingerprint": "dac18091",
