@@ -42,3 +42,35 @@ test('Vibelink separates all four rated outputs and has no documented sub or pho
  assert.deepEqual(s.physicalOutputTypes,['speaker_terminals']);
  assert.ok(s.physicalInputTypes.every(p=>!p.includes('phono')));
 });
+
+test('powered monitor specifications preserve distinct acoustic maximum conditions',()=>{
+ for(const [name,peak] of [['ADAM Audio D3V',97],['Edifier MR3',92.5],['Edifier MR4',null],['Edifier MR4.5',98],['Edifier MR5',101],['Kali Audio LP-UNF',103]]){
+ const r=by(name),s=r.profiles.find(p=>p.category==='speaker').specifications;
+ assert.equal(s.powered,true);assert.equal(s.unitsPerRetailPackage,2);
+ assert.equal(s.passiveSpeakerOutputRequired,false);assert.equal(s.manufacturerMaximumSplDb,peak);
+ assert.ok(s.physicalInputTypes.length);
+ if(peak!==null)assert.ok(s.manufacturerMaximumSplConditions);
+ }
+ const a=by('ADAM Audio D3V').profiles[0].specifications;
+ assert.match(a.manufacturerMaximumSplConditions,/sine bursts/);
+ assert.match(a.manufacturerMaximumSplConditions,/3% THD/);
+ const k=by('Kali Audio LP-UNF').profiles[0].specifications;
+ assert.equal(k.frequencyRangeToleranceDb,3);assert.deepEqual(k.quotedRangeMinus10DbHz,[39,25000]);
+});
+test('passive speakers preserve exact load qualifiers and amplifier recommendations',()=>{
+ for(const [name,nom,min,power] of [['Q Acoustics 3020c',6,3.7,[25,90]],['Wharfedale Diamond 12.1i',null,4,[20,100]],['Wharfedale Diamond 12.2i',null,4,[20,120]]]){
+ const r=by(name),s=r.profiles.find(p=>p.category==='speaker').specifications;
+ assert.equal(s.powered,false);assert.equal(s.speakerNominalImpedanceOhms,nom);
+ assert.equal(s.speakerMinimumImpedanceOhms,min);assert.deepEqual(s.recommendedAmplifierPowerWatts,power);
+ assert.equal(s.speakerSensitivityBasis,'2.83 V at 1 m');
+ if(nom===null)assert.equal(s.manufacturerNominalLoadDescription,'8 Ω compatible');
+ }
+});
+test('headphone manufacturer voltage and milliwatt sensitivity references stay distinct',()=>{
+ const f=by('FiiO JadeAudio JT7').profiles[0].specifications;
+ const s=by('Sennheiser HD 599').profiles[0].specifications;
+ const h=by('HIFIMAN HE400se').profiles[0].specifications;
+ assert.equal(f.nominalImpedanceOhms,18);assert.equal(f.sensitivityDb,92);assert.equal(f.sensitivityBasis,'dB_SPL_per_mW');
+ assert.equal(s.nominalImpedanceOhms,50);assert.equal(s.sensitivityDb,106);assert.equal(s.sensitivityBasis,'dB_SPL_per_V');
+ assert.equal(h.nominalImpedanceOhms,null);assert.equal(h.sensitivityBasis,null);assert.deepEqual(h.manufacturerImpedanceConflictOhms,[25,32]);
+});

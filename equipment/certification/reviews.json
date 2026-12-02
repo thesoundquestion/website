@@ -327,6 +327,108 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection."
+    },
+    "research/amp/3e-audio-a5": {
+      "fingerprint": "dab734c2229468d5",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "fields": "Manual p.3 exact A5 (not A5se): 150 W ×2/4Ω and 80 W ×2/8Ω at 1% THD+N; 2–16Ω published range, not continuous rating."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison behavior. Manufacturer manual pp.2–3: BTL outputs; never join speaker negatives; separate line inputs and volume bypass; one monoblock per channel. Published 1% THD+N ratings are not continuous power certificates. Unknown continuous output, real loads, headroom and system pricing remain explicit; no automatic recommendation or deployment approval."
+    },
+    "research/amp/3e-audio-a7": {
+      "fingerprint": "53fd915003f45af9",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "fields": "Manual p.3 exact A7 (not A7se): 250 W ×2/4Ω and 140 W ×2/8Ω at 1% THD+N; 2–16Ω published range."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison behavior. Manufacturer manual pp.2–3: BTL outputs; never join speaker negatives; separate line inputs and volume bypass; one monoblock per channel. Published 1% THD+N ratings are not continuous power certificates. Unknown continuous output, real loads, headroom and system pricing remain explicit; no automatic recommendation or deployment approval."
+    },
+    "research/amp/3e-audio-a7-mono": {
+      "fingerprint": "020c28b0ac87fbc3",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "fields": "Manual p.3: 480/260/150 W into 2/4/8Ω at 1% THD+N; one channel; not 10% THD+N column."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison behavior. Manufacturer manual pp.2–3: BTL outputs; never join speaker negatives; separate line inputs and volume bypass; one monoblock per channel. Published 1% THD+N ratings are not continuous power certificates. Unknown continuous output, real loads, headroom and system pricing remain explicit; no automatic recommendation or deployment approval."
+    },
+    "research/amp/wiim-amp-pro": {
+      "fingerprint": "f26dc24d99c2d995",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000616467-technical-specification-of-the-wiim-amp-and-wiim-amp-pro",
+          "fields": "Listed 60 W/ch 8Ω, 120 W/ch 4Ω; duration/bandwidth not supplied. Do not infer USB audio input from output."
+        },
+        {
+          "url": "https://www.wiimhome.com/products/wiim-amp-pro/",
+          "fields": "Exact-model source: connectors and model specifications"
+        },
+        {
+          "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000631903-using-usb-output-on-wiim-amp-wiim-ultra",
+          "fields": "USB DAC output function, not a USB PC audio input."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison behavior. Documented integrated amplifier inputs, speaker/sub outputs and USB DAC output. Bass management depends on settings; do not infer USB audio input or continuous power. Unknown continuous output, real loads, headroom and system pricing remain explicit; no automatic recommendation or deployment approval."
+    },
+    "research/amp/wiim-vibelink-amp": {
+      "fingerprint": "82c1aced610289d1",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.wiimhome.com/pdf/Vibelink%20Amp_User%20Guide%20v2.5.pdf",
+          "fields": "English pp.5–6: optical/coax 100/200 W at 8/4Ω, RCA 60/120 W at 8/4Ω; 20 Hz–20 kHz, 1% THD, two driven. No phono or dedicated sub output."
+        },
+        {
+          "url": "https://wiimhome.com/wiimvibelink/overview",
+          "fields": "Exact-model source: product and input roles"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison behavior. Manual pp.5–6: optical/coax and RCA output ratings differ, full-band 1% THD both channels. Line input is not phono; no dedicated sub output. No automatic pairing. Unknown continuous output, real loads, headroom and system pricing remain explicit; no automatic recommendation or deployment approval."
     }
   },
   "approvedRemovals": {}
