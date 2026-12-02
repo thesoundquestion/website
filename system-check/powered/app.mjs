@@ -6,7 +6,7 @@ for(const record of Object.values(POWERED_ACOUSTIC_RECORDS)){
  option.value=record.model;option.textContent=record.model;select.append(option);
 }
 const other=document.createElement('option');
-other.value='__manual__';other.textContent='Other model: enter published acoustic ratings';
+other.value='__manual__';other.textContent='Other model: enter the manufacturer’s loudness ratings';
 select.append(other);
 if(POWERED_ACOUSTIC_RECORDS[q.get('model')])select.value=q.get('model');
 else if(q.get('model')==='__manual__')select.value='__manual__';
@@ -30,20 +30,20 @@ function render(){
   if(!peakRaw||!referenceRaw||!Number.isFinite(peak)||peak<40||peak>160||
       !Number.isFinite(reference)||reference<0.1||reference>100||
       (continuous!==null&&(!Number.isFinite(continuous)||continuous<40||continuous>peak))){
-    $('powered-verdict').textContent='Enter the published peak SPL and its actual reference distance; continuous SPL is optional.';
+    $('powered-verdict').textContent='Enter the published maximum loudness (peak SPL) and the distance it was measured at. The continuous loudness rating is optional.';
     $('powered-technical').hidden=true;return;
   }
   original={model:'Unlisted powered speaker',maxPeakDb:peak,
    maxContinuousDb:continuous,referenceMeters:reference,evidenceType:'user_reported',
    units:1,conditions:'Values entered by the listener, not independently checked.',source:null};
  }
- if(!original){$('powered-verdict').textContent='No documented acoustic evidence for this model.';return;}
+ if(!original){$('powered-verdict').textContent='We do not have published loudness information for this model.';return;}
  if(!Number.isFinite(original.referenceMeters)||original.referenceMeters<=0){
-   $('powered-verdict').textContent='Published acoustic output exists for '+original.model+
-     ', but its reference measurement distance has not been verified. Numerical loudness at your seat cannot be calculated from this source.';
+   $('powered-verdict').textContent='We have a published loudness rating for '+original.model+
+     ', but we do not know how far away it was measured. That means we cannot reliably estimate loudness at your seat.';
    $('powered-technical').hidden=false;
    $('powered-technical-text').textContent=original.conditions;
-   $('powered-numbers').textContent='No verified distance-based SPL margin is available; this is not evidence that the speaker cannot reach your listening target.';
+   $('powered-numbers').textContent='We cannot tell from this rating whether the speaker will play clearly at your chosen distance and volume. That does not mean it cannot.';
    $('powered-source').hidden=!original.source;
    if(original.source)$('powered-source').href=original.source;
    return;
@@ -54,12 +54,12 @@ function render(){
  $('powered-verdict').textContent=result.text;
  $('powered-technical').hidden=false;
  $('powered-technical-text').textContent=result.detail;
- $('powered-numbers').textContent='Estimated published peak at the seat: '+result.estimatedPeakDb+
+ $('powered-numbers').textContent='Estimated short-term maximum at your seat: '+result.estimatedPeakDb+
   ' dB. '+(result.estimatedContinuousDb===null
-    ?'No model-specific continuous SPL is available; no clean-volume promise.'
-    :'Estimated published continuous: '+result.estimatedContinuousDb+
+    ?'We do not have a continuous loudness rating, so we cannot promise clear sound at this volume.'
+    :'Estimated sustained loudness: '+result.estimatedContinuousDb+
       ' dB. '+(result.marginDb===null?'Reported values have not been independently confirmed.':
-       'Limiting margin against selected targets: '+result.marginDb+' dB.'));
+       'Estimated extra loudness above your chosen target: '+result.marginDb+' dB.'));
  $('powered-source').hidden=!result.source;
  if(result.source)$('powered-source').href=result.source;
  const url=new URL(location.href);

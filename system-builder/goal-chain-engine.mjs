@@ -10,7 +10,7 @@ import {assessHeadphoneChain} from '../equipment/headphone-chain-check.mjs';
 export const CHAIN_MODES=Object.freeze([
   {id:'listening',label:'Hi-fi / home listening',description:'Existing detailed speaker, amplifier, room and headphone system builder.'},
   {id:'tv',label:'TV, movies and gaming',description:'Plan a TV sound path and examine the missing connection details.'},
-  {id:'headphones',label:'Headphones and headphone amplifiers',description:'Examine actual headphone-output evidence and published load ratings.'},
+  {id:'headphones',label:'Headphones and headphone amplifiers',description:'Check how your headphones connect and whether your player has enough information to assess their power needs.'},
   {id:'vocal',label:'Record a voice / vocals',description:'Microphone, capture device, recording software and monitoring.'},
   {id:'songwriter',label:'Record my own songs',description:'Voice and instrument paths, simultaneous inputs and separate tracks.'},
   {id:'drums',label:'Record drums',description:'Capture a whole kit or plan the microphone/input count for multitracking.'},
@@ -51,45 +51,45 @@ export function buildGoalChain(catalog,{
     checks.push(observation('needs_check','For gaming and dialogue, check sound formats, lip-sync delay and convenient volume control.'));
     lessons.push('/decoder/playback-sources/','/decoder/speaker-types/','/system-check/');
   }else if(mode==='headphones'){
-    stages.push(stage('Headphones',headphone,'Consider fit, isolation, nominal load and the type of cable actually supplied.'));
-    stages.push(stage('Headphone output',output,'A physical socket and a power rating at some impedance do not prove suitability.'));
+    stages.push(stage('Headphones',headphone,'Think about comfort, outside noise, how much power the headphones may need and which plug they use.'));
+    stages.push(stage('Headphone output',output,'A headphone socket alone does not tell us how well it can drive your headphones.'));
     if(headphone&&output){
       try{
         const audit=assessHeadphoneChain(catalog,{headphoneId:headphone.id,amplifierId:output.id});
         for(const item of audit.checks)checks.push(observation(item.status,item.summary+' '+item.explanation));
         for(const rating of audit.powerRatingsAtNominalLoad)notes.push('Published rating at the stated '+rating.loadOhms+' Ω load: '+rating.milliwattsPerChannel+' mW/channel; output mode: '+rating.outputPath+'. Not a loudness promise.');
-        if(!audit.powerRatingsAtNominalLoad.length)notes.push('No power rating is documented at this headphone’s exact nominal impedance and output path.');
-      }catch{checks.push(observation('needs_check','No independently confirmed headphone-output route for this pairing.'))}
-    }else checks.push(observation('needs_check','Select actual headphones and an output device to inspect load-specific evidence.'));
+        if(!audit.powerRatingsAtNominalLoad.length)notes.push('We do not have a published power rating for this headphone’s listed impedance and the socket you will use.');
+      }catch{checks.push(observation('needs_check','We cannot yet confirm a suitable headphone connection for these devices.'))}
+    }else checks.push(observation('needs_check','Choose your headphones and the device you want to plug them into.'));
     lessons.push('/decoder/headphone-types/','/decoder/headphone-output-impedance/');
   }else if(mode==='live'){
     stages.push(stage('Microphones / instrument feeds',microphone,'Count the actual sound sources that need stage amplification.'));
-    stages.push(stage('Mixer / live input device',capture,'Need enough suitable preamps, input channels and main outputs.'));
+    stages.push(stage('Mixer / live input device',capture,'Check that the mixer has enough microphone inputs and outputs for your speakers.'));
     stages.push(stage('Audience PA speakers',pa,'Powered PA speakers need suitable line-level inputs and mains supply; passive speakers need an appropriate amplifier.'));
     stages.push(stage('Performer monitoring',null,'If performers need a different mix, verify mixer auxiliary sends and compatible monitor equipment.'));
     if(capture&&microphone){
       const preamps=value(capture,'micPreampCount');
       if(Number.isInteger(preamps))checks.push(observation(preamps>=count?'evidence':'known_limit','Published microphone preamps: '+preamps+'; requested microphones: '+count+'. This does not confirm cabling, gain or source assignments.'));
-      else checks.push(observation('needs_check','Mixer preamp count is not verified.'));
+      else checks.push(observation('needs_check','We have not confirmed how many microphones this mixer can accept.'));
       if(value(microphone,'requires48v')===true)checks.push(observation(value(capture,'hasPhantom48v')===true?'evidence':'needs_check','This microphone requires 48 V phantom power; verify exactly how the chosen mixer provides it.'));
     }else checks.push(observation('needs_check','Choose microphones and a mixer to check documented input capacity.'));
-    if(pa?.facts?.speakerKind?.value==='powered_pa_speaker')checks.push(observation('evidence','The selected speaker is documented as a powered PA speaker, but its signal connection, venue coverage and safe setup are NOT verified.'));
-    else checks.push(observation('needs_check','Choose a documented powered PA speaker; no passive-speaker/amp electrical pairing is inferred.'));
+    if(pa?.facts?.speakerKind?.value==='powered_pa_speaker')checks.push(observation('evidence','This PA speaker has a built-in amplifier. Check the connection, whether it can cover your space and how to set it up safely.'));
+    else checks.push(observation('needs_check','Choose a powered PA speaker, or check the separate amplifier needed for passive speakers.'));
     checks.push(observation('needs_check','Check audience coverage, output cabling, monitor mixes, power distribution and feedback management in the actual venue.'));
     lessons.push('/decoder/audio-interfaces-mixers/','/decoder/speaker-types/','/decoder/microphone-types/');
   }else if(micCheckMode.has(mode)){
     stages.push(stage('Microphone(s)',microphone,'Choose microphone type and placement for the actual performers and recording environment.'));
-    stages.push(stage('Interface, mixer or recorder',capture,'Verify microphone preamps, USB recording channels and whether the device records independent tracks.'));
+    stages.push(stage('Interface, mixer or recorder',capture,'Check how many microphones you can connect and whether you can record each one on its own track.'));
     stages.push(stage('Recording computer / recorder',null,'Check compatible drivers, software, monitoring and the desired capture format.'));
     stages.push(stage('Headphones / monitoring',headphone,'Monitor the performance without speaker spill; confirm the real headphone output and cable.'));
     if(monitorSpeaker){
       if(monitorSpeaker.categories?.includes('speaker')&&value(monitorSpeaker,'speakerKind')==='powered_studio_monitor'){
         stages.push(stage('Powered studio monitoring',monitorSpeaker,
-          'This catalogue record is for one powered cabinet. A conventional stereo listening pair requires two and a proper volume-controlled line-level source.'));
-        checks.push(observation('evidence','The selected studio monitor is a self-powered, line-level-input cabinet. Its built-in amplifier is not an external passive speaker amplifier.'));
-        checks.push(observation('needs_check','Verify two monitors for stereo, electrical mains power, appropriate line output connections, cable wiring, listening levels and placement.'));
+          'For stereo you need two speakers, a suitable audio connection and a way to control volume. Check whether the speakers are sold singly or as a pair.'));
+        checks.push(observation('evidence','This studio monitor has its own amplifier. Connect it to a regular audio output, not another amplifier’s speaker output.'));
+        checks.push(observation('needs_check','Check that you have two speakers for stereo, the right cables, power, volume control and a suitable place to put them.'));
       } else {
-        stages.push(stage('Monitoring speaker',monitorSpeaker,'The selected model has no verified powered-studio role; its electrical input path and monitoring arrangement need verification.'));
+        stages.push(stage('Monitoring speaker',monitorSpeaker,'We have not confirmed whether this model is a powered studio speaker. Check its speaker type and connections.'));
         checks.push(observation('needs_check','Do not connect amplifier speaker outputs to equipment expecting line-level signals. Confirm the speaker type first.'));
       }
     }
@@ -99,7 +99,7 @@ export function buildGoalChain(catalog,{
         independentTracks:Boolean(independentTracks)
       });
       for(const item of audit.checks)checks.push(observation(item.status,item.summary+' '+item.detail));
-      notes.push('Overall capacity status: '+audit.status.replaceAll('_',' ')+'. This is not a working-connection certification.');
+      notes.push('Recording setup check: '+audit.status.replaceAll('_',' ')+'. Check the actual connections before recording.');
     }else checks.push(observation('needs_check','Select a documented microphone and capture device to check their published capacities. A direct USB microphone may not need a separate interface.'));
     if(mode==='songwriter')notes.push('Recording one part at a time can use fewer simultaneous inputs; voice and instrument captured together onto separate tracks need independent capture paths.');
     if(mode==='drums')notes.push('Electronic drum modules may output stereo audio or MIDI instead of microphone signals. A mic-only plan is not a test of MIDI routing.');
@@ -110,6 +110,6 @@ export function buildGoalChain(catalog,{
   }
   return {
     mode,stages,checks,notes,lessons,
-    disclaimer:'A source-evidence planning tool, not a compatibility, wiring, safe-loudness, price or sound-quality guarantee. Unverified items require inspection before connecting or purchasing.'
+    disclaimer:'This guide helps you plan a setup using published specifications. It does not guarantee that everything will work together, sound a certain way or fit your budget. Check the remaining details before connecting or buying.'
   };
 }

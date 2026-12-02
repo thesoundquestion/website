@@ -1,0 +1,17 @@
+# Beginner-first Builder output standard
+
+Owner direction, 2026-12-02: the engineering belongs in the database, not in the default customer experience. TSQ helps ordinary listeners understand audio, not win a specification contest.
+
+## Presentation rules
+
+- Start with what the result means in everyday listening terms, why it matters, and what the listener should do next. Use direct warnings only for a real known risk.
+- Explain useful technical terms on first use; keep detailed ratings, measurement conditions, provenance and formulas available in optional technical views.
+- Unknown information is not evidence of a bad product, incompatible connection, insufficient power or a need to upgrade. State what is unknown and how to check it.
+- Distinguish published specifications, independent measurements, estimates and personal listening preferences. Do not rank sound by price, brand, watts or a single specification.
+- Prefer reusing suitable equipment and respecting budget. Disclose incomplete prices, accessories, and per-unit versus pair pricing.
+- Keep connection, electrical safety, compatibility, clean listening level, and subjective sound quality separate. Never soften a genuine wiring prohibition or turn conditional evidence into approval.
+- Avoid exposing internal identifiers, gate language or raw status codes as user-facing conclusions. Use plain labels; preserve underlying state and audit evidence.
+
+## Sweep scope
+
+This pass edits public-facing strings in Listening Builder summary, vinyl, specialist goal plans, recording/headphone checks, powered and subwoofer checks, and expanded comparisons. It does not change algorithms, source data, recommendation eligibility, numerical gates, internal statuses, prices or production deployment. Further dynamic strings in the main app, recommendation evidence and detailed comparison rows need independent review. CI/browser validation is required before release.

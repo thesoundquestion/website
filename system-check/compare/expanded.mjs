@@ -10,28 +10,28 @@ const legacy=$('gc-legacy');
 const root=$('compare-tool');
 const buttons=[...root.querySelectorAll('[data-kind]')];
 const TYPES=Object.freeze({
-  catalog_amp:{label:'Catalogued amplifiers',note:'Published ratings retain their test conditions, input path, power supply and channels. Unverified continuous power must not become a headroom estimate.'},
-  catalog_speaker:{label:'Catalogued speakers',note:'Compare documented nominal and minimum impedance, sensitivity basis and response. A compatible label alone is not an electrical safety verdict.'},
-  catalog_source:{label:'Catalogued playback sources',note:'Compare exact output roles, voltages and input modes. A line output is not a speaker output.'},
+  catalog_amp:{label:'Catalogued amplifiers',note:'Compare power ratings under similar test conditions. Power can vary with the power supply, input and number of speakers connected. More watts do not automatically mean better sound.'},
+  catalog_speaker:{label:'Catalogued speakers',note:'Compare how hard the speakers may be to drive, how loud they play for a given signal and their frequency range. Check the amplifier’s supported speaker impedance before connecting.'},
+  catalog_source:{label:'Catalogued playback sources',note:'Compare which devices can connect to your player and how. A regular audio (LINE) output cannot power passive speakers by itself.'},
   turntable:{label:'Turntables',note:'Check the installed cartridge and whether the output is PHONO or LINE before connecting.'},
-  phono_preamp:{label:'Phono preamplifiers',note:'Compare cartridge support, gain and loading. Cable capacitance contributes to the total load.'},
+  phono_preamp:{label:'Phono preamplifiers',note:'Check which record player cartridges each preamp supports and which settings they need. The record player cable can affect the recommended settings.'},
   cartridge:{label:'Cartridges',note:'Check tonearm fit, tracking and the correct replacement stylus. Specifications are not a sound-quality ranking.'},
-  subwoofer:{label:'Subwoofers',note:'Compare the actual input roles and filtering. RCA pass-through does not prove a high-pass filter; amplifier watts do not establish acoustic output.'},
+  subwoofer:{label:'Subwoofers',note:'Check how each subwoofer connects and whether the main speakers still receive bass. Built-in amplifier watts alone do not tell us how loudly a subwoofer plays.'},
   powered_studio_monitor:{
     label:'Powered studio monitors',
-    note:'Compare two model-specific powered studio monitors. Outputs, inputs and tested loudness are different questions; speaker specifications alone do not establish clean maximum SPL at your listening position.'
+    note:'Compare connections, size and published loudness ratings. These ratings alone cannot tell us how clearly the speakers will play at your desk.'
   },
   powered_pa_speaker:{
     label:'Powered PA loudspeakers',
-    note:'Compare actual PA specifications and documented cabinet design. Peak marketing SPL, duty cycle, coverage, input routing and deployment conditions are not interchangeable.'
+    note:'Compare connections, published loudness and coverage. A short burst of loud sound is not the same as playing clearly throughout a performance.'
   },
   catalog_headphone:{
     label:'Headphones for recording and listening',
-    note:'Compare exact catalogued headphone impedance, published sensitivity and measurement basis. The output capability of the connected interface, headphone amplifier or computer remains a separate requirement.'
+    note:'Compare how much electrical signal the headphones may need. Check that sensitivity ratings use the same measurement reference, then check your player’s headphone output.'
   },
   audio_interface:{
     label:'Audio interfaces',
-    note:'An input socket, a microphone preamp and a separately recorded computer channel are not the same thing. Check connector roles, simultaneous inputs and USB track counts before choosing an interface.'
+    note:'Check how many microphones you can connect at once and how many separate tracks the interface sends to your computer. These numbers may differ.'
   },
   mixer_recorder:{
     label:'Mixers and recorders',
@@ -43,7 +43,7 @@ const TYPES=Object.freeze({
   },
   headphone_amplifier:{
     label:'Headphone amplifiers',
-    note:'Compare output power at the same headphone impedance, output jack and distortion conditions. Single-ended and balanced ports can have very different ratings. Do not infer driving ability from one unmatched wattage figure.'
+    note:'Compare power ratings for the same headphone impedance and socket. Standard and balanced outputs may differ. One wattage figure cannot tell you whether your headphones will play clearly.'
   },
   computer_sound_card:{
     label:'Computer sound cards',
@@ -181,7 +181,7 @@ function render() {
   $('gc-expanded-warning').textContent=count===1?
     'Only one model is currently listed. The duplicate columns are for inspection, not a claim of a meaningful comparison.':
     left.id===right.id?'The two selections are identical. This is not a comparative recommendation.':
-    'These are published or researched specifications, not a sound-quality ranking or a compatibility verdict. Missing connections are unverified, not proven absent.';
+    'These are published or researched specifications, not a ranking of sound quality or a guarantee the equipment works together. Missing information does not mean a feature is absent.';
   results.hidden=false;
 }
 function chooseType(type,{restoreQuery=false}={}){

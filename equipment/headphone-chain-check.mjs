@@ -56,13 +56,13 @@ export function assessHeadphoneChain(catalog,{headphoneId,amplifierId}={}) {
     (!/4[._]4\s*mm\s*balanced|4[._]4mm_balanced/i.test(x.outputPath)||headphoneBalanced)):[];
   if(validLoad(ohms)){
     checks.push(make('rated_load',matched.length?'matching_load_reference':'unverified',
-      matched.length?'Published headphone-output power is available at the headphone’s nominal '+ohms+' Ω load.':
-        'No published output-power measurement at this headphone’s nominal '+ohms+' Ω load is recorded.',
-      matched.length?'Ratings remain path-specific (single-ended versus balanced) and use their own specified test criteria.':
-        'Do not extrapolate from an amplifier rating at a different load. Headphone impedance alone does not establish required power or resulting loudness.'));
+      matched.length?'The manufacturer gives a headphone power rating at the headphones’ listed '+ohms+' Ω load.':
+        'We do not have a published power rating at these headphones’ listed '+ohms+' Ω load is recorded.',
+      matched.length?'Use the rating for the socket you actually plug into. Standard (single-ended) and balanced headphone outputs may have different power ratings.':
+        'A power rating for a different impedance cannot tell us how loudly these headphones will play. We need more information, not necessarily a new amplifier.'));
   }else checks.push(make('rated_load','unverified',
-    'Nominal headphone impedance has not been confirmed.',
-    'Cannot match output-power test conditions to an unknown load.'));
+    'We have not confirmed the headphones’ impedance (electrical load).',
+    'Without that information we cannot reliably compare the amplifier’s power rating.'));
   const ampOutputTypes=amp.connections.outputs.filter(x=>/headphone|6[._]35mm|4[._]4mm/.test(x.type)&&
     !/line_out|preout|speaker_level/.test(x.type));
   const hpInputTypes=headphone.connections?.inputs?.map(x=>x.type)||[];
@@ -73,29 +73,29 @@ export function assessHeadphoneChain(catalog,{headphoneId,amplifierId}={}) {
   const uncertainCable=hpInputTypes.some(x=>/variant_specific/.test(x))||
     (headphone.connections?.descriptions||[]).some(x=>/differs by.*revision|inspect.*cable/i.test(x));
   checks.push(make('connector_evidence',(canUse35||canUse635)&&!uncertainCable?'connector_type_documented':'unverified',
-    (canUse35||canUse635)&&!uncertainCable?'A plausible single-ended headphone plug/jack pairing is documented.':
-      'An exact single-ended headphone plug/jack path needs confirmation for these selected cables or versions.',
-    'A 4.4 mm balanced socket is not a general-purpose adapter for single-ended headphone wiring. Inspect the physical plug and cable.'));
+    (canUse35||canUse635)&&!uncertainCable?'The published information supports a standard headphone plug connection.':
+      'Check which headphone plug and socket your particular models use.',
+    'Do not assume a regular headphone cable can be adapted to a 4.4 mm balanced socket. Check the plug and cable are designed for that connection.'));
   const ampZ=value(amp,'outputImpedanceOhms'),ceiling=value(amp,'outputImpedanceCeilingOhms');
   if(validLoad(ohms)&&validLoad(ampZ))
     checks.push(make('output_impedance','published_reference',
       'Published amplifier output impedance: '+ampZ+' Ω; headphone nominal impedance: '+ohms+' Ω.',
-      'Impedance interaction depends on the headphone’s frequency-dependent load; this comparison is not a guaranteed frequency-response or quality prediction.'));
+      'The amplifier and headphones can affect each other and change the sound. These two numbers alone do not tell us how much or whether you will prefer it.'));
   else if(validLoad(ohms)&&validLoad(ceiling))
     checks.push(make('output_impedance','published_ceiling_only',
       'Published amplifier output-impedance ceiling: '+ceiling+' Ω (not an exact measured value).',
       'This ceiling cannot be treated as a measured value or used alone to predict the tonal effect.'));
   else checks.push(make('output_impedance','unverified',
-    'A matched output-impedance figure has not been verified.',
-    'Do not infer damping or frequency response from amplifier brand or quoted maximum power.'));
+    'We do not have enough information to assess whether the amplifier’s output impedance may change the headphone sound.',
+    'Brand and maximum power do not tell us how this combination will sound.'));
   const sensitivityBasis=value(headphone,'sensitivityBasis');
   if(sensitivityBasis==='dB_SPL_per_mW'||sensitivityBasis==='dB_SPL_per_V')
     checks.push(make('sensitivity_reference','published_reference',
       'Headphone sensitivity reference: '+(sensitivityBasis==='dB_SPL_per_mW'?'dB SPL per mW':'dB SPL per V')+'.',
-      'Sensitivity figures with different references are not directly interchangeable. This tool does not predict actual listening SPL.'));
+      'Sensitivity describes how loudly headphones play for a given electrical signal. Compare figures using the same measurement reference; this is not a prediction of your actual listening volume.'));
   else checks.push(make('sensitivity_reference','unverified',
-    'Headphone sensitivity measurement reference is unverified.',
-    'Cannot safely derive loudness from impedance alone.'));
+    'We have not confirmed how the headphone sensitivity was measured.',
+    'Impedance alone cannot tell us how loudly the headphones will play.'));
   return {
     status:matched.length?'some_load_specific_evidence':'no_matched_power_rating',
     headphone:{id:headphone.id,model:headphone.model},
@@ -106,6 +106,6 @@ export function assessHeadphoneChain(catalog,{headphoneId,amplifierId}={}) {
       .map(({loadOhms,milliwattsPerChannel,outputPath,testConditions})=>
       ({loadOhms,milliwattsPerChannel,outputPath,testConditions})),
     checks,
-    disclaimer:'Published output ratings are condition-specific. This is neither a loudness prediction nor a safe-wiring or suitability certification.'
+    disclaimer:'These ratings describe particular test conditions. This is neither a loudness prediction nor a guarantee that your chosen cable and equipment are suitable.'
   };
 }

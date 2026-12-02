@@ -5,15 +5,15 @@
  * This layer makes no acoustic measurements or new compatibility claims.
  */
 const SPACE={
-  living_room:'living room',bedroom:'bedroom',desk:'desk / nearfield',
+  living_room:'living room',bedroom:'bedroom',desk:'desk or close-up listening',
   outdoors:'outdoor space',party:'gathering'
 };
 const FOCUS={
   all_rounder:'balanced everyday listening',
   natural:'natural vocals and instruments',
-  imaging:'imaging and spaciousness',
-  bass:'bass impact',
-  dynamic:'musical dynamics',
+  imaging:'a sense of space and instrument placement',
+  bass:'stronger bass',
+  dynamic:'clear musical peaks',
   low_volume:'quiet listening',
   party:'music for a gathering'
 };
@@ -31,16 +31,16 @@ export function explainSimpleSystem(item={},request={},isFirst=false){
   const fitsRoom=Array.isArray(item.places)&&item.places.includes(request.useCase);
   const place=fitsRoom?'your '+room+(distance?' at around '+request.distanceFt+' ft':''):'a different listening setup';
   const context=isFirst
-    ?(fitsGoal?'This leads the example shortlist for '+focus+' in '+place+'. '
+    ?(fitsGoal?'This is our first example for '+focus+' in '+place+'. '
       :'This is a system option worth exploring for '+place+'. ')
-    :(fitsGoal?'Another option suited to '+focus+' in '+place+'. '
+    :(fitsGoal?'Another option to explore for '+focus+' in '+place+'. '
       :'A different way to build a system for '+place+'. ');
   const reason=String(item.why||'').trim();
   const why=context+(reason||'It is a system idea, not an exact performance match.');
   const connection={
     passive_separates:'Connect the music source to the amplifier, then connect the amplifier to the passive speakers with speaker wire.',
-    consumer_powered_pair:'Connect a compatible music source to the powered pair. The speakers already contain the amplification.',
-    active_studio:'Connect a suitable stereo source and volume control to both powered monitors. Each monitor needs mains power.',
+    consumer_powered_pair:'Connect a compatible music source to the powered pair. The speakers already have an amplifier built in.',
+    active_studio:'Connect a suitable stereo source and volume control to both powered monitors. Check how both speakers receive power.',
     headphone_first:'Connect to a suitable headphone output on your music player. A separate headphone amplifier is not automatically required.',
     party_pa:'Connect your music source to the powered PA or mixer, and check the available power and number of speakers.'
   }[item.architecture]||'Confirm the source, amplifier and speakers form a connected system.';
@@ -49,10 +49,10 @@ export function explainSimpleSystem(item={},request={},isFirst=false){
     :item.ownershipBlocker||item.loadCaution||item.sourceCaution||'';
   const fitNotes=[];
   if(!fitsRoom)fitNotes.push('This example is not documented for your selected '+room+' use.');
-  if(!fitsGoal)fitNotes.push('Its listening evidence does not establish a specific match to your '+focus+' priority.');
+  if(!fitsGoal)fitNotes.push('We do not have enough information to say how well this system meets your '+focus+' priority.');
   const priceNote=request.budget!==null&&Number.isFinite(request.budget)&&
     !Number.isFinite(item.subtotal)
-    ?'Regional listed-parts price is unverified. This is not confirmed within your spending limit.'
+    ?'We do not have a confirmed total price in your region, so we cannot say whether this fits your budget.'
     :null;
   return {
     title:friendlySystemName(item),why,connection,

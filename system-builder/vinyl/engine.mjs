@@ -18,34 +18,34 @@ export function vinylRoute(catalog,{turntableId,cartridge='unknown',mode='unknow
  const result=(status,message,chain=[],notes=[])=>({status,message,chain,notes});
  if(!t)return result('conditional','Choose your exact turntable. Its output type is not known yet.');
  if(!t.outputModes.includes(mode))return result(mode==='unknown'?'conditional':'blocked',mode==='unknown'?'Check whether the turntable is set to PHONO or LINE.':'This turntable does not have the selected output mode.');
- if(stageId!=='none'&&!p)return result('conditional','The selected external phono stage is not documented.');
- if(mode==='line'&&(p||input==='phono_mm'))return result('blocked','Do not send LINE output into a PHONO input. That would apply phono amplification and equalization twice.');
+ if(stageId!=='none'&&!p)return result('conditional','We do not have enough information about this separate phono preamp to confirm the connection.');
+ if(mode==='line'&&(p||input==='phono_mm'))return result('blocked','Do not send LINE output into a PHONO input. That would process the record player’s sound twice and may cause serious distortion.');
  if(p&&input==='phono_mm')return result('blocked','Connect the external phono preamp to LINE, AUX or CD, not PHONO.');
  if(dest?.kind==='passive')return result('blocked','Passive speakers need a speaker amplifier. A turntable or phono preamp cannot drive them directly.');
- if(!dest||dest.kind==='unknown'||!lookup(catalog,dest.id,dest.kind==='powered'?'speaker':dest.kind==='preamp'?'source':'amp'))return result('conditional','Confirm the exact receiving device, input and volume control before connecting.');
+ if(!dest||dest.kind==='unknown'||!lookup(catalog,dest.id,dest.kind==='powered'?'speaker':dest.kind==='preamp'?'source':'amp'))return result('conditional','Check the model you are connecting to, which input you will use and how you will adjust the volume.');
  if(input==='unknown')return result('conditional','Choose the input you intend to use.');
  if(!dest.inputs.includes(input)||!dest.volume)return result('blocked','The selected input is not documented on this device.');
- if(mode==='phono'&&!p&&input==='line')return result('blocked','A raw PHONO signal needs a suitable phono stage before a LINE input.');
- if(cartridge!=='factory')return result('conditional','Check the installed cartridge type and loading before using this route.');
- if(t.cartridgeType!=='MM')return result('conditional','The installed cartridge needs a separately verified phono match.');
- if(p&&!p.cartridgeTypes?.includes('MM'))return result('blocked','This stage does not document support for the factory moving-magnet cartridge.');
+ if(mode==='phono'&&!p&&input==='line')return result('blocked','PHONO output needs a phono preamp before it can connect to a regular LINE input.');
+ if(cartridge!=='factory')return result('conditional','Check which cartridge is fitted to your record player and which phono preamp settings it needs.');
+ if(t.cartridgeType!=='MM')return result('conditional','We need to check whether the installed cartridge works with this phono preamp.');
+ if(p&&!p.cartridgeTypes?.includes('MM'))return result('blocked','This phono preamp is not documented as supporting the original moving-magnet (MM) cartridge.');
  const chain=[deck.model+' ('+mode.toUpperCase()+')',...(stage?[stage.model+' (MM mode, LINE out)']:[]),dest.model+' ('+(input==='phono_mm'?'PHONO MM':'LINE')+')'];
  let finalDest=dest;
  if(dest.kind==='preamp'){
    const downstream=VINYL_DESTINATIONS.find(x=>x.id===downstreamId);
    if(downstream?.kind==='passive')return result('blocked','The WiiM Ultra cannot drive passive speakers directly. Add a suitable speaker amplifier or powered speakers.',chain);
    if(!downstream||!['powered','amplifier'].includes(downstream.kind)||!downstream.inputs.includes('line')||!lookup(catalog,downstream.id,downstream.kind==='powered'?'speaker':'amp'))
-     return result('conditional','The WiiM Ultra supplies the phono/line stage, not speaker power. Choose the downstream amplifier or powered speakers and use its LINE input.',chain);
+     return result('conditional','The WiiM Ultra can handle the record player’s signal, but cannot power passive speakers. Choose a speaker amplifier or powered speakers and use their LINE input.',chain);
    finalDest=downstream;
    chain.push(dest.model+' LINE OUT (RCA)',downstream.model+' (LINE)');
  }
  if(finalDest.kind==='amplifier')chain.push('Compatible passive speakers');
- const notes=['Start with the volume low. Follow manufacturer instructions for grounding and the correct power supplies.','Signal routing only: cartridge loading, clipping margins, speaker load, listening loudness and full system cost are not certified.'];
- if(p)notes.push('Set the stage for MM. Check gain and total capacitance including the cable; quoted input capacitance is not the total load.');
+ const notes=['Start with the volume low. Follow manufacturer instructions for grounding and the correct power supplies.','This checks how to connect the equipment. We still need to check the cartridge settings, how clearly the system plays at your volume, speaker compatibility and total cost.'];
+ if(p)notes.push('Set the phono preamp to MM (moving magnet). Follow your cartridge’s gain and capacitance recommendations, including the record player cable.');
  if(dest.kind==='preamp')notes.push('Select the correct input on the WiiM Ultra, use RCA Line Out to the downstream LINE input, and confirm the actual output/volume settings. If using its PHONO input select MM for the factory cartridge.');
  if(finalDest.kind==='amplifier')notes.push('Check amplifier and speaker compatibility separately before connecting passive speakers.');
  const unknownLoad=p&&!Number.isFinite(p.inputResistanceOhms);
- return result(unknownLoad?'conditional':'documented_route',unknownLoad?'The signal roles match, but the external stage’s exact cartridge load is unverified.':p?'An external phono stage supplies the required equalization.':'No external phono preamp is needed for this signal path.',chain,notes);
+ return result(unknownLoad?'conditional':'documented_route',unknownLoad?'The connections make sense, but we have not confirmed the phono preamp’s settings are right for this cartridge.':p?'The separate phono preamp prepares the record player’s signal for a regular audio input.':'No external phono preamp is needed for this signal path.',chain,notes);
 }
 /** Only carry non-identifying answers; exact deck and input remain user choices. */
 export function vinylGuideHref(answers={}){
