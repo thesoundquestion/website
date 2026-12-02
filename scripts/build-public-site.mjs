@@ -48,6 +48,7 @@ const equipmentRuntime = new Set([
   // Phase 2 is review-only, but its isolated draft preview needs this module.
   'equipment/comparison-model.mjs',
   'equipment/recording-chain-check.mjs',
+  'equipment/headphone-use-reviews.mjs',
   'equipment/headphone-chain-check.mjs'
 ]);
 // Release only the exactly approved 59-page illustrated handbook.

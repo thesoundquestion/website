@@ -1,9 +1,9 @@
 import {assessHeadphoneChain} from '../equipment/headphone-chain-check.mjs';
 import {headphoneDriveRequirement} from './headphone-drive.mjs';
-const fact=(r,k)=>r?.facts?.[k]?.value??null;
+import {headphoneReferences} from '../equipment/headphone-use-reviews.mjs';
 export function ownedHeadphoneEvidence(catalog,{headphone,source}={}){
  if(!headphone?.categories?.includes('headphone'))return null;
- const z=fact(headphone,'nominalImpedanceOhms'),s=fact(headphone,'sensitivityDb'),b=fact(headphone,'sensitivityBasis');
+ const {impedance:z,sensitivity:s,basis:b}=headphoneReferences(headphone);
  const basis=b==='dB_SPL_per_V'?'voltage':b==='dB_SPL_per_mW'?'power':null;
  const demand=Number.isFinite(z)&&Number.isFinite(s)&&basis?headphoneDriveRequirement({impedanceOhms:z,sensitivityDb:s,basis,targetDb:95}):null;
  let chain=null;

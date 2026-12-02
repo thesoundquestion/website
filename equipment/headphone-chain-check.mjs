@@ -1,3 +1,4 @@
+import {headphoneReferences} from './headphone-use-reviews.mjs';
 /**
  * Draft headphone-output evidence checker.
  *
@@ -8,7 +9,7 @@
 const find=(catalog,id)=>catalog?.records?.find(item=>item.id===id);
 const value=(device,key)=>device?.facts?.[key]?.value??null;
 const validLoad=x=>typeof x==='number'&&Number.isFinite(x)&&x>0;
-const headphoneOutput=device=>device?.connections?.outputs?.some(port=>
+export const headphoneOutput=device=>device?.connections?.outputs?.some(port=>
   /headphone|6[._]35mm_single_ended|4[._]4mm_balanced|4[._]4mm_compatible_single_ended/.test(port.type)||
   /headphone amplifier output|headphone output/.test(port.scope))===true;
 const make=(code,status,summary,explanation)=>({code,status,summary,explanation});
@@ -49,7 +50,8 @@ export function assessHeadphoneChain(catalog,{headphoneId,amplifierId}={}) {
   if(!headphone?.categories?.includes('headphone'))throw new RangeError('Selected device is not a documented headphone');
   if(!amp||!headphoneOutput(amp))throw new RangeError('No verified headphone output documented on selected device');
   const checks=[];
-  const ohms=value(headphone,'nominalImpedanceOhms');
+  const reference=headphoneReferences(headphone);
+  const ohms=reference.impedance;
   const ratings=powerRatings(amp);
   const headphoneBalanced= headPhoneBalancedCableVerified(headphone);
   const matched=validLoad(ohms)?ratings.filter(x=>x.loadOhms===ohms &&
@@ -57,7 +59,7 @@ export function assessHeadphoneChain(catalog,{headphoneId,amplifierId}={}) {
   if(validLoad(ohms)){
     checks.push(make('rated_load',matched.length?'matching_load_reference':'unverified',
       matched.length?'The manufacturer gives a headphone power rating at the headphones’ listed '+ohms+' Ω load.':
-        'We do not have a published power rating at these headphones’ listed '+ohms+' Ω load is recorded.',
+        'We do not have a published power rating at these headphones’ listed '+ohms+' Ω load.',
       matched.length?'Use the rating for the socket you actually plug into. Standard (single-ended) and balanced headphone outputs may have different power ratings.':
         'A power rating for a different impedance cannot tell us how loudly these headphones will play. We need more information, not necessarily a new amplifier.'));
   }else checks.push(make('rated_load','unverified',
@@ -88,7 +90,7 @@ export function assessHeadphoneChain(catalog,{headphoneId,amplifierId}={}) {
   else checks.push(make('output_impedance','unverified',
     'We do not have enough information to assess whether the amplifier’s output impedance may change the headphone sound.',
     'Brand and maximum power do not tell us how this combination will sound.'));
-  const sensitivityBasis=value(headphone,'sensitivityBasis');
+  const sensitivityBasis=reference.basis;
   if(sensitivityBasis==='dB_SPL_per_mW'||sensitivityBasis==='dB_SPL_per_V')
     checks.push(make('sensitivity_reference','published_reference',
       'Headphone sensitivity reference: '+(sensitivityBasis==='dB_SPL_per_mW'?'dB SPL per mW':'dB SPL per V')+'.',
@@ -99,6 +101,7 @@ export function assessHeadphoneChain(catalog,{headphoneId,amplifierId}={}) {
   return {
     status:matched.length?'some_load_specific_evidence':'no_matched_power_rating',
     headphone:{id:headphone.id,model:headphone.model},
+    reference,
     amplifier:{id:amp.id,model:amp.model},
     powerRatingsAtNominalLoad:matched,
     otherPublishedLoads:ratings.filter(r=>r.loadOhms!==ohms ||
