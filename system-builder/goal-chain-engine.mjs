@@ -111,6 +111,6 @@ export function buildGoalChain(catalog,{
   }
   return {
     mode,stages,checks,notes,lessons,
-    disclaimer:'This guide helps you plan a setup using published specifications. It does not guarantee that everything will work together, sound a certain way or fit your budget. Check the remaining details before connecting or buying.'
+    disclaimer:'This guide helps you plan a setup using published specifications. It does not guarantee that everything will work together, sound a certain way or fit your budget. Check the wiring, remaining details and safety instructions before connecting or buying.'
   };
 }
