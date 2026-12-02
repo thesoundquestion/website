@@ -5,7 +5,8 @@
   "counts": {
     "existing_identity_review": 4,
     "admitted_comparison_only": 9,
-    "source_review_pending": 293,
+    "source_reviewed_pending_integration": 16,
+    "source_review_pending": 277,
     "held": 33
   },
   "rows": [
@@ -63,7 +64,51 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "speaker",
+        "id": "dayton-b652-air",
+        "model": "Dayton Audio B652-AIR",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "speakerKind": "passive_bookshelf",
+        "powered": false,
+        "speakerNominalImpedanceOhms": 6,
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": 87,
+        "speakerSensitivityBasis": "1_W_at_1_m",
+        "speakerFrequencyRangeHz": [
+          70,
+          20000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "powerHandlingStatement": "40 W RMS / 75 W max, test duration unspecified",
+        "wooferInches": 6.5,
+        "unitsPerRetailPackage": 2,
+        "physicalInputTypes": [
+          "passive_speaker_push_terminal"
+        ],
+        "sourceEvidence": [
+          {
+            "url": "https://www.daytonaudio.com/images/resources/300-651-dayton-audio-b652-air-user-manual.pdf",
+            "fields": [
+              "2015 manual p.1 visually checked: 6 Ω, 87 dB 1 W/1 m, 40 W RMS/75 W max handling, 70–20 kHz without tolerance, 6.5-inch woofer, push terminals, pair."
+            ]
+          }
+        ],
+        "editorialNote": "These speakers need a separate amplifier. The published impedance does not tell us its lowest value; check the amplifier manual. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Polk PSW10",
@@ -72,7 +117,49 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "subwoofer",
+        "id": "polk-psw10",
+        "model": "Polk PSW10",
+        "role": [
+          "home_listening",
+          "bass_extension"
+        ],
+        "calculationScope": "comparison_only",
+        "wooferInches": 10,
+        "internalAmplificationWatts": 50,
+        "internalAmplificationConditions": "50 W stated; 100 W dynamic separate; duration not specified",
+        "responseMinus3DbHz": [
+          40,
+          160
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "speaker_level"
+        ],
+        "physicalOutputTypes": [
+          "speaker_level"
+        ],
+        "mainSpeakerHighPass": null,
+        "sourceEvidence": [
+          {
+            "url": "https://www.polkaudio.com/en-ca/product/home-speakers/psw-10/112479-01-00-101.html",
+            "fields": [
+              "Manufacturer Canadian specification: 10-inch driver, 50 W amplifier, 100 W dynamic, 40–160 Hz -3 dB endpoints, stereo RCA and speaker-level inputs/outputs."
+            ]
+          }
+        ],
+        "editorialNote": "Use the RCA input when a compatible subwoofer output is available. Confirm amplifier-specific wiring before using speaker-level connections; do not assume the speaker outputs remove bass. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Pioneer VSX-822",
@@ -99,7 +186,56 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "subwoofer",
+        "id": "rsl-speedwoofer-10e",
+        "model": "RSL Speedwoofer 10E",
+        "role": [
+          "home_listening",
+          "bass_extension"
+        ],
+        "calculationScope": "comparison_only",
+        "wooferInches": 10,
+        "internalAmplificationWatts": 300,
+        "internalAmplificationConditions": "RMS below 1% THD; 800 W peak separate",
+        "responseMinus3DbHz": [
+          26,
+          200
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "frequencyResponseConditions": "Anechoic; room response varies",
+        "physicalInputTypes": [
+          "rca_line"
+        ],
+        "crossoverRangeHz": [
+          30,
+          200
+        ],
+        "crossoverSlopeDbOct": 12,
+        "phaseRangeDegrees": [
+          0,
+          180
+        ],
+        "mainSpeakerHighPass": null,
+        "sourceEvidence": [
+          {
+            "url": "https://rslspeakers.com/products/rsl-speedwoofer-10e",
+            "fields": [
+              "Manufacturer specs: 10-inch driver, 300 W RMS <1% THD, 800 W peak, 26–200 Hz ±3 dB anechoic, separate room-gain estimate, RCA line input, 30–200 Hz crossover, 12 dB/octave, phase 0–180°."
+            ]
+          }
+        ],
+        "editorialNote": "This model accepts a regular RCA subwoofer signal. Its built-in power rating does not tell us how loudly it will play in your room. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Audio-Technica AT-VM95ML",
@@ -108,7 +244,48 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "cartridge",
+        "id": "audio-technica-at-vm95ml",
+        "model": "Audio-Technica AT-VM95ML",
+        "role": [
+          "vinyl_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "cartridgeType": "MM",
+        "outputMv": 3.5,
+        "outputReference": "1 kHz, 5 cm/s",
+        "recommendedLoadOhms": 47000,
+        "recommendedCapacitancePf": [
+          100,
+          200
+        ],
+        "trackingForceG": [
+          1.8,
+          2.2
+        ],
+        "recommendedTrackingForceG": 2,
+        "stylusType": "Nude MicroLinear",
+        "replacementStylus": "AT-VMN95ML",
+        "sourceEvidence": [
+          {
+            "url": "https://docs.audio-technica.com/all/AT-VM95ML_UM_112301441_V1_11L_web_180702.pdf",
+            "fields": [
+              "Manufacturer manual English specification visually inspected: dual moving magnet, 3.5 mV at 1 kHz/5 cm/s, 47 kΩ and 100–200 pF, 1.8–2.2 g with 2 g standard, nude MicroLinear, AT-VMN95ML replacement."
+            ]
+          }
+        ],
+        "editorialNote": "Choose the MM setting. The capacitance recommendation includes the record player cable; check the arm and cartridge installation too. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "HIFIMAN Edition XS",
@@ -117,7 +294,38 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "headphone",
+        "id": "hifiman-edition-xs",
+        "model": "HIFIMAN Edition XS",
+        "role": [
+          "home_listening"
+        ],
+        "calculationScope": "comparison_only",
+        "headphoneKind": "open_back",
+        "nominalImpedanceOhms": 18,
+        "sensitivityDb": null,
+        "sensitivityBasis": null,
+        "manufacturerSensitivityStatement": "92 dB, reference not confirmed",
+        "sourceEvidence": [
+          {
+            "url": "https://www.hifiman.com/products/detail/315",
+            "fields": [
+              "Manufacturer indexed model page: 18 Ω and 92 dB; sensitivity reference not stated. Exact model source snippet accessible but full page unavailable."
+            ]
+          }
+        ],
+        "editorialNote": "We cannot reliably estimate power needs without knowing how sensitivity was measured. This does not mean you need a new amplifier. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "WiiM Mini",
@@ -126,7 +334,53 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "source",
+        "id": "wiim-mini",
+        "model": "WiiM Mini",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "sourceKind": "Network streamer",
+        "physicalInputTypes": [
+          "3.5mm_line",
+          "network_audio",
+          "bluetooth"
+        ],
+        "physicalOutputTypes": [
+          "3.5mm_line",
+          "optical_spdif"
+        ],
+        "hasBuiltInDac": true,
+        "lineOutputVoltageVrms": null,
+        "frequencyResponseHz": [
+          20,
+          20000
+        ],
+        "frequencyResponseToleranceDb": 0.1,
+        "signalToNoiseDb": 106,
+        "distortionStatement": "Analogue output THD+N 0.0025%; test conditions not stated",
+        "digitalOutputLimit": "Optical up to 192 kHz/24 bit",
+        "sourceEvidence": [
+          {
+            "url": "https://www.wiimhome.com/wiimmini/overview",
+            "fields": [
+              "Manufacturer specifications: 3.5 mm AUX input/output, optical output up to 192 kHz/24 bit, analogue input 1 V RMS and ADC 48 kHz/16 bit, USB-C 5 V/2 A power."
+            ]
+          }
+        ],
+        "editorialNote": "Connect its AUX or optical output to an existing audio system. USB-C supplies power, not a documented USB audio output. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "SVS SB-1000 Pro",
@@ -135,7 +389,56 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "subwoofer",
+        "id": "svs-sb-1000-pro",
+        "model": "SVS SB-1000 Pro",
+        "role": [
+          "home_listening",
+          "bass_extension"
+        ],
+        "calculationScope": "comparison_only",
+        "wooferInches": 12,
+        "internalAmplificationWatts": 325,
+        "internalAmplificationConditions": "RMS continuous; 820+ W peak separate",
+        "responseMinus3DbHz": [
+          20,
+          270
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "physicalInputTypes": [
+          "rca_line",
+          "speaker_level"
+        ],
+        "physicalOutputTypes": [
+          "rca_line"
+        ],
+        "mainSpeakerHighPass": null,
+        "controls": [
+          "Low-pass filter",
+          "Phase",
+          "Polarity",
+          "Parametric EQ"
+        ],
+        "sourceEvidence": [
+          {
+            "url": "https://www.svsound.com/products/sb-1000-pro-subwoofer",
+            "fields": [
+              "Manufacturer: 12-inch driver, 325 W RMS continuous and 820+ W peak, 20–270 Hz ±3 dB, RCA line input/output, speaker-level input, DSP low-pass/phase controls; RCA 16 kΩ input."
+            ]
+          }
+        ],
+        "editorialNote": "Use a compatible RCA subwoofer output. Speaker-level wiring needs separate checking. The Pro is distinct from the earlier SB-1000. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "MOTU M4",
@@ -153,7 +456,38 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "headphone",
+        "id": "drop-sennheiser-hd-6xx",
+        "model": "Drop Sennheiser HD 6XX",
+        "role": [
+          "home_listening"
+        ],
+        "calculationScope": "comparison_only",
+        "headphoneKind": "open_back",
+        "nominalImpedanceOhms": 300,
+        "sensitivityDb": 103,
+        "sensitivityBasis": "dB_SPL_per_V",
+        "connection": "3.5 mm stereo plug; 6.35 mm adapter included",
+        "sourceEvidence": [
+          {
+            "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38298983470749-HD-6XX-Specifications",
+            "fields": [
+              "Manufacturer support SKU 507416: 300 Ω, 103 dB at 1 V, open dynamic, 3.5 mm stereo plug, included 6.35 mm adapter, 10 Hz–41 kHz."
+            ]
+          }
+        ],
+        "editorialNote": "Check your existing headphone output before considering an amplifier. Open headphones let sound in and out. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "FiiO FT1 Pro",
@@ -162,7 +496,39 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "headphone",
+        "id": "fiio-ft1-pro",
+        "model": "FiiO FT1 Pro",
+        "role": [
+          "home_listening"
+        ],
+        "calculationScope": "comparison_only",
+        "headphoneKind": "open_back",
+        "nominalImpedanceOhms": 20,
+        "sensitivityDb": 95,
+        "sensitivityBasis": "dB_SPL_per_mW",
+        "sensitivityConditions": "95 dB/mW or 112 dB/V RMS at 1 kHz; published rounded figures",
+        "connection": "Separate 3.5 mm single-ended and 4.4 mm balanced cables; 6.35 mm adapter",
+        "sourceEvidence": [
+          {
+            "url": "https://www.fiio.com/ft1pro",
+            "fields": [
+              "Manufacturer: open planar, 20 Ω, 112 dB/V RMS at 1 kHz or 95 dB/mW at 1 kHz, separate included 3.5 mm and 4.4 mm cables, 6.35 mm adapter."
+            ]
+          }
+        ],
+        "editorialNote": "Use the cable designed for your output. Do not assume a standard headphone cable can be adapted to a balanced socket. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "WiiM Pro",
@@ -171,7 +537,47 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "source",
+        "id": "wiim-pro",
+        "model": "WiiM Pro",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "sourceKind": "Network streamer",
+        "physicalInputTypes": [
+          "rca_line",
+          "optical_spdif",
+          "network_audio",
+          "bluetooth"
+        ],
+        "physicalOutputTypes": [
+          "rca_line",
+          "optical_spdif",
+          "coaxial_spdif"
+        ],
+        "hasBuiltInDac": true,
+        "lineOutputVoltageVrms": null,
+        "sourceEvidence": [
+          {
+            "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000595269-how-to-set-up-your-wiim-pro-and-wiim-pro-plus",
+            "fields": [
+              "Manufacturer setup guide: RCA line, optical and coaxial outputs; external audio system required; optional Ethernet. Distinct from Pro Plus."
+            ]
+          }
+        ],
+        "editorialNote": "Use RCA, optical or coaxial according to your existing equipment. This streamer does not power passive speakers. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "SSL 2+",
@@ -207,7 +613,48 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "cartridge",
+        "id": "ortofon-2m-red",
+        "model": "Ortofon 2M Red",
+        "role": [
+          "vinyl_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "cartridgeType": "MM",
+        "outputMv": 5.5,
+        "outputReference": "1 kHz, 5 cm/s",
+        "recommendedLoadOhms": 47000,
+        "recommendedCapacitancePf": [
+          150,
+          300
+        ],
+        "trackingForceG": [
+          1.6,
+          2
+        ],
+        "recommendedTrackingForceG": 1.8,
+        "stylusType": "Elliptical diamond",
+        "replacementStylus": "Stylus 2M Red",
+        "sourceEvidence": [
+          {
+            "url": "https://ortofon.com/products/2m-red",
+            "fields": [
+              "Manufacturer specifications: 5.5 mV at 1 kHz/5 cm/s, 47 kΩ, 150–300 pF, 1.6–2 g, 1.8 g recommended, elliptical diamond."
+            ]
+          }
+        ],
+        "editorialNote": "Check your arm and mounting arrangement. Use the MM setting and count the cable toward total capacitance. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "HIFIMAN Sundara",
@@ -306,7 +753,47 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "cartridge",
+        "id": "nagaoka-mp-110",
+        "model": "Nagaoka MP-110",
+        "role": [
+          "vinyl_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "cartridgeType": "MI/MP",
+        "outputMv": 5,
+        "outputReference": "5 cm/s; frequency not stated",
+        "recommendedLoadOhms": 47000,
+        "recommendedCapacitancePf": [
+          100,
+          100
+        ],
+        "trackingForceG": [
+          1.5,
+          2
+        ],
+        "recommendedTrackingForceG": null,
+        "stylusType": "Bonded elliptical diamond",
+        "sourceEvidence": [
+          {
+            "url": "https://nagaoka.co.jp/en/item/mp_110.html",
+            "fields": [
+              "Manufacturer: moving permalloy, 5 mV at 5 cm/s (frequency not stated), 47 kΩ, 100 pF, 1.5–2 g, bonded elliptical 0.4 x 0.7 mil."
+            ]
+          }
+        ],
+        "editorialNote": "Use a suitable high-output cartridge phono input and check the total capacitance. The manufacturer gives a tracking-force range, not a single target. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Ortofon 2M Blue",
@@ -315,7 +802,48 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "cartridge",
+        "id": "ortofon-2m-blue",
+        "model": "Ortofon 2M Blue",
+        "role": [
+          "vinyl_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "cartridgeType": "MM",
+        "outputMv": 5.5,
+        "outputReference": "1 kHz, 5 cm/s",
+        "recommendedLoadOhms": 47000,
+        "recommendedCapacitancePf": [
+          150,
+          300
+        ],
+        "trackingForceG": [
+          1.6,
+          2
+        ],
+        "recommendedTrackingForceG": 1.8,
+        "stylusType": "Nude elliptical diamond",
+        "replacementStylus": "Stylus 2M Blue",
+        "sourceEvidence": [
+          {
+            "url": "https://ortofon.com/products/2m-blue",
+            "fields": [
+              "Manufacturer specifications: 5.5 mV at 1 kHz/5 cm/s, 47 kΩ, 150–300 pF, 1.6–2 g, 1.8 g recommended, nude elliptical diamond."
+            ]
+          }
+        ],
+        "editorialNote": "Same published loading as 2M Red, but a different stylus. That does not establish which you will prefer. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Yamaha CD-S303",
@@ -324,7 +852,48 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "source",
+        "id": "yamaha-cd-s303",
+        "model": "Yamaha CD-S303",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "sourceKind": "CD player",
+        "physicalOutputTypes": [
+          "rca_line",
+          "optical_spdif",
+          "coaxial_spdif"
+        ],
+        "lineOutputVoltageVrms": null,
+        "frequencyResponseHz": [
+          2,
+          20000
+        ],
+        "frequencyResponseToleranceDb": null,
+        "signalToNoiseDb": 105,
+        "dynamicRangeDb": 96,
+        "distortionStatement": "0.003% harmonic distortion (CD); test conditions not stated",
+        "sourceEvidence": [
+          {
+            "url": "https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/cd-s303/specs.html",
+            "fields": [
+              "Canadian manufacturer table: CD/CD-R/RW, optical/coaxial/RCA output, 105 dB SNR CD, 96 dB dynamic range, 0.003% harmonic distortion CD, 2–20 kHz with no tolerance stated."
+            ]
+          }
+        ],
+        "editorialNote": "Use CD, AUX or LINE for its analogue output, or an appropriate digital input. Do not connect to PHONO. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "HIFIMAN Ananda Nano",
@@ -396,7 +965,55 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "phono_preamp",
+        "id": "ifi-zen-air-phono",
+        "model": "iFi ZEN Air Phono",
+        "role": [
+          "vinyl_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "cartridgeTypes": [
+          "MM",
+          "MC"
+        ],
+        "gainDb": [
+          40,
+          64
+        ],
+        "inputResistanceOhms": 47000,
+        "mcResistanceOptionsOhms": [
+          1000
+        ],
+        "inputCapacitancePf": null,
+        "physicalInputTypes": [
+          "rca_phono"
+        ],
+        "physicalOutputTypes": [
+          "rca_line"
+        ],
+        "loadingNote": "MM: 40 dB and 47 kΩ; MC: 64 dB and 1 kΩ. Input capacitance not confirmed.",
+        "rumbleFilter": "Selectable subsonic filter",
+        "lineOutputImpedanceOhms": 100,
+        "sourceEvidence": [
+          {
+            "url": "https://ifi-audio.com/products/zen-air-phono",
+            "fields": [
+              "Manufacturer: MM 40 dB/47 kΩ; MC 64 dB/1 kΩ; 5 V centre-positive supply; 100 Ω output impedance; 6.5 V RMS maximum at 600 Ω <1% THD+N; subsonic filter."
+            ]
+          }
+        ],
+        "editorialNote": "Choose the setting that suits your cartridge. Connect its output to LINE, AUX or CD, not another PHONO input. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Schiit Mani 2",
@@ -414,7 +1031,50 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "phono_preamp",
+        "id": "u-turn-pluto-2",
+        "model": "U-Turn Pluto 2",
+        "role": [
+          "vinyl_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "cartridgeTypes": [
+          "MM"
+        ],
+        "gainDb": [
+          40
+        ],
+        "inputResistanceOhms": 47000,
+        "inputCapacitancePf": [
+          100
+        ],
+        "physicalInputTypes": [
+          "rca_phono"
+        ],
+        "physicalOutputTypes": [
+          "rca_line"
+        ],
+        "rumbleFilter": "Subsonic filter",
+        "sourceEvidence": [
+          {
+            "url": "https://uturnaudio.com/products/pluto-2-phono-preamp",
+            "fields": [
+              "Manufacturer: 47 kΩ, 100 pF, 40 dB at 1 kHz, subsonic filter, RIAA ±0.3 dB 20–20 kHz."
+            ]
+          }
+        ],
+        "editorialNote": "For moving-magnet cartridges; compare the total capacitance including the cable. Do not connect its output to another phono input. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Edifier R1280Ts",
