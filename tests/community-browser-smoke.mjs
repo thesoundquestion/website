@@ -47,7 +47,11 @@ try{
   await page.locator('#sb-form button[type="submit"]').click();
   await visible('.sb-sub-intent-report');
   assert.match(await page.locator('.sb-sub-intent-report').innerText(),/Subwoofer signal source: WiiM Ultra/);
-  await page.getByRole('link',{name:'Check this exact subwoofer connection'}).click();
+  const subLink=page.getByRole('link',{name:'Check this exact subwoofer connection'});
+  const subHref=new URL(await subLink.getAttribute('href'),BASE);
+  assert.equal(subHref.searchParams.get('source'),'WiiM Ultra');assert.equal(subHref.searchParams.get('sub'),'RSL Speedwoofer 10S MKII');
+  await subLink.click();
+  await page.waitForFunction(()=>document.querySelector('#sub-source')?.value==='WiiM Ultra'&&document.querySelector('#sub-model')?.value==='RSL Speedwoofer 10S MKII',null,{timeout:20000});
   assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Ultra');assert.equal(await page.locator('#sub-model').inputValue(),'RSL Speedwoofer 10S MKII');assert.match(await page.locator('#sub-mains').innerText(),/full-range/);
   await check('Builder subwoofer handoff with upstream preamplifier');
   await visit('/system-builder/');
