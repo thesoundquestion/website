@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.setAttribute('aria-label','Your choices from Find My Setup');
     addText(panel,'h2',guideHandoff.title);
     addText(panel,'p',guideHandoff.summary);
-    addText(panel,'p','We carried over a few category choices from your guide. Review or change any Builder inputs. No equipment model has been guessed, and a source-to-speaker connection is not certified.');
+    addText(panel,'p','We brought over a few choices from your guide. Review or change them here. Choose your actual equipment so we can check how it connects.');
     const detail=el('details','sb-more');
     addText(detail,'summary','What still needs checking');
     list(detail,guideHandoff.checks);
@@ -875,7 +875,7 @@ document.addEventListener('DOMContentLoaded', () => {
       link(box,'https://www.edifier.com/int/ca/p/subwoofers/t5','Edifier T5 input information');
     }
     addText(box,'p','A subwoofer purchase may also need a longer signal cable, speaker wire or a converter, a nearby power outlet, room for placement and time to adjust volume and crossover. Those extras are not included in a generic subwoofer price.','sb-sub-cost');
-    addText(box,'p','No amplifier watts or speaker impedance rating is needed to identify the basic subwoofer signal path. This connection plan does not promise how much bass the system will produce.','sb-help');
+    addText(box,'p','You do not need to know amplifier power or speaker impedance to check the basic subwoofer connection. How much bass you get depends on the equipment, settings and room.','sb-help');
     body.append(box);
     const note=el('details','sb-audit');
     addText(note,'summary','What is high-pass filtering, and why does it matter?');
@@ -893,7 +893,7 @@ document.addEventListener('DOMContentLoaded', () => {
       addText(bridge,'p','The examples below address speaker, amplifier and listening choices using your reviewed Builder inputs. They do not automatically prove the source chain or guarantee a complete purchase.');
       list(bridge,guideHandoff.checks);
       if(guideHandoff.intent==='vinyl')
-        addText(bridge,'p','Important: turntable, cartridge and phono-preamp prices are NOT included in the Builder’s displayed system subtotals. An eligible amplifier/speaker suggestion alone is not a complete vinyl system cost.','sb-brief-note');
+        addText(bridge,'p','The displayed price does not include your record player, cartridge or phono preamp. Include any of these you still need when planning your budget.','sb-brief-note');
       body.append(bridge);
     }
     if(String(data.get('buildIntent'))==='subwoofer'){
@@ -1010,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', () => {
       addText(block,'p',h.message);
       if(h.demand?.status==='estimated_requirement')
         addText(block,'p','Illustrative 95 dB SPL demand: '+h.demand.voltsRms.toFixed(3)+' V RMS · '+h.demand.milliwatts.toFixed(2)+' mW · '+h.demand.milliampsRms.toFixed(1)+' mA at nominal impedance.');
-      else addText(block,'p','No numerical drive estimate: exact impedance or sensitivity reference is not verified.');
+      else addText(block,'p','No numerical drive estimate: we do not have confirmed information about how much electrical signal these headphones need. That does not mean you need another amplifier.');
       if(h.chain){
         for(const row of h.chain.powerRatingsAtNominalLoad)addText(block,'p','Published output: '+row.milliwattsPerChannel+' mW/channel at '+row.loadOhms+' Ω · '+row.testConditions);
         for(const check of h.chain.checks)addText(block,'p',check.summary,'sb-help');
@@ -1126,7 +1126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const headroom=recommendationHeadroom(item,request,sharedCatalog);
         if(headroom.kind!=='other'){
           const line=el('div','sb-simple-checker');
-          addText(line,'strong','Headroom at '+headroom.target.distanceFt+' ft',
+          addText(line,'strong','Can it play clearly at '+headroom.target.distanceFt+' ft?',
             'sb-simple-headroom-title');
           addText(line,'span',headroom.summary,'sb-simple-headroom');
           const checkHref=sourceBackedPassiveCheck(item,request,inventory)||
@@ -1139,7 +1139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(comparison)
           link(card,comparison.href,'Compare documented '+comparison.record.model+' specifications');
         const technical=el('details','sb-simple-details');
-        addText(technical,'summary','Connection details, headroom basis and sources');
+        addText(technical,'summary','Technical details, loudness estimates and sources');
         if(headroom.basis)addText(technical,'p',headroom.basis);
         if(headroom.detail)addText(technical,'p',headroom.detail);
         if(headroom.source)link(technical,headroom.source,
@@ -1324,7 +1324,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(!detailOnly&&item.poweredHeadroomModel){
         const h=recommendationHeadroom(item,request,sharedCatalog);
         const output=el('div','sb-powered-headroom');
-        addText(output,'strong','Headroom at '+h.target.distanceFt+' ft');
+        addText(output,'strong','Can it play clearly at '+h.target.distanceFt+' ft?');
         addText(output,'p',h.summary);
         const exactPoweredLink=poweredCheckerLinkFor(item,request);
         link(output,exactPoweredLink||h.link,
@@ -1648,7 +1648,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const headroom=recommendationHeadroom(item,request,sharedCatalog);
         if(headroom.kind!=='other'){
           const hrow=el('div','sb-alt-headroom');
-          addText(hrow,'strong','Headroom at '+headroom.target.distanceFt+' ft');
+          addText(hrow,'strong','Can it play clearly at '+headroom.target.distanceFt+' ft?');
           addText(hrow,'span',headroom.summary);
           if(headroom.link)
             link(hrow,headroom.link,

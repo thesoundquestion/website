@@ -50,14 +50,14 @@ export function exactOwnedPath({source,amp,speaker,connection='undecided'}={}){
    if(a.amplifierChannels===1)limits.push('This is a one-channel amplifier. Stereo needs two matched units and an appropriate upstream volume control; confirm the actual number and supply.');
    if(a.powerSupply)limits.push('Power supply/configuration: '+a.powerSupply+'.');
    if(a.volumeControl==='enable or bypass')limits.push('If volume control is bypassed, provide a suitable upstream variable output.');
-   if(Array.isArray(a.manufacturerSpeakerLoadRangeOhms))limits.push('Published amplifier load range: '+a.manufacturerSpeakerLoadRangeOhms.join('–')+' Ω. A resistor test or load range is not certification of a real reactive speaker.');
+   if(Array.isArray(a.manufacturerSpeakerLoadRangeOhms))limits.push('Published amplifier load range: '+a.manufacturerSpeakerLoadRangeOhms.join('–')+' Ω. This rating alone does not confirm that the amplifier can safely drive your particular speakers.');
    const nominal=fact(speaker,'speakerNominalImpedanceOhms');
    const minimum=fact(speaker,'speakerMinimumImpedanceOhms')??sp?.speakerMinimumImpedanceOhms??null;
    if(speaker){
      limits.push(speaker.model+': '+(Number.isFinite(nominal)?nominal+' Ω nominal':'nominal impedance not verified')+(Number.isFinite(minimum)?', '+minimum+' Ω published minimum':', minimum not verified')+'.');
      const range=a.manufacturerSpeakerLoadRangeOhms;
      if(Array.isArray(range)&&Number.isFinite(minimum)&&minimum<range[0])limits.push('The speaker minimum is below the amplifier’s published load range. Do not treat the combination as cleared; review the exact manual and reactive load before use.');
-     if(Array.isArray(range)&&Number.isFinite(nominal)&&(nominal<range[0]||nominal>range[1]))limits.push('The nominal load falls outside the published amplifier range. Do not connect without manufacturer confirmation.');
+     if(Array.isArray(range)&&Number.isFinite(nominal)&&(nominal<range[0]||nominal>range[1]))limits.push('The speaker’s listed impedance is outside the amplifier’s supported range. Do not connect without manufacturer confirmation.');
    }
    const all=a.publishedPowerRatings||[];
    const scoped=all.some(row=>/\bRCA\b|optical|coaxial/i.test(String(row.testConditions||'')));
@@ -66,8 +66,8 @@ export function exactOwnedPath({source,amp,speaker,connection='undecided'}={}){
      ratings.push({wattsPerChannel:row.wattsPerChannel,loadOhms:row.loadOhms,channelsDriven:row.channelsDriven,testConditions:row.testConditions});
    }
    if(scoped&&connection==='undecided')limits.push('Power ratings depend on the actual input path. Select analogue or optical to view only the corresponding published figures.');
-   if(!ratings.length&&speaker)limits.push('No source-qualified published wattage at this exact nominal load and chosen input is available here.');
-   if(ratings.length)limits.push('These are published test/advertised figures, not certified continuous headroom. They are not transferred into the passive calculator as continuous watts.');
+   if(!ratings.length&&speaker)limits.push('We do not have a published power rating for this speaker impedance and the input you selected.');
+   if(ratings.length)limits.push('These ratings describe particular tests or advertised maximums. We cannot use them to promise sustained clean volume or treat them as continuous power.');
  }
  return {messages,limits,routes,ratings,headroomStatus:'not_certified',references:[source,amp,speaker].filter(Boolean).map(r=>({model:r.model,url:r.evidence?.find(e=>/^https:\/\//.test(e.url))?.url||null})).filter(r=>r.url)};
 }

@@ -99,7 +99,8 @@ export function buildGoalChain(catalog,{
         independentTracks:Boolean(independentTracks)
       });
       for(const item of audit.checks)checks.push(observation(item.status,item.summary+' '+item.detail));
-      notes.push('Recording setup check: '+audit.status.replaceAll('_',' ')+'. Check the actual connections before recording.');
+      const capacityMessage={known_limit:'One or more requirements exceed the device’s published capabilities.',needs_verification:'Some recording requirements still need checking.',capacity_documented:'The published recording capabilities cover the requested counts.'}[audit.status]||'Check the published capabilities against your recording needs.';
+      notes.push(capacityMessage+' Check the actual connections before recording.');
     }else checks.push(observation('needs_check','Select a documented microphone and capture device to check their published capacities. A direct USB microphone may not need a separate interface.'));
     if(mode==='songwriter')notes.push('Recording one part at a time can use fewer simultaneous inputs; voice and instrument captured together onto separate tracks need independent capture paths.');
     if(mode==='drums')notes.push('Electronic drum modules may output stereo audio or MIDI instead of microphone signals. A mic-only plan is not a test of MIDI routing.');

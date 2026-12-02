@@ -59,7 +59,7 @@ function render(){
     ?'We do not have a continuous loudness rating, so we cannot promise clear sound at this volume.'
     :'Estimated sustained loudness: '+result.estimatedContinuousDb+
       ' dB. '+(result.marginDb===null?'Reported values have not been independently confirmed.':
-       'Estimated extra loudness above your chosen target: '+result.marginDb+' dB.'));
+       result.marginDb>=0?'Estimated room for louder peaks above your chosen target: '+result.marginDb+' dB.':'Estimated shortfall against your chosen target: '+Math.abs(result.marginDb)+' dB.'));
  $('powered-source').hidden=!result.source;
  if(result.source)$('powered-source').href=result.source;
  const url=new URL(location.href);

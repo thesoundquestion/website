@@ -329,9 +329,9 @@ export function buildCreatingSystem(catalog,{
     stages.push(buildStage(catalog,{key:'pa',title:'Audience PA speakers',
       purpose:'Make the mixed sound audible to the audience. These models already contain power amplifiers.',
       owned,ownedNames,candidates:paCandidates,prices,region,quantity:2,
-      reason:'Published powered PA type; venue output, coverage and safe level are not certified.',
+      reason:'This PA speaker has a built-in amplifier. Check whether it can cover your space at a suitable volume.',
       checks:['Two cabinets are an illustrative starting quantity, not a coverage calculation.',
-        'Check line-level connections, mounting, electrical supply, feedback and sustained output.']}));
+        'Check the audio cables, safe mounting, power outlets, feedback and whether the speakers can play clearly throughout the event.']}));
     stages.push(generic('live_monitor','Performers’ monitoring',
       'Let musicians hear themselves separately from the audience where needed.',
       'Research a floor monitor, headphone monitoring or suitable in-ear system. Confirm mixer auxiliary sends and safe stage levels.',{need:'verify'}));
@@ -384,6 +384,6 @@ export function buildCreatingSystem(catalog,{
       route:chosenPath,region,pricePreference:validPricePreference(pricePreference)},
     stages,purchased,alreadyOwned:stages.filter(x=>x.need==='reuse'),messages,notes,setupGuide,
     lessons:lessonsFor[mode],
-    disclaimer:'These are concrete research candidates and a complete parts checklist, not verified live stock, current selling prices, safe wiring, or guaranteed product compatibility. Only stated specifications are used. Local availability and the full cost of every accessory must be checked before purchasing.'
+    disclaimer:'These are equipment ideas and a checklist to help you plan, not a guarantee that everything will work together. Check current local prices, stock, cables and connections before buying.'
   };
 }

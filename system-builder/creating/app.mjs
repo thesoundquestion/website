@@ -255,7 +255,7 @@ function render(plan){
         (item.need==='verify'?' (requirements still to research)':' (compare local options)'));
     }
   }else append(shopping,'p','','All listed stages are already owned or included. Double-check connections and accessories before assuming there is nothing to buy.');
-  append(shopping,'p','sb-help','The list is not a checkout cart: price, local stock, tax, cable count, room fit, operating system and electrical compatibility still need checking.');
+  append(shopping,'p','sb-help','Before buying, check the total price including taxes and cables, local stock, whether it fits your room, and whether everything connects to your computer and other gear.');
   if(plan.notes.length){
     const considerations=append(body,'section','sb-build-next');
     append(considerations,'h4','','Practical things beginners should know');
@@ -283,7 +283,7 @@ function render(plan){
 }
 form.addEventListener('submit',event=>{
   event.preventDefault();
-  if(!catalog){status.textContent='The shared equipment catalogue is still unavailable. Cannot assemble verified product examples.';return}
+  if(!catalog){status.textContent='The equipment list is unavailable right now, so we cannot suggest specific models. Try reloading the page.';return}
   const count=Number(countInput.value);
   if(!Number.isInteger(count)||count<1||count>32){
     status.textContent='Choose a whole number from 1 to 32 microphones.';
@@ -296,7 +296,7 @@ form.addEventListener('submit',event=>{
       region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned()
     });
     render(plan);
-    status.textContent='Created a suggested equipment chain with '+plan.stages.length+' stages and '+plan.purchased.length+' example purchases or requirements to research.';
+    status.textContent='Created a suggested setup with '+plan.stages.length+' stages and '+plan.purchased.length+' possible purchases or details to check.';
     result.scrollIntoView({block:'start',behavior:'auto'});
   }catch{
     status.textContent='Could not build this setup. Review the microphone count and options.';

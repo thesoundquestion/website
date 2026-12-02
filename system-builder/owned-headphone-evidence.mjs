@@ -11,7 +11,7 @@ export function ownedHeadphoneEvidence(catalog,{headphone,source}={}){
  return {headphone,source:source||null,demand,chain,
   message:!source?'Choose the device that actually drives your headphones to check its published output.':
    !chain?'No documented headphone output on this selected source. A line output does not directly power headphones.':
-   chain.powerRatingsAtNominalLoad.length?'A published output rating exists at the headphone’s nominal load. Confirm the jack, gain and actual cable before use.':
-   'No matching-load headphone power rating is documented. Do not assume a rating at another impedance establishes drive capability.',
-  note:'The 95 dB example is an illustrative electrical demand, not a recommended listening level or safe exposure limit. No actual listening SPL or clipping margin is certified.'};
+   chain.powerRatingsAtNominalLoad.length?'We have a published power rating at the headphones’ listed impedance. Check which socket, gain setting and cable you will use.':
+   'We do not have a power rating for this headphone impedance. A rating at a different impedance cannot confirm how well your player will drive these headphones.',
+  note:'The 95 dB example is only a calculation of electrical requirements, not a recommended listening volume or safe exposure limit. It does not predict your actual listening volume or guarantee clear sound.'};
 }
