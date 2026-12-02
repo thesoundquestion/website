@@ -9,9 +9,9 @@ try{
   const context=await browser.newContext(options);
   await context.route('**/*',route=>route.request().url().startsWith(BASE+'/')?route.continue():route.abort());
   const page=await context.newPage(),errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{errors.push(e.message);console.error('BROWSER ERROR '+e.stack);});
   const visit=async path=>assert.equal((await page.goto(BASE+path,{waitUntil:'load',timeout:30000})).status(),200);
-  const visible=async selector=>page.locator(selector).waitFor({state:'visible',timeout:20000});
+  const visible=async selector=>{try{await page.locator(selector).waitFor({state:'visible',timeout:12000});}catch(e){console.error('RENDER DIAGNOSTICS '+JSON.stringify(await page.evaluate(()=>({feedback:document.querySelector('#sb-intent-feedback')?.textContent,resultHidden:document.querySelector('#sb-result')?.hidden,section:document.querySelector('.sb-exact-owned-path')?.innerText,body:document.querySelector('#sb-result-body')?.innerText?.slice(-1800)}))));throw e;}};
   const check=async label=>{
    assert.deepEqual(errors,[],device+' '+label+' JS errors');
    const w=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
