@@ -791,6 +791,20 @@
         },
         "note": "Yamaha Canada's three-way sealed model specifications. Sensitivity is for one speaker at 2.83 V / 3.28 ft.",
         "url": "https://ca.yamaha.com/en/audio/home-audio/products/speakers/ns-6490/"
+      },
+      {
+        "model": "PSB Image B5",
+        "values": {
+          "sensitivity": 87,
+          "basis": "voltage",
+          "load": 8,
+          "minimum": 4,
+          "speakerRecommendedAmpMax": 150,
+          "speakerPowerSource": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+          "speakerPowerNote": "PSB lists 20–150 W recommended amplifier power and 150 W program power (RMS, clipping <10% time). Neither is a verified continuous speaker damage threshold."
+        },
+        "note": "Manufacturer anechoic sensitivity 87 dB at 2.83 V / 3.28 ft; listening room 89 dB. 8 Ω nominal, 4 Ω minimum. Some retailer descriptions list 6 Ω; the original Image series specification is used here. Check amplifier load permission.",
+        "url": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf"
       }
     ],
     "amp": [
@@ -2993,6 +3007,20 @@
         "reviewedOn": "2026-11-11",
         "reference": "https://www.generalmanual.com/Speaker/Pioneer-S-H352F-K-3-Way-Floor-Standing-Speaker.htm",
         "detailNote": "Original variant driver materials, effective frequency limits, crossover and nominal load not reliably established; do not infer specs from another Pioneer model."
+      },
+      "PSB Image B5": {
+        "configuration": "Passive 2-way / 2 drivers",
+        "drivers": "5.25″ clay/ceramic-reinforced polypropylene woofer; 1″ titanium dome tweeter",
+        "enclosure": "Bass reflex",
+        "frequencyResponse": "50 Hz–23 kHz",
+        "responseBasis": "Manufacturer anechoic, on axis ±3 dB",
+        "responseExtra": "70 Hz–20 kHz on-axis ±1.5 dB; 70 Hz–10 kHz at 30° ±1.5 dB; −10 dB cutoff 50 Hz",
+        "crossover": "1.8 kHz, LR4",
+        "reference": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+        "secondReference": "https://www.crutchfield.com/p_760IMGB5B/PSB-Image-B5-Black-Ash.html",
+        "reviewStatus": "manufacturer-checked",
+        "reviewedOn": "2026-12-01",
+        "detailNote": "Original PSB Image series specification, not Alpha P5. Manufacturer 8 Ω nominal and 4 Ω minimum supersede conflicting retailer nominal figure; 87 dB anechoic and 89 dB listening room are distinct. Program power is not continuous handling."
       }
     },
     "source": {

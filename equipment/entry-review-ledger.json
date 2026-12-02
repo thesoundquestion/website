@@ -232,6 +232,39 @@
         "No comparable clean continuous broadband acoustic maximum validated; no numeric headroom admission, no current dated regional retail price or verified subwoofer high-pass; exact mains/accessory and full connection constraints need final manual checks.",
         "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run."
       ]
+    },
+    "legacy/speaker/psb-image-b5": {
+      "fingerprint": "30ed6c88",
+      "model": "PSB Image B5",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+          "claims": "Original Image Series specification p. 2: voltage sensitivity, nominal/minimum impedance, response, drivers and recommended/program power conditions."
+        },
+        {
+          "type": "retailer",
+          "url": "https://www.crutchfield.com/p_760IMGB5B/PSB-Image-B5-Black-Ash.html",
+          "claims": "Exact-model retailer listing corroborates response and flags conflicting nominal impedance; use manufacturer specification."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Connector and all exact amplifier-pair load routes, independent impedance curve, clean maximum output, regional used-price evidence and condition-dependent performance require review.",
+        "Canonical generator and mirror checks passed in isolated JavaScript; full Node regressions and browser integration not yet run."
+      ]
     }
   },
   "examples": {}

@@ -789,6 +789,20 @@ const systemCheckGear = {
       },
       "note": "Yamaha Canada's three-way sealed model specifications. Sensitivity is for one speaker at 2.83 V / 3.28 ft.",
       "url": "https://ca.yamaha.com/en/audio/home-audio/products/speakers/ns-6490/"
+    },
+    {
+      "model": "PSB Image B5",
+      "values": {
+        "sensitivity": 87,
+        "basis": "voltage",
+        "load": 8,
+        "minimum": 4,
+        "speakerRecommendedAmpMax": 150,
+        "speakerPowerSource": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+        "speakerPowerNote": "PSB lists 20–150 W recommended amplifier power and 150 W program power (RMS, clipping <10% time). Neither is a verified continuous speaker damage threshold."
+      },
+      "note": "Manufacturer anechoic sensitivity 87 dB at 2.83 V / 3.28 ft; listening room 89 dB. 8 Ω nominal, 4 Ω minimum. Some retailer descriptions list 6 Ω; the original Image series specification is used here. Check amplifier load permission.",
+      "url": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf"
     }
   ],
   "amp": [
