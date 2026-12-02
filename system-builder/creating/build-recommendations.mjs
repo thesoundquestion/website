@@ -364,7 +364,7 @@ export function buildCreatingSystem(catalog,{
         purpose:'Listen to your edits away from headphones. They are not required just to record a microphone.',
         owned,ownedNames,candidates:monitors,prices,region,quantity:2,alternatives:4,
         reason:'Catalogued powered studio cabinet, not an amplifier for passive speakers.',
-        checks:['Stereo normally needs two cabinets; a two-cabinet retail package counts once. Confirm the exact package and your existing cabinet count.',
+        checks:['Stereo normally needs two powered speaker cabinets; a two-cabinet retail package counts once. Confirm the exact package and your existing cabinet count.',
           'Check two compatible line-level outputs, volume control, mains power and space around each speaker.']}));
     }
     stages.push(generic('accessories','Stands, appropriate cables and basic room setup',

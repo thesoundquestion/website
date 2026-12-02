@@ -20,7 +20,7 @@ test('five new exact passive speakers, two wired headphones supplement original 
   assert.equal(BUILDER_ONLY_HEADPHONES.length,4);
   const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
   assert.equal(Object.values(inventory).flat().length,Object.values(master.legacyGear).flat().length);
-  for(const [kind,records] of Object.entries(master.legacyGear))assert.deepEqual(inventory[kind].map(r=>r.model),records.map(r=>r.model));
+  for(const [kind,records] of Object.entries(master.legacyGear))assert.deepEqual(Array.from(inventory[kind],r=>r.model),records.map(r=>r.model));
   const seen=new Set();
   for(const r of [...BUILDER_ONLY_SPEAKERS,...BUILDER_ONLY_HEADPHONES]){
     assert.ok(r.model&&r.url.startsWith('https://'));

@@ -37,7 +37,7 @@ test('no standalone speculative distortion panel or invented distortion estimate
 test('every existing amp numeric distortion curve input remains empty without a verified series',()=>{
  const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
  assert.equal(catalogue.amp.length,master.legacyGear.amp.length);
- assert.equal(catalogue.amp.filter(a=>(a.ratings||[]).some(x=>/\d\s*%\s*THD/.test(x[3]))).length,34);
+ assert.equal(catalogue.amp.filter(a=>(a.ratings||[]).some(x=>/\d\s*%\s*THD/.test(x[3]))).length,master.legacyGear.amp.filter(a=>(a.ratings||[]).some(x=>/\d\s*%\s*THD/.test(x[3]))).length);
  assert.equal(catalogue.amp.filter(a=>String(a.values?.curve||'').trim()).length,0);
  assert.equal(catalogue.amp.filter(a=>a.distortionResearch?.url).length,4);
  for(const a of catalogue.amp.filter(a=>a.distortionResearch)) assert.match(a.distortionResearch.url,/^https:\/\//);
