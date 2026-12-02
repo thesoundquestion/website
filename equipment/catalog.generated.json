@@ -15,7 +15,7 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 205,
+    "totalModels": 218,
     "byCategory": {
       "amp": 47,
       "headphone": 16,
@@ -24,10 +24,13 @@
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
       "audio_interface": 12,
+      "cartridge": 4,
       "microphone": 17,
-      "mixer_recorder": 8
+      "mixer_recorder": 8,
+      "phono_preamp": 3,
+      "turntable": 6
     },
-    "researchProfiles": 59,
+    "researchProfiles": 72,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -16450,6 +16453,278 @@
       }
     },
     {
+      "id": "research/cartridge/at-vm95c",
+      "model": "Audio-Technica AT-VM95C",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "at-vm95c",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeType": "MM",
+            "outputMv": 4,
+            "outputReference": "1 kHz, 5 cm/s",
+            "recommendedLoadOhms": 47000,
+            "recommendedCapacitancePf": [
+              100,
+              200
+            ],
+            "trackingForceG": [
+              1.8,
+              2.2
+            ],
+            "recommendedTrackingForceG": 2,
+            "stylusType": "bonded conical",
+            "replacementStylus": "AT-VMN95C"
+          },
+          "note": "Verify tonearm mounting, alignment and tracking before changing cartridge. Total capacitance includes cabling; no sound ranking."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1249",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/cartridge/at-vm95e",
+      "model": "Audio-Technica AT-VM95E",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "at-vm95e",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeType": "MM",
+            "outputMv": 4,
+            "outputReference": "1 kHz, 5 cm/s",
+            "recommendedLoadOhms": 47000,
+            "recommendedCapacitancePf": [
+              100,
+              200
+            ],
+            "trackingForceG": [
+              1.8,
+              2.2
+            ],
+            "recommendedTrackingForceG": 2,
+            "stylusType": "bonded elliptical",
+            "replacementStylus": "AT-VMN95E"
+          },
+          "note": "Verify tonearm mounting, alignment and tracking before changing cartridge. Total capacitance includes cabling; no sound ranking."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1250",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/cartridge/at95e",
+      "model": "Audio-Technica AT95E",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "at95e",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeType": "MM",
+            "outputMv": 3.5,
+            "outputReference": "1 kHz, 5 cm/s",
+            "recommendedLoadOhms": 47000,
+            "recommendedCapacitancePf": [
+              100,
+              200
+            ],
+            "trackingForceG": [
+              1.5,
+              2.5
+            ],
+            "recommendedTrackingForceG": 2,
+            "stylusType": "bonded elliptical",
+            "replacementStylus": "ATN95E"
+          },
+          "note": "Verify tonearm mounting, alignment and tracking before changing cartridge. Total capacitance includes cabling; no sound ranking."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/eu/AT95E_Manual_10LAN_112301311_V1_V170720.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/cartridge/ortofon-om10",
+      "model": "Ortofon OM 10",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "ortofon-om10",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeType": "MM",
+            "outputMv": 4,
+            "outputReference": "1 kHz, 5 cm/s",
+            "recommendedLoadOhms": 47000,
+            "recommendedCapacitancePf": [
+              200,
+              500
+            ],
+            "trackingForceG": [
+              1.25,
+              1.75
+            ],
+            "recommendedTrackingForceG": 1.5,
+            "stylusType": "elliptical",
+            "replacementStylus": "Stylus 10"
+          },
+          "note": "Verify tonearm mounting, alignment and tracking before changing cartridge. Total capacitance includes cabling; no sound ranking."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://ortofon.com/pages/om-series",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/headphone_amplifier/fiio-q11",
       "model": "FiiO Q11",
       "aliases": [],
@@ -19892,6 +20167,261 @@
       }
     },
     {
+      "id": "research/phono_preamp/art-dj-pre-ii",
+      "model": "ART DJ PRE II",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "art-dj-pre-ii",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeTypes": [
+              "MM"
+            ],
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              100,
+              200
+            ],
+            "maximumGainDb": 45,
+            "gainTrimDb": 10,
+            "maxInputMv": 40,
+            "maxInputCondition": "1 kHz RMS; gain setting not stated",
+            "maxOutputVrms": 1.4,
+            "rumbleFilter": "switchable"
+          },
+          "note": "Published 47 kΩ load; no low-output MC compatibility asserted. Cable capacitance adds to input capacitance; gain-specific overload not established."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.artproaudio.com/phonopreamps/product/230740/djpreii",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/phono_preamp/fluance-pa10",
+      "model": "Fluance PA10",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fluance-pa10",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeTypes": [
+              "MM"
+            ],
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ],
+            "gainDb": [
+              38
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              100
+            ],
+            "rumbleFilter": "switchable 20 Hz",
+            "groundTerminal": true
+          },
+          "note": "Manufacturer's output-voltage fields conflict; do not infer headroom or maximum clean output from them. RIAA tolerance and distortion conditions need further verification."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.fluance.com/pa10-phono-turntable-preamplifier",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/phono_preamp/fosi-box-x5",
+      "model": "Fosi Audio Box X5",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fosi-box-x5",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ],
+            "gainDb": [
+              38,
+              48,
+              56,
+              66
+            ],
+            "inputResistanceOhms": null,
+            "inputCapacitancePf": null,
+            "groundTerminal": true
+          },
+          "note": "Manufacturer supports MM/MC modes but exact cartridge loading and gain-specific overload are not established. MC remains conditional."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/products/box-x5-phono-preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.inputCapacitancePf",
+          "research.inputResistanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/adam-d3v-studio",
       "model": "ADAM Audio D3V",
       "aliases": [],
@@ -21770,6 +22300,550 @@
             "one balanced XLR and one 6.35 mm TRS line-level input"
           ],
           "checkedDate": "2026-11-18"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/turntable/at-lp120xusb",
+      "model": "Audio-Technica AT-LP120XUSB",
+      "aliases": [],
+      "categories": [
+        "turntable"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "turntable",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "at-lp120xusb",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "driveType": "direct",
+            "operation": "manual",
+            "cartridgeType": "MM",
+            "includedCartridge": "AT-VM95E",
+            "builtInPhonoStage": true,
+            "outputModes": [
+              "phono",
+              "line"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono_switchable",
+              "rca_line_switchable"
+            ],
+            "speedsRpm": [
+              33.333,
+              45,
+              78
+            ],
+            "replacementStylus": "AT-VMN95 series",
+            "cartridgeReplaceable": true,
+            "cartridgeMount": "half-inch",
+            "usbAudio": true,
+            "adjustableTrackingForce": true,
+            "adjustableAntiskate": true
+          },
+          "note": "Factory cartridge only; changed or unknown cartridges require separate review. Output mode must be confirmed before connection."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.com.hk/index.php?cid=30&lang=eng&op=productdetails&pid=1373&sid=52",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/turntable/at-lp60x",
+      "model": "Audio-Technica AT-LP60X",
+      "aliases": [],
+      "categories": [
+        "turntable"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "turntable",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "at-lp60x",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "driveType": "belt",
+            "operation": "fully automatic",
+            "cartridgeType": "MM",
+            "includedCartridge": "AT3600L",
+            "builtInPhonoStage": true,
+            "outputModes": [
+              "phono",
+              "line"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono_switchable",
+              "rca_line_switchable"
+            ],
+            "speedsRpm": [
+              33.333,
+              45
+            ],
+            "replacementStylus": "ATN3600L (2019 manual)",
+            "cartridgeReplaceable": false,
+            "phonoOutputMv": 2.5,
+            "lineOutputMv": 150,
+            "outputReference": "1 kHz, 5 cm/s nominal",
+            "builtInGainDb": 36,
+            "wowFlutter": "<0.25% weighted at 3 kHz",
+            "snr": " >50 dB DIN-B"
+          },
+          "note": "Factory cartridge only; changed or unknown cartridges require separate review. Output mode must be confirmed before connection."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/turntable/at-lp70x",
+      "model": "Audio-Technica AT-LP70X",
+      "aliases": [],
+      "categories": [
+        "turntable"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "turntable",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "at-lp70x",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "driveType": "belt",
+            "operation": "fully automatic",
+            "cartridgeType": "MM",
+            "includedCartridge": "AT-VM95C integral",
+            "builtInPhonoStage": true,
+            "outputModes": [
+              "phono",
+              "line"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono_switchable",
+              "rca_line_switchable"
+            ],
+            "speedsRpm": [
+              33.333,
+              45
+            ],
+            "replacementStylus": "AT-VMN95 series",
+            "cartridgeReplaceable": false
+          },
+          "note": "Factory cartridge only; changed or unknown cartridges require separate review. Output mode must be confirmed before connection."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1484",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/turntable/fluance-rt81",
+      "model": "Fluance RT81",
+      "aliases": [],
+      "categories": [
+        "turntable"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "turntable",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fluance-rt81",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "driveType": "belt",
+            "operation": "manual with auto-stop",
+            "cartridgeType": "MM",
+            "includedCartridge": "AT95E",
+            "builtInPhonoStage": true,
+            "outputModes": [
+              "phono",
+              "line"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono_switchable",
+              "rca_line_switchable"
+            ],
+            "speedsRpm": [
+              33.333,
+              45
+            ],
+            "replacementStylus": "ATN95E",
+            "cartridgeReplaceable": true,
+            "cartridgeMount": "half-inch"
+          },
+          "note": "Factory cartridge only; changed or unknown cartridges require separate review. Output mode must be confirmed before connection."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "switchable built-in stage"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.fluance.com/rt81t-high-fidelity-vinyl-turntable-record-player-with-premium-cartridge-diamond-needle",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "factory cartridge and setup"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.fluance.com/turntable-comparison-chart",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/turntable/fluance-rt81-plus",
+      "model": "Fluance RT81+",
+      "aliases": [],
+      "categories": [
+        "turntable"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line_switchable",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "turntable",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fluance-rt81-plus",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "driveType": "belt",
+            "operation": "manual with auto-stop",
+            "cartridgeType": "MM",
+            "includedCartridge": "AT-VM95E",
+            "builtInPhonoStage": true,
+            "outputModes": [
+              "phono",
+              "line"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono_switchable",
+              "rca_line_switchable"
+            ],
+            "replacementStylus": "AT-VMN95 series",
+            "cartridgeReplaceable": true
+          },
+          "note": "Factory cartridge only; changed or unknown cartridges require separate review. Output mode must be confirmed before connection."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "switchable stage"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "model distinctions"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.fluance.com/turntable-comparison-chart",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/turntable/fluance-rt82",
+      "model": "Fluance RT82",
+      "aliases": [],
+      "categories": [
+        "turntable"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "turntable",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fluance-rt82",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "driveType": "belt",
+            "operation": "manual with auto-stop",
+            "cartridgeType": "MM",
+            "includedCartridge": "Ortofon OM 10",
+            "builtInPhonoStage": false,
+            "outputModes": [
+              "phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono"
+            ],
+            "replacementStylus": "Ortofon Stylus 10",
+            "cartridgeReplaceable": true,
+            "speedServo": true
+          },
+          "note": "Factory cartridge only; changed or unknown cartridges require separate review. Output mode must be confirmed before connection."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "servo and factory cartridge"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.fluance.com/rt82-vinyl-turntable-ri71-powered-bookshelf-speakers-plus-preamp-walnut",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "belt drive and auto-stop"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.fluance.com/turntable-comparison-chart",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
         }
       ],
       "pricing": {

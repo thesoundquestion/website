@@ -9,7 +9,7 @@ export const EQUIPMENT_SCHEMA_VERSION = '1.0.0';
 
 const TYPES = new Set([
   'speaker','amp','source','headphone','microphone',
-  'audio_interface','mixer_recorder','computer_sound_card','headphone_amplifier'
+  'audio_interface','mixer_recorder','computer_sound_card','headphone_amplifier','turntable','phono_preamp','cartridge'
 ]);
 const LEGACY_PATH = 'system-check/gear.js';
 const COMPARE_PATH = 'system-check/compare/specs.js';
@@ -23,7 +23,8 @@ const GOALS = Object.freeze({
   audio_interface:['recording','studio_monitoring'],
   mixer_recorder:['recording','live_sound'],
   computer_sound_card:['digital_playback','recording'],
-  headphone_amplifier:['headphone_listening']
+  headphone_amplifier:['headphone_listening'],
+  turntable:['home_listening','vinyl_playback'], phono_preamp:['home_listening','vinyl_playback'], cartridge:['home_listening','vinyl_playback']
 });
 
 const asArray = x => Array.isArray(x) ? x : [];
