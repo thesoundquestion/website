@@ -43,6 +43,7 @@ export function vinylRoute(catalog,{turntableId,cartridge='unknown',mode='unknow
  if(finalDest.kind==='amplifier')chain.push('Compatible passive speakers');
  const notes=['Start with the volume low. Follow manufacturer instructions for grounding and the correct power supplies.','This checks how to connect the equipment. We still need to check the cartridge settings, how clearly the system plays at your volume, speaker compatibility and total cost.'];
  if(p)notes.push('Set the phono preamp to MM (moving magnet). Follow your cartridge’s gain and capacitance recommendations, including the record player cable.');
+ if(p?.loadingNote)notes.push(p.loadingNote);
  if(dest.kind==='preamp')notes.push('Select the correct input on the WiiM Ultra, use RCA Line Out to the downstream LINE input, and confirm the actual output/volume settings. If using its PHONO input select MM for the factory cartridge.');
  if(finalDest.kind==='amplifier')notes.push('Check amplifier and speaker compatibility separately before connecting passive speakers.');
  const unknownLoad=p&&!Number.isFinite(p.inputResistanceOhms);

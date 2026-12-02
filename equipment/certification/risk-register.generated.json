@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 284,
+    "total": 292,
     "baseline": 197,
     "high": 154,
     "medium": 72,
-    "lower": 58,
+    "lower": 66,
     "grandfathered": 195,
-    "certified": 89,
+    "certified": 97,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -3603,6 +3603,34 @@
       "fingerprint": "e71d803633c9db5e"
     },
     {
+      "id": "research/phono_preamp/cambridge-audio-alva-duo",
+      "model": "Cambridge Audio Alva Duo",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "8be3814badc40ad6"
+    },
+    {
+      "id": "research/phono_preamp/cambridge-audio-alva-solo",
+      "model": "Cambridge Audio Alva Solo",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "30ff352edc075fa8"
+    },
+    {
       "id": "research/phono_preamp/fluance-pa10",
       "model": "Fluance PA10",
       "categories": [
@@ -3645,6 +3673,76 @@
       "fingerprint": "9628b54a6a7956d1"
     },
     {
+      "id": "research/phono_preamp/ifi-zen-phono",
+      "model": "iFi ZEN Phono",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "eff022f818e2c900"
+    },
+    {
+      "id": "research/phono_preamp/musical-fidelity-v90-lps",
+      "model": "Musical Fidelity V90-LPS",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "5857a14d69cf1f9b"
+    },
+    {
+      "id": "research/phono_preamp/pro-ject-phono-box-s",
+      "model": "Pro-Ject Phono Box S",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d9b72a44b136f004"
+    },
+    {
+      "id": "research/phono_preamp/pro-ject-phono-box-s2",
+      "model": "Pro-Ject Phono Box S2",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "05ea981847295ca3"
+    },
+    {
+      "id": "research/phono_preamp/schiit-mani-2",
+      "model": "Schiit Mani 2",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "93e95d85e6c7007e"
+    },
+    {
       "id": "research/phono_preamp/schiit-mani-3",
       "model": "Schiit Mani 3",
       "categories": [
@@ -3657,6 +3755,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "03d316c364efd3c0"
+    },
+    {
+      "id": "research/phono_preamp/trigon-advance-iii",
+      "model": "Trigon Advance III",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 2,
+      "fingerprint": "0003ff220324f8f3"
     },
     {
       "id": "research/phono_preamp/u-turn-pluto-2",

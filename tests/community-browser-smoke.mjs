@@ -29,6 +29,13 @@ try{
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
   assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Fluance RT82/);
   await check('vinyl to main Compare');
+  await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&stage=research%2Fphono_preamp%2Fcambridge-audio-alva-solo&destination=research%2Fspeaker%2Fedifier-mr3-studio&input=line&cartridge=factory');
+  await page.locator('#check').click();
+  assert.match(await page.locator('#verdict').innerText(),/Documented signal path/);
+  assert.match(await page.locator('#notes').innerText(),/39 dB/);
+  await page.getByRole('link',{name:'Compare Cambridge Audio Alva Solo with another model'}).click();
+  await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/phono_preamp/cambridge-audio-alva-solo');
+  await check('exact admitted phono stage to Compare');
   await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&destination=research%2Fsource%2Fwiim-ultra&input=phono_mm&cartridge=factory');
   await page.locator('#check').click();assert.match(await page.locator('#verdict').innerText(),/Check these details first/);
   await page.locator('#downstream').selectOption('research/amp/wiim-vibelink-amp');await page.locator('#check').click();

@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 284,
-    "datedEvidence": 246,
+    "records": 292,
+    "datedEvidence": 254,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 276,
+    "withPriorReviewNotes": 284,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 433
+    "sourceReferences": 444
   },
   "records": [
     {
@@ -9931,6 +9931,270 @@
       },
       "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/phono_preamp/schiit-mani-2",
+      "model": "Schiit Mani 2",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.schiit.com/public/upload/PDF/mani%202%20manual%201_2.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Mani 2 manual pp. 4 and 7. RCA cartridge input and preamp output, MM and MC switch loads and approximate capacitances, four gain settings and power sequence."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/phono_preamp/cambridge-audio-alva-solo",
+      "model": "Cambridge Audio Alva Solo",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://b2b.cambridgeaudio.com/usa/en/node/19424/printable/print",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Alva Solo manual, Rear panel and Technical specifications. MM RCA input, RCA line output, 39 dB at 1 kHz, 47 kΩ and 100 pF."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/phono_preamp/cambridge-audio-alva-duo",
+      "model": "Cambridge Audio Alva Duo",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.cambridgeaudio.com/sites/default/files/manuals/alva_duo_a4_en.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Alva Duo manual pp. 6 and 11. Separate RCA MM and MC inputs, RCA line output, gain at 1 kHz, 47 kΩ MM versus 100 Ω MC, 100 pF input."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/phono_preamp/musical-fidelity-v90-lps",
+      "model": "Musical Fidelity V90-LPS",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.musicalfidelity.com/v90-lps",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "V90-LPS specifications, Performance and Inputs/Outputs. Switchable RCA MM/MC inputs and stereo RCA output, 47 kΩ and 100 pF for MM, 100 Ω for MC."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/phono_preamp/pro-ject-phono-box-s",
+      "model": "Pro-Ject Phono Box S",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.project-audio.com/wp-content/uploads/2018/04/Manual_Phono-Box-S.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original Phono Box S manual, revision 2013.1.15, pp. 2 and 5. MM and MC settings, switch precautions, 47 kΩ capacitance options, four gain settings, RCA phono input and RCA line output."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/phono_preamp/pro-ject-phono-box-s2",
+      "model": "Pro-Ject Phono Box S2",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.project-audio.com/en/product/phono-box-s2/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "S2 technical data. Input load choices 10, 100, 1000 or 47000 Ω, capacitance and gain switches, RCA input and output."
+            ]
+          },
+          {
+            "url": "https://www.project-audio.com/wp-content/uploads/2018/04/Manual_Phono-Box-S2.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "S2 manual p. 5 identifies line output and the conditions for input capacitance settings."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/phono_preamp/trigon-advance-iii",
+      "model": "Trigon Advance III",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.trigon-audio.de/advance3-technischedaten/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "ADVANCE III technical data. RCA input and output, adjustable gain, 47 kΩ option. Base capacitance listed as 60–100 pF."
+            ]
+          },
+          {
+            "url": "https://www.trigon-audio.de/wp-content/uploads/2024/10/ADVANCE-III-Manual-Rev.2.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Rev. 2 manual, socket descriptions and MM/MC settings pp. 5–9. Cartridge input, AUX/CD line output, MM 47 kΩ. Different starting capacitance from product specifications."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/phono_preamp/ifi-zen-phono",
+      "model": "iFi ZEN Phono",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://downloads.ifi-audio.com/wp-content/uploads/2021/04/HIFICRITIC_ZENPhono_Mar21_Best-Buy.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "HIFICRITIC March 2021 p. 2, rear panel and specifications of original ZEN Phono. RCA cartridge input, stereo RCA and balanced 4.4 mm line outputs."
+            ]
+          },
+          {
+            "url": "https://downloads.ifi-audio.com/wp-content/uploads/2024/04/ZEN_Phono_Tech_Lowdown_1.0.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original ZEN Phono column in comparison table p. 10, not the Phono 3 column. Four gain modes and corresponding loads, MM 110 pF."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
     }
   ]
 }

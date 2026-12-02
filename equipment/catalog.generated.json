@@ -15,7 +15,7 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 284,
+    "totalModels": 292,
     "byCategory": {
       "amp": 56,
       "headphone": 34,
@@ -27,11 +27,11 @@
       "cartridge": 12,
       "microphone": 17,
       "mixer_recorder": 8,
-      "phono_preamp": 6,
+      "phono_preamp": 14,
       "subwoofer": 5,
       "turntable": 9
     },
-    "researchProfiles": 138,
+    "researchProfiles": 146,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -23086,6 +23086,177 @@
       }
     },
     {
+      "id": "research/phono_preamp/cambridge-audio-alva-duo",
+      "model": "Cambridge Audio Alva Duo",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "cambridge-audio-alva-duo",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "gainDb": [
+              39,
+              60
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              100
+            ],
+            "mcResistanceOptionsOhms": [
+              100
+            ],
+            "loadingNote": "Use the input marked for your cartridge. At 1 kHz the MM input has 39 dB gain and the MC input has 60 dB.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuals.cambridgeaudio.com/sites/default/files/manuals/alva_duo_a4_en.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Alva Duo manual pp. 6 and 11. Separate RCA MM and MC inputs, RCA line output, gain at 1 kHz, 47 kΩ MM versus 100 Ω MC, 100 pF input."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/phono_preamp/cambridge-audio-alva-solo",
+      "model": "Cambridge Audio Alva Solo",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "cambridge-audio-alva-solo",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM"
+            ],
+            "gainDb": [
+              39
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              100
+            ],
+            "loadingNote": "The Solo accepts moving-magnet cartridges. Its 39 dB gain is specified at 1 kHz.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/node/19424/printable/print",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Alva Solo manual, Rear panel and Technical specifications. MM RCA input, RCA line output, 39 dB at 1 kHz, 47 kΩ and 100 pF."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/phono_preamp/fluance-pa10",
       "model": "Fluance PA10",
       "aliases": [],
@@ -23346,6 +23517,486 @@
       }
     },
     {
+      "id": "research/phono_preamp/ifi-zen-phono",
+      "model": "iFi ZEN Phono",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "balanced_4.4mm_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "ifi-zen-phono",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "gainDb": [
+              36,
+              48,
+              60,
+              72
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              110
+            ],
+            "physicalOutputTypes": [
+              "rca_line",
+              "balanced_4.4mm_line"
+            ],
+            "mcResistanceOptionsOhms": [
+              47000,
+              1000,
+              110
+            ],
+            "loadingNote": "On the original ZEN Phono the gain setting chooses the load. MM and high-output MC use 47 kΩ. Low-output MC uses 1 kΩ and very-low-output MC uses 110 Ω. The 4.4 mm socket is a line output.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://downloads.ifi-audio.com/wp-content/uploads/2021/04/HIFICRITIC_ZENPhono_Mar21_Best-Buy.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "HIFICRITIC March 2021 p. 2, rear panel and specifications of original ZEN Phono. RCA cartridge input, stereo RCA and balanced 4.4 mm line outputs."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://downloads.ifi-audio.com/wp-content/uploads/2024/04/ZEN_Phono_Tech_Lowdown_1.0.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original ZEN Phono column in comparison table p. 10, not the Phono 3 column. Four gain modes and corresponding loads, MM 110 pF."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/phono_preamp/musical-fidelity-v90-lps",
+      "model": "Musical Fidelity V90-LPS",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "musical-fidelity-v90-lps",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "gainDb": null,
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              100
+            ],
+            "mcResistanceOptionsOhms": [
+              100
+            ],
+            "loadingNote": "Use the matching input. The MM input is 47 kΩ and 100 pF. The MC input is 100 Ω.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.musicalfidelity.com/v90-lps",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "V90-LPS specifications, Performance and Inputs/Outputs. Switchable RCA MM/MC inputs and stereo RCA output, 47 kΩ and 100 pF for MM, 100 Ω for MC."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.gainDb"
+        ]
+      }
+    },
+    {
+      "id": "research/phono_preamp/pro-ject-phono-box-s",
+      "model": "Pro-Ject Phono Box S",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "pro-ject-phono-box-s",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "gainDb": [
+              40,
+              43,
+              60,
+              63
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              100,
+              200,
+              320,
+              420
+            ],
+            "loadingNote": "Disconnect the supply and amplifier before changing the underside switches. Set both channels alike. The capacitance settings apply with the 47 kΩ load.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.project-audio.com/wp-content/uploads/2018/04/Manual_Phono-Box-S.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original Phono Box S manual, revision 2013.1.15, pp. 2 and 5. MM and MC settings, switch precautions, 47 kΩ capacitance options, four gain settings, RCA phono input and RCA line output."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/phono_preamp/pro-ject-phono-box-s2",
+      "model": "Pro-Ject Phono Box S2",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "pro-ject-phono-box-s2",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "gainDb": [
+              40,
+              43,
+              60,
+              63
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              100,
+              200,
+              320,
+              420
+            ],
+            "mcResistanceOptionsOhms": [
+              10,
+              100,
+              1000
+            ],
+            "loadingNote": "Match the switches to the installed cartridge. Capacitance settings apply with the 47 kΩ load.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.project-audio.com/en/product/phono-box-s2/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "S2 technical data. Input load choices 10, 100, 1000 or 47000 Ω, capacitance and gain switches, RCA input and output."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://www.project-audio.com/wp-content/uploads/2018/04/Manual_Phono-Box-S2.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "S2 manual p. 5 identifies line output and the conditions for input capacitance settings."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/phono_preamp/schiit-mani-2",
+      "model": "Schiit Mani 2",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "schiit-mani-2",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "gainDb": [
+              33,
+              42,
+              48,
+              60
+            ],
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": [
+              47,
+              100,
+              150,
+              200
+            ],
+            "mcResistanceOptionsOhms": [
+              47,
+              200
+            ],
+            "loadingNote": "With the load switches off, MM uses 47 kΩ and 47 pF. The additional capacitance settings are approximate. With both MC resistance switches on the load is about 38 Ω. Turn the system off before changing switches. Turn the Mani 2 on before the amplifier.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.schiit.com/public/upload/PDF/mani%202%20manual%201_2.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Mani 2 manual pp. 4 and 7. RCA cartridge input and preamp output, MM and MC switch loads and approximate capacitances, four gain settings and power sequence."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/phono_preamp/schiit-mani-3",
       "model": "Schiit Mani 3",
       "aliases": [],
@@ -23450,6 +24101,97 @@
       "review": {
         "status": "source_specific_not_independently_measured",
         "unknowns": []
+      }
+    },
+    {
+      "id": "research/phono_preamp/trigon-advance-iii",
+      "model": "Trigon Advance III",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "trigon-advance-iii",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "vinyl_signal_route",
+            "cartridgeTypes": [
+              "MM",
+              "MC"
+            ],
+            "gainDb": null,
+            "inputResistanceOhms": 47000,
+            "inputCapacitancePf": null,
+            "loadingNote": "The manual and the specifications give different figures for the starting capacitance. Check the revision and switch chart for your unit.",
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ]
+          },
+          "note": "Use the input for the cartridge fitted to your turntable. Connect the output to LINE or AUX on your amplifier or powered speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.trigon-audio.de/advance3-technischedaten/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "ADVANCE III technical data. RCA input and output, adjustable gain, 47 kΩ option. Base capacitance listed as 60–100 pF."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://www.trigon-audio.de/wp-content/uploads/2024/10/ADVANCE-III-Manual-Rev.2.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Rev. 2 manual, socket descriptions and MM/MC settings pp. 5–9. Cartridge input, AUX/CD line output, MM 47 kΩ. Different starting capacitance from product specifications."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.gainDb",
+          "research.inputCapacitancePf"
+        ]
       }
     },
     {

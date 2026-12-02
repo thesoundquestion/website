@@ -1791,6 +1791,162 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Only documented comparison fields are evaluated; automatic compatibility, headroom, purchasing, and regional pricing remain withheld."
+    },
+    "research/phono_preamp/schiit-mani-2": {
+      "fingerprint": "93e95d85e6c7007e",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.schiit.com/public/upload/PDF/mani%202%20manual%201_2.pdf",
+          "fields": "Mani 2 manual pp. 4 and 7. RCA cartridge input and preamp output, MM and MC switch loads and approximate capacitances, four gain settings and power sequence."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/phono_preamp/cambridge-audio-alva-solo": {
+      "fingerprint": "30ff352edc075fa8",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/node/19424/printable/print",
+          "fields": "Alva Solo manual, Rear panel and Technical specifications. MM RCA input, RCA line output, 39 dB at 1 kHz, 47 kΩ and 100 pF."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/phono_preamp/cambridge-audio-alva-duo": {
+      "fingerprint": "8be3814badc40ad6",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manuals.cambridgeaudio.com/sites/default/files/manuals/alva_duo_a4_en.pdf",
+          "fields": "Alva Duo manual pp. 6 and 11. Separate RCA MM and MC inputs, RCA line output, gain at 1 kHz, 47 kΩ MM versus 100 Ω MC, 100 pF input."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/phono_preamp/musical-fidelity-v90-lps": {
+      "fingerprint": "5857a14d69cf1f9b",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.musicalfidelity.com/v90-lps",
+          "fields": "V90-LPS specifications, Performance and Inputs/Outputs. Switchable RCA MM/MC inputs and stereo RCA output, 47 kΩ and 100 pF for MM, 100 Ω for MC."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/phono_preamp/pro-ject-phono-box-s": {
+      "fingerprint": "d9b72a44b136f004",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.project-audio.com/wp-content/uploads/2018/04/Manual_Phono-Box-S.pdf",
+          "fields": "Original Phono Box S manual, revision 2013.1.15, pp. 2 and 5. MM and MC settings, switch precautions, 47 kΩ capacitance options, four gain settings, RCA phono input and RCA line output."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/phono_preamp/pro-ject-phono-box-s2": {
+      "fingerprint": "05ea981847295ca3",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.project-audio.com/en/product/phono-box-s2/",
+          "fields": "S2 technical data. Input load choices 10, 100, 1000 or 47000 Ω, capacitance and gain switches, RCA input and output."
+        },
+        {
+          "url": "https://www.project-audio.com/wp-content/uploads/2018/04/Manual_Phono-Box-S2.pdf",
+          "fields": "S2 manual p. 5 identifies line output and the conditions for input capacitance settings."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/phono_preamp/trigon-advance-iii": {
+      "fingerprint": "0003ff220324f8f3",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.trigon-audio.de/advance3-technischedaten/",
+          "fields": "ADVANCE III technical data. RCA input and output, adjustable gain, 47 kΩ option. Base capacitance listed as 60–100 pF."
+        },
+        {
+          "url": "https://www.trigon-audio.de/wp-content/uploads/2024/10/ADVANCE-III-Manual-Rev.2.pdf",
+          "fields": "Rev. 2 manual, socket descriptions and MM/MC settings pp. 5–9. Cartridge input, AUX/CD line output, MM 47 kΩ. Different starting capacitance from product specifications."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/phono_preamp/ifi-zen-phono": {
+      "fingerprint": "eff022f818e2c900",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://downloads.ifi-audio.com/wp-content/uploads/2024/04/ZEN_Phono_Tech_Lowdown_1.0.pdf",
+          "fields": "Original ZEN Phono column in comparison table p. 10, not the Phono 3 column. Four gain modes and corresponding loads, MM 110 pF."
+        },
+        {
+          "url": "https://downloads.ifi-audio.com/wp-content/uploads/2021/04/HIFICRITIC_ZENPhono_Mar21_Best-Buy.pdf",
+          "fields": "HIFICRITIC March 2021 p. 2, rear panel and specifications of original ZEN Phono. RCA cartridge input, stereo RCA and balanced 4.4 mm line outputs."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
     }
   },
   "approvedRemovals": {}
