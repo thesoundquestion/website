@@ -2,6 +2,12 @@
 const spec=(r,c)=>r?.profiles?.find(p=>p.category===c)?.specifications;
 const lookup=(catalog,id,c)=>catalog?.records?.find(r=>r.id===id&&r.categories.includes(c));
 export const VINYL_DESTINATIONS=Object.freeze([
+ ...[
+   ['edifier-r1700bts','Edifier R1700BTs','https://ca.edifier.com/products/r1700bts'],
+   ['edifier-r1280dbs','Edifier R1280DBs','https://ca.edifier.com/products/r1280dbs'],
+   ['edifier-r1280ts','Edifier R1280Ts','https://ca.edifier.com/products/r1280ts'],
+   ['kanto-ora4','Kanto ORA4','https://kantoaudio.com/powered-speakers/ora4/']
+ ].map(([id,model,source])=>({id:'research/speaker/'+id,model,kind:'powered',inputs:['line'],volume:true,source})),
  {id:'research/speaker/edifier-mr3-studio',model:'Edifier MR3',kind:'powered',inputs:['line'],volume:true,source:'https://edifier-online.ca/products/edifier-mr3-powered-studio-monitor-speakers'},
  {id:'legacy/amp/yamaha-r-s700',model:'Yamaha R-S700',kind:'amplifier',inputs:['line','phono_mm'],volume:true,source:'https://usa.yamaha.com/products/audio_visual/hifi_components/r-s700/specs.html',phonoSource:'https://ca.yamaha.com/files/download/other_assets/1/330561/R-S700_S500_om_CA-3.pdf'},
  {id:'research/amp/wiim-amp-pro',model:'WiiM Amp Pro',kind:'amplifier',inputs:['line'],volume:true,source:'https://faq.wiimhome.com/en/support/solutions/articles/72000616447-how-to-use-audio-input-ports-of-the-wiim-amp-or-wiim-amp-pro'},
@@ -17,7 +23,10 @@ export function vinylRoute(catalog,{turntableId,cartridge='unknown',mode='unknow
  const stage=stageId==='none'?null:lookup(catalog,stageId,'phono_preamp'),p=spec(stage,'phono_preamp');
  const result=(status,message,chain=[],notes=[])=>({status,message,chain,notes});
  if(!t)return result('conditional','Choose your exact turntable. Its output type is not known yet.');
- if(!Array.isArray(t.outputModes)||!t.outputModes.length||t.calculationScope==='comparison_only')return result('conditional','Check your record player’s actual output and installed cartridge before connecting.');
+ // RT85W factory 2M Blue and its raw RCA output have a separate route review.
+ const reviewedRT85=deck.id==='research/turntable/fluance-rt85' && t.includedCartridge==='Ortofon 2M Blue' &&
+   t.cartridgeType==='MM' && t.builtInPhonoStage===false && t.physicalOutputTypes?.includes('rca_phono');
+ if(!Array.isArray(t.outputModes)||!t.outputModes.length||(t.calculationScope==='comparison_only'&&!reviewedRT85))return result('conditional','Check your record player’s actual output and installed cartridge before connecting.');
  if(!t.outputModes.includes(mode))return result(mode==='unknown'?'conditional':'blocked',mode==='unknown'?'Check whether the turntable is set to PHONO or LINE.':'This turntable does not have the selected output mode.');
  if(stageId!=='none'&&!p)return result('conditional','We do not have enough information about this separate phono preamp to confirm the connection.');
  if(mode==='line'&&(p||input==='phono_mm'))return result('blocked','Do not send LINE output into a PHONO input. That would process the record player’s sound twice and may cause serious distortion.');

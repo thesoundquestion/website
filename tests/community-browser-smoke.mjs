@@ -47,6 +47,15 @@ try{
   assert.match(await page.locator('#sub-verdict').innerText(),/Connection confirmed/);
   assert.match(await page.locator('#sub-mains').innerText(),/full-range/);
   await check('exact subwoofer route');
+  await page.locator('#sub-source').selectOption('Kanto ORA4');
+  await page.locator('#sub-form button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#sub-mains')?.innerText.includes('80 Hz'));
+  await check('ORA4 crossover');
+  await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt85&mode=phono&stage=research%2Fphono_preamp%2Fcambridge-audio-alva-duo&destination=research%2Fspeaker%2Fkanto-ora4&input=line&cartridge=factory');
+  await page.locator('#check').click();
+  assert.match(await page.locator('#verdict').innerText(),/Documented signal path/);
+  assert.match(await page.locator('#chain').innerText(),/Fluance RT85.*Alva Duo.*ORA4/);
+  await check('owned RT85 through Alva Duo to ORA4');
   await visit('/system-builder/');
   await page.waitForFunction(()=>Array.from(document.querySelector('#sb-source').options).some(o=>o.value==='WiiM Ultra'),null,{timeout:20000});
   await page.locator('#sb-build-intent').selectOption('subwoofer');

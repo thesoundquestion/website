@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { setImmediate } from 'node:timers/promises';
 import { test } from 'node:test';
 
 import { handleTutorRequest } from '../../deployment/lesson-tutor/handler.js';
@@ -256,12 +255,17 @@ test('clarifications share the daily cap but cannot consume more than twenty slo
   assert.equal(calls.length, LIMITS.followUpsPerDay * 2 + 1);
 });
 
-test('concurrent requests reserve capacity before calling the provider', async t => {
+test('concurrent requests reserve capacity before calling the provider', { timeout: 5000 }, async t => {
   const pending = [];
-  const { ask, calls } = harness(t, () => new Promise(resolve => pending.push(resolve)));
+  const entered = Promise.withResolvers();
+  const { ask, calls } = harness(t, () => new Promise(resolve => {
+    pending.push(resolve);
+    if (pending.length === 2) entered.resolve();
+  }));
   const first = ask({ ip: '198.51.100.1' });
   const second = ask({ ip: '198.51.100.2' });
-  for (let tick = 0; tick < 100 && pending.length < 2; tick += 1) await setImmediate();
+  // Both requests must reach the provider while their reservations are still held.
+  await Promise.race([entered.promise, first, second]);
   assert.equal(pending.length, 2);
   assert.equal((await ask({ ip: '198.51.100.3', now: AT + 6_000 })).status, 429);
   assert.equal((await ask({

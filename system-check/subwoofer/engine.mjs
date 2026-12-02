@@ -14,6 +14,10 @@ export const SUB_OUTPUT_MODELS=Object.freeze({
   name:'Edifier R1280DBs',output:'line',connector:'3.5mm',bass:'attenuated_unknown',
   source:'https://usa-oss.edifier.com/Uploads/images/2021/07/15/2021071511185516263191358605.pdf'
  },
+ 'Kanto ORA4':{
+  name:'Kanto ORA4',output:'line',connector:'rca',bass:'fixed_hpf_80',
+  source:'https://kantoaudio.com/powered-speakers/ora4/'
+ },
  'Kanto ORA':{
   name:'Kanto ORA',output:'line',connector:'rca',bass:'fixed_hpf_100',
   source:'https://kantoaudio.com/en-us/products/ora'
@@ -103,6 +107,9 @@ export function evaluateSubwooferConnection({
  let highPassVerified=false;
  if(source.bass==='fixed_hpf_100'){
    mains='The original ORA automatically reduces bass below about 100 Hz sent to its main speakers when you use Sub Out.';
+   highPassVerified=true;
+ }else if(source.bass==='fixed_hpf_80'){
+   mains='The ORA4 automatically sends bass below 80 Hz to the subwoofer and reduces it at the main speakers.';
    highPassVerified=true;
  }else if(source.bass==='attenuated_unknown'){
    mains='Edifier documents reduced main-speaker bass with Sub Out but does not provide a crossover frequency.';
