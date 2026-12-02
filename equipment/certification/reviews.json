@@ -429,6 +429,304 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison behavior. Manual pp.5–6: optical/coax and RCA output ratings differ, full-band 1% THD both channels. Line input is not phono; no dedicated sub output. No automatic pairing. Unknown continuous output, real loads, headroom and system pricing remain explicit; no automatic recommendation or deployment approval."
+    },
+    "research/speaker/adam-d3v-studio": {
+      "fingerprint": "9b9d2df06e045204",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.adam-audio.com/en/desktop/d3v/",
+          "fields": "97 dB peak and 94 dB RMS per speaker, 1 m, full-space sine bursts averaged 100 Hz–6 kHz at 3% THD; not clean continuous broadband."
+        },
+        {
+          "url": "https://www.erinsaudiocorner.com/loudspeakers/adam_d3v/",
+          "fields": "Independent Klippel frequency response, directivity and distortion/compression measurements"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/edifier-mr3-studio": {
+      "fingerprint": "6bb21c18761bd134",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.edifier.com/products/mr3",
+          "fields": "36 W total RMS, 92.5 dB peak at 1 m; no comparable distortion-limited broadband maximum."
+        },
+        {
+          "url": "https://www.edifier.com/ca/p/studio-monitors/mr3",
+          "fields": "18 W RMS per channel, 92.5 dB peak at 1m; 52Hz–40kHz with tolerance not supplied; TRS/RCA/AUX/Bluetooth. No cabinet count, test stimulus or distortion threshold stated."
+        },
+        {
+          "url": "https://www.edifier.com/p/studio-monitors/mr3",
+          "fields": "18 W + 18 W RMS system output; 52 Hz–40 kHz no tolerance; 92.5 dB peak at 1 m; test details incomplete; balanced TRS, RCA, 3.5 mm AUX, Bluetooth 5.4 SBC, headphone out; 3.5 inch woofer and 1 inch silk dome; TRS 1228±100 mV; RCA/AUX 775±50 mV input sensitivity; room, desktop and low-cut controls"
+        },
+        {
+          "url": "https://www.erinsaudiocorner.com/loudspeakers/edifier_mr3/",
+          "fields": "Independent Klippel NFS CTA-2034 response/directivity, distortion and compression; tweeter reference, 0.20 Vrms with tone options off; review finds strong nearfield performance"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/edifier-mr4-studio": {
+      "fingerprint": "dc1030e9bf3d4233",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.edifier.com/products/mr4",
+          "fields": "42 W total RMS; frequency range and line inputs; no documented maximum SPL admitted."
+        },
+        {
+          "url": "https://www.erinsaudiocorner.com/loudspeakers/edifier_mr4/",
+          "fields": "Independent Klippel NFS frequency response, directivity and distortion measurements"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/edifier-mr45-studio": {
+      "fingerprint": "20d4d2cebc244b3d",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/global/p/studio-monitors/mr4-5",
+          "fields": "80 W RMS total; up to 98 dB at 1 m; no clean continuous acoustic output established."
+        },
+        {
+          "url": "https://ca.edifier.com/products/mr4-5",
+          "fields": "Manufacturer MR4.5 product family: 80 W total; 98 dB peak at 1m; missing test conditions prohibit numerical clean headroom."
+        },
+        {
+          "url": "https://www.ecoustics.com/reviews/edifier-mr4-5/",
+          "fields": "Independent subjective desktop review; observed in-room response differs from marketing flatness claim"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/edifier-mr5-studio": {
+      "fingerprint": "554023ff5521da42",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.edifier.com/products/mr5",
+          "fields": "110 W RMS total; up to 101 dB SPL; no comparable clean continuous acoustic output established."
+        },
+        {
+          "url": "https://www.erinsaudiocorner.com/loudspeakers/edifier_mr5/",
+          "fields": "Independent Klippel response, directivity and output-dependent distortion/compression measurements"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/kali-lp-unf-studio": {
+      "fingerprint": "1798bd5ba92f8636",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.kaliaudio.com/lp-unf/",
+          "fields": "54 Hz–21 kHz ±3 dB; published maximum 103 dB; separate 0.8 m listening specification is not a maximum measurement."
+        },
+        {
+          "url": "https://www.erinsaudiocorner.com/loudspeakers/kali_lp_unf/",
+          "fields": "Independent Klippel frequency response and directivity; distortion at 86/96 dB at 1 m, compression sweeps and multitone tests"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/q-acoustics-3020c": {
+      "fingerprint": "b1c966b623d92609",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.qacoustics.co.uk/products/q-acoustics-3020c",
+          "fields": "Exact 3020c minimum 3.7 Ω, 87 dB at 2.83 Vrms/1 m/1 kHz; 25–90 W recommended amplifier range."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer load and sensitivity comparison only; minimum impedance is not nominal impedance, amplifier recommendation not a damage limit; actual pair requires separate load verification. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/wharfedale-diamond-12-1i": {
+      "fingerprint": "e041d39440e46f36",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.wharfedale.co.uk/products/diamond-12-1i",
+          "fields": "Exact i revision 88 dB at 2.83 V/1 m; 4 Ω minimum, 8 Ω compatible wording; 20–100 W recommendation."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer load and sensitivity comparison only; minimum impedance is not nominal impedance, amplifier recommendation not a damage limit; actual pair requires separate load verification. Unknowns remain explicit; not deployment approval."
+    },
+    "research/speaker/wharfedale-diamond-12-2i": {
+      "fingerprint": "c197fb6390b973e2",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.wharfedale.co.uk/products/diamond-12-2i",
+          "fields": "Exact i revision 88 dB at 2.83 V/1 m; 4 Ω minimum, 8 Ω compatible wording; 20–120 W recommendation."
+        },
+        {
+          "url": "https://www.wharfedale.co.uk/collections/bookshelf-speakers/products/diamond-12-2i",
+          "fields": "Exact 12.2i: 88dB at 2.83V/1m, 8Ω compatible wording, 4Ω minimum, 20–120W amplifier recommendation."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer load and sensitivity comparison only; minimum impedance is not nominal impedance, amplifier recommendation not a damage limit; actual pair requires separate load verification. Unknowns remain explicit; not deployment approval."
+    },
+    "research/headphone/fiio-jt7": {
+      "fingerprint": "93a3ccc1abe86129",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.fiio.com/newsinfo/1109143.html",
+          "fields": "18 Ω, 92 dB/mW at 1 kHz and 109 dB/Vrms at 1 kHz; not a universal phone-drive approval."
+        },
+        {
+          "url": "https://www.fiio.com/jt7",
+          "fields": "Exact-model source: product identity and transducer"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer impedance and sensitivity basis comparison only; actual source voltage/current/load and safe listening level require separate evaluation. Unknowns remain explicit; not deployment approval."
+    },
+    "research/headphone/sennheiser-hd-599": {
+      "fingerprint": "bf228950e165acf9",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273810522141-HD-599-SE-Specifications",
+          "fields": "HD 599 SKU 506831, SE 508697; shared published 50 Ω, 106 dB SPL at 1 kHz/1 Vrms; detachable 6.3 mm and 3.5 mm cables."
+        },
+        {
+          "url": "https://global.sennheiser-hearing.com/products/hd-599",
+          "fields": "Exact standard HD599: 50Ω, 106dB SPL at 1kHz/1Vrms. Manufacturer shared HD599/SE support table confirms these values but distinct SKUs."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Manufacturer impedance and sensitivity basis comparison only; actual source voltage/current/load and safe listening level require separate evaluation. Unknowns remain explicit; not deployment approval."
+    },
+    "research/turntable/at-lp60x": {
+      "fingerprint": "369870d5732ef73b",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/eu/AT-LP60X_UM_162501370_V2_EN_web_190502.pdf",
+          "fields": "2019 manual printed p.3 item 8 explicitly identifies AT3600L cartridge, item 15 PHONO/LINE switch. Factory original cartridge only."
+        },
+        {
+          "url": "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf",
+          "fields": "2019 manual pp. 10–11: automatic belt drive 33⅓/45; VM cartridge; PHONO 2.5 mV and LINE 150 mV nominal at 1 kHz, 5 cm/s; 36 dB RIAA; <0.25% WTD at 3 kHz; >50 dB DIN-B; ATN3600L replacement. Exact installed cartridge body not independently confirmed."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Original documented factory MM cartridge and switchable phono/line routing only; confirm fitted cartridge and stylus before replacement. Unknowns remain explicit; not deployment approval."
+    },
+    "research/turntable/fluance-rt81": {
+      "fingerprint": "9a4307ec865e4ea6",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.fluance.com/rt81t-high-fidelity-vinyl-turntable-record-player-with-premium-cartridge-diamond-needle",
+          "fields": "Exact RT81 product specification and package contents: AT95E, ATN95E, switchable PHONO/LINE; VM95 references concern upgrade/RT81+ rather than the original package."
+        },
+        {
+          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+          "fields": "Manufacturer comparison: original RT81 with AT95E, switchable built-in preamp; not RT81+ or RT82. Product and comparison chart confirm belt drive and auto-stop."
+        },
+        {
+          "url": "https://www.fluance.com/turntable-comparison-chart",
+          "fields": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, speedsRpm, replacementStylus, cartridgeReplaceable, cartridgeMount"
+        },
+        {
+          "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
+          "fields": "Exact-model source: switchable built-in stage"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Original documented factory MM cartridge and switchable phono/line routing only; confirm fitted cartridge and stylus before replacement. Unknowns remain explicit; not deployment approval."
     }
   },
   "approvedRemovals": {}

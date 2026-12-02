@@ -74,3 +74,30 @@ test('headphone manufacturer voltage and milliwatt sensitivity references stay d
  assert.equal(s.nominalImpedanceOhms,50);assert.equal(s.sensitivityDb,106);assert.equal(s.sensitivityBasis,'dB_SPL_per_V');
  assert.equal(h.nominalImpedanceOhms,null);assert.equal(h.sensitivityBasis,null);assert.deepEqual(h.manufacturerImpedanceConflictOhms,[25,32]);
 });
+
+test('Yamaha R-S700 preserves full-band continuous vs IHF burst ratings',()=>{
+ const p=by('Yamaha R-S700').profiles.find(p=>p.category==='amp');
+ assert.deepEqual(p.ratings.filter(r=>r[2]==='continuous').map(r=>r.slice(0,2)),[[100,8],[120,6]]);
+ assert.ok(p.ratings.some(r=>r[0]===290&&r[1]===2&&r[2]==='burst'));
+ assert.match(p.note,/not an approved speaker load|continuous 2 Ω support/);
+});
+test('PSB Image B5 impedance and sensitivity retain documented bases',()=>{
+ const p=by('PSB Image B5').profiles.find(p=>p.category==='speaker');
+ assert.equal(p.values.load,8);assert.equal(p.values.minimum,4);assert.equal(p.values.sensitivity,87);
+ assert.equal(p.values.basis,'voltage');assert.equal(p.values.speakerRecommendedAmpMax,150);
+ assert.match(p.values.speakerPowerNote,/Neither is a verified continuous speaker damage threshold/);
+});
+test('WiiM Ultra source is not Amp Ultra and voltage output is not speaker power',()=>{
+ const a=by('WiiM Amp Ultra').profiles.find(p=>p.category==='amp').specifications;
+ const s=by('WiiM Ultra').profiles.find(p=>p.category==='source').specifications;
+ assert.deepEqual(a.publishedPowerRatings.map(p=>[p.wattsPerChannel,p.loadOhms]),[[100,8],[200,4]]);
+ assert.ok(a.physicalOutputTypes.includes('speaker_terminals'));
+ assert.ok(!s.physicalOutputTypes.includes('speaker_terminals'));
+ assert.equal(s.lineOutputVoltageVrms,2.1);assert.equal(s.lineOutputImpedanceOhms,null);
+ assert.deepEqual(s.phonoGainDb,{MM:41,MC:59});
+});
+test('V3 Mono remains single-channel and advertised maximum is not continuous',()=>{
+ const s=by('Fosi Audio V3 Mono').profiles.find(p=>p.category==='amp').specifications;
+ assert.equal(s.amplifierChannels,1);assert.match(s.powerSupply,/32–48 V/);
+ assert.ok(s.publishedPowerRatings.every(p=>p.channelsDriven===1&&p.testConditions.includes('Advertised maximum')));
+});

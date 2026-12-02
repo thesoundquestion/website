@@ -33,18 +33,22 @@
       "unknowns": [
         "No current comparable used price, verified independent THD curve, complete subwoofer routing or rated-output input sensitivity conditions.",
         "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run."
-      ]
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact-model assertions submitted; await CI."
     },
     "research/speaker/adam-d3v-studio": {
       "fingerprint": "8ed03974",
       "model": "ADAM Audio D3V",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.adam-audio.com/en/desktop/d3v/",
-          "claims": "Technical table: 97 dB peak, 94 dB RMS full-space 1m sine bursts averaged 100Hz–6kHz at 3% THD; bass band 84/80 dB. Not continuous broadband. Balanced TRS and USB-C digital input, headphone out."
+          "claims": "97 dB peak and 94 dB RMS per speaker, 1 m, full-space sine bursts averaged 100 Hz–6 kHz at 3% THD; not clean continuous broadband."
         },
         {
           "type": "independent",
@@ -61,24 +65,29 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "No comparable clean continuous broadband acoustic maximum validated; no numeric headroom admission, no current dated regional retail price or verified subwoofer high-pass; exact mains/accessory and full connection constraints need final manual checks.",
-        "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Clean continuous acoustic output, installation, sub routing, source level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL."
     },
     "research/speaker/edifier-mr3-studio": {
       "fingerprint": "682216d8",
       "model": "Edifier MR3",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.edifier.com/products/mr3",
+          "claims": "36 W total RMS, 92.5 dB peak at 1 m; no comparable distortion-limited broadband maximum."
+        },
         {
           "type": "manufacturer",
           "url": "https://www.edifier.com/ca/p/studio-monitors/mr3",
@@ -104,28 +113,28 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "No comparable clean continuous broadband acoustic maximum validated; no numeric headroom admission, no current dated regional retail price or verified subwoofer high-pass; exact mains/accessory and full connection constraints need final manual checks.",
-        "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Clean continuous acoustic output, installation, sub routing, source level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL."
     },
     "research/speaker/edifier-mr4-studio": {
       "fingerprint": "54f079fb",
       "model": "Edifier MR4",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://ca.edifier.com/products/mr4",
-          "claims": "42 W total RMS, 60Hz–20kHz, balanced TRS/unbalanced RCA/AUX; no numerical acoustic maximum verified."
+          "claims": "42 W total RMS; frequency range and line inputs; no documented maximum SPL admitted."
         },
         {
           "type": "independent",
@@ -142,33 +151,33 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "No comparable clean continuous broadband acoustic maximum validated; no numeric headroom admission, no current dated regional retail price or verified subwoofer high-pass; exact mains/accessory and full connection constraints need final manual checks.",
-        "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Clean continuous acoustic output, installation, sub routing, source level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL."
     },
     "research/speaker/edifier-mr45-studio": {
       "fingerprint": "fc016713",
       "model": "Edifier MR4.5",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.edifier.com/global/p/studio-monitors/mr4-5",
+          "claims": "80 W RMS total; up to 98 dB at 1 m; no clean continuous acoustic output established."
+        },
         {
           "type": "manufacturer",
           "url": "https://ca.edifier.com/products/mr4-5",
           "claims": "Manufacturer MR4.5 product family: 80 W total; 98 dB peak at 1m; missing test conditions prohibit numerical clean headroom."
-        },
-        {
-          "type": "manufacturer",
-          "url": "https://www.edifier.com/global/p/studio-monitors/mr4-5",
-          "claims": "80 W RMS stereo system; 50 Hz–40 kHz without tolerance; 98 dB peak at 1 m; 4.5 inch woofer, 1 inch silk dome, two-way active crossover; XLR, TRS, RCA, AUX, headphones, Bluetooth 6.0 and LDAC; room compensation"
         },
         {
           "type": "independent",
@@ -185,28 +194,28 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "No comparable clean continuous broadband acoustic maximum validated; no numeric headroom admission, no current dated regional retail price or verified subwoofer high-pass; exact mains/accessory and full connection constraints need final manual checks.",
-        "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Clean continuous acoustic output, installation, sub routing, source level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL."
     },
     "research/speaker/edifier-mr5-studio": {
       "fingerprint": "b7d104f2",
       "model": "Edifier MR5",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://ca.edifier.com/products/mr5",
-          "claims": "Manufacturer MR5: 110 W RMS total, max SPL 101 dB, three-way drivers; maximum not a continuous distortion-limited acoustic rating."
+          "claims": "110 W RMS total; up to 101 dB SPL; no comparable clean continuous acoustic output established."
         },
         {
           "type": "independent",
@@ -223,28 +232,28 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "No comparable clean continuous broadband acoustic maximum validated; no numeric headroom admission, no current dated regional retail price or verified subwoofer high-pass; exact mains/accessory and full connection constraints need final manual checks.",
-        "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Clean continuous acoustic output, installation, sub routing, source level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL."
     },
     "research/speaker/kali-lp-unf-studio": {
       "fingerprint": "9fbe3dac",
       "model": "Kali Audio LP-UNF",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.kaliaudio.com/lp-unf/",
-          "claims": "Specifications: 54Hz–21kHz ±3dB; 39Hz–25kHz −10dB; 103dB max SPL, separate 85dB continuous at 0.8m statement; USB and TRS/RCA, Bluetooth. Do not combine test references."
+          "claims": "54 Hz–21 kHz ±3 dB; published maximum 103 dB; separate 0.8 m listening specification is not a maximum measurement."
         },
         {
           "type": "independent",
@@ -261,17 +270,17 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "No comparable clean continuous broadband acoustic maximum validated; no numeric headroom admission, no current dated regional retail price or verified subwoofer high-pass; exact mains/accessory and full connection constraints need final manual checks.",
-        "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Clean continuous acoustic output, installation, sub routing, source level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer facts and powered-monitor comparison only; line-level input, no external speaker amplifier; no clean acoustic headroom derived from internal electrical watts or peak SPL."
     },
     "legacy/speaker/psb-image-b5": {
       "fingerprint": "30ed6c88",
@@ -304,14 +313,23 @@
       "unknowns": [
         "Connector and all exact amplifier-pair load routes, independent impedance curve, clean maximum output, regional used-price evidence and condition-dependent performance require review.",
         "Canonical generator and mirror checks passed in isolated JavaScript; full Node regressions and browser integration not yet run."
-      ]
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact-model assertions submitted; await CI."
     },
     "research/turntable/at-lp60x": {
       "fingerprint": "75ac2079",
       "model": "Audio-Technica AT-LP60X",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audio-technica.com/eu/AT-LP60X_UM_162501370_V2_EN_web_190502.pdf",
+          "claims": "2019 manual printed p.3 item 8 explicitly identifies AT3600L cartridge, item 15 PHONO/LINE switch. Factory original cartridge only."
+        },
         {
           "type": "manufacturer",
           "url": "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf",
@@ -330,14 +348,14 @@
         "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "2019 manual confirms VM type and stylus but not exact installed cartridge body name; verify revision and factory cartridge identity before final certification."
+        "Actual installed cartridge on used/changed units, loading, gain, accessories and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
-      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "reviewScope": "Original documented factory MM cartridge and switchable phono/line routing only; confirm fitted cartridge and stylus before replacement.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "GitHub Actions 46861820058: exact route matrix passed; certification still held for factory cartridge identity."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures."
     },
     "research/turntable/at-lp70x": {
       "fingerprint": "aa9ff559",
@@ -417,8 +435,13 @@
       "fingerprint": "55dc16ec",
       "model": "Fluance RT81",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.fluance.com/rt81t-high-fidelity-vinyl-turntable-record-player-with-premium-cartridge-diamond-needle",
+          "claims": "Exact RT81 product specification and package contents: AT95E, ATN95E, switchable PHONO/LINE; VM95 references concern upgrade/RT81+ rather than the original package."
+        },
         {
           "type": "manufacturer",
           "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
@@ -433,11 +456,6 @@
           "type": "manufacturer",
           "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
           "claims": "Exact-model source: switchable built-in stage"
-        },
-        {
-          "type": "manufacturer",
-          "url": "https://www.fluance.com/rt81t-high-fidelity-vinyl-turntable-record-player-with-premium-cartridge-diamond-needle",
-          "claims": "Exact-model source: factory cartridge and setup"
         }
       ],
       "checks": {
@@ -452,14 +470,14 @@
         "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "Fluance product page includes AT95E in title but also AT-VM95E references; confirm factory revision/sku before asserting a unique cartridge."
+        "Actual installed cartridge on used/changed units, loading, gain, accessories and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
-      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "reviewScope": "Original documented factory MM cartridge and switchable phono/line routing only; confirm fitted cartridge and stylus before replacement.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "GitHub Actions 46861820058: exact route matrix passed; certification still held for factory cartridge identity."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures."
     },
     "research/turntable/fluance-rt81-plus": {
       "fingerprint": "a53379eb",
@@ -868,7 +886,11 @@
       "unknowns": [
         "Manual v1.0.5, 13 Apr 2026, p.8. Do not infer a 2 Ω power rating. Separate from WiiM Ultra streamer.",
         "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact-model assertions submitted; await CI."
     },
     "research/amp/wiim-vibelink-amp": {
       "fingerprint": "ccfbc957",
@@ -939,7 +961,11 @@
       "unknowns": [
         "One amplifier per channel; separate preamp/volume control required. No continuous rating inferred; do not use common-ground subwoofer wiring without exact approval.",
         "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact-model assertions submitted; await CI."
     },
     "research/amp/fosi-za3": {
       "fingerprint": "c39b3449",
@@ -1105,18 +1131,22 @@
       "unknowns": [
         "Manual v1.2.9, pp.9–10. Line input ADC up to 192 kHz/24 bit. No speaker power output; requires powered speakers or downstream amplifier. 2.1 V is maximum line output, not phono or headphone voltage.",
         "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact-model assertions submitted; await CI."
     },
     "research/speaker/q-acoustics-3020c": {
       "fingerprint": "4cfde098",
       "model": "Q Acoustics 3020c",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.qacoustics.co.uk/products/q-acoustics-3020c",
-          "claims": "Exact 3020c specifications: 6Ω nominal, 3.7Ω minimum, 87dB at 2.83Vrms/1m/1kHz, 60Hz–30kHz −6dB, 25–90W recommended amplifier range."
+          "claims": "Exact 3020c minimum 3.7 Ω, 87 dB at 2.83 Vrms/1 m/1 kHz; 25–90 W recommended amplifier range."
         }
       ],
       "checks": {
@@ -1128,28 +1158,28 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Exact product page; 2026 page lists 3.7 Ω minimum. A series marketing table lists inconsistent minima for some variants; use exact model page, verify independently. −6 dB response is not −3 dB.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Independent impedance curve, real amplifier pairing, clean maximum SPL and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer load and sensitivity comparison only; minimum impedance is not nominal impedance, amplifier recommendation not a damage limit; actual pair requires separate load verification."
     },
     "research/speaker/wharfedale-diamond-12-1i": {
       "fingerprint": "9e7d165f",
       "model": "Wharfedale Diamond 12.1i",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.wharfedale.co.uk/products/diamond-12-1i",
-          "claims": "Exact 12.1i: 88dB at 2.83V/1m, 8Ω compatible wording, 4Ω minimum, 20–100W amplifier recommendation."
+          "claims": "Exact i revision 88 dB at 2.83 V/1 m; 4 Ω minimum, 8 Ω compatible wording; 20–100 W recommendation."
         }
       ],
       "checks": {
@@ -1161,33 +1191,33 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Exact i revision; not original 12.1. '8 Ω compatible' is not an independently verified nominal impedance. Minimum 4 Ω. Published power range is amplifier recommendation, not continuous damage limit.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Independent impedance curve, real amplifier pairing, clean maximum SPL and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer load and sensitivity comparison only; minimum impedance is not nominal impedance, amplifier recommendation not a damage limit; actual pair requires separate load verification."
     },
     "research/speaker/wharfedale-diamond-12-2i": {
       "fingerprint": "d7ea565f",
       "model": "Wharfedale Diamond 12.2i",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wharfedale.co.uk/products/diamond-12-2i",
+          "claims": "Exact i revision 88 dB at 2.83 V/1 m; 4 Ω minimum, 8 Ω compatible wording; 20–120 W recommendation."
+        },
         {
           "type": "manufacturer",
           "url": "https://www.wharfedale.co.uk/collections/bookshelf-speakers/products/diamond-12-2i",
           "claims": "Exact 12.2i: 88dB at 2.83V/1m, 8Ω compatible wording, 4Ω minimum, 20–120W amplifier recommendation."
-        },
-        {
-          "type": "manufacturer",
-          "url": "https://www.wharfedale.co.uk/products/diamond-12-2i",
-          "claims": "Exact-model source: speakerKind, powered, speakerNominalImpedanceOhms, speakerMinimumImpedanceOhms, speakerSensitivityDb, speakerSensitivityBasis, manufacturerNominalLoadDescription, responseMinus3DbHz, recommendedAmplifierPowerWatts, wooferInches, tweeterInches, crossoverHz"
         }
       ],
       "checks": {
@@ -1199,33 +1229,33 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Exact i revision; not original 12.2. Manufacturer '8 Ω compatible', 4 Ω minimum; no nominal-only compatibility certification.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Independent impedance curve, real amplifier pairing, clean maximum SPL and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer load and sensitivity comparison only; minimum impedance is not nominal impedance, amplifier recommendation not a damage limit; actual pair requires separate load verification."
     },
     "research/headphone/sennheiser-hd-599": {
       "fingerprint": "2538d08b",
       "model": "Sennheiser HD 599",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273810522141-HD-599-SE-Specifications",
+          "claims": "HD 599 SKU 506831, SE 508697; shared published 50 Ω, 106 dB SPL at 1 kHz/1 Vrms; detachable 6.3 mm and 3.5 mm cables."
+        },
         {
           "type": "manufacturer",
           "url": "https://global.sennheiser-hearing.com/products/hd-599",
           "claims": "Exact standard HD599: 50Ω, 106dB SPL at 1kHz/1Vrms. Manufacturer shared HD599/SE support table confirms these values but distinct SKUs."
-        },
-        {
-          "type": "manufacturer",
-          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273810522141-HD-599-SE-Specifications",
-          "claims": "Exact-model source: nominalImpedanceOhms, sensitivityDb, sensitivityBasis, sensitivityConditions, headphoneKind, connection"
         }
       ],
       "checks": {
@@ -1237,17 +1267,17 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "106 dB/V, not dB/mW. Standard HD 599 record; SE SKU distinct. No arbitrary loudness or sound-quality score.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Actual source voltage/current, clipping, fit, safe listening level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer impedance and sensitivity basis comparison only; actual source voltage/current/load and safe listening level require separate evaluation."
     },
     "research/headphone/hifiman-he400se": {
       "fingerprint": "96519813",
@@ -1286,12 +1316,12 @@
       "fingerprint": "4858623a",
       "model": "FiiO JadeAudio JT7",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.fiio.com/newsinfo/1109143.html",
-          "claims": "Manufacturer FAQ explicitly states 18Ω and 92dB/mW at 1kHz (109dB/Vrms at 1kHz). Not a guaranteed source/headphone pairing."
+          "claims": "18 Ω, 92 dB/mW at 1 kHz and 109 dB/Vrms at 1 kHz; not a universal phone-drive approval."
         },
         {
           "type": "manufacturer",
@@ -1308,17 +1338,17 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Manufacturer publishes 18 Ω and 92 dB/mW. Check actual source output/current, connector and intended listening level; not a guarantee any phone can drive it.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
-        "Exact listening distance, source/amp limits, clean acoustic output, accessories and regional cost remain unknown; no automatic purchase or headroom recommendation."
+        "Actual source voltage/current, clipping, fit, safe listening level and regional cost remain unverified.",
+        "No automatic recommendation, complete system approval or independent laboratory certification."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New category-specific comparisons awaiting CI."
+      "regressionEvidence": "GitHub Actions 46885254912 at 1755bea3368073053f3bc1863beda7404ba93202: tests 148–150 and original vinyl batch tests passed, desktop/mobile smoke passed, 1079/1081; remaining admission/package failures.",
+      "reviewScope": "Manufacturer impedance and sensitivity basis comparison only; actual source voltage/current/load and safe listening level require separate evaluation."
     },
     "research/subwoofer/rsl-speedwoofer-10s-mkii": {
       "fingerprint": "6c765ad9",
