@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 245,
-    "datedEvidence": 207,
+    "records": 261,
+    "datedEvidence": 223,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 237,
+    "withPriorReviewNotes": 253,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 388
+    "sourceReferences": 404
   },
   "records": [
     {
@@ -6258,6 +6258,126 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/cartridge/audio-technica-at-vm95ml",
+      "model": "Audio-Technica AT-VM95ML",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://docs.audio-technica.com/all/AT-VM95ML_UM_112301441_V1_11L_web_180702.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer manual English specification visually inspected: dual moving magnet, 3.5 mV at 1 kHz/5 cm/s, 47 kΩ and 100–200 pF, 1.8–2.2 g with 2 g standard, nude MicroLinear, AT-VMN95ML replacement."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/cartridge/nagaoka-mp-110",
+      "model": "Nagaoka MP-110",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://nagaoka.co.jp/en/item/mp_110.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer: moving permalloy, 5 mV at 5 cm/s (frequency not stated), 47 kΩ, 100 pF, 1.5–2 g, bonded elliptical 0.4 x 0.7 mil."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/cartridge/ortofon-2m-blue",
+      "model": "Ortofon 2M Blue",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ortofon.com/products/2m-blue",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer specifications: 5.5 mV at 1 kHz/5 cm/s, 47 kΩ, 150–300 pF, 1.6–2 g, 1.8 g recommended, nude elliptical diamond."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/cartridge/ortofon-2m-red",
+      "model": "Ortofon 2M Red",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ortofon.com/products/2m-red",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer specifications: 5.5 mV at 1 kHz/5 cm/s, 47 kΩ, 150–300 pF, 1.6–2 g, 1.8 g recommended, elliptical diamond."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/cartridge/ortofon-om10",
       "model": "Ortofon OM 10",
       "categories": [
@@ -6492,6 +6612,66 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/headphone/drop-sennheiser-hd-6xx",
+      "model": "Drop Sennheiser HD 6XX",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38298983470749-HD-6XX-Specifications",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer support SKU 507416: 300 Ω, 103 dB at 1 V, open dynamic, 3.5 mm stereo plug, included 6.35 mm adapter, 10 Hz–41 kHz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/fiio-ft1-pro",
+      "model": "FiiO FT1 Pro",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fiio.com/ft1pro",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer: open planar, 20 Ω, 112 dB/V RMS at 1 kHz or 95 dB/mW at 1 kHz, separate included 3.5 mm and 4.4 mm cables, 6.35 mm adapter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/headphone/fiio-jt7",
       "model": "FiiO JadeAudio JT7",
       "categories": [
@@ -6516,6 +6696,36 @@
             "checkedDate": "2026-12-01",
             "describedFields": [
               "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/hifiman-edition-xs",
+      "model": "HIFIMAN Edition XS",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.hifiman.com/products/detail/315",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer indexed model page: 18 Ω and 92 dB; sensitivity reference not stated. Exact model source snippet accessible but full page unavailable."
             ]
           }
         ],
@@ -7508,6 +7718,36 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/phono_preamp/ifi-zen-air-phono",
+      "model": "iFi ZEN Air Phono",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ifi-audio.com/products/zen-air-phono",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer: MM 40 dB/47 kΩ; MC 64 dB/1 kΩ; 5 V centre-positive supply; 100 Ω output impedance; 6.5 V RMS maximum at 600 Ω <1% THD+N; subsonic filter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/phono_preamp/schiit-mani-3",
       "model": "Schiit Mani 3",
       "categories": [
@@ -7532,6 +7772,36 @@
             "checkedDate": "2026-12-02",
             "describedFields": [
               "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/phono_preamp/u-turn-pluto-2",
+      "model": "U-Turn Pluto 2",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://uturnaudio.com/products/pluto-2-phono-preamp",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer: 47 kΩ, 100 pF, 40 dB at 1 kHz, subsonic filter, RIAA ±0.3 dB 20–20 kHz."
             ]
           }
         ],
@@ -7636,6 +7906,66 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/source/wiim-mini",
+      "model": "WiiM Mini",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.wiimhome.com/wiimmini/overview",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer specifications: 3.5 mm AUX input/output, optical output up to 192 kHz/24 bit, analogue input 1 V RMS and ADC 48 kHz/16 bit, USB-C 5 V/2 A power."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/source/wiim-pro",
+      "model": "WiiM Pro",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000595269-how-to-set-up-your-wiim-pro-and-wiim-pro-plus",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer setup guide: RCA line, optical and coaxial outputs; external audio system required; optional Ethernet. Distinct from Pro Plus."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/source/wiim-ultra",
       "model": "WiiM Ultra",
       "categories": [
@@ -7660,6 +7990,36 @@
             "checkedDate": "2026-12-01",
             "describedFields": [
               "model identity and source routing"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/source/yamaha-cd-s303",
+      "model": "Yamaha CD-S303",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/cd-s303/specs.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Canadian manufacturer table: CD/CD-R/RW, optical/coaxial/RCA output, 105 dB SNR CD, 96 dB dynamic range, 0.003% harmonic distortion CD, 2–20 kHz with no tolerance stated."
             ]
           }
         ],
@@ -7701,6 +8061,36 @@
             "checkedDate": "2026-11-28",
             "describedFields": [
               "Independent Klippel frequency response, directivity and distortion/compression measurements"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/dayton-b652-air",
+      "model": "Dayton Audio B652-AIR",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.daytonaudio.com/images/resources/300-651-dayton-audio-b652-air-user-manual.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "2015 manual p.1 visually checked: 6 Ω, 87 dB 1 W/1 m, 40 W RMS/75 W max handling, 70–20 kHz without tolerance, 6.5-inch woofer, push terminals, pair."
             ]
           }
         ],
@@ -8397,6 +8787,66 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/subwoofer/polk-psw10",
+      "model": "Polk PSW10",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.polkaudio.com/en-ca/product/home-speakers/psw-10/112479-01-00-101.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer Canadian specification: 10-inch driver, 50 W amplifier, 100 W dynamic, 40–160 Hz -3 dB endpoints, stereo RCA and speaker-level inputs/outputs."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/subwoofer/rsl-speedwoofer-10e",
+      "model": "RSL Speedwoofer 10E",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://rslspeakers.com/products/rsl-speedwoofer-10e",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer specs: 10-inch driver, 300 W RMS <1% THD, 800 W peak, 26–200 Hz ±3 dB anechoic, separate room-gain estimate, RCA line input, 30–200 Hz crossover, 12 dB/octave, phase 0–180°."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/subwoofer/rsl-speedwoofer-10s-mkii",
       "model": "RSL Speedwoofer 10S MKII",
       "categories": [
@@ -8413,6 +8863,36 @@
             "checkedDate": "2026-12-01",
             "describedFields": [
               "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/subwoofer/svs-sb-1000-pro",
+      "model": "SVS SB-1000 Pro",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.svsound.com/products/sb-1000-pro-subwoofer",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer: 12-inch driver, 325 W RMS continuous and 820+ W peak, 20–270 Hz ±3 dB, RCA line input/output, speaker-level input, DSP low-pass/phase controls; RCA 16 kΩ input."
             ]
           }
         ],

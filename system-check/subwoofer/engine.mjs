@@ -28,6 +28,10 @@ export const SUB_OUTPUT_MODELS=Object.freeze({
  }
 });
 export const SUB_INPUT_MODELS=Object.freeze({
+"Polk PSW10":{"name":"Polk PSW10","input":"line","connector":"rca","speakerLevelAlso":true,"lowPass":"adjustable","source":"https://www.polkaudio.com/en-ca/product/home-speakers/psw-10/112479-01-00-101.html","note":"Use RCA line output. Confirm amplifier-specific speaker wiring; do not assume the speaker outputs remove bass."},
+"RSL Speedwoofer 10E":{"name":"RSL Speedwoofer 10E","input":"line","connector":"rca","lowPass":"adjustable","source":"https://rslspeakers.com/products/rsl-speedwoofer-10e","note":"Use RCA line input. Do not assume this model has the 10S MKII's speaker-level inputs."},
+"SVS SB-1000 Pro":{"name":"SVS SB-1000 Pro","input":"line","connector":"rca","speakerLevelAlso":true,"lowPass":"adjustable","source":"https://www.svsound.com/products/sb-1000-pro-subwoofer","note":"Use RCA line output; check speaker-level wiring separately. No automatic main-speaker filtering is assumed."},
+
  'Emotiva Airmotiv XS12':{name:'Emotiva Airmotiv XS12',input:'line',connector:'rca',lowPass:'adjustable',source:'https://device.report/m/486dea3594f73635fdb20b5f2bdc6f41d1abb08f591e6d07c0b2697367b60ec4',note:'Use a documented RCA line input for the subwoofer signal; the two RCA inputs are summed. Check crossover settings. No speaker-level input or main-speaker filtering is assumed.'},
  'RSL Speedwoofer 10S MKII':{
   name:'RSL Speedwoofer 10S MKII',input:'line',connector:'rca',speakerLevelAlso:true,

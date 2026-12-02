@@ -1791,6 +1791,550 @@
         "tests/local-equipment-admission.test.mjs"
       ],
       "regressionEvidence": "Canonical generator, actual comparison/legacy-view/vinyl/subwoofer modules and guarded positive/negative cases executed in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/speaker/dayton-b652-air": {
+      "fingerprint": "07729bf6",
+      "model": "Dayton Audio B652-AIR",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.daytonaudio.com/images/resources/300-651-dayton-audio-b652-air-user-manual.pdf",
+          "claims": "2015 manual p.1 visually checked: 6 Ω, 87 dB 1 W/1 m, 40 W RMS/75 W max handling, 70–20 kHz without tolerance, 6.5-inch woofer, push terminals, pair."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "These speakers need a separate amplifier. The published impedance does not tell us its lowest value; check the amplifier manual. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "These speakers need a separate amplifier. The published impedance does not tell us its lowest value; check the amplifier manual. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/subwoofer/polk-psw10": {
+      "fingerprint": "2cf9ffb1",
+      "model": "Polk PSW10",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/en-ca/product/home-speakers/psw-10/112479-01-00-101.html",
+          "claims": "Manufacturer Canadian specification: 10-inch driver, 50 W amplifier, 100 W dynamic, 40–160 Hz -3 dB endpoints, stereo RCA and speaker-level inputs/outputs."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Use the RCA input when a compatible subwoofer output is available. Confirm amplifier-specific wiring before using speaker-level connections; do not assume the speaker outputs remove bass. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Use the RCA input when a compatible subwoofer output is available. Confirm amplifier-specific wiring before using speaker-level connections; do not assume the speaker outputs remove bass. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/subwoofer/rsl-speedwoofer-10e": {
+      "fingerprint": "2a66ed35",
+      "model": "RSL Speedwoofer 10E",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://rslspeakers.com/products/rsl-speedwoofer-10e",
+          "claims": "Manufacturer specs: 10-inch driver, 300 W RMS <1% THD, 800 W peak, 26–200 Hz ±3 dB anechoic, separate room-gain estimate, RCA line input, 30–200 Hz crossover, 12 dB/octave, phase 0–180°."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "This model accepts a regular RCA subwoofer signal. Its built-in power rating does not tell us how loudly it will play in your room. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "This model accepts a regular RCA subwoofer signal. Its built-in power rating does not tell us how loudly it will play in your room. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/cartridge/audio-technica-at-vm95ml": {
+      "fingerprint": "fa6d959d",
+      "model": "Audio-Technica AT-VM95ML",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audio-technica.com/all/AT-VM95ML_UM_112301441_V1_11L_web_180702.pdf",
+          "claims": "Manufacturer manual English specification visually inspected: dual moving magnet, 3.5 mV at 1 kHz/5 cm/s, 47 kΩ and 100–200 pF, 1.8–2.2 g with 2 g standard, nude MicroLinear, AT-VMN95ML replacement."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Choose the MM setting. The capacitance recommendation includes the record player cable; check the arm and cartridge installation too. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Choose the MM setting. The capacitance recommendation includes the record player cable; check the arm and cartridge installation too. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/headphone/hifiman-edition-xs": {
+      "fingerprint": "dd2d5e20",
+      "model": "HIFIMAN Edition XS",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.hifiman.com/products/detail/315",
+          "claims": "Manufacturer indexed model page: 18 Ω and 92 dB; sensitivity reference not stated. Exact model source snippet accessible but full page unavailable."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "unknown",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "We cannot reliably estimate power needs without knowing how sensitivity was measured. This does not mean you need a new amplifier. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "We cannot reliably estimate power needs without knowing how sensitivity was measured. This does not mean you need a new amplifier. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/source/wiim-mini": {
+      "fingerprint": "9075e889",
+      "model": "WiiM Mini",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wiimhome.com/wiimmini/overview",
+          "claims": "Manufacturer specifications: 3.5 mm AUX input/output, optical output up to 192 kHz/24 bit, analogue input 1 V RMS and ADC 48 kHz/16 bit, USB-C 5 V/2 A power."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Connect its AUX or optical output to an existing audio system. USB-C supplies power, not a documented USB audio output. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Connect its AUX or optical output to an existing audio system. USB-C supplies power, not a documented USB audio output. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/subwoofer/svs-sb-1000-pro": {
+      "fingerprint": "1e71f7b4",
+      "model": "SVS SB-1000 Pro",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.svsound.com/products/sb-1000-pro-subwoofer",
+          "claims": "Manufacturer: 12-inch driver, 325 W RMS continuous and 820+ W peak, 20–270 Hz ±3 dB, RCA line input/output, speaker-level input, DSP low-pass/phase controls; RCA 16 kΩ input."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Use a compatible RCA subwoofer output. Speaker-level wiring needs separate checking. The Pro is distinct from the earlier SB-1000. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Use a compatible RCA subwoofer output. Speaker-level wiring needs separate checking. The Pro is distinct from the earlier SB-1000. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/headphone/drop-sennheiser-hd-6xx": {
+      "fingerprint": "ec5e32a2",
+      "model": "Drop Sennheiser HD 6XX",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38298983470749-HD-6XX-Specifications",
+          "claims": "Manufacturer support SKU 507416: 300 Ω, 103 dB at 1 V, open dynamic, 3.5 mm stereo plug, included 6.35 mm adapter, 10 Hz–41 kHz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Check your existing headphone output before considering an amplifier. Open headphones let sound in and out. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Check your existing headphone output before considering an amplifier. Open headphones let sound in and out. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/headphone/fiio-ft1-pro": {
+      "fingerprint": "933d9db1",
+      "model": "FiiO FT1 Pro",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.fiio.com/ft1pro",
+          "claims": "Manufacturer: open planar, 20 Ω, 112 dB/V RMS at 1 kHz or 95 dB/mW at 1 kHz, separate included 3.5 mm and 4.4 mm cables, 6.35 mm adapter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Use the cable designed for your output. Do not assume a standard headphone cable can be adapted to a balanced socket. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Use the cable designed for your output. Do not assume a standard headphone cable can be adapted to a balanced socket. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/source/wiim-pro": {
+      "fingerprint": "1b2c5ae5",
+      "model": "WiiM Pro",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000595269-how-to-set-up-your-wiim-pro-and-wiim-pro-plus",
+          "claims": "Manufacturer setup guide: RCA line, optical and coaxial outputs; external audio system required; optional Ethernet. Distinct from Pro Plus."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Use RCA, optical or coaxial according to your existing equipment. This streamer does not power passive speakers. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Use RCA, optical or coaxial according to your existing equipment. This streamer does not power passive speakers. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/cartridge/ortofon-2m-red": {
+      "fingerprint": "aaa484db",
+      "model": "Ortofon 2M Red",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ortofon.com/products/2m-red",
+          "claims": "Manufacturer specifications: 5.5 mV at 1 kHz/5 cm/s, 47 kΩ, 150–300 pF, 1.6–2 g, 1.8 g recommended, elliptical diamond."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Check your arm and mounting arrangement. Use the MM setting and count the cable toward total capacitance. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Check your arm and mounting arrangement. Use the MM setting and count the cable toward total capacitance. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/cartridge/nagaoka-mp-110": {
+      "fingerprint": "1ed223e4",
+      "model": "Nagaoka MP-110",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://nagaoka.co.jp/en/item/mp_110.html",
+          "claims": "Manufacturer: moving permalloy, 5 mV at 5 cm/s (frequency not stated), 47 kΩ, 100 pF, 1.5–2 g, bonded elliptical 0.4 x 0.7 mil."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Use a suitable high-output cartridge phono input and check the total capacitance. The manufacturer gives a tracking-force range, not a single target. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Use a suitable high-output cartridge phono input and check the total capacitance. The manufacturer gives a tracking-force range, not a single target. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/cartridge/ortofon-2m-blue": {
+      "fingerprint": "33680b79",
+      "model": "Ortofon 2M Blue",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ortofon.com/products/2m-blue",
+          "claims": "Manufacturer specifications: 5.5 mV at 1 kHz/5 cm/s, 47 kΩ, 150–300 pF, 1.6–2 g, 1.8 g recommended, nude elliptical diamond."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Same published loading as 2M Red, but a different stylus. That does not establish which you will prefer. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Same published loading as 2M Red, but a different stylus. That does not establish which you will prefer. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/source/yamaha-cd-s303": {
+      "fingerprint": "fd531287",
+      "model": "Yamaha CD-S303",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/cd-s303/specs.html",
+          "claims": "Canadian manufacturer table: CD/CD-R/RW, optical/coaxial/RCA output, 105 dB SNR CD, 96 dB dynamic range, 0.003% harmonic distortion CD, 2–20 kHz with no tolerance stated."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Use CD, AUX or LINE for its analogue output, or an appropriate digital input. Do not connect to PHONO. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Use CD, AUX or LINE for its analogue output, or an appropriate digital input. Do not connect to PHONO. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/phono_preamp/ifi-zen-air-phono": {
+      "fingerprint": "903ad3e5",
+      "model": "iFi ZEN Air Phono",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ifi-audio.com/products/zen-air-phono",
+          "claims": "Manufacturer: MM 40 dB/47 kΩ; MC 64 dB/1 kΩ; 5 V centre-positive supply; 100 Ω output impedance; 6.5 V RMS maximum at 600 Ω <1% THD+N; subsonic filter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "Choose the setting that suits your cartridge. Connect its output to LINE, AUX or CD, not another PHONO input. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "Choose the setting that suits your cartridge. Connect its output to LINE, AUX or CD, not another PHONO input. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+    },
+    "research/phono_preamp/u-turn-pluto-2": {
+      "fingerprint": "f941ab1e",
+      "model": "U-Turn Pluto 2",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://uturnaudio.com/products/pluto-2-phono-preamp",
+          "claims": "Manufacturer: 47 kΩ, 100 pF, 40 dB at 1 kHz, subsonic filter, RIAA ±0.3 dB 20–20 kHz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Exact setup, current regional price and unconfirmed connection or measurement conditions remain unknown.",
+        "For moving-magnet cartridges; compare the total capacitance including the cable. Do not connect its output to another phono input. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      ],
+      "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
+      "editorialOutputReview": "For moving-magnet cartridges; compare the total capacitance including the cable. Do not connect its output to another phono input. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-admission.test.mjs"
+      ],
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
     }
   },
   "examples": {}

@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 245,
+    "total": 261,
     "baseline": 197,
-    "high": 149,
-    "medium": 57,
-    "lower": 39,
+    "high": 150,
+    "medium": 60,
+    "lower": 51,
     "grandfathered": 195,
-    "certified": 50,
+    "certified": 66,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1852,6 +1852,20 @@
       "fingerprint": "9b9d2df06e045204"
     },
     {
+      "id": "research/speaker/dayton-b652-air",
+      "model": "Dayton Audio B652-AIR",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "4c07d1c5f7ba90b3"
+    },
+    {
       "id": "research/speaker/edifier-mr3-studio",
       "model": "Edifier MR3",
       "categories": [
@@ -2497,6 +2511,34 @@
       "fingerprint": "90d12ed4ffaa9395"
     },
     {
+      "id": "research/headphone/drop-sennheiser-hd-6xx",
+      "model": "Drop Sennheiser HD 6XX",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "ec1f4e9d8a3ce6d3"
+    },
+    {
+      "id": "research/headphone/fiio-ft1-pro",
+      "model": "FiiO FT1 Pro",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "5317e8a02c859c66"
+    },
+    {
       "id": "research/headphone/fiio-jt7",
       "model": "FiiO JadeAudio JT7",
       "categories": [
@@ -2509,6 +2551,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "93a3ccc1abe86129"
+    },
+    {
+      "id": "research/headphone/hifiman-edition-xs",
+      "model": "HIFIMAN Edition XS",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "aeef5bdaba591e87"
     },
     {
       "id": "research/headphone/hifiman-he400se",
@@ -3183,6 +3239,62 @@
       "fingerprint": "08904bdd0760f775"
     },
     {
+      "id": "research/cartridge/audio-technica-at-vm95ml",
+      "model": "Audio-Technica AT-VM95ML",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d7d3813a10a246b8"
+    },
+    {
+      "id": "research/cartridge/nagaoka-mp-110",
+      "model": "Nagaoka MP-110",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "42f8b1d3254ff491"
+    },
+    {
+      "id": "research/cartridge/ortofon-2m-blue",
+      "model": "Ortofon 2M Blue",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "46b5bea0ea566e08"
+    },
+    {
+      "id": "research/cartridge/ortofon-2m-red",
+      "model": "Ortofon 2M Red",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d444734feaf2dfb4"
+    },
+    {
       "id": "research/cartridge/ortofon-om10",
       "model": "Ortofon OM 10",
       "categories": [
@@ -3239,6 +3351,20 @@
       "fingerprint": "5a8fc7c2dfbaae79"
     },
     {
+      "id": "research/phono_preamp/ifi-zen-air-phono",
+      "model": "iFi ZEN Air Phono",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "9628b54a6a7956d1"
+    },
+    {
       "id": "research/phono_preamp/schiit-mani-3",
       "model": "Schiit Mani 3",
       "categories": [
@@ -3251,6 +3377,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "03d316c364efd3c0"
+    },
+    {
+      "id": "research/phono_preamp/u-turn-pluto-2",
+      "model": "U-Turn Pluto 2",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "3220268b31db55f1"
     },
     {
       "id": "research/source/onkyo-dx-6810",
@@ -3295,6 +3435,34 @@
       "fingerprint": "67fcc36f505be8ad"
     },
     {
+      "id": "research/source/wiim-mini",
+      "model": "WiiM Mini",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "bd3a83dbc2e195f1"
+    },
+    {
+      "id": "research/source/wiim-pro",
+      "model": "WiiM Pro",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "76e69fd9bb50c553"
+    },
+    {
       "id": "research/source/wiim-ultra",
       "model": "WiiM Ultra",
       "categories": [
@@ -3307,6 +3475,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 1,
       "fingerprint": "440ac4643b631bdb"
+    },
+    {
+      "id": "research/source/yamaha-cd-s303",
+      "model": "Yamaha CD-S303",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "f2b92cbc0fe00cb1"
     },
     {
       "id": "research/subwoofer/emotiva-airmotiv-xs12",
@@ -3323,6 +3505,34 @@
       "fingerprint": "78497dca4e322eb4"
     },
     {
+      "id": "research/subwoofer/polk-psw10",
+      "model": "Polk PSW10",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "628cb960f8fc59c7"
+    },
+    {
+      "id": "research/subwoofer/rsl-speedwoofer-10e",
+      "model": "RSL Speedwoofer 10E",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "17bccb28c58dc631"
+    },
+    {
       "id": "research/subwoofer/rsl-speedwoofer-10s-mkii",
       "model": "RSL Speedwoofer 10S MKII",
       "categories": [
@@ -3335,6 +3545,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "cc0fcc260a54d8fb"
+    },
+    {
+      "id": "research/subwoofer/svs-sb-1000-pro",
+      "model": "SVS SB-1000 Pro",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "4410e03afd8db5a3"
     },
     {
       "id": "research/turntable/at-lp120xusb",
