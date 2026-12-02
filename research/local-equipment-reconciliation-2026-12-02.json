@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 25,
-    "source_review_pending": 277,
+    "admitted_comparison_only": 34,
+    "source_review_pending": 268,
     "held": 33
   },
   "rows": [
@@ -673,7 +673,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/cartridge/audio-technica-at-vm95sh"
     },
     {
       "model": "Audio-Technica AT91B",
@@ -691,7 +692,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/cartridge/audio-technica-vm540ml"
     },
     {
       "model": "Denon DL-103",
@@ -700,7 +702,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/cartridge/denon-dl-103"
     },
     {
       "model": "Sumiko Olympia",
@@ -709,7 +712,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/cartridge/sumiko-olympia"
     },
     {
       "model": "Denon DCD-1800R",
@@ -863,7 +867,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/source/cambridge-audio-dacmagic-100"
     },
     {
       "model": "Cambridge Audio DacMagic 200M",
@@ -872,7 +877,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/source/cambridge-audio-dacmagic-200m"
     },
     {
       "model": "Fosi Audio ZD3",
@@ -971,7 +977,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/meze-105-aer"
     },
     {
       "model": "Meze 109 Pro",
@@ -980,7 +987,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/meze-109-pro"
     },
     {
       "model": "Philips Fidelio X2HR",
@@ -1034,7 +1042,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/sony-mdr-mv1"
     },
     {
       "model": "Schiit Magni 3+",

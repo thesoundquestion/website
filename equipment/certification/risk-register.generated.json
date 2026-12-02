@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 261,
+    "total": 270,
     "baseline": 197,
     "high": 150,
-    "medium": 60,
-    "lower": 51,
+    "medium": 63,
+    "lower": 57,
     "grandfathered": 195,
-    "certified": 66,
+    "certified": 75,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2581,6 +2581,34 @@
       "fingerprint": "f7e488ef0d11cbe5"
     },
     {
+      "id": "research/headphone/meze-105-aer",
+      "model": "Meze 105 AER",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d54e2e804f3f3494"
+    },
+    {
+      "id": "research/headphone/meze-109-pro",
+      "model": "Meze 109 Pro",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a743b58f6622dda2"
+    },
+    {
       "id": "research/headphone/sennheiser-hd-599",
       "model": "Sennheiser HD 599",
       "categories": [
@@ -2607,6 +2635,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 3,
       "fingerprint": "b869a34a3e97b119"
+    },
+    {
+      "id": "research/headphone/sony-mdr-mv1",
+      "model": "Sony MDR-MV1",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "4c2fd425e5af6d5b"
     },
     {
       "id": "research/microphone/akg-p120",
@@ -3253,6 +3295,48 @@
       "fingerprint": "d7d3813a10a246b8"
     },
     {
+      "id": "research/cartridge/audio-technica-at-vm95sh",
+      "model": "Audio-Technica AT-VM95SH",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b789187ea0d12fcd"
+    },
+    {
+      "id": "research/cartridge/audio-technica-vm540ml",
+      "model": "Audio-Technica VM540ML",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d43fa16479506f6a"
+    },
+    {
+      "id": "research/cartridge/denon-dl-103",
+      "model": "Denon DL-103",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "c77ab854e2fba6f6"
+    },
+    {
       "id": "research/cartridge/nagaoka-mp-110",
       "model": "Nagaoka MP-110",
       "categories": [
@@ -3307,6 +3391,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "95dd08a426f2ef2a"
+    },
+    {
+      "id": "research/cartridge/sumiko-olympia",
+      "model": "Sumiko Olympia",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "588265c6e1e07225"
     },
     {
       "id": "research/phono_preamp/art-dj-pre-ii",
@@ -3391,6 +3489,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "3220268b31db55f1"
+    },
+    {
+      "id": "research/source/cambridge-audio-dacmagic-100",
+      "model": "Cambridge Audio DacMagic 100",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "f83a96cecb9ce1e0"
+    },
+    {
+      "id": "research/source/cambridge-audio-dacmagic-200m",
+      "model": "Cambridge Audio DacMagic 200M",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 2,
+      "fingerprint": "e348a6ef7342937a"
     },
     {
       "id": "research/source/onkyo-dx-6810",

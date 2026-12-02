@@ -15,23 +15,23 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 261,
+    "totalModels": 270,
     "byCategory": {
       "amp": 56,
-      "headphone": 22,
+      "headphone": 25,
       "speaker": 89,
-      "source": 26,
+      "source": 28,
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
       "audio_interface": 12,
-      "cartridge": 8,
+      "cartridge": 12,
       "microphone": 17,
       "mixer_recorder": 8,
       "phono_preamp": 6,
       "subwoofer": 5,
       "turntable": 8
     },
-    "researchProfiles": 115,
+    "researchProfiles": 124,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -17808,6 +17808,211 @@
       }
     },
     {
+      "id": "research/cartridge/audio-technica-at-vm95sh",
+      "model": "Audio-Technica AT-VM95SH",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "audio-technica-at-vm95sh",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "cartridgeType": "MM",
+            "outputMv": 3.5,
+            "outputReference": "1 kHz, 5 cm/s",
+            "recommendedLoadOhms": 47000,
+            "recommendedCapacitancePf": [
+              100,
+              200
+            ],
+            "trackingForceG": [
+              1.8,
+              2.2
+            ],
+            "recommendedTrackingForceG": 2,
+            "stylusType": "Nude Shibata",
+            "replacementStylus": "AT-VMN95SH"
+          },
+          "note": "Use the moving-magnet (MM) phono setting. Count the cable toward total capacitance and check mounting and alignment. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/all/AT-VM95SH_UM_112301440_V1_11L_web_180702.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Exact manual p1 visually inspected: dual moving magnet, 3.5 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g (2 g standard), nude Shibata and AT-VMN95SH."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/cartridge/audio-technica-vm540ml",
+      "model": "Audio-Technica VM540ML",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "audio-technica-vm540ml",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "cartridgeType": "MM",
+            "outputMv": 4,
+            "outputReference": "1 kHz, 5 cm/s",
+            "recommendedLoadOhms": 47000,
+            "recommendedCapacitancePf": [
+              100,
+              200
+            ],
+            "trackingForceG": [
+              1.8,
+              2.2
+            ],
+            "recommendedTrackingForceG": 2,
+            "stylusType": "Nude MicroLine",
+            "replacementStylus": "VMN40ML"
+          },
+          "note": "Use an MM phono input and check total capacitance, including the cable. The replacement needle is not the VM95-series needle. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/eu/VM_Cartridges_EN.pdf#page=11",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original VM catalogue p11 visually inspected: VM540ML column, 4 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g (2 g standard), nude MicroLine, VMN40ML."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/cartridge/denon-dl-103",
+      "model": "Denon DL-103",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-dl-103",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "cartridgeType": "MC",
+            "outputMv": 0.3,
+            "outputReference": "1 kHz, 50 mm/s horizontal",
+            "recommendedLoadOhms": null,
+            "recommendedCapacitancePf": null,
+            "trackingForceG": [
+              2.2,
+              2.8
+            ],
+            "recommendedTrackingForceG": 2.5
+          },
+          "note": "This low-output moving-coil (MC) cartridge needs suitable MC gain or a compatible step-up transformer. Denon recommends a load of at least 100 ohms without a transformer; 40 ohms is its internal impedance, not the recommended load. Check arm compatibility and the phono maker's settings. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.denon.com/on/demandware.static/-/Library-Sites-denon_apac_shared/default/dw78e89003/downloads/dl-103-owners-manual-global.pdf#page=14",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original DL-103 manual printed p13 visually inspected: 0.3 mV at 1 kHz/50 mm/s horizontal, moving coil, 40 Ω internal impedance ±20%, recommended load ≥100 Ω except transformer, 2.5 ±0.3 g."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.recommendedCapacitancePf",
+          "research.recommendedLoadOhms"
+        ]
+      }
+    },
+    {
       "id": "research/cartridge/nagaoka-mp-110",
       "model": "Nagaoka MP-110",
       "aliases": [],
@@ -18069,6 +18274,75 @@
             "manufacturer model reference"
           ],
           "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/cartridge/sumiko-olympia",
+      "model": "Sumiko Olympia",
+      "aliases": [],
+      "categories": [
+        "cartridge"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "cartridge",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sumiko-olympia",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "cartridgeType": "MM",
+            "outputMv": 4,
+            "outputReference": "3.54 cm/s, 1 kHz",
+            "recommendedLoadOhms": 47000,
+            "recommendedCapacitancePf": [
+              100,
+              200
+            ],
+            "trackingForceG": [
+              1.8,
+              2.2
+            ],
+            "recommendedTrackingForceG": 2,
+            "stylusType": "Elliptical (0.3 × 0.7 mil)",
+            "replacementStylus": "RS Olympia"
+          },
+          "note": "Use the MM setting. The output was measured at a different groove speed from some other cartridges, so do not rank their loudness by millivolts alone. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://sumikophonocartridges.com/product/olympia-mm-phono-cartridge/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer table: moving magnet, 4 mV at 3.54 cm/s/1 kHz, 47 kΩ, 100–200 pF, 1.8–2.2 g, 2 g recommended, elliptical stylus and compatible RS Olympia."
+          ],
+          "checkedDate": "2026-12-02"
         }
       ],
       "pricing": {
@@ -19153,6 +19427,130 @@
       }
     },
     {
+      "id": "research/headphone/meze-105-aer",
+      "model": "Meze 105 AER",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone_listening"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": [
+          "Headphone connection (manufacturer wording): Dual 3.5 mm TS connectors at the earcups"
+        ]
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "meze-105-aer",
+          "roles": [
+            "headphone_listening"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back dynamic",
+            "nominalImpedanceOhms": 42,
+            "sensitivityDb": 112,
+            "sensitivityBasis": "dB_SPL_per_mW",
+            "sensitivityConditions": "1 kHz",
+            "connection": "Dual 3.5 mm TS connectors at the earcups"
+          },
+          "note": "These open headphones let sound in and out. Check your current headphone output and cable before buying an amplifier. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mezeaudio.com/products/105-aer",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer specifications: 42 Ω, 112 dB SPL/mW at 1 kHz, dynamic driver, dual 3.5 mm TS earcup inputs."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/headphone/meze-109-pro",
+      "model": "Meze 109 Pro",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone_listening"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": [
+          "Headphone connection (manufacturer wording): Dual 3.5 mm TS connectors at the earcups"
+        ]
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "meze-109-pro",
+          "roles": [
+            "headphone_listening"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back dynamic",
+            "nominalImpedanceOhms": 40,
+            "sensitivityDb": 112,
+            "sensitivityBasis": "dB_SPL_per_mW",
+            "sensitivityConditions": "1 kHz",
+            "connection": "Dual 3.5 mm TS connectors at the earcups"
+          },
+          "note": "Open headphones let sound in and out. Compare comfort and how you listen, not just the numbers; check the cable and your existing output. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mezeaudio.com/products/109-pro",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer specifications: 40 Ω, 112 dB SPL/mW at 1 kHz, dynamic driver, dual 3.5 mm TS earcup inputs."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/headphone/sennheiser-hd-599",
       "model": "Sennheiser HD 599",
       "aliases": [],
@@ -19320,6 +19718,78 @@
           "research.sensitivityBasis",
           "research.sensitivityDb"
         ]
+      }
+    },
+    {
+      "id": "research/headphone/sony-mdr-mv1",
+      "model": "Sony MDR-MV1",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone_listening",
+        "role:recording_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": [
+          "Headphone connection (manufacturer wording): 6.35 mm stereo plug; supplied 3.5 mm stereo adapter"
+        ]
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sony-mdr-mv1",
+          "roles": [
+            "headphone_listening",
+            "recording_monitoring"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back dynamic",
+            "nominalImpedanceOhms": 24,
+            "sensitivityDb": 100,
+            "sensitivityBasis": "dB_SPL_per_mW",
+            "sensitivityConditions": "Impedance specified at 1 kHz; sensitivity test frequency not stated",
+            "connection": "6.35 mm stereo plug; supplied 3.5 mm stereo adapter"
+          },
+          "note": "The open design is useful when leakage is acceptable, but not a sound-isolation choice. Try your existing headphone socket first. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sony.co.uk/electronics/support/wired-headphones-headband/mdr-mv1/specifications",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Sony UK specifications: 24 Ω at 1 kHz, 100 dB/mW, open dynamic, detachable cable and adapter."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://www.sony.co.uk/headphones/products/mdr-mv1",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Sony product details: 6.3 mm stereo plug and included adapter for 3.5 mm."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
       }
     },
     {
@@ -22501,6 +22971,235 @@
       "review": {
         "status": "source_specific_not_independently_measured",
         "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/cambridge-audio-dacmagic-100",
+      "model": "Cambridge Audio DacMagic 100",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "cambridge-audio-dacmagic-100",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Digital-to-analogue converter (DAC)",
+            "physicalInputTypes": [
+              "coaxial_spdif",
+              "optical_spdif",
+              "usb_audio"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ],
+            "hasBuiltInDac": true,
+            "lineOutputVoltageVrms": 2.3,
+            "lineOutputVoltageStatement": "Maximum unbalanced 2.3 V RMS",
+            "frequencyResponseHz": [
+              20,
+              20000
+            ],
+            "frequencyResponseToleranceDb": 0.1,
+            "distortionStatement": "<0.0025% at 1 kHz, 0 dBFS, 24-bit"
+          },
+          "note": "Connect the RCA output to LINE or AUX, never PHONO or speaker terminals. Set a TV or disc player to stereo PCM if using a digital input. Use the supplied power adapter. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/manuals/dacmagic-100",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Rear panel and setup: coaxial and optical two-channel PCM, USB Type B audio input, RCA line output, supplied 12 V/2 A PSU only."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://www.cambridgeaudio.com/usa/en/products/hi-fi/dacmagic/dacmagic-100",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Technical table: 20 Hz–20 kHz ±0.1 dB, <0.0025% THD at 1 kHz/0 dBFS/24-bit, 2.3 V RMS max RCA."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/cambridge-audio-dacmagic-200m",
+      "model": "Cambridge Audio DacMagic 200M",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback",
+        "role:headphone_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "balanced_xlr_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "cambridge-audio-dacmagic-200m",
+          "roles": [
+            "digital_playback",
+            "headphone_listening"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Digital-to-analogue converter with headphone output",
+            "physicalInputTypes": [
+              "coaxial_spdif",
+              "optical_spdif",
+              "usb_audio",
+              "bluetooth"
+            ],
+            "physicalOutputTypes": [
+              "rca_line",
+              "balanced_xlr_line",
+              "headphone_out"
+            ],
+            "hasBuiltInDac": true,
+            "lineOutputVoltageVrms": null,
+            "lineOutputVoltageStatement": "Maximum 2.1 V RMS RCA; 4.2 V RMS balanced XLR; fixed or variable",
+            "frequencyResponseHz": [
+              10,
+              50000
+            ],
+            "frequencyResponseToleranceDb": 1,
+            "signalToNoiseDb": null,
+            "distortionStatement": "<0.0005% THD+N at 1 kHz, 0 dBFS, A-weighted",
+            "headphoneOutputPowerRating": "Manufacturer maximum >300 mW at 32 Ω and >65 mW at 150 Ω; distortion threshold for maximum not stated"
+          },
+          "note": "Choose the line output and volume mode to suit your amplifier. Turn the level down before connecting; fixed output is not a volume control. Do not connect speaker terminals or PHONO. Headphone maximum ratings alone do not establish clean listening level. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/manuals/dacmagic-200m",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Rear and front panel: USB audio, stereo PCM coaxial/optical (only one connection per shared input), Bluetooth, RCA/XLR line, headphone socket, supplied power adapter only."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/products/hi-fi/dacmagic/dacmagic-200m",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Technical table: 2.1 V RMS RCA, 4.2 V RMS XLR, fixed/variable, 10 Hz–50 kHz ±1 dB, THD+N at 1 kHz/0 dBFS A-weighted, separate max headphone figures."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.lineOutputVoltageVrms",
+          "research.signalToNoiseDb"
+        ]
       }
     },
     {

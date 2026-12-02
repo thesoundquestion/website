@@ -1353,6 +1353,180 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Only source-stated comparison facts and evaluated connections. No unsupported calculations, purchase advice or deployment claim."
+    },
+    "research/headphone/meze-105-aer": {
+      "fingerprint": "d54e2e804f3f3494",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://mezeaudio.com/products/105-aer",
+          "fields": "Manufacturer specifications: 42 Ω, 112 dB SPL/mW at 1 kHz, dynamic driver, dual 3.5 mm TS earcup inputs."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/meze-109-pro": {
+      "fingerprint": "a743b58f6622dda2",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://mezeaudio.com/products/109-pro",
+          "fields": "Manufacturer specifications: 40 Ω, 112 dB SPL/mW at 1 kHz, dynamic driver, dual 3.5 mm TS earcup inputs."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/sony-mdr-mv1": {
+      "fingerprint": "4c2fd425e5af6d5b",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.sony.co.uk/electronics/support/wired-headphones-headband/mdr-mv1/specifications",
+          "fields": "Sony UK specifications: 24 Ω at 1 kHz, 100 dB/mW, open dynamic, detachable cable and adapter."
+        },
+        {
+          "url": "https://www.sony.co.uk/headphones/products/mdr-mv1",
+          "fields": "Sony product details: 6.3 mm stereo plug and included adapter for 3.5 mm."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/cartridge/audio-technica-at-vm95sh": {
+      "fingerprint": "b789187ea0d12fcd",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/all/AT-VM95SH_UM_112301440_V1_11L_web_180702.pdf",
+          "fields": "Exact manual p1 visually inspected: dual moving magnet, 3.5 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g (2 g standard), nude Shibata and AT-VMN95SH."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/cartridge/audio-technica-vm540ml": {
+      "fingerprint": "d43fa16479506f6a",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/eu/VM_Cartridges_EN.pdf#page=11",
+          "fields": "Original VM catalogue p11 visually inspected: VM540ML column, 4 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g (2 g standard), nude MicroLine, VMN40ML."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/cartridge/denon-dl-103": {
+      "fingerprint": "c77ab854e2fba6f6",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.denon.com/on/demandware.static/-/Library-Sites-denon_apac_shared/default/dw78e89003/downloads/dl-103-owners-manual-global.pdf#page=14",
+          "fields": "Original DL-103 manual printed p13 visually inspected: 0.3 mV at 1 kHz/50 mm/s horizontal, moving coil, 40 Ω internal impedance ±20%, recommended load ≥100 Ω except transformer, 2.5 ±0.3 g."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/cartridge/sumiko-olympia": {
+      "fingerprint": "588265c6e1e07225",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://sumikophonocartridges.com/product/olympia-mm-phono-cartridge/",
+          "fields": "Manufacturer table: moving magnet, 4 mV at 3.54 cm/s/1 kHz, 47 kΩ, 100–200 pF, 1.8–2.2 g, 2 g recommended, elliptical stylus and compatible RS Olympia."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/source/cambridge-audio-dacmagic-100": {
+      "fingerprint": "f83a96cecb9ce1e0",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.cambridgeaudio.com/usa/en/products/hi-fi/dacmagic/dacmagic-100",
+          "fields": "Technical table: 20 Hz–20 kHz ±0.1 dB, <0.0025% THD at 1 kHz/0 dBFS/24-bit, 2.3 V RMS max RCA."
+        },
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/manuals/dacmagic-100",
+          "fields": "Rear panel and setup: coaxial and optical two-channel PCM, USB Type B audio input, RCA line output, supplied 12 V/2 A PSU only."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/source/cambridge-audio-dacmagic-200m": {
+      "fingerprint": "e348a6ef7342937a",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/products/hi-fi/dacmagic/dacmagic-200m",
+          "fields": "Technical table: 2.1 V RMS RCA, 4.2 V RMS XLR, fixed/variable, 10 Hz–50 kHz ±1 dB, THD+N at 1 kHz/0 dBFS A-weighted, separate max headphone figures."
+        },
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/manuals/dacmagic-200m",
+          "fields": "Rear and front panel: USB audio, stereo PCM coaxial/optical (only one connection per shared input), Bluetooth, RCA/XLR line, headphone socket, supplied power adapter only."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
     }
   },
   "approvedRemovals": {}

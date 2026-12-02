@@ -4,14 +4,14 @@
   "status": "research_only",
   "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
   "counts": {
-    "models": 115,
+    "models": 124,
     "ownedComparisonAnchors": 3,
     "newHeadphoneModels": 3,
     "newHeadphoneAmplifierModels": 5,
     "addedSpeakerModels": 13,
     "addedVinylModels": 13,
     "addedCommunityExpansionModels": 18,
-    "addedLocalIntakeModels": 25
+    "addedLocalIntakeModels": 34
   },
   "records": [
     {
@@ -5780,6 +5780,374 @@
         }
       ],
       "editorialNote": "For moving-magnet cartridges; compare the total capacitance including the cable. Do not connect its output to another phono input. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "headphone",
+      "id": "meze-105-aer",
+      "model": "Meze 105 AER",
+      "role": [
+        "headphone_listening"
+      ],
+      "calculationScope": "comparison_only",
+      "headphoneKind": "open-back dynamic",
+      "nominalImpedanceOhms": 42,
+      "sensitivityDb": 112,
+      "sensitivityBasis": "dB_SPL_per_mW",
+      "sensitivityConditions": "1 kHz",
+      "connection": "Dual 3.5 mm TS connectors at the earcups",
+      "sourceEvidence": [
+        {
+          "url": "https://mezeaudio.com/products/105-aer",
+          "fields": [
+            "Manufacturer specifications: 42 Ω, 112 dB SPL/mW at 1 kHz, dynamic driver, dual 3.5 mm TS earcup inputs."
+          ]
+        }
+      ],
+      "editorialNote": "These open headphones let sound in and out. Check your current headphone output and cable before buying an amplifier. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "headphone",
+      "id": "meze-109-pro",
+      "model": "Meze 109 Pro",
+      "role": [
+        "headphone_listening"
+      ],
+      "calculationScope": "comparison_only",
+      "headphoneKind": "open-back dynamic",
+      "nominalImpedanceOhms": 40,
+      "sensitivityDb": 112,
+      "sensitivityBasis": "dB_SPL_per_mW",
+      "sensitivityConditions": "1 kHz",
+      "connection": "Dual 3.5 mm TS connectors at the earcups",
+      "sourceEvidence": [
+        {
+          "url": "https://mezeaudio.com/products/109-pro",
+          "fields": [
+            "Manufacturer specifications: 40 Ω, 112 dB SPL/mW at 1 kHz, dynamic driver, dual 3.5 mm TS earcup inputs."
+          ]
+        }
+      ],
+      "editorialNote": "Open headphones let sound in and out. Compare comfort and how you listen, not just the numbers; check the cable and your existing output. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "headphone",
+      "id": "sony-mdr-mv1",
+      "model": "Sony MDR-MV1",
+      "role": [
+        "headphone_listening",
+        "recording_monitoring"
+      ],
+      "calculationScope": "comparison_only",
+      "headphoneKind": "open-back dynamic",
+      "nominalImpedanceOhms": 24,
+      "sensitivityDb": 100,
+      "sensitivityBasis": "dB_SPL_per_mW",
+      "sensitivityConditions": "Impedance specified at 1 kHz; sensitivity test frequency not stated",
+      "connection": "6.35 mm stereo plug; supplied 3.5 mm stereo adapter",
+      "sourceEvidence": [
+        {
+          "url": "https://www.sony.co.uk/electronics/support/wired-headphones-headband/mdr-mv1/specifications",
+          "fields": [
+            "Sony UK specifications: 24 Ω at 1 kHz, 100 dB/mW, open dynamic, detachable cable and adapter."
+          ]
+        },
+        {
+          "url": "https://www.sony.co.uk/headphones/products/mdr-mv1",
+          "fields": [
+            "Sony product details: 6.3 mm stereo plug and included adapter for 3.5 mm."
+          ]
+        }
+      ],
+      "editorialNote": "The open design is useful when leakage is acceptable, but not a sound-isolation choice. Try your existing headphone socket first. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "cartridge",
+      "id": "audio-technica-at-vm95sh",
+      "model": "Audio-Technica AT-VM95SH",
+      "role": [
+        "vinyl_playback"
+      ],
+      "calculationScope": "comparison_only",
+      "cartridgeType": "MM",
+      "outputMv": 3.5,
+      "outputReference": "1 kHz, 5 cm/s",
+      "recommendedLoadOhms": 47000,
+      "recommendedCapacitancePf": [
+        100,
+        200
+      ],
+      "trackingForceG": [
+        1.8,
+        2.2
+      ],
+      "recommendedTrackingForceG": 2,
+      "stylusType": "Nude Shibata",
+      "replacementStylus": "AT-VMN95SH",
+      "sourceEvidence": [
+        {
+          "url": "https://docs.audio-technica.com/all/AT-VM95SH_UM_112301440_V1_11L_web_180702.pdf",
+          "fields": [
+            "Exact manual p1 visually inspected: dual moving magnet, 3.5 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g (2 g standard), nude Shibata and AT-VMN95SH."
+          ]
+        }
+      ],
+      "editorialNote": "Use the moving-magnet (MM) phono setting. Count the cable toward total capacitance and check mounting and alignment. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "cartridge",
+      "id": "audio-technica-vm540ml",
+      "model": "Audio-Technica VM540ML",
+      "role": [
+        "vinyl_playback"
+      ],
+      "calculationScope": "comparison_only",
+      "cartridgeType": "MM",
+      "outputMv": 4,
+      "outputReference": "1 kHz, 5 cm/s",
+      "recommendedLoadOhms": 47000,
+      "recommendedCapacitancePf": [
+        100,
+        200
+      ],
+      "trackingForceG": [
+        1.8,
+        2.2
+      ],
+      "recommendedTrackingForceG": 2,
+      "stylusType": "Nude MicroLine",
+      "replacementStylus": "VMN40ML",
+      "sourceEvidence": [
+        {
+          "url": "https://docs.audio-technica.com/eu/VM_Cartridges_EN.pdf#page=11",
+          "fields": [
+            "Original VM catalogue p11 visually inspected: VM540ML column, 4 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.8–2.2 g (2 g standard), nude MicroLine, VMN40ML."
+          ]
+        }
+      ],
+      "editorialNote": "Use an MM phono input and check total capacitance, including the cable. The replacement needle is not the VM95-series needle. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "cartridge",
+      "id": "denon-dl-103",
+      "model": "Denon DL-103",
+      "role": [
+        "vinyl_playback"
+      ],
+      "calculationScope": "comparison_only",
+      "cartridgeType": "MC",
+      "outputMv": 0.3,
+      "outputReference": "1 kHz, 50 mm/s horizontal",
+      "recommendedLoadOhms": null,
+      "recommendedCapacitancePf": null,
+      "trackingForceG": [
+        2.2,
+        2.8
+      ],
+      "recommendedTrackingForceG": 2.5,
+      "sourceEvidence": [
+        {
+          "url": "https://www.denon.com/on/demandware.static/-/Library-Sites-denon_apac_shared/default/dw78e89003/downloads/dl-103-owners-manual-global.pdf#page=14",
+          "fields": [
+            "Original DL-103 manual printed p13 visually inspected: 0.3 mV at 1 kHz/50 mm/s horizontal, moving coil, 40 Ω internal impedance ±20%, recommended load ≥100 Ω except transformer, 2.5 ±0.3 g."
+          ]
+        }
+      ],
+      "editorialNote": "This low-output moving-coil (MC) cartridge needs suitable MC gain or a compatible step-up transformer. Denon recommends a load of at least 100 ohms without a transformer; 40 ohms is its internal impedance, not the recommended load. Check arm compatibility and the phono maker's settings. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "cartridge",
+      "id": "sumiko-olympia",
+      "model": "Sumiko Olympia",
+      "role": [
+        "vinyl_playback"
+      ],
+      "calculationScope": "comparison_only",
+      "cartridgeType": "MM",
+      "outputMv": 4,
+      "outputReference": "3.54 cm/s, 1 kHz",
+      "recommendedLoadOhms": 47000,
+      "recommendedCapacitancePf": [
+        100,
+        200
+      ],
+      "trackingForceG": [
+        1.8,
+        2.2
+      ],
+      "recommendedTrackingForceG": 2,
+      "stylusType": "Elliptical (0.3 × 0.7 mil)",
+      "replacementStylus": "RS Olympia",
+      "sourceEvidence": [
+        {
+          "url": "https://sumikophonocartridges.com/product/olympia-mm-phono-cartridge/",
+          "fields": [
+            "Manufacturer table: moving magnet, 4 mV at 3.54 cm/s/1 kHz, 47 kΩ, 100–200 pF, 1.8–2.2 g, 2 g recommended, elliptical stylus and compatible RS Olympia."
+          ]
+        }
+      ],
+      "editorialNote": "Use the MM setting. The output was measured at a different groove speed from some other cartridges, so do not rank their loudness by millivolts alone. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "source",
+      "id": "cambridge-audio-dacmagic-100",
+      "model": "Cambridge Audio DacMagic 100",
+      "role": [
+        "digital_playback"
+      ],
+      "calculationScope": "comparison_only",
+      "sourceKind": "Digital-to-analogue converter (DAC)",
+      "physicalInputTypes": [
+        "coaxial_spdif",
+        "optical_spdif",
+        "usb_audio"
+      ],
+      "physicalOutputTypes": [
+        "rca_line"
+      ],
+      "hasBuiltInDac": true,
+      "lineOutputVoltageVrms": 2.3,
+      "lineOutputVoltageStatement": "Maximum unbalanced 2.3 V RMS",
+      "frequencyResponseHz": [
+        20,
+        20000
+      ],
+      "frequencyResponseToleranceDb": 0.1,
+      "distortionStatement": "<0.0025% at 1 kHz, 0 dBFS, 24-bit",
+      "sourceEvidence": [
+        {
+          "url": "https://www.cambridgeaudio.com/usa/en/products/hi-fi/dacmagic/dacmagic-100",
+          "fields": [
+            "Technical table: 20 Hz–20 kHz ±0.1 dB, <0.0025% THD at 1 kHz/0 dBFS/24-bit, 2.3 V RMS max RCA."
+          ]
+        },
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/manuals/dacmagic-100",
+          "fields": [
+            "Rear panel and setup: coaxial and optical two-channel PCM, USB Type B audio input, RCA line output, supplied 12 V/2 A PSU only."
+          ]
+        }
+      ],
+      "editorialNote": "Connect the RCA output to LINE or AUX, never PHONO or speaker terminals. Set a TV or disc player to stereo PCM if using a digital input. Use the supplied power adapter. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+    },
+    {
+      "evidenceCheckedDate": "2026-12-02",
+      "evidenceTier": "manufacturer_primary_or_documented",
+      "price": null,
+      "priceCurrency": null,
+      "priceCheckedDate": null,
+      "availability": null,
+      "ratingsConsensus": null,
+      "roleOfRecord": "research_comparison_not_published_recommendation",
+      "category": "source",
+      "id": "cambridge-audio-dacmagic-200m",
+      "model": "Cambridge Audio DacMagic 200M",
+      "role": [
+        "digital_playback",
+        "headphone_listening"
+      ],
+      "calculationScope": "comparison_only",
+      "sourceKind": "Digital-to-analogue converter with headphone output",
+      "physicalInputTypes": [
+        "coaxial_spdif",
+        "optical_spdif",
+        "usb_audio",
+        "bluetooth"
+      ],
+      "physicalOutputTypes": [
+        "rca_line",
+        "balanced_xlr_line",
+        "headphone_out"
+      ],
+      "hasBuiltInDac": true,
+      "lineOutputVoltageVrms": null,
+      "lineOutputVoltageStatement": "Maximum 2.1 V RMS RCA; 4.2 V RMS balanced XLR; fixed or variable",
+      "frequencyResponseHz": [
+        10,
+        50000
+      ],
+      "frequencyResponseToleranceDb": 1,
+      "signalToNoiseDb": null,
+      "distortionStatement": "<0.0005% THD+N at 1 kHz, 0 dBFS, A-weighted",
+      "headphoneOutputPowerRating": "Manufacturer maximum >300 mW at 32 Ω and >65 mW at 150 Ω; distortion threshold for maximum not stated",
+      "sourceEvidence": [
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/products/hi-fi/dacmagic/dacmagic-200m",
+          "fields": [
+            "Technical table: 2.1 V RMS RCA, 4.2 V RMS XLR, fixed/variable, 10 Hz–50 kHz ±1 dB, THD+N at 1 kHz/0 dBFS A-weighted, separate max headphone figures."
+          ]
+        },
+        {
+          "url": "https://b2b.cambridgeaudio.com/usa/en/manuals/dacmagic-200m",
+          "fields": [
+            "Rear and front panel: USB audio, stereo PCM coaxial/optical (only one connection per shared input), Bluetooth, RCA/XLR line, headphone socket, supplied power adapter only."
+          ]
+        }
+      ],
+      "editorialNote": "Choose the line output and volume mode to suit your amplifier. Turn the level down before connecting; fixed output is not a volume control. Do not connect speaker terminals or PHONO. Headphone maximum ratings alone do not establish clean listening level. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
     }
   ],
   "existingPresetCrossReferences": [
