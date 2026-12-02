@@ -64,3 +64,15 @@ test('owned headphone electronics selections survive shared adapter and stay loa
  assert.equal(ownedHeadphoneEvidence(catalog,{headphone:by('HIFIMAN HE400se'),source:amp}).demand,null);
  assert.equal(ownedHeadphoneEvidence(catalog,{headphone:hp,source:by('WiiM Ultra')}).chain.powerRatingsAtNominalLoad.length,0);
 });
+
+import {vinylCostPlan} from '../system-builder/vinyl/cost-evidence.mjs';
+test('vinyl price references retain region, package quantity, ownership, expiry and incomplete accessories',()=>{
+ const q={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',stageId:'research/phono_preamp/fluance-pa10',destinationId:'research/speaker/edifier-mr3-studio',input:'line'};
+ const route=vinylRoute(catalog,q);
+ const opt={region:'CA',referenceDate:'2026-12-02',budget:600};
+ const r=vinylCostPlan(catalog,q,route,opt);assert.equal(r.knownSubtotal,659.97);assert.equal(r.fullTotal,null);assert.equal(r.budgetStatus,'known_parts_exceed_budget');assert.equal(r.parts.length,3);assert.equal(r.parts[2].quantity,1);
+ assert.equal(vinylCostPlan(catalog,q,route,{...opt,owned:[q.turntableId]}).knownSubtotal,309.98);
+ assert.equal(vinylCostPlan(catalog,q,route,{...opt,region:'US'}).knownSubtotal,null);
+ assert.equal(vinylCostPlan(catalog,q,route,{...opt,referenceDate:'2027-01-01'}).knownSubtotal,null);
+ assert.equal(vinylCostPlan(catalog,q,{status:'blocked'},opt).status,'unavailable');
+});

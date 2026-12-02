@@ -1,5 +1,6 @@
 import {loadEquipmentCatalog} from '../../equipment/catalog-client.mjs';
 import {VINYL_DESTINATIONS,vinylRoute,vinylCompareHref} from './engine.mjs';
+import {vinylCostPlan} from './cost-evidence.mjs';
 const $=id=>document.getElementById(id);let catalog;
 const option=(id,label)=>{const o=document.createElement('option');o.value=id;o.textContent=label;return o;};
 const link=(url,label)=>{const a=document.createElement('a');a.href=url;a.textContent=label;return a;};
@@ -15,6 +16,16 @@ function render(){const q={turntableId:$('deck').value,cartridge:$('cartridge').
  const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);if(dest?.source){const p=document.createElement('p');p.append(link(dest.source,dest.model+' documentation'));if(dest.phonoSource)p.append(' · ',link(dest.phonoSource,'additional connection instructions'));ev.append(p);}
  const downstream=dest?.kind==='preamp'?VINYL_DESTINATIONS.find(x=>x.id===q.downstreamId):null;
  if(downstream?.source){const p=document.createElement('p');p.append(link(downstream.source,downstream.model+' documentation'));ev.append(p);}
+ const costBox=$('vinyl-cost');costBox.replaceChildren();
+ const owned=Array.from(document.querySelectorAll('[data-owned]:checked')).map(el=>q[el.dataset.owned]).filter(Boolean);
+ const rawBudget=$('vinyl-budget').value;const cost=vinylCostPlan(catalog,q,r,{region:$('vinyl-region').value,owned,budget:rawBudget===''?null:Number(rawBudget)});
+ if(cost.status==='partial'){
+ const h=document.createElement('h3');h.textContent='Dated purchasing references';costBox.append(h);
+ const fmt=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:cost.currency}).format(n)+' '+cost.currency;
+ for(const row of cost.parts){const p=document.createElement('p');p.textContent=row.model+' · '+(row.owned?'Already owned (no new equipment cost)':row.amount===null?'Local price not verified':fmt(row.amount));if(row.observation&&!row.owned)p.append(' · ',link(row.observation.url,row.observation.seller+' · '+row.observation.checkedOn+' · '+row.observation.package));costBox.append(p);}
+ const total=document.createElement('p');total.id='vinyl-known-subtotal';total.textContent=cost.knownSubtotal===null?'No local numeric subtotal available':'Known equipment subtotal: '+fmt(cost.knownSubtotal);costBox.append(total);
+ const n=document.createElement('p');n.textContent='Not a complete installed cost. '+cost.missing.join('; ')+'. '+(cost.budgetStatus==='known_parts_exceed_budget'?'Known parts alone exceed the entered budget.':'Full budget fit is not established.');costBox.append(n);
+ }else if($('vinyl-region').value){const n=document.createElement('p');n.textContent='Cost references require a documented signal path first.';costBox.append(n);}
  $('result').hidden=false;}
 async function init(){try{catalog=await loadEquipmentCatalog();for(const [id,category] of [['deck','turntable'],['stage','phono_preamp']])for(const r of catalog.records.filter(x=>x.categories.includes(category)))$(id).append(option(r.id,r.model));for(const d of [...VINYL_DESTINATIONS].sort((a,b)=>Number(b.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))-Number(a.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))))if(d.kind==='unknown'||d.kind==='passive'||item(d.id))$('destination').append(option(d.id,d.model));$('destination').value='unknown';for(const d of VINYL_DESTINATIONS)if(d.kind==='passive'||(['powered','amplifier'].includes(d.kind)&&item(d.id)))$('downstream').append(option(d.id,d.model));const p=new URLSearchParams(location.search);for(const id of fields){const v=p.get(id);if(v&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;}describe();$('check').disabled=false;$('status').textContent=guideSystem==='powered'?'You chose powered speakers. Confirm the exact receiving model and input.':['receiver','passive'].includes(guideSystem)?'You chose a receiver or passive speaker system. Confirm the exact amplifier and input.':'Select your equipment and check the signal path.';}catch{$('status').textContent='Equipment catalogue unavailable. No connection verdict can be shown.';}}
 $('vinyl-form').addEventListener('submit',e=>{e.preventDefault();if(catalog)render();});for(const id of fields)$(id).addEventListener('change',()=>{if(catalog){describe();$('result').hidden=true;}});init();
