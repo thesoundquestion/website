@@ -170,3 +170,36 @@ test('cartridge exact-model comparisons preserve load, tracking and output refer
   assert.equal(c.profiles.find(p=>p.category==='cartridge').specifications.stylusType,'bonded conical');
   assert.equal(e.profiles.find(p=>p.category==='cartridge').specifications.stylusType,'bonded elliptical');
 });
+
+const vinylBatchDecks=['at-lp120xusb','at-lp60x','at-lp70x','fluance-rt81','fluance-rt81-plus','pro-ject-debut-evo-2'];
+for(const name of vinylBatchDecks)test('batch vinyl routing '+name,()=>{
+ const turntableId='research/turntable/'+name;
+ const base={turntableId,cartridge:'factory',stageId:'none',destinationId:'research/speaker/edifier-mr3-studio'};
+ const route=opts=>vinylRoute(catalog,{...base,...opts}).status;
+ const phonoOnly=name==='pro-ject-debut-evo-2';
+ assert.equal(route({mode:'line',input:'line'}),phonoOnly?'blocked':'documented_route');
+ assert.equal(route({mode:'phono',input:'line'}),'blocked');
+ assert.equal(route({mode:'phono',input:'line',stageId:'research/phono_preamp/art-dj-pre-ii'}),'documented_route');
+ assert.equal(route({mode:'phono',input:'line',stageId:'research/phono_preamp/fosi-box-x5'}),'conditional');
+ assert.equal(route({mode:'phono',input:'phono_mm',destinationId:'legacy/amp/yamaha-r-s700'}),'documented_route');
+ assert.equal(route({mode:'line',input:'phono_mm',destinationId:'legacy/amp/yamaha-r-s700'}),'blocked');
+ assert.equal(route({mode:'phono',input:'line',stageId:'research/phono_preamp/art-dj-pre-ii',destinationId:'generic-passive'}),'blocked');
+ assert.equal(route({mode:'phono',input:'line',stageId:'research/phono_preamp/art-dj-pre-ii',cartridge:'unknown'}),'conditional');
+});
+test('AT95E is not VM95E; manufacturer conditions retained',()=>{
+ const r=catalog.records.find(x=>x.id==='research/cartridge/at95e');
+ const s=r.profiles.find(p=>p.category==='cartridge').specifications;
+ assert.equal(s.outputMv,3.5);assert.equal(s.outputReference,'1 kHz, 5 cm/s');
+ assert.deepEqual(s.trackingForceG,[1.5,2.5]);assert.equal(s.recommendedLoadOhms,47000);
+ assert.deepEqual(s.recommendedCapacitancePf,[100,200]);assert.equal(s.replacementStylus,'ATN95E');
+});
+test('ART and Fosi phono stages preserve known and unknown input loading',()=>{
+ const a=catalog.records.find(x=>x.id==='research/phono_preamp/art-dj-pre-ii');
+ const f=catalog.records.find(x=>x.id==='research/phono_preamp/fosi-box-x5');
+ const rows=buildEquipmentComparison(a,f,{category:'phono_preamp'}).rows;
+ const row=k=>rows.find(x=>x.key===k);
+ assert.equal(row('inputResistanceOhms').left.value,47000);
+ assert.equal(row('inputResistanceOhms').right.known,false);
+ assert.deepEqual(row('inputCapacitancePf').left.value,[100,200]);
+ assert.equal(row('inputCapacitancePf').right.known,false);
+});

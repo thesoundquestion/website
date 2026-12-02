@@ -269,37 +269,48 @@
     "research/turntable/at-lp60x": {
       "fingerprint": "75ac2079",
       "model": "Audio-Technica AT-LP60X",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf",
-          "claims": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, speedsRpm, replacementStylus, cartridgeReplaceable, phonoOutputMv, lineOutputMv, outputReference, builtInGainDb, wowFlutter, snr"
+          "claims": "2019 manual pp. 10–11: automatic belt drive 33⅓/45; VM cartridge; PHONO 2.5 mV and LINE 150 mV nominal at 1 kHz, 5 cm/s; 36 dB RIAA; <0.25% WTD at 3 kHz; >50 dB DIN-B; ATN3600L replacement. Exact installed cartridge body not independently confirmed."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "2019 manual confirms VM type and stylus but not exact installed cartridge body name; verify revision and factory cartridge identity before final certification.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/turntable/at-lp70x": {
       "fingerprint": "aa9ff559",
       "model": "Audio-Technica AT-LP70X",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audio-technica.com/all/AT-LP70X-UM-EN.pdf",
+          "claims": "Manual connection and specification sections: 33⅓/45 belt drive, integral nonremovable AT-VM95C, switchable RCA PHONO/LINE, AT-VMN95C replacement; distinct from BT version."
+        },
         {
           "type": "manufacturer",
           "url": "https://audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1484",
@@ -309,25 +320,35 @@
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/turntable/at-lp120xusb": {
       "fingerprint": "df9d7cce",
       "model": "Audio-Technica AT-LP120XUSB",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audio-technica.com/eu/AT-LP120XUSB_UM_162501380_V1_EN_web_190312.pdf",
+          "claims": "Manual pp. 8,15: fully manual direct drive 33⅓/45/78, AT-VM95E, replaceable headshell/cartridge, adjustable tracking and antiskate, switchable RCA PHONO/LINE and USB audio; 78 RPM needs appropriate stylus."
+        },
         {
           "type": "manufacturer",
           "url": "https://www.audio-technica.com.hk/index.php?cid=30&lang=eng&op=productdetails&pid=1373&sid=52",
@@ -337,25 +358,35 @@
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/turntable/fluance-rt81": {
       "fingerprint": "55dc16ec",
       "model": "Fluance RT81",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+          "claims": "Manufacturer comparison: original RT81 with AT95E, switchable built-in preamp; not RT81+ or RT82. Product and comparison chart confirm belt drive and auto-stop."
+        },
         {
           "type": "manufacturer",
           "url": "https://www.fluance.com/turntable-comparison-chart",
@@ -375,25 +406,35 @@
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/turntable/fluance-rt81-plus": {
       "fingerprint": "a53379eb",
       "model": "Fluance RT81+",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.fluance.com/rt81-plus-elite-high-fidelity-vinyl-turntable-glossblack",
+          "claims": "Manufacturer exact RT81+ page and comparison: AT-VM95E, belt drive, switchable phono stage, VM95 stylus range, replaceable cartridge; not RT81 or RT82."
+        },
         {
           "type": "manufacturer",
           "url": "https://www.fluance.com/turntable-comparison-chart",
@@ -413,18 +454,23 @@
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/turntable/fluance-rt82": {
       "fingerprint": "2376038a",
@@ -468,30 +514,35 @@
     "research/phono_preamp/art-dj-pre-ii": {
       "fingerprint": "8129e555",
       "model": "ART DJ PRE II",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.artproaudio.com/phonopreamps/product/230740/djpreii",
-          "claims": "Exact-model source: cartridgeTypes, physicalInputTypes, physicalOutputTypes, inputResistanceOhms, inputCapacitancePf, maximumGainDb, gainTrimDb, maxInputMv, maxInputCondition, maxOutputVrms, rumbleFilter"
+          "claims": "RCA in/out, 47 kΩ parallel with selectable 100/200 pF; ±10 dB gain trim, maximum 45 dB at 1 kHz, 40 mV RMS input at 1 kHz with gain unspecified, 1.4 V RMS max output, switchable low cut."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Raw MM phono to stage to line only; actual gain/load/headroom conditional.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/phono_preamp/fluance-pa10": {
       "fingerprint": "6cae21b5",
@@ -530,30 +581,36 @@
     "research/phono_preamp/fosi-box-x5": {
       "fingerprint": "727c902b",
       "model": "Fosi Audio Box X5",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://fosiaudio.com/products/box-x5-phono-preamp",
-          "claims": "Exact-model source: cartridgeTypes, physicalInputTypes, physicalOutputTypes, gainDb, inputResistanceOhms, inputCapacitancePf, groundTerminal"
+          "claims": "Product details: MM/MC RCA input, RCA output, 38/48/56/66 dB gain, ground terminal and 16 V 1 A supply. Exact resistance/capacitance not stated in reviewed specification table; keep unknown."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "Exact input resistance and capacitance remain unknown; route must stay conditional.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Raw MM phono to stage to line only; actual gain/load/headroom conditional.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/cartridge/at-vm95c": {
       "fingerprint": "37ce02a8",
@@ -632,30 +689,35 @@
     "research/cartridge/at95e": {
       "fingerprint": "936e826f",
       "model": "Audio-Technica AT95E",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://docs.audio-technica.com/eu/AT95E_Manual_10LAN_112301311_V1_V170720.pdf",
-          "claims": "Exact-model source: cartridgeType, outputMv, outputReference, recommendedLoadOhms, recommendedCapacitancePf, trackingForceG, recommendedTrackingForceG, stylusType, replacementStylus"
+          "claims": "2017 manual, English specifications: VM cartridge, 3.5 mV at 1 kHz and 5 cm/s, 47 kΩ, 100–200 pF, 1.5–2.5 g (2 g standard), bonded elliptical, ATN95E replacement; connect to MM phono."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Manufacturer-rated MM cartridge comparison only, no automatic tonearm fit.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     },
     "research/cartridge/ortofon-om10": {
       "fingerprint": "3afad014",
@@ -1196,18 +1258,23 @@
     "research/phono_preamp/schiit-mani-3": {
       "fingerprint": "8de97ac9",
       "model": "Schiit Mani 3",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.schiit.com/products/mani-3",
           "claims": "Exact-model source: cartridgeTypes, physicalInputTypes, physicalOutputTypes, gainDb, inputResistanceOhms, mcResistanceOptionsOhms, inputCapacitancePf, rumbleFilter"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.schiit.com/guides?gad=1&guide=4",
+          "claims": "Mani 3 setup steps 2–3: MM fixed 47kΩ/50pF; rear resistance and capacitance switches modify MC only."
         }
       ],
       "checks": {
         "identity": "verified",
-        "manufacturerSpecs": "verified",
+        "manufacturerSpecs": "unknown",
         "signalRoles": "unknown",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
@@ -1218,36 +1285,43 @@
       },
       "unknowns": [
         "47 kΩ refers to MM mode only. Confirm actual mode, cartridge load, cable capacitance and gain-specific overload. Distinct from Mani 2.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
+        "BLOCKER: current inputCapacitancePf array is not mode-qualified. Manufacturer guide explicitly limits 50/100/150/200 pF selection to MC; MM fixed 50 pF. Correct source master and comparison presentation before certification."
       ]
     },
     "research/turntable/pro-ject-debut-evo-2": {
       "fingerprint": "dac18091",
       "model": "Pro-Ject Debut EVO 2",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.project-audio.com/en/product/debut-evo-2/",
-          "claims": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, cartridgeReplaceable"
+          "claims": "Manufacturer page: belt drive, Pick it MM EVO factory configuration, RCA phono sockets and phono cable; no line-level output assumed. Cartridge replacement and balanced path require separately compatible cartridge."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Manufacturer product configuration; regional cartridge bundle and replacement stylus need verification. Distinct from Debut Carbon EVO. No line output assumed.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
+        "Regional cartridge bundle and replacement stylus require confirmation.",
+        "New model-specific route and comparison tests await CI."
+      ],
+      "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs"
+      ],
+      "regressionEvidence": "New batch tests pending CI."
     }
   },
   "examples": {}
