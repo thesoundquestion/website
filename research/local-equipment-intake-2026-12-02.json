@@ -1,0 +1,2738 @@
+{
+  "schemaVersion": "tsq.equipment-intake.v1",
+  "status": "review_only_not_runtime_catalogue",
+  "catalogueBase": "187d98cb8ef17eb86433f20e072d57a4b0e151cc",
+  "sourceSnapshot": "0f59ef461869f8eadf2e4545c2b6cf936c2f6b73e6834da11b6660cefaf270c4",
+  "counts": {
+    "existing_exact_name_or_alias_review": 4,
+    "new_candidate_requires_admission": 302,
+    "hold_incomplete_or_ambiguous": 33
+  },
+  "notes": [
+    "Exact normalized model/alias matching only; variants and near matches require review.",
+    "No candidate is automatically admitted. Verify exact model, individual claims, connections, load and power conditions, then use source-master and existing gates.",
+    "Unknown information is not evidence of incompatibility, poor sound or need to upgrade."
+  ],
+  "records": [
+    {
+      "model": "RSL Speedwoofer 10S MKII",
+      "category": "subwoofer",
+      "existingIds": [
+        "research/subwoofer/rsl-speedwoofer-10s-mkii"
+      ],
+      "reviewStatus": "existing_exact_name_or_alias_review",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer SP-FS52",
+      "category": "passive_speaker",
+      "existingIds": [
+        "research/speaker/pioneer-sp-fs52"
+      ],
+      "reviewStatus": "existing_exact_name_or_alias_review",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Wharfedale Diamond 121",
+      "category": "passive_speaker",
+      "existingIds": [
+        "legacy/speaker/wharfedale-diamond-12-1"
+      ],
+      "reviewStatus": "existing_exact_name_or_alias_review",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pro-Ject Debut EVO 2",
+      "category": "turntable",
+      "existingIds": [
+        "research/turntable/pro-ject-debut-evo-2"
+      ],
+      "reviewStatus": "existing_exact_name_or_alias_review",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Dayton Audio B652-AIR",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk PSW10",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer VSX-822",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer SP-BS21-LR",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "RSL Speedwoofer 10E",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT-VM95ML",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "HIFIMAN Edition XS",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "WiiM Mini",
+      "category": "streamer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SVS SB-1000 Pro",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "MOTU M4",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Drop Sennheiser HD 6XX",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "FiiO FT1 Pro",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "WiiM Pro",
+      "category": "streamer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SSL 2+",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-X3800H",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Onkyo TX-RZ30",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Ortofon 2M Red",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "HIFIMAN Sundara",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R1700BTs",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT-VMN95ML",
+      "category": "replacement_stylus",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SVS SB-1000",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fluance RT85",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pro-Ject Debut Carbon EVO",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R1280DBs",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audient iD14 MKII",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "MOTU M2",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Onkyo TX-NR7100",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Nagaoka MP-110",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Ortofon 2M Blue",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha CD-S303",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "HIFIMAN Ananda Nano",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL DL200",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Loxjie A30",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Loxjie A40",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL AO300",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Infinity Primus 250",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Monitor Audio Bronze BX5",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "iFi ZEN Air Phono",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Schiit Mani 2",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "U-Turn Pluto 2",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R1280Ts",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R1855DB",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto ORA4",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier T5",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "REL T/5x",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "REL T/7x",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-1600",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Arturia MiniFuse 4",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audient iD24",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Focusrite Scarlett 4i4 (4th Gen)",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-S720W",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-X3400H",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-X3500H",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-X3700H",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-X3900H",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Integra DRX-3.4",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz CINEMA 40",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz CINEMA 50",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz SR6010",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz SR6012",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Onkyo TX-RZ50",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Onkyo TX-RZ70",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sony STR-K880",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha RX-A670",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT-VM740xML",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT-VM745xML",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT-VM95SH",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT91B",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica VM540ML",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon DL-103",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sumiko Olympia",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon DCD-1800R",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fosi Audio Merak",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz CD5001",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz CD5004",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "NAD C 538",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Nakamichi OMS-7AII",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Onkyo C-7030",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sanyo DAD-M15",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL PL150",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL PL200",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Tandberg 3015A",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha CD-S300",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "KEF R6 Meta",
+      "category": "center_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Monitor Audio Silver C250 7G",
+      "category": "center_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk Monitor XT35",
+      "category": "center_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "JVC FS-SD990",
+      "category": "compact_system",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Cambridge Audio DacMagic 100",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Cambridge Audio DacMagic 200M",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fosi Audio ZD3",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL D1",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Topping E50 III",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Topping E70 Velvet",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon DVD-2900",
+      "category": "disc_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "miniDSP 2x4",
+      "category": "dsp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audeze LCD-X (2021)",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica ATH-R70x",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "beyerdynamic DT 990 PRO (250 ohm)",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Focal Elex",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Meze 105 AER",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Meze 109 Pro",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Philips Fidelio X2HR",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sennheiser HD 490 PRO Plus",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sennheiser HD 550",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sennheiser HD 650",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sennheiser HD 660S2",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sony MDR-MV1",
+      "category": "headphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Schiit Magni 3+",
+      "category": "headphone_amplifier",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "FiiO K5 Pro",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "FiiO K7",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fosi Audio ZH3",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL DL100",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL DO400",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL RAW-MDA1",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Topping DX1 II",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Topping DX3 Pro+",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Topping DX5 II",
+      "category": "headphone_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Drop + EPOS PC38X",
+      "category": "headset",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "EPOS H6PRO Closed",
+      "category": "headset",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk Signature Elite ES10",
+      "category": "height_surround_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "KZ ZSX",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Tangzu Wan'er II",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Truthear ZERO (Blue)",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "AIYIMA T9 Pro",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Dayton Audio HTA100",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fosi Audio BT20A",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fosi Audio BT20A MAX",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "NAD C 326BEE",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Rega Brio Mk II",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha AX-592",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha CA-1000",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audient EVO SP8",
+      "category": "mic_preamp_expander",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Bowers & Wilkins 685",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Bowers & Wilkins DM602 S1",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Bowers & Wilkins Matrix 804",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Canton C 871",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "DALI Spektor 2",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "ELAC Carina BS243",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Insignia NS-B2111",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "JBL L150A",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Klipsch Cornwall I",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Monitor Audio Silver 50 7G",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Paradigm 9se Mk II",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Paradigm Monitor 7 v2",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Paradigm Premier 800F",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk LSiM 703",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk RT600i",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk T50",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sound Artist LS3/5A",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Wharfedale Diamond 12.3i",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Wharfedale Diamond 220",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Wharfedale Linton 25i",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Cambridge Audio Alva Duo",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Musical Fidelity V90-LPS",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pro-Ject Phono Box S",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pro-Ject Phono Box S2",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Trigon Advance III",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Qudelix-5K",
+      "category": "portable_dac_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "AIYIMA A07",
+      "category": "power_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio Research D400",
+      "category": "power_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL DA-1",
+      "category": "power_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R2750DB",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto REN",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto YU",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto YU2",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto YU4",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto YU6",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Ruark MR1 MkIII",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio Research SP9",
+      "category": "preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fosi Audio P3",
+      "category": "preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Harman Kardon 430",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Luxman R-114",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Luxman R-115",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz 2230B",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz SR4023",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz SR4320",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "NAD 7100",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "NAD 740",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer SX-636",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Saba RS 910",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sansui 210",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sansui 5000X",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sansui QRX-3500",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha R-S300",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha RX-596",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "WiiM Pro Plus",
+      "category": "streamer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "ADAM Audio T5V",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "ADAM Audio T7V",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "JBL 306P",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kali Audio LP-6 V2",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "PreSonus Eris 4.5 BT",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Klipsch RP-1200SW",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk Monitor XT12",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SVS PB-1000 Pro",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Velodyne Impact 10",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Wharfedale SW150",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Monitor Audio Bronze FX",
+      "category": "surround_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT-LP60XBT",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT-LPW40WN",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Dual 1019",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Hitachi HT-463",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Insignia NS-BTST21",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Marantz 6270Q",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pro-Ject Debut Carbon Esprit SB",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Rega Planar 1",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Rega Planar 2",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-1200MK2",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-1200MK7",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-1500C",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Simgot EW200",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Truthear ZERO:RED",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "7Hz Zero 2",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Moondrop Aria",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Truthear HEXA",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Infinity Primus 150",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "NEUMI BS5",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer SP-BS22-LR",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk Signature S15",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sony PS-LX310BT",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Behringer U-PHORIA UM2",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "MOTU 1248",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SSL 2",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Universal Audio Apollo Twin X",
+      "category": "audio_interface",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-S750H",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon AVR-X1100W",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha RX-V677",
+      "category": "av_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Ortofon OM 5E",
+      "category": "cartridge",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Onkyo DX-6620",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Onkyo DX-6810",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer PD-4300",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sony CDP-190",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sony CDP-490",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG100A",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG200A",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG340A",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG390",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG420A",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG460A",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG470A",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Technics SL-PG490",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha CDX-400",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha CDX-480",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Yamaha CDX-570",
+      "category": "cd_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Infinity Primus C25",
+      "category": "center_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer SP-C22",
+      "category": "center_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Eversolo DAC-Z6",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Geshelli Labs J2 AKM",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Schiit Modi 3+",
+      "category": "dac",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sony BDP-S6700",
+      "category": "disc_player",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "7Hz Salnotes Zero",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "ARTTI T10",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "KZ Castor Bass Edition",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "LETSHUOER S12",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "LETSHUOER S12 Pro",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Simgot EW100P",
+      "category": "iem",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Cambridge Audio AXA25",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Dayton Audio HTA100BT",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Douk Audio X1",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sabaj A4",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL A12",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL SA100",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "SMSL SA300",
+      "category": "integrated_amp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "AKG C414",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT4040",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Audio-Technica AT4050",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Electro-Voice RE20",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Mojave MA-201",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Neumann TLM 103",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Neumann TLM 49",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Rode NT1-A",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sennheiser MD 441",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Shure SM7B",
+      "category": "microphone",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "TASCAM Model 12",
+      "category": "mixer_recorder",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Ascend Acoustics CBM-170 SE",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Boston Acoustics CR65",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Boston Acoustics CR75",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Cambridge SoundWorks M50",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Chane A1.5",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Dayton Audio MK602X",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Infinity Primus 360",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Jamo C 91",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Jamo Concert C 93 II",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Jamo Concert C 95 II",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Jamo S801",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Jamo S803",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Jamo S807",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Jamo S809",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "JBL Studio 530",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto YU Passive 4",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto YU Passive 5",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Klipsch R-610F",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Klipsch RP-150M",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Klipsch Synergy Black Label B-200",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Micca MB42X",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Monoprice Encore B5",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "NEUMI Silk 4",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "OSD Nero MB5",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk Signature S20e",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Triangle Borea BR02",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Vandersteen 2Ce Signature",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Wharfedale Diamond 10.2",
+      "category": "passive_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Cambridge Audio Alva Solo",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "iFi ZEN Phono",
+      "category": "phono_preamp",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier M601DB",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R1280DB",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R1280T",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier R2000DB",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier S880DB",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Edifier S880DB MKII",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kanto ORA",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Klipsch R-41PM",
+      "category": "powered_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "AIYIMA T10",
+      "category": "preamp_dac",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Cambridge Audio AXR85",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer SX-1250",
+      "category": "stereo_receiver",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Argon Audio Solo",
+      "category": "streamer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Bluesound NODE 3i",
+      "category": "streamer",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Amphion One15",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "ATC SCM12",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Kali Audio IN-5",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "M-Audio AV40",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "PreSonus Eris 3.5",
+      "category": "studio_monitor",
+      "existingIds": [],
+      "reviewStatus": "hold_incomplete_or_ambiguous",
+      "sourceReviewState": "hold_incomplete_or_ambiguous",
+      "automaticAdmission": false
+    },
+    {
+      "model": "BIC America F12",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Dayton Audio SUB-1000",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Dayton Audio SUB-1200",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Emotiva Airmotiv XS12",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Infinity Primus PS-8",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Polk PSW110",
+      "category": "subwoofer",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Denon DP-23F",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fluance RT80",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Fluance RT83",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Pioneer PL-115D",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sansui FR-D3",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sony PS-X20",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "field_verified_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "U-Turn Orbit Plus",
+      "category": "turntable",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    },
+    {
+      "model": "Sonos Era 100",
+      "category": "wireless_speaker",
+      "existingIds": [],
+      "reviewStatus": "new_candidate_requires_admission",
+      "sourceReviewState": "inherited_research_review_candidate",
+      "automaticAdmission": false
+    }
+  ]
+}
