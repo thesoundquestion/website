@@ -20,3 +20,18 @@ for(const sourceModel of ['WiiM Amp Pro','WiiM Amp Ultra','WiiM Ultra'])for(cons
 test('high-level RSL route stays conditional and model conflict blocks wiring',()=>{assert.equal(subwooferConnections({ampName:'Fosi Audio V3 Mono',subName:'RSL Speedwoofer 10S MKII',ampOutput:'speaker_only'}).direct,false);assert.equal(evaluateSubwooferConnection({sourceModel:'Fosi Audio V3 Mono',subModel:'RSL Speedwoofer 10S MKII',reportedSourceOutput:'speaker'}).compatible,false);assert.equal(subwooferConnections({ampName:'WiiM Amp Ultra',subName:'RSL Speedwoofer 10S MKII',ampOutput:'speaker_only'}).direct,false);});
 
 test('explicit RSL port and WiiM full-range choice survive model lookup',()=>{const args={ampName:'WiiM Amp Ultra',subName:'RSL Speedwoofer 10S MKII'};assert.equal(subwooferConnections({...args,subInput:'speaker_high'}).direct,false);assert.equal(subwooferConnections({...args,highPass:'none'}).bassStatus,'not_present');});
+
+import {exactOwnedPath} from '../system-builder/exact-owned-path.mjs';
+test('owned Vibelink ratings follow exact input and exact speaker nominal load without becoming continuous watts',()=>{
+ const args={source:by('WiiM Ultra'),amp:by('WiiM Vibelink Amp'),speaker:by('PSB Image B5')};
+ const a=exactOwnedPath({...args,connection:'analog'}),d=exactOwnedPath({...args,connection:'optical'});
+ assert.deepEqual(a.ratings.map(r=>r.wattsPerChannel),[60]);assert.deepEqual(d.ratings.map(r=>r.wattsPerChannel),[100]);assert.equal(exactOwnedPath(args).ratings.length,0);
+ assert.equal(a.headroomStatus,'not_certified');assert.ok(a.routes.some(r=>r.kind==='analog'));assert.ok(a.routes.some(r=>r.kind==='optical'));
+ assert.equal(exactOwnedPath({...args,speaker:by('Wharfedale Diamond 12.1i'),connection:'analog'}).ratings.length,0);
+ assert.ok(exactOwnedPath({...args,connection:'usb'}).messages.some(x=>x.includes('not verified')));
+});
+test('powered and mono routes retain distinct amplification requirements',()=>{
+ const args={source:by('WiiM Ultra'),amp:by('Fosi Audio V3 Mono'),speaker:by('PSB Image B5'),connection:'analog'};
+ assert.ok(exactOwnedPath(args).limits.some(x=>x.includes('one-channel')));
+ const powered=exactOwnedPath({...args,speaker:by('Edifier MR3')});assert.ok(powered.messages.some(x=>x.includes('Do not connect')));assert.equal(powered.ratings.length,0);
+});

@@ -13,6 +13,7 @@ import {builderIntent,builderFieldRequirement,handoffBuilderIntent,validateBuild
 import {isPoweredSpeakerModel,isPoweredSpeakerRecord,availableSpeakersForIntent,POWERED_AMP_MESSAGE} from './speaker-route.mjs';
 import {loadEquipmentCatalog} from '../equipment/catalog-client.mjs';
 import {sharedGearAsLegacyView} from './shared-gear-adapter.mjs';
+import {exactOwnedPath} from './exact-owned-path.mjs';
 import {loadRegionalPriceTiers} from '../equipment/price-tier-client.mjs';
 import {preferVerifiedPriceTier,pricingPreferenceCoverage,validPricePreference} from '../equipment/price-preference.mjs';
 import {listeningCatalogOptions,listeningStudioCandidates,describeStudioMonitor} from '../equipment/builder-catalog-options.mjs';
@@ -979,6 +980,19 @@ document.addEventListener('DOMContentLoaded', () => {
       headphoneDacChoice:String(data.get('headphoneDacChoice')||''),
       headphoneSource:String(data.get('headphoneSource')||'unknown')
     };
+    // Keep exact input/load evidence visible even when a new device lacks a
+    // certified continuous-power preset. No purchase recommendation is implied.
+    const exactRecord=kind=>availableShared(kind).find(r=>r.model===own[kind].name||r.aliases?.includes(own[kind].name));
+    const exactPath=exactOwnedPath({source:exactRecord('source'),amp:exactRecord('amp'),speaker:exactRecord('speaker'),connection:request.connection});
+    if(exactPath&&(exactPath.messages.length||exactPath.limits.length)){
+      const block=el('section','sb-preview sb-exact-owned-path');
+      addText(block,'h3','Your exact equipment connections');
+      for(const line of exactPath.messages)addText(block,'p',line);
+      for(const line of exactPath.limits)addText(block,'p',line,'sb-help');
+      for(const rating of exactPath.ratings)addText(block,'p',rating.wattsPerChannel+' W/channel at '+rating.loadOhms+' Ω · '+(rating.channelsDriven?rating.channelsDriven+' channel(s) driven · ':'')+rating.testConditions,'sb-facts');
+      for(const ref of exactPath.references)link(block,ref.url,ref.model+' specifications');
+      shop.append(block);
+    }
     const partyPassiveRoute=(primary==='party'||useCase==='party') &&
       arch==='passive_separates' && powered!=='battery';
     const ownership = anyOwned ? ownershipPlan({own,request,inventory,catalog:sharedCatalog}) : null;
