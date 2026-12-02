@@ -54,14 +54,14 @@ export function subwooferConnections({
   const declaredOutput=value(ampOutput,SUB_SIGNAL_OUTPUTS);
   const declaredInput=value(subInput,SUB_SIGNAL_INPUTS);
   const output=a?.output||declaredOutput;
-  const input=s?.input||declaredInput;
+  const input=s?.input==='both'&&['rca_line','speaker_high'].includes(declaredInput)?declaredInput:s?.input||declaredInput;
   const mismatch=Boolean(a&&declaredOutput!=='unknown'&&declaredOutput!==a.output)||
     Boolean(s&&declaredInput!=='unknown'&&declaredInput!==s.input&&!(s.input==='both'&&['rca_line','speaker_high'].includes(declaredInput)));
   const assumedSub=Boolean(!s&&subOwned==='no'&&declaredInput==='unknown');
   const warnings=[];
   const facts=[];
   if(a)facts.push(a.label+' has a manufacturer-documented subwoofer output.');
-  if(s)facts.push(s.label+' has a documented '+(s.input==='rca_line'?'RCA line-level':'speaker-level')+' input.');
+  if(s)facts.push(s.label+' has a documented '+(s.input==='both'?'RCA line-level and speaker-level':s.input==='rca_line'?'RCA line-level':'speaker-level')+' input.');
   if(mismatch)warnings.push('Your selections do not agree with the saved manufacturer connection facts. Check the exact model/revision and back-panel labels before wiring.');
   let kind='check';
   let title='Check the subwoofer connections first';
@@ -143,7 +143,9 @@ export function subwooferConnections({
   if(assumedSub)warnings.push('You have not chosen a particular subwoofer yet. The connection route may change with the model you buy.');
   let mainBass='The main speakers will normally keep playing bass. A subwoofer’s low-pass control only changes what the sub plays; it does not automatically take bass away from the main speakers.';
   let bassStatus='not_verified';
-  if(a?.highPass==='documented'&&!mismatch&&output==='sub_rca'){
+  if(highPass==='none'&&a?.highPass==='documented'&&!mismatch&&output==='sub_rca'&&a.label.startsWith('WiiM')){
+    bassStatus='not_present';mainBass='With Main Speakers Output Bass enabled, the WiiM leaves the main speakers full-range. No high-pass benefit is assumed.';
+  }else if(a?.highPass==='documented'&&!mismatch&&output==='sub_rca'){
     bassStatus='supported_when_configured';
     mainBass=a.highPassNote;
   }else if(highPass==='documented'){

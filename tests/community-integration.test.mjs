@@ -18,3 +18,5 @@ for(const sourceModel of ['WiiM Amp Pro','WiiM Amp Ultra','WiiM Ultra'])for(cons
  assert.equal(subwooferConnections({ampName:sourceModel,subName:subModel}).verifiedModelPath,true);
 });
 test('high-level RSL route stays conditional and model conflict blocks wiring',()=>{assert.equal(subwooferConnections({ampName:'Fosi Audio V3 Mono',subName:'RSL Speedwoofer 10S MKII',ampOutput:'speaker_only'}).direct,false);assert.equal(evaluateSubwooferConnection({sourceModel:'Fosi Audio V3 Mono',subModel:'RSL Speedwoofer 10S MKII',reportedSourceOutput:'speaker'}).compatible,false);assert.equal(subwooferConnections({ampName:'WiiM Amp Ultra',subName:'RSL Speedwoofer 10S MKII',ampOutput:'speaker_only'}).direct,false);});
+
+test('explicit RSL port and WiiM full-range choice survive model lookup',()=>{const args={ampName:'WiiM Amp Ultra',subName:'RSL Speedwoofer 10S MKII'};assert.equal(subwooferConnections({...args,subInput:'speaker_high'}).direct,false);assert.equal(subwooferConnections({...args,highPass:'none'}).bassStatus,'not_present');});
