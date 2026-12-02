@@ -45,6 +45,68 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Source-field review only: approve manufacturer 1 W (2.83 V) anechoic sensitivity reference and 8 Ω nominal/4 Ω minimum exactly as stated for the named Alpha model. Program power is not continuous damage threshold, 87/89 dB in-room is not assumed measured in visitor room, and compatibility, distortion-limited headroom and safe loudness of any amp/speaker pairing require separate checks. AI-reviewed, not independently bench-measured or human deployment-approved."
+    },
+    "research/turntable/fluance-rt82": {
+      "fingerprint": "2c19e7cb419b97a4",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.fluance.com/rt82t-reference-high-fidelity-vinyl-turntable-black-gloss?___store=fluance_ca",
+          "fields": "Exact RT82 factory OM 10 moving magnet cartridge, Stylus 10, belt/servo drive, defeatable auto-stop and no built-in phono stage. Canada page lists CAD 349.99 for black turntable alone; price not a system total."
+        },
+        {
+          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+          "fields": "RT82 no built-in preamp, factory OM10 and servo; separate from RT81 and RT81+."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Factory OM10, raw PHONO to compatible MM stage or MM receiver input only. Rejects LINE mode, raw phono into line and direct passive speakers; not a buying recommendation. Approval applies to displayed source facts and evaluated conditional routes only; unresolved checks remain explicit. Not independent measurement, complete system certification or release approval."
+    },
+    "research/phono_preamp/fluance-pa10": {
+      "fingerprint": "68902859b6c8c969",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.fluance.com/pa10-phono-turntable-preamplifier",
+          "fields": "Manufacturer specification table: MM, 38 dB gain, 47 kΩ input, 100 pF input capacitance, selectable 20 Hz rumble filter, RCA L/R in/out, ground terminal, supplied 24 V 500 mA adapter. Conflicting output-voltage entries not promoted."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "MM raw phono to RIAA stage to line-level destination only; rejects double equalization. No MC support inferred, no claim of cartridge loading or overload clearance. Approval applies to displayed source facts and evaluated conditional routes only; unresolved checks remain explicit. Not independent measurement, complete system certification or release approval."
+    },
+    "research/subwoofer/rsl-speedwoofer-10s-mkii": {
+      "fingerprint": "cc0fcc260a54d8fb",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://rslspeakers.com/products/rsl-speedwoofer-10s-mkii",
+          "fields": "Manufacturer specification section: 10-inch woofer, 400 W RMS <1% THD / 1020 W peak, RCA line inputs/pass-through, separate speaker-level binding posts, 40–200 Hz variable crossover, 24 dB/oct, 0–180° phase, selectable mains voltage."
+        },
+        {
+          "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000634761-subwoofer-advanced-options-subwoofer-bypass-mode-main-speakers-output-bass",
+          "fields": "Exact WiiM Amp Pro/Amp Ultra/Ultra configurable subwoofer and mains filtering; full-range mode distinct from high-pass."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Documented RCA line-level route with WiiM Sub Out and explicit main-bass mode only; speaker-level wiring blocked from direct verification. Internal electrical watts never become acoustic SPL. Approval applies to displayed source facts and evaluated conditional routes only; unresolved checks remain explicit. Not independent measurement, complete system certification or release approval."
     }
   },
   "approvedRemovals": {}

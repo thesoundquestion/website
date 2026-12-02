@@ -429,40 +429,41 @@
     "research/turntable/fluance-rt82": {
       "fingerprint": "2376038a",
       "model": "Fluance RT82",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
-          "url": "https://www.fluance.com/turntable-comparison-chart",
-          "claims": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, replacementStylus, cartridgeReplaceable, speedServo"
+          "url": "https://www.fluance.com/rt82t-reference-high-fidelity-vinyl-turntable-black-gloss?___store=fluance_ca",
+          "claims": "Exact RT82 factory OM 10 moving magnet cartridge, Stylus 10, belt/servo drive, defeatable auto-stop and no built-in phono stage. Canada page lists CAD 349.99 for black turntable alone; price not a system total."
         },
         {
           "type": "manufacturer",
           "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
-          "claims": "Exact-model source: servo and factory cartridge"
-        },
-        {
-          "type": "manufacturer",
-          "url": "https://www.fluance.com/rt82-vinyl-turntable-ri71-powered-bookshelf-speakers-plus-preamp-walnut",
-          "claims": "Exact-model source: belt drive and auto-stop"
+          "claims": "RT82 no built-in preamp, factory OM10 and servo; separate from RT81 and RT81+."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Changed cartridge, actual total cable capacitance, phono input overload, downstream amplification and all installed system costs remain conditional. Single Canadian manufacturer asking price does not establish a multi-retailer tier or complete regional coverage."
+      ],
+      "reviewScope": "Factory OM10, raw PHONO to compatible MM stage or MM receiver input only. Rejects LINE mode, raw phono into line and direct passive speakers; not a buying recommendation.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs",
+        "tests/community-integration.test.mjs",
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "GitHub Actions 46794063558 at 01b23b51e35fcb4708e98eee70f0c286d79dfc7a: 72/72 targeted, 1061/1063 full (two admission failures only), 16/16 rendered desktop/mobile scenarios."
     },
     "research/phono_preamp/art-dj-pre-ii": {
       "fingerprint": "8129e555",
@@ -495,30 +496,36 @@
     "research/phono_preamp/fluance-pa10": {
       "fingerprint": "6cae21b5",
       "model": "Fluance PA10",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.fluance.com/pa10-phono-turntable-preamplifier",
-          "claims": "Exact-model source: cartridgeTypes, physicalInputTypes, physicalOutputTypes, gainDb, inputResistanceOhms, inputCapacitancePf, rumbleFilter, groundTerminal"
+          "claims": "Manufacturer specification table: MM, 38 dB gain, 47 kΩ input, 100 pF input capacitance, selectable 20 Hz rumble filter, RCA L/R in/out, ground terminal, supplied 24 V 500 mA adapter. Conflicting output-voltage entries not promoted."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
-        "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
-      ]
+        "Total cartridge cable capacitance and gain-specific clipping margin are not verified; manufacturer lists inconsistent output voltage figures, neither used for drive estimates. Regional prices and full accessory costs remain unknown."
+      ],
+      "reviewScope": "MM raw phono to RIAA stage to line-level destination only; rejects double equalization. No MC support inferred, no claim of cartridge loading or overload clearance.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs",
+        "tests/community-integration.test.mjs",
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "GitHub Actions 46794063558 at 01b23b51e35fcb4708e98eee70f0c286d79dfc7a: 72/72 targeted, 1061/1063 full (two admission failures only), 16/16 rendered desktop/mobile scenarios."
     },
     "research/phono_preamp/fosi-box-x5": {
       "fingerprint": "727c902b",
@@ -1118,30 +1125,41 @@
     "research/subwoofer/rsl-speedwoofer-10s-mkii": {
       "fingerprint": "6c765ad9",
       "model": "RSL Speedwoofer 10S MKII",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://rslspeakers.com/products/rsl-speedwoofer-10s-mkii",
-          "claims": "Exact-model source: powered, wooferInches, internalAmplificationWatts, internalAmplificationConditions, physicalInputTypes, physicalOutputTypes, crossoverRangeHz, crossoverSlopeDbOct, phaseRangeDegrees, mainSpeakerHighPass"
+          "claims": "Manufacturer specification section: 10-inch woofer, 400 W RMS <1% THD / 1020 W peak, RCA line inputs/pass-through, separate speaker-level binding posts, 40–200 Hz variable crossover, 24 dB/oct, 0–180° phase, selectable mains voltage."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000634761-subwoofer-advanced-options-subwoofer-bypass-mode-main-speakers-output-bass",
+          "claims": "Exact WiiM Amp Pro/Amp Ultra/Ultra configurable subwoofer and mains filtering; full-range mode distinct from high-pass."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Manufacturer says RCA pass-through, not verified high-pass. Speaker-level input compatibility with bridged amplifiers must be explicitly checked. 400 W electrical is not acoustic output. Do not certify speaker-terminal routing.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "RCA pass-through does not establish high-pass. Speaker-level and bridged-output wiring remains conditional; no general high-level compatibility approval. Clean acoustic output, gain/voltage margin, regional landed cost and room response unverified."
+      ],
+      "reviewScope": "Documented RCA line-level route with WiiM Sub Out and explicit main-bass mode only; speaker-level wiring blocked from direct verification. Internal electrical watts never become acoustic SPL.",
+      "testedScenarios": [
+        "tests/vinyl-builder.test.mjs",
+        "tests/community-integration.test.mjs",
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "GitHub Actions 46794063558 at 01b23b51e35fcb4708e98eee70f0c286d79dfc7a: 72/72 targeted, 1061/1063 full (two admission failures only), 16/16 rendered desktop/mobile scenarios."
     },
     "research/phono_preamp/schiit-mani-3": {
       "fingerprint": "8de97ac9",
