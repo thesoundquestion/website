@@ -991,6 +991,10 @@ document.addEventListener('DOMContentLoaded', () => {
       for(const line of exactPath.limits)addText(block,'p',line,'sb-help');
       for(const rating of exactPath.ratings)addText(block,'p',rating.wattsPerChannel+' W/channel at '+rating.loadOhms+' Ω · '+(rating.channelsDriven?rating.channelsDriven+' channel(s) driven · ':'')+rating.testConditions,'sb-facts');
       for(const ref of exactPath.references)link(block,ref.url,ref.model+' specifications');
+      for(const kind of ['source','amp','speaker']){
+        const record=exactRecord(kind),href=compareCatalogHandoff(record);
+        if(href)link(block,href,'Compare '+record.model+' with another model');
+      }
       shop.append(block);
     }
     const partyPassiveRoute=(primary==='party'||useCase==='party') &&
