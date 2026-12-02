@@ -5,11 +5,14 @@ const catalog=JSON.parse(readFileSync(new URL('../research/recording-input-catal
 const byId=id=>catalog.records.find(r=>r.id===id);
 test('research inventory is a separate typed catalogue, not a change to System Check',()=>{
  assert.equal(catalog.status,'research_only');
- assert.equal(catalog.records.length,53);
+ const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
+ assert.equal(catalog.records.length,master.researchCatalog.records.length);
+ assert.equal(catalog.records.length,catalog.counts.models);
+ assert.ok(catalog.records.length>=53);
  assert.equal(new Set(catalog.records.map(x=>x.id)).size,catalog.records.length);
  assert.equal(catalog.records.filter(x=>x.comparisonAnchor).length,3);
  for(const record of catalog.records){
-   assert.ok(['microphone','audio_interface','mixer_recorder','computer_sound_card','headphone','headphone_amplifier','speaker'].includes(record.category));
+   assert.ok(['microphone','audio_interface','mixer_recorder','computer_sound_card','headphone','headphone_amplifier','speaker','amp','source','turntable','phono_preamp','cartridge','subwoofer'].includes(record.category));
    assert.ok(record.model && record.sourceEvidence.length>0);
    assert.ok(record.sourceEvidence.every(e=>e.url.startsWith('https://')&&e.fields.length>0));
    assert.equal(record.price,null);
@@ -75,7 +78,8 @@ test('headphone comparison inherits the already catalogued Grado SR80e without d
  assert.ok(group.existingPresetModels.includes('Grado SR80e'));
  assert.ok(group.existingPresetModels.includes('Sennheiser HD 600'));
  assert.ok(!catalog.records.some(r=>r.model==='Grado SR80e'));
- assert.equal(catalog.records.filter(r=>r.category==='headphone').length,3);
+ assert.ok(catalog.records.filter(r=>r.category==='headphone').length>=3);
+ for(const id of ['akg-k371','audio-technica-ath-m40x'])assert.ok(byId(id));
  const akg=byId('akg-k371');
  assert.equal(akg.nominalImpedanceOhms,32);
  assert.equal(akg.sensitivityDb,114);

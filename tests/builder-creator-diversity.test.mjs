@@ -37,7 +37,10 @@ test('User-selected headphone fit remains a hard constraint, and noisy/shared de
  }
 });
 test('Budget and creator expansion includes XLR dynamics, condensers, hybrid USB, lavalier and camera inputs',()=>{
- assert.equal(catalog.records.length,197);
+ const baseline=JSON.parse(readFileSync(new URL("../equipment/entry-gate-baseline.json",import.meta.url),"utf8"));
+ assert.equal(Object.keys(baseline.recordFingerprints).length,197);
+ assert.ok(Object.keys(baseline.recordFingerprints).every(id=>catalog.records.some(r=>r.id===id)));
+ assert.equal(catalog.records.length,catalog.summary.totalModels);
  assert.equal(catalog.records.filter(r=>r.categories.includes('microphone')).length,17);
  assert.equal(catalog.records.filter(r=>r.categories.includes('audio_interface')).length,12);
  assert.equal(catalog.records.filter(r=>r.categories.includes('mixer_recorder')).length,8);

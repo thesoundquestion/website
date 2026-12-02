@@ -44,6 +44,7 @@ function equipmentItem(record,{prices,region,reason}={}){
   if(!record)return null;
   const tier=regionalPriceLabel(prices,record.id,{region:region||'CA'});
   return {id:record.id,model:record.model,source:evidence(record),
+    unitsPerRetailPackage:fact(record,'unitsPerRetailPackage'),
     priceCategory:tier?.label||null,priceRegion:tier?.region||null,
     tierDate:tier?.asOf||null,reason:reason||null};
 }
@@ -53,6 +54,8 @@ const safeOwned=(catalog,owned,kind)=>{
   const picked=id?from(catalog,id):null;
   const cat=kind==='capture'?['audio_interface','mixer_recorder']:
     kind==='monitors'||kind==='pa'?['speaker']:[needs[kind]];
+  if(kind==='monitors'&&fact(picked,'speakerKind')!=='powered_studio_monitor')return null;
+  if(kind==='pa'&&fact(picked,'speakerKind')!=='powered_pa_speaker')return null;
   return picked&&cat.some(c=>has(picked,c))?picked:null;
 };
 const customOwned=(ownedNames,kind)=>
@@ -155,14 +158,25 @@ function buildStage(catalog,{key,title,purpose,owned,ownedNames,candidates,price
   const pick=chosen?equipmentItem(chosen,{prices,region,reason}):
     custom?{id:null,model:custom,source:null,priceCategory:null,
       reason:'Already owned but not in our verified catalogue; check its manual.'}:null;
-  const optionList=diverse(candidates,chosen,key,alternatives)
+  const chosenAlternatives=diverse(candidates,chosen,key,alternatives);
+  // Preserve the established exact Yamaha comparison family while allowing
+  // new monitor models in the main choice/alternatives. No sonic rank implied.
+  if(key==='monitors')for(const id of ['research/speaker/yamaha-hs5-studio','research/speaker/yamaha-hs7-studio','research/speaker/yamaha-hs8-studio']){
+    const record=candidates.find(r=>r.id===id);
+    if(record&&record.id!==chosen?.id&&!chosenAlternatives.some(r=>r.id===id))chosenAlternatives.push(record);
+  }
+  const optionList=chosenAlternatives
     .map(x=>equipmentItem(x,{prices,region,reason:key==='mic'?
       'Another microphone design or maker for your selected recording route; compare room fit, connection and real cost.':
       key==='headphones'?'Another listening fit to investigate; isolation, comfort and output needs vary.':
       'Different model with documented input/output capacity; compare monitoring and host setup.'}));
-  return stage(key,title,purpose,{pick,alternatives:optionList,quantity,need,checks,
+  const cabinetStage=key==='monitors'||key==='pa';
+  const cabinetCount=cabinetStage?quantity:null;
+  const pack=pick?.unitsPerRetailPackage;
+  const purchaseQuantity=cabinetStage&&Number.isInteger(pack)&&pack>0?Math.ceil(quantity/pack):quantity;
+  return {...stage(key,title,purpose,{pick,alternatives:optionList,quantity:purchaseQuantity,need,checks,
     detail:need==='research'?'Example to investigate before buying; not a sale or availability claim.':
-      need==='reuse'?'Use what you own if its documented connections and capacity suit this plan.':'No verified catalogue candidate meets all requested requirements.'});
+      need==='reuse'?'Use what you own if its documented connections and capacity suit this plan.':'No verified catalogue candidate meets all requested requirements.'}),cabinetCount};
 }
 function generic(key,title,purpose,detail,{quantity=1,need='research'}={}){
   return stage(key,title,purpose,{quantity,need,detail});
@@ -350,7 +364,7 @@ export function buildCreatingSystem(catalog,{
         purpose:'Listen to your edits away from headphones. They are not required just to record a microphone.',
         owned,ownedNames,candidates:monitors,prices,region,quantity:2,alternatives:4,
         reason:'Catalogued powered studio cabinet, not an amplifier for passive speakers.',
-        checks:['Most documented packages contain one powered speaker; buy two for an ordinary stereo pair.',
+        checks:['Stereo normally needs two cabinets; a two-cabinet retail package counts once. Confirm the exact package and your existing cabinet count.',
           'Check two compatible line-level outputs, volume control, mains power and space around each speaker.']}));
     }
     stages.push(generic('accessories','Stands, appropriate cables and basic room setup',

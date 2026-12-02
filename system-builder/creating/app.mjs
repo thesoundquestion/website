@@ -158,6 +158,7 @@ function renderStage(stage,index){
   append(titles,'h4','',stage.title);
   append(titles,'p','sb-build-status sb-build-status-'+stage.need,statuses[stage.need]||'Review');
   if(stage.quantity>1)append(top,'span','sb-build-qty','× '+stage.quantity);
+  if(stage.cabinetCount&&stage.pick?.unitsPerRetailPackage===2)append(top,'span','sb-build-qty','Stereo pair · one package');
   append(li,'p','sb-build-purpose',stage.purpose);
   if(stage.pick){
     const pick=append(li,'div','sb-build-pick');
@@ -171,7 +172,7 @@ function renderStage(stage,index){
     const powered=poweredEvidenceFor({model:stage.pick.model});
     if(powered){
       const q=new URLSearchParams({model:powered.model,
-        count:String(stage.quantity>=2?2:1)});
+        count:String((stage.cabinetCount??stage.quantity)>=2?2:1)});
       link(pick,'/system-check/powered/?'+q.toString(),
         'Check powered loudness for your listening distance');
     }

@@ -64,10 +64,18 @@ test('owned gear is reused and missing models are not assigned invented specific
 test('studio-monitor candidates include Yamaha HS5 HS7 HS8 from canonical catalogue',()=>{
  const plan=buildCreatingSystem(catalog,{mode:'songwriter',includeMonitors:true});
  const mon=stage(plan,'monitors');
- assert.equal(mon.quantity,2);
+ assert.equal(mon.cabinetCount,2);
+ assert.equal(mon.quantity,mon.pick.unitsPerRetailPackage===2?1:2);
  const names=[mon.pick,...mon.alternatives].map(x=>x.model);
  for(const model of ['Yamaha HS5','Yamaha HS7','Yamaha HS8'])
   assert.ok(names.includes(model),model);
  assert.ok(mon.checks.some(x=>x.includes('powered speaker')));
  assert.ok(!stage(buildCreatingSystem(catalog,{mode:'vocal'}),'monitors'));
+});
+
+test('owned MR3 pair uses one package but retains two cabinets; passive model cannot inherit monitor role',()=>{
+ const mr3=lookup('Edifier MR3','speaker');
+ const plan=buildCreatingSystem(catalog,{mode:'songwriter',includeMonitors:true,owned:{monitors:mr3.id}});
+ const mon=stage(plan,'monitors');assert.equal(mon.pick.id,mr3.id);assert.equal(mon.quantity,1);assert.equal(mon.cabinetCount,2);
+ const passive=lookup('PSB Image B5','speaker');const bad=stage(buildCreatingSystem(catalog,{mode:'songwriter',includeMonitors:true,owned:{monitors:passive.id}}),'monitors');assert.notEqual(bad.pick?.id,passive.id);
 });

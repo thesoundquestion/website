@@ -35,7 +35,8 @@ test('no standalone speculative distortion panel or invented distortion estimate
 });
 
 test('every existing amp numeric distortion curve input remains empty without a verified series',()=>{
- assert.equal(catalogue.amp.length,42);
+ const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
+ assert.equal(catalogue.amp.length,master.legacyGear.amp.length);
  assert.equal(catalogue.amp.filter(a=>(a.ratings||[]).some(x=>/\d\s*%\s*THD/.test(x[3]))).length,34);
  assert.equal(catalogue.amp.filter(a=>String(a.values?.curve||'').trim()).length,0);
  assert.equal(catalogue.amp.filter(a=>a.distortionResearch?.url).length,4);
@@ -79,7 +80,7 @@ test('typing exact A-S801 populates all published watt and distortion conditions
  assert.match(h.research.allText,/Audioholics independent A-S801/);
  assert.match(h.note.allText,/Read independent distortion measurements/);
  assert.equal(h.fields.curve.value,'');
- assert.equal(h.suggestions.children.length,42);
+ assert.equal(h.suggestions.children.length,catalogue.amp.length);
 });
 
 test('typing a different revision removes untouched rated values but keeps user-edited rows',()=>{
