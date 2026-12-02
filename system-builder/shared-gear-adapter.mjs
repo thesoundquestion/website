@@ -20,6 +20,13 @@ export function sharedGearAsLegacyView(entry,kind){
     profiles.find(x=>x.category===kind&&x.from==='system-builder/supplemental-*.mjs')||null;
   const research=profiles.find(x=>x.category===kind&&x.specifications)||null;
   const specs=research?.specifications||{};
+  if(specs.calculationScope==='comparison_only'&&!profile)return {
+    model:String(entry.model||''),type:kind,values:{},ratings:[],
+    note:String(research.note||'Check the published specifications before entering calculation values.'),
+    url:entry.evidence?.[0]?.url||null,details:null,catalogueId:entry.id,
+    speakerKind:fact('speakerKind')||null,powered:fact('powered')===true,
+    evidence:'Published specifications for comparison; automatic calculation inputs withheld'
+  };
   const values={...(profile?.values||{})};
   const put=(key,value)=>{
     if(values[key]===undefined&&validNumber(value))values[key]=value;

@@ -139,6 +139,11 @@ function addResearch(entry,row) {
     uniquePush(entry.connections.descriptions,'Headphone connection (manufacturer wording): '+row.connection);
   for(const [k,v] of Object.entries(fields))
     if(v===null) uniquePush(entry.review.unknowns,'research.'+k);
+  // Keep comparison-only measurements in the source profile, not calculator facts.
+  if(row.calculationScope==='comparison_only') {
+    for(const key of ['speakerKind','powered'])if(Object.hasOwn(row,key))setFact(entry,key,row[key],row.category,RESEARCH_PATH);
+    return;
+  }
   // Numeric/boolean facts remain scoped to their exact named capability.
   const keys=[
     'requires48v','micPreampCount','simultaneousAnalogInputs',

@@ -903,6 +903,168 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Scope limited to accurate source display and evaluated behavior. Fixed MM loading and separate adjustable MC settings; verify the installed cartridge and cable, gain and complete signal route. Unknowns remain explicit; no deployment approval."
+    },
+    "research/speaker/wharfedale-diamond-121": {
+      "fingerprint": "7912ac07539d0672",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.specifiedby.com/wharfedale-international-ltd/diamond-210/wharfedale-international-ltd_diamond-210_operations_6_fb5d5846-830d-44e1-b091-ac9b387f7504.pdf#page=9",
+          "fields": "Diamond 100-series factory manual printed p.7 visually checked: 8 Ω compatible wording, 4.1 Ω minimum, 86 dB 2.83 V/1 m, ±3 dB range, -6 dB extension, recommended amplifier power, peak SPL unspecified distance, crossover."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/source/tandberg-3015a": {
+      "fingerprint": "7d5a7831dae9b315",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://tandberg.datagutten.net/tcp-3015a-om.pdf",
+          "fields": "Factory user manual pp.4,11 visually checked: line/headphone output roles and published performance conditions."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/speaker/jbl-l150a": {
+      "fingerprint": "c37d09c3b01ac129",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.notice-facile.com/en/manual/1390085/jbl%2Bl150a",
+          "fields": "Original L150A owner manual: 8 Ω nominal, 89 dB SPL at 1 W/1 m, recommended maximum amplifier 300 W/channel, crossover 1.1 and 3.7 kHz, passive three-way cabinet and binding posts."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/amp/aiyima-a07": {
+      "fingerprint": "2ab39cab6b774d18",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/76663901/aiyima-a07-2.0-channel-power-amplifier-user-manual",
+          "fields": "Original A07 factory manual pp.1–2: RCA input, AUX output, speaker terminals, volume, 24–48 V DC, gain and response; claimed maximum 300 W/channel at 48 V/4 Ω/10% distortion."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/source/onkyo-dx-6810": {
+      "fingerprint": "58c48f3b44e38ebd",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4344788/Onkyo-Dx-6810.html",
+          "fields": "Original service manual specifications: 2 V RMS, 2 channels, published frequency range, dynamic range, SNR and THD."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/source/technics-sl-pg200a": {
+      "fingerprint": "67fcc36f505be8ad",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.notice-facile.com/en/manual/2844969/technics%2Bsl-pg200a",
+          "fields": "Factory service manual audio section: 2 V at 0 dB, approximately 600 Ω source impedance, load >10 kΩ, 15 mW maximum adjustable headphone output at 32 Ω, frequency range, dynamic range, SNR and THD."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/speaker/jamo-c-91": {
+      "fingerprint": "28130275fd414262",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.supersonido.es/productos/documentos/Documento5625.pdf",
+          "fields": "2014 factory Concert series tables PDF pages 10–11 visually checked: original C 91 load, voltage sensitivity, response, long/short handling and recommended minimum amp, driver sizes."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/subwoofer/emotiva-airmotiv-xs12": {
+      "fingerprint": "78497dca4e322eb4",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://device.report/m/486dea3594f73635fdb20b5f2bdc6f41d1abb08f591e6d07c0b2697367b60ec4",
+          "fields": "Factory XS series manual printed p.11: 12-inch driver, 500 W RMS internal class A/B, 24–200 Hz ±3 dB, XLR and summed stereo RCA inputs, controls and mains options."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
+    },
+    "research/turntable/sony-ps-x20": {
+      "fingerprint": "046b9a2ebef52a04",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped review; not release sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://audiocircuit.dk/downloads/sony/Sony-PSX20-tt-sm.pdf#page=1",
+          "fields": "Sony 1979 US-model factory service manual cover visually checked: drive, speed, WRMS wow/flutter, DIN-B SNR, automatic operation, tonearm geometry, mass and adjustment range, 120 V/60 Hz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparisons and evaluated connection use. No universal pairing or auto-filled calculations, price, sound quality or deployment claim."
     }
   },
   "approvedRemovals": {}

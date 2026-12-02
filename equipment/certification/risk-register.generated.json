@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 236,
+    "total": 245,
     "baseline": 197,
-    "high": 145,
+    "high": 149,
     "medium": 57,
-    "lower": 34,
+    "lower": 39,
     "grandfathered": 195,
-    "certified": 41,
+    "certified": 50,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1698,6 +1698,20 @@
       "fingerprint": "020c28b0ac87fbc3"
     },
     {
+      "id": "research/amp/aiyima-a07",
+      "model": "AIYIMA A07",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "2ab39cab6b774d18"
+    },
+    {
       "id": "research/amp/fosi-v3-mono",
       "model": "Fosi Audio V3 Mono",
       "categories": [
@@ -1908,6 +1922,20 @@
       "fingerprint": "f4c88196647173d2"
     },
     {
+      "id": "research/speaker/jamo-c-91",
+      "model": "Jamo C 91",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "28130275fd414262"
+    },
+    {
       "id": "research/speaker/jbl-305p-mkii-studio",
       "model": "JBL 305P MkII",
       "categories": [
@@ -1920,6 +1948,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "92d3cabfacaf959f"
+    },
+    {
+      "id": "research/speaker/jbl-l150a",
+      "model": "JBL L150A",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "c37d09c3b01ac129"
     },
     {
       "id": "research/speaker/kali-lp-unf-studio",
@@ -2004,6 +2046,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "c197fb6390b973e2"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-121",
+      "model": "Wharfedale Diamond 121",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "7912ac07539d0672"
     },
     {
       "id": "research/speaker/yamaha-hs5-studio",
@@ -3197,6 +3253,48 @@
       "fingerprint": "03d316c364efd3c0"
     },
     {
+      "id": "research/source/onkyo-dx-6810",
+      "model": "Onkyo DX-6810",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "58c48f3b44e38ebd"
+    },
+    {
+      "id": "research/source/tandberg-3015a",
+      "model": "Tandberg 3015A",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "7d5a7831dae9b315"
+    },
+    {
+      "id": "research/source/technics-sl-pg200a",
+      "model": "Technics SL-PG200A",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "67fcc36f505be8ad"
+    },
+    {
       "id": "research/source/wiim-ultra",
       "model": "WiiM Ultra",
       "categories": [
@@ -3209,6 +3307,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 1,
       "fingerprint": "440ac4643b631bdb"
+    },
+    {
+      "id": "research/subwoofer/emotiva-airmotiv-xs12",
+      "model": "Emotiva Airmotiv XS12",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "78497dca4e322eb4"
     },
     {
       "id": "research/subwoofer/rsl-speedwoofer-10s-mkii",
@@ -3321,6 +3433,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "829f4a476ee44889"
+    },
+    {
+      "id": "research/turntable/sony-ps-x20",
+      "model": "Sony PS-X20",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "046b9a2ebef52a04"
     }
   ]
 }

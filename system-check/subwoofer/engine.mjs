@@ -28,6 +28,7 @@ export const SUB_OUTPUT_MODELS=Object.freeze({
  }
 });
 export const SUB_INPUT_MODELS=Object.freeze({
+ 'Emotiva Airmotiv XS12':{name:'Emotiva Airmotiv XS12',input:'line',connector:'rca',lowPass:'adjustable',source:'https://device.report/m/486dea3594f73635fdb20b5f2bdc6f41d1abb08f591e6d07c0b2697367b60ec4',note:'Use a documented RCA line input for the subwoofer signal; the two RCA inputs are summed. Check crossover settings. No speaker-level input or main-speaker filtering is assumed.'},
  'RSL Speedwoofer 10S MKII':{
   name:'RSL Speedwoofer 10S MKII',input:'line',connector:'rca',speakerLevelAlso:true,
   lowPass:'adjustable_or_lfe',source:'https://rslspeakers.com/products/rsl-speedwoofer-10s-mkii',

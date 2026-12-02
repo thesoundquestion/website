@@ -17,6 +17,7 @@ export function vinylRoute(catalog,{turntableId,cartridge='unknown',mode='unknow
  const stage=stageId==='none'?null:lookup(catalog,stageId,'phono_preamp'),p=spec(stage,'phono_preamp');
  const result=(status,message,chain=[],notes=[])=>({status,message,chain,notes});
  if(!t)return result('conditional','Choose your exact turntable. Its output type is not known yet.');
+ if(!Array.isArray(t.outputModes)||!t.outputModes.length||t.calculationScope==='comparison_only')return result('conditional','Check your record player’s actual output and installed cartridge before connecting.');
  if(!t.outputModes.includes(mode))return result(mode==='unknown'?'conditional':'blocked',mode==='unknown'?'Check whether the turntable is set to PHONO or LINE.':'This turntable does not have the selected output mode.');
  if(stageId!=='none'&&!p)return result('conditional','We do not have enough information about this separate phono preamp to confirm the connection.');
  if(mode==='line'&&(p||input==='phono_mm'))return result('blocked','Do not send LINE output into a PHONO input. That would process the record player’s sound twice and may cause serious distortion.');

@@ -248,7 +248,8 @@ export function buildEquipmentComparison(left,right,{category}={}) {
   // Extra evidence fields are only shown when at least one record has them.
   // Existing classic comparisons retain their original field set.
   const extras={amp:[['amplifierKind','Amplifier type'],['amplifierChannels','Amplifier channels per unit'],['publishedPowerRatings','Source-specific published output ratings'],['ratingCaveat','What these power ratings mean'],['powerSupply','Required supply / configuration'],['manufacturerSpeakerLoadRangeOhms','Published speaker load range (Ω)'],['volumeControl','Volume control'],['inputConnections','Inputs'],['outputConnections','Outputs']],source:[['sourceKind','Source type'],['phonoGainDb','Phono gain (dB)'],['phonoRiaaAccuracy','Phono equalization accuracy'],['subOutVoltageVrms','Subwoofer output voltage','V RMS'],['airplay2','AirPlay 2'],['inputConnections','Inputs'],['outputConnections','Outputs']],speaker:[['speakerMinimumImpedanceOhms','Minimum impedance','Ω'],['manufacturerNominalLoadDescription','Manufacturer load description'],['sensitivityMeasurementCondition','Sensitivity test conditions'],['responseMinus6DbHz','−6 dB frequency range','Hz'],['recommendedAmplifierPowerWatts','Recommended amplifier power range (W)']],headphone:[['manufacturerImpedanceConflictOhms','Conflicting manufacturer impedance values (Ω)'],['manufacturerSensitivityStatement','Published sensitivity without confirmed reference'],['sensitivityConditions','Sensitivity conditions'],['headphoneKind','Headphone type']]}[selected]||[];
-  const fields=[...baseFields,...extras.filter(([key])=>!baseFields.some(([existing])=>existing===key)&&(getFact(left,key,selected).known||getFact(right,key,selected).known))];
+  const intakeFields={"source":[["lineOutputVoltageStatement","Published output level"],["lineOutputImpedanceConditions","Input requirements"],["frequencyResponseHz","Published frequency range (Hz)"],["frequencyResponseToleranceDb","Range tolerance (±)","dB"],["dynamicRangeDb","Dynamic range","dB"],["signalToNoiseDb","Signal-to-noise ratio","dB"],["distortionStatement","Published distortion test"],["headphoneOutputPowerRating","Published headphone output rating"]],"speaker":[["powerHandlingStatement","Published power handling"],["crossoverHz","Crossover frequencies (Hz)"],["wooferInches","Woofer diameter","in"],["tweeterInches","Tweeter diameter","in"],["bassExtensionMinus6DbHz","Bass extension (−6 dB)","Hz"],["manufacturerMaximumSplDb","Published peak loudness","dB"],["maximumSplConditions","Loudness measurement conditions"]],"turntable":[["wowFlutterStatement","Published speed stability"],["signalToNoiseStatement","Published noise rating"],["tonearmEffectiveLengthMm","Tonearm effective length","mm"],["overhangMm","Overhang","mm"],["trackingForceAdjustmentG","Arm adjustment range (g)"],["headshellMassG","Headshell mass","g"],["cartridgeMassWithHeadshellG","Cartridge and headshell combined mass (g)"]],"subwoofer":[["responseMinus3DbHz","Frequency range (±3 dB, Hz)"],["controls","Controls"]],"amp":[["voltageGainDb","Voltage gain","dB"],["frequencyResponseHz","Published frequency range (Hz)"],["frequencyResponseToleranceDb","Range tolerance (±)","dB"]]}[selected]||[];
+  const fields=[...baseFields,...[...extras,...intakeFields].filter(([key])=>!baseFields.some(([existing])=>existing===key)&&(getFact(left,key,selected).known||getFact(right,key,selected).known))];
   const rows=fields.map(([key,label,unit])=>{
     const a=getFact(left,key,selected),b=getFact(right,key,selected);
     const formatted=x=>({...x,display:x.known?renderValue(x.value,unit):'Not verified'});
@@ -265,7 +266,7 @@ export function buildEquipmentComparison(left,right,{category}={}) {
     const conditionalPower=['speakerPowerRatings','publishedPowerRatings','ratedOutputMilliwatts','headphoneOutputPowerRating','recommendedAmplifierPowerWatts'].includes(key);
     const setupOnly=key==='documentedSetupBitDepth';
     const poweredConditional=['internalAmplificationWatts','manufacturerMaximumSplDb','maxContinuousSplDb',
-      'speakerFrequencyRangeHz'].includes(key);
+      'speakerFrequencyRangeHz','frequencyResponseHz','dynamicRangeDb','signalToNoiseDb','distortionStatement','wowFlutterStatement','signalToNoiseStatement'].includes(key);
     const poweredCaution=key==='internalAmplificationWatts'?
       'Internal ratings may cover different drivers and package quantities; watts are not acoustic loudness.':
       key==='manufacturerMaximumSplDb'||key==='maxContinuousSplDb'?
@@ -278,6 +279,7 @@ export function buildEquipmentComparison(left,right,{category}={}) {
         speakerBasisMismatch?'Speaker sensitivity needs the same confirmed reference (1 W or 2.83 V at the same distance).':
         conditionalPower?'Compare only at the same load, output path and test conditions.':
         poweredCaution?poweredCaution:
+        poweredConditional?'Compare only when test conditions and measurement references match.':
         setupOnly?'A documented software setup is not necessarily the device’s maximum supported bit depth.':null};
   });
   return {
