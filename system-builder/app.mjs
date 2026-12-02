@@ -1016,6 +1016,10 @@ document.addEventListener('DOMContentLoaded', () => {
         for(const check of h.chain.checks)addText(block,'p',check.summary,'sb-help');
       }
       addText(block,'p',h.note,'sb-help');
+      if(h.chain){
+        const q=new URLSearchParams({headphoneId:h.headphone.id,headphoneOutputId:h.source.id});
+        link(block,'/system-check/?'+q+'#headphone-output','Check this headphone output');
+      }
       for(const record of [h.headphone,h.source].filter(Boolean)){
         const href=compareCatalogHandoff(record);if(href)link(block,href,'Compare '+record.model+' with another model');
         const url=record.evidence?.find(e=>/^https:\/\//.test(e.url))?.url;if(url)link(block,url,record.model+' specifications');

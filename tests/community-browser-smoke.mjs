@@ -97,6 +97,18 @@ try{
   await page.locator('#sb-form button[type="submit"]').click();await visible('.sb-owned-headphone-evidence');
   assert.match(await page.locator('.sb-owned-headphone-evidence').innerText(),/No numerical drive estimate/);
   await check('unknown headphone sensitivity stays unknown');
+  await page.locator('[name="headphone"]').selectOption('Sennheiser HD 650');
+  await page.locator('#sb-form button[type="submit"]').click();
+  await visible('.sb-owned-headphone-evidence');
+  await page.getByRole('link',{name:'Check this headphone output'}).click();
+  await page.waitForFunction(()=>document.querySelector('#hp-device')?.value==='research/headphone/sennheiser-hd-650');
+  assert.equal(await page.locator('#hp-output').inputValue(),'research/headphone_amplifier/jds-atom-amp-2');
+  await page.locator('#hp-result summary').click();
+  assert.match(await page.locator('#hp-result').innerText(),/286 mW per channel at 300 Ω/);
+  await page.locator('#hp-device').selectOption('research/headphone/hifiman-ananda-nano');
+  assert.match(await page.locator('#hp-result').innerText(),/14 Ω load/);
+  assert.doesNotMatch(await page.locator('#hp-result').innerText(),/286 mW/);
+  await check('owned headphone to editable System Check');
   await context.close();
  }
 }finally{await browser.close();}
