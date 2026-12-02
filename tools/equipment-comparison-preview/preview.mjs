@@ -149,7 +149,10 @@ async function init(){
     catalog=await loadEquipmentCatalog();
     // Pricing is optional; absence of evidence must never prevent spec comparisons.
     try{prices=await loadRegionalPriceTiers()}catch{prices=null}
-    refreshSelectors(true);
+    const q=new URLSearchParams(location.search);const requested=q.get('category');
+    if(['turntable','phono_preamp','cartridge'].includes(requested)&&Array.from(category.options).some(o=>o.value===requested)){
+      category.value=requested;refreshSelectors(true);for(const [select,key] of [[left,'left'],[right,'right']]){const v=q.get(key);if(Array.from(select.options).some(o=>o.value===v))select.value=v;}render();
+    }else refreshSelectors(true);
   }catch{
     $('preview-status').textContent='Equipment catalogue unavailable. No comparison can be shown.';
     $('result').hidden=true;

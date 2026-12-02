@@ -4,6 +4,9 @@
  * No network calls, price guessing or inferred missing specifications.
  */
 const FIELDS = Object.freeze({
+  turntable:[['driveType','Drive'],['operation','Operation'],['speedsRpm','Speeds (RPM)'],['builtInPhonoStage','Built-in phono stage'],['outputModes','Output modes'],['includedCartridge','Factory cartridge'],['cartridgeReplaceable','Replaceable cartridge'],['replacementStylus','Replacement stylus'],['outputConnections','Outputs']],
+  phono_preamp:[['cartridgeTypes','Supported cartridge types'],['gainDb','Published gain settings (dB)'],['maximumGainDb','Maximum gain','dB'],['inputResistanceOhms','Input resistance','Ω'],['inputCapacitancePf','Input capacitance (pF)'],['rumbleFilter','Rumble filter'],['inputConnections','Inputs'],['outputConnections','Outputs']],
+  cartridge:[['cartridgeType','Cartridge type'],['outputMv','Nominal output','mV'],['outputReference','Output test conditions'],['recommendedLoadOhms','Recommended load','Ω'],['recommendedCapacitancePf','Recommended total capacitance (pF)'],['trackingForceG','Tracking force range (g)'],['recommendedTrackingForceG','Recommended tracking force','g'],['stylusType','Stylus type'],['replacementStylus','Replacement stylus']],
   audio_interface: [
     ['micPreampCount','Microphone preamps'],
     ['simultaneousAnalogInputs','Simultaneous analogue inputs'],
@@ -152,7 +155,7 @@ function renderValue(value,unit) {
 // Recording and headphone-amp details are source-specific. Preserve evidence
 // from the generated catalogue rather than inventing missing measurements.
 const PROFILE_CATEGORIES=new Set(['audio_interface','mixer_recorder','microphone',
-  'headphone_amplifier','computer_sound_card']);
+  'headphone_amplifier','computer_sound_card','turntable','phono_preamp','cartridge']);
 function connectorLabel(value) {
   return String(value).replace(/_/g,' ')
     .replace(/\b6(?:\s+|\.)35\s*mm\b/gi,'6.35 mm')

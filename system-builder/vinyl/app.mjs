@@ -1,0 +1,17 @@
+import {loadEquipmentCatalog} from '../../equipment/catalog-client.mjs';
+import {VINYL_DESTINATIONS,vinylRoute,vinylCompareHref} from './engine.mjs';
+const $=id=>document.getElementById(id);let catalog;
+const option=(id,label)=>{const o=document.createElement('option');o.value=id;o.textContent=label;return o;};
+const link=(url,label)=>{const a=document.createElement('a');a.href=url;a.textContent=label;return a;};
+const item=id=>catalog.records.find(r=>r.id===id);
+const fields=['deck','cartridge','mode','stage','destination','input'];
+function describe(){const d=item($('deck').value),s=d?.profiles?.find(p=>p.category==='turntable')?.specifications;$('deck-details').textContent=s?('Factory cartridge: '+s.includedCartridge+'. '+(s.builtInPhonoStage?'Switchable PHONO / LINE output.':'PHONO output only.')):'';}
+function render(){const q={turntableId:$('deck').value,cartridge:$('cartridge').value,mode:$('mode').value,stageId:$('stage').value,destinationId:$('destination').value,input:$('input').value};
+ const r=vinylRoute(catalog,q);$('verdict').textContent={documented_route:'Documented signal path',blocked:'Change this connection',conditional:'Check these details first'}[r.status];$('message').textContent=r.message;$('chain').textContent=r.chain.join(' → ');$('notes').replaceChildren(...r.notes.map(n=>{const li=document.createElement('li');li.textContent=n;return li;}));
+ const ids=[q.turntableId,q.stageId];const d=item(q.turntableId)?.profiles?.find(p=>p.category==='turntable')?.specifications;
+ if(d&&q.cartridge==='factory'){const cart=catalog.records.find(r=>r.categories.includes('cartridge')&&r.model.endsWith(d.includedCartridge.replace(' integral','')));if(cart)ids.push(cart.id);}
+ const comparisons=$('compare-links');comparisons.replaceChildren();const ev=$('evidence');ev.replaceChildren();for(const id of ids){const r=item(id);if(!r)continue;const href=vinylCompareHref(catalog,id,r.categories[0]);if(href){const p=document.createElement('p');p.append(link(href,'Compare '+r.model+' with another model'));comparisons.append(p);}const source=r.evidence?.[0]?.url;if(source?.startsWith('https://')){const p=document.createElement('p');p.append(link(source,r.model+' manufacturer documentation'));ev.append(p);}}
+ const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);if(dest?.source){const p=document.createElement('p');p.append(link(dest.source,dest.model+' documentation'));if(dest.phonoSource)p.append(' · ',link(dest.phonoSource,'receiver manual'));ev.append(p);}
+ $('result').hidden=false;}
+async function init(){try{catalog=await loadEquipmentCatalog();for(const [id,category] of [['deck','turntable'],['stage','phono_preamp']])for(const r of catalog.records.filter(x=>x.categories.includes(category)))$(id).append(option(r.id,r.model));for(const d of VINYL_DESTINATIONS)if(d.kind==='unknown'||d.kind==='passive'||item(d.id))$('destination').append(option(d.id,d.model));$('destination').value='unknown';const p=new URLSearchParams(location.search);for(const id of fields){const v=p.get(id);if(v&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;}describe();$('check').disabled=false;$('status').textContent='Select your equipment and check the signal path.';}catch{$('status').textContent='Equipment catalogue unavailable. No connection verdict can be shown.';}}
+$('vinyl-form').addEventListener('submit',e=>{e.preventDefault();if(catalog)render();});for(const id of fields)$(id).addEventListener('change',()=>{if(catalog){describe();$('result').hidden=true;}});init();
