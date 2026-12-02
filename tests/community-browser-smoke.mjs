@@ -26,6 +26,11 @@ try{
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
   assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Fluance RT82/);
   await check('vinyl to main Compare');
+  await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&destination=research%2Fsource%2Fwiim-ultra&input=phono_mm&cartridge=factory');
+  await page.locator('#check').click();assert.match(await page.locator('#verdict').innerText(),/Check these details first/);
+  await page.locator('#downstream').selectOption('research/amp/wiim-vibelink-amp');await page.locator('#check').click();
+  assert.match(await page.locator('#verdict').innerText(),/Documented signal path/);assert.match(await page.locator('#chain').innerText(),/WiiM Vibelink Amp/);
+  await check('WiiM Ultra downstream vinyl route');
   await visit('/system-check/subwoofer/?source=WiiM%20Amp%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
   assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Amp Ultra');
   assert.equal(await page.locator('#sub-model').inputValue(),'RSL Speedwoofer 10S MKII');

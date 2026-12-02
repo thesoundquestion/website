@@ -35,3 +35,12 @@ test('powered and mono routes retain distinct amplification requirements',()=>{
  assert.ok(exactOwnedPath(args).limits.some(x=>x.includes('one-channel')));
  const powered=exactOwnedPath({...args,speaker:by('Edifier MR3')});assert.ok(powered.messages.some(x=>x.includes('Do not connect')));assert.equal(powered.ratings.length,0);
 });
+
+import {vinylRoute} from '../system-builder/vinyl/engine.mjs';
+test('WiiM Ultra vinyl preamp requires a downstream receiving device',()=>{
+ const args={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',stageId:'none',destinationId:'research/source/wiim-ultra',input:'phono_mm'};
+ assert.equal(vinylRoute(catalog,args).status,'conditional');assert.equal(vinylRoute(catalog,{...args,downstreamId:'generic-passive'}).status,'blocked');
+ const a=vinylRoute(catalog,{...args,downstreamId:'research/amp/wiim-vibelink-amp'});assert.equal(a.status,'documented_route');assert.ok(a.chain.includes('WiiM Vibelink Amp (LINE)'));assert.ok(a.chain.includes('Compatible passive speakers'));
+ assert.equal(vinylRoute(catalog,{...args,downstreamId:'research/speaker/edifier-mr3-studio'}).status,'documented_route');
+ for(const id of ['wiim-amp-pro','wiim-amp-ultra','wiim-vibelink-amp']){assert.equal(vinylRoute(catalog,{...args,destinationId:'research/amp/'+id,input:'line',stageId:'research/phono_preamp/fluance-pa10'}).status,'documented_route');assert.equal(vinylRoute(catalog,{...args,destinationId:'research/amp/'+id,input:'line'}).status,'blocked');}
+});
