@@ -28,7 +28,7 @@ import {recommendationHeadroom} from './recommendation-headroom.mjs';
 import {acousticEvidenceForPair} from './acoustic-evidence.mjs';
 import {checkerHandoffLink} from './checker-handoff.mjs';
 import {compareCatalogHandoff,exactRecommendedCompareHandoff} from './compare-handoff.mjs';
-import {evaluateSubwooferConnection,subwooferCheckerLink} from '../system-check/subwoofer/engine.mjs';
+import {SUB_INPUT_MODELS,SUB_OUTPUT_MODELS,evaluateSubwooferConnection,subwooferCheckerLink} from '../system-check/subwoofer/engine.mjs';
 import {poweredEvidenceFor} from './powered-output-evidence.mjs';
 import {removeUnsafeRecommendations} from './recommendation-safety-gate.mjs';
 import {BUILDER_ONLY_SPEAKERS, builderOnlySpeakerFor} from './supplemental-speakers.mjs';
@@ -826,10 +826,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function dedicatedSubReport(data){
     const amp=chosenGear(data,'amp');
     const speakers=chosenGear(data,'speaker');
+    const source=chosenGear(data,'source');
     const model=String(data.get('subName')||'').trim();
+    const outputDevice=amp.name||source.name||speakers.name;
     const subOwned=String(data.get('subOwned')||'no');
     const plan=subwooferConnections({
-      ampName:amp.name,subName:model,
+      ampName:outputDevice,subName:model,
       ampOutput:String(data.get('subAmpOutput')||'unknown'),
       subInput:String(data.get('subInput')||'unknown'),
       highPass:String(data.get('subHighPass')||'unknown'),
@@ -852,6 +854,13 @@ document.addEventListener('DOMContentLoaded', () => {
       equipment:'Wiring: '+plan.cable
     });
     renderSubwooferWiring(box,plan,{heading:'Connection details for this setup'});
+    const savedOutput=Object.values(SUB_OUTPUT_MODELS).find(r=>r.name.toLowerCase()===outputDevice.toLowerCase());
+    const savedSub=Object.values(SUB_INPUT_MODELS).find(r=>r.name.toLowerCase()===model.toLowerCase());
+    if(savedOutput&&savedSub&&plan.verifiedModelPath){
+      const mode=String(data.get('subHighPass'))==='none'?'full':'default';
+      link(box,subwooferCheckerLink({sourceModel:savedOutput.name,subModel:savedSub.name,mainBassMode:mode}),'Check this exact subwoofer connection');
+    }
+    if(savedOutput?.name==='WiiM Ultra')addText(box,'p','The WiiM Ultra does not power passive speakers; keep the downstream amplifier or powered speakers in your main signal path.','sb-help');
     if(!model&&!['speaker_high','both'].includes(plan.input)&&plan.output==='speaker_only'){
       addText(box,'p','Shopping tip: a powered subwoofer with compatible high-level inputs may be easier to add to an amplifier that only has speaker terminals. Otherwise include the cost of a manufacturer-approved converter.');
     }

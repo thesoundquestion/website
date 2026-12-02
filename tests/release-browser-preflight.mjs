@@ -148,6 +148,20 @@ try {
   assert.doesNotMatch(await page.locator('#sub-wiring').innerText(),/T5 cutoff|T5 Signal In/);
   await checkNoErrors(page,errors,device.name+' exact and unknown subwoofer routes');
   outcomes.push(device.name+' subwoofer exact RCA route, full-range option and unknown-model safety');
+  await visit(page,'/system-check/subwoofer/?source=WiiM%20Amp%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
+  assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Amp Ultra');
+  assert.equal(await page.locator('#sub-model').inputValue(),'RSL Speedwoofer 10S MKII');
+  assert.match(await page.locator('#sub-verdict').innerText(),/Connection confirmed/);
+  assert.match(await page.locator('#sub-mains').innerText(),/full-range/);
+  await visit(page,'/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&stage=research%2Fphono_preamp%2Ffluance-pa10&destination=research%2Fspeaker%2Fedifier-mr3-studio&input=line&cartridge=factory');
+  await page.locator('#check').click();
+  assert.match(await page.locator('#verdict').innerText(),/Documented signal path/);
+  const vinylCompare=page.locator('#compare-links a').first();
+  await vinylCompare.click();
+  await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
+  assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Fluance RT82/);
+  await checkNoErrors(page,errors,device.name+' expanded subwoofer and vinyl Compare handoff');
+  outcomes.push(device.name+' WiiM Amp Ultra/RSL route and actual vinyl-to-main-Compare click');
 
   await visit(page,'/system-builder/creating/');
   await page.waitForFunction(()=>document.querySelector('#sb-purpose-status')?.textContent.includes('Ready to suggest'),null,{timeout:20000});

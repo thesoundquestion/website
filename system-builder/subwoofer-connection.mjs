@@ -6,6 +6,7 @@
  * the main speakers. "Unknown" remains unknown, even with a model name.
  * Do not infer support from the number of sockets or generic amplifier watts.
  */
+import {SUB_OUTPUT_MODELS,SUB_INPUT_MODELS,evaluateSubwooferConnection} from '../system-check/subwoofer/engine.mjs';
 export const SUB_SIGNAL_OUTPUTS=Object.freeze(['unknown','sub_rca','preout_rca','speaker_only']);
 export const SUB_SIGNAL_INPUTS=Object.freeze(['unknown','rca_line','speaker_high','both']);
 export const SUB_HIGHPASS=Object.freeze(['unknown','documented','none']);
@@ -33,8 +34,17 @@ export const KNOWN_SUB_INPUTS=Object.freeze({
     note:'The T5 has RCA Signal In and RCA Signal Out. Its Signal Out can feed suitable powered speakers from a line-level source. It has NO documented speaker-level input or verified high-pass output for the main speakers.'}
 });
 const clean=x=>String(x??'').trim().toLowerCase();
-const knownAmp=name=>documented[clean(name)]||null;
-const knownSub=name=>KNOWN_SUB_INPUTS[clean(name)]||null;
+const knownAmp=name=>{
+ const original=documented[clean(name)];if(original)return original;
+ const r=Object.values(SUB_OUTPUT_MODELS).find(x=>clean(x.name)===clean(name));
+ if(!r||r.output!=='line'||r.connector!=='rca')return null;
+ return {output:'sub_rca',highPass:r.bass==='configurable'?'documented':'unknown',label:r.name,url:r.source,highPassNote:r.bass==='configurable'?'Enable Sub Out and check Main Speakers Output Bass in WiiM Home. Confirm the downstream main-speaker signal path.':'Main-speaker filtering is unverified.'};
+};
+const knownSub=name=>{
+ const original=KNOWN_SUB_INPUTS[clean(name)];if(original)return original;
+ const r=Object.values(SUB_INPUT_MODELS).find(x=>clean(x.name)===clean(name));
+ return r?{input:r.speakerLevelAlso?'both':'rca_line',label:r.name,url:r.source,note:r.note||'Confirm the exact subwoofer input.',requiresHighLevelReview:r.speakerLevelAlso===true}:null;
+};
 const value=(x,allowed)=>allowed.includes(x)?x:'unknown';
 export function subwooferConnections({
   ampName='',subName='',ampOutput='unknown',subInput='unknown',
@@ -46,7 +56,7 @@ export function subwooferConnections({
   const output=a?.output||declaredOutput;
   const input=s?.input||declaredInput;
   const mismatch=Boolean(a&&declaredOutput!=='unknown'&&declaredOutput!==a.output)||
-    Boolean(s&&declaredInput!=='unknown'&&declaredInput!==s.input);
+    Boolean(s&&declaredInput!=='unknown'&&declaredInput!==s.input&&!(s.input==='both'&&['rca_line','speaker_high'].includes(declaredInput)));
   const assumedSub=Boolean(!s&&subOwned==='no'&&declaredInput==='unknown');
   const warnings=[];
   const facts=[];
@@ -119,6 +129,9 @@ export function subwooferConnections({
   // A visitor-selected connector that conflicts with saved model evidence
   // must NEVER produce an "easy RCA" or "direct" wiring instruction. Request
   // clarification rather than preferring either incompatible description.
+  if(s?.requiresHighLevelReview&&output==='speaker_only'){
+    kind='high_level_review';direct=false;title='Check the exact speaker-level wiring';signal='This subwoofer supports speaker-level input, but the amplifier’s output topology and required grounding are not yet verified.';cable='Do not choose wiring until both manuals confirm the connection.';next='Use the dedicated checker for the documented RCA route or verify the high-level wiring with the manufacturers.';
+  }
   if(mismatch){
     kind='conflicting_connector_evidence';
     direct=false;
@@ -145,8 +158,9 @@ export function subwooferConnections({
   if(s)warnings.push(s.note);
   const sourceLinks=[...(a?[{title:a.label+' connection/crossover documentation',url:a.url}]:[]),
     ...(s?[{title:s.label+' input documentation',url:s.url}]:[])];
+  const checker=a&&s&&!mismatch&&output==='sub_rca'?evaluateSubwooferConnection({sourceModel:a.label,subModel:s.label,mainBassMode:highPass==='none'?'full':'default'}):null;
   return {kind,title,signal,cable,next,direct,output,input,bassStatus,mainBass,
-    warnings,facts,sourceLinks,verifiedModelPath:!!(a&&s&&!mismatch&&direct),
+    warnings,facts,sourceLinks,verifiedModelPath:!!(a&&s&&!mismatch&&direct&&(s.requiresHighLevelReview?checker?.status==='documented_line_route':true)),
     wiringStatus:mismatch?'review':a&&s&&direct?'documented_examples':direct?'based_on_your_selections':'requires_check'};
 }
 /**

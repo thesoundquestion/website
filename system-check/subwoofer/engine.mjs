@@ -4,7 +4,12 @@
  *
  * Sources are kept per exact model. Unknown connections fail closed.
  */
+const WIIM_SUB_HELP='https://faq.wiimhome.com/en/support/solutions/articles/72000634761';
+const wiimLine=name=>Object.freeze({name,output:'line',connector:'rca',bass:'configurable',source:WIIM_SUB_HELP});
 export const SUB_OUTPUT_MODELS=Object.freeze({
+ 'WiiM Amp Pro':wiimLine('WiiM Amp Pro'),
+ 'WiiM Amp Ultra':wiimLine('WiiM Amp Ultra'),
+ 'WiiM Ultra':wiimLine('WiiM Ultra'),
  'Edifier R1280DBs':{
   name:'Edifier R1280DBs',output:'line',connector:'3.5mm',bass:'attenuated_unknown',
   source:'https://usa-oss.edifier.com/Uploads/images/2021/07/15/2021071511185516263191358605.pdf'
@@ -23,6 +28,11 @@ export const SUB_OUTPUT_MODELS=Object.freeze({
  }
 });
 export const SUB_INPUT_MODELS=Object.freeze({
+ 'RSL Speedwoofer 10S MKII':{
+  name:'RSL Speedwoofer 10S MKII',input:'line',connector:'rca',speakerLevelAlso:true,
+  lowPass:'adjustable_or_lfe',source:'https://rslspeakers.com/products/rsl-speedwoofer-10s-mkii',
+  note:'Use the documented RCA line/LFE input for this route. The separate speaker-level input requires amplifier-specific wiring approval. RCA pass-through does not establish main-speaker high-pass filtering.'
+ },
  'Edifier T5':{
   name:'Edifier T5',input:'line',connector:'rca',
   lowPass:'adjustable',source:'https://new-edifier-us-oss.edifier.com/files/20240918/ab7c8c4b29b818271ce3ae9f8b50c016.pdf'
@@ -44,6 +54,7 @@ export function evaluateSubwooferConnection({
  const basic={sourceModel:sourceModel||null,subModel:subModel||null,
    sourceVerified:!!source,subVerified:!!sub,
    sourceUrl:source?.source||null,subUrl:sub?.source||null};
+ if(sub?.speakerLevelAlso&&!source&&reportedSourceOutput==='speaker')return {...basic,status:'reported_possible',compatible:false,highPassVerified:false,cable:null,text:'The subwoofer has a separate speaker-level input, but the amplifier output topology is unverified.',wiring:'Do not connect until both manufacturers confirm the exact high-level wiring. Bridged or differential outputs must not share grounds.',mains:'Main-speaker filtering has not been verified.'};
  if(!source||!sub){
    const signalOut=source?.output||reportedSourceOutput;
    const signalIn=sub?.input||reportedSubInput;
@@ -104,7 +115,7 @@ export function evaluateSubwooferConnection({
  return {...basic,status:'documented_line_route',compatible:true,cable,
    highPassVerified,mains,
    wiring:'Connect '+source.name+' Sub Out to '+sub.name+' RCA Signal In using '+cable+
-     '. Set the subwoofer level conservatively, then adjust its documented low-pass control according to the actual main-speaker crossover.',
+     '. Set the subwoofer level conservatively, then adjust its documented low-pass control according to the actual main-speaker crossover.'+(sub.note?' '+sub.note:'')+(source.name==='WiiM Ultra'?' WiiM Ultra is a preamplifier/streamer, not a speaker amplifier; use its appropriate main line output and downstream amplification or powered speakers.':''),
    text:'Yes. These exact models have a documented line-level subwoofer connection.'};
 }
 export function subwooferCheckerLink({sourceModel,subModel,mainBassMode='default'}={}) {
