@@ -15,22 +15,23 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 218,
+    "totalModels": 236,
     "byCategory": {
-      "amp": 47,
-      "headphone": 16,
-      "speaker": 82,
-      "source": 19,
+      "amp": 55,
+      "headphone": 19,
+      "speaker": 85,
+      "source": 20,
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
       "audio_interface": 12,
       "cartridge": 4,
       "microphone": 17,
       "mixer_recorder": 8,
-      "phono_preamp": 3,
-      "turntable": 6
+      "phono_preamp": 4,
+      "subwoofer": 1,
+      "turntable": 7
     },
-    "researchProfiles": 72,
+    "researchProfiles": 90,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -14511,6 +14512,968 @@
       }
     },
     {
+      "id": "research/amp/3e-audio-a5",
+      "model": "3e Audio A5",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "xlr_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "trs_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bridged_speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "3e-audio-a5",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "stereo amplifier with volume bypass",
+            "amplifierChannels": 2,
+            "powerSupply": "36–38 V DC / 5 A",
+            "amplifierChip": "Dual TPA3251 PBTL",
+            "physicalInputTypes": [
+              "rca_line",
+              "xlr_balanced_line",
+              "trs_balanced_line"
+            ],
+            "physicalOutputTypes": [
+              "bridged_speaker_terminals"
+            ],
+            "volumeControl": "enable or bypass",
+            "inputImpedanceByConnection": "RCA 10 kΩ; balanced 20 kΩ",
+            "manufacturerSpeakerLoadRangeOhms": [
+              2,
+              16
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 150,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "Manual 1% THD+N; duration/bandwidth not stated"
+              },
+              {
+                "wattsPerChannel": 80,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "Manual 1% THD+N; duration/bandwidth not stated"
+              }
+            ]
+          },
+          "note": "Manufacturer manual pp.2–3. Published output depends on supply; do not infer sustained simultaneous wattage. Distinct from A5se."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/3e-audio-a7",
+      "model": "3e Audio A7",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "xlr_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "trs_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bridged_speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "3e-audio-a7",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "stereo amplifier with volume bypass",
+            "amplifierChannels": 2,
+            "powerSupply": "38–48 V DC / 5 A or 10 A",
+            "amplifierChip": "Dual TPA3255 PBTL",
+            "physicalInputTypes": [
+              "rca_line",
+              "xlr_balanced_line",
+              "trs_balanced_line"
+            ],
+            "physicalOutputTypes": [
+              "bridged_speaker_terminals"
+            ],
+            "volumeControl": "enable or bypass",
+            "inputImpedanceByConnection": "RCA 10 kΩ; balanced 20 kΩ",
+            "manufacturerSpeakerLoadRangeOhms": [
+              2,
+              16
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 250,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "Manual 1% THD+N; duration/bandwidth not stated"
+              },
+              {
+                "wattsPerChannel": 140,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "Manual 1% THD+N; duration/bandwidth not stated"
+              }
+            ]
+          },
+          "note": "Manufacturer manual pp.2–3. Not A7se or A7 Mono; supply-dependent output. Do not join speaker negatives or assume bridged safety."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/3e-audio-a7-mono",
+      "model": "3e Audio A7 Mono",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "xlr_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "trs_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bridged_speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "3e-audio-a7-mono",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "monoblock power amplifier",
+            "amplifierChannels": 1,
+            "powerSupply": "38–52 V DC / 5 A or 9 A",
+            "amplifierChip": "Single TPA3255 PBTL",
+            "physicalInputTypes": [
+              "rca_line",
+              "xlr_balanced_line",
+              "trs_balanced_line"
+            ],
+            "physicalOutputTypes": [
+              "bridged_speaker_terminals"
+            ],
+            "volumeControl": "enable or bypass",
+            "inputImpedanceByConnection": "RCA 10 kΩ; balanced 20 kΩ",
+            "manufacturerSpeakerLoadRangeOhms": [
+              2,
+              16
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 480,
+                "loadOhms": 2,
+                "channelsDriven": 1,
+                "testConditions": "Manual 1% THD+N; duration/bandwidth not stated"
+              },
+              {
+                "wattsPerChannel": 260,
+                "loadOhms": 4,
+                "channelsDriven": 1,
+                "testConditions": "Manual 1% THD+N; duration/bandwidth not stated"
+              },
+              {
+                "wattsPerChannel": 150,
+                "loadOhms": 8,
+                "channelsDriven": 1,
+                "testConditions": "Manual 1% THD+N; duration/bandwidth not stated"
+              }
+            ]
+          },
+          "note": "Manufacturer manual pp.2–3. One channel; not A7 stereo. 480 W is not a certified sustained figure for every supply."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/fosi-v3-mono",
+      "model": "Fosi Audio V3 Mono",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "xlr_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "trs_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fosi-v3-mono",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "monoblock power amplifier",
+            "amplifierChannels": 1,
+            "powerSupply": "32–48 V DC; exact supply package required",
+            "physicalInputTypes": [
+              "rca_line",
+              "xlr_balanced_line",
+              "trs_balanced_line"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals"
+            ],
+            "manufacturerSpeakerLoadRangeOhms": [
+              2,
+              8
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 300,
+                "loadOhms": 4,
+                "channelsDriven": 1,
+                "testConditions": "Advertised maximum; PSU/test duration and THD not established for this figure"
+              }
+            ]
+          },
+          "note": "One amplifier per channel; separate preamp/volume control required. No continuous rating inferred; do not use common-ground subwoofer wiring without exact approval."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "mode and power supply connections"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://fosiaudio.com/products/fosi-audio-v3-mono-power-amplifier",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/fosi-za3",
+      "model": "Fosi Audio ZA3",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "xlr_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "trs_balanced_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_line_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fosi-za3",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "stereo / mono switchable amplifier",
+            "amplifierChannels": 2,
+            "powerSupply": "32 V/5 A or 48 V/5 A; packages differ",
+            "physicalInputTypes": [
+              "rca_line",
+              "xlr_balanced_line",
+              "trs_balanced_line"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_line_out"
+            ],
+            "manufacturerSpeakerLoadRangeOhms": [
+              2,
+              8
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 300,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "Advertised maximum; not a verified continuous stereo rating"
+              }
+            ]
+          },
+          "note": "Stereo and mono configurations are distinct; manufacturer marketing and rated-output descriptions differ. Do not infer continuous power, mono load floor or main-speaker high-pass."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/wiim-amp-pro",
+      "model": "WiiM Amp Pro",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "hdmi_arc",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "network_audio",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_line_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "hasBuiltInDac": {
+          "value": true,
+          "scope": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "wiim-amp-pro",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "streaming integrated amplifier",
+            "amplifierChannels": 2,
+            "physicalInputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "hdmi_arc",
+              "network_audio",
+              "bluetooth"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_line_out",
+              "usb_audio_out"
+            ],
+            "hasBuiltInDac": true,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 60,
+                "loadOhms": 8,
+                "channelsDriven": null,
+                "testConditions": "Manufacturer listed rating; duration/bandwidth not stated here"
+              },
+              {
+                "wattsPerChannel": 120,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "Manufacturer listed rating; duration/bandwidth not stated here"
+              }
+            ]
+          },
+          "note": "Distinct from original WiiM Amp and Amp Ultra. Confirm exact full-band rating and bass-management settings before routing."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000616467-technical-specification-of-the-wiim-amp-and-wiim-amp-pro",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.wiimhome.com/products/wiim-amp-pro/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "connectors and model specifications"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/wiim-amp-ultra",
+      "model": "WiiM Amp Ultra",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "hdmi_arc",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "network_audio",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_line_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "hasBuiltInDac": {
+          "value": true,
+          "scope": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "wiim-amp-ultra",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "streaming integrated amplifier",
+            "amplifierChannels": 2,
+            "manufacturerSpeakerLoadRangeOhms": [
+              2,
+              8
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "hdmi_arc",
+              "network_audio",
+              "bluetooth"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_line_out",
+              "usb_audio_out"
+            ],
+            "hasBuiltInDac": true,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 100,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "0.08% THD; duration/bandwidth not stated in this rating"
+              },
+              {
+                "wattsPerChannel": 200,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "0.08% THD; duration/bandwidth not stated in this rating"
+              }
+            ]
+          },
+          "note": "Manual v1.0.5, 13 Apr 2026, p.8. Do not infer a 2 Ω power rating. Separate from WiiM Ultra streamer."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Amp%20Ultra%20UM.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.wiimhome.com/wiim-amp-ultra",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "product identity and connection features"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/wiim-vibelink-amp",
+      "model": "WiiM Vibelink Amp",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "hasBuiltInDac": {
+          "value": true,
+          "scope": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "wiim-vibelink-amp",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "amplifierKind": "stereo integrated power amplifier with DAC",
+            "amplifierChannels": 2,
+            "physicalInputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "coaxial_spdif"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals"
+            ],
+            "hasBuiltInDac": true,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 100,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "Optical/coaxial; 20 Hz–20 kHz, 1% THD"
+              },
+              {
+                "wattsPerChannel": 200,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "Optical/coaxial; 20 Hz–20 kHz, 1% THD"
+              },
+              {
+                "wattsPerChannel": 60,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "RCA; 20 Hz–20 kHz, 1% THD"
+              },
+              {
+                "wattsPerChannel": 120,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "RCA; 20 Hz–20 kHz, 1% THD"
+              }
+            ]
+          },
+          "note": "Quick guide v2.5 p.6; analogue input has lower published output than digital. No sub output documented. No single universal output figure."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://wiimhome.com/wiimvibelink/overview",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "product and input roles"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.wiimhome.com/pdf/Vibelink%20Amp_User%20Guide%20v2.5.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/audio_interface/arturia-minifuse-1",
       "model": "Arturia MiniFuse 1 (original)",
       "aliases": [],
@@ -17428,6 +18391,264 @@
           "research.sensitivityBasis",
           "research.sensitivityDb"
         ]
+      }
+    },
+    {
+      "id": "research/headphone/fiio-jt7",
+      "model": "FiiO JadeAudio JT7",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone_listening"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "nominalImpedanceOhms": {
+          "value": 18,
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "sensitivityDb": {
+          "value": 92,
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "sensitivityBasis": {
+          "value": "dB_SPL_per_mW",
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fiio-jt7",
+          "roles": [
+            "headphone_listening"
+          ],
+          "specifications": {
+            "nominalImpedanceOhms": 18,
+            "sensitivityDb": 92,
+            "sensitivityBasis": "dB_SPL_per_mW",
+            "sensitivityConditions": "1 kHz; manufacturer also states 109 dB/Vrms",
+            "headphoneKind": "open-back planar magnetic"
+          },
+          "note": "Manufacturer publishes 18 Ω and 92 dB/mW. Check actual source output/current, connector and intended listening level; not a guarantee any phone can drive it."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.fiio.com/jt7",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "product identity and transducer"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.fiio.com/newsinfo/1109143.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/headphone/hifiman-he400se",
+      "model": "HIFIMAN HE400se",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone_listening"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "nominalImpedanceOhms": {
+          "value": null,
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "unknown"
+        },
+        "sensitivityDb": {
+          "value": null,
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "unknown"
+        },
+        "sensitivityBasis": {
+          "value": null,
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "unknown"
+        }
+      },
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "hifiman-he400se",
+          "roles": [
+            "headphone_listening"
+          ],
+          "specifications": {
+            "nominalImpedanceOhms": null,
+            "sensitivityDb": null,
+            "sensitivityBasis": null,
+            "manufacturerImpedanceConflictOhms": [
+              25,
+              32
+            ],
+            "manufacturerSensitivityStatement": "91 dB; reference not established from product page",
+            "headphoneKind": "open-back planar magnetic"
+          },
+          "note": "Manufacturer current product page lists 32 Ω; earlier manual indexed 25 Ω. Revision/market unresolved; no calculated headphone drive verdict until exact version and sensitivity basis verified."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "earlier manufacturer manual indexed 25 ohms; direct PDF page verification pending"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.hifiman.com/products/detail/310",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.nominalImpedanceOhms",
+          "research.sensitivityBasis",
+          "research.sensitivityDb"
+        ]
+      }
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-599",
+      "model": "Sennheiser HD 599",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone_listening"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": [
+          "Headphone connection (manufacturer wording): 6.3 mm and 3.5 mm detachable cables"
+        ]
+      },
+      "facts": {
+        "nominalImpedanceOhms": {
+          "value": 50,
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "sensitivityDb": {
+          "value": 106,
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "sensitivityBasis": {
+          "value": "dB_SPL_per_V",
+          "scope": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sennheiser-hd-599",
+          "roles": [
+            "headphone_listening"
+          ],
+          "specifications": {
+            "nominalImpedanceOhms": 50,
+            "sensitivityDb": 106,
+            "sensitivityBasis": "dB_SPL_per_V",
+            "sensitivityConditions": "1 kHz, 1 Vrms",
+            "headphoneKind": "open-back dynamic over-ear",
+            "connection": "6.3 mm and 3.5 mm detachable cables"
+          },
+          "note": "106 dB/V, not dB/mW. Standard HD 599 record; SE SKU distinct. No arbitrary loudness or sound-quality score."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273810522141-HD-599-SE-Specifications",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
       }
     },
     {
@@ -20422,6 +21643,262 @@
       }
     },
     {
+      "id": "research/phono_preamp/schiit-mani-3",
+      "model": "Schiit Mani 3",
+      "aliases": [],
+      "categories": [
+        "phono_preamp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_phono",
+            "scope": "phono_preamp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "phono_preamp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "phono_preamp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "schiit-mani-3",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "cartridgeTypes": [
+              "MM",
+              "MC",
+              "MI"
+            ],
+            "physicalInputTypes": [
+              "rca_phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ],
+            "gainDb": [
+              30,
+              40,
+              50,
+              60
+            ],
+            "inputResistanceOhms": 47000,
+            "mcResistanceOptionsOhms": [
+              10,
+              50,
+              100
+            ],
+            "inputCapacitancePf": [
+              50,
+              100,
+              150,
+              200
+            ],
+            "rumbleFilter": "selectable 6 or 12 dB/octave"
+          },
+          "note": "47 kΩ refers to MM mode only. Confirm actual mode, cartridge load, cable capacitance and gain-specific overload. Distinct from Mani 2."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.schiit.com/products/mani-3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/wiim-ultra",
+      "model": "WiiM Ultra",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback",
+        "role:vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_phono_mm_mc",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "hdmi_arc",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "network_audio",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_line_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "hasBuiltInDac": {
+          "value": true,
+          "scope": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "wiim-ultra",
+          "roles": [
+            "digital_playback",
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "sourceKind": "network streamer / preamplifier",
+            "lineOutputVoltageVrms": 2.1,
+            "lineOutputImpedanceOhms": null,
+            "physicalInputTypes": [
+              "rca_line",
+              "rca_phono_mm_mc",
+              "optical_spdif",
+              "hdmi_arc",
+              "network_audio",
+              "bluetooth"
+            ],
+            "physicalOutputTypes": [
+              "rca_line",
+              "subwoofer_line_out",
+              "optical_spdif",
+              "coaxial_spdif",
+              "usb_audio_out",
+              "headphone_out"
+            ],
+            "hasBuiltInDac": true,
+            "phonoGainDb": {
+              "MM": 41,
+              "MC": 59
+            },
+            "phonoRiaaAccuracy": "<±0.5 dB, 20 Hz–20 kHz",
+            "subOutVoltageVrms": 2,
+            "airplay2": false
+          },
+          "note": "Manual v1.2.9, pp.9–10. Line input ADC up to 192 kHz/24 bit. No speaker power output; requires powered speakers or downstream amplifier. 2.1 V is maximum line output, not phono or headphone voltage."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Ultra%20UM.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        },
+        {
+          "url": "https://www.wiimhome.com/wiimultra/overview",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "model identity and source routing"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.lineOutputImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/adam-d3v-studio",
       "model": "ADAM Audio D3V",
       "aliases": [],
@@ -21779,6 +23256,116 @@
       }
     },
     {
+      "id": "research/speaker/q-acoustics-3020c",
+      "model": "Q Acoustics 3020c",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "speakerNominalImpedanceOhms": {
+          "value": 6,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "speakerSensitivityDb": {
+          "value": 87,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "speakerSensitivityBasis": {
+          "value": "2.83 V at 1 m",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "unitsPerRetailPackage": {
+          "value": 2,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "q-acoustics-3020c",
+          "roles": [
+            "home_listening"
+          ],
+          "specifications": {
+            "speakerKind": "passive_bookshelf",
+            "powered": false,
+            "speakerNominalImpedanceOhms": 6,
+            "speakerMinimumImpedanceOhms": 3.7,
+            "speakerSensitivityDb": 87,
+            "speakerSensitivityBasis": "2.83 V at 1 m",
+            "sensitivityMeasurementCondition": "1 kHz, 2.83 Vrms at 1 m",
+            "responseMinus6DbHz": [
+              60,
+              30000
+            ],
+            "recommendedAmplifierPowerWatts": [
+              25,
+              90
+            ],
+            "wooferInches": 4.75,
+            "tweeterInches": 0.9,
+            "crossoverHz": 2600,
+            "unitsPerRetailPackage": 2
+          },
+          "note": "Exact product page; 2026 page lists 3.7 Ω minimum. A series marketing table lists inconsistent minima for some variants; use exact model page, verify independently. −6 dB response is not −3 dB."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.qacoustics.co.uk/products/q-acoustics-3020c",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/speaker/qsc-k12-2-pa",
       "model": "QSC K12.2",
       "aliases": [],
@@ -21906,6 +23493,234 @@
         "status": "source_specific_not_independently_measured",
         "unknowns": [
           "research.onboardPhantomPowerVolts"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-12-1i",
+      "model": "Wharfedale Diamond 12.1i",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "speakerNominalImpedanceOhms": {
+          "value": null,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "unknown"
+        },
+        "speakerSensitivityDb": {
+          "value": 88,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "speakerSensitivityBasis": {
+          "value": "2.83 V at 1 m",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "responseMinus3DbHz": {
+          "value": [
+            65,
+            20000
+          ],
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "wharfedale-diamond-12-1i",
+          "roles": [
+            "home_listening"
+          ],
+          "specifications": {
+            "speakerKind": "passive_bookshelf",
+            "powered": false,
+            "speakerNominalImpedanceOhms": null,
+            "speakerMinimumImpedanceOhms": 4,
+            "speakerSensitivityDb": 88,
+            "speakerSensitivityBasis": "2.83 V at 1 m",
+            "manufacturerNominalLoadDescription": "8 Ω compatible",
+            "responseMinus3DbHz": [
+              65,
+              20000
+            ],
+            "recommendedAmplifierPowerWatts": [
+              20,
+              100
+            ],
+            "wooferInches": 5,
+            "tweeterInches": 1,
+            "crossoverHz": 2600
+          },
+          "note": "Exact i revision; not original 12.1. '8 Ω compatible' is not an independently verified nominal impedance. Minimum 4 Ω. Published power range is amplifier recommendation, not continuous damage limit."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wharfedale.co.uk/products/diamond-12-1i",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerNominalImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-12-2i",
+      "model": "Wharfedale Diamond 12.2i",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "speakerNominalImpedanceOhms": {
+          "value": null,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "unknown"
+        },
+        "speakerSensitivityDb": {
+          "value": 88,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "speakerSensitivityBasis": {
+          "value": "2.83 V at 1 m",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "responseMinus3DbHz": {
+          "value": [
+            50,
+            20000
+          ],
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "wharfedale-diamond-12-2i",
+          "roles": [
+            "home_listening"
+          ],
+          "specifications": {
+            "speakerKind": "passive_bookshelf",
+            "powered": false,
+            "speakerNominalImpedanceOhms": null,
+            "speakerMinimumImpedanceOhms": 4,
+            "speakerSensitivityDb": 88,
+            "speakerSensitivityBasis": "2.83 V at 1 m",
+            "manufacturerNominalLoadDescription": "8 Ω compatible",
+            "responseMinus3DbHz": [
+              50,
+              20000
+            ],
+            "recommendedAmplifierPowerWatts": [
+              20,
+              120
+            ],
+            "wooferInches": 6.5,
+            "tweeterInches": 1,
+            "crossoverHz": 2000
+          },
+          "note": "Exact i revision; not original 12.2. Manufacturer '8 Ω compatible', 4 Ω minimum; no nominal-only compatibility certification."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wharfedale.co.uk/products/diamond-12-2i",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerNominalImpedanceOhms"
         ]
       }
     },
@@ -22312,6 +24127,114 @@
       "review": {
         "status": "source_specific_not_independently_measured",
         "unknowns": []
+      }
+    },
+    {
+      "id": "research/subwoofer/rsl-speedwoofer-10s-mkii",
+      "model": "RSL Speedwoofer 10S MKII",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level_binding_posts",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_pass_through",
+            "scope": "subwoofer documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "powered": {
+          "value": true,
+          "scope": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "internalAmplificationWatts": {
+          "value": 400,
+          "scope": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "rsl-speedwoofer-10s-mkii",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "powered": true,
+            "wooferInches": 10,
+            "internalAmplificationWatts": 400,
+            "internalAmplificationConditions": "400 W RMS <1% THD; 1020 W peak separately stated",
+            "physicalInputTypes": [
+              "rca_line",
+              "speaker_level_binding_posts"
+            ],
+            "physicalOutputTypes": [
+              "rca_pass_through"
+            ],
+            "crossoverRangeHz": [
+              40,
+              200
+            ],
+            "crossoverSlopeDbOct": 24,
+            "phaseRangeDegrees": [
+              0,
+              180
+            ],
+            "mainSpeakerHighPass": null
+          },
+          "note": "Manufacturer says RCA pass-through, not verified high-pass. Speaker-level input compatibility with bridged amplifiers must be explicitly checked. 400 W electrical is not acoustic output. Do not certify speaker-terminal routing."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://rslspeakers.com/products/rsl-speedwoofer-10s-mkii",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
       }
     },
     {
@@ -22839,6 +24762,77 @@
         },
         {
           "url": "https://www.fluance.com/turntable-comparison-chart",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/turntable/pro-ject-debut-evo-2",
+      "model": "Pro-Ject Debut EVO 2",
+      "aliases": [],
+      "categories": [
+        "turntable"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:vinyl_playback",
+        "vinyl_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "turntable",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "pro-ject-debut-evo-2",
+          "roles": [
+            "vinyl_playback"
+          ],
+          "specifications": {
+            "driveType": "belt",
+            "operation": "manual",
+            "cartridgeType": "MM",
+            "includedCartridge": "Pick it MM EVO",
+            "builtInPhonoStage": false,
+            "outputModes": [
+              "phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono"
+            ],
+            "cartridgeReplaceable": true
+          },
+          "note": "Manufacturer product configuration; regional cartridge bundle and replacement stylus need verification. Distinct from Debut Carbon EVO. No line output assumed."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.project-audio.com/en/product/debut-evo-2/",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "manufacturer model reference"

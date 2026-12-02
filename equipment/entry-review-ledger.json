@@ -659,6 +659,545 @@
         "Exact routing, variant/accessory/price and independent evidence review pending. No recommendation or acoustic ranking.",
         "Mirror and generated catalog checks reproduced in isolated JS; full Node/browser regression and release admission not run."
       ]
+    },
+    "research/amp/wiim-amp-pro": {
+      "fingerprint": "cbb4093b",
+      "model": "WiiM Amp Pro",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000616467-technical-specification-of-the-wiim-amp-and-wiim-amp-pro",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, publishedPowerRatings"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.wiimhome.com/products/wiim-amp-pro/",
+          "claims": "Exact-model source: connectors and model specifications"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Distinct from original WiiM Amp and Amp Ultra. Confirm exact full-band rating and bass-management settings before routing.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/amp/wiim-amp-ultra": {
+      "fingerprint": "532856e9",
+      "model": "WiiM Amp Ultra",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Amp%20Ultra%20UM.pdf",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, manufacturerSpeakerLoadRangeOhms, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, publishedPowerRatings"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.wiimhome.com/wiim-amp-ultra",
+          "claims": "Exact-model source: product identity and connection features"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manual v1.0.5, 13 Apr 2026, p.8. Do not infer a 2 Ω power rating. Separate from WiiM Ultra streamer.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/amp/wiim-vibelink-amp": {
+      "fingerprint": "ccfbc957",
+      "model": "WiiM Vibelink Amp",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wiimhome.com/pdf/Vibelink%20Amp_User%20Guide%20v2.5.pdf",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, publishedPowerRatings"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://wiimhome.com/wiimvibelink/overview",
+          "claims": "Exact-model source: product and input roles"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Quick guide v2.5 p.6; analogue input has lower published output than digital. No sub output documented. No single universal output figure.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/amp/fosi-v3-mono": {
+      "fingerprint": "8517f612",
+      "model": "Fosi Audio V3 Mono",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://fosiaudio.com/products/fosi-audio-v3-mono-power-amplifier",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, physicalInputTypes, physicalOutputTypes, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+          "claims": "Exact-model source: mode and power supply connections"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "One amplifier per channel; separate preamp/volume control required. No continuous rating inferred; do not use common-ground subwoofer wiring without exact approval.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/amp/fosi-za3": {
+      "fingerprint": "c39b3449",
+      "model": "Fosi Audio ZA3",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, physicalInputTypes, physicalOutputTypes, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Stereo and mono configurations are distinct; manufacturer marketing and rated-output descriptions differ. Do not infer continuous power, mono load floor or main-speaker high-pass.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/amp/3e-audio-a5": {
+      "fingerprint": "d45ffd69",
+      "model": "3e Audio A5",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, amplifierChip, physicalInputTypes, physicalOutputTypes, volumeControl, inputImpedanceByConnection, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manufacturer manual pp.2–3. Published output depends on supply; do not infer sustained simultaneous wattage. Distinct from A5se.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/amp/3e-audio-a7": {
+      "fingerprint": "b265544d",
+      "model": "3e Audio A7",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, amplifierChip, physicalInputTypes, physicalOutputTypes, volumeControl, inputImpedanceByConnection, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manufacturer manual pp.2–3. Not A7se or A7 Mono; supply-dependent output. Do not join speaker negatives or assume bridged safety.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/amp/3e-audio-a7-mono": {
+      "fingerprint": "534aa793",
+      "model": "3e Audio A7 Mono",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, amplifierChip, physicalInputTypes, physicalOutputTypes, volumeControl, inputImpedanceByConnection, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manufacturer manual pp.2–3. One channel; not A7 stereo. 480 W is not a certified sustained figure for every supply.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/source/wiim-ultra": {
+      "fingerprint": "37bafc55",
+      "model": "WiiM Ultra",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Ultra%20UM.pdf",
+          "claims": "Exact-model source: sourceKind, lineOutputVoltageVrms, lineOutputImpedanceOhms, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, phonoGainDb, phonoRiaaAccuracy, subOutVoltageVrms, airplay2"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.wiimhome.com/wiimultra/overview",
+          "claims": "Exact-model source: model identity and source routing"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manual v1.2.9, pp.9–10. Line input ADC up to 192 kHz/24 bit. No speaker power output; requires powered speakers or downstream amplifier. 2.1 V is maximum line output, not phono or headphone voltage.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/speaker/q-acoustics-3020c": {
+      "fingerprint": "4cfde098",
+      "model": "Q Acoustics 3020c",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.qacoustics.co.uk/products/q-acoustics-3020c",
+          "claims": "Exact-model source: speakerKind, powered, speakerNominalImpedanceOhms, speakerMinimumImpedanceOhms, speakerSensitivityDb, speakerSensitivityBasis, sensitivityMeasurementCondition, responseMinus6DbHz, recommendedAmplifierPowerWatts, wooferInches, tweeterInches, crossoverHz, unitsPerRetailPackage"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Exact product page; 2026 page lists 3.7 Ω minimum. A series marketing table lists inconsistent minima for some variants; use exact model page, verify independently. −6 dB response is not −3 dB.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/speaker/wharfedale-diamond-12-1i": {
+      "fingerprint": "9e7d165f",
+      "model": "Wharfedale Diamond 12.1i",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wharfedale.co.uk/products/diamond-12-1i",
+          "claims": "Exact-model source: speakerKind, powered, speakerNominalImpedanceOhms, speakerMinimumImpedanceOhms, speakerSensitivityDb, speakerSensitivityBasis, manufacturerNominalLoadDescription, responseMinus3DbHz, recommendedAmplifierPowerWatts, wooferInches, tweeterInches, crossoverHz"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Exact i revision; not original 12.1. '8 Ω compatible' is not an independently verified nominal impedance. Minimum 4 Ω. Published power range is amplifier recommendation, not continuous damage limit.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/speaker/wharfedale-diamond-12-2i": {
+      "fingerprint": "d7ea565f",
+      "model": "Wharfedale Diamond 12.2i",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wharfedale.co.uk/products/diamond-12-2i",
+          "claims": "Exact-model source: speakerKind, powered, speakerNominalImpedanceOhms, speakerMinimumImpedanceOhms, speakerSensitivityDb, speakerSensitivityBasis, manufacturerNominalLoadDescription, responseMinus3DbHz, recommendedAmplifierPowerWatts, wooferInches, tweeterInches, crossoverHz"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Exact i revision; not original 12.2. Manufacturer '8 Ω compatible', 4 Ω minimum; no nominal-only compatibility certification.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/headphone/sennheiser-hd-599": {
+      "fingerprint": "2538d08b",
+      "model": "Sennheiser HD 599",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273810522141-HD-599-SE-Specifications",
+          "claims": "Exact-model source: nominalImpedanceOhms, sensitivityDb, sensitivityBasis, sensitivityConditions, headphoneKind, connection"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "106 dB/V, not dB/mW. Standard HD 599 record; SE SKU distinct. No arbitrary loudness or sound-quality score.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/headphone/hifiman-he400se": {
+      "fingerprint": "96519813",
+      "model": "HIFIMAN HE400se",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.hifiman.com/products/detail/310",
+          "claims": "Exact-model source: nominalImpedanceOhms, sensitivityDb, sensitivityBasis, manufacturerImpedanceConflictOhms, manufacturerSensitivityStatement, headphoneKind"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf",
+          "claims": "Exact-model source: earlier manufacturer manual indexed 25 ohms; direct PDF page verification pending"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "unknown",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manufacturer current product page lists 32 Ω; earlier manual indexed 25 Ω. Revision/market unresolved; no calculated headphone drive verdict until exact version and sensitivity basis verified.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/headphone/fiio-jt7": {
+      "fingerprint": "4858623a",
+      "model": "FiiO JadeAudio JT7",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.fiio.com/newsinfo/1109143.html",
+          "claims": "Exact-model source: nominalImpedanceOhms, sensitivityDb, sensitivityBasis, sensitivityConditions, headphoneKind"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.fiio.com/jt7",
+          "claims": "Exact-model source: product identity and transducer"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manufacturer publishes 18 Ω and 92 dB/mW. Check actual source output/current, connector and intended listening level; not a guarantee any phone can drive it.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/subwoofer/rsl-speedwoofer-10s-mkii": {
+      "fingerprint": "6c765ad9",
+      "model": "RSL Speedwoofer 10S MKII",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://rslspeakers.com/products/rsl-speedwoofer-10s-mkii",
+          "claims": "Exact-model source: powered, wooferInches, internalAmplificationWatts, internalAmplificationConditions, physicalInputTypes, physicalOutputTypes, crossoverRangeHz, crossoverSlopeDbOct, phaseRangeDegrees, mainSpeakerHighPass"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manufacturer says RCA pass-through, not verified high-pass. Speaker-level input compatibility with bridged amplifiers must be explicitly checked. 400 W electrical is not acoustic output. Do not certify speaker-terminal routing.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/phono_preamp/schiit-mani-3": {
+      "fingerprint": "8de97ac9",
+      "model": "Schiit Mani 3",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.schiit.com/products/mani-3",
+          "claims": "Exact-model source: cartridgeTypes, physicalInputTypes, physicalOutputTypes, gainDb, inputResistanceOhms, mcResistanceOptionsOhms, inputCapacitancePf, rumbleFilter"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "47 kΩ refers to MM mode only. Confirm actual mode, cartridge load, cable capacitance and gain-specific overload. Distinct from Mani 2.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
+    },
+    "research/turntable/pro-ject-debut-evo-2": {
+      "fingerprint": "dac18091",
+      "model": "Pro-Ject Debut EVO 2",
+      "reviewedOn": "2026-12-01",
+      "releaseDecision": "research_only",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.project-audio.com/en/product/debut-evo-2/",
+          "claims": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, cartridgeReplaceable"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "unknown",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "unknown"
+      },
+      "unknowns": [
+        "Manufacturer product configuration; regional cartridge bundle and replacement stylus need verification. Distinct from Debut Carbon EVO. No line output assumed.",
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+      ]
     }
   },
   "examples": {}
