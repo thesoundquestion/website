@@ -989,7 +989,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const exactRecord=kind=>availableShared(kind).find(r=>r.model===own[kind].name||r.aliases?.includes(own[kind].name));
     const exactPath=exactOwnedPath({source:exactRecord('source'),amp:exactRecord('amp'),speaker:exactRecord('speaker'),connection:request.connection});
     if(exactPath&&(exactPath.messages.length||exactPath.limits.length)){
-      const block=el('section','sb-preview sb-exact-owned-path');
+      const block=el('section','sb-exact-owned-path');
       addText(block,'h3','Your exact equipment connections');
       for(const line of exactPath.messages)addText(block,'p',line);
       for(const line of exactPath.limits)addText(block,'p',line,'sb-help');

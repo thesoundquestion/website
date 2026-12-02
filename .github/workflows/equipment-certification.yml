@@ -57,3 +57,18 @@ jobs:
           trap 'kill $server_pid || true' EXIT
           sleep 1
           timeout 180s node tests/community-browser-smoke.mjs
+
+  draft-full-unit:
+    # No production admission override, package, upload or deployment.
+    if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run all source-only site tests and existing release matrix
+        run: node --test tests/*.test.mjs tests/lesson-tutor/*.test.mjs
