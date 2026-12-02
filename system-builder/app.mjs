@@ -29,7 +29,7 @@ import {recommendationHeadroom} from './recommendation-headroom.mjs';
 import {acousticEvidenceForPair} from './acoustic-evidence.mjs';
 import {checkerHandoffLink} from './checker-handoff.mjs';
 import {compareCatalogHandoff,exactRecommendedCompareHandoff} from './compare-handoff.mjs';
-import {SUB_INPUT_MODELS,SUB_OUTPUT_MODELS,evaluateSubwooferConnection,subwooferCheckerLink} from '../system-check/subwoofer/engine.mjs';
+import {SUB_INPUT_MODELS,SUB_OUTPUT_MODELS,resolveSubOutputDevice,evaluateSubwooferConnection,subwooferCheckerLink} from '../system-check/subwoofer/engine.mjs';
 import {poweredEvidenceFor} from './powered-output-evidence.mjs';
 import {removeUnsafeRecommendations} from './recommendation-safety-gate.mjs';
 import {BUILDER_ONLY_SPEAKERS, builderOnlySpeakerFor} from './supplemental-speakers.mjs';
@@ -829,7 +829,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const speakers=chosenGear(data,'speaker');
     const source=chosenGear(data,'source');
     const model=String(data.get('subName')||'').trim();
-    const outputDevice=amp.name||source.name||speakers.name;
+    const outputChoice=resolveSubOutputDevice({amp:amp.name,source:source.name,speaker:speakers.name,choice:String(data.get('subOutputDevice')||'auto')});
+    const outputDevice=outputChoice.name;
     const subOwned=String(data.get('subOwned')||'no');
     const plan=subwooferConnections({
       ampName:outputDevice,subName:model,
@@ -840,6 +841,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const box=el('section','sb-sub-intent-report');
     addText(box,'h3','Your subwoofer connection plan');
+    if(outputChoice.ambiguous||outputChoice.missing){
+      addText(box,'p',outputChoice.ambiguous?'More than one selected device could feed the subwoofer. Choose which one sends the signal before connecting.':'Choose the device that sends the subwoofer signal. If you do not own it yet, use the connection guide below as a provisional example.','sb-help');
+    }else if(outputDevice)addText(box,'p','Subwoofer signal source: '+outputDevice+'.');
     const owned=[amp.name?speakers.name?amp.name+' and '+speakers.name:amp.name:speakers.name];
     if(owned[0])addText(box,'p','Building around: '+owned[0]+(model?' · Subwoofer: '+model:''));
     if(!amp.name&&!speakers.name)
@@ -857,7 +861,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSubwooferWiring(box,plan,{heading:'Connection details for this setup'});
     const savedOutput=Object.values(SUB_OUTPUT_MODELS).find(r=>r.name.toLowerCase()===outputDevice.toLowerCase());
     const savedSub=Object.values(SUB_INPUT_MODELS).find(r=>r.name.toLowerCase()===model.toLowerCase());
-    if(savedOutput&&savedSub&&plan.verifiedModelPath){
+    if(!outputChoice.ambiguous&&!outputChoice.missing&&savedOutput&&savedSub&&plan.verifiedModelPath){
       const mode=String(data.get('subHighPass'))==='none'?'full':'default';
       link(box,subwooferCheckerLink({sourceModel:savedOutput.name,subModel:savedSub.name,mainBassMode:mode}),'Check this exact subwoofer connection');
     }

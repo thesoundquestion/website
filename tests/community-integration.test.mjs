@@ -44,3 +44,12 @@ test('WiiM Ultra vinyl preamp requires a downstream receiving device',()=>{
  assert.equal(vinylRoute(catalog,{...args,downstreamId:'research/speaker/edifier-mr3-studio'}).status,'documented_route');
  for(const id of ['wiim-amp-pro','wiim-amp-ultra','wiim-vibelink-amp']){assert.equal(vinylRoute(catalog,{...args,destinationId:'research/amp/'+id,input:'line',stageId:'research/phono_preamp/fluance-pa10'}).status,'documented_route');assert.equal(vinylRoute(catalog,{...args,destinationId:'research/amp/'+id,input:'line'}).status,'blocked');}
 });
+
+import {resolveSubOutputDevice} from '../system-check/subwoofer/engine.mjs';
+test('subwoofer output can be upstream of the speaker amplifier; multiple devices require a choice',()=>{
+ assert.equal(resolveSubOutputDevice({amp:'WiiM Vibelink Amp',source:'WiiM Ultra'}).name,'WiiM Ultra');
+ assert.equal(resolveSubOutputDevice({amp:'WiiM Amp Ultra',source:'WiiM Ultra'}).ambiguous,true);
+ assert.equal(resolveSubOutputDevice({amp:'WiiM Amp Ultra',source:'WiiM Ultra',choice:'amp'}).name,'WiiM Amp Ultra');
+ assert.equal(resolveSubOutputDevice({amp:'Unlisted',speaker:'Unknown'}).ambiguous,true);
+ assert.equal(resolveSubOutputDevice({amp:'WiiM Vibelink Amp'}).name,'WiiM Vibelink Amp');
+});

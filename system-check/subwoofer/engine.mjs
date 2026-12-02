@@ -118,6 +118,21 @@ export function evaluateSubwooferConnection({
      '. Set the subwoofer level conservatively, then adjust its documented low-pass control according to the actual main-speaker crossover.'+(sub.note?' '+sub.note:'')+(source.name==='WiiM Ultra'?' WiiM Ultra is a preamplifier/streamer, not a speaker amplifier; use its appropriate main line output and downstream amplification or powered speakers.':''),
    text:'Yes. These exact models have a documented line-level subwoofer connection.'};
 }
+/** Resolve the output-side device, never assume the downstream amplifier is
+ * the subwoofer source. A unique exact documented output can be selected;
+ * multiple distinct documented output devices require an explicit choice. */
+export function resolveSubOutputDevice({amp='',source='',speaker='',choice='auto'}={}){
+ const entries=[['amp',amp],['source',source],['speaker',speaker]].filter(([,name])=>typeof name==='string'&&name.trim());
+ const known=name=>Object.values(SUB_OUTPUT_MODELS).some(r=>r.name.toLowerCase()===name.toLowerCase())||Object.keys(outputAliases).some(alias=>alias.toLowerCase()===name.toLowerCase());
+ if(['amp','source','speaker'].includes(choice)){
+   const name=entries.find(([kind])=>kind===choice)?.[1]||'';
+   return {name,ambiguous:false,missing:!name};
+ }
+ const candidates=[...new Set(entries.map(([,name])=>name).filter(known))];
+ if(candidates.length>1)return {name:'',ambiguous:true,missing:false};
+ if(candidates.length===1)return {name:candidates[0],ambiguous:false,missing:false};
+ return {name:entries.length===1?entries[0][1]:'',ambiguous:entries.length>1,missing:!entries.length};
+}
 export function subwooferCheckerLink({sourceModel,subModel,mainBassMode='default'}={}) {
  if(!sourceModel)return null;
  const q=new URLSearchParams({source:sourceModel,mode:mainBassMode});
