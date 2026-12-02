@@ -1,5 +1,10 @@
 # The Sound Question | Permanent Equipment Entry Validation Handoff
 
+## Mandatory customer-facing output review (owner confirmed 2026-12-02)
+
+Read [Beginner-first Builder output standard](BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md) before ingesting or changing any equipment, comparison, recommendation or associated output. At entry, check how the record's known, conditional, conflicting and unknown facts appear to a beginner; explain practical meaning and next steps without implying a purchase, fault or compatibility approval unsupported by evidence. Keep technical evidence accessible, preserve all safety gates, and record the output-state review and regression evidence (or blocker) in the existing ledger/PR handoff. This is a standing requirement, not an alternative to factual admission.
+
+
 **Effective:** 2026-11-21. **Scope:** EVERY future equipment model, revision, equipment profile correction, curated Builder system and consequential product-data update. **Status:** ongoing engineering standard, not approval to deploy.
 
 ## Why this exists

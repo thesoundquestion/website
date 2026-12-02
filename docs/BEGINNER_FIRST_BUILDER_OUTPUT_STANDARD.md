@@ -1,5 +1,10 @@
 # Beginner-first Builder output standard
 
+## Mandatory application and review
+
+This is an owner-confirmed standing requirement for all future customer-facing website implementations, including new tools, equipment ingestion, Builder/Checker results, comparisons, recommendation logic and revisions. Read it at task intake alongside AGENTS.md. Before marking work ready, record a representative default result and missing/conditional-data state, check any applicable safety prohibition, pricing and owned-equipment advice, ensure optional technical details remain accessible, and report automated/browser validation or blockers in the existing PR or handoff. Review new and changed screens and dynamic output states, not just static text. Do not invent an editorial or technical pass when verification is incomplete. No production approval is implied.
+
+
 Owner direction, 2026-12-02: the engineering belongs in the database, not in the default customer experience. TSQ helps ordinary listeners understand audio, not win a specification contest.
 
 ## Presentation rules

@@ -58,6 +58,16 @@ For YouTube long-form scripts, Shorts, voiceover cue cards, captions, titles and
 
 **Process:** After a draft has passed beginner-first/technical review, optionally add context-fitting references, read the final copy aloud, and privately track source inspiration, location, rights check, revision and draft/published status in the editorial handoff. The cross-media conventions and initial site inventory are in [docs/MUSICAL_EASTER_EGGS_EDITORIAL_GUIDE_2026_11_19.md](docs/MUSICAL_EASTER_EGGS_EDITORIAL_GUIDE_2026_11_19.md). This is an editorial style convention, not permission to deploy, publish or reuse protected media.
 
+## Permanent beginner-first tool and implementation standard — owner confirmed 2026-12-02
+
+Before any new or changed Builder, System Check, comparison, equipment entry, recommendation, warning, interactive feature or other customer-facing website implementation, **read and apply [docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md](docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md)** alongside the existing brand and lesson rules. This is mandatory at task intake, implementation and release review, not optional polishing.
+
+- Default outputs must say what the result means for the listener, why it matters and what to do next. Use ordinary language, explain unavoidable technical terms at first use, and retain detailed engineering and sources in optional technical views.
+- Suitability, music enjoyment, existing equipment and budget come first. Do not turn missing data into a negative verdict, imply a purchase is necessary without evidence, rank sound by price or watts, or present an estimate as measured performance.
+- Preserve every real safety restriction and distinguish confirmed facts, conditional manufacturer claims, estimates, preferences and unknowns.
+- For every affected implementation, record the editorial review in the existing PR or implementation handoff: affected screens/output states, representative wording, safety/uncertainty checks, price/reuse checks where relevant, and desktop/mobile regression results or explicit blockers. Review dynamic results as well as static labels. A passing numerical test is not an editorial approval.
+- These requirements apply equally to future tools, calculators, new features, and revisions; they supplement, never replace, the equipment-entry evidence gate and existing deployment approval process.
+
 ## Permanent model-entry evidence gate — do this at ingestion, not at release
 
 Whenever adding or changing equipment specifications, model identities, audio connections, listening evidence, subwoofer routing, headroom parameters, regional prices, or curated complete-system examples, **first** read [docs/EQUIPMENT_ENTRY_VALIDATION_HANDOFF.md](docs/EQUIPMENT_ENTRY_VALIDATION_HANDOFF.md). This is a standing obligation for all future assistants and collaborators, not a one-time release audit.

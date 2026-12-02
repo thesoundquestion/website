@@ -1,5 +1,10 @@
 # The Sound Question | Shared equipment catalogue (Phase 1)
 
+## Required customer-facing review for equipment changes
+
+In addition to the evidence admission handoff, apply [the permanent beginner-first Builder output standard](../docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md) to each new or changed record and its consuming outputs. Missing or conflicting specifications must remain explicit and must not imply bad equipment or a need to upgrade. Record the review before release.
+
+
 **Status: draft, not published, no Cloudflare deployment.** The first implementation
 preserves the existing 130 System Check presets, includes 29 sourced research
 profiles and 17 Builder-only profiles, and produces a single **read-only normalized

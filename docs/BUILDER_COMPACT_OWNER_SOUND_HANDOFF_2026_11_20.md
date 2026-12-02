@@ -1,5 +1,10 @@
 # The Sound Question — Compact Builder Sound-First Preview Handoff
 
+## Standing continuation requirement (2026-12-02)
+
+Before resuming any Builder work, read and apply [the permanent beginner-first Builder output standard](BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md). It governs default result cards, all dynamic explanations and technical disclosures; retain the existing sound-first philosophy, engineering gates and explicit release approval. Record the editorial review and verification in the current handoff or PR.
+
+
 Status: GitHub draft preview only. **Not deployed to Cloudflare or merged to main.**
 
 Branch: `draft/magicpath-compact-full-site-20261120`
