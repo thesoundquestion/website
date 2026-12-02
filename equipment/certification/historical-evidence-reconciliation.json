@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 279,
-    "datedEvidence": 241,
+    "records": 284,
+    "datedEvidence": 246,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 271,
+    "withPriorReviewNotes": 276,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 427
+    "sourceReferences": 433
   },
   "records": [
     {
@@ -8855,6 +8855,96 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/speaker/edifier-r1280dbs",
+      "model": "Edifier R1280DBs",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.edifier.com/products/r1280dbs",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "21 W + 21 W RMS; 51–20000 Hz unspecified tolerance; dual RCA, optical, coaxial, Bluetooth and sub out; 4-inch woofer, 0.5-inch tweeter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/edifier-r1280ts",
+      "model": "Edifier R1280Ts",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.edifier.com/products/r1280ts",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "21 W + 21 W RMS; 52–20000 Hz unspecified tolerance; dual RCA and sub out; 4-inch woofer and nominal 0.5-inch tweeter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/edifier-r1700bts",
+      "model": "Edifier R1700BTs",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.edifier.com/products/r1700bts",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "66 W RMS combined (15 W x2 tweeters and 18 W x2 mid-bass); 52–20000 Hz unspecified tolerance; dual RCA, Bluetooth, Sub Out; 4-inch woofer, 0.75-inch tweeter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/speaker/electrovoice-zlx-12p-g2",
       "model": "Electro-Voice ZLX-12P-G2",
       "categories": [
@@ -9010,6 +9100,44 @@
               "85 dB continuous at 0.8 m with 20 dB headroom; 103 dB max SPL",
               "4.5 inch woofer, 1 inch tweeter, 1950 Hz crossover",
               "TRS/RCA/USB-C/Bluetooth; placement EQ"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/kanto-ora4",
+      "model": "Kanto ORA4",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://blog.kantoaudio.com/getting-to-know-ora4-features-technology/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Connecting a sub applies matched high/low-pass at 80 Hz, stated 24 dB/octave."
+            ]
+          },
+          {
+            "url": "https://kantoaudio.com/powered-speakers/ora4/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "70 W RMS total and 140 W peak; 60–22000 Hz with no tolerance; 4-inch woofer, 0.75-inch tweeter; RCA, USB-C, Bluetooth, sub out; automatic 80 Hz high/low-pass."
             ]
           }
         ],
@@ -9701,6 +9829,36 @@
             "checkedDate": "2026-12-01",
             "describedFields": [
               "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/fluance-rt85",
+      "model": "Fluance RT85",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fluance.com/rt85w-reference-high-fidelity-vinyl-turntable-natural-walnut",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "RT85W specific factory version: belt drive, 33 1/3 and 45 RPM, auto-stop, servo speed control, Ortofon 2M Blue MM, replaceable 2M Blue stylus, RCA phono output and ground; no built-in stage."
             ]
           }
         ],

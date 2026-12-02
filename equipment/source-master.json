@@ -3416,14 +3416,14 @@
     "status": "research_only",
     "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
     "counts": {
-      "models": 133,
+      "models": 138,
       "ownedComparisonAnchors": 3,
       "newHeadphoneModels": 3,
       "newHeadphoneAmplifierModels": 5,
       "addedSpeakerModels": 13,
       "addedVinylModels": 13,
       "addedCommunityExpansionModels": 18,
-      "addedLocalIntakeModels": 43
+      "addedLocalIntakeModels": 48
     },
     "records": [
       {
@@ -9854,6 +9854,258 @@
           }
         ],
         "editorialNote": "Low impedance alone does not establish the required amplifier output; verify the sensitivity reference before making a listening-level estimate. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      },
+      {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "calculationScope": "comparison_only",
+        "category": "speaker",
+        "id": "edifier-r1700bts",
+        "model": "Edifier R1700BTs",
+        "role": [
+          "desktop_listening",
+          "stereo_listening"
+        ],
+        "speakerKind": "powered_bookshelf",
+        "powered": true,
+        "unitsPerRetailPackage": 2,
+        "passiveSpeakerOutputRequired": false,
+        "physicalInputTypes": [
+          "rca_stereo_line_in",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "subwoofer_out"
+        ],
+        "wooferInches": 4,
+        "tweeterInches": 0.75,
+        "internalAmplificationWatts": {
+          "combined": 66,
+          "perChannel": 33
+        },
+        "speakerFrequencyRangeHz": [
+          52,
+          20000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "manufacturerMaximumSplDb": null,
+        "sourceEvidence": [
+          {
+            "url": "https://ca.edifier.com/products/r1700bts",
+            "fields": [
+              "66 W RMS combined (15 W x2 tweeters and 18 W x2 mid-bass); 52–20000 Hz unspecified tolerance; dual RCA, Bluetooth, Sub Out; 4-inch woofer, 0.75-inch tweeter."
+            ]
+          }
+        ],
+        "editorialNote": "Powered stereo pair; internal amplifier ratings are not acoustic output. Subwoofer output documented, but verify exact routing and filtering before relying on it. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      },
+      {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "calculationScope": "comparison_only",
+        "category": "speaker",
+        "id": "edifier-r1280dbs",
+        "model": "Edifier R1280DBs",
+        "role": [
+          "desktop_listening",
+          "stereo_listening"
+        ],
+        "speakerKind": "powered_bookshelf",
+        "powered": true,
+        "unitsPerRetailPackage": 2,
+        "passiveSpeakerOutputRequired": false,
+        "physicalInputTypes": [
+          "rca_stereo_line_in",
+          "optical_spdif",
+          "coaxial_spdif",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "subwoofer_out"
+        ],
+        "wooferInches": 4,
+        "tweeterInches": 0.5,
+        "internalAmplificationWatts": {
+          "combined": 42,
+          "perChannel": 21
+        },
+        "speakerFrequencyRangeHz": [
+          51,
+          20000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "manufacturerMaximumSplDb": null,
+        "sourceEvidence": [
+          {
+            "url": "https://ca.edifier.com/products/r1280dbs",
+            "fields": [
+              "21 W + 21 W RMS; 51–20000 Hz unspecified tolerance; dual RCA, optical, coaxial, Bluetooth and sub out; 4-inch woofer, 0.5-inch tweeter."
+            ]
+          }
+        ],
+        "editorialNote": "Powered stereo pair; internal amplifier ratings are not acoustic output. Subwoofer output documented, but verify exact routing and filtering before relying on it. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      },
+      {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "calculationScope": "comparison_only",
+        "category": "speaker",
+        "id": "edifier-r1280ts",
+        "model": "Edifier R1280Ts",
+        "role": [
+          "desktop_listening",
+          "stereo_listening"
+        ],
+        "speakerKind": "powered_bookshelf",
+        "powered": true,
+        "unitsPerRetailPackage": 2,
+        "passiveSpeakerOutputRequired": false,
+        "physicalInputTypes": [
+          "rca_stereo_line_in"
+        ],
+        "physicalOutputTypes": [
+          "subwoofer_out"
+        ],
+        "wooferInches": 4,
+        "tweeterInches": 0.5,
+        "internalAmplificationWatts": {
+          "combined": 42,
+          "perChannel": 21
+        },
+        "speakerFrequencyRangeHz": [
+          52,
+          20000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "manufacturerMaximumSplDb": null,
+        "sourceEvidence": [
+          {
+            "url": "https://ca.edifier.com/products/r1280ts",
+            "fields": [
+              "21 W + 21 W RMS; 52–20000 Hz unspecified tolerance; dual RCA and sub out; 4-inch woofer and nominal 0.5-inch tweeter."
+            ]
+          }
+        ],
+        "editorialNote": "Powered stereo pair; internal amplifier ratings are not acoustic output. Subwoofer output documented, but verify exact routing and filtering before relying on it. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      },
+      {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "calculationScope": "comparison_only",
+        "category": "speaker",
+        "id": "kanto-ora4",
+        "model": "Kanto ORA4",
+        "role": [
+          "desktop_listening",
+          "recording_monitoring"
+        ],
+        "speakerKind": "powered_studio_monitor",
+        "powered": true,
+        "unitsPerRetailPackage": 2,
+        "passiveSpeakerOutputRequired": false,
+        "physicalInputTypes": [
+          "rca_stereo_line_in",
+          "usb_c_audio",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "subwoofer_out"
+        ],
+        "wooferInches": 4,
+        "tweeterInches": 0.75,
+        "internalAmplificationWatts": {
+          "combined": 70,
+          "perChannel": 35
+        },
+        "speakerFrequencyRangeHz": [
+          60,
+          22000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "manufacturerMaximumSplDb": null,
+        "sourceEvidence": [
+          {
+            "url": "https://kantoaudio.com/powered-speakers/ora4/",
+            "fields": [
+              "70 W RMS total and 140 W peak; 60–22000 Hz with no tolerance; 4-inch woofer, 0.75-inch tweeter; RCA, USB-C, Bluetooth, sub out; automatic 80 Hz high/low-pass."
+            ]
+          },
+          {
+            "url": "https://blog.kantoaudio.com/getting-to-know-ora4-features-technology/",
+            "fields": [
+              "Connecting a sub applies matched high/low-pass at 80 Hz, stated 24 dB/octave."
+            ]
+          }
+        ],
+        "editorialNote": "ORA4 is not the original ORA. The manufacturer specifies automatic 80 Hz subwoofer crossover; actual response and maximum acoustic output remain unknown. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      },
+      {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "calculationScope": "comparison_only",
+        "category": "turntable",
+        "id": "fluance-rt85",
+        "model": "Fluance RT85",
+        "role": [
+          "vinyl_playback"
+        ],
+        "driveType": "belt",
+        "operation": "manual with auto-stop",
+        "speedsRpm": [
+          33.3333333333,
+          45
+        ],
+        "cartridgeType": "MM",
+        "includedCartridge": "Ortofon 2M Blue",
+        "builtInPhonoStage": false,
+        "outputModes": [
+          "phono"
+        ],
+        "physicalOutputTypes": [
+          "rca_phono"
+        ],
+        "replacementStylus": "Ortofon Stylus 2M Blue",
+        "cartridgeReplaceable": true,
+        "speedServo": true,
+        "sourceEvidence": [
+          {
+            "url": "https://www.fluance.com/rt85w-reference-high-fidelity-vinyl-turntable-natural-walnut",
+            "fields": [
+              "RT85W specific factory version: belt drive, 33 1/3 and 45 RPM, auto-stop, servo speed control, Ortofon 2M Blue MM, replaceable 2M Blue stylus, RCA phono output and ground; no built-in stage."
+            ]
+          }
+        ],
+        "editorialNote": "Factory 2M Blue configuration only; do not assume an RT85N or a substituted cartridge has the same loading requirements. A phono stage is required. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
       }
     ],
     "existingPresetCrossReferences": [

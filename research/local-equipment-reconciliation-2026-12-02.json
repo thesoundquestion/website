@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 43,
-    "source_review_pending": 259,
+    "admitted_comparison_only": 48,
+    "source_review_pending": 254,
     "held": 33
   },
   "rows": [
@@ -237,7 +237,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/speaker/edifier-r1700bts"
     },
     {
       "model": "Audio-Technica AT-VMN95ML",
@@ -264,7 +265,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/turntable/fluance-rt85"
     },
     {
       "model": "Pro-Ject Debut Carbon EVO",
@@ -282,7 +284,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/speaker/edifier-r1280dbs"
     },
     {
       "model": "Audient iD14 MKII",
@@ -441,7 +444,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/speaker/edifier-r1280ts"
     },
     {
       "model": "Edifier R1855DB",
@@ -459,7 +463,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/speaker/kanto-ora4"
     },
     {
       "model": "Edifier T5",

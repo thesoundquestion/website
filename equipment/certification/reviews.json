@@ -1697,6 +1697,100 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/speaker/edifier-r1700bts": {
+      "fingerprint": "a1386ea4d218a108",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.edifier.com/products/r1700bts",
+          "fields": "66 W RMS combined (15 W x2 tweeters and 18 W x2 mid-bass); 52–20000 Hz unspecified tolerance; dual RCA, Bluetooth, Sub Out; 4-inch woofer, 0.75-inch tweeter."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparison fields are evaluated; automatic compatibility, headroom, purchasing, and regional pricing remain withheld."
+    },
+    "research/speaker/edifier-r1280dbs": {
+      "fingerprint": "12bcfff8f5199444",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.edifier.com/products/r1280dbs",
+          "fields": "21 W + 21 W RMS; 51–20000 Hz unspecified tolerance; dual RCA, optical, coaxial, Bluetooth and sub out; 4-inch woofer, 0.5-inch tweeter."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparison fields are evaluated; automatic compatibility, headroom, purchasing, and regional pricing remain withheld."
+    },
+    "research/speaker/edifier-r1280ts": {
+      "fingerprint": "551382a5f1bca10e",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.edifier.com/products/r1280ts",
+          "fields": "21 W + 21 W RMS; 52–20000 Hz unspecified tolerance; dual RCA and sub out; 4-inch woofer and nominal 0.5-inch tweeter."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparison fields are evaluated; automatic compatibility, headroom, purchasing, and regional pricing remain withheld."
+    },
+    "research/speaker/kanto-ora4": {
+      "fingerprint": "e407a1878714cb66",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://kantoaudio.com/powered-speakers/ora4/",
+          "fields": "70 W RMS total and 140 W peak; 60–22000 Hz with no tolerance; 4-inch woofer, 0.75-inch tweeter; RCA, USB-C, Bluetooth, sub out; automatic 80 Hz high/low-pass."
+        },
+        {
+          "url": "https://blog.kantoaudio.com/getting-to-know-ora4-features-technology/",
+          "fields": "Connecting a sub applies matched high/low-pass at 80 Hz, stated 24 dB/octave."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparison fields are evaluated; automatic compatibility, headroom, purchasing, and regional pricing remain withheld."
+    },
+    "research/turntable/fluance-rt85": {
+      "fingerprint": "86f4e1e5c6360d1c",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.fluance.com/rt85w-reference-high-fidelity-vinyl-turntable-natural-walnut",
+          "fields": "RT85W specific factory version: belt drive, 33 1/3 and 45 RPM, auto-stop, servo speed control, Ortofon 2M Blue MM, replaceable 2M Blue stylus, RCA phono output and ground; no built-in stage."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only documented comparison fields are evaluated; automatic compatibility, headroom, purchasing, and regional pricing remain withheld."
     }
   },
   "approvedRemovals": {}

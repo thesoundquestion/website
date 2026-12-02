@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 279,
+    "total": 284,
     "baseline": 197,
-    "high": 150,
+    "high": 154,
     "medium": 72,
-    "lower": 57,
+    "lower": 58,
     "grandfathered": 195,
-    "certified": 84,
+    "certified": 89,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1922,6 +1922,48 @@
       "fingerprint": "554023ff5521da42"
     },
     {
+      "id": "research/speaker/edifier-r1280dbs",
+      "model": "Edifier R1280DBs",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "12bcfff8f5199444"
+    },
+    {
+      "id": "research/speaker/edifier-r1280ts",
+      "model": "Edifier R1280Ts",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "551382a5f1bca10e"
+    },
+    {
+      "id": "research/speaker/edifier-r1700bts",
+      "model": "Edifier R1700BTs",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "a1386ea4d218a108"
+    },
+    {
       "id": "research/speaker/electrovoice-zlx-12p-g2",
       "model": "Electro-Voice ZLX-12P-G2",
       "categories": [
@@ -1990,6 +2032,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "1798bd5ba92f8636"
+    },
+    {
+      "id": "research/speaker/kanto-ora4",
+      "model": "Kanto ORA4",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 2,
+      "fingerprint": "e407a1878714cb66"
     },
     {
       "id": "research/speaker/pioneer-sp-fs52",
@@ -3895,6 +3951,20 @@
       "sourceLinks": 3,
       "declaredUnknowns": 0,
       "fingerprint": "2c19e7cb419b97a4"
+    },
+    {
+      "id": "research/turntable/fluance-rt85",
+      "model": "Fluance RT85",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "86f4e1e5c6360d1c"
     },
     {
       "id": "research/turntable/pro-ject-debut-evo-2",

@@ -2972,6 +2972,176 @@
         "tests/local-equipment-batch4.test.mjs"
       ],
       "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/speaker/edifier-r1700bts": {
+      "fingerprint": "eeb96e44",
+      "model": "Edifier R1700BTs",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.edifier.com/products/r1700bts",
+          "claims": "66 W RMS combined (15 W x2 tweeters and 18 W x2 mid-bass); 52–20000 Hz unspecified tolerance; dual RCA, Bluetooth, Sub Out; 4-inch woofer, 0.75-inch tweeter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual acoustic output, exact system suitability, regional pricing and unverified filtering or cartridge changes remain unknown."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Powered stereo pair; internal amplifier ratings are not acoustic output. Subwoofer output documented, but verify exact routing and filtering before relying on it. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-batch5.test.mjs"
+      ],
+      "regressionEvidence": "Generator and targeted comparison/legacy-adapter regression required before commit; full browser CI pending."
+    },
+    "research/speaker/edifier-r1280dbs": {
+      "fingerprint": "abd6f3c0",
+      "model": "Edifier R1280DBs",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.edifier.com/products/r1280dbs",
+          "claims": "21 W + 21 W RMS; 51–20000 Hz unspecified tolerance; dual RCA, optical, coaxial, Bluetooth and sub out; 4-inch woofer, 0.5-inch tweeter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual acoustic output, exact system suitability, regional pricing and unverified filtering or cartridge changes remain unknown."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Powered stereo pair; internal amplifier ratings are not acoustic output. Subwoofer output documented, but verify exact routing and filtering before relying on it. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-batch5.test.mjs"
+      ],
+      "regressionEvidence": "Generator and targeted comparison/legacy-adapter regression required before commit; full browser CI pending."
+    },
+    "research/speaker/edifier-r1280ts": {
+      "fingerprint": "245a164a",
+      "model": "Edifier R1280Ts",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.edifier.com/products/r1280ts",
+          "claims": "21 W + 21 W RMS; 52–20000 Hz unspecified tolerance; dual RCA and sub out; 4-inch woofer and nominal 0.5-inch tweeter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual acoustic output, exact system suitability, regional pricing and unverified filtering or cartridge changes remain unknown."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Powered stereo pair; internal amplifier ratings are not acoustic output. Subwoofer output documented, but verify exact routing and filtering before relying on it. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-batch5.test.mjs"
+      ],
+      "regressionEvidence": "Generator and targeted comparison/legacy-adapter regression required before commit; full browser CI pending."
+    },
+    "research/speaker/kanto-ora4": {
+      "fingerprint": "c3bf8fbe",
+      "model": "Kanto ORA4",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://kantoaudio.com/powered-speakers/ora4/",
+          "claims": "70 W RMS total and 140 W peak; 60–22000 Hz with no tolerance; 4-inch woofer, 0.75-inch tweeter; RCA, USB-C, Bluetooth, sub out; automatic 80 Hz high/low-pass."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://blog.kantoaudio.com/getting-to-know-ora4-features-technology/",
+          "claims": "Connecting a sub applies matched high/low-pass at 80 Hz, stated 24 dB/octave."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual acoustic output, exact system suitability, regional pricing and unverified filtering or cartridge changes remain unknown."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "ORA4 is not the original ORA. The manufacturer specifies automatic 80 Hz subwoofer crossover; actual response and maximum acoustic output remain unknown. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-batch5.test.mjs"
+      ],
+      "regressionEvidence": "Generator and targeted comparison/legacy-adapter regression required before commit; full browser CI pending."
+    },
+    "research/turntable/fluance-rt85": {
+      "fingerprint": "f7f4bf0a",
+      "model": "Fluance RT85",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.fluance.com/rt85w-reference-high-fidelity-vinyl-turntable-natural-walnut",
+          "claims": "RT85W specific factory version: belt drive, 33 1/3 and 45 RPM, auto-stop, servo speed control, Ortofon 2M Blue MM, replaceable 2M Blue stylus, RCA phono output and ground; no built-in stage."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual acoustic output, exact system suitability, regional pricing and unverified filtering or cartridge changes remain unknown."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Factory 2M Blue configuration only; do not assume an RT85N or a substituted cartridge has the same loading requirements. A phono stage is required. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+      "testedScenarios": [
+        "tests/local-equipment-batch5.test.mjs"
+      ],
+      "regressionEvidence": "Generator and targeted comparison/legacy-adapter regression required before commit; full browser CI pending."
     }
   },
   "examples": {}
