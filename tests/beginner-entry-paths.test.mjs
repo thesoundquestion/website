@@ -200,7 +200,7 @@ test('beginner system results explain why, roles, uncertain pairing and first ri
   assert.equal(x.roles.length,2);
   assert.match(x.matchingEvidence,/have not confirmed that this particular amplifier can safely drive them/);
   assert.match(x.firstChecks.join(' '),/speaker|amplifier|impedance/i);
-  assert.ok(x.costAndTradeoffs.some(x=>/complete, current regional price/i.test(x)));
+  assert.ok(x.costAndTradeoffs.some(x=>/current total price for everything in this setup in your region/i.test(x)));
   assert.ok(!/guaranteed compatible|perfect sound|100% match/i.test(JSON.stringify(x)));
 });
 

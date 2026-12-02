@@ -83,7 +83,7 @@ test('Creating Builder checks published recording capacity and does not invent i
   assert.ok(pa&&mixer);
   const live=buildGoalChain(catalog,{mode:'live',microphoneId:mic.id,captureId:mixer.id,paSpeakerId:pa.id,microphoneCount:2});
   assert.ok(live.stages.some(s=>s.name.includes('PA')));
-  assert.ok(live.checks.some(c=>c.text.includes('NOT verified')));
+  assert.ok(live.checks.some(c=>c.text.includes('Check the connection, whether it can cover your space and how to set it up safely')));
   assert.match(live.disclaimer,/wiring/);
 });
 

@@ -5528,9 +5528,17 @@
         ],
         "sourceReferences": [
           {
+            "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
+            ]
+          },
+          {
             "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
             "origin": "research/recording-input-catalog-v1.json",
-            "checkedDate": "2026-12-01",
+            "checkedDate": "2026-12-02",
             "describedFields": [
               "manufacturer model reference"
             ]
@@ -7481,9 +7489,17 @@
         ],
         "sourceReferences": [
           {
+            "url": "https://www.schiit.com/guides?gad=1&guide=4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "MM fixed loading; adjustable MC resistance and capacitance"
+            ]
+          },
+          {
             "url": "https://www.schiit.com/products/mani-3",
             "origin": "research/recording-input-catalog-v1.json",
-            "checkedDate": "2026-12-01",
+            "checkedDate": "2026-12-02",
             "describedFields": [
               "manufacturer model reference"
             ]

@@ -4,9 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "source_review_pending": 301,
-    "held": 33,
-    "variant_review": 1
+    "source_review_pending": 302,
+    "held": 33
   },
   "rows": [
     {
@@ -35,12 +34,14 @@
       "model": "Wharfedale Diamond 121",
       "category": "passive_speaker",
       "originalDisposition": "existing_exact_name_or_alias_review",
-      "exactMatches": [
-        "legacy/speaker/wharfedale-diamond-12-1"
-      ],
+      "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "existing_identity_review"
+      "state": "source_review_pending",
+      "identityDecision": {
+        "source": "https://www.somanuals.com/html/22/Wharfedale-Diamond-121-User-Manual.html",
+        "reason": "Diamond 121 is the older 100-series model, not Diamond 12.1. Preserve as distinct identity."
+      }
     },
     {
       "model": "Pro-Ject Debut EVO 2",
@@ -1727,7 +1728,12 @@
         "legacy/source/wiim-pro-plus-rca"
       ],
       "intakeCollision": [],
-      "state": "variant_review"
+      "state": "existing_identity_review",
+      "identityDecision": {
+        "existingId": "legacy/source/wiim-pro-plus-rca",
+        "source": "https://www.wiimhome.com/products/wiim-pro-plus/?resource=banner",
+        "reason": "Same physical streamer. RCA specifies the existing preset’s output mode, not a separate hardware model. Preserve the existing RCA path conditions."
+      }
     },
     {
       "model": "ADAM Audio T5V",

@@ -8,5 +8,6 @@ test('intake matches are non-admitting and preserve meaningful model suffixes',(
  assert.deepEqual(out[0].variantReview,['a']);
  assert.deepEqual(out[1].exactMatches,['b']);
  assert.notEqual(identityKey('SSL 2+'),identityKey('SSL 2'));
+ assert.notEqual(identityKey('Wharfedale Diamond 121'),identityKey('Wharfedale Diamond 12.1'));
  assert.equal(reconcileIntake([{model:'PSB Image B5'},{model:'PSB Image-B5'}],c)[0].state,'variant_review');
 });

@@ -1,5 +1,5 @@
 /** Non-runtime intake reconciliation. Similar names are not proof of identity. */
-export const identityKey=s=>String(s).toLowerCase().normalize('NFKD').replace(/\+/g,'plus').replace(/[^a-z0-9]/g,'');
+export const identityKey=s=>String(s).toLowerCase().normalize('NFKD').replace(/\+/g,'plus').replace(/(\d)\.(?=\d)/g,'$1decimal').replace(/[^a-z0-9]/g,'');
 const baseName=s=>String(s).replace(/\([^)]*\)/g,'').trim();
 export function reconcileIntake(rows,catalog){
  const index=new Map(),intake=new Map();
