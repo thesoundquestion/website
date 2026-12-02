@@ -15026,24 +15026,45 @@
             ],
             "publishedPowerRatings": [
               {
-                "wattsPerChannel": 300,
+                "wattsPerChannel": 155,
                 "loadOhms": 4,
                 "channelsDriven": 2,
-                "testConditions": "Advertised maximum; not a verified continuous stereo rating"
+                "testConditions": "48 V supply; stereo; manufacturer instruction. Conflicts with product page; continuous test conditions not stated."
+              },
+              {
+                "wattsPerChannel": 180,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "48 V/5 A product page; stereo; conflicts with user instruction. Continuous test conditions not stated."
+              },
+              {
+                "wattsPerChannel": 235,
+                "loadOhms": 4,
+                "channelsDriven": 1,
+                "testConditions": "48 V supply; mono mode; manufacturer instruction and product page. Continuous test conditions not stated."
               }
-            ]
+            ],
+            "ratingCaveat": "Published stereo ratings differ between Fosi’s documents. We cannot reliably estimate sustained power from these figures. Mono mode powers one speaker; stereo with mono mode needs two amplifiers."
           },
-          "note": "Stereo and mono configurations are distinct; manufacturer marketing and rated-output descriptions differ. Do not infer continuous power, mono load floor or main-speaker high-pass."
+          "note": "The manufacturer publishes different stereo power ratings. Power depends on the supply and mode; do not use these ratings as confirmed continuous power. Check exact wiring and supported loads before connecting."
         }
       ],
       "evidence": [
+        {
+          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
+          ],
+          "checkedDate": "2026-12-02"
+        },
         {
           "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "manufacturer model reference"
           ],
-          "checkedDate": "2026-12-01"
+          "checkedDate": "2026-12-02"
         }
       ],
       "pricing": {
@@ -21705,24 +21726,36 @@
               100
             ],
             "inputCapacitancePf": [
+              50
+            ],
+            "rumbleFilter": "selectable 6 or 12 dB/octave",
+            "mcInputCapacitancePf": [
               50,
               100,
               150,
               200
             ],
-            "rumbleFilter": "selectable 6 or 12 dB/octave"
+            "loadingNote": "Moving magnet (MM): fixed 47,000 Ω and 50 pF. Moving coil (MC): select 10, 50 or 100 Ω and 50, 100, 150 or 200 pF using the rear switches. Follow the cartridge maker’s settings."
           },
-          "note": "47 kΩ refers to MM mode only. Confirm actual mode, cartridge load, cable capacitance and gain-specific overload. Distinct from Mani 2."
+          "note": "Choose MM or MC to suit your cartridge. The adjustable rear loading settings apply to MC; MM is fixed. Check gain and cable capacitance too."
         }
       ],
       "evidence": [
+        {
+          "url": "https://www.schiit.com/guides?gad=1&guide=4",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "MM fixed loading; adjustable MC resistance and capacitance"
+          ],
+          "checkedDate": "2026-12-02"
+        },
         {
           "url": "https://www.schiit.com/products/mani-3",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "manufacturer model reference"
           ],
-          "checkedDate": "2026-12-01"
+          "checkedDate": "2026-12-02"
         }
       ],
       "pricing": {

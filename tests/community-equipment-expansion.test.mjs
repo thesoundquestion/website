@@ -101,3 +101,7 @@ test('V3 Mono remains single-channel and advertised maximum is not continuous',(
  assert.equal(s.amplifierChannels,1);assert.match(s.powerSupply,/32–48 V/);
  assert.ok(s.publishedPowerRatings.every(p=>p.channelsDriven===1&&p.testConditions.includes('Advertised maximum')));
 });
+
+
+test('ZA3 conflicting stereo ratings stay separate from mono and continuous power',()=>{const s=by('Fosi Audio ZA3').profiles.find(p=>p.category==='amp').specifications;assert.deepEqual(s.publishedPowerRatings.map(r=>[r.wattsPerChannel,r.loadOhms,r.channelsDriven]),[[155,4,2],[180,4,2],[235,4,1]]);assert.match(s.ratingCaveat,/cannot reliably estimate sustained power/);assert.equal(row(compare('Fosi Audio ZA3','WiiM Amp Ultra','amp'),'publishedPowerRatings').directlyComparable,false);});
+test('Mani 3 separates fixed MM loading from adjustable MC settings',()=>{const s=by('Schiit Mani 3').profiles.find(p=>p.category==='phono_preamp').specifications;assert.equal(s.inputResistanceOhms,47000);assert.deepEqual(s.inputCapacitancePf,[50]);assert.deepEqual(s.mcResistanceOptionsOhms,[10,50,100]);assert.deepEqual(s.mcInputCapacitancePf,[50,100,150,200]);assert.match(s.loadingNote,/Moving magnet/);});

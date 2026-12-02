@@ -3881,7 +3881,7 @@
       "editorialNote": "One amplifier per channel; separate preamp/volume control required. No continuous rating inferred; do not use common-ground subwoofer wiring without exact approval."
     },
     {
-      "evidenceCheckedDate": "2026-12-01",
+      "evidenceCheckedDate": "2026-12-02",
       "evidenceTier": "manufacturer_primary_or_documented",
       "price": null,
       "priceCurrency": null,
@@ -3914,10 +3914,22 @@
       ],
       "publishedPowerRatings": [
         {
-          "wattsPerChannel": 300,
+          "wattsPerChannel": 155,
           "loadOhms": 4,
           "channelsDriven": 2,
-          "testConditions": "Advertised maximum; not a verified continuous stereo rating"
+          "testConditions": "48 V supply; stereo; manufacturer instruction. Conflicts with product page; continuous test conditions not stated."
+        },
+        {
+          "wattsPerChannel": 180,
+          "loadOhms": 4,
+          "channelsDriven": 2,
+          "testConditions": "48 V/5 A product page; stereo; conflicts with user instruction. Continuous test conditions not stated."
+        },
+        {
+          "wattsPerChannel": 235,
+          "loadOhms": 4,
+          "channelsDriven": 1,
+          "testConditions": "48 V supply; mono mode; manufacturer instruction and product page. Continuous test conditions not stated."
         }
       ],
       "manufacturerSpec": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
@@ -3933,9 +3945,16 @@
             "manufacturerSpeakerLoadRangeOhms",
             "publishedPowerRatings"
           ]
+        },
+        {
+          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "fields": [
+            "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
+          ]
         }
       ],
-      "editorialNote": "Stereo and mono configurations are distinct; manufacturer marketing and rated-output descriptions differ. Do not infer continuous power, mono load floor or main-speaker high-pass."
+      "editorialNote": "The manufacturer publishes different stereo power ratings. Power depends on the supply and mode; do not use these ratings as confirmed continuous power. Check exact wiring and supported loads before connecting.",
+      "ratingCaveat": "Published stereo ratings differ between Fosi’s documents. We cannot reliably estimate sustained power from these figures. Mono mode powers one speaker; stereo with mono mode needs two amplifiers."
     },
     {
       "evidenceCheckedDate": "2026-12-01",
@@ -4565,7 +4584,7 @@
       "editorialNote": "Manufacturer says RCA pass-through, not verified high-pass. Speaker-level input compatibility with bridged amplifiers must be explicitly checked. 400 W electrical is not acoustic output. Do not certify speaker-terminal routing."
     },
     {
-      "evidenceCheckedDate": "2026-12-01",
+      "evidenceCheckedDate": "2026-12-02",
       "evidenceTier": "manufacturer_primary_or_documented",
       "price": null,
       "priceCurrency": null,
@@ -4603,10 +4622,7 @@
         100
       ],
       "inputCapacitancePf": [
-        50,
-        100,
-        150,
-        200
+        50
       ],
       "rumbleFilter": "selectable 6 or 12 dB/octave",
       "manufacturerSpec": "https://www.schiit.com/products/mani-3",
@@ -4623,9 +4639,22 @@
             "inputCapacitancePf",
             "rumbleFilter"
           ]
+        },
+        {
+          "url": "https://www.schiit.com/guides?gad=1&guide=4",
+          "fields": [
+            "MM fixed loading; adjustable MC resistance and capacitance"
+          ]
         }
       ],
-      "editorialNote": "47 kΩ refers to MM mode only. Confirm actual mode, cartridge load, cable capacitance and gain-specific overload. Distinct from Mani 2."
+      "editorialNote": "Choose MM or MC to suit your cartridge. The adjustable rear loading settings apply to MC; MM is fixed. Check gain and cable capacitance too.",
+      "mcInputCapacitancePf": [
+        50,
+        100,
+        150,
+        200
+      ],
+      "loadingNote": "Moving magnet (MM): fixed 47,000 Ω and 50 pF. Moving coil (MC): select 10, 50 or 100 Ω and 50, 100, 150 or 200 pF using the rear switches. Follow the cartridge maker’s settings."
     },
     {
       "evidenceCheckedDate": "2026-12-01",

@@ -60,8 +60,10 @@ export function exactOwnedPath({source,amp,speaker,connection='undecided'}={}){
      if(Array.isArray(range)&&Number.isFinite(nominal)&&(nominal<range[0]||nominal>range[1]))limits.push('The speaker’s listed impedance is outside the amplifier’s supported range. Do not connect without manufacturer confirmation.');
    }
    const all=a.publishedPowerRatings||[];
+   if(a.ratingCaveat)limits.push(a.ratingCaveat);
    const scoped=all.some(row=>/\bRCA\b|optical|coaxial/i.test(String(row.testConditions||'')));
    for(const row of all){
+     if(a.amplifierKind==='stereo / mono switchable amplifier'&&row.channelsDriven===1)continue;
      if(!Number.isFinite(nominal)||row.loadOhms!==nominal||!powerPath(row,connection,scoped))continue;
      ratings.push({wattsPerChannel:row.wattsPerChannel,loadOhms:row.loadOhms,channelsDriven:row.channelsDriven,testConditions:row.testConditions});
    }

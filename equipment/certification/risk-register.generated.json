@@ -1721,9 +1721,9 @@
       "baseline": "new",
       "certification": "review_required",
       "recommendationStatus": "block_new_or_changed_recommendations",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "dbb814c4cd85767f"
+      "fingerprint": "5248174c68cf3265"
     },
     {
       "id": "research/amp/wiim-amp-pro",
@@ -3192,9 +3192,9 @@
       "baseline": "new",
       "certification": "review_required",
       "recommendationStatus": "block_new_or_changed_recommendations",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "b4f292a9ce774968"
+      "fingerprint": "03d316c364efd3c0"
     },
     {
       "id": "research/source/wiim-ultra",

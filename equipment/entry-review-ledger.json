@@ -976,25 +976,25 @@
       "editorialOutputReview": "One amplifier per speaker channel, needs separate volume control. Advertised maximum is not continuous power; supply and speaker wiring must be checked. Keep published numbers in technical detail; no automatic purchase or complete-system match."
     },
     "research/amp/fosi-za3": {
-      "fingerprint": "c39b3449",
+      "fingerprint": "4afe404e",
       "model": "Fosi Audio ZA3",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
-          "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
-          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, physicalInputTypes, physicalOutputTypes, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "claims": "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
         },
         {
           "type": "manufacturer",
-          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
-          "claims": "Official manual identifies 48 V, 4Ω rated 155 W/ch stereo and 235 W mono; current 300 W/ch advertised maximum must not be used as rated stereo power."
+          "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
+          "claims": "manufacturer model reference"
         }
       ],
       "checks": {
         "identity": "verified",
-        "manufacturerSpecs": "unknown",
+        "manufacturerSpecs": "verified",
         "signalRoles": "unknown",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
@@ -1004,10 +1004,14 @@
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "Stereo and mono configurations are distinct; manufacturer marketing and rated-output descriptions differ. Do not infer continuous power, mono load floor or main-speaker high-pass.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
-        "BLOCKER: separate 48 V/4Ω rated stereo and mono from promotional 300 W maximum; correct source master before approval."
-      ]
+        "155 and 180 W/channel stereo figures conflict; neither is verified continuous. Mono 235 W is mode-specific; no inferred mono load floor or main-speaker filtering.",
+        "Actual sustained output, supply package, complete pairing and regional cost remain unverified."
+      ],
+      "editorialOutputReview": "Published stereo ratings differ between Fosi’s documents. We cannot reliably estimate sustained power from these figures. Mono mode powers one speaker; stereo with mono mode needs two amplifiers.",
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "Canonical pure catalogue generator reproduced old output exactly; changed only two records. Targeted CI pending."
     },
     "research/amp/3e-audio-a5": {
       "fingerprint": "d45ffd69",
@@ -1406,25 +1410,25 @@
       "regressionEvidence": "GitHub Actions 46794063558 at 01b23b51e35fcb4708e98eee70f0c286d79dfc7a: 72/72 targeted, 1061/1063 full (two admission failures only), 16/16 rendered desktop/mobile scenarios."
     },
     "research/phono_preamp/schiit-mani-3": {
-      "fingerprint": "8de97ac9",
+      "fingerprint": "ecf4dbf4",
       "model": "Schiit Mani 3",
       "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
-          "url": "https://www.schiit.com/products/mani-3",
-          "claims": "Exact-model source: cartridgeTypes, physicalInputTypes, physicalOutputTypes, gainDb, inputResistanceOhms, mcResistanceOptionsOhms, inputCapacitancePf, rumbleFilter"
+          "url": "https://www.schiit.com/guides?gad=1&guide=4",
+          "claims": "MM fixed loading; adjustable MC resistance and capacitance"
         },
         {
           "type": "manufacturer",
-          "url": "https://www.schiit.com/guides?gad=1&guide=4",
-          "claims": "Mani 3 setup steps 2–3: MM fixed 47kΩ/50pF; rear resistance and capacitance switches modify MC only."
+          "url": "https://www.schiit.com/products/mani-3",
+          "claims": "manufacturer model reference"
         }
       ],
       "checks": {
         "identity": "verified",
-        "manufacturerSpecs": "unknown",
+        "manufacturerSpecs": "verified",
         "signalRoles": "unknown",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
@@ -1434,10 +1438,13 @@
         "outputAndRegression": "unknown"
       },
       "unknowns": [
-        "47 kΩ refers to MM mode only. Confirm actual mode, cartridge load, cable capacitance and gain-specific overload. Distinct from Mani 2.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
-        "BLOCKER: current inputCapacitancePf array is not mode-qualified. Manufacturer guide explicitly limits 50/100/150/200 pF selection to MC; MM fixed 50 pF. Correct source master and comparison presentation before certification."
-      ]
+        "MM loading fixed at 47 kΩ/50 pF; MC adjustable separately. Exact installed cartridge, cable capacitance, gain/overload and total system cost still need checking."
+      ],
+      "editorialOutputReview": "Moving magnet (MM): fixed 47,000 Ω and 50 pF. Moving coil (MC): select 10, 50 or 100 Ω and 50, 100, 150 or 200 pF using the rear switches. Follow the cartridge maker’s settings.",
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "Canonical pure catalogue generator reproduced old output exactly; changed only two records. Targeted CI pending."
     },
     "research/turntable/pro-ject-debut-evo-2": {
       "fingerprint": "dac18091",
