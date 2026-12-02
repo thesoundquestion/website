@@ -20,5 +20,8 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/build-equipment-catalog.mjs --check
-      - run: node scripts/audit-equipment-certification.mjs --check
-      - run: node --test tests/equipment-catalog-master.test.mjs tests/equipment-catalog-unified.test.mjs tests/equipment-spec-evidence.test.mjs tests/equipment-certification-release.test.mjs tests/equipment-historical-evidence.test.mjs
+      - name: Run source-only regressions before release admission
+        run: node --test tests/equipment-catalog-master.test.mjs tests/equipment-catalog-unified.test.mjs tests/equipment-spec-evidence.test.mjs tests/equipment-certification-release.test.mjs tests/equipment-historical-evidence.test.mjs tests/community-integration.test.mjs tests/community-equipment-expansion.test.mjs tests/vinyl-builder.test.mjs
+      - name: Mandatory release certification (never bypassed)
+        if: always()
+        run: node scripts/audit-equipment-certification.mjs --check

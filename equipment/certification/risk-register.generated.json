@@ -3,14 +3,14 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 197,
+    "total": 236,
     "baseline": 197,
-    "high": 126,
-    "medium": 54,
-    "lower": 17,
+    "high": 145,
+    "medium": 57,
+    "lower": 34,
     "grandfathered": 195,
     "certified": 2,
-    "reviewRequired": 0,
+    "reviewRequired": 39,
     "removed": 0
   },
   "removed": [],
@@ -759,6 +759,20 @@
       "fingerprint": "7bc1061a01d114b7"
     },
     {
+      "id": "legacy/amp/yamaha-r-s700",
+      "model": "Yamaha R-S700",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "068cfec026afc4cf"
+    },
+    {
       "id": "legacy/amp/yamaha-rx-485-us-canada",
       "model": "Yamaha RX-485 (US/Canada)",
       "categories": [
@@ -1502,6 +1516,20 @@
       "fingerprint": "05b61ea7d669bf4c"
     },
     {
+      "id": "legacy/speaker/psb-image-b5",
+      "model": "PSB Image B5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "045a426deb44a827"
+    },
+    {
       "id": "legacy/speaker/q-acoustics-3020i",
       "model": "Q Acoustics 3020i",
       "categories": [
@@ -1628,6 +1656,118 @@
       "fingerprint": "79925654fd389703"
     },
     {
+      "id": "research/amp/3e-audio-a5",
+      "model": "3e Audio A5",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "dab734c2229468d5"
+    },
+    {
+      "id": "research/amp/3e-audio-a7",
+      "model": "3e Audio A7",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "53fd915003f45af9"
+    },
+    {
+      "id": "research/amp/3e-audio-a7-mono",
+      "model": "3e Audio A7 Mono",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "020c28b0ac87fbc3"
+    },
+    {
+      "id": "research/amp/fosi-v3-mono",
+      "model": "Fosi Audio V3 Mono",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "79268ee03fe8572e"
+    },
+    {
+      "id": "research/amp/fosi-za3",
+      "model": "Fosi Audio ZA3",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "dbb814c4cd85767f"
+    },
+    {
+      "id": "research/amp/wiim-amp-pro",
+      "model": "WiiM Amp Pro",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "f26dc24d99c2d995"
+    },
+    {
+      "id": "research/amp/wiim-amp-ultra",
+      "model": "WiiM Amp Ultra",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "154c7847d0ca461a"
+    },
+    {
+      "id": "research/amp/wiim-vibelink-amp",
+      "model": "WiiM Vibelink Amp",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "82c1aced610289d1"
+    },
+    {
       "id": "research/headphone_amplifier/fiio-q11",
       "model": "FiiO Q11",
       "categories": [
@@ -1684,6 +1824,76 @@
       "fingerprint": "2edffadaf0cff5be"
     },
     {
+      "id": "research/speaker/adam-d3v-studio",
+      "model": "ADAM Audio D3V",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "9b9d2df06e045204"
+    },
+    {
+      "id": "research/speaker/edifier-mr3-studio",
+      "model": "Edifier MR3",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "6bb21c18761bd134"
+    },
+    {
+      "id": "research/speaker/edifier-mr4-studio",
+      "model": "Edifier MR4",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 2,
+      "fingerprint": "dc1030e9bf3d4233"
+    },
+    {
+      "id": "research/speaker/edifier-mr45-studio",
+      "model": "Edifier MR4.5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "20d4d2cebc244b3d"
+    },
+    {
+      "id": "research/speaker/edifier-mr5-studio",
+      "model": "Edifier MR5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "554023ff5521da42"
+    },
+    {
       "id": "research/speaker/electrovoice-zlx-12p-g2",
       "model": "Electro-Voice ZLX-12P-G2",
       "categories": [
@@ -1712,6 +1922,20 @@
       "fingerprint": "92d3cabfacaf959f"
     },
     {
+      "id": "research/speaker/kali-lp-unf-studio",
+      "model": "Kali Audio LP-UNF",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "1798bd5ba92f8636"
+    },
+    {
       "id": "research/speaker/pioneer-sp-fs52",
       "model": "Pioneer SP-FS52",
       "categories": [
@@ -1726,6 +1950,20 @@
       "fingerprint": "e5e4476e5a9f821e"
     },
     {
+      "id": "research/speaker/q-acoustics-3020c",
+      "model": "Q Acoustics 3020c",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b1c966b623d92609"
+    },
+    {
       "id": "research/speaker/qsc-k12-2-pa",
       "model": "QSC K12.2",
       "categories": [
@@ -1738,6 +1976,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "6bc48b332550a325"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-12-1i",
+      "model": "Wharfedale Diamond 12.1i",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "e041d39440e46f36"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-12-2i",
+      "model": "Wharfedale Diamond 12.2i",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "c197fb6390b973e2"
     },
     {
       "id": "research/speaker/yamaha-hs5-studio",
@@ -2173,6 +2439,48 @@
       "sourceLinks": 1,
       "declaredUnknowns": 3,
       "fingerprint": "90d12ed4ffaa9395"
+    },
+    {
+      "id": "research/headphone/fiio-jt7",
+      "model": "FiiO JadeAudio JT7",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "93a3ccc1abe86129"
+    },
+    {
+      "id": "research/headphone/hifiman-he400se",
+      "model": "HIFIMAN HE400se",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 3,
+      "fingerprint": "f7e488ef0d11cbe5"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-599",
+      "model": "Sennheiser HD 599",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "bf228950e165acf9"
     },
     {
       "id": "research/headphone/shure-srh440a",
@@ -2775,6 +3083,244 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "4de7a596c2b85fda"
+    },
+    {
+      "id": "research/cartridge/at-vm95c",
+      "model": "Audio-Technica AT-VM95C",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "6e0068da2b2421a6"
+    },
+    {
+      "id": "research/cartridge/at-vm95e",
+      "model": "Audio-Technica AT-VM95E",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f4437f8354dc6d3c"
+    },
+    {
+      "id": "research/cartridge/at95e",
+      "model": "Audio-Technica AT95E",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "08904bdd0760f775"
+    },
+    {
+      "id": "research/cartridge/ortofon-om10",
+      "model": "Ortofon OM 10",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "95dd08a426f2ef2a"
+    },
+    {
+      "id": "research/phono_preamp/art-dj-pre-ii",
+      "model": "ART DJ PRE II",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "e71d803633c9db5e"
+    },
+    {
+      "id": "research/phono_preamp/fluance-pa10",
+      "model": "Fluance PA10",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "68902859b6c8c969"
+    },
+    {
+      "id": "research/phono_preamp/fosi-box-x5",
+      "model": "Fosi Audio Box X5",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "5a8fc7c2dfbaae79"
+    },
+    {
+      "id": "research/phono_preamp/schiit-mani-3",
+      "model": "Schiit Mani 3",
+      "categories": [
+        "phono_preamp"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b4f292a9ce774968"
+    },
+    {
+      "id": "research/source/wiim-ultra",
+      "model": "WiiM Ultra",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "440ac4643b631bdb"
+    },
+    {
+      "id": "research/subwoofer/rsl-speedwoofer-10s-mkii",
+      "model": "RSL Speedwoofer 10S MKII",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "cc0fcc260a54d8fb"
+    },
+    {
+      "id": "research/turntable/at-lp120xusb",
+      "model": "Audio-Technica AT-LP120XUSB",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "cd6d6cb9d89f56da"
+    },
+    {
+      "id": "research/turntable/at-lp60x",
+      "model": "Audio-Technica AT-LP60X",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "369870d5732ef73b"
+    },
+    {
+      "id": "research/turntable/at-lp70x",
+      "model": "Audio-Technica AT-LP70X",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "654dcefa9415f8cd"
+    },
+    {
+      "id": "research/turntable/fluance-rt81",
+      "model": "Fluance RT81",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 3,
+      "declaredUnknowns": 0,
+      "fingerprint": "9a4307ec865e4ea6"
+    },
+    {
+      "id": "research/turntable/fluance-rt81-plus",
+      "model": "Fluance RT81+",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 3,
+      "declaredUnknowns": 0,
+      "fingerprint": "d5b99ab949c0212f"
+    },
+    {
+      "id": "research/turntable/fluance-rt82",
+      "model": "Fluance RT82",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 3,
+      "declaredUnknowns": 0,
+      "fingerprint": "2c19e7cb419b97a4"
+    },
+    {
+      "id": "research/turntable/pro-ject-debut-evo-2",
+      "model": "Pro-Ject Debut EVO 2",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "review_required",
+      "recommendationStatus": "block_new_or_changed_recommendations",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "829f4a476ee44889"
     }
   ]
 }

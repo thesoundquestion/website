@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 197,
-    "datedEvidence": 160,
-    "undatedEvidence": 37,
+    "records": 236,
+    "datedEvidence": 198,
+    "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 189,
+    "withPriorReviewNotes": 228,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 318
+    "sourceReferences": 377
   },
   "records": [
     {
@@ -1816,6 +1816,36 @@
         ]
       },
       "reviewDisposition": "historical_evidence_plus_new_selected_field_checks",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "legacy/amp/yamaha-r-s700",
+      "model": "Yamaha R-S700",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "system-check/gear.js"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.yamaha.com/files/download/other_assets/1/330561/R-S700_S500_om_CA-3.pdf",
+            "origin": "system-check/gear.js",
+            "checkedDate": null,
+            "describedFields": [
+              "catalogue preset"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": true,
+        "datedEvidence": false,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
@@ -4979,6 +5009,44 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "legacy/speaker/psb-image-b5",
+      "model": "PSB Image B5",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "system-check/gear.js"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+            "origin": "system-check/compare/specs.js",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "supplemental specifications"
+            ]
+          },
+          {
+            "url": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+            "origin": "system-check/gear.js",
+            "checkedDate": null,
+            "describedFields": [
+              "catalogue preset"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": true,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "legacy/speaker/q-acoustics-3020i",
       "model": "Q Acoustics 3020i",
       "categories": [
@@ -5318,6 +5386,278 @@
         "newFieldAssertions": []
       },
       "reviewDisposition": "historical_evidence_dated_not_formally_migrated",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/3e-audio-a5",
+      "model": "3e Audio A5",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/3e-audio-a7",
+      "model": "3e Audio A7",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/3e-audio-a7-mono",
+      "model": "3e Audio A7 Mono",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/fosi-v3-mono",
+      "model": "Fosi Audio V3 Mono",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "mode and power supply connections"
+            ]
+          },
+          {
+            "url": "https://fosiaudio.com/products/fosi-audio-v3-mono-power-amplifier",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/fosi-za3",
+      "model": "Fosi Audio ZA3",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/wiim-amp-pro",
+      "model": "WiiM Amp Pro",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000616467-technical-specification-of-the-wiim-amp-and-wiim-amp-pro",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          },
+          {
+            "url": "https://www.wiimhome.com/products/wiim-amp-pro/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "connectors and model specifications"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/wiim-amp-ultra",
+      "model": "WiiM Amp Ultra",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Amp%20Ultra%20UM.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          },
+          {
+            "url": "https://www.wiimhome.com/wiim-amp-ultra",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "product identity and connection features"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/amp/wiim-vibelink-amp",
+      "model": "WiiM Vibelink Amp",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://wiimhome.com/wiimvibelink/overview",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "product and input roles"
+            ]
+          },
+          {
+            "url": "https://www.wiimhome.com/pdf/Vibelink%20Amp_User%20Guide%20v2.5.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
@@ -5790,6 +6130,126 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/cartridge/at-vm95c",
+      "model": "Audio-Technica AT-VM95C",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1249",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/cartridge/at-vm95e",
+      "model": "Audio-Technica AT-VM95E",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1250",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/cartridge/at95e",
+      "model": "Audio-Technica AT95E",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://docs.audio-technica.com/eu/AT95E_Manual_10LAN_112301311_V1_V170720.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/cartridge/ortofon-om10",
+      "model": "Ortofon OM 10",
+      "categories": [
+        "cartridge"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ortofon.com/pages/om-series",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/headphone_amplifier/fiio-q11",
       "model": "FiiO Q11",
       "categories": [
@@ -5991,6 +6451,112 @@
         "newFieldAssertions": []
       },
       "reviewDisposition": "historical_evidence_dated_not_formally_migrated",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/fiio-jt7",
+      "model": "FiiO JadeAudio JT7",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fiio.com/jt7",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "product identity and transducer"
+            ]
+          },
+          {
+            "url": "https://www.fiio.com/newsinfo/1109143.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/hifiman-he400se",
+      "model": "HIFIMAN HE400se",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "earlier manufacturer manual indexed 25 ohms; direct PDF page verification pending"
+            ]
+          },
+          {
+            "url": "https://www.hifiman.com/products/detail/310",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-599",
+      "model": "Sennheiser HD 599",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273810522141-HD-599-SE-Specifications",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
@@ -6814,6 +7380,375 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/phono_preamp/art-dj-pre-ii",
+      "model": "ART DJ PRE II",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.artproaudio.com/phonopreamps/product/230740/djpreii",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/phono_preamp/fluance-pa10",
+      "model": "Fluance PA10",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fluance.com/pa10-phono-turntable-preamplifier",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/phono_preamp/fosi-box-x5",
+      "model": "Fosi Audio Box X5",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://fosiaudio.com/products/box-x5-phono-preamp",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/phono_preamp/schiit-mani-3",
+      "model": "Schiit Mani 3",
+      "categories": [
+        "phono_preamp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.schiit.com/products/mani-3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/source/wiim-ultra",
+      "model": "WiiM Ultra",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Ultra%20UM.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          },
+          {
+            "url": "https://www.wiimhome.com/wiimultra/overview",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "model identity and source routing"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/adam-d3v-studio",
+      "model": "ADAM Audio D3V",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.adam-audio.com/en/desktop/d3v/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "3.5 inch woofer, D-ART tweeter, two 3.5 inch passive radiators per cabinet",
+              "48 Hz–22.6 kHz -3 dB; 45 Hz–23.2 kHz -6 dB",
+              "97 dB peak / 94 dB RMS sine bursts 100 Hz–6 kHz at 1 m, 3% THD; bass-only output considerably lower",
+              "balanced TRS and USB-C audio, 16-bit USB and 48 kHz internal processing, room/desk controls"
+            ]
+          },
+          {
+            "url": "https://www.erinsaudiocorner.com/loudspeakers/adam_d3v/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "Independent Klippel frequency response, directivity and distortion/compression measurements"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/edifier-mr3-studio",
+      "model": "Edifier MR3",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.edifier.com/p/studio-monitors/mr3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "18 W + 18 W RMS system output",
+              "52 Hz–40 kHz no tolerance",
+              "92.5 dB peak at 1 m; test details incomplete",
+              "balanced TRS, RCA, 3.5 mm AUX, Bluetooth 5.4 SBC, headphone out",
+              "3.5 inch woofer and 1 inch silk dome",
+              "TRS 1228±100 mV; RCA/AUX 775±50 mV input sensitivity",
+              "room, desktop and low-cut controls"
+            ]
+          },
+          {
+            "url": "https://www.erinsaudiocorner.com/loudspeakers/edifier_mr3/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "Independent Klippel NFS CTA-2034 response/directivity, distortion and compression; tweeter reference, 0.20 Vrms with tone options off; review finds strong nearfield performance"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/edifier-mr4-studio",
+      "model": "Edifier MR4",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.edifier.com/products/mr4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "21 W + 21 W RMS",
+              "60 Hz–20 kHz no tolerance",
+              "balanced TRS +4 dBu and RCA/AUX -10 dBV line inputs",
+              "stereo set"
+            ]
+          },
+          {
+            "url": "https://www.erinsaudiocorner.com/loudspeakers/edifier_mr4/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "Independent Klippel NFS frequency response, directivity and distortion measurements"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/edifier-mr45-studio",
+      "model": "Edifier MR4.5",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.ecoustics.com/reviews/edifier-mr4-5/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "Independent subjective desktop review; observed in-room response differs from marketing flatness claim"
+            ]
+          },
+          {
+            "url": "https://www.edifier.com/global/p/studio-monitors/mr4-5",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "80 W RMS stereo system",
+              "50 Hz–40 kHz without tolerance",
+              "98 dB peak at 1 m",
+              "4.5 inch woofer, 1 inch silk dome, two-way active crossover",
+              "XLR, TRS, RCA, AUX, headphones, Bluetooth 6.0 and LDAC",
+              "room compensation"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/edifier-mr5-studio",
+      "model": "Edifier MR5",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.edifier.com/products/mr5",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "110 W RMS stereo system",
+              "46 Hz–40 kHz no tolerance",
+              "101 dB maximum at 1 m",
+              "5 inch woofer, 3.75 inch mid, 1 inch tweeter; 155 and 2600 Hz crossover",
+              "balanced XLR and TRS, RCA/AUX, headphone output, Bluetooth 6.0 SBC/LDAC"
+            ]
+          },
+          {
+            "url": "https://www.erinsaudiocorner.com/loudspeakers/edifier_mr5/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "Independent Klippel response, directivity and output-dependent distortion/compression measurements"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/speaker/electrovoice-zlx-12p-g2",
       "model": "Electro-Voice ZLX-12P-G2",
       "categories": [
@@ -6881,6 +7816,48 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/speaker/kali-lp-unf-studio",
+      "model": "Kali Audio LP-UNF",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.erinsaudiocorner.com/loudspeakers/kali_lp_unf/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "Independent Klippel frequency response and directivity; distortion at 86/96 dB at 1 m, compression sweeps and multitone tests"
+            ]
+          },
+          {
+            "url": "https://www.kaliaudio.com/lp-unf/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-11-28",
+            "describedFields": [
+              "40 W LF + 40 W HF per channel, 160 W stereo system",
+              "54 Hz–21 kHz ±3 dB; 39 Hz–25 kHz -10 dB",
+              "85 dB continuous at 0.8 m with 20 dB headroom; 103 dB max SPL",
+              "4.5 inch woofer, 1 inch tweeter, 1950 Hz crossover",
+              "TRS/RCA/USB-C/Bluetooth; placement EQ"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/speaker/pioneer-sp-fs52",
       "model": "Pioneer SP-FS52",
       "categories": [
@@ -6924,6 +7901,36 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/speaker/q-acoustics-3020c",
+      "model": "Q Acoustics 3020c",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.qacoustics.co.uk/products/q-acoustics-3020c",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/speaker/qsc-k12-2-pa",
       "model": "QSC K12.2",
       "categories": [
@@ -6954,6 +7961,66 @@
         "newFieldAssertions": []
       },
       "reviewDisposition": "historical_evidence_dated_not_formally_migrated",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-12-1i",
+      "model": "Wharfedale Diamond 12.1i",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.wharfedale.co.uk/products/diamond-12-1i",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-12-2i",
+      "model": "Wharfedale Diamond 12.2i",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.wharfedale.co.uk/products/diamond-12-2i",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
@@ -7071,6 +8138,294 @@
         ]
       },
       "reviewDisposition": "historical_evidence_plus_new_selected_field_checks",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/subwoofer/rsl-speedwoofer-10s-mkii",
+      "model": "RSL Speedwoofer 10S MKII",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://rslspeakers.com/products/rsl-speedwoofer-10s-mkii",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/at-lp120xusb",
+      "model": "Audio-Technica AT-LP120XUSB",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.audio-technica.com.hk/index.php?cid=30&lang=eng&op=productdetails&pid=1373&sid=52",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/at-lp60x",
+      "model": "Audio-Technica AT-LP60X",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://docs.audio-technica.com/us/at_lp60x_um_162501370_v2_en_web_190502.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/at-lp70x",
+      "model": "Audio-Technica AT-LP70X",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1484",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/fluance-rt81",
+      "model": "Fluance RT81",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "switchable built-in stage"
+            ]
+          },
+          {
+            "url": "https://www.fluance.com/rt81t-high-fidelity-vinyl-turntable-record-player-with-premium-cartridge-diamond-needle",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "factory cartridge and setup"
+            ]
+          },
+          {
+            "url": "https://www.fluance.com/turntable-comparison-chart",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/fluance-rt81-plus",
+      "model": "Fluance RT81+",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "switchable stage"
+            ]
+          },
+          {
+            "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "model distinctions"
+            ]
+          },
+          {
+            "url": "https://www.fluance.com/turntable-comparison-chart",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/fluance-rt82",
+      "model": "Fluance RT82",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "servo and factory cartridge"
+            ]
+          },
+          {
+            "url": "https://www.fluance.com/rt82-vinyl-turntable-ri71-powered-bookshelf-speakers-plus-preamp-walnut",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "belt drive and auto-stop"
+            ]
+          },
+          {
+            "url": "https://www.fluance.com/turntable-comparison-chart",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/turntable/pro-ject-debut-evo-2",
+      "model": "Pro-Ject Debut EVO 2",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.project-audio.com/en/product/debut-evo-2/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-01",
+            "describedFields": [
+              "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     }
   ]
