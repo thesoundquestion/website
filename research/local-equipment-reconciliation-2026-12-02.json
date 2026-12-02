@@ -4,7 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "source_review_pending": 302,
+    "source_reviewed_pending_integration": 9,
+    "source_review_pending": 293,
     "held": 33
   },
   "rows": [
@@ -37,10 +38,59 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending",
+      "state": "source_reviewed_pending_integration",
       "identityDecision": {
         "source": "https://www.somanuals.com/html/22/Wharfedale-Diamond-121-User-Manual.html",
         "reason": "Diamond 121 is the older 100-series model, not Diamond 12.1. Preserve as distinct identity."
+      },
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "speaker",
+        "id": "wharfedale-diamond-121",
+        "model": "Wharfedale Diamond 121",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "speakerKind": "passive_bookshelf",
+        "powered": false,
+        "speakerNominalImpedanceOhms": null,
+        "manufacturerNominalLoadDescription": "8 Ω compatible (manufacturer wording)",
+        "speakerMinimumImpedanceOhms": 4.1,
+        "speakerSensitivityDb": 86,
+        "speakerSensitivityBasis": "2.83_V_at_1_m",
+        "responseMinus3DbHz": [
+          50,
+          20000
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "bassExtensionMinus6DbHz": 45,
+        "recommendedAmplifierPowerWatts": [
+          25,
+          100
+        ],
+        "manufacturerMaximumSplDb": 95,
+        "maximumSplConditions": "Published peak; reference distance unspecified",
+        "crossoverHz": [
+          2000
+        ],
+        "sourceEvidence": [
+          {
+            "url": "https://www.specifiedby.com/wharfedale-international-ltd/diamond-210/wharfedale-international-ltd_diamond-210_operations_6_fb5d5846-830d-44e1-b091-ac9b387f7504.pdf#page=9",
+            "fields": [
+              "Diamond 100-series factory manual printed p.7 visually checked: 8 Ω compatible wording, 4.1 Ω minimum, 86 dB 2.83 V/1 m, ±3 dB range, -6 dB extension, recommended amplifier power, peak SPL unspecified distance, crossover."
+            ]
+          }
+        ],
+        "editorialNote": "Older Diamond 121, not 12.1. Although the manual calls it 8-ohm compatible, its published minimum is 4.1 ohms. Check your amplifier requirements. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
       }
     },
     {
@@ -790,7 +840,50 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "source",
+        "id": "tandberg-3015a",
+        "model": "Tandberg 3015A",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "sourceKind": "CD player",
+        "lineOutputVoltageVrms": 2,
+        "lineOutputImpedanceOhms": null,
+        "physicalOutputTypes": [
+          "rca_line",
+          "6.35mm_single_ended"
+        ],
+        "frequencyResponseHz": [
+          2,
+          20000
+        ],
+        "frequencyResponseToleranceDb": 0.3,
+        "dynamicRangeDb": 96,
+        "signalToNoiseDb": 100,
+        "distortionStatement": "0.005% THD at 1 kHz",
+        "mainsSpecification": "115/230 V ±10%, 50/60 Hz; check actual unit",
+        "volumeControl": "Headphone volume only",
+        "sourceEvidence": [
+          {
+            "url": "https://tandberg.datagutten.net/tcp-3015a-om.pdf",
+            "fields": [
+              "Factory user manual pp.4,11 visually checked: line/headphone output roles and published performance conditions."
+            ]
+          }
+        ],
+        "editorialNote": "Use CD, AUX or LINE, not PHONO. The front volume knob controls headphones only. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Yamaha CD-S300",
@@ -1312,7 +1405,52 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "speaker",
+        "id": "jbl-l150a",
+        "model": "JBL L150A",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "speakerKind": "passive_floorstanding",
+        "powered": false,
+        "physicalInputTypes": [
+          "passive_speaker_binding_posts"
+        ],
+        "speakerNominalImpedanceOhms": 8,
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": 89,
+        "speakerSensitivityBasis": "1_W_at_1_m",
+        "recommendedAmplifierPowerWatts": [
+          null,
+          300
+        ],
+        "sensitivityMeasurementCondition": "1 W at 1 m",
+        "crossoverHz": [
+          1100,
+          3700
+        ],
+        "sourceEvidence": [
+          {
+            "url": "https://www.notice-facile.com/en/manual/1390085/jbl%2Bl150a",
+            "fields": [
+              "Original L150A owner manual: 8 Ω nominal, 89 dB SPL at 1 W/1 m, recommended maximum amplifier 300 W/channel, crossover 1.1 and 3.7 kHz, passive three-way cabinet and binding posts."
+            ]
+          }
+        ],
+        "editorialNote": "The 300 W figure is a suggested amplifier maximum, not a continuous speaker damage limit. Minimum impedance and condition still need checking. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Klipsch Cornwall I",
@@ -1483,7 +1621,59 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "amp",
+        "id": "aiyima-a07",
+        "model": "AIYIMA A07",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "amplifierKind": "stereo speaker amplifier",
+        "amplifierChannels": 2,
+        "powerSupply": "24–48 V DC; check supplied adapter",
+        "physicalInputTypes": [
+          "rca_line"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals",
+          "aux_line_out"
+        ],
+        "voltageGainDb": 21.5,
+        "frequencyResponseHz": [
+          20,
+          20000
+        ],
+        "frequencyResponseToleranceDb": 3,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 300,
+            "loadOhms": 4,
+            "channelsDriven": null,
+            "testConditions": "Advertised maximum at 48 V and 10% distortion; supply current, duration and simultaneous channels not stated"
+          }
+        ],
+        "ratingCaveat": "Maximum claim at substantial distortion; not confirmed clean or continuous power.",
+        "sourceEvidence": [
+          {
+            "url": "https://manualzz.com/doc/76663901/aiyima-a07-2.0-channel-power-amplifier-user-manual",
+            "fields": [
+              "Original A07 factory manual pp.1–2: RCA input, AUX output, speaker terminals, volume, 24–48 V DC, gain and response; claimed maximum 300 W/channel at 48 V/4 Ω/10% distortion."
+            ]
+          }
+        ],
+        "editorialNote": "Original A07, not MAX, Pro or Premium. AUX output is for another amplifier, not a confirmed headphone output. Do not use maximum rating as clean power. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Audio Research D400",
@@ -2120,7 +2310,46 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "source",
+        "id": "onkyo-dx-6810",
+        "model": "Onkyo DX-6810",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "sourceKind": "CD player",
+        "lineOutputVoltageVrms": 2,
+        "lineOutputImpedanceOhms": null,
+        "physicalOutputTypes": [],
+        "frequencyResponseHz": [
+          5,
+          20000
+        ],
+        "frequencyResponseToleranceDb": null,
+        "dynamicRangeDb": 96,
+        "signalToNoiseDb": 100,
+        "distortionStatement": "0.004% THD at 1 kHz",
+        "outputChannels": 2,
+        "sourceEvidence": [
+          {
+            "url": "https://www.manualslib.com/manual/4344788/Onkyo-Dx-6810.html",
+            "fields": [
+              "Original service manual specifications: 2 V RMS, 2 channels, published frequency range, dynamic range, SNR and THD."
+            ]
+          }
+        ],
+        "editorialNote": "Check the actual output sockets and amplifier input. The frequency range has no stated tolerance. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Pioneer PD-4300",
@@ -2165,7 +2394,55 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "source",
+        "id": "technics-sl-pg200a",
+        "model": "Technics SL-PG200A",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "sourceKind": "CD player",
+        "lineOutputVoltageStatement": "2 V at 0 dB (RMS not explicitly stated)",
+        "lineOutputVoltageVrms": null,
+        "lineOutputImpedanceOhms": 600,
+        "lineOutputImpedanceConditions": "Approximate; amplifier input must exceed 10,000 Ω",
+        "minimumLineLoadOhmsExclusive": 10000,
+        "physicalOutputTypes": [
+          "headphone_out"
+        ],
+        "frequencyResponseHz": [
+          2,
+          20000
+        ],
+        "frequencyResponseToleranceDb": 0.5,
+        "dynamicRangeDb": 96,
+        "signalToNoiseDb": 100,
+        "distortionStatement": "0.005% THD at 1 kHz, 0 dB",
+        "headphoneOutputPowerRating": {
+          "maximumMilliwatts": 15,
+          "loadOhms": 32,
+          "testConditions": "Adjustable maximum; channel count not stated"
+        },
+        "sourceEvidence": [
+          {
+            "url": "https://www.notice-facile.com/en/manual/2844969/technics%2Bsl-pg200a",
+            "fields": [
+              "Factory service manual audio section: 2 V at 0 dB, approximately 600 Ω source impedance, load >10 kΩ, 15 mW maximum adjustable headphone output at 32 Ω, frequency range, dynamic range, SNR and THD."
+            ]
+          }
+        ],
+        "editorialNote": "Use a regular audio input with impedance above 10,000 Ω. The headphone rating is separate. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Technics SL-PG340A",
@@ -2588,7 +2865,52 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "speaker",
+        "id": "jamo-c-91",
+        "model": "Jamo C 91",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "speakerKind": "passive_bookshelf",
+        "powered": false,
+        "speakerNominalImpedanceOhms": 6,
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": 86,
+        "speakerSensitivityBasis": "2.83_V_at_1_m",
+        "responseMinus3DbHz": [
+          65,
+          24000
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "powerHandlingStatement": "100 W long term; 150 W short term",
+        "recommendedAmplifierPowerWatts": [
+          50,
+          null
+        ],
+        "wooferInches": 4,
+        "tweeterInches": 1,
+        "sourceEvidence": [
+          {
+            "url": "https://www.supersonido.es/productos/documentos/Documento5625.pdf",
+            "fields": [
+              "2014 factory Concert series tables PDF pages 10–11 visually checked: original C 91 load, voltage sensitivity, response, long/short handling and recommended minimum amp, driver sizes."
+            ]
+          }
+        ],
+        "editorialNote": "Original C 91, not C 91 II. Power handling and suggested amplifier rating do not establish minimum impedance or safe loudness. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Jamo Concert C 93 II",
@@ -2984,7 +3306,55 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "subwoofer",
+        "id": "emotiva-airmotiv-xs12",
+        "model": "Emotiva Airmotiv XS12",
+        "role": [
+          "home_listening",
+          "bass_extension"
+        ],
+        "calculationScope": "comparison_only",
+        "wooferInches": 12,
+        "internalAmplificationWatts": 500,
+        "internalAmplificationConditions": "Manufacturer RMS internal rating, not acoustic output",
+        "amplifierClass": "A/B",
+        "responseMinus3DbHz": [
+          24,
+          200
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "physicalInputTypes": [
+          "rca_line",
+          "xlr_balanced_line"
+        ],
+        "mainSpeakerHighPass": null,
+        "controls": [
+          "Crossover",
+          "Phase",
+          "Volume",
+          "LF boost"
+        ],
+        "mainsSpecification": "115 V/60 Hz or 230 V/50 Hz; check actual unit setting",
+        "sourceEvidence": [
+          {
+            "url": "https://device.report/m/486dea3594f73635fdb20b5f2bdc6f41d1abb08f591e6d07c0b2697367b60ec4",
+            "fields": [
+              "Factory XS series manual printed p.11: 12-inch driver, 500 W RMS internal class A/B, 24–200 Hz ±3 dB, XLR and summed stereo RCA inputs, controls and mains options."
+            ]
+          }
+        ],
+        "editorialNote": "Use a compatible line-level subwoofer output. Adding a sub does not automatically reduce bass sent to the main speakers. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "Infinity Primus PS-8",
@@ -3056,7 +3426,58 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "source_reviewed_pending_integration",
+      "normalizedRecord": {
+        "evidenceCheckedDate": "2026-12-02",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null,
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "category": "turntable",
+        "id": "sony-ps-x20",
+        "model": "Sony PS-X20",
+        "role": [
+          "vinyl_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "driveType": "Direct drive",
+        "operation": "Automatic lead-in, return, reject and repeat",
+        "speedsRpm": [
+          33.3333333333,
+          45
+        ],
+        "builtInPhonoStage": null,
+        "outputModes": [],
+        "includedCartridge": null,
+        "cartridgeType": null,
+        "cartridgeReplaceable": true,
+        "wowFlutterStatement": "0.03% WRMS",
+        "signalToNoiseStatement": "73 dB (DIN-B)",
+        "tonearmEffectiveLengthMm": 216.5,
+        "overhangMm": 16.5,
+        "trackingForceAdjustmentG": [
+          0,
+          3
+        ],
+        "headshellMassG": 8,
+        "cartridgeMassWithHeadshellG": [
+          12,
+          18
+        ],
+        "mainsSpecification": "US model: 120 V, 60 Hz",
+        "sourceEvidence": [
+          {
+            "url": "https://audiocircuit.dk/downloads/sony/Sony-PSX20-tt-sm.pdf#page=1",
+            "fields": [
+              "Sony 1979 US-model factory service manual cover visually checked: drive, speed, WRMS wow/flutter, DIN-B SNR, automatic operation, tonearm geometry, mass and adjustment range, 120 V/60 Hz."
+            ]
+          }
+        ],
+        "editorialNote": "Check installed cartridge, actual output type and voltage label. The arm adjustment range is not the recommended force for any particular cartridge. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+      }
     },
     {
       "model": "U-Turn Orbit Plus",
