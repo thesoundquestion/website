@@ -77,7 +77,7 @@ test('Creating Builder checks published recording capacity and does not invent i
     assert.equal(result.mode,mode);
     assert.ok(result.checks.some(x=>x.status==='known_limit'),mode+' should show capacity limit');
     assert.ok(result.lessons.includes('/decoder/audio-interfaces-mixers/'));
-    assert.match(result.disclaimer,/not a compatibility/);
+    assert.match(result.disclaimer,/does not guarantee that everything will work together/);
   }
   const pa=model('speaker','QSC K12.2'),mixer=model('mixer_recorder','Yamaha MG10XU');
   assert.ok(pa&&mixer);

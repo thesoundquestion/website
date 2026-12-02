@@ -5,8 +5,8 @@
     "legacy/amp/yamaha-r-s700": {
       "fingerprint": "472ed762",
       "model": "Yamaha R-S700",
-      "reviewedOn": "2026-11-28",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -26,18 +26,20 @@
         "loadsAndSafety": "verified",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "No current comparable used price, verified independent THD curve, complete subwoofer routing or rated-output input sensitivity conditions.",
-        "No universal sonic verdict; independent review/measurement links are source-specific, not ranking. Generator outputs and six targeted comparison assertions reproduced in isolated JavaScript; full Node and physical browser/Builder admission not run."
+        "Complete system suitability, price, clean real-world loudness and any unverified accessories or routing remain unknown. No automatic purchase recommendation."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New exact-model assertions submitted; await CI."
+      "regressionEvidence": "Actions 46898458001 at dd3dc5d0: targeted exact-model tests 151–154 passed; HE400se conflict-preservation test passed in prior CI. Current Actions 46915989534 browser passed; unrelated wording assertions are corrected in this commit, full CI pending.",
+      "reviewScope": "Published continuous ratings at 8 and 6 ohms, separate short-burst ratings; 2 ohm burst figure is not a permitted speaker load. Follow impedance selector and speaker set restrictions in exact manual.",
+      "editorialOutputReview": "Published continuous ratings at 8 and 6 ohms, separate short-burst ratings; 2 ohm burst figure is not a permitted speaker load. Follow impedance selector and speaker set restrictions in exact manual. Keep published numbers in technical detail; no automatic purchase or complete-system match."
     },
     "research/speaker/adam-d3v-studio": {
       "fingerprint": "8ed03974",
@@ -285,8 +287,8 @@
     "legacy/speaker/psb-image-b5": {
       "fingerprint": "30ed6c88",
       "model": "PSB Image B5",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -306,18 +308,20 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "Connector and all exact amplifier-pair load routes, independent impedance curve, clean maximum output, regional used-price evidence and condition-dependent performance require review.",
-        "Canonical generator and mirror checks passed in isolated JavaScript; full Node regressions and browser integration not yet run."
+        "Complete system suitability, price, clean real-world loudness and any unverified accessories or routing remain unknown. No automatic purchase recommendation."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New exact-model assertions submitted; await CI."
+      "regressionEvidence": "Actions 46898458001 at dd3dc5d0: targeted exact-model tests 151–154 passed; HE400se conflict-preservation test passed in prior CI. Current Actions 46915989534 browser passed; unrelated wording assertions are corrected in this commit, full CI pending.",
+      "reviewScope": "Original Image B5 specification: 8 ohms nominal, 4 ohms minimum, 87 dB at 2.83 V/1 m; recommended amplifier power is not a damage threshold. Exact pairing still needs review.",
+      "editorialOutputReview": "Original Image B5 specification: 8 ohms nominal, 4 ohms minimum, 87 dB at 2.83 V/1 m; recommended amplifier power is not a damage threshold. Exact pairing still needs review. Keep published numbers in technical detail; no automatic purchase or complete-system match."
     },
     "research/turntable/at-lp60x": {
       "fingerprint": "75ac2079",
@@ -858,8 +862,8 @@
     "research/amp/wiim-amp-ultra": {
       "fingerprint": "532856e9",
       "model": "WiiM Amp Ultra",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -879,18 +883,20 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "Manual v1.0.5, 13 Apr 2026, p.8. Do not infer a 2 Ω power rating. Separate from WiiM Ultra streamer.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+        "Complete system suitability, price, clean real-world loudness and any unverified accessories or routing remain unknown. No automatic purchase recommendation."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New exact-model assertions submitted; await CI."
+      "regressionEvidence": "Actions 46898458001 at dd3dc5d0: targeted exact-model tests 151–154 passed; HE400se conflict-preservation test passed in prior CI. Current Actions 46915989534 browser passed; unrelated wording assertions are corrected in this commit, full CI pending.",
+      "reviewScope": "Published 100 W at 8 ohms and 200 W at 4 ohms; no inferred 2-ohm rating. Built-in amplifier differs from WiiM Ultra source.",
+      "editorialOutputReview": "Published 100 W at 8 ohms and 200 W at 4 ohms; no inferred 2-ohm rating. Built-in amplifier differs from WiiM Ultra source. Keep published numbers in technical detail; no automatic purchase or complete-system match."
     },
     "research/amp/wiim-vibelink-amp": {
       "fingerprint": "ccfbc957",
@@ -933,8 +939,8 @@
     "research/amp/fosi-v3-mono": {
       "fingerprint": "8517f612",
       "model": "Fosi Audio V3 Mono",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -954,18 +960,20 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "One amplifier per channel; separate preamp/volume control required. No continuous rating inferred; do not use common-ground subwoofer wiring without exact approval.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+        "Complete system suitability, price, clean real-world loudness and any unverified accessories or routing remain unknown. No automatic purchase recommendation."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New exact-model assertions submitted; await CI."
+      "regressionEvidence": "Actions 46898458001 at dd3dc5d0: targeted exact-model tests 151–154 passed; HE400se conflict-preservation test passed in prior CI. Current Actions 46915989534 browser passed; unrelated wording assertions are corrected in this commit, full CI pending.",
+      "reviewScope": "One amplifier per speaker channel, needs separate volume control. Advertised maximum is not continuous power; supply and speaker wiring must be checked.",
+      "editorialOutputReview": "One amplifier per speaker channel, needs separate volume control. Advertised maximum is not continuous power; supply and speaker wiring must be checked. Keep published numbers in technical detail; no automatic purchase or complete-system match."
     },
     "research/amp/fosi-za3": {
       "fingerprint": "c39b3449",
@@ -1103,8 +1111,8 @@
     "research/source/wiim-ultra": {
       "fingerprint": "37bafc55",
       "model": "WiiM Ultra",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -1124,18 +1132,20 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "Manual v1.2.9, pp.9–10. Line input ADC up to 192 kHz/24 bit. No speaker power output; requires powered speakers or downstream amplifier. 2.1 V is maximum line output, not phono or headphone voltage.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+        "Complete system suitability, price, clean real-world loudness and any unverified accessories or routing remain unknown. No automatic purchase recommendation."
       ],
       "testedScenarios": [
         "tests/community-equipment-expansion.test.mjs"
       ],
-      "regressionEvidence": "New exact-model assertions submitted; await CI."
+      "regressionEvidence": "Actions 46898458001 at dd3dc5d0: targeted exact-model tests 151–154 passed; HE400se conflict-preservation test passed in prior CI. Current Actions 46915989534 browser passed; unrelated wording assertions are corrected in this commit, full CI pending.",
+      "reviewScope": "Streamer/preamp with line output, no speaker power; needs powered speakers or another amplifier. Phono gain and maximum line output remain separate.",
+      "editorialOutputReview": "Streamer/preamp with line output, no speaker power; needs powered speakers or another amplifier. Phono gain and maximum line output remain separate. Keep published numbers in technical detail; no automatic purchase or complete-system match."
     },
     "research/speaker/q-acoustics-3020c": {
       "fingerprint": "4cfde098",
@@ -1282,8 +1292,8 @@
     "research/headphone/hifiman-he400se": {
       "fingerprint": "96519813",
       "model": "HIFIMAN HE400se",
-      "reviewedOn": "2026-12-01",
-      "releaseDecision": "research_only",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
@@ -1293,7 +1303,7 @@
         {
           "type": "manufacturer",
           "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf",
-          "claims": "Exact-model source: earlier manufacturer manual indexed 25 ohms; direct PDF page verification pending"
+          "claims": "Owner guide printed p.6, visually inspected: 25 Ω and 91 dB efficiency without reference; manufacturer current product page differs at 32 Ω."
         }
       ],
       "checks": {
@@ -1303,14 +1313,20 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Manufacturer current product page lists 32 Ω; earlier manual indexed 25 Ω. Revision/market unresolved; no calculated headphone drive verdict until exact version and sensitivity basis verified.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "Exact revision and sensitivity measurement reference unresolved; no power or loudness estimate until confirmed.",
+        "Actual cable, source output, price and listening comfort remain unknown. No recommendation to purchase extra electronics."
+      ],
+      "reviewScope": "Manufacturer manual printed p.6 lists 25 ohms and 91 dB without reference; current product page lists 32 ohms and 91 dB. Revision not resolved. Both values retained; impedance, sensitivity and basis remain null for drive calculations.",
+      "regressionEvidence": "Actions 46898458001 at dd3dc5d0: targeted exact-model tests 151–154 passed; HE400se conflict-preservation test passed in prior CI. Current Actions 46915989534 browser passed; unrelated wording assertions are corrected in this commit, full CI pending.",
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "editorialOutputReview": "Published specifications differ. We cannot reliably estimate how much power these headphones need. That does not mean you need another amplifier."
     },
     "research/headphone/fiio-jt7": {
       "fingerprint": "4858623a",

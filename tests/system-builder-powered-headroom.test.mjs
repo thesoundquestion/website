@@ -150,7 +150,7 @@ test('Builder keeps the source-based acoustic summary immediately on cards',()=>
  const simple=app.slice(app.indexOf('const renderSimpleCard=(item,top)=>'),
    app.indexOf('panel.append(renderSimpleCard'));
  assert.match(simple,/recommendationHeadroom\(item,request,sharedCatalog\)/);
- assert.match(simple,/Headroom at /);
+ assert.match(simple,/Can it play clearly at /);
  assert.match(simple,/card.append\(line\)/);
  assert.match(simple,/link\(line,checkHref/);
  assert.match(simple,/sourceBackedPassiveCheck\(item,request,inventory\)/);

@@ -20,7 +20,7 @@ test('Creating Builder produces a model-backed system for all seven goals, witho
   assert.ok(stage(plan,'capture')?.pick?.model,mode+' lacks a recording input or mixer');
   assert.ok(plan.purchased.length>=3,mode+' lacks researchable purchase suggestions');
   assert.ok(plan.lessons.length>=2);
-  assert.match(plan.disclaimer,/not verified live stock/);
+  assert.match(plan.disclaimer,/Check current local prices, stock, cables and connections before buying/);
   if(mode==='live')assert.ok(stage(plan,'pa')?.pick?.model,'Live PA candidate missing');
   else{assert.ok(stage(plan,'headphones')?.pick?.model);assert.ok(stage(plan,'software'))}
  }

@@ -29,7 +29,7 @@ test('USB computer with combined DAC/amp offers published K11 and visible altern
  assert.ok(r.item.parts.some(p=>p.name==='FiiO K11'&&p.url.startsWith('https://')));
  assert.match(r.copy,/USB digital audio/);
  assert.match(r.copy,/headphone socket/);
- assert.match(r.beginner.matchingEvidence,/manufacturer-linked connection documentation/);
+ assert.match(r.beginner.matchingEvidence,/manufacturer documents the connections for this setup/);
  assert.match(r.beginner.costAndTradeoffs.join(' '),/headphone subtotal excludes them/);
 });
 test('portable phone USB combo picks documented Q11 without assuming desktop K11 power',()=>{

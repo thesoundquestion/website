@@ -20,7 +20,7 @@ test('beginner bedroom imaging path shows JBL with its actual reason and listeni
  const view=explainSimpleSystem(choices[0],base,true);
  assert.match(view.title,/JBL 305P MkII/);
  assert.match(view.why,/bedroom|6 ft/);
- assert.match(view.why,/imaging and spaciousness/);
+ assert.match(view.why,/a sense of space and instrument placement/);
  assert.match(view.why,/left\/right stereo setup/i);
  assert.match(view.connection,/both powered monitors/);
  assert.deepEqual(view.parts[0],'2 × JBL 305P MkII active monitor');
@@ -78,7 +78,7 @@ test('powered and passive systems now open their own model-aware System Check ro
  const finish=app.indexOf('panel.append(renderSimpleCard',start);
  const simple=app.slice(start,finish);
  assert.match(simple,/recommendationHeadroom\(item,request,sharedCatalog\)/);
- assert.match(simple,/Headroom at /);
+ assert.match(simple,/Can it play clearly at /);
  assert.match(simple,/link\(line,checkHref/);
  assert.match(simple,/sourceBackedPassiveCheck\(item,request,inventory\)/);
  assert.match(simple,/poweredCheckerLinkFor\(item,request\)/);
@@ -99,7 +99,7 @@ test('unqualified goal or room examples are visibly research leads, not certifie
  const report=explainSimpleSystem({...item,subtotal:null},request,true);
  assert.equal(report.qualifiedFit,false);
  assert.match(report.fitCaution,/outdoor space/);
- assert.match(report.fitCaution,/bass impact/);
+ assert.match(report.fitCaution,/stronger bass/);
  assert.match(report.priceCaution,/not confirmed within your spending limit/);
  const qualified=explainSimpleSystem(item,{...base,goal:'natural',useCase:'desk',budget:null},true);
  assert.equal(qualified.qualifiedFit,true);

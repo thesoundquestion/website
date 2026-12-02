@@ -727,6 +727,138 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Certification limited to displayed manufacturer facts and evaluated comparison or route behavior. Original documented factory MM cartridge and switchable phono/line routing only; confirm fitted cartridge and stylus before replacement. Unknowns remain explicit; not deployment approval."
+    },
+    "legacy/amp/yamaha-r-s700": {
+      "fingerprint": "068cfec026afc4cf",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.yamaha.com/files/download/other_assets/1/330561/R-S700_S500_om_CA-3.pdf",
+          "fields": "Canadian manual pp. 13, 15 and 47: supported speaker load/selector, coupler safety, full-band and IHF burst power, input impedance, noise and THD conditions."
+        },
+        {
+          "url": "https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/r-s700/specs.html",
+          "fields": "Canadian product specifications corroborate power and dynamic ratings."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Published continuous ratings at 8 and 6 ohms, separate short-burst ratings; 2 ohm burst figure is not a permitted speaker load. Follow impedance selector and speaker set restrictions in exact manual. Not a complete system or deployment approval."
+    },
+    "legacy/speaker/psb-image-b5": {
+      "fingerprint": "045a426deb44a827",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+          "fields": "Original Image Series specification p. 2: voltage sensitivity, nominal/minimum impedance, response, drivers and recommended/program power conditions."
+        },
+        {
+          "url": "https://www.crutchfield.com/p_760IMGB5B/PSB-Image-B5-Black-Ash.html",
+          "fields": "Exact-model retailer listing corroborates response and flags conflicting nominal impedance; use manufacturer specification."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Original Image B5 specification: 8 ohms nominal, 4 ohms minimum, 87 dB at 2.83 V/1 m; recommended amplifier power is not a damage threshold. Exact pairing still needs review. Not a complete system or deployment approval."
+    },
+    "research/amp/fosi-v3-mono": {
+      "fingerprint": "79268ee03fe8572e",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/products/fosi-audio-v3-mono-power-amplifier",
+          "fields": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, physicalInputTypes, physicalOutputTypes, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+        },
+        {
+          "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+          "fields": "Exact-model source: mode and power supply connections"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. One amplifier per speaker channel, needs separate volume control. Advertised maximum is not continuous power; supply and speaker wiring must be checked. Not a complete system or deployment approval."
+    },
+    "research/amp/wiim-amp-ultra": {
+      "fingerprint": "154c7847d0ca461a",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Amp%20Ultra%20UM.pdf",
+          "fields": "Exact-model source: amplifierKind, amplifierChannels, manufacturerSpeakerLoadRangeOhms, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, publishedPowerRatings"
+        },
+        {
+          "url": "https://www.wiimhome.com/wiim-amp-ultra",
+          "fields": "Exact-model source: product identity and connection features"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Published 100 W at 8 ohms and 200 W at 4 ohms; no inferred 2-ohm rating. Built-in amplifier differs from WiiM Ultra source. Not a complete system or deployment approval."
+    },
+    "research/source/wiim-ultra": {
+      "fingerprint": "440ac4643b631bdb",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.wiimhome.com/langPdf/en/WiiM%20Ultra%20UM.pdf",
+          "fields": "Exact-model source: sourceKind, lineOutputVoltageVrms, lineOutputImpedanceOhms, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, phonoGainDb, phonoRiaaAccuracy, subOutVoltageVrms, airplay2"
+        },
+        {
+          "url": "https://www.wiimhome.com/wiimultra/overview",
+          "fields": "Exact-model source: model identity and source routing"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Streamer/preamp with line output, no speaker power; needs powered speakers or another amplifier. Phono gain and maximum line output remain separate. Not a complete system or deployment approval."
+    },
+    "research/headphone/hifiman-he400se": {
+      "fingerprint": "f7e488ef0d11cbe5",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.hifiman.com/products/detail/310",
+          "fields": "Exact-model source: nominalImpedanceOhms, sensitivityDb, sensitivityBasis, manufacturerImpedanceConflictOhms, manufacturerSensitivityStatement, headphoneKind"
+        },
+        {
+          "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf",
+          "fields": "Owner guide printed p.6, visually inspected: 25 Ω and 91 dB efficiency without reference; manufacturer current product page differs at 32 Ω."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Manufacturer manual printed p.6 lists 25 ohms and 91 dB without reference; current product page lists 32 ohms and 91 dB. Revision not resolved. Both values retained; impedance, sensitivity and basis remain null for drive calculations. Not a complete system or deployment approval."
     }
   },
   "approvedRemovals": {}
