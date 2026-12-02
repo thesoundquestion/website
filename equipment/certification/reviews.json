@@ -1527,6 +1527,176 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/sennheiser-hd-550": {
+      "fingerprint": "f84d2618336c8730",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273943045533-HD-550-Specifications",
+          "fields": "HD 550 (700455): open dynamic design, 150 ohms, 106.7 dB at 1 Vrms."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/sennheiser-hd-650": {
+      "fingerprint": "332554382674d90b",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://support.sennheiser-hearing.com/hc/en-dk/articles/38295144424989-HD-650-Specifications",
+          "fields": "HD 650 (508825): open dynamic, 300 ohms, 103 dB at 1 V; plug and adapter."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/sennheiser-hd-660s2": {
+      "fingerprint": "a9743307408a9cb6",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.sennheiser-hearing.com/products/hd-660s2",
+          "fields": "HD 660S2: 300 ohms, 104 dB SPL at 1 kHz/1 Vrms, open dynamic; supplied cables."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/beyerdynamic-dt-990-pro-250-ohm": {
+      "fingerprint": "4c5cb0e4b976b300",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://europe.beyerdynamic.com/p/dt-990-pro-250-ohms",
+          "fields": "DT 990 PRO 250-ohm open version: impedance and nominal SPL; SPL reference not specified."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/philips-fidelio-x2hr": {
+      "fingerprint": "7ac0299c5e8d3a77",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.usa.philips.com/etc/philips/b2c/compareproducts.html/?catalog=CONSUMER&ctn=X2HR/27,X2HR/00,SHP9500/00&locale=en_US",
+          "fields": "X2HR/27 and X2HR/00: 30 ohms and 100 dB at 1 mW."
+        },
+        {
+          "url": "https://acc.usa.philips.com/c-p/X2HR_00/fidelio-headphones/overview",
+          "fields": "X2HR/00 open-back design."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/audio-technica-ath-r70x": {
+      "fingerprint": "67bcc884ba9f58c7",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.co.jp/pdf/support/ATH-R70x_UM.pdf#page=2",
+          "fields": "Current ATH-R70x manual: 470 ohms, 98 dB/mW; original R70x, not R70xa."
+        },
+        {
+          "url": "https://distribution.audio-technica.eu/app/uploads/sites/6/Pro_Studio_Catalog-2018-L00070ENG_V2.0-low.pdf#page=7",
+          "fields": "2018 catalogue: 470 ohms and 99 dB/mW; open-back."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/sennheiser-hd-490-pro-plus": {
+      "fingerprint": "e7cf1df04594fedf",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.sennheiser.com/en-us/catalog/products/fone-de-ouvido/hd-490-pro/hd-490-pro-plus-700287",
+          "fields": "HD 490 PRO Plus article 700287: open dynamic, 130 ohms at 1 kHz, both published sensitivity bases and connector sizes."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/hifiman-sundara": {
+      "fingerprint": "3546649a858086fb",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://hifiman.com/attachments/file/20230113/20230113075353_22068.pdf#page=7",
+          "fields": "SUNDARA open-back manual specifications: 32 ohms and 94 dB; no sensitivity reference."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
+    },
+    "research/headphone/hifiman-ananda-nano": {
+      "fingerprint": "ee138105c82947db",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted scoped comparison review; not release authorization)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://hifiman.com/attachments/file/20230620/20230620121347_11950.pdf#page=10",
+          "fields": "ANANDA NANO manual: 14 ohms and 94 dB; sensitivity reference not stated."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Only the documented comparison fields and limited connection roles are evaluated. No unsupported headroom, compatibility, pricing, purchase or deployment approval."
     }
   },
   "approvedRemovals": {}

@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 34,
-    "source_review_pending": 268,
+    "admitted_comparison_only": 43,
+    "source_review_pending": 259,
     "held": 33
   },
   "rows": [
@@ -227,7 +227,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/hifiman-sundara"
     },
     {
       "model": "Edifier R1700BTs",
@@ -347,7 +348,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/hifiman-ananda-nano"
     },
     {
       "model": "SMSL DL200",
@@ -950,7 +952,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/audio-technica-ath-r70x"
     },
     {
       "model": "beyerdynamic DT 990 PRO (250 ohm)",
@@ -959,7 +962,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/beyerdynamic-dt-990-pro-250-ohm"
     },
     {
       "model": "Focal Elex",
@@ -997,7 +1001,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/philips-fidelio-x2hr"
     },
     {
       "model": "Sennheiser HD 490 PRO Plus",
@@ -1006,7 +1011,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/sennheiser-hd-490-pro-plus"
     },
     {
       "model": "Sennheiser HD 550",
@@ -1015,7 +1021,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/sennheiser-hd-550"
     },
     {
       "model": "Sennheiser HD 650",
@@ -1024,7 +1031,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/sennheiser-hd-650"
     },
     {
       "model": "Sennheiser HD 660S2",
@@ -1033,7 +1041,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "admittedId": "research/headphone/sennheiser-hd-660s2"
     },
     {
       "model": "Sony MDR-MV1",

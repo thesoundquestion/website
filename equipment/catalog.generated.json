@@ -15,10 +15,10 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 270,
+    "totalModels": 279,
     "byCategory": {
       "amp": 56,
-      "headphone": 25,
+      "headphone": 34,
       "speaker": 89,
       "source": 28,
       "computer_sound_card": 1,
@@ -31,7 +31,7 @@
       "subwoofer": 5,
       "turntable": 8
     },
-    "researchProfiles": 124,
+    "researchProfiles": 133,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -19064,6 +19064,138 @@
       }
     },
     {
+      "id": "research/headphone/audio-technica-ath-r70x",
+      "model": "Audio-Technica ATH-R70x",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "audio-technica-ath-r70x",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 470,
+            "sensitivityDb": null,
+            "sensitivityBasis": null,
+            "manufacturerSensitivityStatement": "98 dB/mW in current manual; 99 dB/mW in 2018 catalogue; revision unresolved"
+          },
+          "note": "Two manufacturer documents disagree on sensitivity. Confirm the specific unit or its documentation before estimating amplifier requirements. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://distribution.audio-technica.eu/app/uploads/sites/6/Pro_Studio_Catalog-2018-L00070ENG_V2.0-low.pdf#page=7",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "2018 catalogue: 470 ohms and 99 dB/mW; open-back."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://www.audio-technica.co.jp/pdf/support/ATH-R70x_UM.pdf#page=2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Current ATH-R70x manual: 470 ohms, 98 dB/mW; original R70x, not R70xa."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.sensitivityBasis",
+          "research.sensitivityDb"
+        ]
+      }
+    },
+    {
+      "id": "research/headphone/beyerdynamic-dt-990-pro-250-ohm",
+      "model": "beyerdynamic DT 990 PRO (250 ohm)",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "beyerdynamic-dt-990-pro-250-ohm",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 250,
+            "sensitivityDb": null,
+            "sensitivityBasis": null,
+            "manufacturerSensitivityStatement": "96 dB nominal sound pressure level; reference not stated on product page"
+          },
+          "note": "The published sensitivity reference is unclear; do not estimate listening level from this number. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://europe.beyerdynamic.com/p/dt-990-pro-250-ohms",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "DT 990 PRO 250-ohm open version: impedance and nominal SPL; SPL reference not specified."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.sensitivityBasis",
+          "research.sensitivityDb"
+        ]
+      }
+    },
+    {
       "id": "research/headphone/drop-sennheiser-hd-6xx",
       "model": "Drop Sennheiser HD 6XX",
       "aliases": [],
@@ -19272,6 +19404,68 @@
       }
     },
     {
+      "id": "research/headphone/hifiman-ananda-nano",
+      "model": "HIFIMAN Ananda Nano",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "hifiman-ananda-nano",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 14,
+            "sensitivityDb": null,
+            "sensitivityBasis": null,
+            "manufacturerSensitivityStatement": "94 dB in manufacturer manual; reference unspecified"
+          },
+          "note": "Low impedance alone does not establish the required amplifier output; verify the sensitivity reference before making a listening-level estimate. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hifiman.com/attachments/file/20230620/20230620121347_11950.pdf#page=10",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "ANANDA NANO manual: 14 ohms and 94 dB; sensitivity reference not stated."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.sensitivityBasis",
+          "research.sensitivityDb"
+        ]
+      }
+    },
+    {
       "id": "research/headphone/hifiman-edition-xs",
       "model": "HIFIMAN Edition XS",
       "aliases": [],
@@ -19427,6 +19621,68 @@
       }
     },
     {
+      "id": "research/headphone/hifiman-sundara",
+      "model": "HIFIMAN Sundara",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "hifiman-sundara",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 32,
+            "sensitivityDb": null,
+            "sensitivityBasis": null,
+            "manufacturerSensitivityStatement": "94 dB in manufacturer manual; reference unspecified"
+          },
+          "note": "Check the exact SUNDARA version; do not infer amplifier power needs from a sensitivity figure without a reference. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://hifiman.com/attachments/file/20230113/20230113075353_22068.pdf#page=7",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "SUNDARA open-back manual specifications: 32 ohms and 94 dB; no sensitivity reference."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.sensitivityBasis",
+          "research.sensitivityDb"
+        ]
+      }
+    },
+    {
       "id": "research/headphone/meze-105-aer",
       "model": "Meze 105 AER",
       "aliases": [],
@@ -19551,6 +19807,192 @@
       }
     },
     {
+      "id": "research/headphone/philips-fidelio-x2hr",
+      "model": "Philips Fidelio X2HR",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "philips-fidelio-x2hr",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 30,
+            "sensitivityDb": 100,
+            "sensitivityBasis": "dB_SPL_per_mW",
+            "sensitivityConditions": "1 mW; frequency not stated"
+          },
+          "note": "Check that the open design and headphone connection fit your listening space. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://acc.usa.philips.com/c-p/X2HR_00/fidelio-headphones/overview",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "X2HR/00 open-back design."
+          ],
+          "checkedDate": "2026-12-02"
+        },
+        {
+          "url": "https://www.usa.philips.com/etc/philips/b2c/compareproducts.html/?catalog=CONSUMER&ctn=X2HR/27,X2HR/00,SHP9500/00&locale=en_US",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "X2HR/27 and X2HR/00: 30 ohms and 100 dB at 1 mW."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-490-pro-plus",
+      "model": "Sennheiser HD 490 PRO Plus",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sennheiser-hd-490-pro-plus",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 130,
+            "sensitivityDb": 96,
+            "sensitivityBasis": "dB_SPL_per_mW",
+            "sensitivityConditions": "1 kHz; manufacturer also lists 105 dB SPL at 1 Vrms",
+            "connectionNotes": "3.5 mm and 6.3 mm connectors"
+          },
+          "note": "The voltage and power sensitivity figures use different references; compare like with like. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sennheiser.com/en-us/catalog/products/fone-de-ouvido/hd-490-pro/hd-490-pro-plus-700287",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "HD 490 PRO Plus article 700287: open dynamic, 130 ohms at 1 kHz, both published sensitivity bases and connector sizes."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-550",
+      "model": "Sennheiser HD 550",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sennheiser-hd-550",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 150,
+            "sensitivityDb": 106.7,
+            "sensitivityBasis": "dB_SPL_per_V",
+            "sensitivityConditions": "1 Vrms; frequency not stated"
+          },
+          "note": "Open-back headphones let sound in and out; compare the intended listening environment and amplifier. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273943045533-HD-550-Specifications",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "HD 550 (700455): open dynamic design, 150 ohms, 106.7 dB at 1 Vrms."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/headphone/sennheiser-hd-599",
       "model": "Sennheiser HD 599",
       "aliases": [],
@@ -19616,6 +20058,126 @@
             "manufacturer model reference"
           ],
           "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-650",
+      "model": "Sennheiser HD 650",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sennheiser-hd-650",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 300,
+            "sensitivityDb": 103,
+            "sensitivityBasis": "dB_SPL_per_V",
+            "sensitivityConditions": "1 V; frequency and RMS condition not specified",
+            "connectionNotes": "6.35 mm plug; 3.5 mm adapter"
+          },
+          "note": "Consider the available headphone output and whether open-back listening suits your room. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://support.sennheiser-hearing.com/hc/en-dk/articles/38295144424989-HD-650-Specifications",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "HD 650 (508825): open dynamic, 300 ohms, 103 dB at 1 V; plug and adapter."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-660s2",
+      "model": "Sennheiser HD 660S2",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sennheiser-hd-660s2",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back",
+            "nominalImpedanceOhms": 300,
+            "sensitivityDb": 104,
+            "sensitivityBasis": "dB_SPL_per_V",
+            "sensitivityConditions": "1 kHz, 1 Vrms",
+            "connectionNotes": "Separate 6.35 mm and 4.4 mm cables"
+          },
+          "note": "Use the cable appropriate for the amplifier output; do not assume different headphone output connectors are interchangeable. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://ca.sennheiser-hearing.com/products/hd-660s2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "HD 660S2: 300 ohms, 104 dB SPL at 1 kHz/1 Vrms, open dynamic; supplied cables."
+          ],
+          "checkedDate": "2026-12-02"
         }
       ],
       "pricing": {

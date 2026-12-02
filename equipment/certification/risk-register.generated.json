@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 270,
+    "total": 279,
     "baseline": 197,
     "high": 150,
-    "medium": 63,
+    "medium": 72,
     "lower": 57,
     "grandfathered": 195,
-    "certified": 75,
+    "certified": 84,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2511,6 +2511,34 @@
       "fingerprint": "90d12ed4ffaa9395"
     },
     {
+      "id": "research/headphone/audio-technica-ath-r70x",
+      "model": "Audio-Technica ATH-R70x",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 2,
+      "fingerprint": "67bcc884ba9f58c7"
+    },
+    {
+      "id": "research/headphone/beyerdynamic-dt-990-pro-250-ohm",
+      "model": "beyerdynamic DT 990 PRO (250 ohm)",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "4c5cb0e4b976b300"
+    },
+    {
       "id": "research/headphone/drop-sennheiser-hd-6xx",
       "model": "Drop Sennheiser HD 6XX",
       "categories": [
@@ -2553,6 +2581,20 @@
       "fingerprint": "93a3ccc1abe86129"
     },
     {
+      "id": "research/headphone/hifiman-ananda-nano",
+      "model": "HIFIMAN Ananda Nano",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "ee138105c82947db"
+    },
+    {
       "id": "research/headphone/hifiman-edition-xs",
       "model": "HIFIMAN Edition XS",
       "categories": [
@@ -2579,6 +2621,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 3,
       "fingerprint": "f7e488ef0d11cbe5"
+    },
+    {
+      "id": "research/headphone/hifiman-sundara",
+      "model": "HIFIMAN Sundara",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "3546649a858086fb"
     },
     {
       "id": "research/headphone/meze-105-aer",
@@ -2609,6 +2665,48 @@
       "fingerprint": "a743b58f6622dda2"
     },
     {
+      "id": "research/headphone/philips-fidelio-x2hr",
+      "model": "Philips Fidelio X2HR",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "7ac0299c5e8d3a77"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-490-pro-plus",
+      "model": "Sennheiser HD 490 PRO Plus",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "e7cf1df04594fedf"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-550",
+      "model": "Sennheiser HD 550",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f84d2618336c8730"
+    },
+    {
       "id": "research/headphone/sennheiser-hd-599",
       "model": "Sennheiser HD 599",
       "categories": [
@@ -2621,6 +2719,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "bf228950e165acf9"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-650",
+      "model": "Sennheiser HD 650",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "332554382674d90b"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-660s2",
+      "model": "Sennheiser HD 660S2",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a9743307408a9cb6"
     },
     {
       "id": "research/headphone/shure-srh440a",

@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 270,
-    "datedEvidence": 232,
+    "records": 279,
+    "datedEvidence": 241,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 262,
+    "withPriorReviewNotes": 271,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 416
+    "sourceReferences": 427
   },
   "records": [
     {
@@ -6732,6 +6732,74 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/headphone/audio-technica-ath-r70x",
+      "model": "Audio-Technica ATH-R70x",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://distribution.audio-technica.eu/app/uploads/sites/6/Pro_Studio_Catalog-2018-L00070ENG_V2.0-low.pdf#page=7",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "2018 catalogue: 470 ohms and 99 dB/mW; open-back."
+            ]
+          },
+          {
+            "url": "https://www.audio-technica.co.jp/pdf/support/ATH-R70x_UM.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Current ATH-R70x manual: 470 ohms, 98 dB/mW; original R70x, not R70xa."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/beyerdynamic-dt-990-pro-250-ohm",
+      "model": "beyerdynamic DT 990 PRO (250 ohm)",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://europe.beyerdynamic.com/p/dt-990-pro-250-ohms",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "DT 990 PRO 250-ohm open version: impedance and nominal SPL; SPL reference not specified."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/headphone/drop-sennheiser-hd-6xx",
       "model": "Drop Sennheiser HD 6XX",
       "categories": [
@@ -6830,6 +6898,36 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/headphone/hifiman-ananda-nano",
+      "model": "HIFIMAN Ananda Nano",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://hifiman.com/attachments/file/20230620/20230620121347_11950.pdf#page=10",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "ANANDA NANO manual: 14 ohms and 94 dB; sensitivity reference not stated."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/headphone/hifiman-edition-xs",
       "model": "HIFIMAN Edition XS",
       "categories": [
@@ -6884,6 +6982,36 @@
             "checkedDate": "2026-12-01",
             "describedFields": [
               "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/hifiman-sundara",
+      "model": "HIFIMAN Sundara",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://hifiman.com/attachments/file/20230113/20230113075353_22068.pdf#page=7",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "SUNDARA open-back manual specifications: 32 ohms and 94 dB; no sensitivity reference."
             ]
           }
         ],
@@ -6958,6 +7086,104 @@
       "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
     },
     {
+      "id": "research/headphone/philips-fidelio-x2hr",
+      "model": "Philips Fidelio X2HR",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://acc.usa.philips.com/c-p/X2HR_00/fidelio-headphones/overview",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "X2HR/00 open-back design."
+            ]
+          },
+          {
+            "url": "https://www.usa.philips.com/etc/philips/b2c/compareproducts.html/?catalog=CONSUMER&ctn=X2HR/27,X2HR/00,SHP9500/00&locale=en_US",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "X2HR/27 and X2HR/00: 30 ohms and 100 dB at 1 mW."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-490-pro-plus",
+      "model": "Sennheiser HD 490 PRO Plus",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.sennheiser.com/en-us/catalog/products/fone-de-ouvido/hd-490-pro/hd-490-pro-plus-700287",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "HD 490 PRO Plus article 700287: open dynamic, 130 ohms at 1 kHz, both published sensitivity bases and connector sizes."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-550",
+      "model": "Sennheiser HD 550",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273943045533-HD-550-Specifications",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "HD 550 (700455): open dynamic design, 150 ohms, 106.7 dB at 1 Vrms."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
       "id": "research/headphone/sennheiser-hd-599",
       "model": "Sennheiser HD 599",
       "categories": [
@@ -6974,6 +7200,66 @@
             "checkedDate": "2026-12-01",
             "describedFields": [
               "manufacturer model reference"
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-650",
+      "model": "Sennheiser HD 650",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.sennheiser-hearing.com/hc/en-dk/articles/38295144424989-HD-650-Specifications",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "HD 650 (508825): open dynamic, 300 ohms, 103 dB at 1 V; plug and adapter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "relevant claim has contradiction, inadequate evidence, unresolved safety condition, or changes"
+    },
+    {
+      "id": "research/headphone/sennheiser-hd-660s2",
+      "model": "Sennheiser HD 660S2",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.sennheiser-hearing.com/products/hd-660s2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "HD 660S2: 300 ohms, 104 dB SPL at 1 kHz/1 Vrms, open dynamic; supplied cables."
             ]
           }
         ],

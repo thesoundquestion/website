@@ -2656,6 +2656,322 @@
         "tests/local-equipment-batch3.test.mjs"
       ],
       "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/sennheiser-hd-550": {
+      "fingerprint": "91c883a2",
+      "model": "Sennheiser HD 550",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.sennheiser-hearing.com/hc/en-us/articles/38273943045533-HD-550-Specifications",
+          "claims": "HD 550 (700455): open dynamic design, 150 ohms, 106.7 dB at 1 Vrms."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "Open-back headphones let sound in and out; compare the intended listening environment and amplifier."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Open-back headphones let sound in and out; compare the intended listening environment and amplifier. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/sennheiser-hd-650": {
+      "fingerprint": "ee9b5325",
+      "model": "Sennheiser HD 650",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.sennheiser-hearing.com/hc/en-dk/articles/38295144424989-HD-650-Specifications",
+          "claims": "HD 650 (508825): open dynamic, 300 ohms, 103 dB at 1 V; plug and adapter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "Consider the available headphone output and whether open-back listening suits your room."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Consider the available headphone output and whether open-back listening suits your room. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/sennheiser-hd-660s2": {
+      "fingerprint": "e0d5146c",
+      "model": "Sennheiser HD 660S2",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.sennheiser-hearing.com/products/hd-660s2",
+          "claims": "HD 660S2: 300 ohms, 104 dB SPL at 1 kHz/1 Vrms, open dynamic; supplied cables."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "Use the cable appropriate for the amplifier output; do not assume different headphone output connectors are interchangeable."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Use the cable appropriate for the amplifier output; do not assume different headphone output connectors are interchangeable. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/beyerdynamic-dt-990-pro-250-ohm": {
+      "fingerprint": "f288ebde",
+      "model": "beyerdynamic DT 990 PRO (250 ohm)",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://europe.beyerdynamic.com/p/dt-990-pro-250-ohms",
+          "claims": "DT 990 PRO 250-ohm open version: impedance and nominal SPL; SPL reference not specified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "The published sensitivity reference is unclear; do not estimate listening level from this number."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "The published sensitivity reference is unclear; do not estimate listening level from this number. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/philips-fidelio-x2hr": {
+      "fingerprint": "1b7440b7",
+      "model": "Philips Fidelio X2HR",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.usa.philips.com/etc/philips/b2c/compareproducts.html/?catalog=CONSUMER&ctn=X2HR/27,X2HR/00,SHP9500/00&locale=en_US",
+          "claims": "X2HR/27 and X2HR/00: 30 ohms and 100 dB at 1 mW."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://acc.usa.philips.com/c-p/X2HR_00/fidelio-headphones/overview",
+          "claims": "X2HR/00 open-back design."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "Check that the open design and headphone connection fit your listening space."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Check that the open design and headphone connection fit your listening space. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/audio-technica-ath-r70x": {
+      "fingerprint": "00ea57b7",
+      "model": "Audio-Technica ATH-R70x",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.audio-technica.co.jp/pdf/support/ATH-R70x_UM.pdf#page=2",
+          "claims": "Current ATH-R70x manual: 470 ohms, 98 dB/mW; original R70x, not R70xa."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://distribution.audio-technica.eu/app/uploads/sites/6/Pro_Studio_Catalog-2018-L00070ENG_V2.0-low.pdf#page=7",
+          "claims": "2018 catalogue: 470 ohms and 99 dB/mW; open-back."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "Two manufacturer documents disagree on sensitivity. Confirm the specific unit or its documentation before estimating amplifier requirements."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Two manufacturer documents disagree on sensitivity. Confirm the specific unit or its documentation before estimating amplifier requirements. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/sennheiser-hd-490-pro-plus": {
+      "fingerprint": "ecc2cc89",
+      "model": "Sennheiser HD 490 PRO Plus",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.sennheiser.com/en-us/catalog/products/fone-de-ouvido/hd-490-pro/hd-490-pro-plus-700287",
+          "claims": "HD 490 PRO Plus article 700287: open dynamic, 130 ohms at 1 kHz, both published sensitivity bases and connector sizes."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "The voltage and power sensitivity figures use different references; compare like with like."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "The voltage and power sensitivity figures use different references; compare like with like. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/hifiman-sundara": {
+      "fingerprint": "92076feb",
+      "model": "HIFIMAN Sundara",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://hifiman.com/attachments/file/20230113/20230113075353_22068.pdf#page=7",
+          "claims": "SUNDARA open-back manual specifications: 32 ohms and 94 dB; no sensitivity reference."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "Check the exact SUNDARA version; do not infer amplifier power needs from a sensitivity figure without a reference."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Check the exact SUNDARA version; do not infer amplifier power needs from a sensitivity figure without a reference. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
+    },
+    "research/headphone/hifiman-ananda-nano": {
+      "fingerprint": "79a8f271",
+      "model": "HIFIMAN Ananda Nano",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://hifiman.com/attachments/file/20230620/20230620121347_11950.pdf#page=10",
+          "claims": "ANANDA NANO manual: 14 ohms and 94 dB; sensitivity reference not stated."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual system suitability, regional price and unconfirmed signal/power/load conditions remain unknown.",
+        "Low impedance alone does not establish the required amplifier output; verify the sensitivity reference before making a listening-level estimate."
+      ],
+      "reviewScope": "Source-backed comparison only; no new automatic calculator inputs or curated purchase examples.",
+      "editorialOutputReview": "Low impedance alone does not establish the required amplifier output; verify the sensitivity reference before making a listening-level estimate. Missing information does not establish a need to upgrade.",
+      "testedScenarios": [
+        "tests/local-equipment-batch4.test.mjs"
+      ],
+      "regressionEvidence": "Actual generator, comparison and legacy adapter tests passed locally; prior records and five regional pricing projections unchanged. Full browser CI pending."
     }
   },
   "examples": {}
