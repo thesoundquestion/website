@@ -4,6 +4,7 @@
  * No network calls, price guessing or inferred missing specifications.
  */
 const FIELDS = Object.freeze({
+  subwoofer:[['wooferInches','Woofer diameter','in'],['internalAmplificationWatts','Internal amplifier rating','W'],['internalAmplificationConditions','Amplifier test conditions'],['crossoverRangeHz','Adjustable crossover (Hz)'],['crossoverSlopeDbOct','Crossover slope (dB/oct)'],['phaseRangeDegrees','Phase adjustment (degrees)'],['mainSpeakerHighPass','Verified main-speaker high-pass'],['inputConnections','Inputs'],['outputConnections','Outputs']],
   turntable:[['driveType','Drive'],['operation','Operation'],['speedsRpm','Speeds (RPM)'],['builtInPhonoStage','Built-in phono stage'],['outputModes','Output modes'],['includedCartridge','Factory cartridge'],['cartridgeReplaceable','Replaceable cartridge'],['replacementStylus','Replacement stylus'],['outputConnections','Outputs']],
   phono_preamp:[['cartridgeTypes','Supported cartridge types'],['gainDb','Published gain settings (dB)'],['maximumGainDb','Maximum gain','dB'],['inputResistanceOhms','Input resistance','Ω'],['inputCapacitancePf','Input capacitance (pF)'],['rumbleFilter','Rumble filter'],['inputConnections','Inputs'],['outputConnections','Outputs']],
   cartridge:[['cartridgeType','Cartridge type'],['outputMv','Nominal output','mV'],['outputReference','Output test conditions'],['recommendedLoadOhms','Recommended load','Ω'],['recommendedCapacitancePf','Recommended total capacitance (pF)'],['trackingForceG','Tracking force range (g)'],['recommendedTrackingForceG','Recommended tracking force','g'],['stylusType','Stylus type'],['replacementStylus','Replacement stylus']],
@@ -155,7 +156,7 @@ function renderValue(value,unit) {
 // Recording and headphone-amp details are source-specific. Preserve evidence
 // from the generated catalogue rather than inventing missing measurements.
 const PROFILE_CATEGORIES=new Set(['audio_interface','mixer_recorder','microphone',
-  'headphone_amplifier','computer_sound_card','turntable','phono_preamp','cartridge']);
+  'headphone_amplifier','computer_sound_card','turntable','phono_preamp','cartridge','subwoofer','amp','source','headphone']);
 function connectorLabel(value) {
   return String(value).replace(/_/g,' ')
     .replace(/\b6(?:\s+|\.)35\s*mm\b/gi,'6.35 mm')
@@ -241,9 +242,13 @@ export function buildEquipmentComparison(left,right,{category}={}) {
   };
   const poweredComparison=selected==='speaker'&&
     (left.facts?.powered?.value===true||right.facts?.powered?.value===true);
-  const fields=poweredComparison?
+  const baseFields=poweredComparison?
     [...FIELDS[selected].filter(([key])=>!['speakerNominalImpedanceOhms','speakerSensitivityDb','speakerSensitivityBasis'].includes(key)),
       ...POWERED_SPEAKER_FIELDS]:FIELDS[selected];
+  // Extra evidence fields are only shown when at least one record has them.
+  // Existing classic comparisons retain their original field set.
+  const extras={amp:[['amplifierKind','Amplifier type'],['amplifierChannels','Amplifier channels per unit'],['publishedPowerRatings','Source-specific published output ratings'],['powerSupply','Required supply / configuration'],['manufacturerSpeakerLoadRangeOhms','Published speaker load range (Ω)'],['volumeControl','Volume control'],['inputConnections','Inputs'],['outputConnections','Outputs']],source:[['sourceKind','Source type'],['phonoGainDb','Phono gain (dB)'],['phonoRiaaAccuracy','Phono equalization accuracy'],['subOutVoltageVrms','Subwoofer output voltage','V RMS'],['airplay2','AirPlay 2'],['inputConnections','Inputs'],['outputConnections','Outputs']],speaker:[['speakerMinimumImpedanceOhms','Minimum impedance','Ω'],['manufacturerNominalLoadDescription','Manufacturer load description'],['sensitivityMeasurementCondition','Sensitivity test conditions'],['responseMinus6DbHz','−6 dB frequency range','Hz'],['recommendedAmplifierPowerWatts','Recommended amplifier power range (W)']],headphone:[['manufacturerImpedanceConflictOhms','Conflicting manufacturer impedance values (Ω)'],['manufacturerSensitivityStatement','Published sensitivity without confirmed reference'],['sensitivityConditions','Sensitivity conditions'],['headphoneKind','Headphone type']]}[selected]||[];
+  const fields=[...baseFields,...extras.filter(([key])=>!baseFields.some(([existing])=>existing===key)&&(getFact(left,key,selected).known||getFact(right,key,selected).known))];
   const rows=fields.map(([key,label,unit])=>{
     const a=getFact(left,key,selected),b=getFact(right,key,selected);
     const formatted=x=>({...x,display:x.known?renderValue(x.value,unit):'Not verified'});
@@ -257,7 +262,7 @@ export function buildEquipmentComparison(left,right,{category}={}) {
       getFact(right,'speakerSensitivityDb').basis;
     const speakerBasisMismatch=key==='speakerSensitivityDb' &&
       (!speakerBasisLeft||!speakerBasisRight||speakerBasisLeft!==speakerBasisRight);
-    const conditionalPower=['speakerPowerRatings','ratedOutputMilliwatts','headphoneOutputPowerRating'].includes(key);
+    const conditionalPower=['speakerPowerRatings','publishedPowerRatings','ratedOutputMilliwatts','headphoneOutputPowerRating','recommendedAmplifierPowerWatts'].includes(key);
     const setupOnly=key==='documentedSetupBitDepth';
     const poweredConditional=['internalAmplificationWatts','manufacturerMaximumSplDb','maxContinuousSplDb',
       'speakerFrequencyRangeHz'].includes(key);
@@ -281,6 +286,7 @@ export function buildEquipmentComparison(left,right,{category}={}) {
     rows,
     observations:describeEquipmentDifferences(left,right,selected),
     notes:[
+      ...[left,right].filter(item=>item.id.startsWith('research/')&&item.profiles.some(p=>p.category===selected&&p.specifications)).flatMap(item=>item.profiles.filter(p=>p.category===selected&&p.note).map(p=>item.model+': '+p.note)),
       'Published specifications are not sound-quality scores.',
       'Not verified means the catalogue has no confirmed figure, not that the feature is absent.',
       'Matching connectors or impedance figures do not establish a safe or suitable pairing.'

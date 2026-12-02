@@ -150,7 +150,7 @@ async function init(){
     // Pricing is optional; absence of evidence must never prevent spec comparisons.
     try{prices=await loadRegionalPriceTiers()}catch{prices=null}
     const q=new URLSearchParams(location.search);const requested=q.get('category');
-    if(['turntable','phono_preamp','cartridge'].includes(requested)&&Array.from(category.options).some(o=>o.value===requested)){
+    if(['turntable','phono_preamp','cartridge','subwoofer','amp','source','speaker','headphone'].includes(requested)&&Array.from(category.options).some(o=>o.value===requested)){
       category.value=requested;refreshSelectors(true);for(const [select,key] of [[left,'left'],[right,'right']]){const v=q.get(key);if(Array.from(select.options).some(o=>o.value===v))select.value=v;}render();
     }else refreshSelectors(true);
   }catch{
