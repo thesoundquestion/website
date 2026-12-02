@@ -17,3 +17,28 @@ test('speaker minimum load is not nominal compatibility',()=>{const r=compare('Q
 test('subwoofer electrical power is not output, pass-through is not high-pass',()=>{const r=compare('RSL Speedwoofer 10S MKII','RSL Speedwoofer 10S MKII','subwoofer');assert.equal(row(r,'mainSpeakerHighPass').left.known,false);assert.equal(row(r,'internalAmplificationWatts').directlyComparable,false);});
 
 test('first three scoped approvals retain unknowns and no universal fit claim',()=>{const reviews=read('equipment/certification/reviews.json');for(const id of ["research/turntable/fluance-rt82","research/phono_preamp/fluance-pa10","research/subwoofer/rsl-speedwoofer-10s-mkii"]){assert.equal(ledger.records[id].releaseDecision,'accepted_with_unknowns');assert.equal(ledger.records[id].checks.loadsAndSafety,'unknown');assert.ok(reviews.approved[id].decisionNote.includes('evaluated conditional routes only'));}});
+
+test('3e exact model 1% THD+N power columns are not interchangeable',()=>{
+ for(const [name,channels,expected] of [['3e Audio A5',2,[[150,4],[80,8]]],['3e Audio A7',2,[[250,4],[140,8]]],['3e Audio A7 Mono',1,[[480,2],[260,4],[150,8]]]]){
+ const r=by(name),s=r.profiles.find(p=>p.category==='amp').specifications;
+ assert.equal(s.amplifierChannels,channels);
+ assert.deepEqual(s.publishedPowerRatings.map(p=>[p.wattsPerChannel,p.loadOhms]),expected);
+ assert.ok(s.publishedPowerRatings.every(p=>p.channelsDriven===channels&&p.testConditions.includes('1% THD+N')));
+ assert.deepEqual(s.manufacturerSpeakerLoadRangeOhms,[2,16]);
+ assert.ok(s.physicalOutputTypes.includes('bridged_speaker_terminals'));
+ }
+});
+test('WiiM Amp Pro rating duration and input/output direction remain bounded',()=>{
+ const s=by('WiiM Amp Pro').profiles.find(p=>p.category==='amp').specifications;
+ assert.deepEqual(s.publishedPowerRatings.map(p=>[p.wattsPerChannel,p.loadOhms]),[[60,8],[120,4]]);
+ assert.ok(s.publishedPowerRatings.every(p=>p.channelsDriven===null&&p.testConditions.includes('duration/bandwidth not stated')));
+ assert.ok(s.physicalOutputTypes.includes('usb_audio_out'));
+ assert.ok(!s.physicalInputTypes.includes('usb_audio'));
+});
+test('Vibelink separates all four rated outputs and has no documented sub or phono',()=>{
+ const s=by('WiiM Vibelink Amp').profiles.find(p=>p.category==='amp').specifications;
+ assert.deepEqual(s.publishedPowerRatings.map(p=>[p.wattsPerChannel,p.loadOhms]),[[100,8],[200,4],[60,8],[120,4]]);
+ assert.ok(s.publishedPowerRatings.every(p=>p.channelsDriven===2&&p.testConditions.includes('20 Hz–20 kHz, 1% THD')));
+ assert.deepEqual(s.physicalOutputTypes,['speaker_terminals']);
+ assert.ok(s.physicalInputTypes.every(p=>!p.includes('phono')));
+});

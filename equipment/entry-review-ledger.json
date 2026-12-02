@@ -287,29 +287,28 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "2019 manual confirms VM type and stylus but not exact installed cartridge body name; verify revision and factory cartridge identity before final certification.",
-        "New model-specific route and comparison tests await CI."
+        "2019 manual confirms VM type and stylus but not exact installed cartridge body name; verify revision and factory cartridge identity before final certification."
       ],
       "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058: exact route matrix passed; certification still held for factory cartridge identity."
     },
     "research/turntable/at-lp70x": {
       "fingerprint": "aa9ff559",
       "model": "Audio-Technica AT-LP70X",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://docs.audio-technica.com/all/AT-LP70X-UM-EN.pdf",
-          "claims": "Manual connection and specification sections: 33⅓/45 belt drive, integral nonremovable AT-VM95C, switchable RCA PHONO/LINE, AT-VMN95C replacement; distinct from BT version."
+          "claims": "pp.7–8,13: PHONO/LINE switch, nonremovable AT-VM95C body, RCA outputs and ground; active speakers require LINE."
         },
         {
           "type": "manufacturer",
@@ -326,28 +325,27 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "New model-specific route and comparison tests await CI."
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation."
       ],
       "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058 at 093ab1bafc9671cc7ba9753c7e1fbf4a68984875: all eight new vinyl tests passed (1068–1075), browser smoke passed; 1072/1075 overall with admission, dependent package and unrelated intermittent Lesson Tutor failures."
     },
     "research/turntable/at-lp120xusb": {
       "fingerprint": "df9d7cce",
       "model": "Audio-Technica AT-LP120XUSB",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://docs.audio-technica.com/eu/AT-LP120XUSB_UM_162501380_V1_EN_web_190312.pdf",
-          "claims": "Manual pp. 8,15: fully manual direct drive 33⅓/45/78, AT-VM95E, replaceable headshell/cartridge, adjustable tracking and antiskate, switchable RCA PHONO/LINE and USB audio; 78 RPM needs appropriate stylus."
+          "claims": "p.15 specifies direct drive, manual 33⅓/45/78, factory AT-VM95E, AT-HS6, USB 16-bit 44.1/48 kHz, switchable phono and line; 78 requires suitable stylus."
         },
         {
           "type": "manufacturer",
@@ -364,17 +362,16 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "New model-specific route and comparison tests await CI."
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation."
       ],
       "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058 at 093ab1bafc9671cc7ba9753c7e1fbf4a68984875: all eight new vinyl tests passed (1068–1075), browser smoke passed; 1072/1075 overall with admission, dependent package and unrelated intermittent Lesson Tutor failures."
     },
     "research/turntable/fluance-rt81": {
       "fingerprint": "55dc16ec",
@@ -412,24 +409,29 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "New model-specific route and comparison tests await CI."
+        "Fluance product page includes AT95E in title but also AT-VM95E references; confirm factory revision/sku before asserting a unique cartridge."
       ],
       "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058: exact route matrix passed; certification still held for factory cartridge identity."
     },
     "research/turntable/fluance-rt81-plus": {
       "fingerprint": "a53379eb",
       "model": "Fluance RT81+",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+          "claims": "Comparison table: RT81+ built-in preamp, AT-VM95E with VM95 stylus upgrades; product page confirms model-specific bundle."
+        },
         {
           "type": "manufacturer",
           "url": "https://www.fluance.com/rt81-plus-elite-high-fidelity-vinyl-turntable-glossblack",
@@ -444,11 +446,6 @@
           "type": "manufacturer",
           "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
           "claims": "Exact-model source: switchable stage"
-        },
-        {
-          "type": "manufacturer",
-          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
-          "claims": "Exact-model source: model distinctions"
         }
       ],
       "checks": {
@@ -460,17 +457,16 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "New model-specific route and comparison tests await CI."
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation."
       ],
       "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058 at 093ab1bafc9671cc7ba9753c7e1fbf4a68984875: all eight new vinyl tests passed (1068–1075), browser smoke passed; 1072/1075 overall with admission, dependent package and unrelated intermittent Lesson Tutor failures."
     },
     "research/turntable/fluance-rt82": {
       "fingerprint": "2376038a",
@@ -515,12 +511,12 @@
       "fingerprint": "8129e555",
       "model": "ART DJ PRE II",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.artproaudio.com/phonopreamps/product/230740/djpreii",
-          "claims": "RCA in/out, 47 kΩ parallel with selectable 100/200 pF; ±10 dB gain trim, maximum 45 dB at 1 kHz, 40 mV RMS input at 1 kHz with gain unspecified, 1.4 V RMS max output, switchable low cut."
+          "claims": "Published specifications: 47 kΩ/100 or 200 pF selectable, max gain 45 dB at 1 kHz, input 40 mV RMS at 1 kHz, gain trim ±10 dB, switchable low-cut; gain-dependent overload unknown."
         }
       ],
       "checks": {
@@ -532,17 +528,16 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "New model-specific route and comparison tests await CI."
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation."
       ],
       "reviewScope": "Raw MM phono to stage to line only; actual gain/load/headroom conditional.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058 at 093ab1bafc9671cc7ba9753c7e1fbf4a68984875: all eight new vinyl tests passed (1068–1075), browser smoke passed; 1072/1075 overall with admission, dependent package and unrelated intermittent Lesson Tutor failures."
     },
     "research/phono_preamp/fluance-pa10": {
       "fingerprint": "6cae21b5",
@@ -582,12 +577,12 @@
       "fingerprint": "727c902b",
       "model": "Fosi Audio Box X5",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://fosiaudio.com/products/box-x5-phono-preamp",
-          "claims": "Product details: MM/MC RCA input, RCA output, 38/48/56/66 dB gain, ground terminal and 16 V 1 A supply. Exact resistance/capacitance not stated in reviewed specification table; keep unknown."
+          "claims": "MM/MC phono stage, RCA input/output and four gain settings 38/48/56/66 dB. Input loading remains unknown in record; conditional route only."
         }
       ],
       "checks": {
@@ -599,18 +594,17 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "Exact input resistance and capacitance remain unknown; route must stay conditional.",
-        "New model-specific route and comparison tests await CI."
+        "Exact input resistance and capacitance remain unknown; route must stay conditional."
       ],
       "reviewScope": "Raw MM phono to stage to line only; actual gain/load/headroom conditional.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058 at 093ab1bafc9671cc7ba9753c7e1fbf4a68984875: all eight new vinyl tests passed (1068–1075), browser smoke passed; 1072/1075 overall with admission, dependent package and unrelated intermittent Lesson Tutor failures."
     },
     "research/cartridge/at-vm95c": {
       "fingerprint": "37ce02a8",
@@ -690,12 +684,12 @@
       "fingerprint": "936e826f",
       "model": "Audio-Technica AT95E",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://docs.audio-technica.com/eu/AT95E_Manual_10LAN_112301311_V1_V170720.pdf",
-          "claims": "2017 manual, English specifications: VM cartridge, 3.5 mV at 1 kHz and 5 cm/s, 47 kΩ, 100–200 pF, 1.5–2.5 g (2 g standard), bonded elliptical, ATN95E replacement; connect to MM phono."
+          "claims": "English specifications and installation instructions, p.1: 3.5 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.5–2.5 g (2 g standard), bonded elliptical, ATN95E; MM phono input."
         }
       ],
       "checks": {
@@ -707,17 +701,16 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "New model-specific route and comparison tests await CI."
+        "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation."
       ],
       "reviewScope": "Manufacturer-rated MM cartridge comparison only, no automatic tonearm fit.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058 at 093ab1bafc9671cc7ba9753c7e1fbf4a68984875: all eight new vinyl tests passed (1068–1075), browser smoke passed; 1072/1075 overall with admission, dependent package and unrelated intermittent Lesson Tutor failures."
     },
     "research/cartridge/ortofon-om10": {
       "fingerprint": "3afad014",
@@ -764,13 +757,13 @@
     "research/amp/wiim-amp-pro": {
       "fingerprint": "cbb4093b",
       "model": "WiiM Amp Pro",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://faq.wiimhome.com/en/support/solutions/articles/72000616467-technical-specification-of-the-wiim-amp-and-wiim-amp-pro",
-          "claims": "Exact-model source: amplifierKind, amplifierChannels, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, publishedPowerRatings"
+          "claims": "Listed 60 W/ch 8Ω, 120 W/ch 4Ω; duration/bandwidth not supplied. Do not infer USB audio input from output."
         },
         {
           "type": "manufacturer",
@@ -785,14 +778,19 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
         "Distinct from original WiiM Amp and Amp Ultra. Confirm exact full-band rating and bass-management settings before routing.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
+        "Batch power-rating and signal-role regression submitted; no automatic acoustic headroom or pairing certification."
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact model tests awaiting CI."
     },
     "research/amp/wiim-amp-ultra": {
       "fingerprint": "532856e9",
@@ -830,13 +828,13 @@
     "research/amp/wiim-vibelink-amp": {
       "fingerprint": "ccfbc957",
       "model": "WiiM Vibelink Amp",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.wiimhome.com/pdf/Vibelink%20Amp_User%20Guide%20v2.5.pdf",
-          "claims": "Exact-model source: amplifierKind, amplifierChannels, physicalInputTypes, physicalOutputTypes, hasBuiltInDac, publishedPowerRatings"
+          "claims": "English pp.5–6: optical/coax 100/200 W at 8/4Ω, RCA 60/120 W at 8/4Ω; 20 Hz–20 kHz, 1% THD, two driven. No phono or dedicated sub output."
         },
         {
           "type": "manufacturer",
@@ -851,14 +849,19 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
         "Quick guide v2.5 p.6; analogue input has lower published output than digital. No sub output documented. No single universal output figure.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
+        "Batch power-rating and signal-role regression submitted; no automatic acoustic headroom or pairing certification."
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact model tests awaiting CI."
     },
     "research/amp/fosi-v3-mono": {
       "fingerprint": "8517f612",
@@ -903,11 +906,16 @@
           "type": "manufacturer",
           "url": "https://fosiaudio.com/products/fosi-audio-za3-balanced-dual-mode-class-d-amplifier",
           "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, physicalInputTypes, physicalOutputTypes, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "claims": "Official manual identifies 48 V, 4Ω rated 155 W/ch stereo and 235 W mono; current 300 W/ch advertised maximum must not be used as rated stereo power."
         }
       ],
       "checks": {
         "identity": "verified",
-        "manufacturerSpecs": "verified",
+        "manufacturerSpecs": "unknown",
         "signalRoles": "unknown",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
@@ -918,19 +926,20 @@
       },
       "unknowns": [
         "Stereo and mono configurations are distinct; manufacturer marketing and rated-output descriptions differ. Do not infer continuous power, mono load floor or main-speaker high-pass.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
+        "BLOCKER: separate 48 V/4Ω rated stereo and mono from promotional 300 W maximum; correct source master before approval."
       ]
     },
     "research/amp/3e-audio-a5": {
       "fingerprint": "d45ffd69",
       "model": "3e Audio A5",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
-          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, amplifierChip, physicalInputTypes, physicalOutputTypes, volumeControl, inputImpedanceByConnection, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+          "claims": "Manual p.3 exact A5 (not A5se): 150 W ×2/4Ω and 80 W ×2/8Ω at 1% THD+N; 2–16Ω published range, not continuous rating."
         }
       ],
       "checks": {
@@ -940,25 +949,30 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
         "Manufacturer manual pp.2–3. Published output depends on supply; do not infer sustained simultaneous wattage. Distinct from A5se.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
+        "Batch power-rating and signal-role regression submitted; no automatic acoustic headroom or pairing certification."
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact model tests awaiting CI."
     },
     "research/amp/3e-audio-a7": {
       "fingerprint": "b265544d",
       "model": "3e Audio A7",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
-          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, amplifierChip, physicalInputTypes, physicalOutputTypes, volumeControl, inputImpedanceByConnection, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+          "claims": "Manual p.3 exact A7 (not A7se): 250 W ×2/4Ω and 140 W ×2/8Ω at 1% THD+N; 2–16Ω published range."
         }
       ],
       "checks": {
@@ -968,25 +982,30 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
         "Manufacturer manual pp.2–3. Not A7se or A7 Mono; supply-dependent output. Do not join speaker negatives or assume bridged safety.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
+        "Batch power-rating and signal-role regression submitted; no automatic acoustic headroom or pairing certification."
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact model tests awaiting CI."
     },
     "research/amp/3e-audio-a7-mono": {
       "fingerprint": "534aa793",
       "model": "3e Audio A7 Mono",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-02",
       "releaseDecision": "research_only",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://3e-audio.com/wp-content/uploads/2024/11/A5_A7_A7-Mono-User-Manual_202411.pdf",
-          "claims": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, amplifierChip, physicalInputTypes, physicalOutputTypes, volumeControl, inputImpedanceByConnection, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
+          "claims": "Manual p.3: 480/260/150 W into 2/4/8Ω at 1% THD+N; one channel; not 10% THD+N column."
         }
       ],
       "checks": {
@@ -996,14 +1015,19 @@
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "unknown",
         "regionalPricing": "unknown",
-        "soundClaims": "unknown",
+        "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
         "outputAndRegression": "unknown"
       },
       "unknowns": [
         "Manufacturer manual pp.2–3. One channel; not A7 stereo. 480 W is not a certified sustained figure for every supply.",
-        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking."
-      ]
+        "Complete routing, compatibility, independent tests, regional pricing and full Node/browser admission pending. No automatic recommendation or acoustic ranking.",
+        "Batch power-rating and signal-role regression submitted; no automatic acoustic headroom or pairing certification."
+      ],
+      "testedScenarios": [
+        "tests/community-equipment-expansion.test.mjs"
+      ],
+      "regressionEvidence": "New exact model tests awaiting CI."
     },
     "research/source/wiim-ultra": {
       "fingerprint": "37bafc55",
@@ -1293,8 +1317,13 @@
       "fingerprint": "dac18091",
       "model": "Pro-Ject Debut EVO 2",
       "reviewedOn": "2026-12-02",
-      "releaseDecision": "research_only",
+      "releaseDecision": "accepted_with_unknowns",
       "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.project-audio.com/wp-content/uploads/2024/08/Debut-EVO-2-EN.pdf",
+          "claims": "Product sheet p.1: belt drive, factory Pick it MM EVO, RCA connectors and phono cable; no line output claimed. Regional variants must be confirmed."
+        },
         {
           "type": "manufacturer",
           "url": "https://www.project-audio.com/en/product/debut-evo-2/",
@@ -1310,18 +1339,17 @@
         "regionalPricing": "unknown",
         "soundClaims": "not_applicable",
         "accessoriesAndSubRouting": "unknown",
-        "outputAndRegression": "unknown"
+        "outputAndRegression": "verified"
       },
       "unknowns": [
         "Actual cartridge loading, overload margin, installation/accessories and regional landed cost not established; no automatic purchase or acoustic recommendation.",
-        "Regional cartridge bundle and replacement stylus require confirmation.",
-        "New model-specific route and comparison tests await CI."
+        "Regional cartridge bundle and replacement stylus require confirmation."
       ],
       "reviewScope": "Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection.",
       "testedScenarios": [
         "tests/vinyl-builder.test.mjs"
       ],
-      "regressionEvidence": "New batch tests pending CI."
+      "regressionEvidence": "GitHub Actions 46861820058 at 093ab1bafc9671cc7ba9753c7e1fbf4a68984875: all eight new vinyl tests passed (1068–1075), browser smoke passed; 1072/1075 overall with admission, dependent package and unrelated intermittent Lesson Tutor failures."
     }
   },
   "examples": {}

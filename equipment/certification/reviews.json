@@ -177,6 +177,156 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Approval applies to displayed manufacturer comparison facts and evaluated conditional use only. MM cartridge signal requires compatible MM phono stage. Actual tonearm fit, loading, tracking, overload and regional cost remain unverified; no automatic purchase recommendation, independent measurement or deployment approval."
+    },
+    "research/cartridge/at95e": {
+      "fingerprint": "08904bdd0760f775",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/eu/AT95E_Manual_10LAN_112301311_V1_V170720.pdf",
+          "fields": "English specifications and installation instructions, p.1: 3.5 mV at 1 kHz/5 cm/s, 47 kΩ, 100–200 pF, 1.5–2.5 g (2 g standard), bonded elliptical, ATN95E; MM phono input."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Manufacturer-rated MM cartridge comparison only, no automatic tonearm fit."
+    },
+    "research/phono_preamp/art-dj-pre-ii": {
+      "fingerprint": "e71d803633c9db5e",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.artproaudio.com/phonopreamps/product/230740/djpreii",
+          "fields": "Published specifications: 47 kΩ/100 or 200 pF selectable, max gain 45 dB at 1 kHz, input 40 mV RMS at 1 kHz, gain trim ±10 dB, switchable low-cut; gain-dependent overload unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Raw MM phono to stage to line only; actual gain/load/headroom conditional."
+    },
+    "research/phono_preamp/fosi-box-x5": {
+      "fingerprint": "5a8fc7c2dfbaae79",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/products/box-x5-phono-preamp",
+          "fields": "MM/MC phono stage, RCA input/output and four gain settings 38/48/56/66 dB. Input loading remains unknown in record; conditional route only."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Raw MM phono to stage to line only; actual gain/load/headroom conditional."
+    },
+    "research/turntable/at-lp120xusb": {
+      "fingerprint": "cd6d6cb9d89f56da",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/eu/AT-LP120XUSB_UM_162501380_V1_EN_web_190312.pdf",
+          "fields": "p.15 specifies direct drive, manual 33⅓/45/78, factory AT-VM95E, AT-HS6, USB 16-bit 44.1/48 kHz, switchable phono and line; 78 requires suitable stylus."
+        },
+        {
+          "url": "https://www.audio-technica.com.hk/index.php?cid=30&lang=eng&op=productdetails&pid=1373&sid=52",
+          "fields": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, speedsRpm, replacementStylus, cartridgeReplaceable, cartridgeMount, usbAudio, adjustableTrackingForce, adjustableAntiskate"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection."
+    },
+    "research/turntable/at-lp70x": {
+      "fingerprint": "654dcefa9415f8cd",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audio-technica.com/all/AT-LP70X-UM-EN.pdf",
+          "fields": "pp.7–8,13: PHONO/LINE switch, nonremovable AT-VM95C body, RCA outputs and ground; active speakers require LINE."
+        },
+        {
+          "url": "https://audio-technica.com.hk/index.php?lang=eng&op=productdetails&pid=1484",
+          "fields": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, speedsRpm, replacementStylus, cartridgeReplaceable"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection."
+    },
+    "research/turntable/fluance-rt81-plus": {
+      "fingerprint": "d5b99ab949c0212f",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://support.fluance.com/s/article/what-is-the-difference-between-rt81-rt81-and-rt82",
+          "fields": "Comparison table: RT81+ built-in preamp, AT-VM95E with VM95 stylus upgrades; product page confirms model-specific bundle."
+        },
+        {
+          "url": "https://www.fluance.com/rt81-plus-elite-high-fidelity-vinyl-turntable-glossblack",
+          "fields": "Manufacturer exact RT81+ page and comparison: AT-VM95E, belt drive, switchable phono stage, VM95 stylus range, replaceable cartridge; not RT81 or RT82."
+        },
+        {
+          "url": "https://www.fluance.com/turntable-comparison-chart",
+          "fields": "Exact-model source: driveType, operation, cartridgeType, includedCartridge, builtInPhonoStage, outputModes, physicalOutputTypes, replacementStylus, cartridgeReplaceable"
+        },
+        {
+          "url": "https://support.fluance.com/s/article/Do-the-RT80-and-RT81-include-a-preamp",
+          "fields": "Exact-model source: switchable stage"
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection."
+    },
+    "research/turntable/pro-ject-debut-evo-2": {
+      "fingerprint": "829f4a476ee44889",
+      "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.project-audio.com/wp-content/uploads/2024/08/Debut-EVO-2-EN.pdf",
+          "fields": "Product sheet p.1: belt drive, factory Pick it MM EVO, RCA connectors and phono cable; no line output claimed. Regional variants must be confirmed."
+        },
+        {
+          "url": "https://www.project-audio.com/en/product/debut-evo-2/",
+          "fields": "Manufacturer page: belt drive, Pick it MM EVO factory configuration, RCA phono sockets and phono cable; no line-level output assumed. Cartridge replacement and balanced path require separately compatible cartridge."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Approval for displayed manufacturer facts and evaluated conditional routes only. No universal cartridge match, acoustic headroom, full system cost, automatic purchase recommendation, independent measurement or deployment authorization. Factory MM cartridge and documented output mode only; reject double RIAA, raw phono into line or direct passive speaker connection."
     }
   },
   "approvedRemovals": {}
