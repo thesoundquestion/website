@@ -10,6 +10,13 @@ const legacy=$('gc-legacy');
 const root=$('compare-tool');
 const buttons=[...root.querySelectorAll('[data-kind]')];
 const TYPES=Object.freeze({
+  catalog_amp:{label:'Catalogued amplifiers',note:'Published ratings retain their test conditions, input path, power supply and channels. Unverified continuous power must not become a headroom estimate.'},
+  catalog_speaker:{label:'Catalogued speakers',note:'Compare documented nominal and minimum impedance, sensitivity basis and response. A compatible label alone is not an electrical safety verdict.'},
+  catalog_source:{label:'Catalogued playback sources',note:'Compare exact output roles, voltages and input modes. A line output is not a speaker output.'},
+  turntable:{label:'Turntables',note:'Check the installed cartridge and whether the output is PHONO or LINE before connecting.'},
+  phono_preamp:{label:'Phono preamplifiers',note:'Compare cartridge support, gain and loading. Cable capacitance contributes to the total load.'},
+  cartridge:{label:'Cartridges',note:'Check tonearm fit, tracking and the correct replacement stylus. Specifications are not a sound-quality ranking.'},
+  subwoofer:{label:'Subwoofers',note:'Compare the actual input roles and filtering. RCA pass-through does not prove a high-pass filter; amplifier watts do not establish acoustic output.'},
   powered_studio_monitor:{
     label:'Powered studio monitors',
     note:'Compare two model-specific powered studio monitors. Outputs, inputs and tested loudness are different questions; speaker specifications alone do not establish clean maximum SPL at your listening position.'
@@ -44,6 +51,7 @@ const TYPES=Object.freeze({
   }
 });
 const valid=new Set(Object.keys(TYPES));
+const catalogCategory=type=>type.startsWith('catalog_')?type.slice(8):type.startsWith('powered_')?'speaker':type;
 const status=$('gc-expanded-status');
 const results=$('gc-expanded-results');
 const search=[$('gc-expanded-left-filter'),$('gc-expanded-right-filter')];
@@ -65,8 +73,7 @@ function textElement(tag,value,cls) {
 function recordsForType(){
   return allRecords.filter(record=>active.startsWith('powered_')
       ?record.categories?.includes('speaker')&&record.facts?.speakerKind?.value===active
-      :active==='catalog_headphone'?record.categories?.includes('headphone')
-      :record.categories?.includes(active))
+      :record.categories?.includes(catalogCategory(active)))
     .sort((a,b)=>a.model.localeCompare(b.model));
 }
 function matched(record,filter){
@@ -152,7 +159,7 @@ function render() {
     status.textContent='No matching models. Clear the model filters to continue.';
     results.hidden=true;return;
   }
-  const comparison=buildEquipmentComparison(left,right,{category:active.startsWith('powered_')?'speaker':active==='catalog_headphone'?'headphone':active});
+  const comparison=buildEquipmentComparison(left,right,{category:catalogCategory(active)});
   $('gc-expanded-left-title').textContent=left.model;
   $('gc-expanded-right-title').textContent=right.model;
   details.replaceChildren();

@@ -79,7 +79,7 @@ const kindButtons = allKindButtons.filter(button=>Object.hasOwn(equipment,button
 const legacyPanel=document.querySelector('#gc-legacy');
 const expandedPanel=document.querySelector('#gc-expanded');
 const expandedKinds=new Set(['audio_interface','mixer_recorder','microphone',
-  'headphone_amplifier','computer_sound_card']);
+  'headphone_amplifier','computer_sound_card','powered_studio_monitor','powered_pa_speaker','catalog_headphone','catalog_amp','catalog_speaker','catalog_source','turntable','phono_preamp','cartridge','subwoofer']);
 const initialExpanded=expandedKinds.has(parameters.get('type'));
 const sides = [...compareTool.querySelectorAll('[data-side]')].map(root => ({
   filter: root.querySelector('[data-filter]'),

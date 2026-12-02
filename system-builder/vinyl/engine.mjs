@@ -32,8 +32,15 @@ export function vinylRoute(catalog,{turntableId,cartridge='unknown',mode='unknow
  const unknownLoad=p&&!Number.isFinite(p.inputResistanceOhms);
  return result(unknownLoad?'conditional':'documented_route',unknownLoad?'The signal roles match, but the external stage’s exact cartridge load is unverified.':p?'An external phono stage supplies the required equalization.':'No external phono preamp is needed for this signal path.',chain,notes);
 }
+/** Only carry non-identifying answers; exact deck and input remain user choices. */
+export function vinylGuideHref(answers={}){
+ const params=[];
+ if(['yes','no'].includes(answers.phono))params.push('mode='+ (answers.phono==='yes'?'line':'phono'));
+ if(['powered','passive','receiver','unsure'].includes(answers.speakers))params.push('system='+encodeURIComponent(answers.speakers));
+ return '/system-builder/vinyl/'+(params.length?'?'+params.join('&'):'');
+}
 export function vinylCompareHref(catalog,id,category){
  if(!lookup(catalog,id,category)||!['turntable','phono_preamp','cartridge'].includes(category))return null;
  const other=catalog.records.find(r=>r.id!==id&&r.categories.includes(category));
- return other?'/tools/equipment-comparison-preview/?category='+encodeURIComponent(category)+'&left='+encodeURIComponent(id)+'&right='+encodeURIComponent(other.id):null;
+ return '/system-check/compare/?type='+encodeURIComponent(category)+'&left='+encodeURIComponent(id)+(other?'&right='+encodeURIComponent(other.id):'');
 }

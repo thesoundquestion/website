@@ -27,7 +27,7 @@ import {explainEmptyExampleShortlist} from './empty-shortlist-guidance.mjs';
 import {recommendationHeadroom} from './recommendation-headroom.mjs';
 import {acousticEvidenceForPair} from './acoustic-evidence.mjs';
 import {checkerHandoffLink} from './checker-handoff.mjs';
-import {exactRecommendedCompareHandoff} from './compare-handoff.mjs';
+import {compareCatalogHandoff,exactRecommendedCompareHandoff} from './compare-handoff.mjs';
 import {evaluateSubwooferConnection,subwooferCheckerLink} from '../system-check/subwoofer/engine.mjs';
 import {poweredEvidenceFor} from './powered-output-evidence.mjs';
 import {removeUnsafeRecommendations} from './recommendation-safety-gate.mjs';
@@ -786,7 +786,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   async function attachSharedInventory(){
     try{
-      sharedCatalog=await loadEquipmentCatalog({url:'/equipment/catalog.generated.json?v=psb-alpha-20261120'});
+      sharedCatalog=await loadEquipmentCatalog({url:'/equipment/catalog.generated.json?v=community-integration-20261201'});
       try{priceSnapshot=await loadRegionalPriceTiers()}catch{priceSnapshot=null}
       reorderListeningPriceChoices();
       if(inventory)showCatalogAlert('');
@@ -1853,6 +1853,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }else {
           addText(ownedSection,'p','Saved preset, not an endorsement. ' + (x.record.note || 'No additional note recorded.'),'sb-help');
           link(ownedSection,x.record.url,'Preset specification source');
+          const exact=availableShared(kind).find(record=>record.model===x.name||record.aliases?.includes(x.name));
+          const compareHref=compareCatalogHandoff(exact);
+          if(compareHref)link(ownedSection,compareHref,'Compare '+x.name+' with another model');
           if (x.record.details?.reference && x.record.details.reference !== x.record.url)
             link(ownedSection,x.record.details.reference,'Supplemental specification source');
         }

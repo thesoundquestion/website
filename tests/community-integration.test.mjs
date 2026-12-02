@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {compareCatalogHandoff} from '../system-builder/compare-handoff.mjs';
+import {sharedGearAsLegacyView} from '../system-builder/shared-gear-adapter.mjs';
+import {vinylGuideHref,vinylCompareHref} from '../system-builder/vinyl/engine.mjs';
+const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url),'utf8'));
+const by=model=>catalog.records.find(r=>r.model===model);
+for(const [model,type] of [["WiiM Amp Ultra","catalog_amp"],["Q Acoustics 3020c","catalog_speaker"],["WiiM Ultra","catalog_source"],["FiiO JadeAudio JT7","catalog_headphone"],["RSL Speedwoofer 10S MKII","subwoofer"],["Fluance RT82","turntable"],["Schiit Mani 3","phono_preamp"],["Ortofon OM 10","cartridge"]])test('exact main Compare handoff '+model,()=>{const r=by(model);const u=new URL(compareCatalogHandoff(r),'https://thesoundquestion.com');assert.equal(u.pathname,'/system-check/compare/');assert.equal(u.searchParams.get('type'),type);assert.equal(u.searchParams.get('left'),r.id);});
+test('new exact facts are usable without inventing legacy power or impedance',()=>{const q=sharedGearAsLegacyView(by('Q Acoustics 3020c'),'speaker');assert.equal(q.values.minimum,3.7);assert.equal(q.values.basis,'voltage');const w=sharedGearAsLegacyView(by('Wharfedale Diamond 12.1i'),'speaker');assert.equal(w.values.load,undefined);assert.equal(w.values.minimum,4);const u=sharedGearAsLegacyView(by('WiiM Ultra'),'source');assert.equal(u.values.sourceVoltage,2.1);assert.equal(u.values.sourceConnection,'RCA');assert.equal(sharedGearAsLegacyView(by('WiiM Vibelink Amp'),'amp').ratings.length,0);assert.equal(sharedGearAsLegacyView(by('HIFIMAN HE400se'),'headphone').values.load,undefined);});
+test('vinyl guide and comparison retain known choices',()=>{assert.equal(vinylGuideHref({phono:'yes',speakers:'powered'}),'/system-builder/vinyl/?mode=line&system=powered');const u=new URL(vinylCompareHref(catalog,by('Fluance RT82').id,'turntable'),'https://thesoundquestion.com');assert.equal(u.pathname,'/system-check/compare/');assert.equal(u.searchParams.get('left'),by('Fluance RT82').id);});
