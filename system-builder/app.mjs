@@ -5,6 +5,7 @@ import {catalogueGearMatches,unlistedSpecAssessment} from './unlisted-gear.mjs';
 import {parseSpeakerSpecText} from './spec-paste.mjs?v=passive-inference-20261120';
 import {parseUnlistedSpecText} from './other-gear-spec-paste.mjs?v=sub-20261120';
 import {headphoneDriveRequirement} from './headphone-drive.mjs';
+import {ownedHeadphoneEvidence} from './owned-headphone-evidence.mjs';
 import {headphoneAmplifierPlan,applyHeadphoneAmpChoice} from './headphone-amp-choice.mjs';
 import {compareAlternative,compareElectronic} from './alternative-comparisons.mjs';
 import {soundImpressionFor} from './tonal-impressions.mjs';
@@ -1001,6 +1002,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       shop.append(block);
     }
+    const headphoneEvidence=ownedHeadphoneEvidence(sharedCatalog,{headphone:exactRecord('headphone'),source:exactRecord('source')});
+    if(headphoneEvidence){
+      const h=headphoneEvidence,block=el('section','sb-exact-owned-path sb-owned-headphone-evidence');
+      addText(block,'h3','Your headphone connection and drive requirements');
+      addText(block,'p',h.headphone.model+(h.source?' + '+h.source.model:''));
+      addText(block,'p',h.message);
+      if(h.demand?.status==='estimated_requirement')
+        addText(block,'p','Illustrative 95 dB SPL demand: '+h.demand.voltsRms.toFixed(3)+' V RMS · '+h.demand.milliwatts.toFixed(2)+' mW · '+h.demand.milliampsRms.toFixed(1)+' mA at nominal impedance.');
+      else addText(block,'p','No numerical drive estimate: exact impedance or sensitivity reference is not verified.');
+      if(h.chain){
+        for(const row of h.chain.powerRatingsAtNominalLoad)addText(block,'p','Published output: '+row.milliwattsPerChannel+' mW/channel at '+row.loadOhms+' Ω · '+row.testConditions);
+        for(const check of h.chain.checks)addText(block,'p',check.summary,'sb-help');
+      }
+      addText(block,'p',h.note,'sb-help');
+      for(const record of [h.headphone,h.source].filter(Boolean)){
+        const href=compareCatalogHandoff(record);if(href)link(block,href,'Compare '+record.model+' with another model');
+        const url=record.evidence?.find(e=>/^https:\/\//.test(e.url))?.url;if(url)link(block,url,record.model+' specifications');
+      }
+      shop.append(block);
+    }
     const partyPassiveRoute=(primary==='party'||useCase==='party') &&
       arch==='passive_separates' && powered!=='battery';
     const ownership = anyOwned ? ownershipPlan({own,request,inventory,catalog:sharedCatalog}) : null;
@@ -1399,7 +1420,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if(speaker?.url)link(specs,speaker.url,'Speaker specification source');
         card.append(specs);
       }
-      if(headroomModels.amplifierModel&&headroomModels.speakerModel){
+      const checkerPresets=Boolean(headroomModels.amplifierModel&&headroomModels.speakerModel&&(inventory?.amp||[]).some(r=>r.model===headroomModels.amplifierModel)&&(inventory?.speaker||[]).some(r=>r.model===headroomModels.speakerModel));
+      if(checkerPresets&&item.architecture==='passive_separates'){
         // Only a short, real calculation verdict belongs in the first view.
         // The original System Check calculation remains unmodified below.
         const inline=el('details','sb-inline-system-check');
@@ -1458,13 +1480,17 @@ document.addEventListener('DOMContentLoaded', () => {
           checkParams.set('gap',String(checkProfile.gap));
           checkParams.set('preferRoom',['outdoors','party'].includes(request.useCase)?'0':'1');
         }
-        if(!item.poweredHeadroomModel){
+        if(!item.poweredHeadroomModel&&item.architecture==='passive_separates'&&checkerPresets){
           const checkAction=el('div','sb-checker-action');
           const checkHref=sourceBackedPassiveCheck(item,request,inventory)||
             '/system-check/'+(checkParams.size?'?'+checkParams.toString():'');
           link(checkAction,checkHref,
             checkAmp||checkSpeaker?'Open System Check with this gear':'Open System Check');
           card.append(checkAction);
+        }else if(item.architecture==='passive_separates'&&!checkerPresets){
+          const verifiedLink=sourceBackedPassiveCheck(item,request,inventory);
+          if(verifiedLink&&new URL(verifiedLink,location.href).searchParams.has('builderAmpWatts'))link(card,verifiedLink,'Open System Check with verified input values');
+          else addText(card,'p','No exact saved continuous-power checker result for this pairing. Use the source specifications before calculating headroom.','sb-card-minor');
         }
       }
       const proof=el('details','sb-beginner-proof');

@@ -80,6 +80,20 @@ try{
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/amp/wiim-vibelink-amp',null,{timeout:20000});
   assert.match(await page.locator('#gc-expanded-left-title').innerText(),/WiiM Vibelink Amp/);
   await check('owned amplifier to main Compare');
+  await visit('/system-builder/');
+  await page.waitForFunction(()=>Array.from(document.querySelector('#sb-source').options).some(o=>o.value==='JDS Labs Atom Amp 2'),null,{timeout:20000});
+  await page.locator('#sb-build-intent').selectOption('improve_existing');
+  await page.locator('[name="headphone"]').selectOption('Sennheiser HD 600');
+  await page.locator('[name="source"]').selectOption('JDS Labs Atom Amp 2');
+  await page.locator('#sb-form button[type="submit"]').click();
+  await visible('.sb-owned-headphone-evidence');
+  assert.match(await page.locator('.sb-owned-headphone-evidence').innerText(),/286 mW\/channel at 300 Ω/);
+  assert.equal(await page.locator('#sb-results .sb-checker-action').count(),0);
+  await check('owned headphone output evidence');
+  await page.locator('[name="headphone"]').selectOption('HIFIMAN HE400se');
+  await page.locator('#sb-form button[type="submit"]').click();await visible('.sb-owned-headphone-evidence');
+  assert.match(await page.locator('.sb-owned-headphone-evidence').innerText(),/No numerical drive estimate/);
+  await check('unknown headphone sensitivity stays unknown');
   await context.close();
  }
 }finally{await browser.close();}

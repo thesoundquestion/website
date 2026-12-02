@@ -53,3 +53,14 @@ test('subwoofer output can be upstream of the speaker amplifier; multiple device
  assert.equal(resolveSubOutputDevice({amp:'Unlisted',speaker:'Unknown'}).ambiguous,true);
  assert.equal(resolveSubOutputDevice({amp:'WiiM Vibelink Amp'}).name,'WiiM Vibelink Amp');
 });
+
+import {ownedHeadphoneEvidence} from '../system-builder/owned-headphone-evidence.mjs';
+test('owned headphone electronics selections survive shared adapter and stay load-specific',()=>{
+ const hp=by('Sennheiser HD 600'),amp=by('JDS Labs Atom Amp 2');
+ assert.equal(sharedGearAsLegacyView(amp,'source').catalogueId,amp.id);
+ const r=ownedHeadphoneEvidence(catalog,{headphone:hp,source:amp});assert.equal(r.chain.powerRatingsAtNominalLoad[0].milliwattsPerChannel,286);
+ const hd=ownedHeadphoneEvidence(catalog,{headphone:by('Sennheiser HD 599'),source:amp});assert.equal(hd.chain.powerRatingsAtNominalLoad.length,0);assert.ok(hd.demand.voltsRms>0);
+ const jt=ownedHeadphoneEvidence(catalog,{headphone:by('FiiO JadeAudio JT7'),source:amp});assert.equal(jt.chain.powerRatingsAtNominalLoad.length,0);assert.ok(jt.demand.milliwatts>0);
+ assert.equal(ownedHeadphoneEvidence(catalog,{headphone:by('HIFIMAN HE400se'),source:amp}).demand,null);
+ assert.equal(ownedHeadphoneEvidence(catalog,{headphone:hp,source:by('WiiM Ultra')}).chain.powerRatingsAtNominalLoad.length,0);
+});

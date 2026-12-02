@@ -9,8 +9,9 @@ const basisForSpeaker=b=>b==='1_W_at_1_m'?'power':['2.83_V_at_1_m','2.83 V at 1 
 const basisForHeadphone=b=>b==='dB_SPL_per_mW'?'power':b==='dB_SPL_per_V'?'voltage':null;
 
 export function sharedGearAsLegacyView(entry,kind){
-  if(!entry||!supportedKinds.has(kind)||!Array.isArray(entry.categories)||!entry.categories.includes(kind))
-    return null;
+  if(!entry||!supportedKinds.has(kind)||!Array.isArray(entry.categories))return null;
+  const sourceDevice=kind==='source'&&entry.categories.some(c=>['computer_sound_card','audio_interface','headphone_amplifier'].includes(c));
+  if(!entry.categories.includes(kind)&&!sourceDevice)return null;
   const fact=key=>entry.facts?.[key]?.value;
   const profiles=Array.isArray(entry.profiles)?entry.profiles:[];
   // When a complete exact-model legacy or Builder profile exists, it is the
@@ -63,7 +64,7 @@ export function sharedGearAsLegacyView(entry,kind){
   return {
     model:String(entry.model||''),
     type:kind,values,ratings,
-    note:String(profile?.note||research?.note||'Shared catalogue entry; only source-stated specifications are used.'),
+    note:String(profile?.note||research?.note||(sourceDevice?'Selected source/electronics device. Verify its documented output role; no line or headphone capability is inferred.':'Shared catalogue entry; only source-stated specifications are used.')),
     url:source?.url||null,
     details:profile?.details||null,
     catalogueId:entry.id,
