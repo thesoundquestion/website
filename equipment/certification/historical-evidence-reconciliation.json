@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 292,
-    "datedEvidence": 254,
+    "records": 300,
+    "datedEvidence": 262,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 284,
+    "withPriorReviewNotes": 292,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 444
+    "sourceReferences": 452
   },
   "records": [
     {
@@ -10194,6 +10194,246 @@
         "newFieldAssertions": []
       },
       "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/audio-technica-at-lp60xbt",
+      "model": "Audio-Technica AT-LP60XBT",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.audio-technica.com/en-us/at-lp60xbt",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Automatic belt deck, integral dual moving magnet, ATN3600LC stylus, 33⅓/45 RPM; switchable phono/line RCA cable, Bluetooth; weighted wow/flutter below 0.25% at 3 kHz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/audio-technica-at-lpw40wn",
+      "model": "Audio-Technica AT-LPW40WN",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.audio-technica.com/en-us/at-lpw40wn",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manual belt deck with AT-VM95E dual moving magnet, replaceable VM95 stylus; 33⅓/45 RPM; switchable phono/line RCA output; wow/flutter below 0.15% WRMS at 33 RPM, 3 kHz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/sony-ps-lx310bt",
+      "model": "Sony PS-LX310BT",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.sony.com/electronics/support/audio-components-turntables/ps-lx310bt/specifications",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "US specifications: belt drive, auto start/stop/return, MM cartridge, fixed headshell, 33⅓/45 RPM, RCA cable and selectable phono/line output."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/fluance-rt80",
+      "model": "Fluance RT80",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fluance.com/rt80-high-fidelity-vinyl-turntable-record-player-with-premium-cartridge-diamond-needle",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Belt, 33⅓/45 RPM, auto-stop, factory AT91 MM, RCA phono/line switch with bypass, 47 kΩ/100 pF cartridge loading and grounding terminal."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/fluance-rt83",
+      "model": "Fluance RT83",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fluance.com/rt83t-reference-high-fidelity-vinyl-turntable-black-gloss",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "RT83T factory 2M Red MM, belt drive, 33⅓/45 RPM, auto-stop, RCA phono only, no built-in phono stage, 47 kΩ/150–300 pF cartridge loading."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/rega-planar-1",
+      "model": "Rega Planar 1",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.rega.co.uk/products/planar-1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Current Planar 1 (not Plus): RB110 arm, factory Carbon MM cartridge, belt, preset bias, 24 V synchronous motor; exact output mode not established by this page."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/rega-planar-2",
+      "model": "Rega Planar 2",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.rega.co.uk/products/planar-2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "RB220 arm, belt, factory Carbon or optional Nd3 MM from May 2024, adjustable bias from autumn 2020. Confirm fitted cartridge and output mode."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/technics-sl-1200mk7",
+      "model": "Technics SL-1200MK7",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://us.technics.com/products/direct-drive-turntable-system-sl-1200mk7",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "US model: coreless direct drive manual deck, 33⅓/45 plus switched 78 RPM, phono RCA and ground, 0.025% WRMS wow/flutter, no cartridge in listed accessories; fitted cartridge must be confirmed."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
     }
   ]

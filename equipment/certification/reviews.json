@@ -1947,6 +1947,150 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Reviewed MM cartridge-to-line connection and comparison. No automatic purchase, installed cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/audio-technica-at-lp60xbt": {
+      "fingerprint": "b69a7e2f31e42522",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.com/en-us/at-lp60xbt",
+          "fields": "Automatic belt deck, integral dual moving magnet, ATN3600LC stylus, 33⅓/45 RPM; switchable phono/line RCA cable, Bluetooth; weighted wow/flutter below 0.25% at 3 kHz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/audio-technica-at-lpw40wn": {
+      "fingerprint": "41700647e84b5803",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.audio-technica.com/en-us/at-lpw40wn",
+          "fields": "Manual belt deck with AT-VM95E dual moving magnet, replaceable VM95 stylus; 33⅓/45 RPM; switchable phono/line RCA output; wow/flutter below 0.15% WRMS at 33 RPM, 3 kHz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/sony-ps-lx310bt": {
+      "fingerprint": "7e30d323fcfd9f2f",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.sony.com/electronics/support/audio-components-turntables/ps-lx310bt/specifications",
+          "fields": "US specifications: belt drive, auto start/stop/return, MM cartridge, fixed headshell, 33⅓/45 RPM, RCA cable and selectable phono/line output."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/fluance-rt80": {
+      "fingerprint": "723f758f140841c5",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.fluance.com/rt80-high-fidelity-vinyl-turntable-record-player-with-premium-cartridge-diamond-needle",
+          "fields": "Belt, 33⅓/45 RPM, auto-stop, factory AT91 MM, RCA phono/line switch with bypass, 47 kΩ/100 pF cartridge loading and grounding terminal."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/fluance-rt83": {
+      "fingerprint": "11ec77295d4fd878",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.fluance.com/rt83t-reference-high-fidelity-vinyl-turntable-black-gloss",
+          "fields": "RT83T factory 2M Red MM, belt drive, 33⅓/45 RPM, auto-stop, RCA phono only, no built-in phono stage, 47 kΩ/150–300 pF cartridge loading."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/rega-planar-1": {
+      "fingerprint": "b1e0c4e38ae64bb7",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.rega.co.uk/products/planar-1",
+          "fields": "Current Planar 1 (not Plus): RB110 arm, factory Carbon MM cartridge, belt, preset bias, 24 V synchronous motor; exact output mode not established by this page."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/rega-planar-2": {
+      "fingerprint": "5a15286ad9fa27c0",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.rega.co.uk/products/planar-2",
+          "fields": "RB220 arm, belt, factory Carbon or optional Nd3 MM from May 2024, adjustable bias from autumn 2020. Confirm fitted cartridge and output mode."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/technics-sl-1200mk7": {
+      "fingerprint": "f7496c0b12601b45",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://us.technics.com/products/direct-drive-turntable-system-sl-1200mk7",
+          "fields": "US model: coreless direct drive manual deck, 33⅓/45 plus switched 78 RPM, phono RCA and ground, 0.025% WRMS wow/flutter, no cartridge in listed accessories; fitted cartridge must be confirmed."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
     }
   },
   "approvedRemovals": {}

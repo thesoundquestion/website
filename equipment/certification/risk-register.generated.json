@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 292,
+    "total": 300,
     "baseline": 197,
     "high": 154,
     "medium": 72,
-    "lower": 66,
+    "lower": 74,
     "grandfathered": 195,
-    "certified": 97,
+    "certified": 105,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -4023,6 +4023,48 @@
       "fingerprint": "654dcefa9415f8cd"
     },
     {
+      "id": "research/turntable/audio-technica-at-lp60xbt",
+      "model": "Audio-Technica AT-LP60XBT",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b69a7e2f31e42522"
+    },
+    {
+      "id": "research/turntable/audio-technica-at-lpw40wn",
+      "model": "Audio-Technica AT-LPW40WN",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "41700647e84b5803"
+    },
+    {
+      "id": "research/turntable/fluance-rt80",
+      "model": "Fluance RT80",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "723f758f140841c5"
+    },
+    {
       "id": "research/turntable/fluance-rt81",
       "model": "Fluance RT81",
       "categories": [
@@ -4065,6 +4107,20 @@
       "fingerprint": "2c19e7cb419b97a4"
     },
     {
+      "id": "research/turntable/fluance-rt83",
+      "model": "Fluance RT83",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "11ec77295d4fd878"
+    },
+    {
       "id": "research/turntable/fluance-rt85",
       "model": "Fluance RT85",
       "categories": [
@@ -4093,6 +4149,48 @@
       "fingerprint": "829f4a476ee44889"
     },
     {
+      "id": "research/turntable/rega-planar-1",
+      "model": "Rega Planar 1",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "b1e0c4e38ae64bb7"
+    },
+    {
+      "id": "research/turntable/rega-planar-2",
+      "model": "Rega Planar 2",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "5a15286ad9fa27c0"
+    },
+    {
+      "id": "research/turntable/sony-ps-lx310bt",
+      "model": "Sony PS-LX310BT",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "7e30d323fcfd9f2f"
+    },
+    {
       "id": "research/turntable/sony-ps-x20",
       "model": "Sony PS-X20",
       "categories": [
@@ -4105,6 +4203,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 3,
       "fingerprint": "046b9a2ebef52a04"
+    },
+    {
+      "id": "research/turntable/technics-sl-1200mk7",
+      "model": "Technics SL-1200MK7",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "f7496c0b12601b45"
     }
   ]
 }

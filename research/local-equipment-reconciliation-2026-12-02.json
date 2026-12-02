@@ -4,10 +4,10 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 48,
-    "source_review_pending": 246,
+    "admitted_comparison_only": 51,
+    "source_review_pending": 238,
     "held": 33,
-    "admitted_vinyl_route": 8
+    "admitted_vinyl_route": 13
   },
   "rows": [
     {
@@ -1892,7 +1892,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_vinyl_route",
+      "catalogueId": "research/turntable/audio-technica-at-lp60xbt"
     },
     {
       "model": "Audio-Technica AT-LPW40WN",
@@ -1901,7 +1902,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_vinyl_route",
+      "catalogueId": "research/turntable/audio-technica-at-lpw40wn"
     },
     {
       "model": "Dual 1019",
@@ -1955,7 +1957,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/rega-planar-1"
     },
     {
       "model": "Rega Planar 2",
@@ -1964,7 +1967,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/rega-planar-2"
     },
     {
       "model": "Technics SL-1200MK2",
@@ -1982,7 +1986,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/technics-sl-1200mk7"
     },
     {
       "model": "Technics SL-1500C",
@@ -2081,7 +2086,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_vinyl_route",
+      "catalogueId": "research/turntable/sony-ps-lx310bt"
     },
     {
       "model": "Behringer U-PHORIA UM2",
@@ -3077,7 +3083,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_vinyl_route",
+      "catalogueId": "research/turntable/fluance-rt80"
     },
     {
       "model": "Fluance RT83",
@@ -3086,7 +3093,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_vinyl_route",
+      "catalogueId": "research/turntable/fluance-rt83"
     },
     {
       "model": "Pioneer PL-115D",
