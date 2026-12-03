@@ -4871,6 +4871,96 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Published power does not specify which jack or distortion threshold; withheld from structured ratings. Two optical and two coaxial inputs are alternatives, not four simultaneous streams. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/amp/smsl-ao300": {
+      "fingerprint": "05a24cf8c864dffa",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/AO300Manual.pdf#page=12",
+          "fields": "Original AO300 v1.0 English manual sheets 12 and 14 visually checked. 165 W x2 at 4 ohms, 85 W x2 at 8 ohms; separate 0.003% THD+N without power condition. RCA, HDMI ARC, Bluetooth, USB, optical, coax; sub output, speaker outputs, 4.4 and 6.35 mm headphone jacks."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/aiyima-t9-pro": {
+      "fingerprint": "f8346793c5c6cb08",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.aiyima.com/products/aiyima-t9-pro",
+          "fields": "Manufacturer product table: 100 W x2 at 4 ohms; speaker range 4–8 ohms; separate 0.03% THD at 1 kHz 1 W; RCA/BT/PC USB/optical/coax; 2 V AUX output; DC18–32 V, >=3 A. 24 V and 32 V options."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/dayton-audio-hta100": {
+      "fingerprint": "69f3f60db165fc63",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.daytonaudio.com/images/resources/300-3848--dayton-audio-hta100-user-manual.pdf#page=10",
+          "fields": "Manual revision 2025-03-14 p10 text: 65 W RMS x2/4 ohms, 100 W x2 peak, THD+N <0.5% at maximum rated output (not explicitly linked to RMS), minimum 4 ohms. Rear panel p5 visually checked: phono, AUX, PC-USB, optical, coax, BT, volume-controlled full-range mono sub out; speaker outputs not bridgeable; headphones interrupt sub output."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/dayton-audio-hta100bt": {
+      "fingerprint": "abcf0f61d21cab5f",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.daytonaudio.com/images/resources/300-3842-dayton-audio-hta100bt-user-manual.pdf#page=2",
+          "fields": "Original 2020-05-28 manual p2 visually checked: 50 W RMS per channel at 4 ohms, <0.5% THD at 50 W, RCA mono sub output, AUX1/2, optical, coax, Bluetooth 4.2, USB media playback. Minimum 4 ohms from p1 text."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/douk-audio-x1": {
+      "fingerprint": "b5e5867d054801fb",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://doukaudio.com/en-ca/products/douk-audio-x1-bluetooth-vacuum-tube-amplifier-desktop-amp-for-turntables-160wx2",
+          "fields": "Manufacturer parameters: 160 W x2 maximum at 4 ohms, range 4–8 ohms, supplied 32 V/5 A, working 19–35 V DC; RCA, MM phono, Bluetooth; passive speaker and powered-sub output; separate 0.5% THD; tube model conflicts within page."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}

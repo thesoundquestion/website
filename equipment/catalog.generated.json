@@ -15,9 +15,9 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 452,
+    "totalModels": 457,
     "byCategory": {
-      "amp": 86,
+      "amp": 91,
       "headphone": 45,
       "speaker": 142,
       "source": 39,
@@ -31,7 +31,7 @@
       "subwoofer": 14,
       "turntable": 28
     },
-    "researchProfiles": 306,
+    "researchProfiles": 311,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -14943,6 +14943,120 @@
       }
     },
     {
+      "id": "research/amp/aiyima-t9-pro",
+      "model": "AIYIMA T9 Pro",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "aiyima-t9-pro",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 100,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "Published output claim; supply voltage, duration and simultaneous test unspecified"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "usb_audio",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals"
+            ],
+            "ratingCaveat": "Power depends on supply; 1 W distortion figure not tied to advertised maximum; AUX output mode and filtering not qualified.",
+            "manufacturerSpeakerLoadRangeOhms": [
+              4,
+              8
+            ],
+            "powerSupply": "18–32 V DC, at least 3 A; offered 24 V or 32 V adapters"
+          },
+          "note": "Check which power adapter is installed. AUX output is not a confirmed filtered subwoofer output. Do not change tubes with power on. Published ratings do not establish listening-position loudness or safe pairing."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.aiyima.com/products/aiyima-t9-pro",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer product table: 100 W x2 at 4 ohms; speaker range 4–8 ohms; separate 0.03% THD at 1 kHz 1 W; RCA/BT/PC USB/optical/coax; 2 V AUX output; DC18–32 V, >=3 A. 24 V and 32 V options."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/cambridge-audio-axa25",
       "model": "Cambridge Audio AXA25",
       "aliases": [],
@@ -15126,6 +15240,236 @@
             "85 W/8 ohms; built-in phono, Bluetooth SBC, analog inputs and sub output with 200 Hz second-order filter following volume."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/dayton-audio-hta100",
+      "model": "Dayton Audio HTA100",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "dayton-audio-hta100",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 65,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "2025 manual RMS x2; duration and bandwidth unspecified"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "usb_audio",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "2025 manual rating may differ from older published specifications. Peak separate; main high-pass unknown; phono cartridge type not assumed."
+          },
+          "note": "The sub output is full-range mono, not a confirmed main-speaker high-pass. Do not bridge the speaker outputs. Confirm the installed cartridge and exact unit revision. Published ratings do not establish listening-position loudness or safe pairing. Manufacturer minimum speaker impedance is 4 ohms."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.daytonaudio.com/images/resources/300-3848--dayton-audio-hta100-user-manual.pdf#page=10",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manual revision 2025-03-14 p10 text: 65 W RMS x2/4 ohms, 100 W x2 peak, THD+N <0.5% at maximum rated output (not explicitly linked to RMS), minimum 4 ohms. Rear panel p5 visually checked: phono, AUX, PC-USB, optical, coax, BT, volume-controlled full-range mono sub out; speaker outputs not bridgeable; headphones interrupt sub output."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/dayton-audio-hta100bt",
+      "model": "Dayton Audio HTA100BT",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "dayton-audio-hta100bt",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 50,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "RMS x2; THD 0.5% at 50 W/ch; duration and bandwidth unspecified"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_out"
+            ],
+            "ratingCaveat": "Original HTA100BT differs from HTA100; USB media playback not USB PC audio; main high-pass unknown."
+          },
+          "note": "This is the older HTA100BT, not the current HTA100. USB is for media playback. Do not assume the sub output removes bass from the main speakers. Published ratings do not establish listening-position loudness or safe pairing. Manufacturer minimum speaker impedance is 4 ohms."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.daytonaudio.com/images/resources/300-3842-dayton-audio-hta100bt-user-manual.pdf#page=2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original 2020-05-28 manual p2 visually checked: 50 W RMS per channel at 4 ohms, <0.5% THD at 50 W, RCA mono sub output, AUX1/2, optical, coax, Bluetooth 4.2, USB media playback. Minimum 4 ohms from p1 text."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
@@ -15723,6 +16067,114 @@
             "North American audio section: front 105 W + 105 W, 8 ohms, 20 Hz–20 kHz, 0.08% THD."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/douk-audio-x1",
+      "model": "Douk Audio X1",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mm",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "douk-audio-x1",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 160,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "Advertised maximum; no duration, simultaneous channels or linked distortion condition; supplied 32 V/5 A adapter"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono_mm",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_out"
+            ],
+            "ratingCaveat": "Advertised maximum cannot establish simultaneous continuous clean power with included adapter. Main high-pass and exact tube variant unknown.",
+            "manufacturerSpeakerLoadRangeOhms": [
+              4,
+              8
+            ],
+            "powerSupply": "19–35 V DC; 32 V/5 A supplied"
+          },
+          "note": "Use the phono input for a moving-magnet cartridge signal, not a line-level turntable output. Check the adapter and actual tube marking. Published ratings do not establish listening-position loudness or safe pairing."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://doukaudio.com/en-ca/products/douk-audio-x1-bluetooth-vacuum-tube-amplifier-desktop-amp-for-turntables-160wx2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer parameters: 160 W x2 maximum at 4 ohms, range 4–8 ohms, supplied 32 V/5 A, working 19–35 V DC; RCA, MM phono, Bluetooth; passive speaker and powered-sub output; separate 0.5% THD; tube model conflicts within page."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
@@ -17170,6 +17622,133 @@
             "Manufacturer identifies Class D stereo amplifier with USB audio and Bluetooth 5.0; no numerical output selected."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/smsl-ao300",
+      "model": "SMSL AO300",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "smsl-ao300",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 165,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "Published stereo output; distortion, duration and simultaneous test not specified"
+              },
+              {
+                "wattsPerChannel": 85,
+                "loadOhms": 8,
+                "channelsDriven": null,
+                "testConditions": "Published stereo output; distortion, duration and simultaneous test not specified"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "usb_audio",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "Separate distortion figure does not establish rated-power distortion; main-speaker filtering unknown."
+          },
+          "note": "TV audio return (HDMI ARC) is documented; not a general HDMI input. Do not assume the subwoofer output filters the main speakers. Published ratings do not establish listening-position loudness or safe pairing."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/AO300Manual.pdf#page=12",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original AO300 v1.0 English manual sheets 12 and 14 visually checked. 165 W x2 at 4 ohms, 85 W x2 at 8 ohms; separate 0.003% THD+N without power condition. RCA, HDMI ARC, Bluetooth, USB, optical, coax; sub output, speaker outputs, 4.4 and 6.35 mm headphone jacks."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {

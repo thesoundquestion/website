@@ -8588,6 +8588,166 @@
       "testedScenarios": [
         "tests/reviewed-headphone-amps-batch13.test.mjs"
       ]
+    },
+    "research/amp/smsl-ao300": {
+      "model": "SMSL AO300",
+      "fingerprint": "60427d5e",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.smsl-audio.com/upload/portal/download/AO300Manual.pdf#page=12",
+          "claims": "Original AO300 v1.0 English manual sheets 12 and 14 visually checked. 165 W x2 at 4 ohms, 85 W x2 at 8 ohms; separate 0.003% THD+N without power condition. RCA, HDMI ARC, Bluetooth, USB, optical, coax; sub output, speaker outputs, 4.4 and 6.35 mm headphone jacks."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "TV audio return (HDMI ARC) is documented; not a general HDMI input. Do not assume the subwoofer output filters the main speakers. Published ratings do not establish listening-position loudness or safe pairing. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-amps-batch14.test.mjs"
+      ]
+    },
+    "research/amp/aiyima-t9-pro": {
+      "model": "AIYIMA T9 Pro",
+      "fingerprint": "d95a944e",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.aiyima.com/products/aiyima-t9-pro",
+          "claims": "Manufacturer product table: 100 W x2 at 4 ohms; speaker range 4–8 ohms; separate 0.03% THD at 1 kHz 1 W; RCA/BT/PC USB/optical/coax; 2 V AUX output; DC18–32 V, >=3 A. 24 V and 32 V options."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check which power adapter is installed. AUX output is not a confirmed filtered subwoofer output. Do not change tubes with power on. Published ratings do not establish listening-position loudness or safe pairing. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-amps-batch14.test.mjs"
+      ]
+    },
+    "research/amp/dayton-audio-hta100": {
+      "model": "Dayton Audio HTA100",
+      "fingerprint": "0bf4bceb",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.daytonaudio.com/images/resources/300-3848--dayton-audio-hta100-user-manual.pdf#page=10",
+          "claims": "Manual revision 2025-03-14 p10 text: 65 W RMS x2/4 ohms, 100 W x2 peak, THD+N <0.5% at maximum rated output (not explicitly linked to RMS), minimum 4 ohms. Rear panel p5 visually checked: phono, AUX, PC-USB, optical, coax, BT, volume-controlled full-range mono sub out; speaker outputs not bridgeable; headphones interrupt sub output."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The sub output is full-range mono, not a confirmed main-speaker high-pass. Do not bridge the speaker outputs. Confirm the installed cartridge and exact unit revision. Published ratings do not establish listening-position loudness or safe pairing. Manufacturer minimum speaker impedance is 4 ohms. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-amps-batch14.test.mjs"
+      ]
+    },
+    "research/amp/dayton-audio-hta100bt": {
+      "model": "Dayton Audio HTA100BT",
+      "fingerprint": "48cd4811",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.daytonaudio.com/images/resources/300-3842-dayton-audio-hta100bt-user-manual.pdf#page=2",
+          "claims": "Original 2020-05-28 manual p2 visually checked: 50 W RMS per channel at 4 ohms, <0.5% THD at 50 W, RCA mono sub output, AUX1/2, optical, coax, Bluetooth 4.2, USB media playback. Minimum 4 ohms from p1 text."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is the older HTA100BT, not the current HTA100. USB is for media playback. Do not assume the sub output removes bass from the main speakers. Published ratings do not establish listening-position loudness or safe pairing. Manufacturer minimum speaker impedance is 4 ohms. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-amps-batch14.test.mjs"
+      ]
+    },
+    "research/amp/douk-audio-x1": {
+      "model": "Douk Audio X1",
+      "fingerprint": "a771e5f1",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://doukaudio.com/en-ca/products/douk-audio-x1-bluetooth-vacuum-tube-amplifier-desktop-amp-for-turntables-160wx2",
+          "claims": "Manufacturer parameters: 160 W x2 maximum at 4 ohms, range 4–8 ohms, supplied 32 V/5 A, working 19–35 V DC; RCA, MM phono, Bluetooth; passive speaker and powered-sub output; separate 0.5% THD; tube model conflicts within page."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Use the phono input for a moving-magnet cartridge signal, not a line-level turntable output. Check the adapter and actual tube marking. Published ratings do not establish listening-position loudness or safe pairing. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-amps-batch14.test.mjs"
+      ]
     }
   },
   "examples": {}

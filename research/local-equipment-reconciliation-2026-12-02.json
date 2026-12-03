@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 194,
-    "source_review_pending": 86,
+    "admitted_comparison_only": 199,
+    "source_review_pending": 81,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -400,7 +400,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/smsl-ao300"
     },
     {
       "model": "Infinity Primus 250",
@@ -1271,7 +1272,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/aiyima-t9-pro"
     },
     {
       "model": "Dayton Audio HTA100",
@@ -1280,7 +1282,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/dayton-audio-hta100"
     },
     {
       "model": "Fosi Audio BT20A",
@@ -2538,7 +2541,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/dayton-audio-hta100bt"
     },
     {
       "model": "Douk Audio X1",
@@ -2547,7 +2551,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/douk-audio-x1"
     },
     {
       "model": "Sabaj A4",

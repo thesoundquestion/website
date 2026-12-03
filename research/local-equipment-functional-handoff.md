@@ -105,3 +105,8 @@ Five comparison-only DAC/headphone amplifiers: 446 canonical, 210/302 admitted, 
 ## Headphone amplifier intake 13, December 3
 
 Six comparison-only DAC/headphone amplifiers: 452 canonical, 216/302 admitted, 86 pending, four matches and 33 separate holds. Topping jack-specific power ratings preserve distortion and test conditions; SMSL path/threshold unknown, structured ratings withheld. No automatic pairing, listening level, power, price or shopping approval. Manual browser and functional review open.
+
+
+## Integrated amplifier intake 14, December 3
+
+Five comparison-only integrated amplifiers: 457 canonical, 221/302 admitted, 81 pending, four matches and 33 separate holds. Maximum versus RMS claims and separate distortion conditions retained. HTA100 and HTA100BT distinct. No pairing, headroom, wiring, price or shopping approval. Manual browser and functional review open.

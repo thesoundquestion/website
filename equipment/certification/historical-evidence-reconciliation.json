@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 452,
-    "datedEvidence": 414,
+    "records": 457,
+    "datedEvidence": 419,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 444,
+    "withPriorReviewNotes": 449,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 615
+    "sourceReferences": 620
   },
   "records": [
     {
@@ -15071,6 +15071,156 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Manual v1.1 English table p14 and panel p16 visually inspected: USB, two optical, two coaxial, BT; RCA/XLR line output, 4.4 mm and 6.35 mm headphone jacks. 2.5 W x2/16 Ω and 1.7 W x2/32 Ω lack headphone path and distortion threshold. HP impedance near zero."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/smsl-ao300",
+      "model": "SMSL AO300",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/AO300Manual.pdf#page=12",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original AO300 v1.0 English manual sheets 12 and 14 visually checked. 165 W x2 at 4 ohms, 85 W x2 at 8 ohms; separate 0.003% THD+N without power condition. RCA, HDMI ARC, Bluetooth, USB, optical, coax; sub output, speaker outputs, 4.4 and 6.35 mm headphone jacks."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/aiyima-t9-pro",
+      "model": "AIYIMA T9 Pro",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.aiyima.com/products/aiyima-t9-pro",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer product table: 100 W x2 at 4 ohms; speaker range 4–8 ohms; separate 0.03% THD at 1 kHz 1 W; RCA/BT/PC USB/optical/coax; 2 V AUX output; DC18–32 V, >=3 A. 24 V and 32 V options."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/dayton-audio-hta100",
+      "model": "Dayton Audio HTA100",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.daytonaudio.com/images/resources/300-3848--dayton-audio-hta100-user-manual.pdf#page=10",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manual revision 2025-03-14 p10 text: 65 W RMS x2/4 ohms, 100 W x2 peak, THD+N <0.5% at maximum rated output (not explicitly linked to RMS), minimum 4 ohms. Rear panel p5 visually checked: phono, AUX, PC-USB, optical, coax, BT, volume-controlled full-range mono sub out; speaker outputs not bridgeable; headphones interrupt sub output."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/dayton-audio-hta100bt",
+      "model": "Dayton Audio HTA100BT",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.daytonaudio.com/images/resources/300-3842-dayton-audio-hta100bt-user-manual.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 2020-05-28 manual p2 visually checked: 50 W RMS per channel at 4 ohms, <0.5% THD at 50 W, RCA mono sub output, AUX1/2, optical, coax, Bluetooth 4.2, USB media playback. Minimum 4 ohms from p1 text."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/douk-audio-x1",
+      "model": "Douk Audio X1",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://doukaudio.com/en-ca/products/douk-audio-x1-bluetooth-vacuum-tube-amplifier-desktop-amp-for-turntables-160wx2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer parameters: 160 W x2 maximum at 4 ohms, range 4–8 ohms, supplied 32 V/5 A, working 19–35 V DC; RCA, MM phono, Bluetooth; passive speaker and powered-sub output; separate 0.5% THD; tube model conflicts within page."
             ]
           }
         ],

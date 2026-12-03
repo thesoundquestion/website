@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 452,
+    "total": 457,
     "baseline": 197,
-    "high": 244,
+    "high": 249,
     "medium": 100,
     "lower": 108,
     "grandfathered": 195,
-    "certified": 257,
+    "certified": 262,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1712,6 +1712,20 @@
       "fingerprint": "2ab39cab6b774d18"
     },
     {
+      "id": "research/amp/aiyima-t9-pro",
+      "model": "AIYIMA T9 Pro",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f8346793c5c6cb08"
+    },
+    {
       "id": "research/amp/cambridge-audio-axa25",
       "model": "Cambridge Audio AXA25",
       "categories": [
@@ -1738,6 +1752,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "a4da77b354a30555"
+    },
+    {
+      "id": "research/amp/dayton-audio-hta100",
+      "model": "Dayton Audio HTA100",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "69f3f60db165fc63"
+    },
+    {
+      "id": "research/amp/dayton-audio-hta100bt",
+      "model": "Dayton Audio HTA100BT",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "abcf0f61d21cab5f"
     },
     {
       "id": "research/amp/denon-avr-s720w",
@@ -1850,6 +1892,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "b0dd3f807e541f91"
+    },
+    {
+      "id": "research/amp/douk-audio-x1",
+      "model": "Douk Audio X1",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b5e5867d054801fb"
     },
     {
       "id": "research/amp/fosi-audio-bt20a",
@@ -2088,6 +2144,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "f3f8658e23ed8c84"
+    },
+    {
+      "id": "research/amp/smsl-ao300",
+      "model": "SMSL AO300",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "05a24cf8c864dffa"
     },
     {
       "id": "research/amp/smsl-sa100",

@@ -3416,14 +3416,14 @@
     "status": "research_only",
     "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
     "counts": {
-      "models": 306,
+      "models": 311,
       "ownedComparisonAnchors": 3,
       "newHeadphoneModels": 3,
       "newHeadphoneAmplifierModels": 5,
       "addedSpeakerModels": 13,
       "addedVinylModels": 13,
       "addedCommunityExpansionModels": 18,
-      "addedLocalIntakeModels": 216
+      "addedLocalIntakeModels": 221
     },
     "records": [
       {
@@ -17097,6 +17097,265 @@
           }
         ],
         "editorialNote": "Published power does not specify which jack or distortion threshold; withheld from structured ratings. Two optical and two coaxial inputs are alternatives, not four simultaneous streams. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "smsl-ao300",
+        "model": "SMSL AO300",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo integrated amplifier",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 165,
+            "loadOhms": 4,
+            "channelsDriven": null,
+            "testConditions": "Published stereo output; distortion, duration and simultaneous test not specified"
+          },
+          {
+            "wattsPerChannel": 85,
+            "loadOhms": 8,
+            "channelsDriven": null,
+            "testConditions": "Published stereo output; distortion, duration and simultaneous test not specified"
+          }
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "usb_audio",
+          "optical",
+          "coaxial",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals",
+          "subwoofer_out",
+          "headphone_out"
+        ],
+        "ratingCaveat": "Separate distortion figure does not establish rated-power distortion; main-speaker filtering unknown.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/AO300Manual.pdf#page=12",
+            "fields": [
+              "Original AO300 v1.0 English manual sheets 12 and 14 visually checked. 165 W x2 at 4 ohms, 85 W x2 at 8 ohms; separate 0.003% THD+N without power condition. RCA, HDMI ARC, Bluetooth, USB, optical, coax; sub output, speaker outputs, 4.4 and 6.35 mm headphone jacks."
+            ]
+          }
+        ],
+        "editorialNote": "TV audio return (HDMI ARC) is documented; not a general HDMI input. Do not assume the subwoofer output filters the main speakers. Published ratings do not establish listening-position loudness or safe pairing.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "aiyima-t9-pro",
+        "model": "AIYIMA T9 Pro",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo integrated amplifier",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 100,
+            "loadOhms": 4,
+            "channelsDriven": null,
+            "testConditions": "Published output claim; supply voltage, duration and simultaneous test unspecified"
+          }
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "usb_audio",
+          "optical",
+          "coaxial",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals"
+        ],
+        "ratingCaveat": "Power depends on supply; 1 W distortion figure not tied to advertised maximum; AUX output mode and filtering not qualified.",
+        "manufacturerSpeakerLoadRangeOhms": [
+          4,
+          8
+        ],
+        "powerSupply": "18–32 V DC, at least 3 A; offered 24 V or 32 V adapters",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.aiyima.com/products/aiyima-t9-pro",
+            "fields": [
+              "Manufacturer product table: 100 W x2 at 4 ohms; speaker range 4–8 ohms; separate 0.03% THD at 1 kHz 1 W; RCA/BT/PC USB/optical/coax; 2 V AUX output; DC18–32 V, >=3 A. 24 V and 32 V options."
+            ]
+          }
+        ],
+        "editorialNote": "Check which power adapter is installed. AUX output is not a confirmed filtered subwoofer output. Do not change tubes with power on. Published ratings do not establish listening-position loudness or safe pairing.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "dayton-audio-hta100",
+        "model": "Dayton Audio HTA100",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo integrated amplifier",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 65,
+            "loadOhms": 4,
+            "channelsDriven": null,
+            "testConditions": "2025 manual RMS x2; duration and bandwidth unspecified"
+          }
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "usb_audio",
+          "optical",
+          "coaxial",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals",
+          "subwoofer_out",
+          "headphone_out"
+        ],
+        "ratingCaveat": "2025 manual rating may differ from older published specifications. Peak separate; main high-pass unknown; phono cartridge type not assumed.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.daytonaudio.com/images/resources/300-3848--dayton-audio-hta100-user-manual.pdf#page=10",
+            "fields": [
+              "Manual revision 2025-03-14 p10 text: 65 W RMS x2/4 ohms, 100 W x2 peak, THD+N <0.5% at maximum rated output (not explicitly linked to RMS), minimum 4 ohms. Rear panel p5 visually checked: phono, AUX, PC-USB, optical, coax, BT, volume-controlled full-range mono sub out; speaker outputs not bridgeable; headphones interrupt sub output."
+            ]
+          }
+        ],
+        "editorialNote": "The sub output is full-range mono, not a confirmed main-speaker high-pass. Do not bridge the speaker outputs. Confirm the installed cartridge and exact unit revision. Published ratings do not establish listening-position loudness or safe pairing. Manufacturer minimum speaker impedance is 4 ohms.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "dayton-audio-hta100bt",
+        "model": "Dayton Audio HTA100BT",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo integrated amplifier",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 50,
+            "loadOhms": 4,
+            "channelsDriven": 2,
+            "testConditions": "RMS x2; THD 0.5% at 50 W/ch; duration and bandwidth unspecified"
+          }
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "optical",
+          "coaxial",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals",
+          "subwoofer_out"
+        ],
+        "ratingCaveat": "Original HTA100BT differs from HTA100; USB media playback not USB PC audio; main high-pass unknown.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.daytonaudio.com/images/resources/300-3842-dayton-audio-hta100bt-user-manual.pdf#page=2",
+            "fields": [
+              "Original 2020-05-28 manual p2 visually checked: 50 W RMS per channel at 4 ohms, <0.5% THD at 50 W, RCA mono sub output, AUX1/2, optical, coax, Bluetooth 4.2, USB media playback. Minimum 4 ohms from p1 text."
+            ]
+          }
+        ],
+        "editorialNote": "This is the older HTA100BT, not the current HTA100. USB is for media playback. Do not assume the sub output removes bass from the main speakers. Published ratings do not establish listening-position loudness or safe pairing. Manufacturer minimum speaker impedance is 4 ohms.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "douk-audio-x1",
+        "model": "Douk Audio X1",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo integrated amplifier",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 160,
+            "loadOhms": 4,
+            "channelsDriven": null,
+            "testConditions": "Advertised maximum; no duration, simultaneous channels or linked distortion condition; supplied 32 V/5 A adapter"
+          }
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "phono_mm",
+          "bluetooth_stream"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals",
+          "subwoofer_out"
+        ],
+        "ratingCaveat": "Advertised maximum cannot establish simultaneous continuous clean power with included adapter. Main high-pass and exact tube variant unknown.",
+        "manufacturerSpeakerLoadRangeOhms": [
+          4,
+          8
+        ],
+        "powerSupply": "19–35 V DC; 32 V/5 A supplied",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://doukaudio.com/en-ca/products/douk-audio-x1-bluetooth-vacuum-tube-amplifier-desktop-amp-for-turntables-160wx2",
+            "fields": [
+              "Manufacturer parameters: 160 W x2 maximum at 4 ohms, range 4–8 ohms, supplied 32 V/5 A, working 19–35 V DC; RCA, MM phono, Bluetooth; passive speaker and powered-sub output; separate 0.5% THD; tube model conflicts within page."
+            ]
+          }
+        ],
+        "editorialNote": "Use the phono input for a moving-magnet cartridge signal, not a line-level turntable output. Check the adapter and actual tube marking. Published ratings do not establish listening-position loudness or safe pairing.",
         "price": null,
         "priceCurrency": null,
         "priceCheckedDate": null,
