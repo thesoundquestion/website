@@ -8,6 +8,16 @@ For comparative graphs with multiple visible traces, label each SVG trace with `
 
 When a technical passage relies on a concept covered elsewhere in the Decoder, link the relevant phrase to the most specific verified section. Put the link where readers first need the explanation. Use a small worked example or visual when the distinction is easier to see than to read.
 
+## Editorial evidence and independent judgment
+
+Help listeners form their own opinions. Start with one question, a familiar listening example where useful, and a practical takeaway. Explain what someone can try with what they own. Keep technical details, conditions and sources available. Treat fidelity, audibility, preference, compatibility, safety and value as separate questions.
+
+Give competing explanations weight according to the evidence. Respect different preferences. Distinguish observations, reported impressions, hypotheses, demonstrations and measurements. Say what remains uncertain and what would change a conclusion. A result applies within its test conditions. Correct errors openly.
+
+For detection claims document the source and master, level matching, controlled variables, randomization or blinding, repeated trials and limitations. Label simulations and disclose processing. Where practical let people listen before revealing the change. Record what changed, what stayed fixed, possible confounds, rights and provenance. Explain why a demonstration is unsuitable when omitted. Community discussions can motivate a question. Verify technical claims independently.
+
+At review, record the question, relevance, competing interpretations, evidence, beginner takeaway, optional detail, practical next step and outstanding checks. Preserve qualifications in excerpts, titles, graphics and captions. All existing admission, certification, pricing, safety and release gates apply.
+
 ## Permanent brand principle — the music is the point (owner-confirmed 2026-11-19)
 
 **Listen to what you enjoy, and enjoy what you listen to.** The Sound Question exists to help people get more enjoyment, understanding and confidence from music they actually love. The site is not a test of whether visitors can appreciate expensive equipment, collect impeccable measurements, or enjoy a critic-approved list of audiophile demonstration recordings.
