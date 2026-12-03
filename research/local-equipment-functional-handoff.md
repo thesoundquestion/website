@@ -1,3 +1,11 @@
+# Current recovery instructions for draft PR 51
+
+Read **BUILDER_RECOVERY.json** on main in the private TSQ research repository before doing any work. It records the exact website SHA independently of this branch, the last validated catalogue, the identity ledger, reviewed sources, pending operations and the next action. Compare it with the live PR head and bridge receipts before resuming. If interrupted between a website push and manifest update, reconcile that gap first. Never dispatch a second job on the strength of a missing receipt.
+
+Use [the reconciliation ledger](local-equipment-reconciliation-2026-12-02.json) for current per-model admission status. Save independent source checkpoints every 5–10 reviews or sooner. Reserve jobs in the private manifest before launch and update it on results. Keep partial work isolated. Only validated changes may enter catalogue mirrors. All existing review and release restrictions continue.
+
+The dated and sequential entries below describe earlier checkpoints. Their counts and next actions are historical.
+
 # Local equipment integration on draft PR 51
 
 Resume from the remote draft head. The admission ledger in this directory lists all 339 identities, with 48 of 302 new candidates admitted, 254 pending, four existing matches and 33 holds. Canonical catalogue size is 284. Prior comparison-only decisions remain the default for general-purpose calculations. A limited, exact-model permission for an owned-equipment check is tracked separately from admission and shopping eligibility.
