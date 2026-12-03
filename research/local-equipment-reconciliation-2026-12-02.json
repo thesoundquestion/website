@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 247,
-    "source_review_pending": 33,
+    "admitted_comparison_only": 251,
+    "source_review_pending": 29,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -1369,7 +1369,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/bowers-wilkins-685"
     },
     {
       "model": "Bowers & Wilkins DM602 S1",
@@ -2776,7 +2777,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/cambridge-soundworks-m50"
     },
     {
       "model": "Chane A1.5",
@@ -2973,7 +2975,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/osd-nero-mb5"
     },
     {
       "model": "Polk Signature S20e",
@@ -3197,7 +3200,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/m-audio-av40"
     },
     {
       "model": "PreSonus Eris 3.5",

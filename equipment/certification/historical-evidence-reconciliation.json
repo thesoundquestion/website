@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 505,
-    "datedEvidence": 467,
+    "records": 509,
+    "datedEvidence": 471,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 497,
+    "withPriorReviewNotes": 501,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 675
+    "sourceReferences": 680
   },
   "records": [
     {
@@ -16717,6 +16717,134 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Model support article documents HDMI playback connection to AV receiver. Exact model specifications page unavailable; other connector details withheld."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/osd-nero-mb5",
+      "model": "OSD Nero MB5",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.osdaudio.com/mm5/graphics/pdfs/OSD%20nero%20MB5%20data%20sheet.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer data sheet visually checked: 4 Ω impedance, 90 dB at 1 W/1 m, 75 Hz ±3 dB and 50 Hz ±9 dB low endpoints; upper 30 kHz with tolerance unspecified; 100 W power handling and 110 dB maximum SPL without test conditions; 3500 Hz second-order crossover; 5.25 inch woofer and 1 inch tweeter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/bowers-wilkins-685",
+      "model": "Bowers & Wilkins 685",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_northamerica_shared/default/dw12fc82bc/archive-manuals/eng_fp25959_685_manual.pdf#page=46",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 685 owner manual printed p43 visually reviewed: 8 Ω nominal and 3.7 Ω minimum; 88 dB SPL at 2.83 V/1 m; 49–22000 Hz ±3 dB on reference axis, −6 dB at 42 Hz and 50 kHz; 165 mm woofer, 25 mm tweeter, 4 kHz crossover; 30–100 W into 8 Ω on unclipped programme."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/cambridge-soundworks-m50",
+      "model": "Cambridge SoundWorks M50",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/220411/Cambridge-Soundworks-Newton-M50.html?page=10",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Newton series owner manual page 10 exact M50 section: nominal 8 Ω, cabinet 10 × 6.75 × 7.25 inches, 11 lb each, amplifier above 10 W/ch and little advantage above 100 W/speaker; warns against distortion. Sensitivity, frequency response and minimum impedance absent."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/m-audio-av40",
+      "model": "M-Audio AV40",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/2072383/m-audio-av-40-audio-monitors-user-guide",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer user guide identifies speaker link wire between the powered left and passive right cabinet."
+            ]
+          },
+          {
+            "url": "https://www.m-audio.com/legacy/studiophile-av-40.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Legacy manufacturer page: powered pair, 4 inch woofer, 1 inch tweeter, 85–20000 Hz tolerance unspecified, 2.7 kHz crossover, RCA/TRS/AUX line inputs; 20 W/ch into 4 Ω internal rating; 101.5 dB RMS SPL at 1 m with signal/duration and cabinet count unspecified."
             ]
           }
         ],

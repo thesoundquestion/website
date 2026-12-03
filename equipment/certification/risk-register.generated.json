@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 505,
+    "total": 509,
     "baseline": 197,
-    "high": 276,
+    "high": 280,
     "medium": 100,
     "lower": 129,
     "grandfathered": 195,
-    "certified": 310,
+    "certified": 314,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2692,6 +2692,34 @@
       "fingerprint": "d1807fcf2b9d3c37"
     },
     {
+      "id": "research/speaker/bowers-wilkins-685",
+      "model": "Bowers & Wilkins 685",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "c55cd14f7d5566e0"
+    },
+    {
+      "id": "research/speaker/cambridge-soundworks-m50",
+      "model": "Cambridge SoundWorks M50",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "b84cbd10f16e8cdb"
+    },
+    {
       "id": "research/speaker/dali-spektor-2",
       "model": "DALI Spektor 2",
       "categories": [
@@ -3420,6 +3448,20 @@
       "fingerprint": "197d621310e62564"
     },
     {
+      "id": "research/speaker/m-audio-av40",
+      "model": "M-Audio AV40",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "c436c3992197059f"
+    },
+    {
       "id": "research/speaker/micca-mb42x",
       "model": "Micca MB42X",
       "categories": [
@@ -3502,6 +3544,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "a339014367da2ff4"
+    },
+    {
+      "id": "research/speaker/osd-nero-mb5",
+      "model": "OSD Nero MB5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d1c0cd58df9db1c5"
     },
     {
       "id": "research/speaker/paradigm-premier-800f",

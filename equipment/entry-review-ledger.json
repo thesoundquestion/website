@@ -10319,6 +10319,139 @@
       "testedScenarios": [
         "tests/reviewed-sources-batch20.test.mjs"
       ]
+    },
+    "research/speaker/osd-nero-mb5": {
+      "model": "OSD Nero MB5",
+      "fingerprint": "d0549d13",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.osdaudio.com/mm5/graphics/pdfs/OSD%20nero%20MB5%20data%20sheet.pdf#page=1",
+          "claims": "Manufacturer data sheet visually checked: 4 Ω impedance, 90 dB at 1 W/1 m, 75 Hz ±3 dB and 50 Hz ±9 dB low endpoints; upper 30 kHz with tolerance unspecified; 100 W power handling and 110 dB maximum SPL without test conditions; 3500 Hz second-order crossover; 5.25 inch woofer and 1 inch tweeter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Do not treat 4 ohms as the minimum load, 100 W as continuous handling, or 110 dB as a verified listening-position maximum. Bass endpoints use different tolerances. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-speakers-batch21.test.mjs"
+      ]
+    },
+    "research/speaker/bowers-wilkins-685": {
+      "model": "Bowers & Wilkins 685",
+      "fingerprint": "85146cd6",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_northamerica_shared/default/dw12fc82bc/archive-manuals/eng_fp25959_685_manual.pdf#page=46",
+          "claims": "Original 685 owner manual printed p43 visually reviewed: 8 Ω nominal and 3.7 Ω minimum; 88 dB SPL at 2.83 V/1 m; 49–22000 Hz ±3 dB on reference axis, −6 dB at 42 Hz and 50 kHz; 165 mm woofer, 25 mm tweeter, 4 kHz crossover; 30–100 W into 8 Ω on unclipped programme."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original 685, not 685 S2. Minimum load is substantially below nominal; published amplifier suggestion is not pairing approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-speakers-batch21.test.mjs"
+      ]
+    },
+    "research/speaker/cambridge-soundworks-m50": {
+      "model": "Cambridge SoundWorks M50",
+      "fingerprint": "252bb96b",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/220411/Cambridge-Soundworks-Newton-M50.html?page=10",
+          "claims": "Newton series owner manual page 10 exact M50 section: nominal 8 Ω, cabinet 10 × 6.75 × 7.25 inches, 11 lb each, amplifier above 10 W/ch and little advantage above 100 W/speaker; warns against distortion. Sensitivity, frequency response and minimum impedance absent."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Newton M50 only. Manufacturer guidance is contextual, not proof of safe pairing; sensitivity and response remain unknown. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-speakers-batch21.test.mjs"
+      ]
+    },
+    "research/speaker/m-audio-av40": {
+      "model": "M-Audio AV40",
+      "fingerprint": "38aee016",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.m-audio.com/legacy/studiophile-av-40.html",
+          "claims": "Legacy manufacturer page: powered pair, 4 inch woofer, 1 inch tweeter, 85–20000 Hz tolerance unspecified, 2.7 kHz crossover, RCA/TRS/AUX line inputs; 20 W/ch into 4 Ω internal rating; 101.5 dB RMS SPL at 1 m with signal/duration and cabinet count unspecified."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://manualzz.com/doc/2072383/m-audio-av-40-audio-monitors-user-guide",
+          "claims": "Manufacturer user guide identifies speaker link wire between the powered left and passive right cabinet."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is an internally amplified pair, not two independent active monitors. Use line-level input, not an external speaker amplifier. Internal wattage and incomplete SPL rating are not acoustic headroom inputs. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-speakers-batch21.test.mjs"
+      ]
     }
   },
   "examples": {}

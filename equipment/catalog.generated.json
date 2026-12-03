@@ -15,11 +15,11 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 505,
+    "totalModels": 509,
     "byCategory": {
       "amp": 100,
       "headphone": 45,
-      "speaker": 160,
+      "speaker": 164,
       "source": 56,
       "computer_sound_card": 1,
       "headphone_amplifier": 16,
@@ -31,7 +31,7 @@
       "subwoofer": 18,
       "turntable": 28
     },
-    "researchProfiles": 359,
+    "researchProfiles": 363,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -35811,6 +35811,172 @@
       }
     },
     {
+      "id": "research/speaker/bowers-wilkins-685",
+      "model": "Bowers & Wilkins 685",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "bowers-wilkins-685",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_bookshelf",
+            "speakerMinimumImpedanceOhms": 3.7,
+            "speakerSensitivityDb": 88,
+            "speakerSensitivityBasis": "2_83_V_at_1_m",
+            "responseMinus3DbHz": [
+              49,
+              22000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "manufacturerNominalLoadDescription": "8 Ω nominal, minimum 3.7 Ω.",
+            "powerHandlingStatement": "30–100 W amplifier into 8 Ω on unclipped programme, owner manual.",
+            "wooferInches": 6.5,
+            "tweeterInches": 1,
+            "crossoverHz": 4000
+          },
+          "note": "Original 685, not 685 S2. Minimum load is substantially below nominal; published amplifier suggestion is not pairing approval."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_northamerica_shared/default/dw12fc82bc/archive-manuals/eng_fp25959_685_manual.pdf#page=46",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original 685 owner manual printed p43 visually reviewed: 8 Ω nominal and 3.7 Ω minimum; 88 dB SPL at 2.83 V/1 m; 49–22000 Hz ±3 dB on reference axis, −6 dB at 42 Hz and 50 kHz; 165 mm woofer, 25 mm tweeter, 4 kHz crossover; 30–100 W into 8 Ω on unclipped programme."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/speaker/cambridge-soundworks-m50",
+      "model": "Cambridge SoundWorks M50",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "cambridge-soundworks-m50",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_bookshelf",
+            "speakerMinimumImpedanceOhms": null,
+            "speakerSensitivityDb": null,
+            "speakerSensitivityBasis": null,
+            "manufacturerNominalLoadDescription": "8 Ω nominal; minimum unverified.",
+            "powerHandlingStatement": "Manual suggests amplifier above 10 W/ch, little advantage above 100 W/speaker; no continuous handling rating stated."
+          },
+          "note": "Newton M50 only. Manufacturer guidance is contextual, not proof of safe pairing; sensitivity and response remain unknown."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/220411/Cambridge-Soundworks-Newton-M50.html?page=10",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Newton series owner manual page 10 exact M50 section: nominal 8 Ω, cabinet 10 × 6.75 × 7.25 inches, 11 lb each, amplifier above 10 W/ch and little advantage above 100 W/speaker; warns against distortion. Sensitivity, frequency response and minimum impedance absent."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms",
+          "research.speakerSensitivityBasis",
+          "research.speakerSensitivityDb"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/dali-spektor-2",
       "model": "DALI Spektor 2",
       "aliases": [],
@@ -41315,6 +41481,117 @@
       }
     },
     {
+      "id": "research/speaker/m-audio-av40",
+      "model": "M-Audio AV40",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "balanced_trs_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "3.5mm_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_desktop_monitor_pair",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "m-audio-av40",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_desktop_monitor_pair",
+            "physicalInputTypes": [
+              "rca_line",
+              "balanced_trs_line",
+              "3.5mm_line"
+            ],
+            "speakerFrequencyRangeHz": [
+              85,
+              20000
+            ],
+            "frequencyRangeToleranceDb": null,
+            "wooferInches": 4,
+            "tweeterInches": 1,
+            "crossoverHz": 2700
+          },
+          "note": "This is an internally amplified pair, not two independent active monitors. Use line-level input, not an external speaker amplifier. Internal wattage and incomplete SPL rating are not acoustic headroom inputs."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/2072383/m-audio-av-40-audio-monitors-user-guide",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer user guide identifies speaker link wire between the powered left and passive right cabinet."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://www.m-audio.com/legacy/studiophile-av-40.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Legacy manufacturer page: powered pair, 4 inch woofer, 1 inch tweeter, 85–20000 Hz tolerance unspecified, 2.7 kHz crossover, RCA/TRS/AUX line inputs; 20 W/ch into 4 Ω internal rating; 101.5 dB RMS SPL at 1 m with signal/duration and cabinet count unspecified."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyRangeToleranceDb"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/micca-mb42x",
       "model": "Micca MB42X",
       "aliases": [],
@@ -41779,6 +42056,88 @@
             "Manufacturer model-specific page indexed sensitivity 85 dB 1 W/1 m; impedance and further conditions not selected."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/osd-nero-mb5",
+      "model": "OSD Nero MB5",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "osd-nero-mb5",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_bookshelf",
+            "speakerMinimumImpedanceOhms": null,
+            "speakerSensitivityDb": 90,
+            "speakerSensitivityBasis": "1_W_at_1_m",
+            "manufacturerNominalLoadDescription": "Published impedance 4 Ω; minimum and impedance curve unknown.",
+            "powerHandlingStatement": "100 W published, test basis unspecified.",
+            "wooferInches": 5.25,
+            "tweeterInches": 1,
+            "crossoverHz": 3500
+          },
+          "note": "Do not treat 4 ohms as the minimum load, 100 W as continuous handling, or 110 dB as a verified listening-position maximum. Bass endpoints use different tolerances."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.osdaudio.com/mm5/graphics/pdfs/OSD%20nero%20MB5%20data%20sheet.pdf#page=1",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer data sheet visually checked: 4 Ω impedance, 90 dB at 1 W/1 m, 75 Hz ±3 dB and 50 Hz ±9 dB low endpoints; upper 30 kHz with tolerance unspecified; 100 W power handling and 110 dB maximum SPL without test conditions; 3500 Hz second-order crossover; 5.25 inch woofer and 1 inch tweeter."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
