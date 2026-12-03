@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 320,
+    "total": 326,
     "baseline": 197,
-    "high": 154,
+    "high": 157,
     "medium": 81,
-    "lower": 85,
+    "lower": 88,
     "grandfathered": 195,
-    "certified": 125,
+    "certified": 131,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1712,6 +1712,20 @@
       "fingerprint": "2ab39cab6b774d18"
     },
     {
+      "id": "research/amp/denon-avr-x3800h",
+      "model": "Denon AVR-X3800H",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f890420be47d0dc8"
+    },
+    {
       "id": "research/amp/fosi-v3-mono",
       "model": "Fosi Audio V3 Mono",
       "categories": [
@@ -1738,6 +1752,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "5248174c68cf3265"
+    },
+    {
+      "id": "research/amp/onkyo-tx-rz50",
+      "model": "Onkyo TX-RZ50",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "07a318b3d56aaa80"
     },
     {
       "id": "research/amp/wiim-amp-pro",
@@ -1850,6 +1878,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "9b9d2df06e045204"
+    },
+    {
+      "id": "research/speaker/dali-spektor-2",
+      "model": "DALI Spektor 2",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "9f6912e795f5fcb2"
     },
     {
       "id": "research/speaker/dayton-b652-air",
@@ -4037,6 +4079,20 @@
       "fingerprint": "f2b92cbc0fe00cb1"
     },
     {
+      "id": "research/subwoofer/edifier-t5",
+      "model": "Edifier T5",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "7026166f7e39ff46"
+    },
+    {
       "id": "research/subwoofer/emotiva-airmotiv-xs12",
       "model": "Emotiva Airmotiv XS12",
       "categories": [
@@ -4065,6 +4121,20 @@
       "fingerprint": "628cb960f8fc59c7"
     },
     {
+      "id": "research/subwoofer/rel-t5x",
+      "model": "REL T/5x",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "2248b96d750edb76"
+    },
+    {
       "id": "research/subwoofer/rsl-speedwoofer-10e",
       "model": "RSL Speedwoofer 10E",
       "categories": [
@@ -4091,6 +4161,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "cc0fcc260a54d8fb"
+    },
+    {
+      "id": "research/subwoofer/svs-pb-1000-pro",
+      "model": "SVS PB-1000 Pro",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "16ef3ba67d1791a0"
     },
     {
       "id": "research/subwoofer/svs-sb-1000-pro",

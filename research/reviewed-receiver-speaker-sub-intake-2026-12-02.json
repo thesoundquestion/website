@@ -1,0 +1,195 @@
+[
+  {
+    "category": "amp",
+    "intakeCategory": "av_receiver",
+    "id": "denon-avr-x3800h",
+    "model": "Denon AVR-X3800H",
+    "amplifierKind": "AV receiver",
+    "amplifierChannels": 9,
+    "physicalInputTypes": [
+      "hdmi",
+      "rca_line",
+      "phono_mm",
+      "optical",
+      "coaxial"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "subwoofer_out"
+    ],
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 105,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "20 Hz–20 kHz, 0.08% THD"
+      },
+      {
+        "wattsPerChannel": 135,
+        "loadOhms": 6,
+        "channelsDriven": 2,
+        "testConditions": "1 kHz, 0.7% THD"
+      },
+      {
+        "wattsPerChannel": 215,
+        "loadOhms": 6,
+        "channelsDriven": 1,
+        "testConditions": "1 kHz, 10% THD"
+      }
+    ],
+    "ratingCaveat": "Nine internal amplifier channels; 11.4 processing requires external amplification for more than nine speakers. Two-channel test is not an all-channel output rating.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.denon.com/en-us/product/av-receivers/avr-x3800h/300609.html",
+        "claims": "North American specifications: nine power amplifiers, 11.4 processing, four independent sub outputs, HDMI/analog/MM/optical/coax inputs, 105 W at 8 ohms 20 Hz–20 kHz 0.08% two channels; 135 W/6 ohms/1 kHz/0.7% two channels; 215 W/6 ohms/1 kHz/10% one channel."
+      }
+    ],
+    "note": "Check speaker requirements and the receiver setup before connecting. The two-channel power rating does not promise the same power from every channel at once."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "av_receiver",
+    "id": "onkyo-tx-rz50",
+    "model": "Onkyo TX-RZ50",
+    "amplifierKind": "AV receiver",
+    "manufacturerSpeakerLoadRangeOhms": [
+      4,
+      16
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "phono_mm"
+    ],
+    "physicalOutputTypes": [
+      "subwoofer_out"
+    ],
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 120,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "20 Hz–20 kHz, 0.08% THD, FTC"
+      },
+      {
+        "wattsPerChannel": 250,
+        "loadOhms": 6,
+        "channelsDriven": 1,
+        "testConditions": "1 kHz, 10% THD"
+      }
+    ],
+    "ratingCaveat": "One-channel high-distortion figure is not equivalent to the two-channel FTC rating.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://onkyo.com/intl/receivers-2/tx-rz50-2",
+        "claims": "Specifications: 120 W/8 ohms/20 Hz–20 kHz/0.08% THD/two channels FTC; 250 W/6 ohms/1 kHz/10%/one channel; speaker impedance 4–16 ohms; line and MM input, subwoofer pre-out."
+      }
+    ],
+    "note": "Use the comparable two-channel rating rather than the larger single-channel number. Actual surround output and speaker suitability require a separate check."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "dali-spektor-2",
+    "model": "DALI Spektor 2",
+    "speakerKind": "passive_bookshelf",
+    "powered": false,
+    "speakerNominalImpedanceOhms": 6,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerSensitivityDb": 84.5,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      54,
+      26000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "recommendedAmplifierPowerWatts": [
+      25,
+      100
+    ],
+    "wooferInches": 5.25,
+    "crossoverHz": 2600,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.dali-speakers.com/en/products/discontinued/spektor/spektor-2/",
+        "claims": "Specifications: 54–26000 Hz ±3 dB, 84.5 dB at 2.83 V/1 m, nominal 6 ohms, recommended 25–100 W, 5.25-inch woofer and 2600 Hz crossover."
+      }
+    ],
+    "note": "These speakers need a separate amplifier. The nominal impedance is not the lowest impedance, and the recommended wattage is not a guaranteed listening level."
+  },
+  {
+    "category": "subwoofer",
+    "id": "svs-pb-1000-pro",
+    "model": "SVS PB-1000 Pro",
+    "wooferInches": 12,
+    "internalAmplificationWatts": 325,
+    "internalAmplificationConditions": "RMS continuous; 820+ W peak separate",
+    "responseMinus3DbHz": [
+      17,
+      260
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "frequencyResponseConditions": "Published standard ported response",
+    "physicalInputTypes": [
+      "rca_line",
+      "speaker_level"
+    ],
+    "mainSpeakerHighPass": null,
+    "controls": [
+      "Low-pass filter",
+      "Phase",
+      "Level"
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.svsound.com/products/pb-1000-pro-subwoofer",
+        "claims": "12-inch driver, 325 W RMS continuous and 820+ W peak dynamic, 17–260 Hz ±3 dB, RCA and speaker-level stereo inputs, low-pass, level and phase controls."
+      }
+    ],
+    "note": "The ported PB-1000 Pro is distinct from the sealed SB-1000 Pro. A line input is documented; speaker-level wiring and main-speaker filtering still need checking."
+  },
+  {
+    "category": "subwoofer",
+    "id": "edifier-t5",
+    "model": "Edifier T5",
+    "wooferInches": 8,
+    "internalAmplificationWatts": 70,
+    "internalAmplificationConditions": "RMS; duration and distortion unspecified",
+    "physicalInputTypes": [
+      "rca_line"
+    ],
+    "mainSpeakerHighPass": null,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.edifier.com/ca/p/subwoofers/t5",
+        "claims": "Original T5 specifications: 8-inch driver, 70 W RMS, RCA input, 38–160 Hz frequency response without stated tolerance. T5s is a separate model."
+      }
+    ],
+    "note": "The published 38–160 Hz range has no stated tolerance, so it cannot be compared directly with a ±3 dB range. Check whether the source has a suitable line output."
+  },
+  {
+    "category": "subwoofer",
+    "id": "rel-t5x",
+    "model": "REL T/5x",
+    "wooferInches": 8,
+    "internalAmplificationWatts": 125,
+    "internalAmplificationConditions": "RMS; duration and distortion unspecified",
+    "physicalInputTypes": [
+      "rca_line",
+      "speaker_level"
+    ],
+    "mainSpeakerHighPass": null,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://rel.net/products/t-5x/",
+        "claims": "Closed box, down-firing 8-inch driver, 125 W RMS class AB, 32 Hz at -6 dB, high-level Neutrik Speakon, low-level RCA and LFE RCA, no outputs."
+      }
+    ],
+    "note": "The 32 Hz extension is at -6 dB, not ±3 dB. The high-level input requires amplifier-specific wiring review; do not assume the main speakers are filtered."
+  }
+]

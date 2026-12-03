@@ -4329,6 +4329,198 @@
       "testedScenarios": [
         "tests/reviewed-bulk-intake.test.mjs"
       ]
+    },
+    "research/amp/denon-avr-x3800h": {
+      "model": "Denon AVR-X3800H",
+      "fingerprint": "42a2096c",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.denon.com/en-us/product/av-receivers/avr-x3800h/300609.html",
+          "claims": "North American specifications: nine power amplifiers, 11.4 processing, four independent sub outputs, HDMI/analog/MM/optical/coax inputs, 105 W at 8 ohms 20 Hz–20 kHz 0.08% two channels; 135 W/6 ohms/1 kHz/0.7% two channels; 215 W/6 ohms/1 kHz/10% one channel."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check speaker requirements and the receiver setup before connecting. The two-channel power rating does not promise the same power from every channel at once. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-intake.test.mjs"
+      ]
+    },
+    "research/amp/onkyo-tx-rz50": {
+      "model": "Onkyo TX-RZ50",
+      "fingerprint": "127f490e",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://onkyo.com/intl/receivers-2/tx-rz50-2",
+          "claims": "Specifications: 120 W/8 ohms/20 Hz–20 kHz/0.08% THD/two channels FTC; 250 W/6 ohms/1 kHz/10%/one channel; speaker impedance 4–16 ohms; line and MM input, subwoofer pre-out."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Use the comparable two-channel rating rather than the larger single-channel number. Actual surround output and speaker suitability require a separate check. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-intake.test.mjs"
+      ]
+    },
+    "research/speaker/dali-spektor-2": {
+      "model": "DALI Spektor 2",
+      "fingerprint": "d17f57a8",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.dali-speakers.com/en/products/discontinued/spektor/spektor-2/",
+          "claims": "Specifications: 54–26000 Hz ±3 dB, 84.5 dB at 2.83 V/1 m, nominal 6 ohms, recommended 25–100 W, 5.25-inch woofer and 2600 Hz crossover."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers need a separate amplifier. The nominal impedance is not the lowest impedance, and the recommended wattage is not a guaranteed listening level. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-intake.test.mjs"
+      ]
+    },
+    "research/subwoofer/svs-pb-1000-pro": {
+      "model": "SVS PB-1000 Pro",
+      "fingerprint": "67976456",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.svsound.com/products/pb-1000-pro-subwoofer",
+          "claims": "12-inch driver, 325 W RMS continuous and 820+ W peak dynamic, 17–260 Hz ±3 dB, RCA and speaker-level stereo inputs, low-pass, level and phase controls."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The ported PB-1000 Pro is distinct from the sealed SB-1000 Pro. A line input is documented; speaker-level wiring and main-speaker filtering still need checking. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-intake.test.mjs"
+      ]
+    },
+    "research/subwoofer/edifier-t5": {
+      "model": "Edifier T5",
+      "fingerprint": "8582455a",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.edifier.com/ca/p/subwoofers/t5",
+          "claims": "Original T5 specifications: 8-inch driver, 70 W RMS, RCA input, 38–160 Hz frequency response without stated tolerance. T5s is a separate model."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The published 38–160 Hz range has no stated tolerance, so it cannot be compared directly with a ±3 dB range. Check whether the source has a suitable line output. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-intake.test.mjs"
+      ]
+    },
+    "research/subwoofer/rel-t5x": {
+      "model": "REL T/5x",
+      "fingerprint": "5b124ff0",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://rel.net/products/t-5x/",
+          "claims": "Closed box, down-firing 8-inch driver, 125 W RMS class AB, 32 Hz at -6 dB, high-level Neutrik Speakon, low-level RCA and LFE RCA, no outputs."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The 32 Hz extension is at -6 dB, not ±3 dB. The high-level input requires amplifier-specific wiring review; do not assume the main speakers are filtered. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-intake.test.mjs"
+      ]
     }
   },
   "examples": {}

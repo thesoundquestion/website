@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 62,
-    "source_review_pending": 218,
+    "admitted_comparison_only": 68,
+    "source_review_pending": 212,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -202,7 +202,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/denon-avr-x3800h"
     },
     {
       "model": "Onkyo TX-RZ30",
@@ -480,7 +481,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/edifier-t5"
     },
     {
       "model": "REL T/5x",
@@ -489,7 +491,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/rel-t5x"
     },
     {
       "model": "REL T/7x",
@@ -637,7 +640,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/onkyo-tx-rz50"
     },
     {
       "model": "Onkyo TX-RZ70",
@@ -1338,7 +1342,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/dali-spektor-2"
     },
     {
       "model": "ELAC Carina BS243",
@@ -1865,7 +1870,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/svs-pb-1000-pro"
     },
     {
       "model": "Velodyne Impact 10",

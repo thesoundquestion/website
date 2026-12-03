@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 320,
-    "datedEvidence": 282,
+    "records": 326,
+    "datedEvidence": 288,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 312,
+    "withPriorReviewNotes": 318,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 476
+    "sourceReferences": 482
   },
   "records": [
     {
@@ -11066,6 +11066,186 @@
         "newFieldAssertions": []
       },
       "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/denon-avr-x3800h",
+      "model": "Denon AVR-X3800H",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.denon.com/en-us/product/av-receivers/avr-x3800h/300609.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "North American specifications: nine power amplifiers, 11.4 processing, four independent sub outputs, HDMI/analog/MM/optical/coax inputs, 105 W at 8 ohms 20 Hz–20 kHz 0.08% two channels; 135 W/6 ohms/1 kHz/0.7% two channels; 215 W/6 ohms/1 kHz/10% one channel."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/onkyo-tx-rz50",
+      "model": "Onkyo TX-RZ50",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://onkyo.com/intl/receivers-2/tx-rz50-2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Specifications: 120 W/8 ohms/20 Hz–20 kHz/0.08% THD/two channels FTC; 250 W/6 ohms/1 kHz/10%/one channel; speaker impedance 4–16 ohms; line and MM input, subwoofer pre-out."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/dali-spektor-2",
+      "model": "DALI Spektor 2",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.dali-speakers.com/en/products/discontinued/spektor/spektor-2/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Specifications: 54–26000 Hz ±3 dB, 84.5 dB at 2.83 V/1 m, nominal 6 ohms, recommended 25–100 W, 5.25-inch woofer and 2600 Hz crossover."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/svs-pb-1000-pro",
+      "model": "SVS PB-1000 Pro",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.svsound.com/products/pb-1000-pro-subwoofer",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "12-inch driver, 325 W RMS continuous and 820+ W peak dynamic, 17–260 Hz ±3 dB, RCA and speaker-level stereo inputs, low-pass, level and phase controls."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/edifier-t5",
+      "model": "Edifier T5",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.edifier.com/ca/p/subwoofers/t5",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original T5 specifications: 8-inch driver, 70 W RMS, RCA input, 38–160 Hz frequency response without stated tolerance. T5s is a separate model."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/rel-t5x",
+      "model": "REL T/5x",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://rel.net/products/t-5x/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Closed box, down-firing 8-inch driver, 125 W RMS class AB, 32 Hz at -6 dB, high-level Neutrik Speakon, low-level RCA and LFE RCA, no outputs."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
       "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
     }
   ]

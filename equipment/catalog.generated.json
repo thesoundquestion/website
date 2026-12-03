@@ -15,11 +15,11 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 320,
+    "totalModels": 326,
     "byCategory": {
-      "amp": 56,
+      "amp": 58,
       "headphone": 34,
-      "speaker": 93,
+      "speaker": 94,
       "source": 28,
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
@@ -28,10 +28,10 @@
       "microphone": 17,
       "mixer_recorder": 8,
       "phono_preamp": 14,
-      "subwoofer": 5,
+      "subwoofer": 8,
       "turntable": 28
     },
-    "researchProfiles": 174,
+    "researchProfiles": 180,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -14943,6 +14943,133 @@
       }
     },
     {
+      "id": "research/amp/denon-avr-x3800h",
+      "model": "Denon AVR-X3800H",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "hdmi",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mm",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-avr-x3800h",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "amplifierChannels": 9,
+            "physicalInputTypes": [
+              "hdmi",
+              "rca_line",
+              "phono_mm",
+              "optical",
+              "coaxial"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_out"
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 105,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              },
+              {
+                "wattsPerChannel": 135,
+                "loadOhms": 6,
+                "channelsDriven": 2,
+                "testConditions": "1 kHz, 0.7% THD"
+              },
+              {
+                "wattsPerChannel": 215,
+                "loadOhms": 6,
+                "channelsDriven": 1,
+                "testConditions": "1 kHz, 10% THD"
+              }
+            ],
+            "ratingCaveat": "Nine internal amplifier channels; 11.4 processing requires external amplification for more than nine speakers. Two-channel test is not an all-channel output rating."
+          },
+          "note": "Check speaker requirements and the receiver setup before connecting. The two-channel power rating does not promise the same power from every channel at once."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-us/product/av-receivers/avr-x3800h/300609.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "North American specifications: nine power amplifiers, 11.4 processing, four independent sub outputs, HDMI/analog/MM/optical/coax inputs, 105 W at 8 ohms 20 Hz–20 kHz 0.08% two channels; 135 W/6 ohms/1 kHz/0.7% two channels; 215 W/6 ohms/1 kHz/10% one channel."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/fosi-v3-mono",
       "model": "Fosi Audio V3 Mono",
       "aliases": [],
@@ -15161,6 +15288,106 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/onkyo-tx-rz50",
+      "model": "Onkyo TX-RZ50",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mm",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "onkyo-tx-rz50",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "manufacturerSpeakerLoadRangeOhms": [
+              4,
+              16
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono_mm"
+            ],
+            "physicalOutputTypes": [
+              "subwoofer_out"
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 120,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD, FTC"
+              },
+              {
+                "wattsPerChannel": 250,
+                "loadOhms": 6,
+                "channelsDriven": 1,
+                "testConditions": "1 kHz, 10% THD"
+              }
+            ],
+            "ratingCaveat": "One-channel high-distortion figure is not equivalent to the two-channel FTC rating."
+          },
+          "note": "Use the comparable two-channel rating rather than the larger single-channel number. Actual surround output and speaker suitability require a separate check."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://onkyo.com/intl/receivers-2/tx-rz50-2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Specifications: 120 W/8 ohms/20 Hz–20 kHz/0.08% THD/two channels FTC; 250 W/6 ohms/1 kHz/10%/one channel; speaker impedance 4–16 ohms; line and MM input, subwoofer pre-out."
           ],
           "checkedDate": "2026-12-02"
         }
@@ -26368,6 +26595,95 @@
       }
     },
     {
+      "id": "research/speaker/dali-spektor-2",
+      "model": "DALI Spektor 2",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "dali-spektor-2",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "speakerKind": "passive_bookshelf",
+            "powered": false,
+            "speakerNominalImpedanceOhms": 6,
+            "speakerMinimumImpedanceOhms": null,
+            "speakerSensitivityDb": 84.5,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "responseMinus3DbHz": [
+              54,
+              26000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "recommendedAmplifierPowerWatts": [
+              25,
+              100
+            ],
+            "wooferInches": 5.25,
+            "crossoverHz": 2600
+          },
+          "note": "These speakers need a separate amplifier. The nominal impedance is not the lowest impedance, and the recommended wattage is not a guaranteed listening level."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.dali-speakers.com/en/products/discontinued/spektor/spektor-2/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Specifications: 54–26000 Hz ±3 dB, 84.5 dB at 2.83 V/1 m, nominal 6 ohms, recommended 25–100 W, 5.25-inch woofer and 2600 Hz crossover."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/dayton-b652-air",
       "model": "Dayton Audio B652-AIR",
       "aliases": [],
@@ -29301,6 +29617,77 @@
       }
     },
     {
+      "id": "research/subwoofer/edifier-t5",
+      "model": "Edifier T5",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "edifier-t5",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "wooferInches": 8,
+            "internalAmplificationWatts": 70,
+            "internalAmplificationConditions": "RMS; duration and distortion unspecified",
+            "physicalInputTypes": [
+              "rca_line"
+            ],
+            "mainSpeakerHighPass": null
+          },
+          "note": "The published 38–160 Hz range has no stated tolerance, so it cannot be compared directly with a ±3 dB range. Check whether the source has a suitable line output."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/ca/p/subwoofers/t5",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original T5 specifications: 8-inch driver, 70 W RMS, RCA input, 38–160 Hz frequency response without stated tolerance. T5s is a separate model."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
       "id": "research/subwoofer/emotiva-airmotiv-xs12",
       "model": "Emotiva Airmotiv XS12",
       "aliases": [],
@@ -29462,6 +29849,83 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Manufacturer Canadian specification: 10-inch driver, 50 W amplifier, 100 W dynamic, 40–160 Hz -3 dB endpoints, stereo RCA and speaker-level inputs/outputs."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
+      "id": "research/subwoofer/rel-t5x",
+      "model": "REL T/5x",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "rel-t5x",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "wooferInches": 8,
+            "internalAmplificationWatts": 125,
+            "internalAmplificationConditions": "RMS; duration and distortion unspecified",
+            "physicalInputTypes": [
+              "rca_line",
+              "speaker_level"
+            ],
+            "mainSpeakerHighPass": null
+          },
+          "note": "The 32 Hz extension is at -6 dB, not ±3 dB. The high-level input requires amplifier-specific wiring review; do not assume the main speakers are filtered."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://rel.net/products/t-5x/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Closed box, down-firing 8-inch driver, 125 W RMS class AB, 32 Hz at -6 dB, high-level Neutrik Speakon, low-level RCA and LFE RCA, no outputs."
           ],
           "checkedDate": "2026-12-02"
         }
@@ -29658,6 +30122,94 @@
             "manufacturer model reference"
           ],
           "checkedDate": "2026-12-01"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
+      "id": "research/subwoofer/svs-pb-1000-pro",
+      "model": "SVS PB-1000 Pro",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "svs-pb-1000-pro",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "wooferInches": 12,
+            "internalAmplificationWatts": 325,
+            "internalAmplificationConditions": "RMS continuous; 820+ W peak separate",
+            "responseMinus3DbHz": [
+              17,
+              260
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "frequencyResponseConditions": "Published standard ported response",
+            "physicalInputTypes": [
+              "rca_line",
+              "speaker_level"
+            ],
+            "mainSpeakerHighPass": null,
+            "controls": [
+              "Low-pass filter",
+              "Phase",
+              "Level"
+            ]
+          },
+          "note": "The ported PB-1000 Pro is distinct from the sealed SB-1000 Pro. A line input is documented; speaker-level wiring and main-speaker filtering still need checking."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.svsound.com/products/pb-1000-pro-subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "12-inch driver, 325 W RMS continuous and 820+ W peak dynamic, 17–260 Hz ±3 dB, RCA and speaker-level stereo inputs, low-pass, level and phase controls."
+          ],
+          "checkedDate": "2026-12-02"
         }
       ],
       "pricing": {

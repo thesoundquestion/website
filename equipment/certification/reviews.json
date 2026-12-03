@@ -2467,6 +2467,114 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/amp/denon-avr-x3800h": {
+      "fingerprint": "f890420be47d0dc8",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-us/product/av-receivers/avr-x3800h/300609.html",
+          "fields": "North American specifications: nine power amplifiers, 11.4 processing, four independent sub outputs, HDMI/analog/MM/optical/coax inputs, 105 W at 8 ohms 20 Hz–20 kHz 0.08% two channels; 135 W/6 ohms/1 kHz/0.7% two channels; 215 W/6 ohms/1 kHz/10% one channel."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/onkyo-tx-rz50": {
+      "fingerprint": "07a318b3d56aaa80",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://onkyo.com/intl/receivers-2/tx-rz50-2",
+          "fields": "Specifications: 120 W/8 ohms/20 Hz–20 kHz/0.08% THD/two channels FTC; 250 W/6 ohms/1 kHz/10%/one channel; speaker impedance 4–16 ohms; line and MM input, subwoofer pre-out."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/dali-spektor-2": {
+      "fingerprint": "9f6912e795f5fcb2",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.dali-speakers.com/en/products/discontinued/spektor/spektor-2/",
+          "fields": "Specifications: 54–26000 Hz ±3 dB, 84.5 dB at 2.83 V/1 m, nominal 6 ohms, recommended 25–100 W, 5.25-inch woofer and 2600 Hz crossover."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/svs-pb-1000-pro": {
+      "fingerprint": "16ef3ba67d1791a0",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.svsound.com/products/pb-1000-pro-subwoofer",
+          "fields": "12-inch driver, 325 W RMS continuous and 820+ W peak dynamic, 17–260 Hz ±3 dB, RCA and speaker-level stereo inputs, low-pass, level and phase controls."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/edifier-t5": {
+      "fingerprint": "7026166f7e39ff46",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/ca/p/subwoofers/t5",
+          "fields": "Original T5 specifications: 8-inch driver, 70 W RMS, RCA input, 38–160 Hz frequency response without stated tolerance. T5s is a separate model."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/rel-t5x": {
+      "fingerprint": "2248b96d750edb76",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://rel.net/products/t-5x/",
+          "fields": "Closed box, down-firing 8-inch driver, 125 W RMS class AB, 32 Hz at -6 dB, high-level Neutrik Speakon, low-level RCA and LFE RCA, no outputs."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}
