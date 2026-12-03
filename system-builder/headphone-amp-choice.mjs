@@ -65,9 +65,11 @@ function choices(request){
  return {choice,dacChoice};
 }
 export function headphoneAmplifierPlan(request={},catalog=null){
- const {choice,dacChoice}=choices(request);
- if(!choice)return null;
+ const selected=choices(request);
+ if(!selected.choice)return null;
  const route=routeOf(request.headphoneSource);
+ const auto=selected.choice==='unsure'&&selected.dacChoice==='unsure'&&(digital(route.mode)||route.mode==='analog');
+ const choice=auto?'yes':selected.choice,dacChoice=auto?(digital(route.mode)?'combo':'none'):selected.dacChoice;
  const check=sourceCheck(route);
  const make=(type,ids)=>candidates(catalog,ids,type);
  const amps=make('amp',IDS.amp),dacs=make('dac',IDS.dac);
@@ -123,7 +125,7 @@ export function headphoneAmplifierPlan(request={},catalog=null){
    :choice==='no'?'No separate headphone amplifier requested.':
     choice==='unsure'?'We will help you decide whether additional electronics are needed.':
     'A headphone amplifier was requested, but no complete verified source route can yet be recommended.';
- const summary=statement+' '+(issue?issue+' ':'')+check+
+ const summary=(auto?'We selected a documented way to provide a headphone socket from your chosen source. You do not need to decide whether to buy a separate DAC yourself. ':'')+statement+' '+(issue?issue+' ':'')+check+
    (components.length?' Prices for the added electronics are not included in the headphone subtotal.':'');
  return {choice,dacChoice,sourceLabel:route.label,sourceMode:route.mode,check,
    configuration,model,dacModel,hasDac,input,components,alternatives,

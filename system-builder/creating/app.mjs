@@ -5,7 +5,7 @@
 import {loadEquipmentCatalog} from '../../equipment/catalog-client.mjs';
 import {loadRegionalPriceTiers,regionalPriceLabel} from '../../equipment/price-tier-client.mjs';
 import {preferVerifiedPriceTier,pricingPreferenceCoverage,validPricePreference} from '../../equipment/price-preference.mjs';
-import {CREATING_GOALS,DEFAULT_GOAL_COUNTS,buildCreatingSystem} from './build-recommendations.mjs';
+import {CREATING_GOALS,DEFAULT_GOAL_COUNTS,buildCreatingProposal} from './build-recommendations.mjs';
 import {compareCatalogHandoff} from '../compare-handoff.mjs';
 import {poweredEvidenceFor} from '../powered-output-evidence.mjs';
 
@@ -96,7 +96,7 @@ async function showMode(){
   countInput.value=DEFAULT_GOAL_COUNTS[id];
   // A solo desktop creator usually needs no second USB interface. When the
   // project changes, reset only the recording route, never the owned gear.
-  route.value=id==='stream'?'usb':'xlr';
+  route.value='auto';
   // Goals do not silently replace the visitor's owned gear.
   visible('.sb-tracks',recModes.has(id));
   visible('.sb-monitors-choice',recModes.has(id));
@@ -212,10 +212,11 @@ function render(plan){
   append(summary,'div','','Items you already own: '+plan.alreadyOwned.length);
   append(summary,'div','','Total stages to plan: '+plan.stages.length);
   const unresolved=plan.stages.filter(stage=>stage.need==='verify');
+  if(plan.proposal){const block=append(body,'section','sb-build-alerts');append(block,'h4','','Your proposed recording setup');factsList(block,plan.proposal.changes);append(block,'p','',plan.proposal.documented?'The microphone connection and recording input count are documented for this proposal. Confirm the actual devices and accessories before buying.':'The recording path still has an unconfirmed connection or input requirement. The remaining checks below explain what is missing.');}
   const review=append(body,'section','sb-build-alerts');
-  append(review,'h4','',unresolved.length?'Some parts still need checking':'A possible setup to explore');
+  append(review,'h4','',unresolved.length||!plan.proposal?.documented?'Some parts still need checking':'A possible setup to explore');
   append(review,'p','',unresolved.length?'Before buying or connecting anything, resolve the items below. We cannot confirm a complete working setup yet.':'The parts below are a starting plan. Check the actual models, cables and inputs before connecting; this is not a confirmed complete system.');
-  if(unresolved.length)factsList(review,unresolved.map(x=>x.title+': '+x.purpose));
+  if(unresolved.length)factsList(review,unresolved.map(x=>x.title+': '+x.purpose+' '+x.detail));
   if(plan.messages.length){
     const alerts=append(body,'section','sb-build-alerts');
     append(alerts,'h4','','Important limits for this setup');
@@ -293,7 +294,7 @@ function refreshPlan(manual){
     result.hidden=true;if(manual)countInput.focus();return;
   }
   try{
-    const plan=buildCreatingSystem(catalog,{
+    const plan=buildCreatingProposal(catalog,{
       mode:mode.value,microphoneCount:count,independentTracks:tracks.checked,
       micConnection:route.value,includeMonitors:addStudio.checked,
       region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned()
@@ -310,4 +311,4 @@ form.addEventListener('submit',event=>{event.preventDefault();refreshPlan(true)}
 form.addEventListener('change',event=>{if(hasRun&&event.target!==mode)refreshPlan(false)});
 const requested=new URLSearchParams(location.search).get('goal');
 if(requested&&CREATING_GOALS[requested])mode.value=requested;
-showMode();
+showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';if(requested&&catalog)refreshPlan(false);});

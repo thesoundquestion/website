@@ -48,7 +48,7 @@ test('all creating goal routes have a visible selector and a real engine mode',(
   assert.doesNotMatch(creatingApp,/\boldForm\b|\boldResults\b|controls\.output|controls\.speaker/);
   assert.match(creatingApp,/\.\.\/\.\.\/equipment\/catalog-client\.mjs/);
   assert.match(creatingApp,/\.\/build-recommendations\.mjs/);
-  assert.match(creatingApp,/buildCreatingSystem\(catalog/);
+  assert.match(creatingApp,/buildCreatingProposal\(catalog/);
   assert.match(creatingApp,/\.\/build-recommendations\.mjs/);
   assert.match(creating,/Build my creating setup/);
 });

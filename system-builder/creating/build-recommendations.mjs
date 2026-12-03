@@ -398,3 +398,32 @@ export function buildCreatingSystem(catalog,{
     disclaimer:'These are equipment ideas and a checklist to help you plan, not a guarantee that everything will work together. Check current local prices, stock, cables and connections before buying.'
   };
 }
+
+/** Automatic planning preserves owned items, and labels proposed replacements. */
+export function buildCreatingProposal(catalog,input={}){
+ const count=Number(input.microphoneCount??1),mode=input.mode||'vocal';
+ const owned={...(input.owned||{})},changes=[],kept=[];
+ const mic=safeOwned(catalog,owned,'mic'),capture=safeOwned(catalog,owned,'capture');
+ const automatic=!input.micConnection||input.micConnection==='auto';
+ let route=input.micConnection;
+ if(automatic){
+  route=count>1||mode==='live'?'xlr':mic?((capture&&routeSupports(mic,'xlr'))?'xlr':(['usb','xlr','camera_trs','phone_trrs'].find(x=>routeSupports(mic,x))||'xlr')):mode==='stream'&&!capture?'usb':'xlr';
+  changes.push('We chose '+(route==='usb'?'a USB microphone that connects straight to the computer':route==='xlr'?'microphones connected to a recording box using XLR cables':route==='camera_trs'?'the microphone socket on a compatible camera':'a compatible phone microphone connection')+'.');
+ }
+ const build=()=>buildCreatingSystem(catalog,{...input,mode,microphoneCount:count,micConnection:route,owned});
+ let plan=build();
+ if(automatic&&mic&&!routeSupports(mic,plan.settings.route)&&['usb','xlr','camera_trs','phone_trrs'].some(x=>routeSupports(mic,x))){
+  delete owned.mic;const candidate=build(),replacement=candidate.stages.find(x=>x.key==='mic')?.pick;
+  if(replacement){kept.push(mic.model);changes.push('Keep '+mic.model+' for another suitable job. This plan needs a different microphone connection; the proposed example uses '+replacement.model+'.');plan=candidate;}else owned.mic=mic.id;
+ }
+ const actualMic=()=>from(catalog,plan.stages.find(x=>x.key==='mic')?.pick?.id);
+ const rule=()=>({count,independent:plan.settings.independentTracks,live:mode==='live',phantom:fact(actualMic(),'requires48v')===true});
+ const c=plan.stages.find(x=>x.key==='capture');
+ if(capture&&plan.settings.route==='xlr'&&c?.pick?.id===capture.id&&!captureQualifies(capture,rule())){
+  delete owned.capture;const candidate=build(),replacement=candidate.stages.find(x=>x.key==='capture')?.pick;
+  if(replacement){kept.push(capture.model);changes.push('Your '+capture.model+' is not documented to handle this recording job. Keep it for smaller jobs; the proposed recording box is '+replacement.model+'.');plan=candidate;}else owned.capture=capture.id;
+ }else if(capture&&c?.need==='included'){kept.push(capture.model);changes.push('You do not need to use your '+capture.model+' with this USB microphone. Keep it for other recordings.');}
+ const actualCapture=from(catalog,plan.stages.find(x=>x.key==='capture')?.pick?.id);
+ const documented=Boolean(actualMic()&&routeSupports(actualMic(),plan.settings.route)&&(plan.settings.route==='xlr'?captureQualifies(actualCapture,rule()):plan.settings.route==='usb'));
+ return {...plan,proposal:{changes,kept,documented,automatic}};
+}

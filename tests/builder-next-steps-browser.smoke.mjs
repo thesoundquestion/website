@@ -24,6 +24,7 @@ try{
   await p.selectOption('#sb-purpose-select','drums');
   await p.locator('#sb-purpose-result').waitFor({state:'visible'});
   assert.match(await p.locator('#sb-purpose-result-body').textContent(),/possible setup to explore|parts still need checking/);
+  await p.goto(base+'/system-builder/creating/?goal=podcast&count=2&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);await p.selectOption('#sb-purpose-input','research/audio_interface/maudio-mtrack-solo');assert.match(await p.locator('#sb-purpose-result-body').textContent(),/Keep it for smaller jobs/);assert.match(await p.locator('#sb-purpose-result-body').textContent(),/M-Audio M-Track Duo/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }

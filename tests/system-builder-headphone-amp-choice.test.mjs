@@ -146,3 +146,8 @@ test('headphone DAC and amplifier product cards are visible outside collapsed de
  assert.match(app,/sb-headphone-card-electronics/);
  assert.match(app,/Other source-compatible electronics to compare/);
 });
+
+test('help me decide proposes source-appropriate headphone electronics',()=>{
+ const auto={...base,headphoneAmpChoice:'unsure',headphoneDacChoice:'unsure'};
+ assert.equal(run(auto).plan.model,'FiiO K11');assert.equal(run({...auto,headphoneSource:'analog_line'}).plan.model,'JDS Labs Atom Amp 2');assert.equal(run({...auto,headphoneSource:'receiver_headphones'}).plan.components.length,0);
+});

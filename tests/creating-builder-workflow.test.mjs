@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildCreatingSystem} from '../system-builder/creating/build-recommendations.mjs';
+import {buildCreatingSystem,buildCreatingProposal} from '../system-builder/creating/build-recommendations.mjs';
 
 const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url),'utf8'));
 const stage=(p,key)=>p.stages.find(item=>item.key===key);
@@ -66,4 +66,13 @@ test('creator results render a separate explanation and useful external links',(
   assert.match(app,/What will people hear in their headphones\?/);
   assert.match(app,/plan\.setupGuide\.links/);
   assert.ok(app.indexOf('How will this setup work?') < app.indexOf("const shopping=append(body,'section','sb-shopping-summary')"));
+});
+
+test('build-first preserves USB microphone and bypasses unnecessary interface',()=>{
+ const mic=byName('Elgato Wave:3 MK.2'),p=buildCreatingProposal(catalog,{mode:'stream',microphoneCount:1,owned:{mic:mic.id}});
+ assert.equal(p.settings.route,'usb');assert.equal(stage(p,'mic').pick.id,mic.id);assert.equal(stage(p,'capture').need,'included');assert.equal(p.proposal.documented,true);
+});
+test('build-first proposes adequate interface while keeping owned one for other work',()=>{
+ const solo=byName('M-Audio M-Track Solo'),p=buildCreatingProposal(catalog,{mode:'podcast',microphoneCount:2,independentTracks:true,owned:{capture:solo.id}});
+ assert.equal(stage(p,'capture').pick.model,'M-Audio M-Track Duo');assert.equal(stage(p,'capture').need,'research');assert.ok(p.proposal.kept.includes(solo.model));assert.match(p.setupGuide.steps.join(' '),/Connect 2 ×/);
 });
