@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 243,
-    "source_review_pending": 37,
+    "admitted_comparison_only": 247,
+    "source_review_pending": 33,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -858,7 +858,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/smsl-pl200"
     },
     {
       "model": "Tandberg 3015A",
@@ -984,7 +985,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/denon-dvd-2900"
     },
     {
       "model": "miniDSP 2x4",
@@ -1725,7 +1727,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/fosi-audio-p3"
     },
     {
       "model": "Harman Kardon 430",
@@ -2500,7 +2503,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/sony-bdp-s6700"
     },
     {
       "model": "7Hz Salnotes Zero",

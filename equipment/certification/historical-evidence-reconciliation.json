@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 501,
-    "datedEvidence": 463,
+    "records": 505,
+    "datedEvidence": 467,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 493,
+    "withPriorReviewNotes": 497,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 668
+    "sourceReferences": 675
   },
   "records": [
     {
@@ -16573,6 +16573,150 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Service manual p37 technical table lists 30 W/ch continuous average both channels, 20 Hz–20 kHz, THD 0.3%, load 8 or 4 Ω. OCR alignment not sufficient for assigning THD individually to both loads; retain as conditional manufacturer statement; 2230B not 2230."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/denon-dvd-2900",
+      "model": "Denon DVD-2900",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://assets.denon.com/documentmaster/us/dvd2900_ownersmanual.pdf#page=9",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manual page 9 visually inspected: analog 5.1 and stereo routing; SACD digital audio output unavailable; PCM configuration for digital recorder."
+            ]
+          },
+          {
+            "url": "https://assets.denon.com/documentmaster/us/dvd2900_productsheet.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer North American sheet p2 visually inspected: DVD-Audio/Video, SACD, CD, stereo and multichannel RCA outputs plus optical and coaxial digital; SNR 118 dB, dynamic range 110 dB and THD 0.0009%, conditions not stated; AC120 V 60 Hz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/smsl-pl200",
+      "model": "SMSL PL200",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/PL200Manual.pdf#page=16",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original PL200 manual English specifications and panel pp15–18 visually inspected: AK4499EX, USB and Bluetooth inputs, RCA/XLR/headphone/coaxial/optical outputs; XLR dynamic range/SNR 132 dB, RCA 127 dB; unweighted THD+N 0.000068%, conditions incomplete; headphones 1000 mW x2 at 32 Ω, no distortion threshold."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/fosi-audio-p3",
+      "model": "Fosi Audio P3",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer setup identifies downstream amplifier, powered speakers or headphones; no speaker power terminals."
+            ]
+          },
+          {
+            "url": "https://fosiaudio.com/pages/preamp-p3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer specification table: Bluetooth 5.1/RCA input; RCA/AUX/headphone outputs; 20 Hz–20 kHz ±1 dB; headphone ratings as listed, independent THD claim lacks matching power conditions; supplied 12 V 1.5 A adapter; 5654W tubes."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/sony-bdp-s6700",
+      "model": "Sony BDP-S6700",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://electronics.sony.com/tv-video/blu-ray-dvd-players/blu-ray/p/bdps6700",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original BDP-S6700 product page identifies Blu-ray player with 4K upscaling, not native Ultra HD Blu-ray playback."
+            ]
+          },
+          {
+            "url": "https://www.sony.com/electronics/support/home-video-blu-ray-disc-players-recorders/bdp-s6700/articles/00015177",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Model support article documents HDMI playback connection to AV receiver. Exact model specifications page unavailable; other connector details withheld."
             ]
           }
         ],

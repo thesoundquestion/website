@@ -15,12 +15,12 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 501,
+    "totalModels": 505,
     "byCategory": {
       "amp": 100,
       "headphone": 45,
       "speaker": 160,
-      "source": 52,
+      "source": 56,
       "computer_sound_card": 1,
       "headphone_amplifier": 16,
       "audio_interface": 21,
@@ -31,7 +31,7 @@
       "subwoofer": 18,
       "turntable": 28
     },
-    "researchProfiles": 355,
+    "researchProfiles": 359,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -32417,6 +32417,94 @@
       }
     },
     {
+      "id": "research/source/denon-dvd-2900",
+      "model": "Denon DVD-2900",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-dvd-2900",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Universal disc player",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "coaxial_spdif"
+            ],
+            "signalToNoiseDb": 118,
+            "dynamicRangeDb": 110,
+            "distortionStatement": "0.0009% THD; measurement conditions not stated in product sheet."
+          },
+          "note": "SACD requires analogue audio on this model. Separate stereo and 5.1 RCA outputs are documented; select the correct playback mode. No automatic routing or output calculation."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://assets.denon.com/documentmaster/us/dvd2900_ownersmanual.pdf#page=9",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manual page 9 visually inspected: analog 5.1 and stereo routing; SACD digital audio output unavailable; PCM configuration for digital recorder."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://assets.denon.com/documentmaster/us/dvd2900_productsheet.pdf#page=2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer North American sheet p2 visually inspected: DVD-Audio/Video, SACD, CD, stereo and multichannel RCA outputs plus optical and coaxial digital; SNR 118 dB, dynamic range 110 dB and THD 0.0009%, conditions not stated; AC120 V 60 Hz."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/source/eversolo-dac-z6",
       "model": "Eversolo DAC-Z6",
       "aliases": [],
@@ -32571,6 +32659,111 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Merak manufacturer introduction describes CD playback, CS43131 conversion, optical CD output at 16/44.1, line output ≥2 V RMS, and 3.5 mm headphone output rated 210 mW/channel into 32 ohms without distortion criterion. USB role and line connector left open. Verify final hardware revision."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/fosi-audio-p3",
+      "model": "Fosi Audio P3",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "3.5mm_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fosi-audio-p3",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Line preamplifier with Bluetooth and headphone output",
+            "physicalInputTypes": [
+              "rca_line",
+              "bluetooth"
+            ],
+            "physicalOutputTypes": [
+              "rca_line",
+              "3.5mm_line",
+              "headphone_out"
+            ],
+            "frequencyResponseHz": [
+              20,
+              20000
+            ],
+            "frequencyResponseToleranceDb": 1,
+            "headphoneOutputPowerRating": "Manufacturer lists 250 mW at 16 Ω, 150 mW at 32 Ω, 32 mW at 250 Ω, 20 mW at 300 Ω; matched distortion conditions unspecified."
+          },
+          "note": "Line-level preamplifier, not a phono stage or speaker power amplifier. Passive speakers need a separate power amplifier. Headphone ratings cannot establish suitable drive."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer setup identifies downstream amplifier, powered speakers or headphones; no speaker power terminals."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://fosiaudio.com/pages/preamp-p3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer specification table: Bluetooth 5.1/RCA input; RCA/AUX/headphone outputs; 20 Hz–20 kHz ±1 dB; headphone ratings as listed, independent THD claim lacks matching power conditions; supplied 12 V 1.5 A adapter; 5654W tubes."
           ],
           "checkedDate": "2026-12-03"
         }
@@ -33364,6 +33557,184 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "PL150 supports 12 cm CD, internal CS43198 DAC, optical and coaxial digital outputs and 3.5/4.4 mm headphone sockets. Line routing and clean headphone output remain unverified."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/smsl-pl200",
+      "model": "SMSL PL200",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "usb_audio",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "balanced_xlr_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "smsl-pl200",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player / DAC",
+            "hasBuiltInDac": true,
+            "physicalInputTypes": [
+              "usb_audio",
+              "bluetooth"
+            ],
+            "physicalOutputTypes": [
+              "rca_line",
+              "balanced_xlr_line",
+              "headphone_out",
+              "coaxial_spdif",
+              "optical_spdif"
+            ],
+            "distortionStatement": "0.000068% THD+N, unweighted; load, signal and output path not specified.",
+            "headphoneOutputPowerRating": "1000 mW ×2 at 32 Ω; distortion threshold unspecified."
+          },
+          "note": "Original PL200, not MK2 or PL200 T. Output-specific noise and headphone ratings are contextual only; no guarantee of clean listening level."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/PL200Manual.pdf#page=16",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original PL200 manual English specifications and panel pp15–18 visually inspected: AK4499EX, USB and Bluetooth inputs, RCA/XLR/headphone/coaxial/optical outputs; XLR dynamic range/SNR 132 dB, RCA 127 dB; unweighted THD+N 0.000068%, conditions incomplete; headphones 1000 mW x2 at 32 Ω, no distortion threshold."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/sony-bdp-s6700",
+      "model": "Sony BDP-S6700",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "hdmi",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sony-bdp-s6700",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Blu-ray disc player",
+            "physicalOutputTypes": [
+              "hdmi"
+            ]
+          },
+          "note": "4K upscaling is not native UHD Blu-ray disc playback. HDMI playback documented; other output connections require exact rear-panel confirmation."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://electronics.sony.com/tv-video/blu-ray-dvd-players/blu-ray/p/bdps6700",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original BDP-S6700 product page identifies Blu-ray player with 4K upscaling, not native Ultra HD Blu-ray playback."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://www.sony.com/electronics/support/home-video-blu-ray-disc-players-recorders/bdp-s6700/articles/00015177",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Model support article documents HDMI playback connection to AV receiver. Exact model specifications page unavailable; other connector details withheld."
           ],
           "checkedDate": "2026-12-03"
         }

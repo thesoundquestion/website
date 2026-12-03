@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 501,
+    "total": 505,
     "baseline": 197,
     "high": 276,
     "medium": 100,
-    "lower": 125,
+    "lower": 129,
     "grandfathered": 195,
-    "certified": 306,
+    "certified": 310,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -5983,6 +5983,20 @@
       "fingerprint": "7a28847ac5f55d39"
     },
     {
+      "id": "research/source/denon-dvd-2900",
+      "model": "Denon DVD-2900",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "dc4299bbea53e6e4"
+    },
+    {
       "id": "research/source/eversolo-dac-z6",
       "model": "Eversolo DAC-Z6",
       "categories": [
@@ -6009,6 +6023,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "de2ebcad1fbfb062"
+    },
+    {
+      "id": "research/source/fosi-audio-p3",
+      "model": "Fosi Audio P3",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "0029275088506fab"
     },
     {
       "id": "research/source/fosi-audio-zd3",
@@ -6149,6 +6177,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "a7a72e9d875ee614"
+    },
+    {
+      "id": "research/source/smsl-pl200",
+      "model": "SMSL PL200",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "e00daff589e7512a"
+    },
+    {
+      "id": "research/source/sony-bdp-s6700",
+      "model": "Sony BDP-S6700",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "ef96515dc685058e"
     },
     {
       "id": "research/source/sony-cdp-190",

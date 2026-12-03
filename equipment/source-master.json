@@ -3416,14 +3416,14 @@
     "status": "research_only",
     "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
     "counts": {
-      "models": 355,
+      "models": 359,
       "ownedComparisonAnchors": 3,
       "newHeadphoneModels": 3,
       "newHeadphoneAmplifierModels": 5,
       "addedSpeakerModels": 13,
       "addedVinylModels": 13,
       "addedCommunityExpansionModels": 18,
-      "addedLocalIntakeModels": 265
+      "addedLocalIntakeModels": 269
     },
     "records": [
       {
@@ -19164,6 +19164,173 @@
           }
         ],
         "editorialNote": "Exact 2230B service manual lists 30 W/ch continuous average, both channels, 20 Hz–20 kHz, 8 or 4 ohms and 0.3% THD; table alignment insufficient to associate all conditions with each load. Structured power withheld. Not the original 2230. Published ratings do not establish safe pairing or listening-position loudness.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "source",
+        "id": "denon-dvd-2900",
+        "model": "Denon DVD-2900",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "sourceKind": "Universal disc player",
+        "hasBuiltInDac": true,
+        "physicalOutputTypes": [
+          "rca_line",
+          "optical_spdif",
+          "coaxial_spdif"
+        ],
+        "signalToNoiseDb": 118,
+        "dynamicRangeDb": 110,
+        "distortionStatement": "0.0009% THD; measurement conditions not stated in product sheet.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://assets.denon.com/documentmaster/us/dvd2900_productsheet.pdf#page=2",
+            "fields": [
+              "Manufacturer North American sheet p2 visually inspected: DVD-Audio/Video, SACD, CD, stereo and multichannel RCA outputs plus optical and coaxial digital; SNR 118 dB, dynamic range 110 dB and THD 0.0009%, conditions not stated; AC120 V 60 Hz."
+            ]
+          },
+          {
+            "url": "https://assets.denon.com/documentmaster/us/dvd2900_ownersmanual.pdf#page=9",
+            "fields": [
+              "Manual page 9 visually inspected: analog 5.1 and stereo routing; SACD digital audio output unavailable; PCM configuration for digital recorder."
+            ]
+          }
+        ],
+        "editorialNote": "SACD requires analogue audio on this model. Separate stereo and 5.1 RCA outputs are documented; select the correct playback mode. No automatic routing or output calculation.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "source",
+        "id": "smsl-pl200",
+        "model": "SMSL PL200",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "sourceKind": "CD player / DAC",
+        "hasBuiltInDac": true,
+        "physicalInputTypes": [
+          "usb_audio",
+          "bluetooth"
+        ],
+        "physicalOutputTypes": [
+          "rca_line",
+          "balanced_xlr_line",
+          "headphone_out",
+          "coaxial_spdif",
+          "optical_spdif"
+        ],
+        "distortionStatement": "0.000068% THD+N, unweighted; load, signal and output path not specified.",
+        "headphoneOutputPowerRating": "1000 mW ×2 at 32 Ω; distortion threshold unspecified.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/PL200Manual.pdf#page=16",
+            "fields": [
+              "Original PL200 manual English specifications and panel pp15–18 visually inspected: AK4499EX, USB and Bluetooth inputs, RCA/XLR/headphone/coaxial/optical outputs; XLR dynamic range/SNR 132 dB, RCA 127 dB; unweighted THD+N 0.000068%, conditions incomplete; headphones 1000 mW x2 at 32 Ω, no distortion threshold."
+            ]
+          }
+        ],
+        "editorialNote": "Original PL200, not MK2 or PL200 T. Output-specific noise and headphone ratings are contextual only; no guarantee of clean listening level.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "source",
+        "id": "fosi-audio-p3",
+        "model": "Fosi Audio P3",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "sourceKind": "Line preamplifier with Bluetooth and headphone output",
+        "physicalInputTypes": [
+          "rca_line",
+          "bluetooth"
+        ],
+        "physicalOutputTypes": [
+          "rca_line",
+          "3.5mm_line",
+          "headphone_out"
+        ],
+        "frequencyResponseHz": [
+          20,
+          20000
+        ],
+        "frequencyResponseToleranceDb": 1,
+        "headphoneOutputPowerRating": "Manufacturer lists 250 mW at 16 Ω, 150 mW at 32 Ω, 32 mW at 250 Ω, 20 mW at 300 Ω; matched distortion conditions unspecified.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://fosiaudio.com/pages/preamp-p3",
+            "fields": [
+              "Manufacturer specification table: Bluetooth 5.1/RCA input; RCA/AUX/headphone outputs; 20 Hz–20 kHz ±1 dB; headphone ratings as listed, independent THD claim lacks matching power conditions; supplied 12 V 1.5 A adapter; 5654W tubes."
+            ]
+          },
+          {
+            "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+            "fields": [
+              "Manufacturer setup identifies downstream amplifier, powered speakers or headphones; no speaker power terminals."
+            ]
+          }
+        ],
+        "editorialNote": "Line-level preamplifier, not a phono stage or speaker power amplifier. Passive speakers need a separate power amplifier. Headphone ratings cannot establish suitable drive.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "source",
+        "id": "sony-bdp-s6700",
+        "model": "Sony BDP-S6700",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "sourceKind": "Blu-ray disc player",
+        "physicalOutputTypes": [
+          "hdmi"
+        ],
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://electronics.sony.com/tv-video/blu-ray-dvd-players/blu-ray/p/bdps6700",
+            "fields": [
+              "Original BDP-S6700 product page identifies Blu-ray player with 4K upscaling, not native Ultra HD Blu-ray playback."
+            ]
+          },
+          {
+            "url": "https://www.sony.com/electronics/support/home-video-blu-ray-disc-players-recorders/bdp-s6700/articles/00015177",
+            "fields": [
+              "Model support article documents HDMI playback connection to AV receiver. Exact model specifications page unavailable; other connector details withheld."
+            ]
+          }
+        ],
+        "editorialNote": "4K upscaling is not native UHD Blu-ray disc playback. HDMI playback documented; other output connections require exact rear-panel confirmation.",
         "price": null,
         "priceCurrency": null,
         "priceCheckedDate": null,

@@ -135,3 +135,8 @@ Ten comparison-only records: 480 canonical, 244/302 admitted, 58 pending, four m
 ## Recovered receiver intake 19, December 3
 
 Three comparison-only receivers: 501 canonical, 265/302 admitted, 37 pending, four matches and 33 separate holds. Preserve historical power conditions and unresolved Marantz table alignment. No safe-load, acoustic output, wiring, price or shopping approval. Manual and functional reviews remain open.
+
+
+## Source intake 20, December 3
+
+Four comparison-only source records: 505 canonical, 269/302 admitted, 33 pending, four matches and 33 separate holds. P3 is a line preamp, not speaker amplification; original PL200 revision and Denon SACD output caveat retained; Sony output evidence limited. No automatic routing, power, price or shopping approval. Manual and functional reviews open.
