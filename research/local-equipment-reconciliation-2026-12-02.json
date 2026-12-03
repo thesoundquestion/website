@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 222,
-    "source_review_pending": 58,
+    "admitted_comparison_only": 240,
+    "source_review_pending": 40,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -770,7 +770,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/denon-dcd-1800r"
     },
     {
       "model": "Fosi Audio Merak",
@@ -1422,7 +1423,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/insignia-ns-b2111"
     },
     {
       "model": "JBL L150A",
@@ -1488,7 +1490,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/polk-lsim-703"
     },
     {
       "model": "Polk RT600i",
@@ -1497,7 +1500,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/polk-rt600i"
     },
     {
       "model": "Polk T50",
@@ -2307,7 +2311,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/pioneer-pd-4300"
     },
     {
       "model": "Sony CDP-190",
@@ -2316,7 +2321,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/sony-cdp-190"
     },
     {
       "model": "Sony CDP-490",
@@ -2325,7 +2331,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/sony-cdp-490"
     },
     {
       "model": "Technics SL-PG100A",
@@ -2353,7 +2360,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/technics-sl-pg340a"
     },
     {
       "model": "Technics SL-PG390",
@@ -2362,7 +2370,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/technics-sl-pg390"
     },
     {
       "model": "Technics SL-PG420A",
@@ -2371,7 +2380,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/technics-sl-pg420a"
     },
     {
       "model": "Technics SL-PG460A",
@@ -2380,7 +2390,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/technics-sl-pg460a"
     },
     {
       "model": "Technics SL-PG470A",
@@ -2398,7 +2409,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/technics-sl-pg490"
     },
     {
       "model": "Yamaha CDX-400",
@@ -2416,7 +2428,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/yamaha-cdx-480"
     },
     {
       "model": "Yamaha CDX-570",
@@ -2425,7 +2438,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/yamaha-cdx-570"
     },
     {
       "model": "Infinity Primus C25",
@@ -2735,7 +2749,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/boston-acoustics-cr65"
     },
     {
       "model": "Boston Acoustics CR75",
@@ -2744,7 +2759,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/boston-acoustics-cr75"
     },
     {
       "model": "Cambridge SoundWorks M50",
@@ -2988,7 +3004,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/wharfedale-diamond-10-2"
     },
     {
       "model": "Cambridge Audio Alva Solo",
@@ -3191,7 +3208,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/bic-america-f12"
     },
     {
       "model": "Dayton Audio SUB-1000",

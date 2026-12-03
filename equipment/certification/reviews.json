@@ -5391,6 +5391,330 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/denon-dcd-1800r": {
+      "fingerprint": "7a28847ac5f55d39",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/21839458/denon-dcd-1800r-cd-player-service-manual",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Service manual specification: stereo CD, 2 V RMS, 5–20 kHz printed +0.5 dB (tolerance ambiguity), 95 dB dynamic range, 96 dB SNR, 0.003% distortion at 1 kHz, headphone socket. Original load claim not promoted."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/sony-cdp-190": {
+      "fingerprint": "310d76f9cb3019b8",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.notice-facile.com/en/manual/1337343/sony%2Bcdp-190",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Owner manual actual output table: line RCA 2 V at 50 kΩ, load >10 kΩ; phones max 14 mW into 32 Ω. RMS convention not explicit."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/sony-cdp-490": {
+      "fingerprint": "bfc67be4dab3ffee",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/3309006/Sony-Cdp-490.html?page=3",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Service manual p3: RCA and headphone outputs; 2 V at 50 kΩ, load >10 kΩ, max headphone 10 mW at 32 Ω; response 2–20 kHz ±0.5 dB, SNR >100, dynamic range >92 dB; harmonic distortion <0.008%."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/technics-sl-pg340a": {
+      "fingerprint": "f8c6ec9dce4e7699",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4366830/Technics-Sl-Pg340a.html",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: European manufacturer service manual front-page table matches recovered fields; 2 V at 0 dB, 600 Ω, >10 kΩ, 2–20 kHz ±0.5 dB, 96 dB dynamic range and 100 dB SNR; 0.004% THD at 1 kHz 0 dB. AC 230–240 V 50/60 Hz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/technics-sl-pg420a": {
+      "fingerprint": "73245aafec01589f",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/3743148/Technics-Sl-Pg420a.html",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Service manual front page matches recovered level/load and 15 mW max adjustable phones at 32 Ω; 96 dB dynamic range, 100 dB SNR. Frequency response printed +0.5 dB; withhold ± tolerance. AC 230–240 V 50/60 Hz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/technics-sl-pg460a": {
+      "fingerprint": "ba4caf53a1953769",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://audiocircuit.dk/downloads/technics/Technics-SLPG460A-cd-sm.pdf#page=1",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Original service manual p1 screenshot confirms 2 V at 0 dB, 600 Ω, >10 kΩ, 2–20 kHz ±0.5 dB, 96 dB dynamic range, 100 dB SNR, 0.004% THD and 15 mW max adjustable headphone into 32 Ω. European AC 230–240 V."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/technics-sl-pg390": {
+      "fingerprint": "b3a808ed537926a2",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.notice-facile.com/en/manual/1336547/technics%2Bsl-pg490",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Shared original SL-PG590/490/390 operating manual, back-cover technical table: 390 and 490 separate from 590; 2 V at 0 dB, 2–20 kHz ±1 dB, 92 dB dynamic range, 0.007% THD at 1 kHz 0 dB. Headphones and remote output level specifically 490/590 only."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/technics-sl-pg490": {
+      "fingerprint": "da4f05d4d12da85f",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.notice-facile.com/en/manual/1336547/technics%2Bsl-pg490",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Shared original SL-PG590/490/390 operating manual, back-cover technical table: 390 and 490 separate from 590; 2 V at 0 dB, 2–20 kHz ±1 dB, 92 dB dynamic range, 0.007% THD at 1 kHz 0 dB. Headphones and remote output level specifically 490/590 only."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/yamaha-cdx-480": {
+      "fingerprint": "4dfa4a4fa37c3c11",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/65674434/yamaha-cdx-880--cdx-580--cdx-480-compact-disc-player-owne...",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Original shared 880/580/480 manual connection diagram: 480 stereo analog LINE OUT, headphone socket and remote level; no higher-model digital sockets inferred."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/yamaha-cdx-570": {
+      "fingerprint": "8097f3af29079438",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4258281/Yamaha-Cdx-470.html",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Shared 470/570 service manual specifically p8 CDX-570 table matches original 2 V RMS at 1 kHz 0 dB, EIAJ SNR 115 dB, dynamic range 98 dB, 0.003% THD+N, 10–20 kHz ±0.5 dB. Exact voltage tolerance and connectors withheld."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/pioneer-pd-4300": {
+      "fingerprint": "783308490c4594c6",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4173876/Pioneer-Pd-4300.html?page=15",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Manufacturer 1989 operating instructions p15 specify 1.8 V stereo output. Conditions not complete in extracted table."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/insignia-ns-b2111": {
+      "fingerprint": "16f922f6b9008711",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzilla.com/doc/7026605/insignia-ns-b2111-user-s-manual",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Owner manual spec table exact model: 8 Ω, 120 W max, 90 dB with reference unstated, 50–20 kHz without tolerance, 6.5-inch woofer, 0.8-inch coax tweeter; banana plugs supported."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/polk-lsim-703": {
+      "fingerprint": "8ce1edb371de891c",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.polkaudio.com/en-ca/product/archive/archive-bookshelf-speakers/lsi-m703/112662.html",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Canadian Polk archive exact LSi M703: 8 Ω nominal, 50–30000 Hz −3 dB limits, overall 36–40000 Hz without tolerance, 20–200 W recommendation, 2800 Hz tweeter-mid crossover."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/polk-rt600i": {
+      "fingerprint": "178321e302741aba",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manuzoid.com/manuals/2JNj8-Polk%20Audio%20RT600I%20Owner%27s%20manual",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Original RT600i/RT800i instruction manual exact RT600i table: 45–25000 Hz −3 dB limits, 90 dB at 1 W/1 m, 20–150 W/channel suggestion, compatible with 8-ohm outputs, 6.5-inch woofer, 1-inch tweeter, crossover 2500 Hz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/boston-acoustics-cr65": {
+      "fingerprint": "f1374253045688bf",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/22095220/boston-acoustics-cr55-user-manual",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Second-generation CR55/65/75/85 manufacturer manual table: CR65 65–20000 Hz ±3 dB, 88 dB, 5.25-inch woofer, 0.75-inch tweeter, 4200 Hz crossover. Both 8 Ω nominal, 15–100 W amplifier suggestion, sensitivity stated 1 W (2.83 V) at 1 m."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/boston-acoustics-cr75": {
+      "fingerprint": "d1807fcf2b9d3c37",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/22095220/boston-acoustics-cr55-user-manual",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Second-generation CR55/65/75/85 manufacturer manual table: CR75 52–20000 Hz ±3 dB, 89 dB, 6.5-inch woofer, 1-inch tweeter, 2500 Hz crossover. Both 8 Ω nominal, 15–100 W amplifier suggestion, sensitivity stated 1 W (2.83 V) at 1 m."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/wharfedale-diamond-10-2": {
+      "fingerprint": "81868a0593dc5bfe",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manuals.plus/m/931767f2eed2074b890d788580b22a1b61ca060f0bc231c42d583e12d6fe5e0a",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Original Diamond 10 series manual converted table, exact 10.2 column: standmount, 165 mm woofer, 25 mm tweeter, 6 Ω nominal, 86 dB 1 W/1 m, 20–100 W recommendation, nominal 40–24000 Hz without tolerance."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/bic-america-f12": {
+      "fingerprint": "e4f1f67f47718e4c",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.bicamerica.com/products/formula-f-12",
+          "fields": "Recovered local research field check against original manufacturer document, December 3: Manufacturer Formula F-12 exact table: 12-inch powered sub, 150 W RMS continuous, 475 W dynamic peak, 25–200 Hz with no tolerance; adjustable crossover. No input/through-filter confirmation."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}

@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 480,
-    "datedEvidence": 442,
+    "records": 498,
+    "datedEvidence": 460,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 472,
+    "withPriorReviewNotes": 490,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 647
+    "sourceReferences": 665
   },
   "records": [
     {
@@ -15943,6 +15943,546 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Original 2026-12-02 research of European service manual mirror: {\"line_output_v\":2,\"line_output_test_load_ohm\":50000,\"recommended_input_load_ohm_min_exclusive\":10000,\"outputs\":[\"RCA line\"],\"response_hz\":[2,20000],\"response_tolerance_printed\":\"+0.5 dB\",\"snr_db_min_exclusive\":100,\"dynamic_range_db_min_exclusive\":88,\"thd_percent_max_exclusive\":0.05,\"thd_frequency_hz\":1000,\"mains\":\"220 V AC 50Hz in inspected service manual\"}. Manual mirror European variant. Do not assume North American mains compatibility or optical output. SNR weighting unspecified."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/denon-dcd-1800r",
+      "model": "Denon DCD-1800R",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/21839458/denon-dcd-1800r-cd-player-service-manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Service manual specification: stereo CD, 2 V RMS, 5–20 kHz printed +0.5 dB (tolerance ambiguity), 95 dB dynamic range, 96 dB SNR, 0.003% distortion at 1 kHz, headphone socket. Original load claim not promoted."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/sony-cdp-190",
+      "model": "Sony CDP-190",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.notice-facile.com/en/manual/1337343/sony%2Bcdp-190",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Owner manual actual output table: line RCA 2 V at 50 kΩ, load >10 kΩ; phones max 14 mW into 32 Ω. RMS convention not explicit."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/sony-cdp-490",
+      "model": "Sony CDP-490",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/3309006/Sony-Cdp-490.html?page=3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Service manual p3: RCA and headphone outputs; 2 V at 50 kΩ, load >10 kΩ, max headphone 10 mW at 32 Ω; response 2–20 kHz ±0.5 dB, SNR >100, dynamic range >92 dB; harmonic distortion <0.008%."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/technics-sl-pg340a",
+      "model": "Technics SL-PG340A",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4366830/Technics-Sl-Pg340a.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: European manufacturer service manual front-page table matches recovered fields; 2 V at 0 dB, 600 Ω, >10 kΩ, 2–20 kHz ±0.5 dB, 96 dB dynamic range and 100 dB SNR; 0.004% THD at 1 kHz 0 dB. AC 230–240 V 50/60 Hz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/technics-sl-pg420a",
+      "model": "Technics SL-PG420A",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/3743148/Technics-Sl-Pg420a.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Service manual front page matches recovered level/load and 15 mW max adjustable phones at 32 Ω; 96 dB dynamic range, 100 dB SNR. Frequency response printed +0.5 dB; withhold ± tolerance. AC 230–240 V 50/60 Hz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/technics-sl-pg460a",
+      "model": "Technics SL-PG460A",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://audiocircuit.dk/downloads/technics/Technics-SLPG460A-cd-sm.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Original service manual p1 screenshot confirms 2 V at 0 dB, 600 Ω, >10 kΩ, 2–20 kHz ±0.5 dB, 96 dB dynamic range, 100 dB SNR, 0.004% THD and 15 mW max adjustable headphone into 32 Ω. European AC 230–240 V."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/technics-sl-pg390",
+      "model": "Technics SL-PG390",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.notice-facile.com/en/manual/1336547/technics%2Bsl-pg490",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Shared original SL-PG590/490/390 operating manual, back-cover technical table: 390 and 490 separate from 590; 2 V at 0 dB, 2–20 kHz ±1 dB, 92 dB dynamic range, 0.007% THD at 1 kHz 0 dB. Headphones and remote output level specifically 490/590 only."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/technics-sl-pg490",
+      "model": "Technics SL-PG490",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.notice-facile.com/en/manual/1336547/technics%2Bsl-pg490",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Shared original SL-PG590/490/390 operating manual, back-cover technical table: 390 and 490 separate from 590; 2 V at 0 dB, 2–20 kHz ±1 dB, 92 dB dynamic range, 0.007% THD at 1 kHz 0 dB. Headphones and remote output level specifically 490/590 only."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/yamaha-cdx-480",
+      "model": "Yamaha CDX-480",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/65674434/yamaha-cdx-880--cdx-580--cdx-480-compact-disc-player-owne...",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Original shared 880/580/480 manual connection diagram: 480 stereo analog LINE OUT, headphone socket and remote level; no higher-model digital sockets inferred."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/yamaha-cdx-570",
+      "model": "Yamaha CDX-570",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4258281/Yamaha-Cdx-470.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Shared 470/570 service manual specifically p8 CDX-570 table matches original 2 V RMS at 1 kHz 0 dB, EIAJ SNR 115 dB, dynamic range 98 dB, 0.003% THD+N, 10–20 kHz ±0.5 dB. Exact voltage tolerance and connectors withheld."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/pioneer-pd-4300",
+      "model": "Pioneer PD-4300",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4173876/Pioneer-Pd-4300.html?page=15",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Manufacturer 1989 operating instructions p15 specify 1.8 V stereo output. Conditions not complete in extracted table."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/insignia-ns-b2111",
+      "model": "Insignia NS-B2111",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzilla.com/doc/7026605/insignia-ns-b2111-user-s-manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Owner manual spec table exact model: 8 Ω, 120 W max, 90 dB with reference unstated, 50–20 kHz without tolerance, 6.5-inch woofer, 0.8-inch coax tweeter; banana plugs supported."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/polk-lsim-703",
+      "model": "Polk LSiM 703",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.polkaudio.com/en-ca/product/archive/archive-bookshelf-speakers/lsi-m703/112662.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Canadian Polk archive exact LSi M703: 8 Ω nominal, 50–30000 Hz −3 dB limits, overall 36–40000 Hz without tolerance, 20–200 W recommendation, 2800 Hz tweeter-mid crossover."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/polk-rt600i",
+      "model": "Polk RT600i",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuzoid.com/manuals/2JNj8-Polk%20Audio%20RT600I%20Owner%27s%20manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Original RT600i/RT800i instruction manual exact RT600i table: 45–25000 Hz −3 dB limits, 90 dB at 1 W/1 m, 20–150 W/channel suggestion, compatible with 8-ohm outputs, 6.5-inch woofer, 1-inch tweeter, crossover 2500 Hz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/boston-acoustics-cr65",
+      "model": "Boston Acoustics CR65",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/22095220/boston-acoustics-cr55-user-manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Second-generation CR55/65/75/85 manufacturer manual table: CR65 65–20000 Hz ±3 dB, 88 dB, 5.25-inch woofer, 0.75-inch tweeter, 4200 Hz crossover. Both 8 Ω nominal, 15–100 W amplifier suggestion, sensitivity stated 1 W (2.83 V) at 1 m."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/boston-acoustics-cr75",
+      "model": "Boston Acoustics CR75",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/22095220/boston-acoustics-cr55-user-manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Second-generation CR55/65/75/85 manufacturer manual table: CR75 52–20000 Hz ±3 dB, 89 dB, 6.5-inch woofer, 1-inch tweeter, 2500 Hz crossover. Both 8 Ω nominal, 15–100 W amplifier suggestion, sensitivity stated 1 W (2.83 V) at 1 m."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-10-2",
+      "model": "Wharfedale Diamond 10.2",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.plus/m/931767f2eed2074b890d788580b22a1b61ca060f0bc231c42d583e12d6fe5e0a",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Original Diamond 10 series manual converted table, exact 10.2 column: standmount, 165 mm woofer, 25 mm tweeter, 6 Ω nominal, 86 dB 1 W/1 m, 20–100 W recommendation, nominal 40–24000 Hz without tolerance."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/bic-america-f12",
+      "model": "BIC America F12",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.bicamerica.com/products/formula-f-12",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Recovered local research field check against original manufacturer document, December 3: Manufacturer Formula F-12 exact table: 12-inch powered sub, 150 W RMS continuous, 475 W dynamic peak, 25–200 Hz with no tolerance; adjustable crossover. No input/through-filter confirmation."
             ]
           }
         ],

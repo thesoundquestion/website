@@ -9504,6 +9504,582 @@
       "testedScenarios": [
         "tests/reviewed-mixed-batch17.test.mjs"
       ]
+    },
+    "research/source/denon-dcd-1800r": {
+      "model": "Denon DCD-1800R",
+      "fingerprint": "8c3be3f3",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualzz.com/doc/21839458/denon-dcd-1800r-cd-player-service-manual",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Service manual specification: stereo CD, 2 V RMS, 5–20 kHz printed +0.5 dB (tolerance ambiguity), 95 dB dynamic range, 96 dB SNR, 0.003% distortion at 1 kHz, headphone socket. Original load claim not promoted."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Use the actual rear-panel line outputs as documented on your unit. The extracted tolerance is ambiguous; no matching or headphone drive approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/sony-cdp-190": {
+      "model": "Sony CDP-190",
+      "fingerprint": "9d837adf",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.notice-facile.com/en/manual/1337343/sony%2Bcdp-190",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Owner manual actual output table: line RCA 2 V at 50 kΩ, load >10 kΩ; phones max 14 mW into 32 Ω. RMS convention not explicit."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Confirm downstream line-input load and separate headphone requirements; no headphone drive calculation. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/sony-cdp-490": {
+      "model": "Sony CDP-490",
+      "fingerprint": "9fa2ef25",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/3309006/Sony-Cdp-490.html?page=3",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Service manual p3: RCA and headphone outputs; 2 V at 50 kΩ, load >10 kΩ, max headphone 10 mW at 32 Ω; response 2–20 kHz ±0.5 dB, SNR >100, dynamic range >92 dB; harmonic distortion <0.008%."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The headphone rating is conditional and does not certify suitability for every headphone. Check regional mains label. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/technics-sl-pg340a": {
+      "model": "Technics SL-PG340A",
+      "fingerprint": "d37e820b",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/4366830/Technics-Sl-Pg340a.html",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: European manufacturer service manual front-page table matches recovered fields; 2 V at 0 dB, 600 Ω, >10 kΩ, 2–20 kHz ±0.5 dB, 96 dB dynamic range and 100 dB SNR; 0.004% THD at 1 kHz 0 dB. AC 230–240 V 50/60 Hz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "European service document; check the actual mains rating. Output connector type unverified; no automatic routing. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/technics-sl-pg420a": {
+      "model": "Technics SL-PG420A",
+      "fingerprint": "3d4c1f54",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/3743148/Technics-Sl-Pg420a.html",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Service manual front page matches recovered level/load and 15 mW max adjustable phones at 32 Ω; 96 dB dynamic range, 100 dB SNR. Frequency response printed +0.5 dB; withhold ± tolerance. AC 230–240 V 50/60 Hz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Line connector type and exact tolerance unverified. Check regional mains and headphone load independently. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/technics-sl-pg460a": {
+      "model": "Technics SL-PG460A",
+      "fingerprint": "6425d1d2",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://audiocircuit.dk/downloads/technics/Technics-SLPG460A-cd-sm.pdf#page=1",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Original service manual p1 screenshot confirms 2 V at 0 dB, 600 Ω, >10 kΩ, 2–20 kHz ±0.5 dB, 96 dB dynamic range, 100 dB SNR, 0.004% THD and 15 mW max adjustable headphone into 32 Ω. European AC 230–240 V."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "European service document; confirm actual mains and rear connectors. No automatic headphone or line-level qualification. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/technics-sl-pg390": {
+      "model": "Technics SL-PG390",
+      "fingerprint": "1d74372c",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.notice-facile.com/en/manual/1336547/technics%2Bsl-pg490",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Shared original SL-PG590/490/390 operating manual, back-cover technical table: 390 and 490 separate from 590; 2 V at 0 dB, 2–20 kHz ±1 dB, 92 dB dynamic range, 0.007% THD at 1 kHz 0 dB. Headphones and remote output level specifically 490/590 only."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Shared family manual. Do not apply the 590 specifications to this model; 490/590-only headphone and remote features not assumed. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/technics-sl-pg490": {
+      "model": "Technics SL-PG490",
+      "fingerprint": "7136ab11",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.notice-facile.com/en/manual/1336547/technics%2Bsl-pg490",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Shared original SL-PG590/490/390 operating manual, back-cover technical table: 390 and 490 separate from 590; 2 V at 0 dB, 2–20 kHz ±1 dB, 92 dB dynamic range, 0.007% THD at 1 kHz 0 dB. Headphones and remote output level specifically 490/590 only."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Shared family manual. Do not apply the 590 specifications to this model; headphone and remote output controls documented. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/yamaha-cdx-480": {
+      "model": "Yamaha CDX-480",
+      "fingerprint": "67f79f07",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualzz.com/doc/65674434/yamaha-cdx-880--cdx-580--cdx-480-compact-disc-player-owne...",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Original shared 880/580/480 manual connection diagram: 480 stereo analog LINE OUT, headphone socket and remote level; no higher-model digital sockets inferred."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Use the line output with a line input; remote level setting can affect level. Do not copy the 580/880 sockets or ratings. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/yamaha-cdx-570": {
+      "model": "Yamaha CDX-570",
+      "fingerprint": "0658475e",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/4258281/Yamaha-Cdx-470.html",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Shared 470/570 service manual specifically p8 CDX-570 table matches original 2 V RMS at 1 kHz 0 dB, EIAJ SNR 115 dB, dynamic range 98 dB, 0.003% THD+N, 10–20 kHz ±0.5 dB. Exact voltage tolerance and connectors withheld."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check the actual rear-panel output and mains label. Published level not a guarantee of compatibility. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/source/pioneer-pd-4300": {
+      "model": "Pioneer PD-4300",
+      "fingerprint": "979caf1c",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/4173876/Pioneer-Pd-4300.html?page=15",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Manufacturer 1989 operating instructions p15 specify 1.8 V stereo output. Conditions not complete in extracted table."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Confirm actual rear connectors and downstream load; published output level is not a routing guarantee. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/speaker/insignia-ns-b2111": {
+      "model": "Insignia NS-B2111",
+      "fingerprint": "e8ab8330",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualzilla.com/doc/7026605/insignia-ns-b2111-user-s-manual",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Owner manual spec table exact model: 8 Ω, 120 W max, 90 dB with reference unstated, 50–20 kHz without tolerance, 6.5-inch woofer, 0.8-inch coax tweeter; banana plugs supported."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Published 90 dB has no confirmed reference. Maximum power is not continuous handling or an amplifier requirement. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/speaker/polk-lsim-703": {
+      "model": "Polk LSiM 703",
+      "fingerprint": "db2c7115",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/en-ca/product/archive/archive-bookshelf-speakers/lsi-m703/112662.html",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Canadian Polk archive exact LSi M703: 8 Ω nominal, 50–30000 Hz −3 dB limits, overall 36–40000 Hz without tolerance, 20–200 W recommendation, 2800 Hz tweeter-mid crossover."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Minimum impedance and sensitivity are not verified. The manufacturer amplifier suggestion is not a compatibility guarantee. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/speaker/polk-rt600i": {
+      "model": "Polk RT600i",
+      "fingerprint": "9d50ea58",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuzoid.com/manuals/2JNj8-Polk%20Audio%20RT600I%20Owner%27s%20manual",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Original RT600i/RT800i instruction manual exact RT600i table: 45–25000 Hz −3 dB limits, 90 dB at 1 W/1 m, 20–150 W/channel suggestion, compatible with 8-ohm outputs, 6.5-inch woofer, 1-inch tweeter, crossover 2500 Hz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Do not convert the 8-ohm compatibility wording into measured speaker impedance. Compare bass at the same response tolerance. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/speaker/boston-acoustics-cr65": {
+      "model": "Boston Acoustics CR65",
+      "fingerprint": "d4caf7c6",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualzz.com/doc/22095220/boston-acoustics-cr55-user-manual",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Second-generation CR55/65/75/85 manufacturer manual table: CR65 65–20000 Hz ±3 dB, 88 dB, 5.25-inch woofer, 0.75-inch tweeter, 4200 Hz crossover. Both 8 Ω nominal, 15–100 W amplifier suggestion, sensitivity stated 1 W (2.83 V) at 1 m."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Second-generation model; check cabinet/label against the manual. Minimum impedance unverified; nominal load is not a safety approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/speaker/boston-acoustics-cr75": {
+      "model": "Boston Acoustics CR75",
+      "fingerprint": "7e8e8608",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualzz.com/doc/22095220/boston-acoustics-cr55-user-manual",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Second-generation CR55/65/75/85 manufacturer manual table: CR75 52–20000 Hz ±3 dB, 89 dB, 6.5-inch woofer, 1-inch tweeter, 2500 Hz crossover. Both 8 Ω nominal, 15–100 W amplifier suggestion, sensitivity stated 1 W (2.83 V) at 1 m."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Second-generation model; check cabinet/label against the manual. Minimum impedance unverified; nominal load is not a safety approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/speaker/wharfedale-diamond-10-2": {
+      "model": "Wharfedale Diamond 10.2",
+      "fingerprint": "6a9a9361",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.plus/m/931767f2eed2074b890d788580b22a1b61ca060f0bc231c42d583e12d6fe5e0a",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Original Diamond 10 series manual converted table, exact 10.2 column: standmount, 165 mm woofer, 25 mm tweeter, 6 Ω nominal, 86 dB 1 W/1 m, 20–100 W recommendation, nominal 40–24000 Hz without tolerance."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The 40 Hz endpoint is not a confirmed −3 dB figure. Minimum load unverified. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
+    },
+    "research/subwoofer/bic-america-f12": {
+      "model": "BIC America F12",
+      "fingerprint": "369f6d68",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.bicamerica.com/products/formula-f-12",
+          "claims": "Recovered local research field check against original manufacturer document, December 3: Manufacturer Formula F-12 exact table: 12-inch powered sub, 150 W RMS continuous, 475 W dynamic peak, 25–200 Hz with no tolerance; adjustable crossover. No input/through-filter confirmation."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The large 475 W figure is a peak rating, not continuous output. Frequency range tolerance and main-speaker filtering unknown; confirm actual inputs. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch18.test.mjs"
+      ]
     }
   },
   "examples": {}

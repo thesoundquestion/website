@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 480,
+    "total": 498,
     "baseline": 197,
-    "high": 267,
+    "high": 273,
     "medium": 100,
-    "lower": 113,
+    "lower": 125,
     "grandfathered": 195,
-    "certified": 285,
+    "certified": 303,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2622,6 +2622,34 @@
       "fingerprint": "56e4fda320ccf032"
     },
     {
+      "id": "research/speaker/boston-acoustics-cr65",
+      "model": "Boston Acoustics CR65",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "f1374253045688bf"
+    },
+    {
+      "id": "research/speaker/boston-acoustics-cr75",
+      "model": "Boston Acoustics CR75",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d1807fcf2b9d3c37"
+    },
+    {
       "id": "research/speaker/dali-spektor-2",
       "model": "DALI Spektor 2",
       "categories": [
@@ -2956,6 +2984,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 1,
       "fingerprint": "2f7d3b0df01d16d1"
+    },
+    {
+      "id": "research/speaker/insignia-ns-b2111",
+      "model": "Insignia NS-B2111",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "16f922f6b9008711"
     },
     {
       "id": "research/speaker/jamo-c-91",
@@ -3490,6 +3532,20 @@
       "fingerprint": "e5e4476e5a9f821e"
     },
     {
+      "id": "research/speaker/polk-lsim-703",
+      "model": "Polk LSiM 703",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "8ce1edb371de891c"
+    },
+    {
       "id": "research/speaker/polk-monitor-xt35",
       "model": "Polk Monitor XT35",
       "categories": [
@@ -3502,6 +3558,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "6a9e76cc51131541"
+    },
+    {
+      "id": "research/speaker/polk-rt600i",
+      "model": "Polk RT600i",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "178321e302741aba"
     },
     {
       "id": "research/speaker/polk-signature-elite-es10",
@@ -3642,6 +3712,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "e34e1f321fe65954"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-10-2",
+      "model": "Wharfedale Diamond 10.2",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "81868a0593dc5bfe"
     },
     {
       "id": "research/speaker/wharfedale-diamond-12-1i",
@@ -5843,6 +5927,20 @@
       "fingerprint": "e348a6ef7342937a"
     },
     {
+      "id": "research/source/denon-dcd-1800r",
+      "model": "Denon DCD-1800R",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "7a28847ac5f55d39"
+    },
+    {
       "id": "research/source/eversolo-dac-z6",
       "model": "Eversolo DAC-Z6",
       "categories": [
@@ -5969,6 +6067,20 @@
       "fingerprint": "58c48f3b44e38ebd"
     },
     {
+      "id": "research/source/pioneer-pd-4300",
+      "model": "Pioneer PD-4300",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "783308490c4594c6"
+    },
+    {
       "id": "research/source/schiit-modi-3-plus",
       "model": "Schiit Modi 3+",
       "categories": [
@@ -5997,6 +6109,34 @@
       "fingerprint": "a7a72e9d875ee614"
     },
     {
+      "id": "research/source/sony-cdp-190",
+      "model": "Sony CDP-190",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "310d76f9cb3019b8"
+    },
+    {
+      "id": "research/source/sony-cdp-490",
+      "model": "Sony CDP-490",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "bfc67be4dab3ffee"
+    },
+    {
       "id": "research/source/tandberg-3015a",
       "model": "Tandberg 3015A",
       "categories": [
@@ -6023,6 +6163,76 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "67fcc36f505be8ad"
+    },
+    {
+      "id": "research/source/technics-sl-pg340a",
+      "model": "Technics SL-PG340A",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f8c6ec9dce4e7699"
+    },
+    {
+      "id": "research/source/technics-sl-pg390",
+      "model": "Technics SL-PG390",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b3a808ed537926a2"
+    },
+    {
+      "id": "research/source/technics-sl-pg420a",
+      "model": "Technics SL-PG420A",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "73245aafec01589f"
+    },
+    {
+      "id": "research/source/technics-sl-pg460a",
+      "model": "Technics SL-PG460A",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "ba4caf53a1953769"
+    },
+    {
+      "id": "research/source/technics-sl-pg490",
+      "model": "Technics SL-PG490",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "da4f05d4d12da85f"
     },
     {
       "id": "research/source/topping-e70-velvet",
@@ -6107,6 +6317,48 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "f2b92cbc0fe00cb1"
+    },
+    {
+      "id": "research/source/yamaha-cdx-480",
+      "model": "Yamaha CDX-480",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "4dfa4a4fa37c3c11"
+    },
+    {
+      "id": "research/source/yamaha-cdx-570",
+      "model": "Yamaha CDX-570",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "8097f3af29079438"
+    },
+    {
+      "id": "research/subwoofer/bic-america-f12",
+      "model": "BIC America F12",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "e4f1f67f47718e4c"
     },
     {
       "id": "research/subwoofer/dayton-audio-sub-1000",
