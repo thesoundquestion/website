@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 199,
-    "source_review_pending": 81,
+    "admitted_comparison_only": 205,
+    "source_review_pending": 75,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -391,7 +391,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/loxjie-a40"
     },
     {
       "model": "SMSL AO300",
@@ -1331,7 +1332,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/yamaha-ax-592"
     },
     {
       "model": "Yamaha CA-1000",
@@ -1340,7 +1342,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/yamaha-ca-1000"
     },
     {
       "model": "Audient EVO SP8",
@@ -1767,7 +1770,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/marantz-sr4320"
     },
     {
       "model": "NAD 7100",
@@ -1849,7 +1853,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/yamaha-rx-596"
     },
     {
       "model": "WiiM Pro Plus",
@@ -2561,7 +2566,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/sabaj-a4"
     },
     {
       "model": "SMSL A12",

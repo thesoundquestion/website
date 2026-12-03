@@ -4961,6 +4961,118 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/loxjie-a40": {
+      "fingerprint": "a18001a48cc96492",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0798/6957/5406/files/LOXJIE-A40-Manual.pdf?v=1787801432#page=12",
+          "fields": "Official Sabaj/LOXJIE manual index alternate resolves earlier inaccessible product page. English specification and connections visually reviewed pages 12 and 14: 165 W x2 at 4 Ω, 85 W x2 at 8 Ω; separate THD+N 0.003% not tied to rated power; RCA, USB audio, optical, coaxial, Bluetooth, phono (type not established), HDMI ARC, speaker terminals, sub out, 4.4 and 6.35 mm headphone jacks; AC 100–240 V. Main high pass unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/sabaj-a4": {
+      "fingerprint": "6a14eaa3a0f9ba8c",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0798/6957/5406/files/A4.pdf?v=1787638909#page=7",
+          "fields": "Official manual English pp7–8 visually reviewed: stereo speaker 80 W+80 W at 4 Ω; separate 0.04% power amp THD+N not tied to rated power; headphone 60 mW+60 mW at 32 Ω; AUX/USB/Bluetooth/optical/coaxial input, sub out, speaker terminals, 3.5 mm headphone; DC 19–24 V. Sub filtering unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/yamaha-rx-596": {
+      "fingerprint": "fa9e8b371dc3b613",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://usa.yamaha.com/files/download/other_assets/6/314126/RX-596.pdf#page=23",
+          "fields": "North American/Australian manual printed pp6,21 visually reviewed: minimum RMS 80 W+80 W 8 Ω 20 Hz–20 kHz 0.025% THD, 90 W+90 W 6 Ω 0.05% THD same band; dynamic 120/140/180/200 W at 8/6/4/2 Ω not continuous; EIAJ maximum general model only. MM phono 2.5 mV/47k; line 150 mV/47k; record out 150 mV/1.5k; headphone jack rated 0.3 V under 8-ohm/0.025% THD spec, impedance 680 Ω; separate A/B speaker outputs, not independent channels. AC120 V 60 Hz US/Canada."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/yamaha-ax-592": {
+      "fingerprint": "2fb6fed7b6371d22",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
+          "fields": "Factory manual page 22 visually inspected: minimum RMS 100+100 W at 8 Ω 0.015% THD; 120+120 W at 6 Ω 0.03% THD; 20 Hz–20 kHz both; dynamic 140/170/220/290 W at 8/6/4/2 Ω; MM 2.5 mV/47k, MC 160 µV/250 Ω; line, main input, pre output, record output, headphone jack; regional supply differences."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/yamaha-ca-1000": {
+      "fingerprint": "8ea9ca45df4732ae",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://audiocircuit.dk/downloads/yamaha/Yamaha-CA1000-int-sm.pdf#page=1",
+          "fields": "Yamaha original service manual p1 visually inspected: 70 W x2 at 8 Ω and 85 W x2 at 4 Ω in class B; 15 W x2 at 8 Ω class A, all audio band both channels; rated THD 0.1% both modes. Phono 1 MC or MM, phono 2 MM, aux/tuner/tape, tape record out, pre out, speaker terminals and headphone jack. Regional voltage variants."
+        },
+        {
+          "url": "https://uk.yamaha.com/en/audio/home-audio/explore/hifi-components/hifi-history/integrated-amplifier/",
+          "fields": "Manufacturer historical summary confirms 70 W x2 class B and 15 W x2 class A, 20 Hz–20 kHz, 0.1% THD, both channels."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/marantz-sr4320": {
+      "fingerprint": "e2d9d50070cdce63",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/on/demandware.static/-/Library-Sites-marantz_northamerica_shared/default/dwb1df7cc7/archive-downloads/2006marantzcatalogv2.pdf#page=28",
+          "fields": "Manufacturer 2006 catalog p28 visually inspected: stereo receiver, 80 W x2 headline, seven audio inputs including phono, preamp out/main amp in, speaker A/B/A+B, front headphone jack. Rating load, distortion, phono type and A/B load limits not specified on model page."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}

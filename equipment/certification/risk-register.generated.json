@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 457,
+    "total": 463,
     "baseline": 197,
-    "high": 249,
+    "high": 255,
     "medium": 100,
     "lower": 108,
     "grandfathered": 195,
-    "certified": 262,
+    "certified": 268,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1992,6 +1992,20 @@
       "fingerprint": "69efae52daac4f39"
     },
     {
+      "id": "research/amp/loxjie-a40",
+      "model": "Loxjie A40",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a18001a48cc96492"
+    },
+    {
       "id": "research/amp/marantz-cinema-40",
       "model": "Marantz CINEMA 40",
       "categories": [
@@ -2032,6 +2046,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "55168dde51451aeb"
+    },
+    {
+      "id": "research/amp/marantz-sr4320",
+      "model": "Marantz SR4320",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "e2d9d50070cdce63"
     },
     {
       "id": "research/amp/marantz-sr6010",
@@ -2132,6 +2160,20 @@
       "fingerprint": "fb6edc8e990df122"
     },
     {
+      "id": "research/amp/sabaj-a4",
+      "model": "Sabaj A4",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "6a14eaa3a0f9ba8c"
+    },
+    {
       "id": "research/amp/smsl-a12",
       "model": "SMSL A12",
       "categories": [
@@ -2230,6 +2272,34 @@
       "fingerprint": "82c1aced610289d1"
     },
     {
+      "id": "research/amp/yamaha-ax-592",
+      "model": "Yamaha AX-592",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "2fb6fed7b6371d22"
+    },
+    {
+      "id": "research/amp/yamaha-ca-1000",
+      "model": "Yamaha CA-1000",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "8ea9ca45df4732ae"
+    },
+    {
       "id": "research/amp/yamaha-r-s300",
       "model": "Yamaha R-S300",
       "categories": [
@@ -2242,6 +2312,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "bbfedd8c2f787ad2"
+    },
+    {
+      "id": "research/amp/yamaha-rx-596",
+      "model": "Yamaha RX-596",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "fa9e8b371dc3b613"
     },
     {
       "id": "research/amp/yamaha-rx-a670",

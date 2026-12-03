@@ -15,9 +15,9 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 457,
+    "totalModels": 463,
     "byCategory": {
-      "amp": 91,
+      "amp": 97,
       "headphone": 45,
       "speaker": 142,
       "source": 39,
@@ -31,7 +31,7 @@
       "subwoofer": 14,
       "turntable": 28
     },
-    "researchProfiles": 311,
+    "researchProfiles": 317,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -16787,6 +16787,133 @@
       }
     },
     {
+      "id": "research/amp/loxjie-a40",
+      "model": "Loxjie A40",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "loxjie-a40",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 165,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "Published stereo rating; linked distortion, duration and simultaneous test unspecified"
+              },
+              {
+                "wattsPerChannel": 85,
+                "loadOhms": 8,
+                "channelsDriven": null,
+                "testConditions": "Published stereo rating; linked distortion, duration and simultaneous test unspecified"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "usb_audio",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "Separate 0.003% THD+N not established at rated power. Main speaker filtering unknown."
+          },
+          "note": "HDMI ARC is TV audio return; phono input cartridge type remains unverified. Sub output does not establish filtering of the main speakers. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0798/6957/5406/files/LOXJIE-A40-Manual.pdf?v=1787801432#page=12",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Official Sabaj/LOXJIE manual index alternate resolves earlier inaccessible product page. English specification and connections visually reviewed pages 12 and 14: 165 W x2 at 4 Ω, 85 W x2 at 8 Ω; separate THD+N 0.003% not tied to rated power; RCA, USB audio, optical, coaxial, Bluetooth, phono (type not established), HDMI ARC, speaker terminals, sub out, 4.4 and 6.35 mm headphone jacks; AC 100–240 V. Main high pass unknown."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/marantz-cinema-40",
       "model": "Marantz CINEMA 40",
       "aliases": [],
@@ -17016,6 +17143,90 @@
             "NA manual printed p20 visually checked: 80 W/ch at 8 ohms and 100 W/ch at 4 ohms across 20 Hz–20 kHz; 8-ohm THD 0.08%; connections listed in factory manual."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/marantz-sr4320",
+      "model": "Marantz SR4320",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-sr4320",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo receiver",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [],
+            "physicalInputTypes": [
+              "rca_line"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "headphone_out"
+            ],
+            "ratingCaveat": "80 W x2 headline lacks load/THD conditions on reviewed page; structured power withheld."
+          },
+          "note": "Phono and pre/main connections are documented; confirm cartridge type and speaker-load requirements in the exact manual before connecting. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/on/demandware.static/-/Library-Sites-marantz_northamerica_shared/default/dwb1df7cc7/archive-downloads/2006marantzcatalogv2.pdf#page=28",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer 2006 catalog p28 visually inspected: stereo receiver, 80 W x2 headline, seven audio inputs including phono, preamp out/main amp in, speaker A/B/A+B, front headphone jack. Rating load, distortion, phono type and A/B load limits not specified on model page."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
@@ -17538,6 +17749,128 @@
             "Canadian table states 140 W minimum RMS, 8 ohms, both channels, 20 Hz–20 kHz, 0.08% THD. Despite all-channels heading, test explicitly says both channels."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/sabaj-a4",
+      "model": "Sabaj A4",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sabaj-a4",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 80,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "Published speaker output x2; duration and distortion at rated output unspecified"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "usb_audio",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "subwoofer_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "Separate 0.04% amplifier distortion is not tied to rated output; headphone figures separate.",
+            "powerSupply": "19–24 V DC"
+          },
+          "note": "Check the actual DC adapter. The subwoofer output does not establish a main-speaker high-pass. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0798/6957/5406/files/A4.pdf?v=1787638909#page=7",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Official manual English pp7–8 visually reviewed: stereo speaker 80 W+80 W at 4 Ω; separate 0.04% power amp THD+N not tied to rated power; headphone 60 mW+60 mW at 32 Ω; AUX/USB/Bluetooth/optical/coaxial input, sub out, speaker terminals, 3.5 mm headphone; DC 19–24 V. Sub filtering unknown."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
@@ -18353,6 +18686,251 @@
       }
     },
     {
+      "id": "research/amp/yamaha-ax-592",
+      "model": "Yamaha AX-592",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mm",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mc",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "yamaha-ax-592",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 100,
+                "loadOhms": 8,
+                "channelsDriven": null,
+                "testConditions": "Minimum RMS, 20 Hz–20 kHz, 0.015% THD"
+              },
+              {
+                "wattsPerChannel": 120,
+                "loadOhms": 6,
+                "channelsDriven": null,
+                "testConditions": "Minimum RMS, 20 Hz–20 kHz, 0.03% THD"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono_mm",
+              "phono_mc"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "rec_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "Dynamic and region-specific figures not treated as continuous ratings.",
+            "powerSupply": "US/Canada AC120 V 60 Hz; other regional models differ"
+          },
+          "note": "Separate pre-out and main-in are documented. Check the coupler and speaker impedance selector configuration before use. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Factory manual page 22 visually inspected: minimum RMS 100+100 W at 8 Ω 0.015% THD; 120+120 W at 6 Ω 0.03% THD; 20 Hz–20 kHz both; dynamic 140/170/220/290 W at 8/6/4/2 Ω; MM 2.5 mV/47k, MC 160 µV/250 Ω; line, main input, pre output, record output, headphone jack; regional supply differences."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/yamaha-ca-1000",
+      "model": "Yamaha CA-1000",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mm",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mc",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "yamaha-ca-1000",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo integrated amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 70,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "Class B mode; 20 Hz–20 kHz, 0.1% THD at rated output"
+              },
+              {
+                "wattsPerChannel": 85,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "Class B mode; 20 Hz–20 kHz, 0.1% THD at rated output"
+              },
+              {
+                "wattsPerChannel": 15,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "Class A mode; 20 Hz–20 kHz, 0.1% THD at rated output"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono_mm",
+              "phono_mc"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "rec_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "Original service manual resolves conflicting retrospective Class A claim; mode-specific ratings are not interchangeable."
+          },
+          "note": "Original CA-1000, not II or III. Confirm operating mode and ventilation. Do not assume the Class B rating applies in Class A. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://audiocircuit.dk/downloads/yamaha/Yamaha-CA1000-int-sm.pdf#page=1",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Yamaha original service manual p1 visually inspected: 70 W x2 at 8 Ω and 85 W x2 at 4 Ω in class B; 15 W x2 at 8 Ω class A, all audio band both channels; rated THD 0.1% both modes. Phono 1 MC or MM, phono 2 MM, aux/tuner/tape, tape record out, pre out, speaker terminals and headphone jack. Regional voltage variants."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://uk.yamaha.com/en/audio/home-audio/explore/hifi-components/hifi-history/integrated-amplifier/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer historical summary confirms 70 W x2 class B and 15 W x2 class A, 20 Hz–20 kHz, 0.1% THD, both channels."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/yamaha-r-s300",
       "model": "Yamaha R-S300",
       "aliases": [],
@@ -18414,6 +18992,116 @@
             "Canada specification table: 50+50 W 8 ohms audio band 0.04% THD, sub out, separate dynamic ratings."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/yamaha-rx-596",
+      "model": "Yamaha RX-596",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono_mm",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "yamaha-rx-596",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo receiver",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 80,
+                "loadOhms": 8,
+                "channelsDriven": null,
+                "testConditions": "Minimum RMS, 20 Hz–20 kHz, 0.025% THD"
+              },
+              {
+                "wattsPerChannel": 90,
+                "loadOhms": 6,
+                "channelsDriven": null,
+                "testConditions": "Minimum RMS, 20 Hz–20 kHz, 0.05% THD"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono_mm"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "rec_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "Dynamic ratings separate; EIAJ maximum applies to general model only.",
+            "powerSupply": "US/Canada AC120 V 60 Hz"
+          },
+          "note": "A and B terminals share the stereo amplifier; check the manual and actual impedance selector setting before connecting two pairs. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://usa.yamaha.com/files/download/other_assets/6/314126/RX-596.pdf#page=23",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "North American/Australian manual printed pp6,21 visually reviewed: minimum RMS 80 W+80 W 8 Ω 20 Hz–20 kHz 0.025% THD, 90 W+90 W 6 Ω 0.05% THD same band; dynamic 120/140/180/200 W at 8/6/4/2 Ω not continuous; EIAJ maximum general model only. MM phono 2.5 mV/47k; line 150 mV/47k; record out 150 mV/1.5k; headphone jack rated 0.3 V under 8-ohm/0.025% THD spec, impedance 680 Ω; separate A/B speaker outputs, not independent channels. AC120 V 60 Hz US/Canada."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
