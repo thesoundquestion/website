@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+
+const base = process.env.TSQ_PREVIEW_URL || 'http://127.0.0.1:8766';
+const browser = await chromium.launch({
+  ...(process.env.TSQ_CHROMIUM ? {executablePath: process.env.TSQ_CHROMIUM} : {channel:'chrome'}),
+  headless:true, args:['--no-sandbox']
+});
+const url = base + '/labs/four-speaker-test/';
+try {
+  for (const [name, viewport] of [['desktop',{width:1365,height:900}],['mobile',{width:390,height:844}]]) {
+    const context = await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+    const page = await context.newPage();
+    const errors = [];
+    const tracks = new Set();
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => {
+      if (response.ok() && response.url().endsWith('.flac')) tracks.add(new URL(response.url()).pathname);
+    });
+    await context.route('**/*', route => route.request().url().startsWith(base+'/') ? route.continue() : route.abort());
+    await page.addInitScript(() => {
+      window.timedStarts = [];
+      window.gainChanges = [];
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        window.timedStarts.push(args);
+        return start.apply(this,args);
+      };
+      const ramp = AudioParam.prototype.linearRampToValueAtTime;
+      AudioParam.prototype.linearRampToValueAtTime = function (...args) {
+        window.gainChanges.push(args);
+        return ramp.apply(this,args);
+      };
+    });
+    assert.equal((await page.goto(url)).status(),200);
+    const seek = page.locator('#speaker-seek');
+    const play = page.locator('#speaker-play');
+    const status = page.locator('#speaker-status');
+    const stage = page.locator('#speaker-stage');
+    assert.match(await stage.getAttribute('aria-label'),/Speaker A, Identity hidden/);
+    assert.equal(await page.locator('#speaker-identities').evaluate(node=>node.open),false);
+    assert.ok(await page.getByText('Paradigm Phantom V1',{exact:false}).first().isHidden());
+    assert.equal(tracks.size,0);
+    await page.getByRole('button',{name:'Load recordings'}).click();
+    await page.getByRole('button',{name:'Recordings ready'}).waitFor({timeout:30000});
+    assert.equal(tracks.size,4);
+    await seek.fill('36');
+    assert.equal(Number(await seek.inputValue()),36);
+    await play.focus();
+    await page.keyboard.press('Space');
+    await page.waitForFunction(()=>document.querySelector('#speaker-play').textContent==='Pause');
+    const initial = await page.evaluate(()=>window.timedStarts);
+    assert.equal(initial.length,4);
+    assert.ok(initial.every(args=>args[0]===initial[0][0] && args[1]===36 && args[2]===24));
+    await page.getByRole('button',{name:'C',exact:true}).click();
+    await page.getByRole('button',{name:'2–4 kHz matched'}).click();
+    assert.equal(await page.evaluate(()=>window.timedStarts.length),4);
+    assert.ok(Number(await seek.inputValue())>=36);
+    const ramps = await page.evaluate(()=>window.gainChanges.slice(-4));
+    assert.equal(ramps.filter(([gain])=>gain>0).length,1);
+    assert.ok(ramps[2][0]>0);
+    assert.match(await status.innerText(),/Speaker C.*Playing/);
+    await play.click();
+    await seek.fill('50');
+    assert.equal(Number(await seek.inputValue()),50);
+    await page.getByRole('button',{name:'Restart'}).click();
+    assert.equal(Number(await seek.inputValue()),0);
+    await page.getByRole('button',{name:'Reveal speaker identities'}).click();
+    assert.match(await stage.getAttribute('aria-label'),/Speaker C, PSB Image B5/);
+    await page.getByRole('button',{name:'Hide speaker identities'}).click();
+    assert.match(await stage.getAttribute('aria-label'),/Identity hidden/);
+    const native = page.locator('#speaker-sequence');
+    await page.getByText('Play the original one-minute Episode 4 sequence',{exact:true}).click();
+    await native.evaluate(video=>video.play());
+    await page.waitForFunction(()=>document.querySelector('#speaker-sequence').currentTime>0);
+    assert.equal(await native.evaluate(audio=>audio.duration),60);
+    assert.equal(tracks.size,5);
+    assert.equal(await play.innerText(),'Play');
+    await play.click();
+    await page.waitForFunction(()=>document.querySelector('#speaker-sequence').paused);
+    await play.click();
+    const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+    assert.equal(overflow,false);
+    assert.deepEqual(errors,[]);
+    await page.getByRole('link',{name:/Explore the graphs/}).click();
+    assert.equal(await page.locator('#speaker-results').evaluate(node=>node.open),false);
+    await page.getByText('Reveal the models, measurements and listening observations',{exact:true}).click();
+    assert.equal(await page.locator('[data-trace]').count(),8);
+    assert.equal(await page.locator('#speaker-results').evaluate(node=>node.open),true);
+    await context.close();
+    console.log('FOUR_SPEAKER_BROWSER_OK '+name+' 4 synchronized tracks, 3 modes, original 60 s master, keyboard, reveal and plots');
+  }
+} finally {
+  await browser.close();
+}

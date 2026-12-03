@@ -1,0 +1,244 @@
+(() => {
+  'use strict';
+
+  const by = id => document.getElementById(id);
+  const letters = ['A', 'B', 'C', 'D'];
+  const labels = {matched: 'Loudness matched', original: 'Original levels', reference: '2–4 kHz matched'};
+  const names = {A: 'Paradigm Phantom V1', B: 'Edifier MR3', C: 'PSB Image B5', D: 'Paradigm Titan V3'};
+  const root = '/assets/speaker-comparison/';
+  const duration = 60;
+  const buttons = [...document.querySelectorAll('[data-speaker]')];
+  const modes = [...document.querySelectorAll('[data-mode]')];
+  const ui = {
+    stage: by('speaker-stage'), letter: by('speaker-letter'),
+    identity: by('speaker-identity'), status: by('speaker-status'),
+    reveal: by('speaker-reveal'), identities: by('speaker-identities'),
+    transport: by('speaker-transport'), prepare: by('speaker-prepare'),
+    play: by('speaker-play'), reset: by('speaker-reset'),
+    seek: by('speaker-seek'), time: by('speaker-time'), sequence: by('speaker-sequence')
+  };
+  if (Object.values(ui).some(element => !element)) return;
+
+  let selected = 'A', mode = 'matched', manifest = null, ctx = null;
+  let buffers = null, nodes = [], gains = [], offset = 0, startedAt = 0;
+  let running = false, starting = false, raf = 0, controller = null;
+
+  function validate(data) {
+    const validPath = (clip, name) => clip?.path === root + name + '.flac' &&
+      Number.isInteger(clip.bytes) && clip.bytes > 0 && clip.bytes <= 12 * 1024 ** 2;
+    if (data?.durationSeconds !== duration || data.commonPlaybackGainDb !== 8 ||
+        !validPath(data.sequence, 'episode-sequence')) return false;
+    return letters.every(letter => {
+      const clip = data.speakers?.[letter];
+      return validPath(clip, 'speaker-' + letter.toLowerCase()) &&
+        clip.gainDb?.original === 0 && Object.keys(labels).every(key =>
+          Number.isFinite(clip.gainDb[key]) && clip.gainDb[key] <= 0 && clip.gainDb[key] >= -30);
+    });
+  }
+
+  function visual() {
+    const name = ui.identities.open ? names[selected] : 'Identity hidden';
+    ui.stage.setAttribute('aria-label', 'Speaker ' + selected + ', ' + name);
+    ui.letter.textContent = selected;
+    ui.identity.textContent = name;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.speaker === selected));
+    for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    ui.reveal.setAttribute('aria-expanded', String(ui.identities.open));
+    ui.reveal.textContent = ui.identities.open ? 'Hide speaker identities' : 'Reveal speaker identities';
+  }
+
+  function status(message) {
+    ui.status.textContent = message ?? ('Speaker ' + selected + ' · ' + labels[mode] +
+      (running ? ' · Playing' : buffers ? ' · Ready' : ' · Load recordings to listen'));
+  }
+
+  function position() {
+    return running ? Math.max(0, Math.min(duration, offset + ctx.currentTime - startedAt)) : offset;
+  }
+
+  function clock(seconds) {
+    return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+  }
+
+  function setTransport() {
+    const seconds = position();
+    ui.seek.value = String(seconds);
+    ui.seek.setAttribute('aria-valuetext', clock(seconds) + ' of 1:00');
+    ui.time.textContent = clock(seconds) + ' / 1:00';
+    ui.play.textContent = running ? 'Pause' : 'Play';
+    ui.play.disabled = starting || !buffers;
+    ui.reset.disabled = !buffers;
+    ui.seek.disabled = !buffers;
+  }
+
+  function target(letter) {
+    return letter === selected
+      ? 10 ** ((manifest.commonPlaybackGainDb + manifest.speakers[letter].gainDb[mode]) / 20) : 0;
+  }
+
+  function switchGain() {
+    if (!running) return;
+    const now = Math.max(ctx.currentTime, startedAt);
+    for (const [i, node] of gains.entries()) {
+      const gain = node.gain;
+      if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(now);
+      else {
+        const value = gain.value;
+        gain.cancelScheduledValues(now);
+        gain.setValueAtTime(value, now);
+      }
+      gain.linearRampToValueAtTime(target(letters[i]), now + .005);
+    }
+  }
+
+  function stopNodes() {
+    cancelAnimationFrame(raf);
+    for (const node of nodes) {
+      node.onended = null;
+      try { node.stop(); } catch {}
+      node.disconnect();
+    }
+    for (const node of gains) node.disconnect();
+    nodes = [];
+    gains = [];
+  }
+
+  function pause() {
+    if (running) offset = position();
+    running = false;
+    stopNodes();
+    setTransport();
+    status();
+  }
+
+  function tick() {
+    setTransport();
+    if (running) raf = requestAnimationFrame(tick);
+  }
+
+  async function play() {
+    if (!buffers || running || starting) return;
+    starting = true;
+    setTransport();
+    ui.sequence.pause();
+    try {
+      await ctx.resume();
+      if (!ui.sequence.paused) return;
+      if (offset >= duration - .001) offset = 0;
+      startedAt = ctx.currentTime + .025;
+      const at = startedAt;
+      for (const [i, buffer] of buffers.entries()) {
+        const node = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        node.buffer = buffer;
+        gain.gain.setValueAtTime(target(letters[i]), at);
+        node.connect(gain).connect(ctx.destination);
+        nodes.push(node);
+        gains.push(gain);
+      }
+      nodes[0].onended = () => {
+        offset = duration;
+        pause();
+        status('End of excerpt. Press Play to listen again.');
+      };
+      for (const node of nodes) node.start(at, offset, duration - offset);
+      running = true;
+      status();
+      tick();
+    } catch {
+      pause();
+      status('Playback could not start. Try Play again.');
+    } finally {
+      starting = false;
+      setTransport();
+    }
+  }
+
+  async function prepare() {
+    if (!manifest || buffers || controller) return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) {
+      status('This browser cannot switch recordings in sync. You can still play the original sequence below.');
+      return;
+    }
+    controller = new AbortController();
+    const {signal} = controller;
+    ui.prepare.disabled = true;
+    let downloaded = 0, decoded = 0;
+    const loaded = [];
+    try {
+      ctx ??= new Audio({latencyHint: 'interactive'});
+      await ctx.resume();
+      for (const [i, letter] of letters.entries()) {
+        status('Loading recording ' + (i + 1) + ' of 4…');
+        const clip = manifest.speakers[letter];
+        const response = await fetch(clip.path, {signal, cache: 'force-cache'});
+        if (!response.ok) throw Error('Download failed');
+        const raw = await response.arrayBuffer();
+        downloaded += raw.byteLength;
+        if (raw.byteLength !== clip.bytes || downloaded > 32 * 1024 ** 2) throw Error('Unexpected file size');
+        const buffer = await ctx.decodeAudioData(raw);
+        decoded += buffer.length * buffer.numberOfChannels * 4;
+        if (buffer.numberOfChannels !== 2 || Math.abs(buffer.duration - duration) > .001 ||
+            decoded > 128 * 1024 ** 2) throw Error('Unexpected audio format');
+        loaded.push(buffer);
+      }
+      if (signal.aborted) return;
+      buffers = loaded;
+      ui.prepare.textContent = 'Recordings ready';
+      setTransport();
+      status();
+    } catch {
+      status('The comparison recordings could not load. Try again, or play the original sequence below.');
+    } finally {
+      controller = null;
+      ui.prepare.disabled = Boolean(buffers);
+    }
+  }
+
+  for (const button of buttons) button.addEventListener('click', () => {
+    selected = button.dataset.speaker;
+    visual();
+    switchGain();
+    if (!controller) status();
+  });
+  for (const button of modes) button.addEventListener('click', () => {
+    mode = button.dataset.mode;
+    visual();
+    switchGain();
+    if (!controller) status();
+  });
+  ui.reveal.addEventListener('click', () => { ui.identities.open = !ui.identities.open; visual(); });
+  ui.identities.addEventListener('toggle', visual);
+  ui.prepare.addEventListener('click', prepare);
+  ui.play.addEventListener('click', () => running ? pause() : play());
+  ui.reset.addEventListener('click', () => {
+    const resume = running;
+    pause();
+    offset = 0;
+    setTransport();
+    if (resume) play();
+  });
+  ui.seek.addEventListener('input', () => {
+    const next = Number(ui.seek.value);
+    const resume = running;
+    pause();
+    offset = next;
+    setTransport();
+    if (resume && offset < duration) play();
+  });
+  ui.sequence.addEventListener('play', pause);
+  window.addEventListener('pagehide', () => { controller?.abort(); pause(); });
+
+  visual();
+  setTransport();
+  fetch(root + 'manifest.json')
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      if (!validate(data)) throw Error('Invalid media catalog');
+      manifest = data;
+      ui.transport.hidden = false;
+      status();
+    })
+    .catch(() => status('The synchronized player could not load. The original sequence is available below.'));
+})();

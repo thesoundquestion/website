@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "durationSeconds": 60,
+  "sampleRate": 48000,
+  "channels": 2,
+  "sourceExcerptSeconds": [
+    29,
+    89
+  ],
+  "sequence": {
+    "path": "/assets/speaker-comparison/episode-sequence.flac",
+    "bytes": 10875715,
+    "sha256": "bfcdfe6f6d0b4ce9a77c7e595338d2ab8d65569f1393e053cb3130230fb7cf7b"
+  },
+  "speakers": {
+    "A": {
+      "path": "/assets/speaker-comparison/speaker-a.flac",
+      "bytes": 4225303,
+      "sha256": "bf07c4743e2a137dbdbea8338185c6c395d6c9859bdb43a57479493c9c9e332b",
+      "gainDb": {
+        "original": 0,
+        "matched": -5.1,
+        "reference": -4.64148
+      }
+    },
+    "B": {
+      "path": "/assets/speaker-comparison/speaker-b.flac",
+      "bytes": 3888544,
+      "sha256": "d5109ee591e3ef70d704939ced0a02e41d7ef43913fbc4d54fc4d55ad9643c9c",
+      "gainDb": {
+        "original": 0,
+        "matched": 0.0,
+        "reference": 0.0
+      }
+    },
+    "C": {
+      "path": "/assets/speaker-comparison/speaker-c.flac",
+      "bytes": 4378989,
+      "sha256": "d38b6b44c5e8d8b2c31dd2e670dfe4730a1a731a7c928fc6d8f29560c2dcf4e6",
+      "gainDb": {
+        "original": 0,
+        "matched": -6.9,
+        "reference": -9.09459
+      }
+    },
+    "D": {
+      "path": "/assets/speaker-comparison/speaker-d.flac",
+      "bytes": 4327769,
+      "sha256": "9b92209dc6d1121c3b0caa94a2c7f368221041d449d53392d0c60cd001f8869f",
+      "gainDb": {
+        "original": 0,
+        "matched": -3.0,
+        "reference": -5.1833
+      }
+    }
+  },
+  "commonPlaybackGainDb": 8
+}

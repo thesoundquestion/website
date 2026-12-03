@@ -57,6 +57,7 @@ jobs:
           trap 'kill $server_pid || true' EXIT
           sleep 1
           timeout 180s node tests/community-browser-smoke.mjs
+          timeout 90s node tests/four-speaker-browser.smoke.mjs
 
   draft-full-unit:
     # No production admission override, package, upload or deployment.
