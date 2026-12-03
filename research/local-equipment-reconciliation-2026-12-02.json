@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 142,
-    "source_review_pending": 138,
+    "admitted_comparison_only": 153,
+    "source_review_pending": 127,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -1626,7 +1626,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kanto-yu"
     },
     {
       "model": "Kanto YU2",
@@ -1635,7 +1636,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kanto-yu2"
     },
     {
       "model": "Kanto YU4",
@@ -1664,7 +1666,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/ruark-mr1-mk3"
     },
     {
       "model": "Audio Research SP9",
@@ -2704,7 +2707,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/dayton-audio-mk602x"
     },
     {
       "model": "Infinity Primus 360",
@@ -2742,7 +2746,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/jamo-concert-c-95-ii"
     },
     {
       "model": "Jamo S801",
@@ -2841,7 +2846,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/klipsch-synergy-black-label-b-200"
     },
     {
       "model": "Micca MB42X",
@@ -2850,7 +2856,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/micca-mb42x"
     },
     {
       "model": "Monoprice Encore B5",
@@ -2944,7 +2951,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/edifier-m601db"
     },
     {
       "model": "Edifier R1280DB",
@@ -3013,7 +3021,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/klipsch-r-41pm"
     },
     {
       "model": "AIYIMA T10",
@@ -3068,7 +3077,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/amphion-one15"
     },
     {
       "model": "ATC SCM12",
@@ -3241,7 +3251,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/sonos-era-100"
     }
   ]
 }

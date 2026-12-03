@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 400,
+    "total": 411,
     "baseline": 197,
-    "high": 222,
+    "high": 233,
     "medium": 81,
     "lower": 97,
     "grandfathered": 195,
-    "certified": 205,
+    "certified": 216,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2300,6 +2300,20 @@
       "fingerprint": "9b9d2df06e045204"
     },
     {
+      "id": "research/speaker/amphion-one15",
+      "model": "Amphion One15",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "56e4fda320ccf032"
+    },
+    {
       "id": "research/speaker/dali-spektor-2",
       "model": "DALI Spektor 2",
       "categories": [
@@ -2314,6 +2328,20 @@
       "fingerprint": "9f6912e795f5fcb2"
     },
     {
+      "id": "research/speaker/dayton-audio-mk602x",
+      "model": "Dayton Audio MK602X",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "97475c2a9d6e1bc5"
+    },
+    {
       "id": "research/speaker/dayton-b652-air",
       "model": "Dayton Audio B652-AIR",
       "categories": [
@@ -2326,6 +2354,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "4c07d1c5f7ba90b3"
+    },
+    {
+      "id": "research/speaker/edifier-m601db",
+      "model": "Edifier M601DB",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "19d3972b7d1caa9d"
     },
     {
       "id": "research/speaker/edifier-mr3-studio",
@@ -2580,6 +2622,20 @@
       "fingerprint": "683480e875d4ceb6"
     },
     {
+      "id": "research/speaker/jamo-concert-c-95-ii",
+      "model": "Jamo Concert C 95 II",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "289269e41c25392e"
+    },
+    {
       "id": "research/speaker/jamo-s801",
       "model": "Jamo S801",
       "categories": [
@@ -2762,6 +2818,20 @@
       "fingerprint": "b3a374252f6c6345"
     },
     {
+      "id": "research/speaker/kanto-yu",
+      "model": "Kanto YU",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "66ddb559c846ddeb"
+    },
+    {
       "id": "research/speaker/kanto-yu-passive-4",
       "model": "Kanto YU Passive 4",
       "categories": [
@@ -2788,6 +2858,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "0a13b810929d588d"
+    },
+    {
+      "id": "research/speaker/kanto-yu2",
+      "model": "Kanto YU2",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "443f45ae9c1681b4"
     },
     {
       "id": "research/speaker/kanto-yu4",
@@ -2832,6 +2916,20 @@
       "fingerprint": "54d4991d00442602"
     },
     {
+      "id": "research/speaker/klipsch-r-41pm",
+      "model": "Klipsch R-41PM",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "6da69ea395ac0224"
+    },
+    {
       "id": "research/speaker/klipsch-r-610f",
       "model": "Klipsch R-610F",
       "categories": [
@@ -2858,6 +2956,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "9c19a07e7a51baef"
+    },
+    {
+      "id": "research/speaker/klipsch-synergy-black-label-b-200",
+      "model": "Klipsch Synergy Black Label B-200",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "197d621310e62564"
+    },
+    {
+      "id": "research/speaker/micca-mb42x",
+      "model": "Micca MB42X",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "1caa1e6be960958d"
     },
     {
       "id": "research/speaker/neumi-bs5",
@@ -2998,6 +3124,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "6bc48b332550a325"
+    },
+    {
+      "id": "research/speaker/ruark-mr1-mk3",
+      "model": "Ruark MR1 MkIII",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "d9684c7f7331e887"
+    },
+    {
+      "id": "research/speaker/sonos-era-100",
+      "model": "Sonos Era 100",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 2,
+      "fingerprint": "5efa98a77e1961a9"
     },
     {
       "id": "research/speaker/triangle-borea-br02",

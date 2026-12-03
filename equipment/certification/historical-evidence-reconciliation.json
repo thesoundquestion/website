@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 400,
-    "datedEvidence": 362,
+    "records": 411,
+    "datedEvidence": 373,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 392,
+    "withPriorReviewNotes": 403,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 557
+    "sourceReferences": 570
   },
   "records": [
     {
@@ -13463,6 +13463,352 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Concert 9 Series II C93 II passive bookshelf with single-wire terminal, 6-inch woofer and 1-inch tweeter. Listed impedance 6 ohms, minimum unknown. Sensitivity 88 dB at 2.83 V/1 m. Response 45 Hz–24 kHz ±3 dB. Rated 120 W, peak 240 W. No test duration given."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/jamo-concert-c-95-ii",
+      "model": "Jamo Concert C 95 II",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.jamo.com/products/c95-ii-floor-standing-speaker",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Concert 9 Series II C95 II passive tower. Two 6-inch woofers, 1-inch tweeter and bi-wire terminal. 89 dB at 2.83 V/1 m. 37 Hz–24 kHz ±3 dB, 30 Hz at −6 dB. Listed 6 ohms. 165 W rated and 330 W peak without duration. Amplifier suggestion above 75 W."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/dayton-audio-mk602x",
+      "model": "Dayton Audio MK602X",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.daytonaudio.com/images/resources/300-469-dayton-audio-mk602x-user-manual.pdf#page=4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "MK602X pair, December 2021 manual. Binding posts, 6-inch woofer, 1-inch dome, 3300 Hz crossover. Listed 4 ohms. 87 dB at 1 W/1 m. Handling 60 W RMS, 120 W maximum. No tolerance for 45 Hz–20 kHz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/micca-mb42x",
+      "model": "Micca MB42X",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.miccatron.com/wp-content/uploads/2013/08/micca-mb42x-manual.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original MB42X manual, separate from MB42X G2. Speaker-wire terminals, 4-inch woofer and 0.75-inch dome. 85 dB at 1 W/1 m. 4–8 ohms with explicit 4-ohm amplifier requirement. Typical room response lacks tolerance. 75 W each lacks duration. Check revision before using figures."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/klipsch-synergy-black-label-b-200",
+      "model": "Klipsch Synergy Black Label B-200",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://assets.klipsch.com/product-manuals/Synergy_Black-Label_Manual_v01_0919.pdf#page=3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Series manual identifies B-200 and describes external speaker amplification and speaker terminals. Series 8-ohm compatibility wording gives no measured minimum. No output estimate."
+            ]
+          },
+          {
+            "url": "https://www.klipsch.com/cn/products/synergy-b-200-bookshelf-speakers",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Black Label B-200 bookshelf page identifies a 5.25-inch woofer and 0.75-inch tweeter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/amphion-one15",
+      "model": "Amphion One15",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://amphion.fi/wp-content/uploads/2022/02/27022024_Monitors_Manual.pdf#page=8",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "February 2024 One15 monitor manual. External amplifier recommended 50–200 W. 8 ohms listed. 84 dB at 2.83 V/1 m. 1-inch tweeter and 1600 Hz crossover. 49 Hz–20 kHz ±3 dB with half-space bass measurement below 100 Hz. Woofer dimension omitted because metric and inch labels differ."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/kanto-yu",
+      "model": "Kanto YU",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.kantoaudio.com/wp-content/uploads/YU_Fr_Manual_2021-09-22-linear.pdf#page=11",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "French YU powered pair manual p11. Distinct from YU Passive and YU4. RCA and Bluetooth 4.2 inputs, sub output. 4-inch woofer, 1-inch dome, 2 kHz crossover. 60 Hz–20 kHz without tolerance. 140 W peak only in manual. Main high-pass unknown."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/kanto-yu2",
+      "model": "Kanto YU2",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.kantoaudio.com/wp-content/uploads/YU2SS_EngManual_2021-09-22-linear.pdf#page=9",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2021 YU2 manual p9. Powered pair, 25 W RMS each channel, 50 W summed. USB audio and 3.5 mm stereo input, sub output. 3-inch woofer and 0.75-inch tweeter, 2500 Hz crossover. 80 Hz–20 kHz ±6 dB. No external speaker load or high-pass inferred."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/ruark-mr1-mk3",
+      "model": "Ruark MR1 MkIII",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.ruarkaudio.com/user-guides/MR1-Mk3-Specifications.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "MR1 MK3 sheet 20250630.1. Pair with 2 × 25 W BTL class D, test conditions unstated. 40 Hz–22 kHz without tolerance, crossover 2500 Hz. RCA moving-magnet input, shared analogue/optical socket, Bluetooth and USB audio up to 24/96. Mono sub output full range, max 2 V RMS. Main filtering unknown."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/klipsch-r-41pm",
+      "model": "Klipsch R-41PM",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://assets.klipsch.com/product-specsheets/R-41PM-Spec-Sheet-v03.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "R-41PM powered pair sheet v03. 35 W/channel continuous below 1% THD, 70 W total, 240 W peak. Load and bandwidth unstated. 4-inch woofer and 1-inch compression driver, 1730 Hz crossover. 76 Hz–21 kHz without tolerance. Dynamic 66 Hz figure applies at 35% volume. Maximum SPL lacks distance. Switchable phono/line, mini-jack, USB, optical, Bluetooth and mono RCA sub out."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/edifier-m601db",
+      "model": "Edifier M601DB",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.edifier.com/products/m601db",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Canadian M601DB powered 2.1 set. Two satellites at 20 W each plus 70 W wireless sub, 110 W RMS system total. Satellites 140 Hz–20 kHz, sub 50–170 Hz without tolerance. Aux, RCA line, optical, coaxial and Bluetooth. No external sub route assumed."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/sonos-era-100",
+      "model": "Sonos Era 100",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://assets.sonos.com/media-kits/hardware/era-100/era100factsheet.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Standard Era 100. Three internal class D amplifiers, two tweeters and one midwoofer. Wi-Fi, AirPlay 2 and Bluetooth. Wattage and clean output unknown. Accessories sold separately."
+            ]
+          },
+          {
+            "url": "https://support.sonos.com/en-gb/article/play-line-in-on-your-era-100",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Sonos requires its line-in adapter and an appropriate analogue cable for wired line input through USB-C. No direct analogue or generic USB audio input credited."
             ]
           }
         ],

@@ -70,3 +70,8 @@ Sixteen exact comparison-only additions, 361 canonical, 125/302 admitted, 177 pe
 ## Passive speaker intake 6, December 3
 
 Five exact comparisons bring the draft to 400 canonical records and 164/302 admissions. There are 138 pending, four matches and 33 holds. See reviewed-passive-batch6-2026-12-03.json, scripts/admit-reviewed-passive-batch6.mjs and the matching test. The KEF centre dips to 3.2 ohms. The ES10 has conflicting sensitivity, response and crossover figures, so those values remain unknown. JBL uses a −6 dB limit. No shopping, wiring, pairing, price or acoustic headroom approval. Model-level comparison tests cover known and missing figures. Manual desktop/mobile output review remains open. See the private recovery manifest for the exact push, receipts, CI and next action.
+
+
+## Speaker intake 7, December 3
+
+Eleven comparison-only entries bring the draft to 411 canonical, 175/302 admitted, 127 pending, four matches and 33 holds. Five passive models include a studio monitor. Six internally amplified products include a wireless speaker and a 2.1 set. See reviewed-speakers-batch7-2026-12-03.json and scripts/admit-reviewed-speakers-batch7.mjs. The comparison checks cover missing minimum loads, sensitivity references, conditional inputs and practical model notes. The Era 100 analogue adapter is separate, the Ruark sub output is full range, and the Micca requires a 4-ohm capable amplifier. No new automatic pairing, headroom, wiring, shopping or price approval. Manual desktop/mobile editorial review remains open. Read the private recovery manifest for exact CI and receipts.

@@ -3911,6 +3911,212 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "These bookshelf speakers need an amplifier. Jamo lists 6 ohms but gives no minimum here. Check the amplifier manual before deciding on a match. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/jamo-concert-c-95-ii": {
+      "fingerprint": "289269e41c25392e",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.jamo.com/products/c95-ii-floor-standing-speaker",
+          "fields": "Concert 9 Series II C95 II passive tower. Two 6-inch woofers, 1-inch tweeter and bi-wire terminal. 89 dB at 2.83 V/1 m. 37 Hz–24 kHz ±3 dB, 30 Hz at −6 dB. Listed 6 ohms. 165 W rated and 330 W peak without duration. Amplifier suggestion above 75 W."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "These towers need an amplifier. Compare the 37 Hz bass figure with other speakers rated at ±3 dB. The lower 30 Hz figure allows a larger drop in output. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/dayton-audio-mk602x": {
+      "fingerprint": "97475c2a9d6e1bc5",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.daytonaudio.com/images/resources/300-469-dayton-audio-mk602x-user-manual.pdf#page=4",
+          "fields": "MK602X pair, December 2021 manual. Binding posts, 6-inch woofer, 1-inch dome, 3300 Hz crossover. Listed 4 ohms. 87 dB at 1 W/1 m. Handling 60 W RMS, 120 W maximum. No tolerance for 45 Hz–20 kHz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Check that your amplifier supports a 4-ohm speaker. Dayton measures sensitivity with one watt, which matters when comparing figures measured at 2.83 volts. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/micca-mb42x": {
+      "fingerprint": "1caa1e6be960958d",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.miccatron.com/wp-content/uploads/2013/08/micca-mb42x-manual.pdf#page=2",
+          "fields": "Original MB42X manual, separate from MB42X G2. Speaker-wire terminals, 4-inch woofer and 0.75-inch dome. 85 dB at 1 W/1 m. 4–8 ohms with explicit 4-ohm amplifier requirement. Typical room response lacks tolerance. 75 W each lacks duration. Check revision before using figures."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Check the model label against the original MB42X manual. Micca requires an amplifier that can handle 4 ohms. The G2 is a separate version. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/klipsch-synergy-black-label-b-200": {
+      "fingerprint": "197d621310e62564",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.klipsch.com/cn/products/synergy-b-200-bookshelf-speakers",
+          "fields": "Black Label B-200 bookshelf page identifies a 5.25-inch woofer and 0.75-inch tweeter."
+        },
+        {
+          "url": "https://assets.klipsch.com/product-manuals/Synergy_Black-Label_Manual_v01_0919.pdf#page=3",
+          "fields": "Series manual identifies B-200 and describes external speaker amplification and speaker terminals. Series 8-ohm compatibility wording gives no measured minimum. No output estimate."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "These bookshelf speakers need an amplifier. The series manual gives a compatibility description. Check the exact speaker and amplifier before pairing them. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/amphion-one15": {
+      "fingerprint": "56e4fda320ccf032",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://amphion.fi/wp-content/uploads/2022/02/27022024_Monitors_Manual.pdf#page=8",
+          "fields": "February 2024 One15 monitor manual. External amplifier recommended 50–200 W. 8 ohms listed. 84 dB at 2.83 V/1 m. 1-inch tweeter and 1600 Hz crossover. 49 Hz–20 kHz ±3 dB with half-space bass measurement below 100 Hz. Woofer dimension omitted because metric and inch labels differ."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "This studio monitor needs a separate amplifier. Amphion measured the bass with a reflecting surface in mind. Placement in your room can change how much bass you hear. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kanto-yu": {
+      "fingerprint": "66ddb559c846ddeb",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YU_Fr_Manual_2021-09-22-linear.pdf#page=11",
+          "fields": "French YU powered pair manual p11. Distinct from YU Passive and YU4. RCA and Bluetooth 4.2 inputs, sub output. 4-inch woofer, 1-inch dome, 2 kHz crossover. 60 Hz–20 kHz without tolerance. 140 W peak only in manual. Main high-pass unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Check for the powered YU label. This pair accepts a line source or Bluetooth. The subwoofer socket alone tells you nothing about how much bass the main speakers still play. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kanto-yu2": {
+      "fingerprint": "443f45ae9c1681b4",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YU2SS_EngManual_2021-09-22-linear.pdf#page=9",
+          "fields": "2021 YU2 manual p9. Powered pair, 25 W RMS each channel, 50 W summed. USB audio and 3.5 mm stereo input, sub output. 3-inch woofer and 0.75-inch tweeter, 2500 Hz crossover. 80 Hz–20 kHz ±6 dB. No external speaker load or high-pass inferred."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "For a computer, check USB audio or the small stereo input. Kanto allows a 6 dB variation in its frequency range, which matters when comparing bass figures. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/ruark-mr1-mk3": {
+      "fingerprint": "d9684c7f7331e887",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.ruarkaudio.com/user-guides/MR1-Mk3-Specifications.pdf#page=1",
+          "fields": "MR1 MK3 sheet 20250630.1. Pair with 2 × 25 W BTL class D, test conditions unstated. 40 Hz–22 kHz without tolerance, crossover 2500 Hz. RCA moving-magnet input, shared analogue/optical socket, Bluetooth and USB audio up to 24/96. Mono sub output full range, max 2 V RMS. Main filtering unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "The RCA input is for a moving-magnet cartridge. A line source uses the shared auxiliary socket. The sub output carries the full range, so check the subwoofer controls. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/klipsch-r-41pm": {
+      "fingerprint": "6da69ea395ac0224",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://assets.klipsch.com/product-specsheets/R-41PM-Spec-Sheet-v03.pdf#page=1",
+          "fields": "R-41PM powered pair sheet v03. 35 W/channel continuous below 1% THD, 70 W total, 240 W peak. Load and bandwidth unstated. 4-inch woofer and 1-inch compression driver, 1730 Hz crossover. 76 Hz–21 kHz without tolerance. Dynamic 66 Hz figure applies at 35% volume. Maximum SPL lacks distance. Switchable phono/line, mini-jack, USB, optical, Bluetooth and mono RCA sub out."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Check the phono or line setting for your source. Bass changes with volume on this pair. The 66 Hz figure applies at one volume setting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/edifier-m601db": {
+      "fingerprint": "19d3972b7d1caa9d",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://ca.edifier.com/products/m601db",
+          "fields": "Canadian M601DB powered 2.1 set. Two satellites at 20 W each plus 70 W wireless sub, 110 W RMS system total. Satellites 140 Hz–20 kHz, sub 50–170 Hz without tolerance. Aux, RCA line, optical, coaxial and Bluetooth. No external sub route assumed."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "This set already includes a subwoofer. Its 110 W total counts the subwoofer as well as both small speakers. Compare the whole set when deciding what you need. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/sonos-era-100": {
+      "fingerprint": "5efa98a77e1961a9",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://assets.sonos.com/media-kits/hardware/era-100/era100factsheet.pdf#page=1",
+          "fields": "Standard Era 100. Three internal class D amplifiers, two tweeters and one midwoofer. Wi-Fi, AirPlay 2 and Bluetooth. Wattage and clean output unknown. Accessories sold separately."
+        },
+        {
+          "url": "https://support.sonos.com/en-gb/article/play-line-in-on-your-era-100",
+          "fields": "Sonos requires its line-in adapter and an appropriate analogue cable for wired line input through USB-C. No direct analogue or generic USB audio input credited."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "For a wired source, check whether you already have the Sonos line-in adapter and cable. The USB-C socket alone does not provide an analogue input. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}
