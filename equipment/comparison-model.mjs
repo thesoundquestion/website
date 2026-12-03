@@ -130,10 +130,37 @@ const friendlyKeys=Object.freeze({
   maxRateKhz:'Maximum sample rate',measurement:'Measurement',
   measuredAt:'Measured at'
 });
+const publishedLabels = new Map(Object.entries({
+  '1_W_at_1_m':'1 watt at 1 metre',
+  '2.83_V_at_1_m':'2.83 volts at 1 metre',
+  '2_83_V_at_1_m':'2.83 volts at 1 metre',
+  '2.83_V_at_1_m_assumed_distance':'2.83 volts, measurement distance unconfirmed',
+  'dB_SPL_per_V':'dB SPL per volt',
+  'dB_SPL_per_mW':'dB SPL per milliwatt',
+  analog_headphone_amp:'Analogue headphone amplifier',
+  dac_headphone_amp:'Headphone amplifier with digital input',
+  portable_dac_headphone_amp:'Portable headphone amplifier with digital input',
+  host_plug_in_power_trrs:'Plug-in power from a compatible TRRS socket',
+  plug_in_power_1_5_to_5_volts:'1.5–5 volt plug-in power',
+  independent_mono_channels:'Separate mono channels',
+  selectable_dry_or_stereo_mix:'Selectable unprocessed channels or stereo mix',
+  stereo_mix_only:'Stereo mix only',
+  open_back:'Open-back headphones',
+  passive_bookshelf:'Passive bookshelf speaker',
+  passive_center:'Passive centre speaker',
+  passive_floorstanding:'Passive floorstanding speaker',
+  passive_studio_monitor:'Passive studio monitor',
+  powered_2_1_system:'Powered two-speaker and subwoofer system',
+  powered_bookshelf:'Powered bookshelf speaker',
+  powered_desktop_monitor_pair:'Powered desktop monitor pair',
+  powered_pa_speaker:'Powered PA speaker',
+  powered_studio_monitor:'Powered studio monitor',
+  powered_wireless_speaker:'Powered wireless speaker'
+}));
 function renderStructured(value) {
   if(value===null||value===undefined)return 'Not specified';
   if(Array.isArray(value))return value.length?value.map(renderStructured).join(' | '):'Not specified';
-  if(typeof value!=='object')return String(value);
+  if(typeof value!=='object')return publishedLabels.get(value)??String(value);
   const parts=[];
   for(const [key,raw] of Object.entries(value)) {
     if(raw===null||raw===undefined||raw==='')continue;
@@ -150,7 +177,7 @@ function renderValue(value,unit) {
   if(!isKnown(value)) return null;
   if(typeof value === 'boolean') return value ? 'Yes' : 'No';
   if(typeof value === 'number' || typeof value === 'string')
-    return String(value)+(unit?' '+unit:'');
+    return (publishedLabels.get(value)??String(value))+(unit?' '+unit:'');
   return renderStructured(value);
 }
 // Recording and headphone-amp details are source-specific. Preserve evidence
@@ -253,16 +280,18 @@ export function buildEquipmentComparison(left,right,{category}={}) {
   const rows=fields.map(([key,label,unit])=>{
     const a=getFact(left,key,selected),b=getFact(right,key,selected);
     const formatted=x=>({...x,display:x.known?renderValue(x.value,unit):'Not verified'});
-    const leftBasis=getFact(left,'sensitivityBasis').value;
-    const rightBasis=getFact(right,'sensitivityBasis').value;
+    const leftBasis=getFact(left,'sensitivityBasis',selected).value;
+    const rightBasis=getFact(right,'sensitivityBasis',selected).value;
+    const confirmedHeadphoneBases=['dB_SPL_per_mW','dB_SPL_per_V'];
     const headphoneBasisMismatch=key==='sensitivityDb' &&
-      (!leftBasis||!rightBasis||leftBasis!==rightBasis);
-    const speakerBasisLeft=getFact(left,'speakerSensitivityBasis').value ||
-      getFact(left,'speakerSensitivityDb').basis;
-    const speakerBasisRight=getFact(right,'speakerSensitivityBasis').value ||
-      getFact(right,'speakerSensitivityDb').basis;
+      (!confirmedHeadphoneBases.includes(leftBasis)||leftBasis!==rightBasis);
+    const speakerBasisLeft=getFact(left,'speakerSensitivityBasis',selected).value ||
+      getFact(left,'speakerSensitivityDb',selected).basis;
+    const speakerBasisRight=getFact(right,'speakerSensitivityBasis',selected).value ||
+      getFact(right,'speakerSensitivityDb',selected).basis;
     const speakerBasisMismatch=key==='speakerSensitivityDb' &&
-      (!speakerBasisLeft||!speakerBasisRight||speakerBasisLeft!==speakerBasisRight);
+      (!speakerBasisLeft||!speakerBasisRight||String(speakerBasisLeft).includes('assumed')||
+        (publishedLabels.get(speakerBasisLeft)??speakerBasisLeft)!==(publishedLabels.get(speakerBasisRight)??speakerBasisRight));
     const conditionalPower=['speakerPowerRatings','publishedPowerRatings','ratedOutputMilliwatts','headphoneOutputPowerRating','recommendedAmplifierPowerWatts'].includes(key);
     const setupOnly=key==='documentedSetupBitDepth';
     const poweredConditional=['internalAmplificationWatts','manufacturerMaximumSplDb','maxContinuousSplDb',
@@ -288,7 +317,7 @@ export function buildEquipmentComparison(left,right,{category}={}) {
     rows,
     observations:describeEquipmentDifferences(left,right,selected),
     notes:[
-      ...[left,right].filter(item=>item.id.startsWith('research/')&&item.profiles.some(p=>p.category===selected&&p.specifications)).flatMap(item=>item.profiles.filter(p=>p.category===selected&&p.note).map(p=>item.model+': '+p.note)),
+      ...(left.id===right.id?[left]:[left,right]).filter(item=>item.id.startsWith('research/')&&item.profiles.some(p=>p.category===selected&&p.specifications)).flatMap(item=>item.profiles.filter(p=>p.category===selected&&p.note).map(p=>item.model+': '+p.note)),
       'Published specifications are not sound-quality scores.',
       'Not verified means the catalogue has no confirmed figure, not that the feature is absent.',
       'Matching connectors or impedance figures do not establish a safe or suitable pairing.'

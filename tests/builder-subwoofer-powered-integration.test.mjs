@@ -79,6 +79,9 @@ test('only exact model acoustic evidence provides a powered SPL estimate and it 
  assert.doesNotMatch(verdict.text,/^Yes\./);
  assert.equal(poweredEvidenceFor({title:'Unlisted powered model',parts:[]}),null);
  assert.equal(poweredEvidenceFor({title:'JBL 305P MkII alternative MkIII',parts:[]}),null);
+ for (const model of ['QSC K12.2 II','Yamaha DZR15-D','Kali Audio LP-6 V2 Plus','JBL 305P MkII USB'])
+  assert.equal(poweredEvidenceFor({model}),null,model);
+ assert.equal(poweredEvidenceFor({parts:[{name:'Yamaha DZR15 (non-Dante)',count:2}]}).units,2);
 });
 
 test('the full subwoofer and powered outputs use the same evaluators as their checker pages',()=>{
@@ -109,6 +112,13 @@ test('unlisted equipment can test reported connections but never gets a verified
  });
  assert.equal(mismatch.status,'incompatible');
  assert.equal(mismatch.compatible,false);
+ assert.match(mismatch.wiring,/amplified speaker output to a line-level input/);
+ const reverse=evaluateSubwooferConnection({
+  sourceModel:'Custom preamp',subModel:'Unknown sub',
+  reportedSourceOutput:'line',reportedSubInput:'speaker'
+ });
+ assert.equal(reverse.status,'incompatible');
+ assert.match(reverse.wiring,/output supplies a line-level signal/);
  const high=evaluateSubwooferConnection({
   sourceModel:'Custom power amplifier',subModel:'Unknown sub',
   reportedSourceOutput:'speaker',reportedSubInput:'speaker'

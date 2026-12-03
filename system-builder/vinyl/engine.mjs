@@ -38,6 +38,7 @@ export function vinylRoute(catalog,{turntableId,cartridge='unknown',mode='unknow
  if(mode==='phono'&&!p&&input==='line')return result('blocked','PHONO output needs a phono preamp before it can connect to a regular LINE input.');
  if(cartridge!=='factory')return result('conditional','Check which cartridge is fitted to your record player and which phono preamp settings it needs.');
  if(t.cartridgeType!=='MM')return result('conditional','We need to check whether the installed cartridge works with this phono preamp.');
+ if(p?.calculationScope==='comparison_only')return result('conditional','Check the phono preamp manual for the correct input and settings for your cartridge. The catalogue has specifications for this preamp, but this connection still needs confirmation.');
  if(p&&!p.cartridgeTypes?.includes('MM'))return result('blocked','This phono preamp is not documented as supporting the original moving-magnet (MM) cartridge.');
  const chain=[deck.model+' ('+mode.toUpperCase()+')',...(stage?[stage.model+' (MM mode, LINE out)']:[]),dest.model+' ('+(input==='phono_mm'?'PHONO MM':'LINE')+')'];
  let finalDest=dest;

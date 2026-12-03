@@ -150,6 +150,18 @@ const cases=[
   ]
 ];
 for(const [input,status] of cases)test('vinyl route '+JSON.stringify(input),()=>assert.equal(vinylRoute(catalog,input).status,status));
+test('comparison-only phono preamps cannot confirm a vinyl route or suppress a wiring warning',()=>{
+  const setup={
+    turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',
+    destinationId:'research/speaker/edifier-mr3-studio',input:'line'
+  };
+  for(const stage of ['ifi-zen-air-phono','u-turn-pluto-2']){
+    const stageId='research/phono_preamp/'+stage;
+    assert.equal(vinylRoute(catalog,{...setup,stageId}).status,'conditional');
+    assert.equal(vinylRoute(catalog,{...setup,stageId,input:'phono_mm'}).status,'blocked');
+  }
+  assert.equal(vinylRoute(catalog,{...setup,stageId:'research/phono_preamp/fluance-pa10'}).status,'documented_route');
+});
 for(const category of ['turntable','phono_preamp','cartridge'])test('vinyl comparison '+category,()=>{const rows=catalog.records.filter(r=>r.categories.includes(category));assert.ok(buildEquipmentComparison(rows[0],rows[1],{category}).rows.some(r=>r.left.known));assert.ok(vinylCompareHref(catalog,rows[0].id,category).includes(encodeURIComponent(rows[0].id)));});
 
 test('cartridge exact-model comparisons preserve load, tracking and output reference',()=>{

@@ -47,6 +47,19 @@ test('XLR-only microphones are not mislabeled as USB microphones',()=>{
   assert.doesNotMatch(plan.setupGuide.steps.join(' '),/also have USB sockets/);
 });
 
+test('the setup guide withholds wiring steps for an undersized capture device or a mismatched microphone output',()=>{
+  const capture=byName('M-Audio M-Track Solo');
+  const mic=byName('Shure SM58');
+  const podcast=buildCreatingSystem(catalog,{mode:'podcast',microphoneCount:2,independentTracks:true,owned:{capture:capture.id}});
+  assert.match(podcast.setupGuide.steps.join(' '),/supports all 2 microphones/);
+  assert.doesNotMatch(podcast.setupGuide.steps.join(' '),/Connect 2 ×|assign each interface input/);
+
+  const stream=buildCreatingSystem(catalog,{mode:'stream',micConnection:'usb',owned:{mic:mic.id}});
+  assert.equal(stage(stream,'capture').pick,null);
+  assert.match(stream.setupGuide.steps.join(' '),/Check the microphone’s documented output/);
+  assert.doesNotMatch(stream.setupGuide.steps.join(' '),/directly to the computer by USB/);
+});
+
 test('creator results render a separate explanation and useful external links',()=>{
   const app=readFileSync(new URL('../system-builder/creating/app.mjs',import.meta.url),'utf8');
   assert.match(app,/How will this setup work\?/);

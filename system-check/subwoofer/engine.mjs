@@ -88,7 +88,9 @@ export function evaluateSubwooferConnection({
        :possible
        ?'This may work: the output and input types you entered match, but check both manuals before connecting.'
        :'We do not have enough information about these models to confirm the connection.',
-     wiring:levelMismatch?'Do not connect directly. A speaker-output signal cannot feed a line-level RCA input.':
+     wiring:levelMismatch?(signalOut==='speaker'?
+       'Do not connect an amplified speaker output to a line-level input.':
+       'This output supplies a line-level signal. Look for a subwoofer input that the manual identifies as line-level.'):
        highLevel?'Both are described as speaker-level connections. Check that the subwoofer supports your amplifier’s exact wiring, especially with bridged outputs. Do not connect until confirmed.':
        possible?'Check the sockets, wiring and signal limits in both manuals before connecting.':
        'Identify the exact output and subwoofer input first. Do not assume a speaker-output signal can connect to an RCA line input.',

@@ -93,7 +93,7 @@ function populate(index,{useQuery=false}={}){
   }
   // Preserve explicit selections, otherwise show different devices when possible.
   const available=values.map(record=>record.id);
-  if(wanted&&available.includes(wanted))select.value=wanted;
+  if(wanted)select.value=available.includes(wanted)?wanted:'';
   else if(original&&available.includes(original))select.value=original;
   else if(index===1&&available.length>1){
     select.value=available.find(id=>id!==selects[0].value)||available[0];
@@ -156,7 +156,9 @@ function render() {
   if(!active||!allRecords.length)return;
   const left=selected(selects[0]),right=selected(selects[1]);
   if(!left||!right){
-    status.textContent='No matching models. Clear the model filters to continue.';
+    status.textContent=selects.some(select=>select.disabled)?
+      'No matching models. Clear the model filters to continue.':
+      'A model in this link is unavailable for the selected category. Choose your exact models to continue.';
     results.hidden=true;return;
   }
   const comparison=buildEquipmentComparison(left,right,{category:catalogCategory(active)});
@@ -165,15 +167,18 @@ function render() {
   details.replaceChildren();
   appendCategoryRow('SPECIFICATIONS FOR '+TYPES[active].label.toUpperCase());
   for(const row of comparison.rows.filter(row=>!CONN_KEYS.has(row.key)))appendRow(row);
-  appendCategoryRow('DOCUMENTED INPUTS, OUTPUTS AND SIGNAL ROUTING');
-  for(const row of comparison.rows.filter(row=>CONN_KEYS.has(row.key)))appendRow(row);
+  const connections=comparison.rows.filter(row=>CONN_KEYS.has(row.key));
+  if(connections.length){
+    appendCategoryRow('DOCUMENTED INPUTS, OUTPUTS AND SIGNAL ROUTING');
+    for(const row of connections)appendRow(row);
+  }
   observations.replaceChildren();
   for(const item of comparison.observations||[])observations.append(textElement('li',item));
   $('gc-expanded-observations-block').hidden=!observations.children.length;
   notes.replaceChildren();
   notes.append(textElement('li',TYPES[active].note));
   for(const item of comparison.notes||[])notes.append(textElement('li',item));
-  evidenceCards([left,right]);
+  evidenceCards(left.id===right.id?[left]:[left,right]);
   const count=recordsForType().length;
   if(count===1)status.textContent='Only one documented model in this category. You can inspect its specifications, but no distinct second model is available yet.';
   else if(left.id===right.id)status.textContent='The same model is selected twice. Choose a different comparison model to see differences.';

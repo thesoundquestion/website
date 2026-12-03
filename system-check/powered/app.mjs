@@ -8,8 +8,16 @@ for(const record of Object.values(POWERED_ACOUSTIC_RECORDS)){
 const other=document.createElement('option');
 other.value='__manual__';other.textContent='Other model: enter the manufacturer’s loudness ratings';
 select.append(other);
-if(POWERED_ACOUSTIC_RECORDS[q.get('model')])select.value=q.get('model');
-else if(q.get('model')==='__manual__')select.value='__manual__';
+if(q.has('model')){
+ const model=q.get('model');
+ if(Object.hasOwn(POWERED_ACOUSTIC_RECORDS,model)||model==='__manual__')select.value=model;
+ else{
+  const placeholder=new Option('Choose your exact model','');
+  placeholder.disabled=true;
+  select.prepend(placeholder);
+  select.value='';
+ }
+}
 select.addEventListener('change',()=>{
  if(select.value==='__manual__')$('powered-manual').open=true;
 });
@@ -20,6 +28,7 @@ else if(!q.has('distance'))$('powered-distance').value='';
 if(['quiet','moderate','high'].includes(q.get('level')))$('powered-level').value=q.get('level');
 if(['1','2'].includes(q.get('count')))$('powered-count').value=q.get('count');
 function render(){
+ $('powered-technical').hidden=true;
  let original=POWERED_ACOUSTIC_RECORDS[select.value];
  if(select.value==='__manual__'){
   const peakRaw=$('powered-manual-peak').value.trim();
@@ -31,13 +40,13 @@ function render(){
       !Number.isFinite(reference)||reference<0.1||reference>100||
       (continuous!==null&&(!Number.isFinite(continuous)||continuous<40||continuous>peak))){
     $('powered-verdict').textContent='Enter the published maximum loudness (peak SPL) and the distance it was measured at. The continuous loudness rating is optional.';
-    $('powered-technical').hidden=true;return;
+    return;
   }
   original={model:'Unlisted powered speaker',maxPeakDb:peak,
    maxContinuousDb:continuous,referenceMeters:reference,evidenceType:'user_reported',
    units:1,conditions:'Values entered by the listener, not independently checked.',source:null};
  }
- if(!original){$('powered-verdict').textContent='We do not have published loudness information for this model.';return;}
+ if(!original){$('powered-verdict').textContent='This model has no saved loudness rating here. Choose the exact model or enter its published ratings.';return;}
  if(!Number.isFinite(original.referenceMeters)||original.referenceMeters<=0){
    $('powered-verdict').textContent='We have a published loudness rating for '+original.model+
      ', but we do not know how far away it was measured. That means we cannot reliably estimate loudness at your seat.';
@@ -68,4 +77,4 @@ function render(){
  history.replaceState(null,'',url);
 }
 $('powered-form').addEventListener('submit',e=>{e.preventDefault();render()});
-if(q.has('model')&&q.has('distance'))render();
+if(q.has('model')&&(q.has('distance')||!select.value))render();

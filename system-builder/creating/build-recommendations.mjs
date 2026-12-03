@@ -25,6 +25,8 @@ const has=(r,category)=>r?.categories?.includes(category)===true;
 const evidence=r=>r?.evidence?.find(e=>/^https:\/\//.test(e.url))?.url||null;
 const roles=r=>r?.profiles?.flatMap(p=>Array.isArray(p.roles)?p.roles:[])||[];
 const category=(catalog,kind)=>catalog.records.filter(r=>has(r,kind));
+const shoppingReviewed=record=>!record.profiles.some(p=>
+  ['comparison_only','recording_capacity'].includes(p.specifications?.calculationScope));
 const from=(catalog,id)=>catalog.records.find(r=>r.id===id)||null;
 const micRoles={
   vocal:['vocals','studio_vocals','recorded_vocals','spoken_word'],
@@ -191,7 +193,7 @@ const lessonsFor={
   live:['/decoder/speaker-types/','/decoder/audio-interfaces-mixers/','/decoder/microphone-types/']
 };
 
-function recordingSetupGuide({mode,count,requestedRoute,route,mic,capture,independent}){
+function recordingSetupGuide({mode,count,requestedRoute,route,mic,capture,captureReady,independent}){
   if(mode==='live')return null;
   const steps=[],monitoring=[],links=[];
   const micName=mic?.model||'the selected microphone';
@@ -202,16 +204,20 @@ function recordingSetupGuide({mode,count,requestedRoute,route,mic,capture,indepe
   if(requestedRoute==='usb'&&count>1&&route==='xlr')
     steps.push('This suggested two-microphone setup uses XLR connections instead of two separate USB microphone devices.');
   if(route==='xlr'){
-    if(xlr){
+    if(xlr&&captureReady){
       steps.push('Connect '+count+' × '+micName+' by XLR cable to '+count+' separate microphone inputs on '+captureName+'. Connect the interface to the computer by USB.');
       if(dualOutput)steps.push('The microphones also have USB sockets, but this setup uses their XLR outputs.');
+      if(independent)steps.push('In the recording program, assign each interface input to its own mono track so you can edit the voices separately afterward.');
+    }else if(xlr){
+      steps.push('Confirm that the interface or recorder supports all '+count+' microphones in the same session before connecting them. Check the input count and recording mode.');
     }else steps.push('The selected microphone does not have a verified XLR output. Confirm a compatible XLR model before connecting it to the interface.');
-    if(independent)steps.push('In the recording program, assign each interface input to its own mono track so you can edit the voices separately afterward.');
-    if(duo&&count===2){
+    if(duo&&count===2&&captureReady){
       monitoring.push('Set the M-Track Duo to Direct Mono to hear both microphones together with low latency. Direct Stereo sends input 1 to the left and input 2 to the right instead.');
       monitoring.push('The Duo has one headphone output. If both people need headphones, a suitable splitter or headphone distribution amplifier can share the mix; they will not have independently controlled mixes from the Duo alone.');
       links.push({label:'M-Audio M-Track Duo inputs and monitoring',url:'https://www.m-audio.com/audio-midi-interfaces/m-track-duo.html'});
     }else if(count>1)monitoring.push('Confirm the interface can monitor all selected inputs. If both people need headphones, check its number of headphone outputs.');
+  }else if(!routeSupports(mic,route)){
+    steps.push('Check the microphone’s documented output and choose a matching input before connecting it.');
   }else if(route==='usb'){
     steps.push('Connect '+micName+' directly to the computer by USB. No separate microphone interface is needed for this mic.');
     monitoring.push('Check the microphone’s headphone monitoring features and select its input in the recording software.');
@@ -246,9 +252,10 @@ export function buildCreatingSystem(catalog,{
   const chosenPath=routeRequested!=='xlr'&&count===1&&!live?routeRequested:'xlr';
   const messages=[],stages=[],notes=[];
   let selectedCapture=null;
+  let captureReady=false;
   if(routeRequested!=='xlr'&&count>1)
     messages.push('For several microphones at once, this example uses XLR microphones and an appropriate multichannel capture device. Multiple USB, camera or phone microphones cannot be treated as a simple independent multitrack setup.');
-  const micCandidates=sorted(category(catalog,'microphone').filter(r=>routeSupports(r,chosenPath)),
+  const micCandidates=sorted(category(catalog,'microphone').filter(r=>shoppingReviewed(r)&&routeSupports(r,chosenPath)),
     r=>microphoneRank(r,mode),prices,region,pricePreference);
   const ownMic=safeOwned(catalog,owned,'mic');
   const owningCustomMic=customOwned(ownedNames,'mic');
@@ -282,10 +289,11 @@ export function buildCreatingSystem(catalog,{
         'Confirm a compatible TRRS headset microphone input, adapter wiring and plug-in power on this exact phone. A headphone-only dongle will not record the lavalier.',
       checks:[camera?'Camera power and TRS cabling must be verified before connection.':
         'TRRS pinout and any USB-C/Lightning adapter microphone support must be checked.']}));
+  }else if(chosenPath!=='xlr'){
+    stages.push(stage('capture','Check the microphone connection','Find an input that matches the selected microphone’s documented output.',{need:'verify'}));
   }else{
     // Scoped owned-equipment capacity reviews do not authorize automatic shopping examples.
-    const captureCandidates=sorted(catalog.records.filter(r=>captureQualifies(r,captureRule) &&
-      !r.profiles.some(p=>p.category==='audio_interface'&&p.specifications?.calculationScope==='recording_capacity')),
+    const captureCandidates=sorted(catalog.records.filter(r=>captureQualifies(r,captureRule)&&shoppingReviewed(r)),
       r=>captureRank(r,{mode,count,independent}),prices,region,pricePreference);
     // A tier preference can prioritize within the same suitable equipment role.
     const ranked=captureCandidates;
@@ -300,7 +308,8 @@ export function buildCreatingSystem(catalog,{
     stages.push(stageCapture);
     const ownedCapture=safeOwned(catalog,owned,'capture');
     selectedCapture=ownedCapture||(!customOwned(ownedNames,'capture')?ranked[0]||null:null);
-    if(ownedCapture&&!captureQualifies(ownedCapture,captureRule)){
+    captureReady=captureQualifies(selectedCapture,captureRule);
+    if(ownedCapture&&!captureReady){
       const alternative=ranked[0];
       messages.push('Your '+ownedCapture.model+' has a known input/recording limitation or lacks enough verified facts for this request. '+(alternative?'Research '+alternative.model+' as an alternative.':'No listed device has enough documented capacity for this plan.'));
       if(alternative&&!stageCapture.alternatives.some(x=>x.id===alternative.id))
@@ -326,7 +335,7 @@ export function buildCreatingSystem(catalog,{
   }
   if(live){
     const paCandidates=sorted(category(catalog,'speaker')
-      .filter(r=>fact(r,'speakerKind')==='powered_pa_speaker'),
+      .filter(r=>shoppingReviewed(r)&&fact(r,'speakerKind')==='powered_pa_speaker'),
       r=>r.connections.inputs.some(p=>/line/.test(p.type))?9:0,prices,region,pricePreference);
     stages.push(buildStage(catalog,{key:'pa',title:'Audience PA speakers',
       purpose:'Make the mixed sound audible to the audience. These models already contain power amplifiers.',
@@ -341,7 +350,7 @@ export function buildCreatingSystem(catalog,{
       'Connect and safely position the equipment.',
       'Plan one appropriate mic cable per XLR microphone, secure stands, speaker stands, rated power and cable routing. Specific connector types and quantities depend on the exact devices.'));
   }else{
-    const headphoneCandidates=sorted(category(catalog,'headphone').filter(r=>headphoneStyle(r)==='closed'||headphoneStyle(r)==='iem'),
+    const headphoneCandidates=sorted(category(catalog,'headphone').filter(r=>shoppingReviewed(r)&&['closed','iem'].includes(headphoneStyle(r))),
       r=>headphoneRank(r,mode),prices,region,pricePreference);
     stages.push(buildStage(catalog,{key:'headphones',title:'Monitoring headphones',
       purpose:'Hear a backing track or the recording without speaker sound leaking into a nearby microphone.',
@@ -360,7 +369,7 @@ export function buildCreatingSystem(catalog,{
           'Choose a multi-track recording program (DAW). Free examples include Waveform Free and Audacity; confirm the exact editing, driver and track-routing features you need.':
           'For a simple voice take, Audacity is one free example. Check microphone input selection, recording levels and how to monitor playback.'));
     if(includeMonitors){
-      const monitors=sorted(category(catalog,'speaker').filter(r=>fact(r,'speakerKind')==='powered_studio_monitor'),
+      const monitors=sorted(category(catalog,'speaker').filter(r=>shoppingReviewed(r)&&fact(r,'speakerKind')==='powered_studio_monitor'),
         r=>r.connections.inputs.some(p=>/xlr|trs/.test(p.type))?9:0,prices,region,pricePreference);
       stages.push(buildStage(catalog,{key:'monitors',title:'Optional studio listening speakers',
         purpose:'Listen to your edits away from headphones. They are not required just to record a microphone.',
@@ -379,7 +388,7 @@ export function buildCreatingSystem(catalog,{
   if(mode==='stream')notes.push('Streaming and content creation can be a one-mic USB desktop setup, XLR with an interface, a powered 3.5 mm camera microphone, or a compatible phone lavalier. Those are different signal chains.');
   if(independent)notes.push('Separate tracks mean you can change the volume or edit each microphone later. A mixer with many channels may still send only one combined stereo recording to the computer.');
   else if(count>1&&!live)notes.push('You chose a combined recording. Everyone is recorded together, so you usually cannot turn down one microphone afterward without affecting the others.');
-  const setupGuide=recordingSetupGuide({mode,count,requestedRoute:routeRequested,route:chosenPath,mic,capture:selectedCapture,independent});
+  const setupGuide=recordingSetupGuide({mode,count,requestedRoute:routeRequested,route:chosenPath,mic,capture:selectedCapture,captureReady,independent});
   const purchased=stages.filter(x=>x.need==='research');
   return {
     mode,title:CREATING_GOALS[mode].name,settings:{microphoneCount:count,independentTracks:independent,
