@@ -7522,6 +7522,363 @@
       "testedScenarios": [
         "tests/reviewed-microphones-batch8.test.mjs"
       ]
+    },
+    "research/source/marantz-cd5004": {
+      "model": "Marantz CD5004",
+      "fingerprint": "70bcb65d",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.marantz.com/en/product/archive-cd-players/cd5004/CD5004.html",
+          "claims": "Archived CD5004 lists stereo analogue Cinch, optical and coaxial digital outputs, and adjustable headphone out. No external USB/coaxial/optical DAC mode. 20 Hz–20 kHz without tolerance. Rounded 0.00% distortion omitted."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "The optical and coaxial sockets send audio out. They cannot take sound from your TV. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/marantz-cd5001": {
+      "model": "Marantz CD5001",
+      "fingerprint": "167ee6b2",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.marantz.com/on/demandware.static/-/Library-Sites-marantz_europe_shared/es_ES/v1708778215493/archive-downloads/dfu_cd5001_final_eng.pdf#page=15",
+          "claims": "CD5001 user guide rear panel and specifications. Stereo analogue pin outputs, optical and coaxial digital outputs. Harmonic distortion 0.0025% at 1 kHz. Coaxial 0.5 V peak-to-peak into 75 ohms is a digital signal level. No OSE variant assumed."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "Use the stereo analogue outputs for a line input. The separate coaxial socket carries digital audio even though the plug looks similar. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/nad-c-538": {
+      "model": "NAD C 538",
+      "fingerprint": "6df60c82",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://nadelectronics.com/products/c-538-cd-player?c=us",
+          "claims": "C 538 US page lists internal analogue stage, optical and coaxial outputs. Analogue level 2.2 ±0.1 V without explicit RMS label. Response ±0.5 dB relative to 0 dB across 20 Hz–20 kHz. THD ≤0.01% at 1 kHz with audio low-pass. SNR ≥110 dB A-weighted at 1 kHz. Analogue connector type left open."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "The player has an analogue output if you want to use its own converter. Optical and coaxial let a compatible receiver do the conversion. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/onkyo-c-7030": {
+      "model": "Onkyo C-7030",
+      "fingerprint": "834ce999",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://onkyo.com/emea/home-audio/c-7030-2",
+          "claims": "EMEA C-7030 table identifies fixed analogue output, one optical and one coaxial digital output, and a headphone socket with volume control. No analogue connector type or voltage assumed."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "The headphone volume control is separate from the fixed analogue output. Use the amplifier to set speaker volume. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/yamaha-cd-s300": {
+      "model": "Yamaha CD-S300",
+      "fingerprint": "84c38fd7",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/cd-s300/specs.html",
+          "claims": "Canadian CD-S300 table lists CD response 2 Hz–20 kHz without tolerance. Optical and coaxial outputs. USB media support does not establish a computer DAC input."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://data.yamaha.com/files/download/other_assets/9/327999/CD-S300_manual.pdf#page=7",
+          "claims": "CD-S300 rear panel and connections show stereo analogue output plus optical and coaxial digital outputs. Pure Direct sends audio through analogue outputs only."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "If a digital connection goes quiet, check Pure Direct. On this player that mode leaves only the analogue outputs active. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/smsl-pl150": {
+      "model": "SMSL PL150",
+      "fingerprint": "4ae2fbca",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.smsl-audio.com/portal/product/detail/id/919.html",
+          "claims": "PL150 supports 12 cm CD, internal CS43198 DAC, optical and coaxial digital outputs and 3.5/4.4 mm headphone sockets. Line routing and clean headphone output remain unverified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "Check the output you need. The two headphone sockets and the digital outputs serve different equipment. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/fosi-audio-merak": {
+      "model": "Fosi Audio Merak",
+      "fingerprint": "80946c96",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://fosiaudio.com/blogs/news/a-first-look-at-the-merak-cd-player",
+          "claims": "Merak manufacturer introduction describes CD playback, CS43131 conversion, optical CD output at 16/44.1, line output ≥2 V RMS, and 3.5 mm headphone output rated 210 mW/channel into 32 ohms without distortion criterion. USB role and line connector left open. Verify final hardware revision."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "Fosi describes these connections in its product introduction. Check your unit before relying on the line level. The trigger socket is for control. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/fosi-audio-zd3": {
+      "model": "Fosi Audio ZD3",
+      "fingerprint": "f5c33d10",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://fosiaudio.com/products/fosi-audio-zd3-fully-balanced-desktop-dac",
+          "claims": "ZD3 product table lists USB, optical, coaxial, HDMI ARC and Bluetooth inputs. Balanced XLR 5 V RMS and RCA 2.5 V RMS outputs. Bypass fixes the output level. No load, clean level or TV format guarantee inferred."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "Check the bypass switch and turn down the downstream volume before playback. Bypass gives a fixed output level. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/eversolo-dac-z6": {
+      "model": "Eversolo DAC-Z6",
+      "fingerprint": "7252f5cd",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://dl.eversolo.com/dac/instruction/EVERSOLO-DAC-Z6-User-Manual.pdf#page=18",
+          "claims": "DAC-Z6 manual lists USB-B, optical and coaxial audio inputs, balanced XLR and RCA preamp outs, and single-ended 6.35 mm headphone output. At 0 dBFS, XLR 4.1 V RMS and RCA 2.1 V RMS. Headphone output mode disconnects line outputs. Gain-specific headphone maxima excluded from calculations."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "If your speakers go quiet, check headphone output mode. It can silence both rear analogue outputs. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/schiit-modi-3-plus": {
+      "model": "Schiit Modi 3+",
+      "fingerprint": "97ac62e3",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.schiit.com/public/upload/PDF/modi%203plus%20manual.pdf#page=2",
+          "claims": "Modi 3+ manual identifies stereo RCA analogue outputs, optical and coaxial digital inputs and a Micro USB data/power input. Separate 5 V power socket needed when USB data connection does not supply power. Excludes Modi 3 and Modi+."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "Only one USB socket carries audio. If you use optical or coaxial without a USB source, check the separate power connection. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
+    },
+    "research/source/argon-audio-solo": {
+      "model": "Argon Audio Solo",
+      "fingerprint": "024533fb",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://argonaudio.com/collections/amplifiers-streaming/products/solo",
+          "claims": "SOLO network streamer has an ESS converter, stereo RCA line output and optical and coaxial digital outputs. AirPlay 2 and Chromecast are listed. Current service availability, output voltage and volume behavior require separate checks."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
+      ],
+      "reviewScope": "Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "editorialOutputReview": "For an amplifier with a spare line input, the stereo RCA output uses the converter already inside the streamer. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval.",
+      "testedScenarios": [
+        "tests/reviewed-sources-batch9.test.mjs"
+      ]
     }
   },
   "examples": {}

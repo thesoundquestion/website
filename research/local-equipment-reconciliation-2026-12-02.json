@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 161,
-    "source_review_pending": 119,
+    "admitted_comparison_only": 172,
+    "source_review_pending": 108,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -773,7 +773,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/fosi-audio-merak"
     },
     {
       "model": "Marantz CD5001",
@@ -782,7 +783,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/marantz-cd5001"
     },
     {
       "model": "Marantz CD5004",
@@ -791,7 +793,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/marantz-cd5004"
     },
     {
       "model": "NAD C 538",
@@ -800,7 +803,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/nad-c-538"
     },
     {
       "model": "Nakamichi OMS-7AII",
@@ -818,7 +822,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/onkyo-c-7030"
     },
     {
       "model": "Sanyo DAD-M15",
@@ -836,7 +841,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/smsl-pl150"
     },
     {
       "model": "SMSL PL200",
@@ -864,7 +870,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/yamaha-cd-s300"
     },
     {
       "model": "KEF R6 Meta",
@@ -931,7 +938,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/fosi-audio-zd3"
     },
     {
       "model": "SMSL D1",
@@ -2406,7 +2414,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/eversolo-dac-z6"
     },
     {
       "model": "Geshelli Labs J2 AKM",
@@ -2424,7 +2433,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/schiit-modi-3-plus"
     },
     {
       "model": "Sony BDP-S6700",
@@ -3067,7 +3077,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/argon-audio-solo"
     },
     {
       "model": "Bluesound NODE 3i",

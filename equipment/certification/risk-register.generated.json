@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 419,
+    "total": 430,
     "baseline": 197,
     "high": 233,
     "medium": 89,
-    "lower": 97,
+    "lower": 108,
     "grandfathered": 195,
-    "certified": 224,
+    "certified": 235,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -5171,6 +5171,20 @@
       "fingerprint": "3220268b31db55f1"
     },
     {
+      "id": "research/source/argon-audio-solo",
+      "model": "Argon Audio Solo",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "370b926ed7b06761"
+    },
+    {
       "id": "research/source/cambridge-audio-dacmagic-100",
       "model": "Cambridge Audio DacMagic 100",
       "categories": [
@@ -5199,6 +5213,104 @@
       "fingerprint": "e348a6ef7342937a"
     },
     {
+      "id": "research/source/eversolo-dac-z6",
+      "model": "Eversolo DAC-Z6",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "62a4b41f9e89e205"
+    },
+    {
+      "id": "research/source/fosi-audio-merak",
+      "model": "Fosi Audio Merak",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "de2ebcad1fbfb062"
+    },
+    {
+      "id": "research/source/fosi-audio-zd3",
+      "model": "Fosi Audio ZD3",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "c00469e734fe909e"
+    },
+    {
+      "id": "research/source/marantz-cd5001",
+      "model": "Marantz CD5001",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "201753744a8c6abe"
+    },
+    {
+      "id": "research/source/marantz-cd5004",
+      "model": "Marantz CD5004",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d2db6263b80aed5f"
+    },
+    {
+      "id": "research/source/nad-c-538",
+      "model": "NAD C 538",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "0ac1804b7b4f20b0"
+    },
+    {
+      "id": "research/source/onkyo-c-7030",
+      "model": "Onkyo C-7030",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "404539b22684eb93"
+    },
+    {
       "id": "research/source/onkyo-dx-6810",
       "model": "Onkyo DX-6810",
       "categories": [
@@ -5211,6 +5323,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "58c48f3b44e38ebd"
+    },
+    {
+      "id": "research/source/schiit-modi-3-plus",
+      "model": "Schiit Modi 3+",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f5c85be069ca87af"
+    },
+    {
+      "id": "research/source/smsl-pl150",
+      "model": "SMSL PL150",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a7a72e9d875ee614"
     },
     {
       "id": "research/source/tandberg-3015a",
@@ -5281,6 +5421,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 1,
       "fingerprint": "440ac4643b631bdb"
+    },
+    {
+      "id": "research/source/yamaha-cd-s300",
+      "model": "Yamaha CD-S300",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "abb103662f891d05"
     },
     {
       "id": "research/source/yamaha-cd-s303",

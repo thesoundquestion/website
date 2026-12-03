@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildEquipmentComparison} from '../equipment/comparison-model.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
+const catalog=read('equipment/catalog.generated.json'),data=read('research/reviewed-sources-batch9-2026-12-03.json');
+const get=d=>catalog.records.find(r=>r.id==='research/source/'+d.id);
+for(const d of data)test(d.model+' reviewed source comparison only',()=>{
+ const r=get(d);assert.ok(r);
+ const s=r.profiles.find(p=>p.specifications?.calculationScope==='comparison_only').specifications;
+ assert.equal(r.pricing.currentPrice,null);
+ assert.deepEqual(s.physicalOutputTypes,d.physicalOutputTypes);
+ assert.equal(s.lineOutputVoltageVrms??null,null);
+ assert.equal(s.sourceKind,d.sourceKind);
+ assert.ok(r.evidence.length);
+ const c=buildEquipmentComparison(r,get(data.find(x=>x.id!==d.id)),{category:'source'});
+ assert.equal(c.status,'facts_only');
+ assert.ok(c.notes.some(n=>n.includes(d.note)));
+ for(const key of ['lineOutputVoltageStatement','frequencyResponseToleranceDb','distortionStatement'])if(d[key]!=null)assert.deepEqual(c.rows.find(x=>x.key===key).left.value,d[key]);
+});

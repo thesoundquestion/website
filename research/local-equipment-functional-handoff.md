@@ -80,3 +80,8 @@ Eleven comparison-only entries bring the draft to 411 canonical, 175/302 admitte
 ## Microphone intake 8, December 3
 
 Eight comparisons bring the draft to 419 canonical, 183/302 admitted, 119 pending, four matches and 33 separate holds. The intake manufacturer link identifies the MD 441-U. The NT1-A needs phantom power, but sources differ on whether 48 V is mandatory. Its yes/no field remains unknown and the power note explains why. Loud-source figures stay attached to distortion and pad conditions to avoid ranking unlike tests. See reviewed-microphones-batch8-2026-12-03.json and scripts/admit-reviewed-microphones-batch8.mjs. Model-level comparisons test uncertainty, output and scope. Manual desktop/mobile review and separate functional qualification remain open. No automatic pairing, gain, power setting, price or shopping approval. See the private recovery manifest for exact push, receipts and CI.
+
+
+## Source intake 9, December 3
+
+Eleven source comparisons bring the draft to 430 canonical, 194/302 admitted, 108 pending, four matches and 33 separate holds. Preserve output direction, measurement conditions and explicit unknowns. Merak preliminary manufacturer evidence is marked as such. No routing, gain, headphone drive, price or shopping approval. Manual desktop/mobile review and separate functional qualification remain open. See the private recovery manifest for exact receipts and CI.

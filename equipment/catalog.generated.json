@@ -15,12 +15,12 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 419,
+    "totalModels": 430,
     "byCategory": {
       "amp": 86,
       "headphone": 34,
       "speaker": 142,
-      "source": 28,
+      "source": 39,
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
       "audio_interface": 21,
@@ -31,7 +31,7 @@
       "subwoofer": 14,
       "turntable": 28
     },
-    "researchProfiles": 273,
+    "researchProfiles": 284,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -28462,6 +28462,83 @@
       }
     },
     {
+      "id": "research/source/argon-audio-solo",
+      "model": "Argon Audio Solo",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "argon-audio-solo",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Network music streamer",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "coaxial_spdif"
+            ]
+          },
+          "note": "For an amplifier with a spare line input, the stereo RCA output uses the converter already inside the streamer."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://argonaudio.com/collections/amplifiers-streaming/products/solo",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "SOLO network streamer has an ESS converter, stereo RCA line output and optical and coaxial digital outputs. AirPlay 2 and Chromecast are listed. Current service availability, output voltage and volume behavior require separate checks."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/source/cambridge-audio-dacmagic-100",
       "model": "Cambridge Audio DacMagic 100",
       "aliases": [],
@@ -28691,6 +28768,606 @@
       }
     },
     {
+      "id": "research/source/eversolo-dac-z6",
+      "model": "Eversolo DAC-Z6",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "usb_audio",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "balanced_xlr_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "eversolo-dac-z6",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "DAC with headphone and preamp outputs",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "balanced_xlr_line",
+              "rca_line",
+              "headphone_out"
+            ],
+            "physicalInputTypes": [
+              "usb_audio",
+              "optical_spdif",
+              "coaxial_spdif"
+            ],
+            "lineOutputVoltageStatement": "At 0 dBFS, XLR 4.1 V RMS and RCA 2.1 V RMS."
+          },
+          "note": "If your speakers go quiet, check headphone output mode. It can silence both rear analogue outputs."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://dl.eversolo.com/dac/instruction/EVERSOLO-DAC-Z6-User-Manual.pdf#page=18",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "DAC-Z6 manual lists USB-B, optical and coaxial audio inputs, balanced XLR and RCA preamp outs, and single-ended 6.35 mm headphone output. At 0 dBFS, XLR 4.1 V RMS and RCA 2.1 V RMS. Headphone output mode disconnects line outputs. Gain-specific headphone maxima excluded from calculations."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/fosi-audio-merak",
+      "model": "Fosi Audio Merak",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fosi-audio-merak",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player with headphone output",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "optical_spdif",
+              "headphone_out"
+            ],
+            "lineOutputVoltageStatement": "At least 2 V RMS according to the manufacturer preview. Test level unspecified."
+          },
+          "note": "Fosi describes these connections in its product introduction. Check your unit before relying on the line level. The trigger socket is for control."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/blogs/news/a-first-look-at-the-merak-cd-player",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Merak manufacturer introduction describes CD playback, CS43131 conversion, optical CD output at 16/44.1, line output ≥2 V RMS, and 3.5 mm headphone output rated 210 mW/channel into 32 ohms without distortion criterion. USB role and line connector left open. Verify final hardware revision."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/fosi-audio-zd3",
+      "model": "Fosi Audio ZD3",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "usb_audio",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "hdmi_arc",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "balanced_xlr_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "fosi-audio-zd3",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "DAC with volume control",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "balanced_xlr_line",
+              "rca_line"
+            ],
+            "physicalInputTypes": [
+              "usb_audio",
+              "optical_spdif",
+              "coaxial_spdif",
+              "hdmi_arc",
+              "bluetooth"
+            ],
+            "lineOutputVoltageStatement": "XLR 5 V RMS and RCA 2.5 V RMS. Test conditions unspecified."
+          },
+          "note": "Check the bypass switch and turn down the downstream volume before playback. Bypass gives a fixed output level."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/products/fosi-audio-zd3-fully-balanced-desktop-dac",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "ZD3 product table lists USB, optical, coaxial, HDMI ARC and Bluetooth inputs. Balanced XLR 5 V RMS and RCA 2.5 V RMS outputs. Bypass fixes the output level. No load, clean level or TV format guarantee inferred."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/marantz-cd5001",
+      "model": "Marantz CD5001",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-cd5001",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "coaxial_spdif"
+            ],
+            "distortionStatement": "0.0025% harmonic distortion at 1 kHz. Other test conditions unconfirmed."
+          },
+          "note": "Use the stereo analogue outputs for a line input. The separate coaxial socket carries digital audio even though the plug looks similar."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/on/demandware.static/-/Library-Sites-marantz_europe_shared/es_ES/v1708778215493/archive-downloads/dfu_cd5001_final_eng.pdf#page=15",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "CD5001 user guide rear panel and specifications. Stereo analogue pin outputs, optical and coaxial digital outputs. Harmonic distortion 0.0025% at 1 kHz. Coaxial 0.5 V peak-to-peak into 75 ohms is a digital signal level. No OSE variant assumed."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/marantz-cd5004",
+      "model": "Marantz CD5004",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-cd5004",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "coaxial_spdif",
+              "headphone_out"
+            ],
+            "frequencyResponseHz": [
+              20,
+              20000
+            ],
+            "frequencyResponseToleranceDb": null
+          },
+          "note": "The optical and coaxial sockets send audio out. They cannot take sound from your TV."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/en/product/archive-cd-players/cd5004/CD5004.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Archived CD5004 lists stereo analogue Cinch, optical and coaxial digital outputs, and adjustable headphone out. No external USB/coaxial/optical DAC mode. 20 Hz–20 kHz without tolerance. Rounded 0.00% distortion omitted."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyResponseToleranceDb"
+        ]
+      }
+    },
+    {
+      "id": "research/source/nad-c-538",
+      "model": "NAD C 538",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "nad-c-538",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "optical_spdif",
+              "coaxial_spdif"
+            ],
+            "lineOutputVoltageStatement": "Analogue 2.2 ±0.1 V. RMS convention unspecified here.",
+            "frequencyResponseHz": [
+              20,
+              20000
+            ],
+            "frequencyResponseToleranceDb": 0.5,
+            "distortionStatement": "THD ≤0.01% at 1 kHz with audio low-pass filter"
+          },
+          "note": "The player has an analogue output if you want to use its own converter. Optical and coaxial let a compatible receiver do the conversion."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://nadelectronics.com/products/c-538-cd-player?c=us",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "C 538 US page lists internal analogue stage, optical and coaxial outputs. Analogue level 2.2 ±0.1 V without explicit RMS label. Response ±0.5 dB relative to 0 dB across 20 Hz–20 kHz. THD ≤0.01% at 1 kHz with audio low-pass. SNR ≥110 dB A-weighted at 1 kHz. Analogue connector type left open."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/onkyo-c-7030",
+      "model": "Onkyo C-7030",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "onkyo-c-7030",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "optical_spdif",
+              "coaxial_spdif",
+              "headphone_out"
+            ],
+            "lineOutputVoltageStatement": "Fixed analogue output. Voltage unverified."
+          },
+          "note": "The headphone volume control is separate from the fixed analogue output. Use the amplifier to set speaker volume."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://onkyo.com/emea/home-audio/c-7030-2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "EMEA C-7030 table identifies fixed analogue output, one optical and one coaxial digital output, and a headphone socket with volume control. No analogue connector type or voltage assumed."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/source/onkyo-dx-6810",
       "model": "Onkyo DX-6810",
       "aliases": [],
@@ -28758,6 +29435,169 @@
           "research.frequencyResponseToleranceDb",
           "research.lineOutputImpedanceOhms"
         ]
+      }
+    },
+    {
+      "id": "research/source/schiit-modi-3-plus",
+      "model": "Schiit Modi 3+",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "usb_audio",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "schiit-modi-3-plus",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Digital-to-analogue converter",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "rca_line"
+            ],
+            "physicalInputTypes": [
+              "usb_audio",
+              "optical_spdif",
+              "coaxial_spdif"
+            ]
+          },
+          "note": "Only one USB socket carries audio. If you use optical or coaxial without a USB source, check the separate power connection."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.schiit.com/public/upload/PDF/modi%203plus%20manual.pdf#page=2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Modi 3+ manual identifies stereo RCA analogue outputs, optical and coaxial digital inputs and a Micro USB data/power input. Separate 5 V power socket needed when USB data connection does not supply power. Excludes Modi 3 and Modi+."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/smsl-pl150",
+      "model": "SMSL PL150",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "smsl-pl150",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "optical_spdif",
+              "coaxial_spdif",
+              "headphone_out"
+            ]
+          },
+          "note": "Check the output you need. The two headphone sockets and the digital outputs serve different equipment."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/portal/product/detail/id/919.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "PL150 supports 12 cm CD, internal CS43198 DAC, optical and coaxial digital outputs and 3.5/4.4 mm headphone sockets. Line routing and clean headphone output remain unverified."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
       }
     },
     {
@@ -29296,6 +30136,98 @@
         "status": "source_specific_not_independently_measured",
         "unknowns": [
           "research.lineOutputImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/source/yamaha-cd-s300",
+      "model": "Yamaha CD-S300",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial_spdif",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "yamaha-cd-s300",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "CD player",
+            "hasBuiltInDac": true,
+            "physicalOutputTypes": [
+              "rca_line",
+              "optical_spdif",
+              "coaxial_spdif"
+            ],
+            "frequencyResponseHz": [
+              2,
+              20000
+            ],
+            "frequencyResponseToleranceDb": null
+          },
+          "note": "If a digital connection goes quiet, check Pure Direct. On this player that mode leaves only the analogue outputs active."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/cd-s300/specs.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Canadian CD-S300 table lists CD response 2 Hz–20 kHz without tolerance. Optical and coaxial outputs. USB media support does not establish a computer DAC input."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://data.yamaha.com/files/download/other_assets/9/327999/CD-S300_manual.pdf#page=7",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "CD-S300 rear panel and connections show stereo analogue output plus optical and coaxial digital outputs. Pure Direct sends audio through analogue outputs only."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyResponseToleranceDb"
         ]
       }
     },
