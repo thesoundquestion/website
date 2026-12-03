@@ -24,7 +24,16 @@ try{
   await p.selectOption('#sb-purpose-select','drums');
   await p.locator('#sb-purpose-result').waitFor({state:'visible'});
   assert.match(await p.locator('#sb-purpose-result-body').textContent(),/possible setup to explore|parts still need checking/);
-  await p.goto(base+'/system-builder/creating/?goal=podcast&count=2&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);await p.selectOption('#sb-purpose-input','research/audio_interface/maudio-mtrack-solo');assert.match(await p.locator('#sb-purpose-result-body').textContent(),/Keep it for smaller jobs/);assert.match(await p.locator('#sb-purpose-result-body').textContent(),/M-Audio M-Track Duo/);
+  await p.goto(base+'/system-builder/creating/?goal=podcast&count=2&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);await p.locator('.sb-own-equipment > summary').click();await p.selectOption('#sb-purpose-input','research/audio_interface/maudio-mtrack-solo');assert.match(await p.locator('#sb-purpose-result-body').textContent(),/Keep it for smaller jobs/);assert.match(await p.locator('#sb-purpose-result-body').textContent(),/M-Audio M-Track Duo/);
+  await p.goto(base+'/tools/find-my-setup/?goal=podcast');
+  await p.locator('input[name="guests"][value="solo"]').check();await p.locator('input[name="edit"][value="combined"]').check();await p.locator('#goal-submit').click();
+  const handoff=p.getByRole('link',{name:'Continue to Creating Builder →'});assert.match(await handoff.getAttribute('href'),/count=1&tracks=0/);await handoff.click();
+  await p.locator('#sb-purpose-result').waitFor({state:'visible'});assert.equal(await p.locator('#sb-purpose-count').inputValue(),'1');assert.equal(await p.locator('#sb-purpose-tracks').isChecked(),false);
+  await p.goto(base+'/system-builder/');await p.locator('#sb-build-intent').selectOption('headphones');
+  assert.equal(await p.locator('#sb-headphone-amp-choice').inputValue(),'unsure');assert.equal(await p.locator('#sb-headphone-dac-choice').inputValue(),'unsure');
+  await p.locator('#sb-headphone-source').selectOption('computer_usb');await p.locator('#sb-form button[type="submit"]').click();
+  await p.waitForFunction(()=>document.querySelector('.sb-headphone-amp-result')?.textContent.includes('FiiO K11'));
+  assert.match(await p.locator('.sb-headphone-amp-result').textContent(),/We selected a documented way/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }
