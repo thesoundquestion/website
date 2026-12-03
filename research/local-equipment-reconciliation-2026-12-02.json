@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 119,
-    "source_review_pending": 161,
+    "admitted_comparison_only": 137,
+    "source_review_pending": 143,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -380,7 +380,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/loxjie-a30"
     },
     {
       "model": "Loxjie A40",
@@ -694,7 +695,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/cartridge/audio-technica-at-vm740xml"
     },
     {
       "model": "Audio-Technica AT-VM745xML",
@@ -703,7 +705,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/cartridge/audio-technica-at-vm745xml"
     },
     {
       "model": "Audio-Technica AT-VM95SH",
@@ -1260,7 +1263,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/fosi-audio-bt20a"
     },
     {
       "model": "Fosi Audio BT20A MAX",
@@ -1269,7 +1273,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/fosi-audio-bt20a-max"
     },
     {
       "model": "NAD C 326BEE",
@@ -1278,7 +1283,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/nad-c-326bee"
     },
     {
       "model": "Rega Brio Mk II",
@@ -1369,7 +1375,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/elac-carina-bs243-4"
     },
     {
       "model": "Insignia NS-B2111",
@@ -1717,7 +1724,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/marantz-sr4023"
     },
     {
       "model": "Marantz SR4320",
@@ -1798,7 +1806,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/yamaha-r-s300"
     },
     {
       "model": "Yamaha RX-596",
@@ -2128,7 +2137,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/polk-signature-s15"
     },
     {
       "model": "Sony PS-LX310BT",
@@ -2216,7 +2226,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/cartridge/ortofon-om-5e"
     },
     {
       "model": "Onkyo DX-6620",
@@ -2479,7 +2490,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/cambridge-audio-axa25"
     },
     {
       "model": "Dayton Audio HTA100BT",
@@ -2515,7 +2527,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/smsl-a12"
     },
     {
       "model": "SMSL SA100",
@@ -2524,7 +2537,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/smsl-sa100"
     },
     {
       "model": "SMSL SA300",
@@ -2533,7 +2547,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/smsl-sa300"
     },
     {
       "model": "AKG C414",
@@ -2801,7 +2816,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/klipsch-r-610f"
     },
     {
       "model": "Klipsch RP-150M",
@@ -2810,7 +2826,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/klipsch-rp-150m"
     },
     {
       "model": "Klipsch Synergy Black Label B-200",
@@ -3009,7 +3026,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/cambridge-audio-axr85"
     },
     {
       "model": "Pioneer SX-1250",

@@ -52,3 +52,8 @@ Sixteen exact comparison-only additions, 361 canonical, 125/302 admitted, 177 pe
 ## Bulk intake 4 via TSQBridge
 
 16 comparison-only additions; 377 canonical, 141/302 admitted, 161 pending, four matches, 33 holds. Primary manufacturer product tables and original Onkyo/Kanto manual pages visually checked. R2750DB and S880DB original versus MKII distinguished; ADAM pair SPL not single monitor output; Kanto ORA is not ORA4; Wharfedale 12.3i minimum 5 ohms. No automatic pairing, price or headroom approvals. Previous records unchanged by generator guard; manual desktop/mobile output-state review outstanding. No production merge/deploy.
+
+
+## Bulk intake 5 via TSQBridge
+
+18 comparison-only additions; 395 canonical, 159/302 admitted, 143 pending, four existing matches, 33 holds. Eleven amps/receivers, three cartridges, four passive speakers. Cambridge AXA25 8-ohm-only manufacturer restriction and power-only USB retained; Fosi maximum ratings not treated as continuous; AT-VM740xML and 745xML separate output and cantilever; ELAC Carina exact BS243.4 and 4.8-ohm minimum. Manufacturer manual PDFs visually checked where cited. No automatic pairing, shopping, price or headroom approvals; manual desktop/mobile review outstanding. Prior records unchanged by generator guard. No production merge/deploy.

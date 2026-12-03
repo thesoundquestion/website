@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 377,
+    "total": 395,
     "baseline": 197,
-    "high": 202,
+    "high": 217,
     "medium": 81,
-    "lower": 94,
+    "lower": 97,
     "grandfathered": 195,
-    "certified": 182,
+    "certified": 200,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1712,6 +1712,34 @@
       "fingerprint": "2ab39cab6b774d18"
     },
     {
+      "id": "research/amp/cambridge-audio-axa25",
+      "model": "Cambridge Audio AXA25",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "e7bb8d73761132fb"
+    },
+    {
+      "id": "research/amp/cambridge-audio-axr85",
+      "model": "Cambridge Audio AXR85",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a4da77b354a30555"
+    },
+    {
       "id": "research/amp/denon-avr-s720w",
       "model": "Denon AVR-S720W",
       "categories": [
@@ -1824,6 +1852,34 @@
       "fingerprint": "b0dd3f807e541f91"
     },
     {
+      "id": "research/amp/fosi-audio-bt20a",
+      "model": "Fosi Audio BT20A",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "6e96d55a2fdb585c"
+    },
+    {
+      "id": "research/amp/fosi-audio-bt20a-max",
+      "model": "Fosi Audio BT20A MAX",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "0acc533bd959f7b9"
+    },
+    {
       "id": "research/amp/fosi-v3-mono",
       "model": "Fosi Audio V3 Mono",
       "categories": [
@@ -1866,6 +1922,20 @@
       "fingerprint": "0e0c65b8eb099f68"
     },
     {
+      "id": "research/amp/loxjie-a30",
+      "model": "Loxjie A30",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "69efae52daac4f39"
+    },
+    {
       "id": "research/amp/marantz-cinema-40",
       "model": "Marantz CINEMA 40",
       "categories": [
@@ -1894,6 +1964,20 @@
       "fingerprint": "984bd27a809f6e63"
     },
     {
+      "id": "research/amp/marantz-sr4023",
+      "model": "Marantz SR4023",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "55168dde51451aeb"
+    },
+    {
       "id": "research/amp/marantz-sr6010",
       "model": "Marantz SR6010",
       "categories": [
@@ -1920,6 +2004,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "b81c7667385e43c4"
+    },
+    {
+      "id": "research/amp/nad-c-326bee",
+      "model": "NAD C 326BEE",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "7686054e3ad9f551"
     },
     {
       "id": "research/amp/onkyo-tx-nr7100",
@@ -1978,6 +2076,48 @@
       "fingerprint": "fb6edc8e990df122"
     },
     {
+      "id": "research/amp/smsl-a12",
+      "model": "SMSL A12",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f3f8658e23ed8c84"
+    },
+    {
+      "id": "research/amp/smsl-sa100",
+      "model": "SMSL SA100",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "7c84108ddd506068"
+    },
+    {
+      "id": "research/amp/smsl-sa300",
+      "model": "SMSL SA300",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "87424f69c54631eb"
+    },
+    {
       "id": "research/amp/wiim-amp-pro",
       "model": "WiiM Amp Pro",
       "categories": [
@@ -2018,6 +2158,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "82c1aced610289d1"
+    },
+    {
+      "id": "research/amp/yamaha-r-s300",
+      "model": "Yamaha R-S300",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "bbfedd8c2f787ad2"
     },
     {
       "id": "research/amp/yamaha-rx-a670",
@@ -2370,6 +2524,20 @@
       "fingerprint": "bee7812484c749f2"
     },
     {
+      "id": "research/speaker/elac-carina-bs243-4",
+      "model": "ELAC Carina BS243.4",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "a21b2213f1e51436"
+    },
+    {
       "id": "research/speaker/electrovoice-zlx-12p-g2",
       "model": "Electro-Voice ZLX-12P-G2",
       "categories": [
@@ -2622,6 +2790,34 @@
       "fingerprint": "2ceb2d531bdef7da"
     },
     {
+      "id": "research/speaker/klipsch-r-610f",
+      "model": "Klipsch R-610F",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "b957f0785a5fec15"
+    },
+    {
+      "id": "research/speaker/klipsch-rp-150m",
+      "model": "Klipsch RP-150M",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "9c19a07e7a51baef"
+    },
+    {
       "id": "research/speaker/neumi-bs5",
       "model": "NEUMI BS5",
       "categories": [
@@ -2676,6 +2872,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 4,
       "fingerprint": "e5e4476e5a9f821e"
+    },
+    {
+      "id": "research/speaker/polk-signature-s15",
+      "model": "Polk Signature S15",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "781e56a0b11c5dac"
     },
     {
       "id": "research/speaker/polk-t50",
@@ -4261,6 +4471,34 @@
       "fingerprint": "08904bdd0760f775"
     },
     {
+      "id": "research/cartridge/audio-technica-at-vm740xml",
+      "model": "Audio-Technica AT-VM740xML",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "4053ebdc8c8865eb"
+    },
+    {
+      "id": "research/cartridge/audio-technica-at-vm745xml",
+      "model": "Audio-Technica AT-VM745xML",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a7f28f3d4220114b"
+    },
+    {
       "id": "research/cartridge/audio-technica-at-vm95ml",
       "model": "Audio-Technica AT-VM95ML",
       "categories": [
@@ -4357,6 +4595,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "d444734feaf2dfb4"
+    },
+    {
+      "id": "research/cartridge/ortofon-om-5e",
+      "model": "Ortofon OM 5E",
+      "categories": [
+        "cartridge"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "41d4d749b8b8a236"
     },
     {
       "id": "research/cartridge/ortofon-om10",

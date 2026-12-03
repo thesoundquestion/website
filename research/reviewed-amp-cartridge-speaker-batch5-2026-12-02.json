@@ -1,0 +1,546 @@
+[
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "nad-c-326bee",
+    "model": "NAD C 326BEE",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 50,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "Continuous, bandwidth and THD not specified on product page"
+      },
+      {
+        "wattsPerChannel": 50,
+        "loadOhms": 4,
+        "channelsDriven": 2,
+        "testConditions": "Continuous, bandwidth and THD not specified on product page"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line"
+    ],
+    "ratingCaveat": "IHF dynamic ratings separate: 100/150/200 W at 8/4/2 ohms; not continuous.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://nadelectronics.com/products/c-326bee-stereo-integrated-amplifier",
+        "claims": "Archive lists 50 W x2 continuous at 4 and 8 ohms; separate IHF dynamic power; seven line inputs."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "cambridge-audio-axa25",
+    "model": "Cambridge Audio AXA25",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 25,
+        "loadOhms": 8,
+        "channelsDriven": null,
+        "testConditions": "Published power; THD figures at 80% rated power, not full output"
+      }
+    ],
+    "manufacturerSpeakerLoadRangeOhms": [
+      8,
+      8
+    ],
+    "physicalInputTypes": [
+      "rca_line"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "rec_out"
+    ],
+    "ratingCaveat": "Manual explicitly excludes 4 and 6 ohm speakers. Rear USB is 5V power only.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://b2b.cambridgeaudio.com/usa/en/manuals/axa25",
+        "claims": "Manual 25 W/8 ohms, explicitly not recommended for 4 or 6 ohm speakers; analog inputs and recording out, USB charging only, no phono stage."
+      }
+    ],
+    "note": "Use 8-ohm speakers only as specified by Cambridge; 4 or 6 ohm speakers can overheat the amp. A turntable needs a separate phono stage unless it has one built in."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "stereo_receiver",
+    "id": "cambridge-audio-axr85",
+    "model": "Cambridge Audio AXR85",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 85,
+        "loadOhms": 8,
+        "channelsDriven": null,
+        "testConditions": "Published power; listed distortion at 80% rated power"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "phono_mm",
+      "bluetooth_stream"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "subwoofer_out"
+    ],
+    "ratingCaveat": "Subwoofer output 200 Hz second-order summed L/R follows volume; main-speaker high-pass not established.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://b2b.cambridgeaudio.com/usa/en/products/hi-fi/ax/axr85",
+        "claims": "85 W/8 ohms; built-in phono, Bluetooth SBC, analog inputs and sub output with 200 Hz second-order filter following volume."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "stereo_receiver",
+    "id": "yamaha-r-s300",
+    "model": "Yamaha R-S300",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 50,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "Minimum RMS 20 Hz–20 kHz, 0.04% THD"
+      }
+    ],
+    "physicalOutputTypes": [
+      "subwoofer_out"
+    ],
+    "ratingCaveat": "Europe-only maximum 55 W at 4 ohms, 1 kHz, 0.7% THD separate; dynamic ratings separate.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/r-s300/specs.html",
+        "claims": "Canada specification table: 50+50 W 8 ohms audio band 0.04% THD, sub out, separate dynamic ratings."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "stereo_receiver",
+    "id": "marantz-sr4023",
+    "model": "Marantz SR4023",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 80,
+        "loadOhms": 8,
+        "channelsDriven": null,
+        "testConditions": "20 Hz–20 kHz; separate 8-ohm THD 0.08%"
+      },
+      {
+        "wattsPerChannel": 100,
+        "loadOhms": 4,
+        "channelsDriven": null,
+        "testConditions": "20 Hz–20 kHz; 4-ohm THD not stated"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "phono_mm"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "subwoofer_out"
+    ],
+    "ratingCaveat": "NA manual gives 0.08% THD at 8 ohms only; no assumption at 4 ohms.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.marantz.com/on/demandware.static/-/Library-Sites-marantz_northamerica_shared/default/dw4aa41282/archive-downloads/sr4023_u_en.pdf#page=23",
+        "claims": "NA manual printed p20 visually checked: 80 W/ch at 8 ohms and 100 W/ch at 4 ohms across 20 Hz–20 kHz; 8-ohm THD 0.08%; connections listed in factory manual."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "fosi-audio-bt20a",
+    "model": "Fosi Audio BT20A",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 100,
+        "loadOhms": 4,
+        "channelsDriven": null,
+        "testConditions": "Maximum claim, no duration or simultaneous-channel condition; supplied 24V 4.5A adapter"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "bluetooth_stream"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals"
+    ],
+    "powerSupply": "24 V 4.5 A supplied; 12–24 V DC",
+    "ratingCaveat": "Maximum claim not confirmed simultaneous clean output with supplied adapter.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://fosiaudio.com/de/pages/user-instruction-bt20a",
+        "claims": "Manufacturer user instruction: 100+100 W maximum into 4 ohms, 24 V 4.5 A supply, RCA/Bluetooth, passive speaker output; 2–8 ohm stated termination range."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "fosi-audio-bt20a-max",
+    "model": "Fosi Audio BT20A MAX",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "subwoofer_out"
+    ],
+    "ratingCaveat": "Advertised 300 W/channel peak, load and duration unspecified in cited text; selectable full-range/80 Hz main high-pass documented.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://fosiaudio.com/pages/bt20a-max-bluetooth-stereo-power-amp",
+        "claims": "Manufacturer documents 300 W/channel peak claim, dedicated sub out and switchable full-range or 80 Hz main high-pass; no confirmed sustained rating."
+      }
+    ],
+    "note": "The 300 W peak claim is not sustained power. The 80 Hz high-pass can be selected; check the actual switch setting and subwoofer connection."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "smsl-sa300",
+    "model": "SMSL SA300",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [],
+    "physicalInputTypes": [
+      "usb_audio",
+      "bluetooth_stream"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "subwoofer_out"
+    ],
+    "ratingCaveat": "No reviewed continuous power figure; subwoofer pre-output documented, main filtering unknown.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.smsl-audio.com/portal/product/detail/id/565.html",
+        "claims": "Manufacturer specifies USB audio, Bluetooth 5.0 and powered-subwoofer pre-output; power rating and filtering not established."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "smsl-a12",
+    "model": "SMSL A12",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [],
+    "physicalInputTypes": [
+      "usb_audio",
+      "bluetooth_stream"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals"
+    ],
+    "ratingCaveat": "Continuous power conditions not established.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.smsl-audio.com/portal/product/detail/id/759.html",
+        "claims": "Manufacturer identifies Class D stereo amplifier with USB audio and Bluetooth 5.0; no numerical output selected."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "smsl-sa100",
+    "model": "SMSL SA100",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [],
+    "physicalInputTypes": [
+      "rca_line",
+      "bluetooth_stream"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals"
+    ],
+    "ratingCaveat": "Manufacturer 50 W per channel headline; test load, distortion and duration not stated.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.smsl-audio.com/portal/product/detail/id/643.html",
+        "claims": "Manufacturer identifies TPA3116 stereo amplifier, RCA and Bluetooth 5.0, 50 W per channel claim without test conditions."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "integrated_amp",
+    "id": "loxjie-a30",
+    "model": "Loxjie A30",
+    "amplifierKind": "stereo integrated amplifier",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 80,
+        "loadOhms": 4,
+        "channelsDriven": null,
+        "testConditions": "Manual output claim; duration, bandwidth and THD at rated power unspecified"
+      },
+      {
+        "wattsPerChannel": 40,
+        "loadOhms": 8,
+        "channelsDriven": null,
+        "testConditions": "Manual output claim; duration, bandwidth and THD at rated power unspecified"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "usb_audio",
+      "optical",
+      "coaxial",
+      "bluetooth_stream"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "subwoofer_out",
+      "headphone_out"
+    ],
+    "powerSupply": "24 V DC",
+    "ratingCaveat": "The separate A-weighted distortion figure is not tied to these power ratings.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://gzhls.at/blob/ldb/0/d/6/7/82aeafe21af59dab7109d90b5318d43b7746.pdf#page=11",
+        "claims": "Factory manual PDF p11 visually checked: 80x2 at 4 ohms, 40x2 at 8 ohms, USB/optical/coax/line/Bluetooth, headphone and speaker outputs; p12 labels sub out and DC 24V."
+      }
+    ],
+    "note": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness."
+  },
+  {
+    "category": "cartridge",
+    "id": "audio-technica-at-vm740xml",
+    "model": "Audio-Technica AT-VM740xML",
+    "cartridgeType": "MM",
+    "outputMv": 3.2,
+    "outputReference": "1 kHz, 5 cm/s",
+    "recommendedLoadOhms": 47000,
+    "recommendedCapacitancePf": [
+      150,
+      250
+    ],
+    "trackingForceG": [
+      1.8,
+      2.2
+    ],
+    "recommendedTrackingForceG": 2,
+    "stylusType": "Nude Microlinear",
+    "replacementStylus": "AT-VMN40xML",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://docs.audio-technica.com/eu/AT-VMx-UM-EN.pdf#page=17",
+        "claims": "Factory manual PDF p17 visually checked: VM, 3.2 mV at 1 kHz/5 cm/s, 47 kΩ, 150–250 pF, tracking 1.8–2.2 g (2.0 standard), nude Microlinear, Tapered aluminum cantilever, 20–25000 Hz without tolerance."
+      }
+    ],
+    "note": "Use a suitable moving-magnet phono input. Check total capacitance including cables, tonearm fit, alignment and tracking force before use."
+  },
+  {
+    "category": "cartridge",
+    "id": "audio-technica-at-vm745xml",
+    "model": "Audio-Technica AT-VM745xML",
+    "cartridgeType": "MM",
+    "outputMv": 3.7,
+    "outputReference": "1 kHz, 5 cm/s",
+    "recommendedLoadOhms": 47000,
+    "recommendedCapacitancePf": [
+      150,
+      250
+    ],
+    "trackingForceG": [
+      1.8,
+      2.2
+    ],
+    "recommendedTrackingForceG": 2,
+    "stylusType": "Nude Microlinear",
+    "replacementStylus": "AT-VMN45xML",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://docs.audio-technica.com/eu/AT-VMx-UM-EN.pdf#page=16",
+        "claims": "Factory manual PDF p16 visually checked: VM, 3.7 mV at 1 kHz/5 cm/s, 47 kΩ, 150–250 pF, tracking 1.8–2.2 g (2.0 standard), nude Microlinear, Solid boron cantilever, 20–27000 Hz without tolerance."
+      }
+    ],
+    "note": "Use a suitable moving-magnet phono input. Check total capacitance including cables, tonearm fit, alignment and tracking force before use."
+  },
+  {
+    "category": "cartridge",
+    "id": "ortofon-om-5e",
+    "model": "Ortofon OM 5E",
+    "cartridgeType": "MM",
+    "outputMv": 4,
+    "outputReference": "1 kHz, 5 cm/s",
+    "recommendedLoadOhms": 47000,
+    "recommendedCapacitancePf": [
+      200,
+      500
+    ],
+    "recommendedTrackingForceG": 1.8,
+    "stylusType": "Elliptical",
+    "replacementStylus": "Stylus 5E",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://ortofon.com/products/om-5e",
+        "claims": "Factory table 4 mV at 1 kHz/5 cm/s, 47 kΩ, 200–500 pF, 1.8 g recommended, elliptical, weight 5 g with plate/2.5 g without."
+      }
+    ],
+    "note": "Use a suitable moving-magnet phono input. Check total capacitance including cables, tonearm fit, alignment and tracking force before use."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "klipsch-r-610f",
+    "model": "Klipsch R-610F",
+    "powered": false,
+    "speakerKind": "passive_floorstanding",
+    "speakerMinimumImpedanceOhms": null,
+    "manufacturerNominalLoadDescription": "8 ohms compatible",
+    "speakerSensitivityDb": 94,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      45,
+      21000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "powerHandlingStatement": "85 W continuous / 340 W peak",
+    "wooferInches": 6.5,
+    "crossoverHz": 1800,
+    "physicalInputTypes": [
+      "passive_speaker_binding_posts"
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://assets.klipsch.com/product-specsheets/R-610F_Spec-Sheet_v01.pdf#page=1",
+        "claims": "Factory sheet visually checked: 94 dB at 2.83 V/1 m, 45–21000 Hz ±3 dB, 85/340 W continuous/peak, 8 ohms compatible, 6.5-inch woofer, 1800 Hz crossover, binding posts."
+      }
+    ],
+    "note": "Needs a separate amplifier. Check actual load compatibility; the published sensitivity and handling ratings do not guarantee safe listening loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "klipsch-rp-150m",
+    "model": "Klipsch RP-150M",
+    "powered": false,
+    "speakerKind": "passive_bookshelf",
+    "speakerMinimumImpedanceOhms": null,
+    "manufacturerNominalLoadDescription": "8 ohms compatible",
+    "speakerSensitivityDb": 93,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      48,
+      25000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "powerHandlingStatement": "75 W continuous / 300 W peak",
+    "wooferInches": 5.25,
+    "crossoverHz": 1500,
+    "physicalInputTypes": [
+      "passive_speaker_binding_posts"
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://assets.klipsch.com/product-specsheets/RP-150M-Spec-Sheet.pdf#page=1",
+        "claims": "Factory sheet visually checked: 93 dB at 2.83 V/1 m, 48–25000 Hz ±3 dB, 75/300 W continuous/peak, 8 ohms compatible, 5.25-inch woofer, 1500 Hz crossover, binding posts."
+      }
+    ],
+    "note": "Needs a separate amplifier. Check actual load compatibility; the published sensitivity and handling ratings do not guarantee safe listening loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "elac-carina-bs243-4",
+    "model": "ELAC Carina BS243.4",
+    "powered": false,
+    "speakerKind": "passive_bookshelf",
+    "speakerMinimumImpedanceOhms": 4.8,
+    "speakerNominalImpedanceOhms": 6,
+    "speakerSensitivityDb": 85,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "speakerFrequencyRangeHz": [
+      46,
+      30000
+    ],
+    "frequencyRangeToleranceDb": null,
+    "recommendedAmplifierPowerWatts": [
+      30,
+      150
+    ],
+    "powerHandlingStatement": "100 W peak",
+    "wooferInches": 5.25,
+    "crossoverHz": 2700,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://elac.com/download/bs2434/carina-series-owners-manual-rev-1.pdf#page=10",
+        "claims": "Manual printed p9 visually checked: exact BS243.4, 6/4.8 ohm nominal/minimum, 85 dB at 2.83V/1m, 46–30000 Hz IEC 268-5, 30–150 W recommendation, 100 W peak, 5.25-inch woofer."
+      }
+    ],
+    "note": "Needs a separate amplifier. Check actual load compatibility; the published sensitivity and handling ratings do not guarantee safe listening loudness.",
+    "intakeModel": "ELAC Carina BS243"
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "polk-signature-s15",
+    "model": "Polk Signature S15",
+    "powered": false,
+    "speakerKind": "passive_bookshelf",
+    "speakerMinimumImpedanceOhms": null,
+    "wooferInches": 5.25,
+    "tweeterInches": 1,
+    "unitsPerRetailPackage": 2,
+    "physicalInputTypes": [
+      "passive_speaker_binding_posts"
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.polkaudio.com/en-ca/product/archive/archive-bookshelf-speakers/signature-s15/112703.html",
+        "claims": "Factory archived page identifies original S15 boxed pair, 5.25-inch midwoofer and 1-inch tweeter, binding posts. No numerical load/sensitivity selected; not ES15."
+      }
+    ],
+    "note": "Needs a separate amplifier. Check actual load compatibility; the published sensitivity and handling ratings do not guarantee safe listening loudness."
+  }
+]
