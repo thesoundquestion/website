@@ -75,3 +75,8 @@ Five exact comparisons bring the draft to 400 canonical records and 164/302 admi
 ## Speaker intake 7, December 3
 
 Eleven comparison-only entries bring the draft to 411 canonical, 175/302 admitted, 127 pending, four matches and 33 holds. Five passive models include a studio monitor. Six internally amplified products include a wireless speaker and a 2.1 set. See reviewed-speakers-batch7-2026-12-03.json and scripts/admit-reviewed-speakers-batch7.mjs. The comparison checks cover missing minimum loads, sensitivity references, conditional inputs and practical model notes. The Era 100 analogue adapter is separate, the Ruark sub output is full range, and the Micca requires a 4-ohm capable amplifier. No new automatic pairing, headroom, wiring, shopping or price approval. Manual desktop/mobile editorial review remains open. Read the private recovery manifest for exact CI and receipts.
+
+
+## Microphone intake 8, December 3
+
+Eight comparisons bring the draft to 419 canonical, 183/302 admitted, 119 pending, four matches and 33 separate holds. The intake manufacturer link identifies the MD 441-U. The NT1-A needs phantom power, but sources differ on whether 48 V is mandatory. Its yes/no field remains unknown and the power note explains why. Loud-source figures stay attached to distortion and pad conditions to avoid ranking unlike tests. See reviewed-microphones-batch8-2026-12-03.json and scripts/admit-reviewed-microphones-batch8.mjs. Model-level comparisons test uncertainty, output and scope. Manual desktop/mobile review and separate functional qualification remain open. No automatic pairing, gain, power setting, price or shopping approval. See the private recovery manifest for exact push, receipts and CI.

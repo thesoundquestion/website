@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 411,
-    "datedEvidence": 373,
+    "records": 419,
+    "datedEvidence": 381,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 403,
+    "withPriorReviewNotes": 411,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 570
+    "sourceReferences": 580
   },
   "records": [
     {
@@ -13809,6 +13809,262 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Sonos requires its line-in adapter and an appropriate analogue cable for wired line input through USB-C. No direct analogue or generic USB audio input credited."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/audio-technica-at4040",
+      "model": "Audio-Technica AT4040",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://docs.audio-technica.com/us/p52144_at4040_spec_lores.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "AT4040 cardioid condenser, balanced three-pin XLR, 100 ohms. Requires 48 V, typically 4.2 mA. Open circuit −32 dBV/Pa. Typical A-weighted noise 12 dB. At 1 kHz and 1% THD, 145 dB SPL without pad or 155 dB with nominal 10 dB pad."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/audio-technica-at4050",
+      "model": "Audio-Technica AT4050",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://docs.audio-technica.com/us/at4050_submit.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "AT4050 mono switchable condenser, cardioid/omni/figure eight. Balanced three-pin XLR, 100 ohms. Requires 48 V, typically 4.2 mA. Open circuit −36 dBV/Pa. Typical noise 17 dBA. At 1 kHz and 1% THD, 149 dB SPL without pad or 159 dB with pad. Excludes AT4050ST."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/neumann-tlm-103",
+      "model": "Neumann TLM 103",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.neumann.com/en-us/products/microphones/tlm-103?variant=008430",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Cardioid condenser, three-pin XLR, P48 ±4 V at 3 mA. Rated 50 ohms. At 1 kHz into 1 kilohm, Neumann lists 23 mV/Pa and −32.5 dBV ±1 dB. A-weighted RMS noise 7 dBA. Equivalent electrical input gives 138 dB SPL at 0.5% THD."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/neumann-tlm-49",
+      "model": "Neumann TLM 49",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.neumann.com/en-hu/products/microphones/tlm-49-set",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "TLM 49 cardioid condenser in the set. Three-pin XLR, P48 ±4 V at 3.2 mA, 50 ohms. At 1 kHz into 1 kilohm, 13 mV/Pa or published −38 dBV ±1 dB. A-weighted RMS noise 12 dBA. Electrical equivalent 110 dB SPL at 0.5% THD. Product discussion gives 129 dB at 5%."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/shure-sm7b",
+      "model": "Shure SM7B",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://content-files.shure.com/Pubs/SM7B/sm7b-specification-sheet-english.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Standard SM7B moving-coil cardioid with three-pin XLR, passive output, 150 ohms. Open circuit at 1 kHz is −59 dBV/Pa or 1.12 mV/Pa. Excludes SM7dB and any external booster."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/electro-voice-re20",
+      "model": "Electro-Voice RE20",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://products.electrovoice.com/binary/RE20_Engineering_Data_Sheet.PDF#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "RE20 passive dynamic cardioid, balanced 150-ohm output and three-pin XLR diagram. Open circuit at 1 kHz is 1.5 mV/Pa. No converted sensitivity or numerical overload limit entered."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/sennheiser-md-441-u",
+      "model": "Sennheiser MD 441-U",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
+            ]
+          },
+          {
+            "url": "https://www.sennheiser.com/en-ee/catalog/products/microphones/md-441/md-441-u-000762",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Intake manufacturer link identifies the U version, product 000762, dynamic microphone with three-pin XLR. Other connector versions excluded."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/microphone/rode-nt1-a",
+      "model": "Rode NT1-A",
+      "categories": [
+        "microphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://edge.rode.com/pdf/products/69/nt1a_ds_V03.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "NT1-A v03 sheet. Cardioid condenser, balanced three-pin XLR, 100 ohms. −32 dBV/Pa ±2 dB at 1 kHz, 5 dBA noise. P24 or P48 listed. Omit 137 dB maximum because distortion criterion is unclear."
+            ]
+          },
+          {
+            "url": "https://help.rode.com/hc/en-us/articles/15907873769871-Which-R%C3%98DE-Products-Support-48V-Phantom-Power-for-Condenser-Microphones",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Support article describes +48 V as required. Leave the exclusive 48 V requirement unknown and retain the shared P48 option. Exclude other NT1 generations."
             ]
           }
         ],

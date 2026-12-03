@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 411,
+    "total": 419,
     "baseline": 197,
     "high": 233,
-    "medium": 81,
+    "medium": 89,
     "lower": 97,
     "grandfathered": 195,
-    "certified": 216,
+    "certified": 224,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -4093,6 +4093,34 @@
       "fingerprint": "0a38c8da13700b72"
     },
     {
+      "id": "research/microphone/audio-technica-at4040",
+      "model": "Audio-Technica AT4040",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d277d3e824920bbd"
+    },
+    {
+      "id": "research/microphone/audio-technica-at4050",
+      "model": "Audio-Technica AT4050",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "9341e052b085c414"
+    },
+    {
       "id": "research/microphone/audio-technica-atr2100x-usb",
       "model": "Audio-Technica ATR2100x-USB",
       "categories": [
@@ -4133,6 +4161,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "a1d6c49b9fcf5bda"
+    },
+    {
+      "id": "research/microphone/electro-voice-re20",
+      "model": "Electro-Voice RE20",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "e68789137c65c8b4"
     },
     {
       "id": "research/microphone/elgato-wave3-mk2",
@@ -4205,6 +4247,48 @@
       "fingerprint": "37932ec24095be99"
     },
     {
+      "id": "research/microphone/neumann-tlm-103",
+      "model": "Neumann TLM 103",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "f9c98100af14bee7"
+    },
+    {
+      "id": "research/microphone/neumann-tlm-49",
+      "model": "Neumann TLM 49",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "bf8ccffdb6d02961"
+    },
+    {
+      "id": "research/microphone/rode-nt1-a",
+      "model": "Rode NT1-A",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "c6bd321f4197a803"
+    },
+    {
       "id": "research/microphone/rode-podmic-xlr",
       "model": "RØDE PodMic (XLR)",
       "categories": [
@@ -4261,6 +4345,20 @@
       "fingerprint": "3246790d863a09ed"
     },
     {
+      "id": "research/microphone/sennheiser-md-441-u",
+      "model": "Sennheiser MD 441-U",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "3fb851ad532366ae"
+    },
+    {
       "id": "research/microphone/shure-mv7-plus",
       "model": "Shure MV7+",
       "categories": [
@@ -4301,6 +4399,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 3,
       "fingerprint": "65dd1e4a71bad294"
+    },
+    {
+      "id": "research/microphone/shure-sm7b",
+      "model": "Shure SM7B",
+      "categories": [
+        "microphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "c191a9f2684eeefd"
     },
     {
       "id": "research/mixer_recorder/behringer-1204usb",

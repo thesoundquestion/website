@@ -41,7 +41,7 @@ test('Budget and creator expansion includes XLR dynamics, condensers, hybrid USB
  assert.equal(Object.keys(baseline.recordFingerprints).length,197);
  assert.ok(Object.keys(baseline.recordFingerprints).every(id=>catalog.records.some(r=>r.id===id)));
  assert.equal(catalog.records.length,catalog.summary.totalModels);
- assert.equal(catalog.records.filter(r=>r.categories.includes('microphone')).length,17);
+ assert.equal(catalog.records.filter(r=>r.categories.includes('microphone')).length,25);
  assert.equal(catalog.records.filter(r=>r.categories.includes('audio_interface')).length,21);
  assert.equal(catalog.records.filter(r=>r.categories.includes('mixer_recorder')).length,8);
  for(const name of ['Behringer XM8500','Behringer C-1','AKG P120',

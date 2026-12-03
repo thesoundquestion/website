@@ -3416,14 +3416,14 @@
     "status": "research_only",
     "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
     "counts": {
-      "models": 265,
+      "models": 273,
       "ownedComparisonAnchors": 3,
       "newHeadphoneModels": 3,
       "newHeadphoneAmplifierModels": 5,
       "addedSpeakerModels": 13,
       "addedVinylModels": 13,
       "addedCommunityExpansionModels": 18,
-      "addedLocalIntakeModels": 175
+      "addedLocalIntakeModels": 183
     },
     "records": [
       {
@@ -15381,6 +15381,294 @@
           }
         ],
         "editorialNote": "For a wired source, check whether you already have the Sonos line-in adapter and cable. The USB-C socket alone does not provide an analogue input.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "audio-technica-at4040",
+        "model": "Audio-Technica AT4040",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "condenser",
+        "pattern": "cardioid",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": true,
+        "sensitivityDbvPa": -32,
+        "selfNoiseDba": 12,
+        "maxSplDb": null,
+        "maxSplConditions": "145 dB SPL at 1 kHz, 1% THD, pad off. With the nominal 10 dB pad the rating is 155 dB.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://docs.audio-technica.com/us/p52144_at4040_spec_lores.pdf#page=2",
+            "fields": [
+              "AT4040 cardioid condenser, balanced three-pin XLR, 100 ohms. Requires 48 V, typically 4.2 mA. Open circuit −32 dBV/Pa. Typical A-weighted noise 12 dB. At 1 kHz and 1% THD, 145 dB SPL without pad or 155 dB with nominal 10 dB pad."
+            ]
+          }
+        ],
+        "editorialNote": "Check that your microphone input supplies the required phantom power. The higher loud-source rating assumes the pad is engaged.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "audio-technica-at4050",
+        "model": "Audio-Technica AT4050",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "condenser",
+        "pattern": "Cardioid, omnidirectional or figure of eight",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": true,
+        "sensitivityDbvPa": -36,
+        "selfNoiseDba": 17,
+        "maxSplDb": null,
+        "maxSplConditions": "149 dB SPL at 1 kHz, 1% THD, pad off. With the nominal 10 dB pad the rating is 159 dB.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://docs.audio-technica.com/us/at4050_submit.pdf#page=2",
+            "fields": [
+              "AT4050 mono switchable condenser, cardioid/omni/figure eight. Balanced three-pin XLR, 100 ohms. Requires 48 V, typically 4.2 mA. Open circuit −36 dBV/Pa. Typical noise 17 dBA. At 1 kHz and 1% THD, 149 dB SPL without pad or 159 dB with pad. Excludes AT4050ST."
+            ]
+          }
+        ],
+        "editorialNote": "The pattern switch changes which directions the microphone picks up. Check its setting when comparing room sound. The higher loud-source rating uses the pad.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "neumann-tlm-103",
+        "model": "Neumann TLM 103",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "condenser",
+        "pattern": "cardioid",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": true,
+        "sensitivityDbvPa": -32.5,
+        "selfNoiseDba": 7,
+        "maxSplDb": null,
+        "maxSplConditions": "138 dB SPL at 0.5% THD, equivalent electrical input test",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.neumann.com/en-us/products/microphones/tlm-103?variant=008430",
+            "fields": [
+              "Cardioid condenser, three-pin XLR, P48 ±4 V at 3 mA. Rated 50 ohms. At 1 kHz into 1 kilohm, Neumann lists 23 mV/Pa and −32.5 dBV ±1 dB. A-weighted RMS noise 7 dBA. Equivalent electrical input gives 138 dB SPL at 0.5% THD."
+            ]
+          }
+        ],
+        "editorialNote": "For a quiet vocal, listen for room noise as well as microphone noise. The 7 dBA figure describes the microphone itself.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "neumann-tlm-49",
+        "model": "Neumann TLM 49",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "condenser",
+        "pattern": "cardioid",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": true,
+        "sensitivityDbvPa": -38,
+        "selfNoiseDba": 12,
+        "maxSplDb": null,
+        "maxSplConditions": "110 dB SPL at 0.5% THD, equivalent electrical input test. The separate 129 dB figure allows 5% THD.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.neumann.com/en-hu/products/microphones/tlm-49-set",
+            "fields": [
+              "TLM 49 cardioid condenser in the set. Three-pin XLR, P48 ±4 V at 3.2 mA, 50 ohms. At 1 kHz into 1 kilohm, 13 mV/Pa or published −38 dBV ±1 dB. A-weighted RMS noise 12 dBA. Electrical equivalent 110 dB SPL at 0.5% THD. Product discussion gives 129 dB at 5%."
+            ]
+          }
+        ],
+        "editorialNote": "Neumann quotes two loud-source limits. The higher number allows ten times the distortion, so compare limits at the same threshold.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "shure-sm7b",
+        "model": "Shure SM7B",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "moving_coil_dynamic",
+        "pattern": "cardioid",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": false,
+        "sensitivityDbvPa": -59,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://content-files.shure.com/Pubs/SM7B/sm7b-specification-sheet-english.pdf#page=1",
+            "fields": [
+              "Standard SM7B moving-coil cardioid with three-pin XLR, passive output, 150 ohms. Open circuit at 1 kHz is −59 dBV/Pa or 1.12 mV/Pa. Excludes SM7dB and any external booster."
+            ]
+          }
+        ],
+        "editorialNote": "Try your usual speaking distance and check the recording level and background noise before deciding whether you need more gain.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "electro-voice-re20",
+        "model": "Electro-Voice RE20",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "moving_coil_dynamic",
+        "pattern": "cardioid",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": false,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://products.electrovoice.com/binary/RE20_Engineering_Data_Sheet.PDF#page=1",
+            "fields": [
+              "RE20 passive dynamic cardioid, balanced 150-ohm output and three-pin XLR diagram. Open circuit at 1 kHz is 1.5 mV/Pa. No converted sensitivity or numerical overload limit entered."
+            ]
+          }
+        ],
+        "editorialNote": "The output is specified in millivolts per pascal. Try the bass switch and your usual microphone distance before comparing voice tone.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "sennheiser-md-441-u",
+        "model": "Sennheiser MD 441-U",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "moving_coil_dynamic",
+        "pattern": "supercardioid",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": false,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf#page=2",
+            "fields": [
+              "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
+            ]
+          },
+          {
+            "url": "https://www.sennheiser.com/en-ee/catalog/products/microphones/md-441/md-441-u-000762",
+            "fields": [
+              "Intake manufacturer link identifies the U version, product 000762, dynamic microphone with three-pin XLR. Other connector versions excluded."
+            ]
+          }
+        ],
+        "editorialNote": "Check the U suffix and connector on older examples. This entry covers the three-pin XLR version.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "microphone",
+        "id": "rode-nt1-a",
+        "model": "Rode NT1-A",
+        "role": [
+          "recording"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "capsule": "condenser",
+        "pattern": "cardioid",
+        "outputs": [
+          "xlr_3pin"
+        ],
+        "requires48v": null,
+        "powerMethod": "Phantom power required. Both sources support P48. Confirm the revision before relying on P24.",
+        "sensitivityDbvPa": -32,
+        "selfNoiseDba": 5,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://edge.rode.com/pdf/products/69/nt1a_ds_V03.pdf#page=1",
+            "fields": [
+              "NT1-A v03 sheet. Cardioid condenser, balanced three-pin XLR, 100 ohms. −32 dBV/Pa ±2 dB at 1 kHz, 5 dBA noise. P24 or P48 listed. Omit 137 dB maximum because distortion criterion is unclear."
+            ]
+          },
+          {
+            "url": "https://help.rode.com/hc/en-us/articles/15907873769871-Which-R%C3%98DE-Products-Support-48V-Phantom-Power-for-Condenser-Microphones",
+            "fields": [
+              "Support article describes +48 V as required. Leave the exclusive 48 V requirement unknown and retain the shared P48 option. Exclude other NT1 generations."
+            ]
+          }
+        ],
+        "editorialNote": "This microphone needs phantom power. Both RØDE sources list 48 V. Check the manual for your version if you only have 24 V.",
         "price": null,
         "priceCurrency": null,
         "priceCheckedDate": null,

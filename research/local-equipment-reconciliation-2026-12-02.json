@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 153,
-    "source_review_pending": 127,
+    "admitted_comparison_only": 161,
+    "source_review_pending": 119,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -2572,7 +2572,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/audio-technica-at4040"
     },
     {
       "model": "Audio-Technica AT4050",
@@ -2581,7 +2582,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/audio-technica-at4050"
     },
     {
       "model": "Electro-Voice RE20",
@@ -2590,7 +2592,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/electro-voice-re20"
     },
     {
       "model": "Mojave MA-201",
@@ -2608,7 +2611,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/neumann-tlm-103"
     },
     {
       "model": "Neumann TLM 49",
@@ -2617,7 +2621,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/neumann-tlm-49"
     },
     {
       "model": "Rode NT1-A",
@@ -2626,7 +2631,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/rode-nt1-a"
     },
     {
       "model": "Sennheiser MD 441",
@@ -2635,7 +2641,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/sennheiser-md-441-u"
     },
     {
       "model": "Shure SM7B",
@@ -2644,7 +2651,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/microphone/shure-sm7b"
     },
     {
       "model": "TASCAM Model 12",
