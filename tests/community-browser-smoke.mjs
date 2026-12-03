@@ -56,7 +56,7 @@ try{
   await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt85&mode=phono&stage=research%2Fphono_preamp%2Fcambridge-audio-alva-duo&destination=research%2Fspeaker%2Fkanto-ora4&input=line&cartridge=factory');
   await page.locator('#check').click();
   assert.match(await page.locator('#verdict').innerText(),/These connections can work/);
-  assert.match(await page.locator('#vinyl-flow').innerText(),/Fluance RT85.*Alva Duo.*ORA4/);
+  assert.match(await page.locator('#vinyl-flow').innerText(),/Fluance RT85[\s\S]*Alva Duo[\s\S]*ORA4/);
   await check('owned RT85 through Alva Duo to ORA4');
   await visit('/system-builder/');
   await page.waitForFunction(()=>Array.from(document.querySelector('#sb-source').options).some(o=>o.value==='WiiM Ultra'),null,{timeout:20000});
@@ -92,7 +92,7 @@ try{
   assert.doesNotMatch(await page.locator('.sb-exact-owned-path').innerText(),/100 W\/channel/);
   await check('owned RCA power scope');
   await conn.selectOption('optical');
-  await page.locator('#sb-form button[type="submit"]').click();
+  await page.waitForFunction(()=>document.querySelector('.sb-exact-owned-path')?.innerText.includes('100 W/channel at 8 Ω'));
   await visible('.sb-exact-owned-path');
   assert.match(await page.locator('.sb-exact-owned-path').innerText(),/100 W\/channel at 8 Ω/);
   assert.doesNotMatch(await page.locator('.sb-exact-owned-path').innerText(),/60 W\/channel/);

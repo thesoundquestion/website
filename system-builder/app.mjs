@@ -2054,11 +2054,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // If the visitor clicks quickly, wait for the verified equipment registry
     // before deciding what is the strongest candidate. A missing registry may
     // keep the older preset suggestions, but never silently claim full evidence.
+    result.hidden=true;
     setFeedback('Checking available verified equipment specifications…');
     await catalogReady;
     if(run!==revision)return;
     setFeedback('');
-    report(selected);
+    try{report(selected);}catch(error){console.error(error);result.hidden=true;setFeedback('We could not update this setup. Check the selected equipment and required choices, then try again.');return;}
     result.hidden = false;
     hasRun=true;
     if(!manual)return;
@@ -2069,5 +2070,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   form.addEventListener('submit',ev=>{ev.preventDefault();refreshRecommendations(true);});
   form.addEventListener('change',()=>{if(hasRun)refreshRecommendations(false);});
+  form.addEventListener('input',ev=>{if(hasRun&&ev.target.matches('input:not([type=checkbox]):not([type=radio])')){revision++;result.hidden=true;setFeedback('Your choices changed. Finish editing and leave the field to update your recommendations.');}});
   form.addEventListener('reset',()=>{hasRun=false;revision++;});
 });
