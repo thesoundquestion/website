@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 300,
-    "datedEvidence": 262,
+    "records": 320,
+    "datedEvidence": 282,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 292,
+    "withPriorReviewNotes": 312,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 452
+    "sourceReferences": 476
   },
   "records": [
     {
@@ -10434,6 +10434,638 @@
         "newFieldAssertions": []
       },
       "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/pro-ject-debut-carbon-evo",
+      "model": "Pro-Ject Debut Carbon EVO",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.project-audio.com/wp-content/uploads/2020/08/DebutCarbonEvo-EN.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "2020 EU product sheet, visually checked: belt drive, electronic speed change, 78 RPM round belt, Ortofon 2M Red in this sheet, wow/flutter ±0.17% at 33 and ±0.15% at 45, S/N 68 dB unspecified method; 218.5 mm effective arm length, 18.5 mm overhang."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/technics-sl-1600",
+      "model": "Technics SL-1600",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/48902433/technics-sl-1600-turntable-operating-instructions",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original SL-1600 operating instructions: direct drive automatic deck with MEMO-REPEAT; not MK2."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/dual-1019",
+      "model": "Dual 1019",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/3458027/Dual-1019.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original 1019 owner's manual describes idler-wheel mechanism and four speeds, automatic and manual operation."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/insignia-ns-btst21",
+      "model": "Insignia NS-BTST21",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/2245837/Insignia-Ns-Btst21.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "User manual: 33⅓/45 RPM, ATN3600L replacement stylus, RCA output with PHONO/LINE selector; Bluetooth playback. Volume knob does not control RCA speaker volume."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/marantz-6270q",
+      "model": "Marantz 6270Q",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4263655/Marantz-6270q.html?page=5",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Service manual mechanical operation: selectable auto mode lifts arm and stops turntable at end; manual mode documented."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/technics-sl-1200mk2",
+      "model": "Technics SL-1200MK2",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.plus/m/0683e293d138cd7263f466b235c36aab5a4d57dca21568d9dcde425e9d7ddcc8",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original operating instructions: manual quartz direct-drive deck, 33⅓/45 RPM, 0.025% WRMS (JIS C5521), 230 mm effective tonearm length."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/technics-sl-1500c",
+      "model": "Technics SL-1500C",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.technics.com/ca/products/premium-class/sl-1500c.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Canadian product page: coreless direct drive, built-in phono equalizer, included cartridge and auto lifter; regional cartridge designation not stated on Canadian page."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/denon-dp-23f",
+      "model": "Denon DP-23F",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4079388/Denon-Dp-23f-Series.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "European DP-23F series service manual identifies fully automatic direct-drive turntable."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/pioneer-pl-115d",
+      "model": "Pioneer PL-115D",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/23551769/pioneer-pl-115d-owners-manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original operating instructions: belt drive and automatic tonearm return, including manual activation of return."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/sansui-fr-d3",
+      "model": "Sansui FR-D3",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4267193/Sansui-Fr-D3.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "FR-D3 service manual identifies automatic-return direct-drive turntable and SC-50 cartridge in documentation; installed cartridge not established."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/u-turn-orbit-plus",
+      "model": "U-Turn Orbit Plus",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://uturnaudio.com/products/orbit-plus-turntable",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Current Orbit Plus product page specifies acrylic platter, Ortofon OM5E and optional built-in phono preamp."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/motu-m2",
+      "model": "MOTU M2",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "MOTU M-series user guide: M2 two mic/line/instrument combo inputs; per-input 48 V, 60 dB mic gain and direct monitoring; M2 has two analog recording channels."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/motu-m4",
+      "model": "MOTU M4",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "MOTU M-series guide: M4 two combo inputs with 48 V and two rear line inputs, separate monitoring for 3–4; 60 dB mic gain."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/audient-id14-mkii",
+      "model": "Audient iD14 MKII",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://docs.audient.com/id14/overview/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Two preamps; 10-in/6-out advertised hardware count; optical expansion, JFET input, four line outputs and dual headphone sockets."
+            ]
+          },
+          {
+            "url": "https://docs.audient.com/id14/specifications/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "58 dB mic gain; digital channel count depends on sample rate. Loopback channels excluded from advertised 10-in hardware count."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/arturia-minifuse-4",
+      "model": "Arturia MiniFuse 4",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.arturia.com/store/minifuse-4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Two combo mic/instrument/line inputs with 48 V, two additional line inputs, four balanced outputs, two stereo headphone outputs, direct monitoring and stereo loopback."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/audient-id24",
+      "model": "Audient iD24",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://docs.audient.com/id24/overview/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Two mic preamps, JFET input, optical I/O and four line outputs."
+            ]
+          },
+          {
+            "url": "https://docs.audient.com/id24/technical-specifications-dimensions/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "USB 2.0, 10 input and 14 output maximum, 8-channel ADAT at 44.1/48 kHz, 4 at 88.2/96 kHz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/focusrite-scarlett-4i4-4",
+      "model": "Focusrite Scarlett 4i4 (4th Gen)",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425481362-Scarlett-4i4-4th-Gen-hardware-features",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Physical mic, shared instrument/line inputs, phantom power, rear line inputs and outputs; 4th Gen."
+            ]
+          },
+          {
+            "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425695890-Scarlett-4i4-4th-Gen-Specifications",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "69 dB gain; 24-bit and 44.1–192 kHz; fixed and variable line input specifications."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/behringer-um2",
+      "model": "Behringer U-PHORIA UM2",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.behringer.com/en/products/0805-AAL",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer product page: 2x2 USB interface, one XENYX mic preamp with switchable 48 V and separate instrument input; up to 48 kHz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/motu-1248",
+      "model": "MOTU 1248",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualshelf.com/manual/motu/9300/user-manual-english/page-27.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Manufacturer 1248/8M/16A user guide p. 27: 4 XLR microphone preamps, 2 Hi-Z instrument inputs, 16 ADAT channels at 44.1/48 kHz; hybrid Thunderbolt/USB2 and AVB."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/audio_interface/ssl-2-mki",
+      "model": "SSL 2 (MK I)",
+      "categories": [
+        "audio_interface"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.solidstatelogic.com/hc/en-gb/articles/21551651147677-SSL-2-2-MKII-Audio-Performance-Specifications-Compared-to-MKI",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "MK I mic gain 62 dB, EIN -130.5 dBu A-weighted 150 Ω; MK II values separate."
+            ]
+          },
+          {
+            "url": "https://support.solidstatelogic.com/hc/en-gb/articles/4416629685009-SSL-2-2-MK-I-General-FAQ",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "First-generation channel 1 and 2 mic/line inputs and monitoring."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_scoped_recording_capacity",
       "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
     }
   ]

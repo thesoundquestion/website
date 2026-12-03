@@ -4,10 +4,11 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 51,
-    "source_review_pending": 238,
+    "admitted_comparison_only": 62,
+    "source_review_pending": 218,
     "held": 33,
-    "admitted_vinyl_route": 13
+    "admitted_vinyl_route": 13,
+    "admitted_recording_capacity": 9
   },
   "rows": [
     {
@@ -152,7 +153,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/motu-m4"
     },
     {
       "model": "Drop Sennheiser HD 6XX",
@@ -276,7 +278,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/pro-ject-debut-carbon-evo"
     },
     {
       "model": "Edifier R1280DBs",
@@ -295,7 +298,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/audient-id14-mkii"
     },
     {
       "model": "MOTU M2",
@@ -304,7 +308,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/motu-m2"
     },
     {
       "model": "Onkyo TX-NR7100",
@@ -502,7 +507,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/technics-sl-1600"
     },
     {
       "model": "Arturia MiniFuse 4",
@@ -511,7 +517,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/arturia-minifuse-4"
     },
     {
       "model": "Audient iD24",
@@ -520,7 +527,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/audient-id24"
     },
     {
       "model": "Focusrite Scarlett 4i4 (4th Gen)",
@@ -529,7 +537,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/focusrite-scarlett-4i4-4"
     },
     {
       "model": "Denon AVR-S720W",
@@ -1912,7 +1921,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/dual-1019"
     },
     {
       "model": "Hitachi HT-463",
@@ -1930,7 +1940,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/insignia-ns-btst21"
     },
     {
       "model": "Marantz 6270Q",
@@ -1939,7 +1950,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/marantz-6270q"
     },
     {
       "model": "Pro-Ject Debut Carbon Esprit SB",
@@ -1977,7 +1989,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/technics-sl-1200mk2"
     },
     {
       "model": "Technics SL-1200MK7",
@@ -1996,7 +2009,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/technics-sl-1500c"
     },
     {
       "model": "Simgot EW200",
@@ -2096,7 +2110,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/behringer-um2"
     },
     {
       "model": "MOTU 1248",
@@ -2105,7 +2120,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/motu-1248"
     },
     {
       "model": "SSL 2",
@@ -2114,7 +2130,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_recording_capacity",
+      "catalogueId": "research/audio_interface/ssl-2-mki"
     },
     {
       "model": "Universal Audio Apollo Twin X",
@@ -3074,7 +3091,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/denon-dp-23f"
     },
     {
       "model": "Fluance RT80",
@@ -3103,7 +3121,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/pioneer-pl-115d"
     },
     {
       "model": "Sansui FR-D3",
@@ -3112,7 +3131,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/sansui-fr-d3"
     },
     {
       "model": "Sony PS-X20",
@@ -3131,7 +3151,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/u-turn-orbit-plus"
     },
     {
       "model": "Sonos Era 100",

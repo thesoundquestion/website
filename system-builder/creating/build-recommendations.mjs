@@ -283,7 +283,9 @@ export function buildCreatingSystem(catalog,{
       checks:[camera?'Camera power and TRS cabling must be verified before connection.':
         'TRRS pinout and any USB-C/Lightning adapter microphone support must be checked.']}));
   }else{
-    const captureCandidates=sorted(catalog.records.filter(r=>captureQualifies(r,captureRule)),
+    // Scoped owned-equipment capacity reviews do not authorize automatic shopping examples.
+    const captureCandidates=sorted(catalog.records.filter(r=>captureQualifies(r,captureRule) &&
+      !r.profiles.some(p=>p.category==='audio_interface'&&p.specifications?.calculationScope==='recording_capacity')),
       r=>captureRank(r,{mode,count,independent}),prices,region,pricePreference);
     // A tier preference can prioritize within the same suitable equipment role.
     const ranked=captureCandidates;

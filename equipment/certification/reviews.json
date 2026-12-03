@@ -2091,6 +2091,382 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+    },
+    "research/turntable/pro-ject-debut-carbon-evo": {
+      "fingerprint": "b3979a178d631501",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.project-audio.com/wp-content/uploads/2020/08/DebutCarbonEvo-EN.pdf#page=1",
+          "fields": "2020 EU product sheet, visually checked: belt drive, electronic speed change, 78 RPM round belt, Ortofon 2M Red in this sheet, wow/flutter ±0.17% at 33 and ±0.15% at 45, S/N 68 dB unspecified method; 218.5 mm effective arm length, 18.5 mm overhang."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/technics-sl-1600": {
+      "fingerprint": "cd3190475e8452a2",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/48902433/technics-sl-1600-turntable-operating-instructions",
+          "fields": "Original SL-1600 operating instructions: direct drive automatic deck with MEMO-REPEAT; not MK2."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/dual-1019": {
+      "fingerprint": "26e87147874eec0c",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/3458027/Dual-1019.html",
+          "fields": "Original 1019 owner's manual describes idler-wheel mechanism and four speeds, automatic and manual operation."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/insignia-ns-btst21": {
+      "fingerprint": "2bc6b13ab99013af",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/2245837/Insignia-Ns-Btst21.html",
+          "fields": "User manual: 33⅓/45 RPM, ATN3600L replacement stylus, RCA output with PHONO/LINE selector; Bluetooth playback. Volume knob does not control RCA speaker volume."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/marantz-6270q": {
+      "fingerprint": "cf089a96ffab26fa",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4263655/Marantz-6270q.html?page=5",
+          "fields": "Service manual mechanical operation: selectable auto mode lifts arm and stops turntable at end; manual mode documented."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/technics-sl-1200mk2": {
+      "fingerprint": "abc79cc7bf801d97",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manuals.plus/m/0683e293d138cd7263f466b235c36aab5a4d57dca21568d9dcde425e9d7ddcc8",
+          "fields": "Original operating instructions: manual quartz direct-drive deck, 33⅓/45 RPM, 0.025% WRMS (JIS C5521), 230 mm effective tonearm length."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/technics-sl-1500c": {
+      "fingerprint": "14b00a53ef8c5e78",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.technics.com/ca/products/premium-class/sl-1500c.html",
+          "fields": "Canadian product page: coreless direct drive, built-in phono equalizer, included cartridge and auto lifter; regional cartridge designation not stated on Canadian page."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/denon-dp-23f": {
+      "fingerprint": "8287857b03730b6f",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4079388/Denon-Dp-23f-Series.html",
+          "fields": "European DP-23F series service manual identifies fully automatic direct-drive turntable."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/pioneer-pl-115d": {
+      "fingerprint": "660902ff03695615",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/23551769/pioneer-pl-115d-owners-manual",
+          "fields": "Original operating instructions: belt drive and automatic tonearm return, including manual activation of return."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/sansui-fr-d3": {
+      "fingerprint": "4f822431bae1de8b",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4267193/Sansui-Fr-D3.html",
+          "fields": "FR-D3 service manual identifies automatic-return direct-drive turntable and SC-50 cartridge in documentation; installed cartridge not established."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/turntable/u-turn-orbit-plus": {
+      "fingerprint": "d436cf693cb422c1",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://uturnaudio.com/products/orbit-plus-turntable",
+          "fields": "Current Orbit Plus product page specifies acrylic platter, Ortofon OM5E and optional built-in phono preamp."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval."
+    },
+    "research/audio_interface/motu-m2": {
+      "fingerprint": "1f9f66378560dd6a",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+          "fields": "MOTU M-series user guide: M2 two mic/line/instrument combo inputs; per-input 48 V, 60 dB mic gain and direct monitoring; M2 has two analog recording channels."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/motu-m4": {
+      "fingerprint": "11da0682abe779cf",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+          "fields": "MOTU M-series guide: M4 two combo inputs with 48 V and two rear line inputs, separate monitoring for 3–4; 60 dB mic gain."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/audient-id14-mkii": {
+      "fingerprint": "2d640f06ace80893",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audient.com/id14/overview/",
+          "fields": "Two preamps; 10-in/6-out advertised hardware count; optical expansion, JFET input, four line outputs and dual headphone sockets."
+        },
+        {
+          "url": "https://docs.audient.com/id14/specifications/",
+          "fields": "58 dB mic gain; digital channel count depends on sample rate. Loopback channels excluded from advertised 10-in hardware count."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/arturia-minifuse-4": {
+      "fingerprint": "85bab455f1333e5e",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.arturia.com/store/minifuse-4",
+          "fields": "Two combo mic/instrument/line inputs with 48 V, two additional line inputs, four balanced outputs, two stereo headphone outputs, direct monitoring and stereo loopback."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/audient-id24": {
+      "fingerprint": "d81b80ca2fce4743",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://docs.audient.com/id24/overview/",
+          "fields": "Two mic preamps, JFET input, optical I/O and four line outputs."
+        },
+        {
+          "url": "https://docs.audient.com/id24/technical-specifications-dimensions/",
+          "fields": "USB 2.0, 10 input and 14 output maximum, 8-channel ADAT at 44.1/48 kHz, 4 at 88.2/96 kHz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/focusrite-scarlett-4i4-4": {
+      "fingerprint": "be0143fb50a15be5",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425695890-Scarlett-4i4-4th-Gen-Specifications",
+          "fields": "69 dB gain; 24-bit and 44.1–192 kHz; fixed and variable line input specifications."
+        },
+        {
+          "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425481362-Scarlett-4i4-4th-Gen-hardware-features",
+          "fields": "Physical mic, shared instrument/line inputs, phantom power, rear line inputs and outputs; 4th Gen."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/behringer-um2": {
+      "fingerprint": "8a896777e1813d0f",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.behringer.com/en/products/0805-AAL",
+          "fields": "Manufacturer product page: 2x2 USB interface, one XENYX mic preamp with switchable 48 V and separate instrument input; up to 48 kHz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/motu-1248": {
+      "fingerprint": "f516ac2ca672d1f2",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.manualshelf.com/manual/motu/9300/user-manual-english/page-27.html",
+          "fields": "Manufacturer 1248/8M/16A user guide p. 27: 4 XLR microphone preamps, 2 Hi-Z instrument inputs, 16 ADAT channels at 44.1/48 kHz; hybrid Thunderbolt/USB2 and AVB."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
+    },
+    "research/audio_interface/ssl-2-mki": {
+      "fingerprint": "9e78c1e6adedd221",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://support.solidstatelogic.com/hc/en-gb/articles/21551651147677-SSL-2-2-MKII-Audio-Performance-Specifications-Compared-to-MKI",
+          "fields": "MK I mic gain 62 dB, EIN -130.5 dBu A-weighted 150 Ω; MK II values separate."
+        },
+        {
+          "url": "https://support.solidstatelogic.com/hc/en-gb/articles/4416629685009-SSL-2-2-MK-I-General-FAQ",
+          "fields": "First-generation channel 1 and 2 mic/line inputs and monitoring."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks."
     }
   },
   "approvedRemovals": {}

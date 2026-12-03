@@ -3669,6 +3669,666 @@
       "testedScenarios": [
         "tests/reviewed-reference-decks.test.mjs"
       ]
+    },
+    "research/turntable/pro-ject-debut-carbon-evo": {
+      "model": "Pro-Ject Debut Carbon EVO",
+      "fingerprint": "d14e9705",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.project-audio.com/wp-content/uploads/2020/08/DebutCarbonEvo-EN.pdf#page=1",
+          "claims": "2020 EU product sheet, visually checked: belt drive, electronic speed change, 78 RPM round belt, Ortofon 2M Red in this sheet, wow/flutter ±0.17% at 33 and ±0.15% at 45, S/N 68 dB unspecified method; 218.5 mm effective arm length, 18.5 mm overhang."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/technics-sl-1600": {
+      "model": "Technics SL-1600",
+      "fingerprint": "223b3d5c",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualzz.com/doc/48902433/technics-sl-1600-turntable-operating-instructions",
+          "claims": "Original SL-1600 operating instructions: direct drive automatic deck with MEMO-REPEAT; not MK2."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/dual-1019": {
+      "model": "Dual 1019",
+      "fingerprint": "0f7c17dc",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/3458027/Dual-1019.html",
+          "claims": "Original 1019 owner's manual describes idler-wheel mechanism and four speeds, automatic and manual operation."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/insignia-ns-btst21": {
+      "model": "Insignia NS-BTST21",
+      "fingerprint": "9727d0d4",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/2245837/Insignia-Ns-Btst21.html",
+          "claims": "User manual: 33⅓/45 RPM, ATN3600L replacement stylus, RCA output with PHONO/LINE selector; Bluetooth playback. Volume knob does not control RCA speaker volume."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/marantz-6270q": {
+      "model": "Marantz 6270Q",
+      "fingerprint": "b85d1cae",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/4263655/Marantz-6270q.html?page=5",
+          "claims": "Service manual mechanical operation: selectable auto mode lifts arm and stops turntable at end; manual mode documented."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/technics-sl-1200mk2": {
+      "model": "Technics SL-1200MK2",
+      "fingerprint": "643876fe",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.plus/m/0683e293d138cd7263f466b235c36aab5a4d57dca21568d9dcde425e9d7ddcc8",
+          "claims": "Original operating instructions: manual quartz direct-drive deck, 33⅓/45 RPM, 0.025% WRMS (JIS C5521), 230 mm effective tonearm length."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/technics-sl-1500c": {
+      "model": "Technics SL-1500C",
+      "fingerprint": "0835ad9e",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.technics.com/ca/products/premium-class/sl-1500c.html",
+          "claims": "Canadian product page: coreless direct drive, built-in phono equalizer, included cartridge and auto lifter; regional cartridge designation not stated on Canadian page."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/denon-dp-23f": {
+      "model": "Denon DP-23F",
+      "fingerprint": "59ac11ff",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/4079388/Denon-Dp-23f-Series.html",
+          "claims": "European DP-23F series service manual identifies fully automatic direct-drive turntable."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/pioneer-pl-115d": {
+      "model": "Pioneer PL-115D",
+      "fingerprint": "bb44e32b",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualzz.com/doc/23551769/pioneer-pl-115d-owners-manual",
+          "claims": "Original operating instructions: belt drive and automatic tonearm return, including manual activation of return."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/sansui-fr-d3": {
+      "model": "Sansui FR-D3",
+      "fingerprint": "dc0c194f",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/4267193/Sansui-Fr-D3.html",
+          "claims": "FR-D3 service manual identifies automatic-return direct-drive turntable and SC-50 cartridge in documentation; installed cartridge not established."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/turntable/u-turn-orbit-plus": {
+      "model": "U-Turn Orbit Plus",
+      "fingerprint": "f5d996b9",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://uturnaudio.com/products/orbit-plus-turntable",
+          "claims": "Current Orbit Plus product page specifies acrylic platter, Ortofon OM5E and optional built-in phono preamp."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Installed cartridge, cable capacitance, output configuration and regional purchase total require a separate check."
+      ],
+      "reviewScope": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "editorialOutputReview": "Exact turntable comparison only; confirm installed cartridge and output before connecting. No purchase or complete-system price approval.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/motu-m2": {
+      "model": "MOTU M2",
+      "fingerprint": "a64eb12a",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+          "claims": "MOTU M-series user guide: M2 two mic/line/instrument combo inputs; per-input 48 V, 60 dB mic gain and direct monitoring; M2 has two analog recording channels."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/motu-m4": {
+      "model": "MOTU M4",
+      "fingerprint": "05ef4e07",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+          "claims": "MOTU M-series guide: M4 two combo inputs with 48 V and two rear line inputs, separate monitoring for 3–4; 60 dB mic gain."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/audient-id14-mkii": {
+      "model": "Audient iD14 MKII",
+      "fingerprint": "f2067529",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audient.com/id14/overview/",
+          "claims": "Two preamps; 10-in/6-out advertised hardware count; optical expansion, JFET input, four line outputs and dual headphone sockets."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audient.com/id14/specifications/",
+          "claims": "58 dB mic gain; digital channel count depends on sample rate. Loopback channels excluded from advertised 10-in hardware count."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/arturia-minifuse-4": {
+      "model": "Arturia MiniFuse 4",
+      "fingerprint": "e3114b74",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.arturia.com/store/minifuse-4",
+          "claims": "Two combo mic/instrument/line inputs with 48 V, two additional line inputs, four balanced outputs, two stereo headphone outputs, direct monitoring and stereo loopback."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/audient-id24": {
+      "model": "Audient iD24",
+      "fingerprint": "86ad710f",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audient.com/id24/overview/",
+          "claims": "Two mic preamps, JFET input, optical I/O and four line outputs."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://docs.audient.com/id24/technical-specifications-dimensions/",
+          "claims": "USB 2.0, 10 input and 14 output maximum, 8-channel ADAT at 44.1/48 kHz, 4 at 88.2/96 kHz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/focusrite-scarlett-4i4-4": {
+      "model": "Focusrite Scarlett 4i4 (4th Gen)",
+      "fingerprint": "aa418441",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425695890-Scarlett-4i4-4th-Gen-Specifications",
+          "claims": "69 dB gain; 24-bit and 44.1–192 kHz; fixed and variable line input specifications."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425481362-Scarlett-4i4-4th-Gen-hardware-features",
+          "claims": "Physical mic, shared instrument/line inputs, phantom power, rear line inputs and outputs; 4th Gen."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/behringer-um2": {
+      "model": "Behringer U-PHORIA UM2",
+      "fingerprint": "3382d337",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.behringer.com/en/products/0805-AAL",
+          "claims": "Manufacturer product page: 2x2 USB interface, one XENYX mic preamp with switchable 48 V and separate instrument input; up to 48 kHz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/motu-1248": {
+      "model": "MOTU 1248",
+      "fingerprint": "cfe09996",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualshelf.com/manual/motu/9300/user-manual-english/page-27.html",
+          "claims": "Manufacturer 1248/8M/16A user guide p. 27: 4 XLR microphone preamps, 2 Hi-Z instrument inputs, 16 ADAT channels at 44.1/48 kHz; hybrid Thunderbolt/USB2 and AVB."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
+    },
+    "research/audio_interface/ssl-2-mki": {
+      "model": "SSL 2 (MK I)",
+      "fingerprint": "9999be4d",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.solidstatelogic.com/hc/en-gb/articles/21551651147677-SSL-2-2-MKII-Audio-Performance-Specifications-Compared-to-MKI",
+          "claims": "MK I mic gain 62 dB, EIN -130.5 dBu A-weighted 150 Ω; MK II values separate."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://support.solidstatelogic.com/hc/en-gb/articles/4416629685009-SSL-2-2-MK-I-General-FAQ",
+          "claims": "First-generation channel 1 and 2 mic/line inputs and monitoring."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "verified",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "not_applicable",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual routing, microphone power settings, host/driver capability and regional price require a separate check."
+      ],
+      "reviewScope": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "editorialOutputReview": "Published recording capacity and comparison only. No automatic purchase, safe phantom setting, or guaranteed independent tracks.",
+      "testedScenarios": [
+        "tests/reviewed-bulk-intake.test.mjs"
+      ]
     }
   },
   "examples": {}

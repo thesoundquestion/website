@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 300,
+    "total": 320,
     "baseline": 197,
     "high": 154,
-    "medium": 72,
-    "lower": 74,
+    "medium": 81,
+    "lower": 85,
     "grandfathered": 195,
-    "certified": 105,
+    "certified": 125,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2399,6 +2399,48 @@
       "fingerprint": "e0c95064c52ebddd"
     },
     {
+      "id": "research/audio_interface/arturia-minifuse-4",
+      "model": "Arturia MiniFuse 4",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "85bab455f1333e5e"
+    },
+    {
+      "id": "research/audio_interface/audient-id14-mkii",
+      "model": "Audient iD14 MKII",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "2d640f06ace80893"
+    },
+    {
+      "id": "research/audio_interface/audient-id24",
+      "model": "Audient iD24",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "d81b80ca2fce4743"
+    },
+    {
       "id": "research/audio_interface/audient-id4-mkii",
       "model": "Audient iD4 MkII",
       "categories": [
@@ -2411,6 +2453,20 @@
       "sourceLinks": 3,
       "declaredUnknowns": 2,
       "fingerprint": "99181ac86ef62f70"
+    },
+    {
+      "id": "research/audio_interface/behringer-um2",
+      "model": "Behringer U-PHORIA UM2",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "8a896777e1813d0f"
     },
     {
       "id": "research/audio_interface/behringer-umc202hd",
@@ -2483,6 +2539,20 @@
       "fingerprint": "ff18c396fb5651ab"
     },
     {
+      "id": "research/audio_interface/focusrite-scarlett-4i4-4",
+      "model": "Focusrite Scarlett 4i4 (4th Gen)",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "be0143fb50a15be5"
+    },
+    {
       "id": "research/audio_interface/focusrite-scarlett-solo-4",
       "model": "Focusrite Scarlett Solo (4th Gen)",
       "categories": [
@@ -2525,6 +2595,48 @@
       "fingerprint": "b7d710c33affee1a"
     },
     {
+      "id": "research/audio_interface/motu-1248",
+      "model": "MOTU 1248",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "f516ac2ca672d1f2"
+    },
+    {
+      "id": "research/audio_interface/motu-m2",
+      "model": "MOTU M2",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "1f9f66378560dd6a"
+    },
+    {
+      "id": "research/audio_interface/motu-m4",
+      "model": "MOTU M4",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "11da0682abe779cf"
+    },
+    {
       "id": "research/audio_interface/presonus-audiobox-go",
       "model": "PreSonus AudioBox GO",
       "categories": [
@@ -2537,6 +2649,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "3df7ad6412cd8383"
+    },
+    {
+      "id": "research/audio_interface/ssl-2-mki",
+      "model": "SSL 2 (MK I)",
+      "categories": [
+        "audio_interface"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "9e78c1e6adedd221"
     },
     {
       "id": "research/headphone/akg-k371",
@@ -4051,6 +4177,34 @@
       "fingerprint": "41700647e84b5803"
     },
     {
+      "id": "research/turntable/denon-dp-23f",
+      "model": "Denon DP-23F",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "8287857b03730b6f"
+    },
+    {
+      "id": "research/turntable/dual-1019",
+      "model": "Dual 1019",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "26e87147874eec0c"
+    },
+    {
       "id": "research/turntable/fluance-rt80",
       "model": "Fluance RT80",
       "categories": [
@@ -4135,6 +4289,62 @@
       "fingerprint": "86f4e1e5c6360d1c"
     },
     {
+      "id": "research/turntable/insignia-ns-btst21",
+      "model": "Insignia NS-BTST21",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "2bc6b13ab99013af"
+    },
+    {
+      "id": "research/turntable/marantz-6270q",
+      "model": "Marantz 6270Q",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "cf089a96ffab26fa"
+    },
+    {
+      "id": "research/turntable/pioneer-pl-115d",
+      "model": "Pioneer PL-115D",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "660902ff03695615"
+    },
+    {
+      "id": "research/turntable/pro-ject-debut-carbon-evo",
+      "model": "Pro-Ject Debut Carbon EVO",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b3979a178d631501"
+    },
+    {
       "id": "research/turntable/pro-ject-debut-evo-2",
       "model": "Pro-Ject Debut EVO 2",
       "categories": [
@@ -4177,6 +4387,20 @@
       "fingerprint": "5a15286ad9fa27c0"
     },
     {
+      "id": "research/turntable/sansui-fr-d3",
+      "model": "Sansui FR-D3",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "4f822431bae1de8b"
+    },
+    {
       "id": "research/turntable/sony-ps-lx310bt",
       "model": "Sony PS-LX310BT",
       "categories": [
@@ -4205,6 +4429,20 @@
       "fingerprint": "046b9a2ebef52a04"
     },
     {
+      "id": "research/turntable/technics-sl-1200mk2",
+      "model": "Technics SL-1200MK2",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "abc79cc7bf801d97"
+    },
+    {
       "id": "research/turntable/technics-sl-1200mk7",
       "model": "Technics SL-1200MK7",
       "categories": [
@@ -4217,6 +4455,48 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "f7496c0b12601b45"
+    },
+    {
+      "id": "research/turntable/technics-sl-1500c",
+      "model": "Technics SL-1500C",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "14b00a53ef8c5e78"
+    },
+    {
+      "id": "research/turntable/technics-sl-1600",
+      "model": "Technics SL-1600",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "cd3190475e8452a2"
+    },
+    {
+      "id": "research/turntable/u-turn-orbit-plus",
+      "model": "U-Turn Orbit Plus",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d436cf693cb422c1"
     }
   ]
 }
