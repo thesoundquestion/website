@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 430,
-    "datedEvidence": 392,
+    "records": 436,
+    "datedEvidence": 398,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 422,
+    "withPriorReviewNotes": 428,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 592
+    "sourceReferences": 598
   },
   "records": [
     {
@@ -14403,6 +14403,186 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "SOLO network streamer has an ESS converter, stereo RCA line output and optical and coaxial digital outputs. AirPlay 2 and Chromecast are listed. Current service availability, output voltage and volume behavior require separate checks."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/truthear-zero-blue",
+      "model": "Truthear ZERO (Blue)",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://truthear.com/products/zero",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original ZERO (not BLUE2): dual 10/7.8 mm dynamic drivers, 10 Ω ±15% and 117.5 dB/V RMS at 1 kHz; 0.78 mm two-pin cable. THD ≤1% at 1 kHz, SPL not stated. Free-field range 20–39500 Hz, IEC61094."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/truthear-zero-red",
+      "model": "Truthear ZERO:RED",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://truthear.com/products/zero-red",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Dual dynamic drivers 10/7.8 mm; 17.5 Ω ±15% and 117.5 dB/V RMS at 1 kHz; 0.78 mm two-pin; supplied 10 Ω adapter; effective range 20–20000 Hz IEC60318-4 at −3 dB."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/truthear-hexa",
+      "model": "Truthear HEXA",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://truthear.com/products/hexa",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "One dynamic plus three balanced armature drivers; 20.5 Ω ±15%, 120 dB/V RMS at 1 kHz; THD ≤1% at 1 kHz/94 dB; effective range 20–20000 Hz IEC60318-4 at −3 dB; 0.78 mm two-pin."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/moondrop-aria",
+      "model": "Moondrop Aria",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://moondroplab.com/en-products/aria",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original ARIA, 10 mm dynamic driver, 0.78 mm connector; 32 Ω ±15%, 122 dB/V RMS at 1 kHz; published effective range 20–20000 Hz with tolerance unspecified."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/letshuoer-s12",
+      "model": "LETSHUOER S12",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://letshuoer.net/products/s12-hifi-earphones-planar-iems",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "14.8 mm planar driver; 16 Ω, 102 dB/mW; 20–30000 Hz with tolerance unstated; cable choices 3.5 mm single-ended or 4.4 mm balanced."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/letshuoer-s12-pro",
+      "model": "LETSHUOER S12 Pro",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://letshuoer.net/blogs/news/letshuoer-prime-big-deal-days",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer S12 PRO listing: 14.8 mm planar driver, 16 Ω ±1 Ω, 102 dB sensitivity without reference; interchangeable 2.5/3.5/4.4 mm plugs, 0.78 mm dual pin."
             ]
           }
         ],

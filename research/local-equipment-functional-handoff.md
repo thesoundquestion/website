@@ -85,3 +85,8 @@ Eight comparisons bring the draft to 419 canonical, 183/302 admitted, 119 pendin
 ## Source intake 9, December 3
 
 Eleven source comparisons bring the draft to 430 canonical, 194/302 admitted, 108 pending, four matches and 33 separate holds. Preserve output direction, measurement conditions and explicit unknowns. Merak preliminary manufacturer evidence is marked as such. No routing, gain, headphone drive, price or shopping approval. Manual desktop/mobile review and separate functional qualification remain open. See the private recovery manifest for exact receipts and CI.
+
+
+## IEM intake 10, December 3
+
+Six comparison-only IEMs: 436 canonical, 200/302 admitted, 102 pending, four matches, 33 separate holds. Sensitivity reference mismatch and unspecified S12 Pro reference explicitly tested; no listening level, power, pairing or shopping approval. Manual review and functional qualification remain open. See private recovery manifest.

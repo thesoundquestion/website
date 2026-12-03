@@ -4471,6 +4471,114 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "For an amplifier with a spare line input, the stereo RCA output uses the converter already inside the streamer. Source comparison only. No automatic routing, output level calculation, headphone drive, price or shopping approval."
+    },
+    "research/headphone/truthear-zero-blue": {
+      "fingerprint": "644bcfb7c9606154",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://truthear.com/products/zero",
+          "fields": "Original ZERO (not BLUE2): dual 10/7.8 mm dynamic drivers, 10 Ω ±15% and 117.5 dB/V RMS at 1 kHz; 0.78 mm two-pin cable. THD ≤1% at 1 kHz, SPL not stated. Free-field range 20–39500 Hz, IEC61094."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Do not confuse original ZERO with BLUE2 or RED; low nominal impedance alone does not establish amplifier compatibility. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. IEM comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone/truthear-zero-red": {
+      "fingerprint": "9cc12ca090fc0c2b",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://truthear.com/products/zero-red",
+          "fields": "Dual dynamic drivers 10/7.8 mm; 17.5 Ω ±15% and 117.5 dB/V RMS at 1 kHz; 0.78 mm two-pin; supplied 10 Ω adapter; effective range 20–20000 Hz IEC60318-4 at −3 dB."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "The supplied 10-ohm adapter changes the load and frequency balance; do not use the bare-earphone rating for the adapter setup. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. IEM comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone/truthear-hexa": {
+      "fingerprint": "00806618840698a2",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://truthear.com/products/hexa",
+          "fields": "One dynamic plus three balanced armature drivers; 20.5 Ω ±15%, 120 dB/V RMS at 1 kHz; THD ≤1% at 1 kHz/94 dB; effective range 20–20000 Hz IEC60318-4 at −3 dB; 0.78 mm two-pin."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Fit and ear tips affect response. Voltage sensitivity is not directly comparable with power sensitivity. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. IEM comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone/moondrop-aria": {
+      "fingerprint": "bdf7cefca4a85ab0",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://moondroplab.com/en-products/aria",
+          "fields": "Original ARIA, 10 mm dynamic driver, 0.78 mm connector; 32 Ω ±15%, 122 dB/V RMS at 1 kHz; published effective range 20–20000 Hz with tolerance unspecified."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Original Aria only, not Aria 2 or Snow Edition. Compare sensitivity using the same reference. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. IEM comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone/letshuoer-s12": {
+      "fingerprint": "1ae1539395a8aa48",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://letshuoer.net/products/s12-hifi-earphones-planar-iems",
+          "fields": "14.8 mm planar driver; 16 Ω, 102 dB/mW; 20–30000 Hz with tolerance unstated; cable choices 3.5 mm single-ended or 4.4 mm balanced."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Check the supplied plug variant. Never adapt a balanced amplifier output to a common-ground plug without explicit manufacturer approval. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. IEM comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone/letshuoer-s12-pro": {
+      "fingerprint": "d43ef8cb61986a9b",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://letshuoer.net/blogs/news/letshuoer-prime-big-deal-days",
+          "fields": "Manufacturer S12 PRO listing: 14.8 mm planar driver, 16 Ω ±1 Ω, 102 dB sensitivity without reference; interchangeable 2.5/3.5/4.4 mm plugs, 0.78 mm dual pin."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Do not infer the sensitivity reference from S12. Confirm plug configuration before connecting. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. IEM comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
     }
   },
   "approvedRemovals": {}

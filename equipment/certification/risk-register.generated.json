@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 430,
+    "total": 436,
     "baseline": 197,
     "high": 233,
-    "medium": 89,
+    "medium": 95,
     "lower": 108,
     "grandfathered": 195,
-    "certified": 235,
+    "certified": 241,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -3925,6 +3925,34 @@
       "fingerprint": "3546649a858086fb"
     },
     {
+      "id": "research/headphone/letshuoer-s12",
+      "model": "LETSHUOER S12",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "1ae1539395a8aa48"
+    },
+    {
+      "id": "research/headphone/letshuoer-s12-pro",
+      "model": "LETSHUOER S12 Pro",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "d43ef8cb61986a9b"
+    },
+    {
       "id": "research/headphone/meze-105-aer",
       "model": "Meze 105 AER",
       "categories": [
@@ -3951,6 +3979,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "a743b58f6622dda2"
+    },
+    {
+      "id": "research/headphone/moondrop-aria",
+      "model": "Moondrop Aria",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "bdf7cefca4a85ab0"
     },
     {
       "id": "research/headphone/philips-fidelio-x2hr",
@@ -4063,6 +4105,48 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "4c2fd425e5af6d5b"
+    },
+    {
+      "id": "research/headphone/truthear-hexa",
+      "model": "Truthear HEXA",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "00806618840698a2"
+    },
+    {
+      "id": "research/headphone/truthear-zero-blue",
+      "model": "Truthear ZERO (Blue)",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "644bcfb7c9606154"
+    },
+    {
+      "id": "research/headphone/truthear-zero-red",
+      "model": "Truthear ZERO:RED",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "9cc12ca090fc0c2b"
     },
     {
       "id": "research/microphone/akg-p120",

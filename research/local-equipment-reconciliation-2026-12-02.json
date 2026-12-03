@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 172,
-    "source_review_pending": 108,
+    "admitted_comparison_only": 178,
+    "source_review_pending": 102,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -1247,7 +1247,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/truthear-zero-blue"
     },
     {
       "model": "AIYIMA T9 Pro",
@@ -2087,7 +2088,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/truthear-zero-red"
     },
     {
       "model": "7Hz Zero 2",
@@ -2105,7 +2107,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/moondrop-aria"
     },
     {
       "model": "Truthear HEXA",
@@ -2114,7 +2117,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/truthear-hexa"
     },
     {
       "model": "Infinity Primus 150",
@@ -2479,7 +2483,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/letshuoer-s12"
     },
     {
       "model": "LETSHUOER S12 Pro",
@@ -2488,7 +2493,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/letshuoer-s12-pro"
     },
     {
       "model": "Simgot EW100P",
