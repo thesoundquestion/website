@@ -3416,14 +3416,14 @@
     "status": "research_only",
     "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
     "counts": {
-      "models": 300,
+      "models": 306,
       "ownedComparisonAnchors": 3,
       "newHeadphoneModels": 3,
       "newHeadphoneAmplifierModels": 5,
       "addedSpeakerModels": 13,
       "addedVinylModels": 13,
       "addedCommunityExpansionModels": 18,
-      "addedLocalIntakeModels": 210
+      "addedLocalIntakeModels": 216
     },
     "records": [
       {
@@ -16687,6 +16687,416 @@
           }
         ],
         "editorialNote": "Published 3 W/channel at 16 Ω and 1.5 W/channel at 32 Ω lack output-path and distortion conditions; not used for power calculations. Manual line output connector conflict remains unqualified. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "headphone_amplifier",
+        "id": "topping-dx3-pro-plus",
+        "model": "Topping DX3 Pro+",
+        "role": [
+          "headphone_amplifier"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "dac_headphone_amp",
+        "headphoneOutputTypes": [
+          "3.5mm_single_ended"
+        ],
+        "sourceInputTypes": [
+          "usb_digital",
+          "optical_digital",
+          "coaxial_digital",
+          "bluetooth"
+        ],
+        "hasBuiltInDac": true,
+        "ratedOutputMilliwatts": [
+          {
+            "loadOhms": 32,
+            "wattsPerChannel": 1.8,
+            "metric": "manufacturer_rated_at_thdn_below_0_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <0.1%; DX3 Pro+ manufacturer headphone table"
+          },
+          {
+            "loadOhms": 64,
+            "wattsPerChannel": 0.9,
+            "metric": "manufacturer_rated_at_thdn_below_0_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <0.1%; DX3 Pro+ manufacturer headphone table"
+          },
+          {
+            "loadOhms": 300,
+            "wattsPerChannel": 0.25,
+            "metric": "manufacturer_rated_at_thdn_below_0_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <0.1%; DX3 Pro+ manufacturer headphone table"
+          }
+        ],
+        "outputImpedanceOhms": null,
+        "outputImpedanceCeilingOhms": 0.1,
+        "outputImpedanceConditions": "Headphone output <0.1 Ω; manufacturer load specification >8 Ω.",
+        "gainSettingsDb": [
+          6,
+          19
+        ],
+        "headphoneOutputCount": 1,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://dl.topping.audio/usermanual/dx3pp.pdf#page=2",
+            "fields": [
+              "English manual sheet 2 visually inspected: USB, optical, two coaxial, Bluetooth; RCA line out; 3.5 mm headphone. 1.8 W x2/32 Ω, 0.9 W x2/64 Ω, 0.25 W x2/300 Ω at THD+N <0.1%; output impedance <0.1 Ω, load >8 Ω; gain 6/19 dB (Vrms/FS); DC15V/1A."
+            ]
+          }
+        ],
+        "editorialNote": "Single-ended headphone output only. Manufacturer specifies a headphone load above 8 Ω; do not infer suitability from connector size. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "headphone_amplifier",
+        "id": "topping-dx5-ii",
+        "model": "Topping DX5 II",
+        "role": [
+          "headphone_amplifier"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "dac_headphone_amp",
+        "headphoneOutputTypes": [
+          "6.35mm_single_ended",
+          "4.4mm_balanced",
+          "4pin_xlr_balanced"
+        ],
+        "sourceInputTypes": [
+          "usb_digital",
+          "optical_digital",
+          "coaxial_digital",
+          "bluetooth"
+        ],
+        "hasBuiltInDac": true,
+        "ratedOutputMilliwatts": [
+          {
+            "loadOhms": 16,
+            "wattsPerChannel": 3.3,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "6.35 mm single-ended; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 32,
+            "wattsPerChannel": 2.2,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "6.35 mm single-ended; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 64,
+            "wattsPerChannel": 1.16,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "6.35 mm single-ended; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 300,
+            "wattsPerChannel": 0.25,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "6.35 mm single-ended; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 600,
+            "wattsPerChannel": 0.12,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "6.35 mm single-ended; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 16,
+            "wattsPerChannel": 7.6,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm / 4-pin XLR balanced; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 32,
+            "wattsPerChannel": 6.4,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm / 4-pin XLR balanced; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 64,
+            "wattsPerChannel": 4.3,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm / 4-pin XLR balanced; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 300,
+            "wattsPerChannel": 0.99,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm / 4-pin XLR balanced; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          },
+          {
+            "loadOhms": 600,
+            "wattsPerChannel": 0.49,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm / 4-pin XLR balanced; THD+N <1%; USB 96 kHz; AC220V 50Hz"
+          }
+        ],
+        "outputImpedanceOhms": null,
+        "outputImpedanceCeilingOhms": 0.1,
+        "outputImpedanceConditions": "Both headphone paths <0.1 Ω; manufacturer load specification >8 Ω.",
+        "gainSettingsDb": null,
+        "headphoneOutputCount": 3,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://dl.topping.audio/um/dx5_ii.pdf#page=37",
+            "fields": [
+              "Manual TP742 v1.5 English connector diagram p22 and amplifier table p37 visually inspected. USB/BT/optical/coaxial; RCA/XLR line outputs. 6.35 mm SE, 4.4 mm and four-pin XLR balanced. Power by path at 16/32/64/300/600 Ω, THD+N <1%, USB 96 kHz, AC220V 50Hz; both paths <0.1 Ω; load >8 Ω. Gain depends on path."
+            ]
+          }
+        ],
+        "editorialNote": "Use the rating for the actual headphone jack. Manufacturer test supply is 220 V 50 Hz; results for other supply conditions are not assumed. Load specification is above 8 Ω. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "headphone_amplifier",
+        "id": "topping-dx1-ii",
+        "model": "Topping DX1 II",
+        "role": [
+          "headphone_amplifier"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "dac_headphone_amp",
+        "headphoneOutputTypes": [
+          "3.5mm_single_ended",
+          "4.4mm_balanced"
+        ],
+        "sourceInputTypes": [
+          "usb_digital",
+          "optical_digital"
+        ],
+        "hasBuiltInDac": true,
+        "ratedOutputMilliwatts": [
+          {
+            "loadOhms": 16,
+            "wattsPerChannel": 0.8,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 32,
+            "wattsPerChannel": 0.51,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 64,
+            "wattsPerChannel": 0.26,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 300,
+            "wattsPerChannel": 0.058,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 600,
+            "wattsPerChannel": 0.029,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "3.5 mm single-ended; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 16,
+            "wattsPerChannel": 0.73,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm balanced; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 32,
+            "wattsPerChannel": 1,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm balanced; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 64,
+            "wattsPerChannel": 1,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm balanced; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 300,
+            "wattsPerChannel": 0.23,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm balanced; THD+N <1%; USB 96 kHz; DX1 II"
+          },
+          {
+            "loadOhms": 600,
+            "wattsPerChannel": 0.115,
+            "metric": "manufacturer_max_at_thdn_below_1_percent",
+            "testConditions": "4.4 mm balanced; THD+N <1%; USB 96 kHz; DX1 II"
+          }
+        ],
+        "outputImpedanceOhms": null,
+        "outputImpedanceCeilingOhms": null,
+        "outputImpedanceConditions": "3.5 mm <1 Ω; 4.4 mm <2 Ω; both load >8 Ω.",
+        "gainSettingsDb": null,
+        "headphoneOutputCount": 2,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://dl.topping.audio/marketing/DX1_II_V1.0_EN.pdf#page=25",
+            "fields": [
+              "TP546 v1.0 pages 5, 23, 25 visually inspected. USB/optical input; 3.5 mm headphone/CTIA headset jack and 4.4 mm balanced headphone. USB 96 kHz; power at 16/32/64/300/600 Ω with THD+N <1%; SE <1 Ω, BAL <2 Ω; both load >8 Ω. Gain path-dependent."
+            ]
+          }
+        ],
+        "editorialNote": "Not the original DX1. The 3.5 mm jack also accepts CTIA headsets; this does not certify microphone routing. Published headphone impedance ceilings differ by jack: below 1 Ω single-ended and below 2 Ω balanced. Load specification above 8 Ω. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "headphone_amplifier",
+        "id": "smsl-do400",
+        "model": "SMSL DO400",
+        "role": [
+          "headphone_amplifier"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "dac_headphone_amp",
+        "headphoneOutputTypes": [
+          "6.35mm_single_ended",
+          "4.4mm_balanced",
+          "4pin_xlr_balanced"
+        ],
+        "sourceInputTypes": [
+          "usb_digital",
+          "optical_digital",
+          "coaxial_digital",
+          "bluetooth",
+          "i2s_digital",
+          "aes_ebu_digital"
+        ],
+        "hasBuiltInDac": true,
+        "ratedOutputMilliwatts": [],
+        "outputImpedanceOhms": null,
+        "outputImpedanceCeilingOhms": null,
+        "outputImpedanceConditions": "Manufacturer says near zero, no numerical bound.",
+        "gainSettingsDb": null,
+        "headphoneOutputCount": 3,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/DO400Manual.pdf#page=15",
+            "fields": [
+              "Original DO400 v1.1 English table p15 and panel p17 visually inspected: USB/optical/coaxial/BT/I2S/AES; RCA and XLR line output; 4.4 mm, 6.35 mm, 4-pin XLR headphone. 6 W x2/16 Ω, 3 W x2/32 Ω, 0.7 W x2/300 Ω, 0.35 W x2/600 Ω; path and power distortion threshold not specified. HP impedance near zero; high gain +20 dB balanced/+14 dB unbalanced."
+            ]
+          }
+        ],
+        "editorialNote": "Original DO400, not MK2. I2S uses an HDMI-shaped connector but is not ordinary HDMI audio. Published power figures lack headphone-path and distortion conditions; withheld from structured ratings. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "headphone_amplifier",
+        "id": "smsl-dl100",
+        "model": "SMSL DL100",
+        "role": [
+          "headphone_amplifier"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "dac_headphone_amp",
+        "headphoneOutputTypes": [
+          "6.35mm_single_ended",
+          "4.4mm_balanced"
+        ],
+        "sourceInputTypes": [
+          "usb_digital",
+          "optical_digital",
+          "coaxial_digital",
+          "bluetooth",
+          "hdmi_arc"
+        ],
+        "hasBuiltInDac": true,
+        "ratedOutputMilliwatts": [],
+        "outputImpedanceOhms": null,
+        "outputImpedanceCeilingOhms": null,
+        "outputImpedanceConditions": "Manufacturer says near zero, no numerical bound.",
+        "gainSettingsDb": null,
+        "headphoneOutputCount": 2,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/DL100Manual.pdf#page=14",
+            "fields": [
+              "Manual v1.0 English table p14 and panel p16 visually inspected: USB, optical, coaxial, BT, HDMI ARC; RCA/XLR line outputs; 4.4 mm balanced and 6.35 mm headphone outputs. 3 W x2/16 Ω and 1.5 W x2/32 Ω with no output path or distortion threshold. HP impedance near zero."
+            ]
+          }
+        ],
+        "editorialNote": "HDMI ARC is the TV audio return connection, not a general HDMI input. The manual's published power does not identify which headphone jack or distortion threshold applies; withheld from structured ratings. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "headphone_amplifier",
+        "id": "smsl-raw-mda1",
+        "model": "SMSL RAW-MDA1",
+        "role": [
+          "headphone_amplifier"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "dac_headphone_amp",
+        "headphoneOutputTypes": [
+          "6.35mm_single_ended",
+          "4.4mm_balanced"
+        ],
+        "sourceInputTypes": [
+          "usb_digital",
+          "optical_digital",
+          "coaxial_digital",
+          "bluetooth"
+        ],
+        "hasBuiltInDac": true,
+        "ratedOutputMilliwatts": [],
+        "outputImpedanceOhms": null,
+        "outputImpedanceCeilingOhms": null,
+        "outputImpedanceConditions": "Manufacturer says near zero, no numerical bound.",
+        "gainSettingsDb": null,
+        "headphoneOutputCount": 2,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/RAWMDA1Manual.pdf#page=14",
+            "fields": [
+              "Manual v1.1 English table p14 and panel p16 visually inspected: USB, two optical, two coaxial, BT; RCA/XLR line output, 4.4 mm and 6.35 mm headphone jacks. 2.5 W x2/16 Ω and 1.7 W x2/32 Ω lack headphone path and distortion threshold. HP impedance near zero."
+            ]
+          }
+        ],
+        "editorialNote": "Published power does not specify which jack or distortion threshold; withheld from structured ratings. Two optical and two coaxial inputs are alternatives, not four simultaneous streams. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation.",
         "price": null,
         "priceCurrency": null,
         "priceCheckedDate": null,

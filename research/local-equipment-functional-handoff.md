@@ -100,3 +100,8 @@ Five listening comparisons: 441 canonical, 205/302 admitted, 97 pending, four ma
 ## Headphone amplifier intake 12, December 3
 
 Five comparison-only DAC/headphone amplifiers: 446 canonical, 210/302 admitted, 92 pending, four matches, 33 separate holds. Output path and distortion conditions retained; incomplete power ratings contextual only. No pairing, listening level, power calculation, shopping or price approval. Manual review and functional qualification remain open.
+
+
+## Headphone amplifier intake 13, December 3
+
+Six comparison-only DAC/headphone amplifiers: 452 canonical, 216/302 admitted, 86 pending, four matches and 33 separate holds. Topping jack-specific power ratings preserve distortion and test conditions; SMSL path/threshold unknown, structured ratings withheld. No automatic pairing, listening level, power, price or shopping approval. Manual browser and functional review open.

@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 446,
+    "total": 452,
     "baseline": 197,
-    "high": 238,
+    "high": 244,
     "medium": 100,
     "lower": 108,
     "grandfathered": 195,
-    "certified": 251,
+    "certified": 257,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2300,6 +2300,20 @@
       "fingerprint": "186f8cff24ebd9d3"
     },
     {
+      "id": "research/headphone_amplifier/smsl-dl100",
+      "model": "SMSL DL100",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "9cea72ac0d145af8"
+    },
+    {
       "id": "research/headphone_amplifier/smsl-dl200",
       "model": "SMSL DL200",
       "categories": [
@@ -2312,6 +2326,76 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "175ac8e0eee0ca18"
+    },
+    {
+      "id": "research/headphone_amplifier/smsl-do400",
+      "model": "SMSL DO400",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "79cc8ebd722f6656"
+    },
+    {
+      "id": "research/headphone_amplifier/smsl-raw-mda1",
+      "model": "SMSL RAW-MDA1",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "5ee8f126f4133d24"
+    },
+    {
+      "id": "research/headphone_amplifier/topping-dx1-ii",
+      "model": "Topping DX1 II",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "a433e02ef1f8239b"
+    },
+    {
+      "id": "research/headphone_amplifier/topping-dx3-pro-plus",
+      "model": "Topping DX3 Pro+",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "fb10f3530559abd0"
+    },
+    {
+      "id": "research/headphone_amplifier/topping-dx5-ii",
+      "model": "Topping DX5 II",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "d634208d390bba13"
     },
     {
       "id": "research/headphone_amplifier/topping-l30-ii",

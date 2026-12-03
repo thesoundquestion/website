@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 188,
-    "source_review_pending": 92,
+    "admitted_comparison_only": 194,
+    "source_review_pending": 86,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -1152,7 +1152,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/smsl-dl100"
     },
     {
       "model": "SMSL DO400",
@@ -1161,7 +1162,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/smsl-do400"
     },
     {
       "model": "SMSL RAW-MDA1",
@@ -1170,7 +1172,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/smsl-raw-mda1"
     },
     {
       "model": "Topping DX1 II",
@@ -1179,7 +1182,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/topping-dx1-ii"
     },
     {
       "model": "Topping DX3 Pro+",
@@ -1188,7 +1192,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/topping-dx3-pro-plus"
     },
     {
       "model": "Topping DX5 II",
@@ -1197,7 +1202,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/topping-dx5-ii"
     },
     {
       "model": "Drop + EPOS PC38X",

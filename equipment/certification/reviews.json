@@ -4763,6 +4763,114 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Published 3 W/channel at 16 Ω and 1.5 W/channel at 32 Ω lack output-path and distortion conditions; not used for power calculations. Manual line output connector conflict remains unqualified. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/topping-dx3-pro-plus": {
+      "fingerprint": "fb10f3530559abd0",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://dl.topping.audio/usermanual/dx3pp.pdf#page=2",
+          "fields": "English manual sheet 2 visually inspected: USB, optical, two coaxial, Bluetooth; RCA line out; 3.5 mm headphone. 1.8 W x2/32 Ω, 0.9 W x2/64 Ω, 0.25 W x2/300 Ω at THD+N <0.1%; output impedance <0.1 Ω, load >8 Ω; gain 6/19 dB (Vrms/FS); DC15V/1A."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Single-ended headphone output only. Manufacturer specifies a headphone load above 8 Ω; do not infer suitability from connector size. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/topping-dx5-ii": {
+      "fingerprint": "d634208d390bba13",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://dl.topping.audio/um/dx5_ii.pdf#page=37",
+          "fields": "Manual TP742 v1.5 English connector diagram p22 and amplifier table p37 visually inspected. USB/BT/optical/coaxial; RCA/XLR line outputs. 6.35 mm SE, 4.4 mm and four-pin XLR balanced. Power by path at 16/32/64/300/600 Ω, THD+N <1%, USB 96 kHz, AC220V 50Hz; both paths <0.1 Ω; load >8 Ω. Gain depends on path."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Use the rating for the actual headphone jack. Manufacturer test supply is 220 V 50 Hz; results for other supply conditions are not assumed. Load specification is above 8 Ω. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/topping-dx1-ii": {
+      "fingerprint": "a433e02ef1f8239b",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://dl.topping.audio/marketing/DX1_II_V1.0_EN.pdf#page=25",
+          "fields": "TP546 v1.0 pages 5, 23, 25 visually inspected. USB/optical input; 3.5 mm headphone/CTIA headset jack and 4.4 mm balanced headphone. USB 96 kHz; power at 16/32/64/300/600 Ω with THD+N <1%; SE <1 Ω, BAL <2 Ω; both load >8 Ω. Gain path-dependent."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Not the original DX1. The 3.5 mm jack also accepts CTIA headsets; this does not certify microphone routing. Published headphone impedance ceilings differ by jack: below 1 Ω single-ended and below 2 Ω balanced. Load specification above 8 Ω. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/smsl-do400": {
+      "fingerprint": "79cc8ebd722f6656",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/DO400Manual.pdf#page=15",
+          "fields": "Original DO400 v1.1 English table p15 and panel p17 visually inspected: USB/optical/coaxial/BT/I2S/AES; RCA and XLR line output; 4.4 mm, 6.35 mm, 4-pin XLR headphone. 6 W x2/16 Ω, 3 W x2/32 Ω, 0.7 W x2/300 Ω, 0.35 W x2/600 Ω; path and power distortion threshold not specified. HP impedance near zero; high gain +20 dB balanced/+14 dB unbalanced."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Original DO400, not MK2. I2S uses an HDMI-shaped connector but is not ordinary HDMI audio. Published power figures lack headphone-path and distortion conditions; withheld from structured ratings. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/smsl-dl100": {
+      "fingerprint": "9cea72ac0d145af8",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/DL100Manual.pdf#page=14",
+          "fields": "Manual v1.0 English table p14 and panel p16 visually inspected: USB, optical, coaxial, BT, HDMI ARC; RCA/XLR line outputs; 4.4 mm balanced and 6.35 mm headphone outputs. 3 W x2/16 Ω and 1.5 W x2/32 Ω with no output path or distortion threshold. HP impedance near zero."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "HDMI ARC is the TV audio return connection, not a general HDMI input. The manual's published power does not identify which headphone jack or distortion threshold applies; withheld from structured ratings. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/smsl-raw-mda1": {
+      "fingerprint": "5ee8f126f4133d24",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/RAWMDA1Manual.pdf#page=14",
+          "fields": "Manual v1.1 English table p14 and panel p16 visually inspected: USB, two optical, two coaxial, BT; RCA/XLR line output, 4.4 mm and 6.35 mm headphone jacks. 2.5 W x2/16 Ω and 1.7 W x2/32 Ω lack headphone path and distortion threshold. HP impedance near zero."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published power does not specify which jack or distortion threshold; withheld from structured ratings. Two optical and two coaxial inputs are alternatives, not four simultaneous streams. Published figures are not a guarantee of clean listening levels; no automatic power or pairing calculation. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
     }
   },
   "approvedRemovals": {}

@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 446,
-    "datedEvidence": 408,
+    "records": 452,
+    "datedEvidence": 414,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 438,
+    "withPriorReviewNotes": 444,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 609
+    "sourceReferences": 615
   },
   "records": [
     {
@@ -14891,6 +14891,186 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Exact DL200 English manual v1.0 page 13 visually inspected: USB/optical/coaxial/Bluetooth; 6.35/4.4 mm HP outputs; 3 W x2 at 16 Ω, 1.5 W x2 at 32 Ω, path and threshold not specified; gain 0/11 dB; headphone impedance near zero, line output 100 Ω. Rear diagram identifies balanced line output TRS whereas table labels XLR."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/topping-dx3-pro-plus",
+      "model": "Topping DX3 Pro+",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://dl.topping.audio/usermanual/dx3pp.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "English manual sheet 2 visually inspected: USB, optical, two coaxial, Bluetooth; RCA line out; 3.5 mm headphone. 1.8 W x2/32 Ω, 0.9 W x2/64 Ω, 0.25 W x2/300 Ω at THD+N <0.1%; output impedance <0.1 Ω, load >8 Ω; gain 6/19 dB (Vrms/FS); DC15V/1A."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/topping-dx5-ii",
+      "model": "Topping DX5 II",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://dl.topping.audio/um/dx5_ii.pdf#page=37",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manual TP742 v1.5 English connector diagram p22 and amplifier table p37 visually inspected. USB/BT/optical/coaxial; RCA/XLR line outputs. 6.35 mm SE, 4.4 mm and four-pin XLR balanced. Power by path at 16/32/64/300/600 Ω, THD+N <1%, USB 96 kHz, AC220V 50Hz; both paths <0.1 Ω; load >8 Ω. Gain depends on path."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/topping-dx1-ii",
+      "model": "Topping DX1 II",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://dl.topping.audio/marketing/DX1_II_V1.0_EN.pdf#page=25",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "TP546 v1.0 pages 5, 23, 25 visually inspected. USB/optical input; 3.5 mm headphone/CTIA headset jack and 4.4 mm balanced headphone. USB 96 kHz; power at 16/32/64/300/600 Ω with THD+N <1%; SE <1 Ω, BAL <2 Ω; both load >8 Ω. Gain path-dependent."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/smsl-do400",
+      "model": "SMSL DO400",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/DO400Manual.pdf#page=15",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original DO400 v1.1 English table p15 and panel p17 visually inspected: USB/optical/coaxial/BT/I2S/AES; RCA and XLR line output; 4.4 mm, 6.35 mm, 4-pin XLR headphone. 6 W x2/16 Ω, 3 W x2/32 Ω, 0.7 W x2/300 Ω, 0.35 W x2/600 Ω; path and power distortion threshold not specified. HP impedance near zero; high gain +20 dB balanced/+14 dB unbalanced."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/smsl-dl100",
+      "model": "SMSL DL100",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/DL100Manual.pdf#page=14",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manual v1.0 English table p14 and panel p16 visually inspected: USB, optical, coaxial, BT, HDMI ARC; RCA/XLR line outputs; 4.4 mm balanced and 6.35 mm headphone outputs. 3 W x2/16 Ω and 1.5 W x2/32 Ω with no output path or distortion threshold. HP impedance near zero."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/smsl-raw-mda1",
+      "model": "SMSL RAW-MDA1",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/RAWMDA1Manual.pdf#page=14",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manual v1.1 English table p14 and panel p16 visually inspected: USB, two optical, two coaxial, BT; RCA/XLR line output, 4.4 mm and 6.35 mm headphone jacks. 2.5 W x2/16 Ω and 1.7 W x2/32 Ω lack headphone path and distortion threshold. HP impedance near zero."
             ]
           }
         ],
