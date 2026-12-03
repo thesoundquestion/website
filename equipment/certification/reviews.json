@@ -2575,6 +2575,348 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/denon-avr-x3700h": {
+      "fingerprint": "aab4f25ce1bdfdf5",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-ca/product/avr/avr-x3700h/300018.html",
+          "fields": "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 9.2 channel receiver."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/denon-avr-x3400h": {
+      "fingerprint": "9cbe1bcdf1aeb3f5",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-ca/product/archive-av-receivers/avr-x3400h/AVRX3400H.html",
+          "fields": "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/denon-avr-x3500h": {
+      "fingerprint": "fd9f8ee05053b16a",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manuals.denon.com/AVRX3500H/NA/EN/GFNFSYbsjxinov.php",
+          "fields": "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual lists 4–16 ohm output connectors, seven amplifier channels. Canadian archive page differs on THD (0.05%); manual 0.08% retained."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/denon-avr-s750h": {
+      "fingerprint": "d1ff3f357018d92b",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manuals.denon.com/AVRS750H/NA/en/GFNFSYbsjxinov.php",
+          "fields": "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/denon-avr-s720w": {
+      "fingerprint": "33f536ce6e4aaf7b",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manuals.denon.com/avrs720w/na/en/GFNFSYbsjxinov.php",
+          "fields": "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/denon-avr-x1100w": {
+      "fingerprint": "c003d9d449cfe151",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-us/product/archive-av-receivers/avr-x1100w/AVRX1100W.html",
+          "fields": "Published front stereo rating 80 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/marantz-cinema-40": {
+      "fingerprint": "71c73d371e3994b0",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manuals.marantz.com/CINEMA40/NA/EN/DRDZSYifoqoect.php",
+          "fields": "Published front stereo rating 125 W/channel into 8 ohms, 20 Hz–20 kHz, 0.05% THD, two channels. NA manual specifies 4–16 ohm connectors and nine amplifier channels; product page uses 0.08% test heading. Retain exact manual rating."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/marantz-cinema-50": {
+      "fingerprint": "984bd27a809f6e63",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://manuals.marantz.com/CINEMA50/NA/EN/DRDZSYifoqoect.php",
+          "fields": "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual specifies 4–16 ohm connectors."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/marantz-sr6010": {
+      "fingerprint": "0312b6be922ba416",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6010/SR6010.html",
+          "fields": "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/marantz-sr6012": {
+      "fingerprint": "b81c7667385e43c4",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6012/SR6012.html",
+          "fields": "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/onkyo-tx-nr7100": {
+      "fingerprint": "19fc228e4676139c",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://onkyo.com/intl/receivers-2/tx-nr7100?bvstate=pg%3A2%2Fct%3Ar",
+          "fields": "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Separate 220 W rating at 6 ohms, 1 kHz, 10% THD, one channel; not comparable to stereo rating."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/integra-drx-3-4": {
+      "fingerprint": "0e0c65b8eb099f68",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://integrahometheater.com/products/drx-3-4-9-2-channel-network-a-v-receiver-9-2-channel-network-av-receiver",
+          "fields": "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Nine internal amp channels; 4-ohm speaker capability stated, not a guarantee for every load."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/triangle-borea-br02": {
+      "fingerprint": "e34e1f321fe65954",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://ca.trianglehifi.com/en/products/enceinte-bibliotheque-hi-fi-borea-br02",
+          "fields": "89 dB/W/m, 8 ohm nominal and 3.6 ohm minimum, 51 Hz–22 kHz ±3 dB, recommended 15–100 W into 8 ohms, handling 80 W."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/paradigm-premier-800f": {
+      "fingerprint": "71420bcf7259cfaa",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.paradigm.com/en/floorstanding/premier-800f",
+          "fields": "On-axis 43 Hz–25 kHz ±3 dB; room/anechoic sensitivity 92/89 dB (reference not shown); compatible with 8 ohms; 15–250 W recommended, 180 W max input; dual 6.5-inch woofers; DIN extension 27 Hz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/polk-t50": {
+      "fingerprint": "ca1683ead6241837",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.polkaudio.com/en-ca/product/home-speakers/floor-standing/t50/112653.html",
+          "fields": "Main product page lists 89 dB at 1 W/1 m, compatible with 4/8 ohm outputs, 35 Hz–40 kHz with no tolerance, one speaker, binding posts; refurb page lists 90 dB and 8→6 ohms. No numerical sensitivity or nominal impedance selected."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/svs-sb-1000": {
+      "fingerprint": "1da2346ce9c24505",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.svsound.com/products/sb-1000",
+          "fields": "Original SB-1000: 12-inch driver, 300 W RMS, 720 W peak, 24–260 Hz ±3 dB."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/rel-t7x": {
+      "fingerprint": "a4d9d5c2766ff5f2",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://rel.net/products/t-7x",
+          "fields": "Technical table: active 8-inch driver, passive 10-inch radiator, 30 Hz at -6 dB, 200 W RMS, high-level Speakon, RCA low-level and LFE, no output."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/klipsch-rp-1200sw": {
+      "fingerprint": "8f2a02e8bceb70a8",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://assets.klipsch.com/product-specsheets/RP-1200SW_Spec-Sheet_v02-1.pdf",
+          "fields": "Factory sheet V02 p1 visually reviewed: 12-inch woofer, 16.5–138 Hz ±3 dB, 400 W RMS/800 W peak, RCA/LFE and optional WA-2 wireless port; 121 dB maximum without measurement distance."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/polk-monitor-xt12": {
+      "fingerprint": "e9b99200f6b82ea5",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.polkaudio.com/en-ca/product/home-speakers/subwoofers/monitor-xt12/300414.html",
+          "fields": "Technical table: 50 W continuous, 100 W peak, 12-inch ported driver, RCA/LFE and binding posts, low-pass 80–160 Hz and 0/180 phase. Marketing 24 Hz has no tolerance."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}

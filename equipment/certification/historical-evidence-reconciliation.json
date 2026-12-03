@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 326,
-    "datedEvidence": 288,
+    "records": 345,
+    "datedEvidence": 307,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 318,
+    "withPriorReviewNotes": 337,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 482
+    "sourceReferences": 501
   },
   "records": [
     {
@@ -11235,6 +11235,576 @@
             "checkedDate": "2026-12-02",
             "describedFields": [
               "Closed box, down-firing 8-inch driver, 125 W RMS class AB, 32 Hz at -6 dB, high-level Neutrik Speakon, low-level RCA and LFE RCA, no outputs."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/denon-avr-x3700h",
+      "model": "Denon AVR-X3700H",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.denon.com/en-ca/product/avr/avr-x3700h/300018.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 9.2 channel receiver."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/denon-avr-x3400h",
+      "model": "Denon AVR-X3400H",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.denon.com/en-ca/product/archive-av-receivers/avr-x3400h/AVRX3400H.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/denon-avr-x3500h",
+      "model": "Denon AVR-X3500H",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.denon.com/AVRX3500H/NA/EN/GFNFSYbsjxinov.php",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual lists 4–16 ohm output connectors, seven amplifier channels. Canadian archive page differs on THD (0.05%); manual 0.08% retained."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/denon-avr-s750h",
+      "model": "Denon AVR-S750H",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.denon.com/AVRS750H/NA/en/GFNFSYbsjxinov.php",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/denon-avr-s720w",
+      "model": "Denon AVR-S720W",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.denon.com/avrs720w/na/en/GFNFSYbsjxinov.php",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/denon-avr-x1100w",
+      "model": "Denon AVR-X1100W",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.denon.com/en-us/product/archive-av-receivers/avr-x1100w/AVRX1100W.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 80 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/marantz-cinema-40",
+      "model": "Marantz CINEMA 40",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.marantz.com/CINEMA40/NA/EN/DRDZSYifoqoect.php",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 125 W/channel into 8 ohms, 20 Hz–20 kHz, 0.05% THD, two channels. NA manual specifies 4–16 ohm connectors and nine amplifier channels; product page uses 0.08% test heading. Retain exact manual rating."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/marantz-cinema-50",
+      "model": "Marantz CINEMA 50",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.marantz.com/CINEMA50/NA/EN/DRDZSYifoqoect.php",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual specifies 4–16 ohm connectors."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/marantz-sr6010",
+      "model": "Marantz SR6010",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6010/SR6010.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/marantz-sr6012",
+      "model": "Marantz SR6012",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6012/SR6012.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/onkyo-tx-nr7100",
+      "model": "Onkyo TX-NR7100",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://onkyo.com/intl/receivers-2/tx-nr7100?bvstate=pg%3A2%2Fct%3Ar",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Separate 220 W rating at 6 ohms, 1 kHz, 10% THD, one channel; not comparable to stereo rating."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/integra-drx-3-4",
+      "model": "Integra DRX-3.4",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://integrahometheater.com/products/drx-3-4-9-2-channel-network-a-v-receiver-9-2-channel-network-av-receiver",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Nine internal amp channels; 4-ohm speaker capability stated, not a guarantee for every load."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/triangle-borea-br02",
+      "model": "Triangle Borea BR02",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://ca.trianglehifi.com/en/products/enceinte-bibliotheque-hi-fi-borea-br02",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "89 dB/W/m, 8 ohm nominal and 3.6 ohm minimum, 51 Hz–22 kHz ±3 dB, recommended 15–100 W into 8 ohms, handling 80 W."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/paradigm-premier-800f",
+      "model": "Paradigm Premier 800F",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.paradigm.com/en/floorstanding/premier-800f",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "On-axis 43 Hz–25 kHz ±3 dB; room/anechoic sensitivity 92/89 dB (reference not shown); compatible with 8 ohms; 15–250 W recommended, 180 W max input; dual 6.5-inch woofers; DIN extension 27 Hz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/polk-t50",
+      "model": "Polk T50",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.polkaudio.com/en-ca/product/home-speakers/floor-standing/t50/112653.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Main product page lists 89 dB at 1 W/1 m, compatible with 4/8 ohm outputs, 35 Hz–40 kHz with no tolerance, one speaker, binding posts; refurb page lists 90 dB and 8→6 ohms. No numerical sensitivity or nominal impedance selected."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/svs-sb-1000",
+      "model": "SVS SB-1000",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.svsound.com/products/sb-1000",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Original SB-1000: 12-inch driver, 300 W RMS, 720 W peak, 24–260 Hz ±3 dB."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/rel-t7x",
+      "model": "REL T/7x",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://rel.net/products/t-7x",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Technical table: active 8-inch driver, passive 10-inch radiator, 30 Hz at -6 dB, 200 W RMS, high-level Speakon, RCA low-level and LFE, no output."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/klipsch-rp-1200sw",
+      "model": "Klipsch RP-1200SW",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://assets.klipsch.com/product-specsheets/RP-1200SW_Spec-Sheet_v02-1.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Factory sheet V02 p1 visually reviewed: 12-inch woofer, 16.5–138 Hz ±3 dB, 400 W RMS/800 W peak, RCA/LFE and optional WA-2 wireless port; 121 dB maximum without measurement distance."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/polk-monitor-xt12",
+      "model": "Polk Monitor XT12",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.polkaudio.com/en-ca/product/home-speakers/subwoofers/monitor-xt12/300414.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-02",
+            "describedFields": [
+              "Technical table: 50 W continuous, 100 W peak, 12-inch ported driver, RCA/LFE and binding posts, low-pass 80–160 Hz and 0/180 phase. Marketing 24 Hz has no tolerance."
             ]
           }
         ],

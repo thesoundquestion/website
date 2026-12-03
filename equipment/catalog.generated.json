@@ -15,11 +15,11 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 326,
+    "totalModels": 345,
     "byCategory": {
-      "amp": 58,
+      "amp": 70,
       "headphone": 34,
-      "speaker": 94,
+      "speaker": 97,
       "source": 28,
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
@@ -28,10 +28,10 @@
       "microphone": 17,
       "mixer_recorder": 8,
       "phono_preamp": 14,
-      "subwoofer": 8,
+      "subwoofer": 12,
       "turntable": 28
     },
-    "researchProfiles": 180,
+    "researchProfiles": 199,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -14943,6 +14943,410 @@
       }
     },
     {
+      "id": "research/amp/denon-avr-s720w",
+      "model": "Denon AVR-S720W",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-avr-s720w",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 75,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuals.denon.com/avrs720w/na/en/GFNFSYbsjxinov.php",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/denon-avr-s750h",
+      "model": "Denon AVR-S750H",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-avr-s750h",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 75,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuals.denon.com/AVRS750H/NA/en/GFNFSYbsjxinov.php",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/denon-avr-x1100w",
+      "model": "Denon AVR-X1100W",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-avr-x1100w",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 80,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "amplifierChannels": 7,
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-us/product/archive-av-receivers/avr-x1100w/AVRX1100W.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 80 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/denon-avr-x3400h",
+      "model": "Denon AVR-X3400H",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-avr-x3400h",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 105,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "amplifierChannels": 7,
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-ca/product/archive-av-receivers/avr-x3400h/AVRX3400H.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/denon-avr-x3500h",
+      "model": "Denon AVR-X3500H",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-avr-x3500h",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 105,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "amplifierChannels": 7,
+            "manufacturerSpeakerLoadRangeOhms": [
+              4,
+              16
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuals.denon.com/AVRX3500H/NA/EN/GFNFSYbsjxinov.php",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual lists 4–16 ohm output connectors, seven amplifier channels. Canadian archive page differs on THD (0.05%); manual 0.08% retained."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/denon-avr-x3700h",
+      "model": "Denon AVR-X3700H",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "denon-avr-x3700h",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 105,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "amplifierChannels": 9,
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.denon.com/en-ca/product/avr/avr-x3700h/300018.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 9.2 channel receiver."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/denon-avr-x3800h",
       "model": "Denon AVR-X3800H",
       "aliases": [],
@@ -15288,6 +15692,412 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "manufacturer model reference"
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/integra-drx-3-4",
+      "model": "Integra DRX-3.4",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "integra-drx-3-4",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 100,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD, FTC"
+              }
+            ],
+            "amplifierChannels": 9,
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://integrahometheater.com/products/drx-3-4-9-2-channel-network-a-v-receiver-9-2-channel-network-av-receiver",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Nine internal amp channels; 4-ohm speaker capability stated, not a guarantee for every load."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/marantz-cinema-40",
+      "model": "Marantz CINEMA 40",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-cinema-40",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 125,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.05% THD"
+              }
+            ],
+            "amplifierChannels": 9,
+            "manufacturerSpeakerLoadRangeOhms": [
+              4,
+              16
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuals.marantz.com/CINEMA40/NA/EN/DRDZSYifoqoect.php",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 125 W/channel into 8 ohms, 20 Hz–20 kHz, 0.05% THD, two channels. NA manual specifies 4–16 ohm connectors and nine amplifier channels; product page uses 0.08% test heading. Retain exact manual rating."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/marantz-cinema-50",
+      "model": "Marantz CINEMA 50",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-cinema-50",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 110,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "manufacturerSpeakerLoadRangeOhms": [
+              4,
+              16
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuals.marantz.com/CINEMA50/NA/EN/DRDZSYifoqoect.php",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual specifies 4–16 ohm connectors."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/marantz-sr6010",
+      "model": "Marantz SR6010",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-sr6010",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 110,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6010/SR6010.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/marantz-sr6012",
+      "model": "Marantz SR6012",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-sr6012",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 110,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD"
+              }
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6012/SR6012.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/onkyo-tx-nr7100",
+      "model": "Onkyo TX-NR7100",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "onkyo-tx-nr7100",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 100,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, 0.08% THD, FTC"
+              }
+            ],
+            "ratingCaveat": "Two-channel rating is not an all-channel continuous power guarantee."
+          },
+          "note": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://onkyo.com/intl/receivers-2/tx-nr7100?bvstate=pg%3A2%2Fct%3Ar",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Separate 220 W rating at 6 ohms, 1 kHz, 10% THD, one channel; not comparable to stereo rating."
           ],
           "checkedDate": "2026-12-02"
         }
@@ -28502,6 +29312,93 @@
       }
     },
     {
+      "id": "research/speaker/paradigm-premier-800f",
+      "model": "Paradigm Premier 800F",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_floorstanding",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "paradigm-premier-800f",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": null,
+            "speakerKind": "passive_floorstanding",
+            "manufacturerNominalLoadDescription": "Compatible with 8 ohms; actual minimum unspecified",
+            "responseMinus3DbHz": [
+              43,
+              25000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "recommendedAmplifierPowerWatts": [
+              15,
+              250
+            ],
+            "powerHandlingStatement": "180 W maximum input; duration unspecified",
+            "wooferInches": 6.5
+          },
+          "note": "The maker reports two sensitivity figures for different environments; do not treat either as a confirmed electrical sensitivity reference. Check amplifier load compatibility."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.paradigm.com/en/floorstanding/premier-800f",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "On-axis 43 Hz–25 kHz ±3 dB; room/anechoic sensitivity 92/89 dB (reference not shown); compatible with 8 ohms; 15–250 W recommended, 180 W max input; dual 6.5-inch woofers; DIN extension 27 Hz."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/pioneer-sp-fs52",
       "model": "Pioneer SP-FS52",
       "aliases": [],
@@ -28645,6 +29542,98 @@
           "research.maxInputPowerDuration",
           "research.minimumImpedanceOhms",
           "research.phaseResponse"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/polk-t50",
+      "model": "Polk T50",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "passive_speaker_binding_posts",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_floorstanding",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "polk-t50",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": null,
+            "speakerKind": "passive_floorstanding",
+            "manufacturerNominalLoadDescription": "Compatible with 4- and 8-ohm outputs; minimum unknown",
+            "speakerFrequencyRangeHz": [
+              35,
+              40000
+            ],
+            "frequencyRangeToleranceDb": null,
+            "unitsPerRetailPackage": 1,
+            "physicalInputTypes": [
+              "passive_speaker_binding_posts"
+            ]
+          },
+          "note": "The manufacturer's listings disagree on sensitivity and impedance, so check the exact unit. A pair requires two speakers; local purchase price remains unknown."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.polkaudio.com/en-ca/product/home-speakers/floor-standing/t50/112653.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Main product page lists 89 dB at 1 W/1 m, compatible with 4/8 ohm outputs, 35 Hz–40 kHz with no tolerance, one speaker, binding posts; refurb page lists 90 dB and 8→6 ohms. No numerical sensitivity or nominal impedance selected."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyRangeToleranceDb",
+          "research.speakerMinimumImpedanceOhms"
         ]
       }
     },
@@ -28887,6 +29876,92 @@
         "unknowns": [
           "research.onboardPhantomPowerVolts"
         ]
+      }
+    },
+    {
+      "id": "research/speaker/triangle-borea-br02",
+      "model": "Triangle Borea BR02",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "triangle-borea-br02",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": 3.6,
+            "speakerKind": "passive_bookshelf",
+            "speakerNominalImpedanceOhms": 8,
+            "speakerSensitivityDb": 89,
+            "speakerSensitivityBasis": "1_W_at_1_m",
+            "responseMinus3DbHz": [
+              51,
+              22000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "recommendedAmplifierPowerWatts": [
+              15,
+              100
+            ],
+            "powerHandlingStatement": "80 W stated"
+          },
+          "note": "These require an amplifier; the impedance dips to 3.6 ohms, so check its load limits rather than relying only on the nominal 8-ohm figure."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://ca.trianglehifi.com/en/products/enceinte-bibliotheque-hi-fi-borea-br02",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "89 dB/W/m, 8 ohm nominal and 3.6 ohm minimum, 51 Hz–22 kHz ±3 dB, recommended 15–100 W into 8 ohms, handling 80 W."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
       }
     },
     {
@@ -29778,6 +30853,171 @@
       }
     },
     {
+      "id": "research/subwoofer/klipsch-rp-1200sw",
+      "model": "Klipsch RP-1200SW",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "klipsch-rp-1200sw",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "mainSpeakerHighPass": null,
+            "wooferInches": 12,
+            "internalAmplificationWatts": 400,
+            "internalAmplificationConditions": "RMS; 800 W peak separate",
+            "responseMinus3DbHz": [
+              16.5,
+              138
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "physicalInputTypes": [
+              "rca_line"
+            ],
+            "controls": [
+              "Low-pass crossover",
+              "Variable phase"
+            ]
+          },
+          "note": "Use a compatible line output. The published maximum loudness has no test distance, so it cannot predict your listening-position output."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://assets.klipsch.com/product-specsheets/RP-1200SW_Spec-Sheet_v02-1.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Factory sheet V02 p1 visually reviewed: 12-inch woofer, 16.5–138 Hz ±3 dB, 400 W RMS/800 W peak, RCA/LFE and optional WA-2 wireless port; 121 dB maximum without measurement distance."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
+      "id": "research/subwoofer/polk-monitor-xt12",
+      "model": "Polk Monitor XT12",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "polk-monitor-xt12",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "mainSpeakerHighPass": null,
+            "wooferInches": 12,
+            "internalAmplificationWatts": 50,
+            "internalAmplificationConditions": "Technical table continuous power 50 W; 100 W peak; marketing says 100 W amplifier",
+            "physicalInputTypes": [
+              "rca_line",
+              "speaker_level"
+            ],
+            "crossoverRangeHz": [
+              80,
+              160
+            ],
+            "phaseRangeDegrees": [
+              0,
+              180
+            ]
+          },
+          "note": "Check the source output and wiring before connecting. The 100 W marketing figure is not the table's continuous rating; main-speaker filtering remains unknown."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.polkaudio.com/en-ca/product/home-speakers/subwoofers/monitor-xt12/300414.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Technical table: 50 W continuous, 100 W peak, 12-inch ported driver, RCA/LFE and binding posts, low-pass 80–160 Hz and 0/180 phase. Marketing 24 Hz has no tolerance."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
       "id": "research/subwoofer/polk-psw10",
       "model": "Polk PSW10",
       "aliases": [],
@@ -29926,6 +31166,84 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Closed box, down-firing 8-inch driver, 125 W RMS class AB, 32 Hz at -6 dB, high-level Neutrik Speakon, low-level RCA and LFE RCA, no outputs."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
+      "id": "research/subwoofer/rel-t7x",
+      "model": "REL T/7x",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "rel-t7x",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "mainSpeakerHighPass": null,
+            "wooferInches": 8,
+            "internalAmplificationWatts": 200,
+            "internalAmplificationConditions": "RMS Class AB",
+            "physicalInputTypes": [
+              "rca_line",
+              "speaker_level"
+            ],
+            "physicalOutputTypes": []
+          },
+          "note": "The 30 Hz extension is at -6 dB, not ±3 dB. High-level wiring depends on the amplifier; no main-speaker filtering is established."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://rel.net/products/t-7x",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Technical table: active 8-inch driver, passive 10-inch radiator, 30 Hz at -6 dB, 200 W RMS, high-level Speakon, RCA low-level and LFE, no output."
           ],
           "checkedDate": "2026-12-02"
         }
@@ -30208,6 +31526,73 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "12-inch driver, 325 W RMS continuous and 820+ W peak dynamic, 17–260 Hz ±3 dB, RCA and speaker-level stereo inputs, low-pass, level and phase controls."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
+      "id": "research/subwoofer/svs-sb-1000",
+      "model": "SVS SB-1000",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "svs-sb-1000",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "mainSpeakerHighPass": null,
+            "wooferInches": 12,
+            "internalAmplificationWatts": 300,
+            "internalAmplificationConditions": "RMS; 720 W peak separate",
+            "responseMinus3DbHz": [
+              24,
+              260
+            ],
+            "frequencyRangeToleranceDb": 3
+          },
+          "note": "Original model, not Pro. The amplifier rating alone does not tell us how loud the bass will be in your room; check the input and source output."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.svsound.com/products/sb-1000",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original SB-1000: 12-inch driver, 300 W RMS, 720 W peak, 24–260 Hz ±3 dB."
           ],
           "checkedDate": "2026-12-02"
         }

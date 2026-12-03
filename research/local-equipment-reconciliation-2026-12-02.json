@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 68,
-    "source_review_pending": 212,
+    "admitted_comparison_only": 87,
+    "source_review_pending": 193,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -260,7 +260,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/svs-sb-1000"
     },
     {
       "model": "Fluance RT85",
@@ -319,7 +320,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/onkyo-tx-nr7100"
     },
     {
       "model": "Nagaoka MP-110",
@@ -501,7 +503,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/rel-t7x"
     },
     {
       "model": "Technics SL-1600",
@@ -550,7 +553,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/denon-avr-s720w"
     },
     {
       "model": "Denon AVR-X3400H",
@@ -559,7 +563,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/denon-avr-x3400h"
     },
     {
       "model": "Denon AVR-X3500H",
@@ -568,7 +573,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/denon-avr-x3500h"
     },
     {
       "model": "Denon AVR-X3700H",
@@ -577,7 +583,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/denon-avr-x3700h"
     },
     {
       "model": "Denon AVR-X3900H",
@@ -595,7 +602,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/integra-drx-3-4"
     },
     {
       "model": "Marantz CINEMA 40",
@@ -604,7 +612,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/marantz-cinema-40"
     },
     {
       "model": "Marantz CINEMA 50",
@@ -613,7 +622,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/marantz-cinema-50"
     },
     {
       "model": "Marantz SR6010",
@@ -622,7 +632,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/marantz-sr6010"
     },
     {
       "model": "Marantz SR6012",
@@ -631,7 +642,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/marantz-sr6012"
     },
     {
       "model": "Onkyo TX-RZ50",
@@ -1416,7 +1428,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/paradigm-premier-800f"
     },
     {
       "model": "Polk LSiM 703",
@@ -1443,7 +1456,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/polk-t50"
     },
     {
       "model": "Sound Artist LS3/5A",
@@ -1852,7 +1866,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/klipsch-rp-1200sw"
     },
     {
       "model": "Polk Monitor XT12",
@@ -1861,7 +1876,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/polk-monitor-xt12"
     },
     {
       "model": "SVS PB-1000 Pro",
@@ -2155,7 +2171,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/denon-avr-s750h"
     },
     {
       "model": "Denon AVR-X1100W",
@@ -2164,7 +2181,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/denon-avr-x1100w"
     },
     {
       "model": "Yamaha RX-V677",
@@ -2833,7 +2851,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/triangle-borea-br02"
     },
     {
       "model": "Vandersteen 2Ce Signature",

@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 326,
+    "total": 345,
     "baseline": 197,
-    "high": 157,
+    "high": 172,
     "medium": 81,
-    "lower": 88,
+    "lower": 92,
     "grandfathered": 195,
-    "certified": 131,
+    "certified": 150,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1712,6 +1712,90 @@
       "fingerprint": "2ab39cab6b774d18"
     },
     {
+      "id": "research/amp/denon-avr-s720w",
+      "model": "Denon AVR-S720W",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "33f536ce6e4aaf7b"
+    },
+    {
+      "id": "research/amp/denon-avr-s750h",
+      "model": "Denon AVR-S750H",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d1ff3f357018d92b"
+    },
+    {
+      "id": "research/amp/denon-avr-x1100w",
+      "model": "Denon AVR-X1100W",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "c003d9d449cfe151"
+    },
+    {
+      "id": "research/amp/denon-avr-x3400h",
+      "model": "Denon AVR-X3400H",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "9cbe1bcdf1aeb3f5"
+    },
+    {
+      "id": "research/amp/denon-avr-x3500h",
+      "model": "Denon AVR-X3500H",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "fd9f8ee05053b16a"
+    },
+    {
+      "id": "research/amp/denon-avr-x3700h",
+      "model": "Denon AVR-X3700H",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "aab4f25ce1bdfdf5"
+    },
+    {
       "id": "research/amp/denon-avr-x3800h",
       "model": "Denon AVR-X3800H",
       "categories": [
@@ -1752,6 +1836,90 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "5248174c68cf3265"
+    },
+    {
+      "id": "research/amp/integra-drx-3-4",
+      "model": "Integra DRX-3.4",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "0e0c65b8eb099f68"
+    },
+    {
+      "id": "research/amp/marantz-cinema-40",
+      "model": "Marantz CINEMA 40",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "71c73d371e3994b0"
+    },
+    {
+      "id": "research/amp/marantz-cinema-50",
+      "model": "Marantz CINEMA 50",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "984bd27a809f6e63"
+    },
+    {
+      "id": "research/amp/marantz-sr6010",
+      "model": "Marantz SR6010",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "0312b6be922ba416"
+    },
+    {
+      "id": "research/amp/marantz-sr6012",
+      "model": "Marantz SR6012",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b81c7667385e43c4"
+    },
+    {
+      "id": "research/amp/onkyo-tx-nr7100",
+      "model": "Onkyo TX-NR7100",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "19fc228e4676139c"
     },
     {
       "id": "research/amp/onkyo-tx-rz50",
@@ -2090,6 +2258,20 @@
       "fingerprint": "e407a1878714cb66"
     },
     {
+      "id": "research/speaker/paradigm-premier-800f",
+      "model": "Paradigm Premier 800F",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "71420bcf7259cfaa"
+    },
+    {
       "id": "research/speaker/pioneer-sp-fs52",
       "model": "Pioneer SP-FS52",
       "categories": [
@@ -2102,6 +2284,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 4,
       "fingerprint": "e5e4476e5a9f821e"
+    },
+    {
+      "id": "research/speaker/polk-t50",
+      "model": "Polk T50",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "ca1683ead6241837"
     },
     {
       "id": "research/speaker/q-acoustics-3020c",
@@ -2130,6 +2326,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "6bc48b332550a325"
+    },
+    {
+      "id": "research/speaker/triangle-borea-br02",
+      "model": "Triangle Borea BR02",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "e34e1f321fe65954"
     },
     {
       "id": "research/speaker/wharfedale-diamond-12-1i",
@@ -4107,6 +4317,34 @@
       "fingerprint": "78497dca4e322eb4"
     },
     {
+      "id": "research/subwoofer/klipsch-rp-1200sw",
+      "model": "Klipsch RP-1200SW",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "8f2a02e8bceb70a8"
+    },
+    {
+      "id": "research/subwoofer/polk-monitor-xt12",
+      "model": "Polk Monitor XT12",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "e9b99200f6b82ea5"
+    },
+    {
       "id": "research/subwoofer/polk-psw10",
       "model": "Polk PSW10",
       "categories": [
@@ -4133,6 +4371,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "2248b96d750edb76"
+    },
+    {
+      "id": "research/subwoofer/rel-t7x",
+      "model": "REL T/7x",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "a4d9d5c2766ff5f2"
     },
     {
       "id": "research/subwoofer/rsl-speedwoofer-10e",
@@ -4175,6 +4427,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "16ef3ba67d1791a0"
+    },
+    {
+      "id": "research/subwoofer/svs-sb-1000",
+      "model": "SVS SB-1000",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "1da2346ce9c24505"
     },
     {
       "id": "research/subwoofer/svs-sb-1000-pro",

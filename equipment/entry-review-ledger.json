@@ -4521,6 +4521,614 @@
       "testedScenarios": [
         "tests/reviewed-receiver-speaker-sub-intake.test.mjs"
       ]
+    },
+    "research/amp/denon-avr-x3700h": {
+      "model": "Denon AVR-X3700H",
+      "fingerprint": "d93c61a7",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.denon.com/en-ca/product/avr/avr-x3700h/300018.html",
+          "claims": "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 9.2 channel receiver."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/denon-avr-x3400h": {
+      "model": "Denon AVR-X3400H",
+      "fingerprint": "ec5d5d41",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.denon.com/en-ca/product/archive-av-receivers/avr-x3400h/AVRX3400H.html",
+          "claims": "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/denon-avr-x3500h": {
+      "model": "Denon AVR-X3500H",
+      "fingerprint": "5023bb34",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.denon.com/AVRX3500H/NA/EN/GFNFSYbsjxinov.php",
+          "claims": "Published front stereo rating 105 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual lists 4–16 ohm output connectors, seven amplifier channels. Canadian archive page differs on THD (0.05%); manual 0.08% retained."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/denon-avr-s750h": {
+      "model": "Denon AVR-S750H",
+      "fingerprint": "a0b7c3c1",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.denon.com/AVRS750H/NA/en/GFNFSYbsjxinov.php",
+          "claims": "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/denon-avr-s720w": {
+      "model": "Denon AVR-S720W",
+      "fingerprint": "4f6b5c01",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.denon.com/avrs720w/na/en/GFNFSYbsjxinov.php",
+          "claims": "Published front stereo rating 75 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/denon-avr-x1100w": {
+      "model": "Denon AVR-X1100W",
+      "fingerprint": "c4322aa7",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.denon.com/en-us/product/archive-av-receivers/avr-x1100w/AVRX1100W.html",
+          "claims": "Published front stereo rating 80 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. 7.2 channels."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/marantz-cinema-40": {
+      "model": "Marantz CINEMA 40",
+      "fingerprint": "0029f8e4",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.marantz.com/CINEMA40/NA/EN/DRDZSYifoqoect.php",
+          "claims": "Published front stereo rating 125 W/channel into 8 ohms, 20 Hz–20 kHz, 0.05% THD, two channels. NA manual specifies 4–16 ohm connectors and nine amplifier channels; product page uses 0.08% test heading. Retain exact manual rating."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/marantz-cinema-50": {
+      "model": "Marantz CINEMA 50",
+      "fingerprint": "44e63441",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.marantz.com/CINEMA50/NA/EN/DRDZSYifoqoect.php",
+          "claims": "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. NA manual specifies 4–16 ohm connectors."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/marantz-sr6010": {
+      "model": "Marantz SR6010",
+      "fingerprint": "8dada6ba",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6010/SR6010.html",
+          "claims": "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/marantz-sr6012": {
+      "model": "Marantz SR6012",
+      "fingerprint": "b0ffe3e8",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.marantz.com/en-ca/product/archive-av-receivers/sr6012/SR6012.html",
+          "claims": "Published front stereo rating 110 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels. Other operating conditions need separate review."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/onkyo-tx-nr7100": {
+      "model": "Onkyo TX-NR7100",
+      "fingerprint": "08f9aec8",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://onkyo.com/intl/receivers-2/tx-nr7100?bvstate=pg%3A2%2Fct%3Ar",
+          "claims": "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Separate 220 W rating at 6 ohms, 1 kHz, 10% THD, one channel; not comparable to stereo rating."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/amp/integra-drx-3-4": {
+      "model": "Integra DRX-3.4",
+      "fingerprint": "2698d262",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://integrahometheater.com/products/drx-3-4-9-2-channel-network-a-v-receiver-9-2-channel-network-av-receiver",
+          "claims": "Published front stereo rating 100 W/channel into 8 ohms, 20 Hz–20 kHz, 0.08% THD, two channels, FTC. Nine internal amp channels; 4-ohm speaker capability stated, not a guarantee for every load."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a published two-channel power rating, not the power available from every channel together. Check speaker requirements and the exact receiver setup before connecting. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/speaker/triangle-borea-br02": {
+      "model": "Triangle Borea BR02",
+      "fingerprint": "bdf0caaa",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.trianglehifi.com/en/products/enceinte-bibliotheque-hi-fi-borea-br02",
+          "claims": "89 dB/W/m, 8 ohm nominal and 3.6 ohm minimum, 51 Hz–22 kHz ±3 dB, recommended 15–100 W into 8 ohms, handling 80 W."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These require an amplifier; the impedance dips to 3.6 ohms, so check its load limits rather than relying only on the nominal 8-ohm figure. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/speaker/paradigm-premier-800f": {
+      "model": "Paradigm Premier 800F",
+      "fingerprint": "25fd44aa",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.paradigm.com/en/floorstanding/premier-800f",
+          "claims": "On-axis 43 Hz–25 kHz ±3 dB; room/anechoic sensitivity 92/89 dB (reference not shown); compatible with 8 ohms; 15–250 W recommended, 180 W max input; dual 6.5-inch woofers; DIN extension 27 Hz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The maker reports two sensitivity figures for different environments; do not treat either as a confirmed electrical sensitivity reference. Check amplifier load compatibility. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/speaker/polk-t50": {
+      "model": "Polk T50",
+      "fingerprint": "eaa7f8a8",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/en-ca/product/home-speakers/floor-standing/t50/112653.html",
+          "claims": "Main product page lists 89 dB at 1 W/1 m, compatible with 4/8 ohm outputs, 35 Hz–40 kHz with no tolerance, one speaker, binding posts; refurb page lists 90 dB and 8→6 ohms. No numerical sensitivity or nominal impedance selected."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The manufacturer's listings disagree on sensitivity and impedance, so check the exact unit. A pair requires two speakers; local purchase price remains unknown. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/subwoofer/svs-sb-1000": {
+      "model": "SVS SB-1000",
+      "fingerprint": "eb4225ad",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.svsound.com/products/sb-1000",
+          "claims": "Original SB-1000: 12-inch driver, 300 W RMS, 720 W peak, 24–260 Hz ±3 dB."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original model, not Pro. The amplifier rating alone does not tell us how loud the bass will be in your room; check the input and source output. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/subwoofer/rel-t7x": {
+      "model": "REL T/7x",
+      "fingerprint": "a920b3aa",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://rel.net/products/t-7x",
+          "claims": "Technical table: active 8-inch driver, passive 10-inch radiator, 30 Hz at -6 dB, 200 W RMS, high-level Speakon, RCA low-level and LFE, no output."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The 30 Hz extension is at -6 dB, not ±3 dB. High-level wiring depends on the amplifier; no main-speaker filtering is established. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/subwoofer/klipsch-rp-1200sw": {
+      "model": "Klipsch RP-1200SW",
+      "fingerprint": "676eb5f0",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://assets.klipsch.com/product-specsheets/RP-1200SW_Spec-Sheet_v02-1.pdf",
+          "claims": "Factory sheet V02 p1 visually reviewed: 12-inch woofer, 16.5–138 Hz ±3 dB, 400 W RMS/800 W peak, RCA/LFE and optional WA-2 wireless port; 121 dB maximum without measurement distance."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Use a compatible line output. The published maximum loudness has no test distance, so it cannot predict your listening-position output. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
+    },
+    "research/subwoofer/polk-monitor-xt12": {
+      "model": "Polk Monitor XT12",
+      "fingerprint": "d4f7078d",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/en-ca/product/home-speakers/subwoofers/monitor-xt12/300414.html",
+          "claims": "Technical table: 50 W continuous, 100 W peak, 12-inch ported driver, RCA/LFE and binding posts, low-pass 80–160 Hz and 0/180 phase. Marketing 24 Hz has no tolerance."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check the source output and wiring before connecting. The 100 W marketing figure is not the table's continuous rating; main-speaker filtering remains unknown. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
+      ]
     }
   },
   "examples": {}
