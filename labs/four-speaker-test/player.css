@@ -19,3 +19,6 @@
 .speaker-profile-grid h3{margin:.4rem 0;font-size:1.1rem}
 .speaker-profile-grid p{margin:.25rem 0}
 @media(max-width:650px){.speaker-modes{grid-template-columns:1fr}.speaker-mode-option button{min-height:48px}.speaker-mode-option p{margin:.35rem .1rem .6rem}.speaker-profile-grid{grid-template-columns:1fr}}
+
+.speaker-reveal-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;background:#101b28}.speaker-stage.is-revealed:has(.speaker-reveal-image:not([hidden])) .speaker-placeholder{opacity:0}.speaker-reveal-caption{font-weight:650;color:#eaf6ff;margin:.7rem 0 .25rem}.speaker-art-note{font-size:.82rem;color:#b8cbd9;line-height:1.4;margin:.2rem 0 .8rem}
+.speaker-stage:not(.is-revealed){background:#101b28 url('/assets/speaker-comparison/blind-background.webp') center/cover no-repeat}.speaker-stage:not(.is-revealed) .speaker-stage-art{display:none}

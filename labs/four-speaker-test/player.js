@@ -43,6 +43,23 @@
     ui.letter.textContent = selected;
     ui.identity.textContent = ui.identities.open ? name + ' · ' + profiles[selected] : name;
     ui.stage.classList.toggle('is-revealed', ui.identities.open);
+    const artwork = by('speaker-reveal-image');
+    const caption = by('speaker-reveal-caption');
+    const note = by('speaker-art-note');
+    if (artwork && caption && note) {
+      artwork.hidden = !ui.identities.open;
+      caption.hidden = !ui.identities.open;
+      note.hidden = !ui.identities.open;
+      if (ui.identities.open) {
+        artwork.src = root + 'reveal-' + selected.toLowerCase() + '.webp';
+        artwork.alt = names[selected] + ', illustrated Episode 4 reveal card';
+        caption.textContent = 'Speaker ' + selected + ' · ' + name + ' · ' + profiles[selected];
+      } else {
+        artwork.removeAttribute('src');
+        artwork.alt = '';
+        caption.textContent = '';
+      }
+    }
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.speaker === selected));
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     ui.reveal.setAttribute('aria-expanded', String(ui.identities.open));

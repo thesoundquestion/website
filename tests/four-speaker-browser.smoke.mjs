@@ -43,6 +43,8 @@ try {
     assert.deepEqual(await page.locator('[data-mode]').evaluateAll(nodes=>nodes.map(node=>node.dataset.mode)),['matched','reference','original']);
     assert.equal(await page.locator('[data-mode="matched"]').getAttribute('aria-pressed'),'true');
     assert.equal(await page.getByText('Forward / midrange presence',{exact:true}).isHidden(),true);
+    assert.ok(await page.locator('#speaker-reveal-image').isHidden());
+    assert.equal(await page.locator('#speaker-reveal-image').getAttribute('src'),null);
     assert.equal(tracks.size,0);
     await page.getByRole('button',{name:'Load recordings'}).click();
     await page.getByRole('button',{name:'Recordings ready'}).waitFor({timeout:30000});
@@ -70,9 +72,13 @@ try {
     assert.equal(Number(await seek.inputValue()),0);
     await page.getByRole('button',{name:'Reveal speaker identities'}).click();
     assert.match(await stage.getAttribute('aria-label'),/Speaker C, PSB Image B5/);
-    assert.match(await page.locator('#speaker-identity').innerText(),/Forward \/ midrange presence/);
+    assert.match(await page.locator('#speaker-reveal-caption').innerText(),/Forward \/ midrange presence/);
+    assert.match(await page.locator('#speaker-reveal-image').getAttribute('src'),/reveal-c\.webp$/);
+    await page.waitForFunction(()=>document.querySelector('#speaker-reveal-image').complete&&document.querySelector('#speaker-reveal-image').naturalWidth>0);
     await page.getByRole('button',{name:'Hide speaker identities'}).click();
     assert.match(await stage.getAttribute('aria-label'),/Identity hidden/);
+    assert.ok(await page.locator('#speaker-reveal-image').isHidden());
+    assert.equal(await page.locator('#speaker-reveal-image').getAttribute('src'),null);
     const native = page.locator('#speaker-sequence');
     await page.getByText('Play the original one-minute Episode 4 sequence',{exact:true}).click();
     await native.evaluate(video=>video.play());

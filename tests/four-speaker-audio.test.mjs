@@ -69,3 +69,16 @@ test('each measured speaker plot has an independently accessible four-trace lege
  }
  assert.equal((evidence.match(/data-show-all/g)||[]).length,2);
 });
+
+test('existing reveal artwork is pinned, local and never present in the initial blind markup', () => {
+ const art=JSON.parse(read('research/episode-4-review-art-provenance.json'));
+ assert.equal(art.reveals.length,4);
+ for(const row of art.reveals) {
+   const bytes=read('assets/speaker-comparison/'+row.file);
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);
+ }
+ if(art.background.sha256) assert.equal(createHash('sha256').update(read('assets/speaker-comparison/blind-background.webp')).digest('hex'),art.background.sha256);
+ const html=read('labs/four-speaker-test/index.html').toString();
+ assert.match(html,/id="speaker-reveal-image"[^>]*alt="" hidden/);
+ assert.doesNotMatch(html,/id="speaker-reveal-image"[^>]*src=/);
+});
