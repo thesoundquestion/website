@@ -11,7 +11,7 @@ function describe(){$('downstream-field').hidden=$('destination').value!=='resea
 function selection(){return {turntableId:$('deck').value,cartridge:$('cartridge').value,mode:$('mode').value,stageId:$('stage').value,destinationId:$('destination').value,input:$('input').value,downstreamId:$('downstream').value};}
 const node=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
 const selectedFields={turntableId:'deck',cartridge:'cartridge',mode:'mode',stageId:'stage',destinationId:'destination',input:'input',downstreamId:'downstream'};
-function renderGuidance(q,r){
+function renderGuidance(q,r,{showOptions=true}={}){
  const g=vinylNextSteps(catalog,q),area=$('vinyl-next');area.replaceChildren();
  const d=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
  const deck=item(q.turntableId);
@@ -22,7 +22,7 @@ function renderGuidance(q,r){
  $('vinyl-flow-title').textContent=r.status==='documented_route'?'How to connect it':r.chain.length?'Connection path so far (not fully checked)':'Your selected parts (not a confirmed wiring diagram)';
  $('result').dataset.verdict=r.status;
  if(g.tasks.length){area.append(node('h3','What to check or change'));const ul=node('ul');for(const t of g.tasks)ul.append(node('li',t));area.append(ul);}
- if(g.options.length){
+ if(showOptions&&g.options.length){
  area.append(node('h3','Ways to make it work'),node('p','These are documented connection options, not a ranking of sound or price. We show options that need no extra equipment first.'));
  for(const [i,o] of g.options.entries()){
  const card=node('div');card.className='sb-pathway';card.append(node('h4',o.buys?'Option '+(i+1)+': change or add equipment':'Option '+(i+1)+': no new equipment needed'));
@@ -40,9 +40,20 @@ function render(){const chosen=selection();
  const auto=chosen.mode==='unknown'||chosen.input==='unknown'||chosen.cartridge==='unknown';
  const plan=vinylBuildPlan(catalog,chosen);
  const proposed=auto&&plan.status==='proposed';
- const q=proposed?plan.selection:chosen,r=proposed?plan.route:actual;
+ const pending=plan.status==='needs_component'&&(auto||actual.status!=='documented_route');
+ const q=proposed||pending?plan.selection:chosen,r=proposed||pending?plan.route:actual;
  const box=$('vinyl-assumptions');box.replaceChildren();
- if(proposed){
+ if(pending){
+ $('verdict').textContent='Your setup needs one more component';
+ $('message').textContent=plan.message;
+ box.append(node('p','Standard cartridge: '+plan.cartridge+'. Confirm the actual fitted cartridge if the record player is used or modified.'));
+ const label=node('label','Choose a '+plan.required.role);label.className='sb-field';label.htmlFor='vinyl-required-component';
+ const select=node('select');select.id='vinyl-required-component';select.append(option('','Select a model…'));
+ for(const choice of plan.required.choices)select.append(option(choice.id,choice.model));
+ select.value='';
+ select.addEventListener('change',()=>{if(!select.value)return;const field=selectedFields[plan.required.key];$(field).value=select.value;const owned=document.querySelector('[data-owned="'+plan.required.key+'"]');if(owned)owned.checked=false;describe();render();$('verdict').focus();});
+ label.append(select);box.append(label,node('p','These options have documented signal connections for this proposed setup. They are not ranked by price or sound. Check cartridge loading, actual model configuration and local price before buying.'));
+ }else if(proposed){
  $('verdict').textContent='Your proposed vinyl setup';
  $('message').textContent='Here is a documented way to put your selected equipment together, using the standard cartridge. This is a proposed setup, not a check of an unknown installed cartridge.';
  box.append(node('p','Standard cartridge: '+plan.cartridge+'. '+(plan.assumedCartridge?'If this is a used record player or the cartridge has been changed, confirm which one is fitted before connecting.':'No replacement cartridge is needed for the standard configuration.')));
@@ -54,7 +65,8 @@ function render(){const chosen=selection();
  $('verdict').textContent={documented_route:'These connections can work',blocked:'This setup needs a change',conditional:auto?'Your setup needs a few details':'Not enough information yet'}[r.status];
  $('message').textContent=auto&&plan.status!=='proposed'?plan.message:r.message;
  }
- renderGuidance(q,r);
+ renderGuidance(q,r,{showOptions:!pending});
+ if(pending){$('result').dataset.verdict='needs_component';$('vinyl-flow-title').textContent='Proposed connection path (choose the missing component)';}
  if(proposed){$('result').dataset.verdict='proposed';$('vinyl-flow-title').textContent='Suggested connection path (standard cartridge)';}
 $('notes').replaceChildren(...r.notes.map(n=>{const li=document.createElement('li');li.textContent=n;return li;}));
  const ids=[q.turntableId,q.stageId];const d=item(q.turntableId)?.profiles?.find(p=>p.category==='turntable')?.specifications;
@@ -72,7 +84,7 @@ $('notes').replaceChildren(...r.notes.map(n=>{const li=document.createElement('l
  for(const row of cost.parts){const p=document.createElement('p');p.textContent=row.model+' · '+(row.owned?'Already owned (no new equipment cost)':row.amount===null?'Local price not verified':fmt(row.amount));if(row.observation&&!row.owned)p.append(' · ',link(row.observation.url,row.observation.seller+' · '+row.observation.checkedOn+' · '+row.observation.package));costBox.append(p);}
  const total=document.createElement('p');total.id='vinyl-known-subtotal';total.textContent=cost.knownSubtotal===null?'No local numeric subtotal available':'Known equipment subtotal: '+fmt(cost.knownSubtotal);costBox.append(total);
  const n=document.createElement('p');n.textContent='Not a complete installed cost. '+cost.missing.join('; ')+'. '+(cost.budgetStatus==='known_parts_exceed_budget'?'Known parts alone exceed the entered budget.':'Full budget fit is not established.');costBox.append(n);
- }else if($('vinyl-region').value){const n=document.createElement('p');n.textContent='Choose a setup with confirmed connection types before checking the price.';costBox.append(n);}
+ }else if($('vinyl-region').value){const n=document.createElement('p');n.textContent=pending?'Choose the required component before estimating the cost. No product has been selected for you.':'Choose a setup with confirmed connection types before checking the price.';costBox.append(n);}
  $('result').hidden=false;}
 async function init(){try{catalog=await loadEquipmentCatalog();for(const [id,category] of [['deck','turntable'],['stage','phono_preamp']])for(const r of catalog.records.filter(x=>x.categories.includes(category)))$(id).append(option(r.id,r.model));for(const d of [...VINYL_DESTINATIONS].sort((a,b)=>Number(b.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))-Number(a.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))))if(d.kind==='unknown'||d.kind==='passive'||item(d.id))$('destination').append(option(d.id,d.model));$('destination').value='unknown';for(const d of VINYL_DESTINATIONS)if(d.kind==='passive'||(['powered','amplifier'].includes(d.kind)&&item(d.id)))$('downstream').append(option(d.id,d.model));const p=new URLSearchParams(location.search);for(const id of fields){const v=p.get(id);if(v&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;}if(['cartridge','mode','stage','input'].some(id=>p.has(id)))$('vinyl-advanced').open=true;describe();$('check').disabled=false;if($('deck').value)render();$('status').textContent=guideSystem==='powered'?'You chose powered speakers. Confirm the exact receiving model and input.':['receiver','passive'].includes(guideSystem)?'You chose a receiver or passive speaker system. Confirm the exact amplifier and input.':'Select your equipment and check the signal path.';}catch{$('status').textContent='Equipment catalogue unavailable. No connection verdict can be shown.';}}
 $('vinyl-form').addEventListener('submit',e=>{e.preventDefault();if(catalog){render();$('verdict').focus();}});for(const id of fields)$(id).addEventListener('change',()=>{if(catalog){const key=Object.keys(selectedFields).find(k=>selectedFields[k]===id);const owned=document.querySelector('[data-owned="'+key+'"]');if(owned)owned.checked=false;describe();render();}});for(const el of document.querySelectorAll('#vinyl-region,#vinyl-budget,[data-owned]'))el.addEventListener('change',()=>{if(catalog&&$('deck').value)render();});init();

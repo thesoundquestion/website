@@ -239,7 +239,12 @@ test('beginner builds Rega into R-S700 with only two model choices',()=>{
 });
 test('automatic plan finds missing stage or existing built-in stage without inventing cartridge evidence',()=>{
  const q={turntableId:'research/turntable/fluance-rt82',destinationId:'research/speaker/edifier-mr3-studio',cartridge:'unknown',mode:'unknown',input:'unknown',stageId:'none'};
- const p=vinylBuildPlan(catalog,q);assert.equal(p.status,'proposed');assert.notEqual(p.selection.stageId,'none');
+ const p=vinylBuildPlan(catalog,q);assert.equal(p.status,'needs_component');assert.equal(p.selection.stageId,'none');assert.equal(p.required.key,'stageId');assert.ok(p.required.choices.length>1);for(const c of p.required.choices)assert.equal(vinylRoute(catalog,{...p.selection,stageId:c.id}).status,'documented_route');const selected=vinylBuildPlan(catalog,{...q,stageId:'research/phono_preamp/fluance-pa10'});assert.equal(selected.status,'proposed');assert.equal(selected.selection.stageId,'research/phono_preamp/fluance-pa10');
  const built=vinylBuildPlan(catalog,{...q,turntableId:'research/turntable/fluance-rt81'});assert.equal(built.selection.mode,'line');assert.equal(built.selection.stageId,'none');
  assert.equal(vinylBuildPlan(catalog,{...q,turntableId:'research/turntable/technics-sl-1200mk7'}).status,'needs_evidence');
+});
+
+test('a missing amplifier remains a choice, not an automatically selected purchase',()=>{
+ const q={turntableId:'research/turntable/fluance-rt81',destinationId:'generic-passive',cartridge:'unknown',mode:'unknown',input:'unknown',stageId:'none'};
+ const p=vinylBuildPlan(catalog,q);assert.equal(p.status,'needs_component');assert.equal(p.required.key,'destinationId');assert.equal(p.selection.destinationId,'generic-passive');assert.ok(p.required.choices.length>1);
 });

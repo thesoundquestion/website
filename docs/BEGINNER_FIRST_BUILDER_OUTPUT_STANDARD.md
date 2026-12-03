@@ -32,3 +32,7 @@ Default Builders propose the simplest source-supported setup from the selected m
 ### Build-first specialist handoffs
 
 When only a documented amplifier or source is selected for a new subwoofer, propose documented model/connection examples and the required cable before asking for technical details. Do not infer high-level wiring safety. For known source and receiving equipment, offer a matching documented signal route without requiring the listener to choose the connector first. Preserve explicitly supported guide answers, and invalidate stale calculator results when inputs change. The recording and headphone plans keep owned hardware visible, identify proposed replacements, and avoid inventing price, compatibility or performance evidence.
+
+### Required component slots, not silent purchases
+
+When a proposed connection needs additional equipment, identify its function and why it is needed, leave the product choice empty, offer documented compatible choices, and let the visitor explicitly select one. Do not turn the first alphabetical or internal search result into a purchase recommendation. Unselected products must not appear as confirmed components or in cost totals. Distinguish an optional example from a selected model. Test that missing equipment remains unselected and selecting a compatible model updates the result.

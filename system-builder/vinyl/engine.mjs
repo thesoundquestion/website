@@ -74,7 +74,7 @@ export function vinylCompareHref(catalog,id,category){
 
 /** Find source-backed fixes, not inferred compatibility. Never change the record player
  * or the cartridge assumption. Retain selected receiving equipment when possible. */
-export function vinylNextSteps(catalog,q){
+export function vinylNextSteps(catalog,q,{limit=3}={}){
  const t=spec(lookup(catalog,q.turntableId,'turntable'),'turntable');
  const d=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
  const stages=catalog.records.filter(r=>r.categories.includes('phono_preamp'));
@@ -114,7 +114,7 @@ export function vinylNextSteps(catalog,q){
  const options=[];const seen=new Set();
  for(const c of candidates){
   const sig=[c.selection.mode,c.selection.input,c.selection.stageId==='none'?'none':c.selection.stageId,c.selection.destinationId,c.selection.downstreamId].join('|');
-  if(!seen.has(sig)){seen.add(sig);options.push(c);}if(options.length===3)break;
+  if(!seen.has(sig)){seen.add(sig);options.push(c);}if(options.length>=limit)break;
  }
  if(!options.length)tasks.push('We could not confirm a corrected combination using the documented equipment. This is not proof the equipment cannot work. Check the manuals or choose another documented component.');
  return {tasks,options};
@@ -128,7 +128,29 @@ export function vinylBuildPlan(catalog,q={}){
  if(!dest||dest.kind==='unknown')return {status:'needs_destination',message:'Choose the amplifier or powered speakers you want to use. We will work out how to join them to '+deck.model+'.'};
  if(!t.includedCartridge||t.cartridgeType!=='MM'||!t.outputModes?.length)return {status:'needs_evidence',message:deck.model+' has incomplete cartridge or output information in our catalogue. '+(dest.inputs.includes('phono_mm')?dest.model+' already has an input for a moving-magnet cartridge. ':'')+'Check the record player manual before buying a separate preamp.'};
  const candidate={...q,cartridge:'factory'},checked=vinylRoute(catalog,candidate);
- const first=checked.status==='documented_route'?{selection:candidate,chain:checked.chain,changes:[],buys:0}:vinylNextSteps(catalog,candidate).options[0];
+ const options=checked.status==='documented_route'?[{selection:candidate,chain:checked.chain,changes:[],buys:0}]:vinylNextSteps(catalog,candidate,{limit:Infinity}).options;
+ const first=options[0];
  if(!first)return {status:'needs_evidence',message:'We cannot yet establish a complete connection for these models. Keep your equipment and check the source instructions before buying or connecting.'};
+ // The search establishes that a route is possible; it must not make
+ // a purchase decision on behalf of the visitor. Group valid candidates
+ // by the first unresolved equipment role, then wait for an explicit choice.
+ const needed=[
+  ['destinationId','speaker amplifier',first.selection.destinationId!==candidate.destinationId],
+  ['downstreamId','amplifier or powered speakers',dest.kind==='preamp'&&first.selection.downstreamId!==(candidate.downstreamId||'unknown')],
+  ['stageId','phono preamp',first.selection.stageId!=='none'&&first.selection.stageId!==(candidate.stageId||'none')]
+ ].find(x=>x[2]);
+ if(needed){
+  const [key,role]=needed;
+  const choices=[...new Set(options.map(o=>o.selection[key]))].filter(id=>id&&id!=='none'&&id!=='unknown'&&id!=='generic-passive').map(id=>({id,model:catalog.records.find(r=>r.id===id)?.model||VINYL_DESTINATIONS.find(r=>r.id===id)?.model})).filter(x=>x.model).sort((a,b)=>a.model.localeCompare(b.model));
+  const selection={...candidate,mode:first.selection.mode,input:first.selection.input};
+  const chain=[deck.model+' ('+first.selection.mode.toUpperCase()+')'];
+  if(key==='stageId')chain.push('Required: phono preamp',dest.model+' (LINE)');
+  else if(key==='destinationId')chain.push('Phono preamp if needed','Required: speaker amplifier','Your passive speakers');
+  else chain.push(...(first.selection.stageId!=='none'?[candidate.stageId&&candidate.stageId!=='none'?catalog.records.find(r=>r.id===candidate.stageId)?.model||'Selected phono preamp':'Phono preamp if needed']:[]),dest.model,'Required: amplifier or powered speakers');
+  if(key==='stageId'&&dest.kind==='amplifier')chain.push('Compatible passive speakers');
+  if(key==='stageId'&&dest.kind==='preamp')chain.push('Amplifier or powered speakers');
+  const message=key==='stageId'?'A separate phono preamp is required to prepare the record player signal for '+dest.model+'. Choose a model below.':key==='destinationId'?'Passive speakers need a speaker amplifier. Choose one below; we will then check whether the record player also needs a separate phono preamp.':'The WiiM Ultra cannot power passive speakers. Choose the downstream amplifier or powered speakers.';
+  return {status:'needs_component',selection,chain,route:{status:'conditional',message,chain,notes:[]},required:{key,role,choices},message,cartridge:t.includedCartridge,assumedCartridge:q.cartridge!=='factory'};
+ }
  return {status:'proposed',...first,route:vinylRoute(catalog,first.selection),cartridge:t.includedCartridge,assumedCartridge:q.cartridge!=='factory'};
 }

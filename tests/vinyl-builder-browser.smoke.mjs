@@ -9,11 +9,15 @@ try{
  await p.goto(base+'/system-builder/vinyl/');await p.waitForFunction(()=>!document.querySelector('#check').disabled);
  await p.selectOption('#deck','research/turntable/rega-planar-1');await p.selectOption('#destination','legacy/amp/yamaha-r-s700');
  assert.equal(await p.locator('#verdict').textContent(),'Your proposed vinyl setup');assert.match(await p.locator('#vinyl-assumptions').textContent(),/Rega Carbon/);assert.match(await p.locator('#vinyl-assumptions').textContent(),/No separate phono preamp required/);assert.match(await p.locator('#vinyl-flow').textContent(),/PHONO MM/);assert.match(await p.locator('#vinyl-flow').textContent(),/Compatible passive speakers/);assert.equal(await p.locator('#vinyl-advanced').evaluate(e=>e.open),false);
+ await p.selectOption('#deck','research/turntable/fluance-rt82');await p.selectOption('#destination','research/speaker/edifier-mr3-studio');
+ assert.equal(await p.locator('#vinyl-required-component').inputValue(),'');assert.equal(await p.locator('#stage').inputValue(),'none');assert.match(await p.locator('#vinyl-flow').textContent(),/Required: phono preamp/);
  await p.locator('#vinyl-advanced summary').click();await p.selectOption('#cartridge','factory');
  await p.selectOption('#deck','research/turntable/fluance-rt82');await p.selectOption('#destination','research/speaker/edifier-mr3-studio');await p.selectOption('#mode','phono');await p.selectOption('#input','line');
- assert.equal(await p.locator('#verdict').textContent(),'This setup needs a change');
- assert.match(await p.locator('#vinyl-next').textContent(),/Add a phono preamp/);
- await p.getByRole('button',{name:'Use this setup'}).first().click();
+ assert.equal(await p.locator('#verdict').textContent(),'Your setup needs one more component');
+ assert.match(await p.locator('#vinyl-flow').textContent(),/Required: phono preamp/);
+ assert.equal(await p.locator('#stage').inputValue(),'none');assert.equal(await p.locator('#vinyl-required-component').inputValue(),'');
+ assert.ok(await p.locator('#vinyl-required-component option').count()>2);
+ await p.selectOption('#vinyl-required-component','research/phono_preamp/fluance-pa10');
  assert.equal(await p.locator('#verdict').textContent(),'These connections can work');
  await p.selectOption('#cartridge','unknown');assert.equal(await p.locator('#verdict').textContent(),'Your proposed vinyl setup');assert.match(await p.locator('#vinyl-assumptions').textContent(),/confirm which one is fitted/);
  assert.equal(await p.getByRole('button',{name:'Use this setup'}).count(),0);
