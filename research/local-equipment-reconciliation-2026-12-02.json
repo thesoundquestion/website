@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 263,
-    "source_review_pending": 17,
+    "admitted_comparison_only": 275,
+    "source_review_pending": 5,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -85,7 +85,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/pioneer-vsx-822-k"
     },
     {
       "model": "Pioneer SP-BS21-LR",
@@ -682,7 +683,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/sony-str-k880"
     },
     {
       "model": "Yamaha RX-A670",
@@ -1127,7 +1129,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/schiit-magni-3-plus"
     },
     {
       "model": "FiiO K5 Pro",
@@ -1384,7 +1387,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/bowers-wilkins-dm602-s1"
     },
     {
       "model": "Bowers & Wilkins Matrix 804",
@@ -1757,7 +1761,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/luxman-r-114"
     },
     {
       "model": "Luxman R-115",
@@ -1766,7 +1771,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/luxman-r-115"
     },
     {
       "model": "Marantz 2230B",
@@ -1805,7 +1811,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/nad-7100"
     },
     {
       "model": "NAD 740",
@@ -1842,7 +1849,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/sansui-210"
     },
     {
       "model": "Sansui 5000X",
@@ -2073,7 +2081,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/turntable/pro-ject-debut-carbon-esprit-sb"
     },
     {
       "model": "Rega Planar 1",
@@ -2418,7 +2427,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/technics-sl-pg470a"
     },
     {
       "model": "Technics SL-PG490",
@@ -2750,7 +2760,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/mixer_recorder/tascam-model-12"
     },
     {
       "model": "Ascend Acoustics CBM-170 SE",
@@ -3155,7 +3166,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/pioneer-sx-1250"
     },
     {
       "model": "Argon Audio Solo",

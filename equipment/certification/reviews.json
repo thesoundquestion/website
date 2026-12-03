@@ -6145,6 +6145,226 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/pioneer-vsx-822-k": {
+      "fingerprint": "7f2639cf1547f976",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/686127/Pioneer-Vsx-822-K.html",
+          "fields": "Manufacturer exact 5.1 VSX-822-K specification sheet: FTC 80 W per channel, 8 Ω, audio band, 0.08% THD; 140 W at 6 Ω, 1 kHz, 1%, one channel. Six HDMI inputs, one output, ARC, MCACC, USB and network. All-channel power unverified."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/sony-str-k880": {
+      "fingerprint": "05a7f5946613442e",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/html/6308854/sony-str-k-880--900-receiver-service-manual",
+          "fields": "Sony 2006 service manual cover separates US/CND STR-K900 from AEP/UK/E/AUS STR-K880. Australian 70 W at 6 Ω, 120 Hz–20 kHz, 0.09%; specified regional 90 W at 6 Ω, 1 kHz, 0.7%; analogue inputs, optical/coaxial and subwoofer pre-out. No simultaneous drive stated."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/luxman-r-114": {
+      "fingerprint": "79e693411469a5ae",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://retronik.silicium.org/DOCUMENTS/Audiovideo/Luxman/Luxman-R-114-Service-Manual.pdf#page=2",
+          "fields": "Factory service manual p2 visually inspected: 50 W/0.05% THD at 8 Ω, CD/AUX 1 kHz; phono 2.5 mV/47 kΩ, line 150 mV/43 kΩ. No full-band power or simultaneous-drive condition."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/luxman-r-115": {
+      "fingerprint": "b34fdd8f769129cd",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://retronik.silicium.org/DOCUMENTS/Audiovideo/Luxman/Luxman-R-115-Owners-Manual.pdf#page=21",
+          "fields": "Manufacturer owner manual printed p20 text: 70 W x2 continuous into 8 Ω, 20 Hz–20 kHz, 0.03% THD; dynamic 150/210/270 W x2 at 8/4/2 Ω, 1 kHz 20 ms. Phono and CD/tape/video. Screenshot unavailable; corroborating service-manual text independently confirms 70 W, bandwidth and THD."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/nad-7100": {
+      "fingerprint": "89f04989bf66d36c",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://synthetic242.se/hifi/nad7100.pdf#page=2",
+          "fields": "Original NAD 7100 brochure: introduction 50 W/ch continuous; p2 table visually confirms 60 W into 8 Ω, rated THD 0.03%; footnote both channels, 20 Hz–20 kHz. Dynamic 200/250/330 W at 8/4/2 Ω; MM/MC, line, preamp and tape outputs. Do not treat peak figures as continuous."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/sansui-210": {
+      "fingerprint": "d1dbd7bbf0fda4ee",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4125034/Sansui-210.html",
+          "fields": "Manufacturer operating/service manual p7 indexed specification: 10 W RMS per channel, both driven, 8 Ω, 40 Hz–20 kHz, less than 1% THD from AUX. 34 W music power into 4 Ω at 1 kHz is distinct."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/pioneer-sx-1250": {
+      "fingerprint": "c33283f5814c90ca",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/html/28753250/pioneer-sx-1250-service-manual",
+          "fields": "Pioneer service manual specification text: 160 W/ch 8 Ω and 200 W/ch 4 Ω, both driven 20 Hz–20 kHz, rated output THD no more than 0.1% from AUX. Phono 1/2, mic, AUX, tape, power amp input, pre out, headphone and speaker A/B/C."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/bowers-wilkins-dm602-s1": {
+      "fingerprint": "022fd04720518d43",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_europe_shared/default/dw7522bf68/archive-manuals/eng_fp10252_dm602_info_sheet.pdf#page=1",
+          "fields": "Original unsuffixed DM602 manufacturer sheet visually checked (not S2): 52 Hz–20 kHz ±3 dB on axis, 90 dB SPL 2.83 V/1 m, 8 Ω nominal/4.3 Ω minimum; 180 mm woofer, 25 mm tweeter, 25–120 W at 8 Ω unclipped programme."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/technics-sl-pg470a": {
+      "fingerprint": "98b0497b539dda56",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://audiocircuit.dk/downloads/technics/Technics-SLPG470A-cd-sm.pdf#page=1",
+          "fields": "1995 exact service manual cover visually reviewed: 2 V at 0 dB, 1 kΩ output, load >10 kΩ, 2–20000 Hz ±0.5 dB, 0.004% THD at 1 kHz 0 dB, European 230–240 V 50/60 Hz variants."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/headphone_amplifier/schiit-magni-3-plus": {
+      "fingerprint": "b8aad3f4ec2104a6",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.schiit.com/past-products",
+          "fields": "Manufacturer past-products list separately identifies Magni 3+ as 2.4 W discrete CFA headphone amplifier, not Heresy or Magni+; load/THD conditions not in listing."
+        },
+        {
+          "url": "https://www.schiit.com/public/upload/PDF/magni%203plus%20heresy%20and%20IEMagni%20manual.pdf#page=2",
+          "fields": "Manufacturer shared manual text specifies 3+ gain 0/+15 dB, RCA input, preamp output muted by headphone insertion, quarter-inch headphone jack, 14–16 VAC adapter. No load-specific power table."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/turntable/pro-ject-debut-carbon-esprit-sb": {
+      "fingerprint": "8fc5bb739aeb5bb7",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manualzilla.com/doc/5671009/pro-ject-debut-carbon-esprit-sb---pro",
+          "fields": "Exact non-DC-name manual revision 2013.11.15: factory 2M Red, 47 kΩ MM phono input required, phono output and earth; 33/45/78 rpm, belt drive, 6 g effective tonearm mass, 15 V/1.6 A DC external supply. Distinct from 2016 DC Esprit SB manual."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/mixer_recorder/tascam-model-12": {
+      "fingerprint": "a7cc2c647814f16d",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.tascam.eu/en/model12",
+          "fields": "Manufacturer product and comparison table: eight XLR microphone inputs, ten mixer input channels, USB 12 in/10 out, SD 12 tracks (10 inputs + stereo mix), 10-track playback, 44.1/48 kHz up to 24-bit WAV, simultaneous USB/SD, switchable phantom."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}

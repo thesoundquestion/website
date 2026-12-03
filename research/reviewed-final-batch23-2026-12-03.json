@@ -1,0 +1,380 @@
+[
+  {
+    "category": "amp",
+    "id": "pioneer-vsx-822-k",
+    "model": "Pioneer VSX-822-K",
+    "intakeCategory": "av_receiver",
+    "amplifierKind": "5.1 channel AV receiver",
+    "amplifierChannels": 5,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 80,
+        "loadOhms": 8,
+        "channelsDriven": null,
+        "testConditions": "FTC, 20 Hz–20 kHz, 0.08% THD"
+      },
+      {
+        "wattsPerChannel": 140,
+        "loadOhms": 6,
+        "channelsDriven": 1,
+        "testConditions": "1 kHz, 1% THD, one channel driven"
+      }
+    ],
+    "physicalInputTypes": [
+      "hdmi",
+      "usb_audio",
+      "network_audio"
+    ],
+    "physicalOutputTypes": [
+      "hdmi",
+      "speaker_terminals"
+    ],
+    "ratingCaveat": "Intake VSX-822 maps to manufacturer VSX-822-K; 140 W single-channel figure is not a five-channel rating. Confirm exact connections and load.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualslib.com/manual/686127/Pioneer-Vsx-822-K.html",
+        "claims": "Manufacturer exact 5.1 VSX-822-K specification sheet: FTC 80 W per channel, 8 Ω, audio band, 0.08% THD; 140 W at 6 Ω, 1 kHz, 1%, one channel. Six HDMI inputs, one output, ARC, MCACC, USB and network. All-channel power unverified."
+      }
+    ],
+    "note": "Intake VSX-822 maps to manufacturer VSX-822-K; 140 W single-channel figure is not a five-channel rating. Confirm exact connections and load. Published ratings do not establish safe pairing or listening-position loudness.",
+    "intakeModel": "Pioneer VSX-822"
+  },
+  {
+    "category": "amp",
+    "id": "sony-str-k880",
+    "model": "Sony STR-K880",
+    "intakeCategory": "av_receiver",
+    "amplifierKind": "multichannel AV receiver",
+    "amplifierChannels": null,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 70,
+        "loadOhms": 6,
+        "channelsDriven": null,
+        "testConditions": "Australian model only; 120 Hz–20 kHz, 0.09% THD; simultaneous drive unspecified"
+      },
+      {
+        "wattsPerChannel": 90,
+        "loadOhms": 6,
+        "channelsDriven": null,
+        "testConditions": "AEP/UK/SP/SP6/E51 model only; 1 kHz, 0.7% THD; simultaneous drive unspecified"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "optical_spdif",
+      "coaxial_spdif"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "subwoofer_out",
+      "rec_out"
+    ],
+    "ratingCaveat": "STR-K880 is the regional HT-DDW880 component; Canadian/US STR-K900 is a different model. Ratings vary with region and bandwidth.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manualzz.com/doc/html/6308854/sony-str-k-880--900-receiver-service-manual",
+        "claims": "Sony 2006 service manual cover separates US/CND STR-K900 from AEP/UK/E/AUS STR-K880. Australian 70 W at 6 Ω, 120 Hz–20 kHz, 0.09%; specified regional 90 W at 6 Ω, 1 kHz, 0.7%; analogue inputs, optical/coaxial and subwoofer pre-out. No simultaneous drive stated."
+      }
+    ],
+    "note": "STR-K880 is the regional HT-DDW880 component; Canadian/US STR-K900 is a different model. Ratings vary with region and bandwidth. Published ratings do not establish safe pairing or listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "id": "luxman-r-114",
+    "model": "Luxman R-114",
+    "intakeCategory": "stereo_receiver",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 50,
+        "loadOhms": 8,
+        "channelsDriven": null,
+        "testConditions": "CD/AUX, 1 kHz, 0.05% THD; simultaneous drive unspecified"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "phono"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals"
+    ],
+    "ratingCaveat": "Service-manual 1 kHz rating only; full-band continuous output and minimum load remain unknown.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://retronik.silicium.org/DOCUMENTS/Audiovideo/Luxman/Luxman-R-114-Service-Manual.pdf#page=2",
+        "claims": "Factory service manual p2 visually inspected: 50 W/0.05% THD at 8 Ω, CD/AUX 1 kHz; phono 2.5 mV/47 kΩ, line 150 mV/43 kΩ. No full-band power or simultaneous-drive condition."
+      }
+    ],
+    "note": "Service-manual 1 kHz rating only; full-band continuous output and minimum load remain unknown. Published ratings do not establish safe pairing or listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "id": "luxman-r-115",
+    "model": "Luxman R-115",
+    "intakeCategory": "stereo_receiver",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 70,
+        "loadOhms": 8,
+        "channelsDriven": null,
+        "testConditions": "Continuous, 20 Hz–20 kHz, 0.03% THD; published 70 W x2, simultaneous drive not explicit"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "phono_mm"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "rec_out"
+    ],
+    "ratingCaveat": "Dynamic 20 ms ratings are not continuous power. Do not transfer R-114 ratings.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://retronik.silicium.org/DOCUMENTS/Audiovideo/Luxman/Luxman-R-115-Owners-Manual.pdf#page=21",
+        "claims": "Manufacturer owner manual printed p20 text: 70 W x2 continuous into 8 Ω, 20 Hz–20 kHz, 0.03% THD; dynamic 150/210/270 W x2 at 8/4/2 Ω, 1 kHz 20 ms. Phono and CD/tape/video. Screenshot unavailable; corroborating service-manual text independently confirms 70 W, bandwidth and THD."
+      }
+    ],
+    "note": "Dynamic 20 ms ratings are not continuous power. Do not transfer R-114 ratings. Published ratings do not establish safe pairing or listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "id": "nad-7100",
+    "model": "NAD 7100",
+    "intakeCategory": "stereo_receiver",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [],
+    "physicalInputTypes": [
+      "rca_line",
+      "phono_mm",
+      "phono_mc"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "rec_out"
+    ],
+    "ratingCaveat": "Manufacturer brochure introduction says 50 W/ch continuous, but its technical table specifies 60 W/ch into 8 Ω, 20 Hz–20 kHz, both channels, 0.03% THD. Conflict retained; numerical structured power withheld.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://synthetic242.se/hifi/nad7100.pdf#page=2",
+        "claims": "Original NAD 7100 brochure: introduction 50 W/ch continuous; p2 table visually confirms 60 W into 8 Ω, rated THD 0.03%; footnote both channels, 20 Hz–20 kHz. Dynamic 200/250/330 W at 8/4/2 Ω; MM/MC, line, preamp and tape outputs. Do not treat peak figures as continuous."
+      }
+    ],
+    "note": "Manufacturer brochure introduction says 50 W/ch continuous, but its technical table specifies 60 W/ch into 8 Ω, 20 Hz–20 kHz, both channels, 0.03% THD. Conflict retained; numerical structured power withheld. Published ratings do not establish safe pairing or listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "id": "sansui-210",
+    "model": "Sansui 210",
+    "intakeCategory": "stereo_receiver",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 10,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "Continuous RMS, 40 Hz–20 kHz, THD below 1% from AUX"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals"
+    ],
+    "ratingCaveat": "Historical rating begins at 40 Hz, not 20 Hz. Separate 1 kHz music power is excluded.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualslib.com/manual/4125034/Sansui-210.html",
+        "claims": "Manufacturer operating/service manual p7 indexed specification: 10 W RMS per channel, both driven, 8 Ω, 40 Hz–20 kHz, less than 1% THD from AUX. 34 W music power into 4 Ω at 1 kHz is distinct."
+      }
+    ],
+    "note": "Historical rating begins at 40 Hz, not 20 Hz. Separate 1 kHz music power is excluded. Published ratings do not establish safe pairing or listening-position loudness."
+  },
+  {
+    "category": "amp",
+    "id": "pioneer-sx-1250",
+    "model": "Pioneer SX-1250",
+    "intakeCategory": "stereo_receiver",
+    "amplifierKind": "stereo receiver",
+    "amplifierChannels": 2,
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 160,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "Continuous, 20 Hz–20 kHz, no more than 0.1% THD from AUX"
+      },
+      {
+        "wattsPerChannel": 200,
+        "loadOhms": 4,
+        "channelsDriven": 2,
+        "testConditions": "Continuous, 20 Hz–20 kHz, no more than 0.1% THD from AUX"
+      }
+    ],
+    "physicalInputTypes": [
+      "rca_line",
+      "phono",
+      "microphone"
+    ],
+    "physicalOutputTypes": [
+      "speaker_terminals",
+      "headphone_out",
+      "rec_out"
+    ],
+    "ratingCaveat": "Full-band both-driven ratings; multiple speaker selectors do not establish a safe combined load.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manualzz.com/doc/html/28753250/pioneer-sx-1250-service-manual",
+        "claims": "Pioneer service manual specification text: 160 W/ch 8 Ω and 200 W/ch 4 Ω, both driven 20 Hz–20 kHz, rated output THD no more than 0.1% from AUX. Phono 1/2, mic, AUX, tape, power amp input, pre out, headphone and speaker A/B/C."
+      }
+    ],
+    "note": "Full-band both-driven ratings; multiple speaker selectors do not establish a safe combined load. Published ratings do not establish safe pairing or listening-position loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "bowers-wilkins-dm602-s1",
+    "model": "Bowers & Wilkins DM602 S1",
+    "powered": false,
+    "speakerKind": "passive_bookshelf",
+    "speakerMinimumImpedanceOhms": 4.3,
+    "speakerSensitivityDb": 90,
+    "speakerSensitivityBasis": "2_83_V_at_1_m",
+    "responseMinus3DbHz": [
+      52,
+      20000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "manufacturerNominalLoadDescription": "8 Ω nominal, minimum 4.3 Ω.",
+    "powerHandlingStatement": "25–120 W into 8 Ω on unclipped programme.",
+    "wooferInches": 7,
+    "tweeterInches": 1,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_europe_shared/default/dw7522bf68/archive-manuals/eng_fp10252_dm602_info_sheet.pdf#page=1",
+        "claims": "Original unsuffixed DM602 manufacturer sheet visually checked (not S2): 52 Hz–20 kHz ±3 dB on axis, 90 dB SPL 2.83 V/1 m, 8 Ω nominal/4.3 Ω minimum; 180 mm woofer, 25 mm tweeter, 25–120 W at 8 Ω unclipped programme."
+      }
+    ],
+    "note": "Original DM602 (S1 shorthand), not S2/S3. Minimum impedance is not a pairing approval."
+  },
+  {
+    "category": "source",
+    "intakeCategory": "cd_player",
+    "id": "technics-sl-pg470a",
+    "model": "Technics SL-PG470A",
+    "sourceKind": "CD player",
+    "hasBuiltInDac": true,
+    "physicalOutputTypes": [
+      "rca_line"
+    ],
+    "lineOutputVoltageStatement": "2 V at 0 dB; RMS convention not explicitly stated.",
+    "lineOutputImpedanceOhms": 1000,
+    "frequencyResponseHz": [
+      2,
+      20000
+    ],
+    "frequencyResponseToleranceDb": 0.5,
+    "distortionStatement": "0.004% total harmonic distortion, 1 kHz, 0 dB.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://audiocircuit.dk/downloads/technics/Technics-SLPG470A-cd-sm.pdf#page=1",
+        "claims": "1995 exact service manual cover visually reviewed: 2 V at 0 dB, 1 kΩ output, load >10 kΩ, 2–20000 Hz ±0.5 dB, 0.004% THD at 1 kHz 0 dB, European 230–240 V 50/60 Hz variants."
+      }
+    ],
+    "note": "European manual; verify mains label before connection. Not SL-P470 or SL-PG470D. Output RMS convention not assumed."
+  },
+  {
+    "category": "headphone_amplifier",
+    "intakeCategory": "headphone_amplifier",
+    "id": "schiit-magni-3-plus",
+    "model": "Schiit Magni 3+",
+    "amplifierKind": "analog_headphone_amp",
+    "headphoneOutputTypes": [
+      "6.35mm_single_ended"
+    ],
+    "sourceInputTypes": [
+      "rca_stereo_analog"
+    ],
+    "hasBuiltInDac": false,
+    "ratedOutputMilliwatts": [],
+    "gainSettingsDb": [
+      0,
+      15
+    ],
+    "headphoneOutputCount": 1,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.schiit.com/past-products",
+        "claims": "Manufacturer past-products list separately identifies Magni 3+ as 2.4 W discrete CFA headphone amplifier, not Heresy or Magni+; load/THD conditions not in listing."
+      },
+      {
+        "type": "manufacturer",
+        "url": "https://www.schiit.com/public/upload/PDF/magni%203plus%20heresy%20and%20IEMagni%20manual.pdf#page=2",
+        "claims": "Manufacturer shared manual text specifies 3+ gain 0/+15 dB, RCA input, preamp output muted by headphone insertion, quarter-inch headphone jack, 14–16 VAC adapter. No load-specific power table."
+      }
+    ],
+    "note": "Original 3+, not Magni 3, Magni+ or Heresy. Use specified AC adapter, not DC; headline power is not a verified load-specific rating."
+  },
+  {
+    "category": "turntable",
+    "intakeCategory": "turntable",
+    "id": "pro-ject-debut-carbon-esprit-sb",
+    "model": "Pro-Ject Debut Carbon Esprit SB",
+    "includedCartridge": "Ortofon 2M Red (2013 manual factory configuration)",
+    "builtInPhonoStage": false,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manualzilla.com/doc/5671009/pro-ject-debut-carbon-esprit-sb---pro",
+        "claims": "Exact non-DC-name manual revision 2013.11.15: factory 2M Red, 47 kΩ MM phono input required, phono output and earth; 33/45/78 rpm, belt drive, 6 g effective tonearm mass, 15 V/1.6 A DC external supply. Distinct from 2016 DC Esprit SB manual."
+      }
+    ],
+    "note": "Original 2013 named version only; confirm installed cartridge and exact motor/supply revision. No automatic vinyl-route or load approval."
+  },
+  {
+    "category": "mixer_recorder",
+    "intakeCategory": "mixer_recorder",
+    "id": "tascam-model-12",
+    "model": "TASCAM Model 12",
+    "micPreampCount": 8,
+    "advertisedMixerChannels": 10,
+    "computerRecordingInputs": 12,
+    "computerPlaybackOutputs": 10,
+    "hasPhantom48v": true,
+    "standaloneRecording": true,
+    "standaloneRecordTracks": 12,
+    "standaloneRecorderMaxTracks44And48Khz": 12,
+    "usbRecordingRateLimitKhz": 48,
+    "inputRoutingConstraints": [
+      "12 recorded tracks include 10 input channels plus stereo mix; not 12 independent mic inputs.",
+      "Eight microphone preamps; 48 V switching requires checking connected devices.",
+      "USB and SD can run simultaneously; confirm actual channel routing."
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.tascam.eu/en/model12",
+        "claims": "Manufacturer product and comparison table: eight XLR microphone inputs, ten mixer input channels, USB 12 in/10 out, SD 12 tracks (10 inputs + stereo mix), 10-track playback, 44.1/48 kHz up to 24-bit WAV, simultaneous USB/SD, switchable phantom."
+      }
+    ],
+    "note": "Comparison only. Twelve recording tracks do not establish twelve independent microphones. No automatic recording capacity or phantom safety qualification."
+  }
+]

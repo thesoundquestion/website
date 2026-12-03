@@ -150,3 +150,8 @@ Four comparison-only speaker records: 509 canonical, 273/302 admitted, 29 pendin
 ## Consolidated mixed intake 22, December 3
 
 Twelve comparison-only records: 521 canonical, 285/302 admitted, 17 pending, four matches and 33 separate holds. Exact manufacturer manuals reused and targeted gaps checked. Unspecified power, headphone sensitivity and speaker load conditions remain unknown. No automatic pairing, wiring, output, purchasing or price approval. Manual and functional review open.
+
+
+## Final consolidated intake 23, December 3
+
+Twelve comparison-only records: 533 canonical, 297/302 admitted, five individually documented exceptions, four matches and 33 separate holds. TASCAM is comparison-only; count assertion updated from 8 to 9 mixers, actual routing and capacity qualification withheld. No pairing, wiring, purchasing or price approval. Manual and functional reviews open.

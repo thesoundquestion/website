@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 521,
-    "datedEvidence": 483,
+    "records": 533,
+    "datedEvidence": 495,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 513,
+    "withPriorReviewNotes": 525,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 692
+    "sourceReferences": 705
   },
   "records": [
     {
@@ -17205,6 +17205,374 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Original 5000X operating manual p21: continuous/music power sections include 85/85 W at 4 Ω and 60/60 W at 8 Ω, separate 200/160 W music figures; OCR alignment incomplete for THD and bandwidth. Phono, AUX, microphone, tape recording and speaker selectors documented."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/pioneer-vsx-822-k",
+      "model": "Pioneer VSX-822-K",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/686127/Pioneer-Vsx-822-K.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer exact 5.1 VSX-822-K specification sheet: FTC 80 W per channel, 8 Ω, audio band, 0.08% THD; 140 W at 6 Ω, 1 kHz, 1%, one channel. Six HDMI inputs, one output, ARC, MCACC, USB and network. All-channel power unverified."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/sony-str-k880",
+      "model": "Sony STR-K880",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/html/6308854/sony-str-k-880--900-receiver-service-manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Sony 2006 service manual cover separates US/CND STR-K900 from AEP/UK/E/AUS STR-K880. Australian 70 W at 6 Ω, 120 Hz–20 kHz, 0.09%; specified regional 90 W at 6 Ω, 1 kHz, 0.7%; analogue inputs, optical/coaxial and subwoofer pre-out. No simultaneous drive stated."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/luxman-r-114",
+      "model": "Luxman R-114",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://retronik.silicium.org/DOCUMENTS/Audiovideo/Luxman/Luxman-R-114-Service-Manual.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Factory service manual p2 visually inspected: 50 W/0.05% THD at 8 Ω, CD/AUX 1 kHz; phono 2.5 mV/47 kΩ, line 150 mV/43 kΩ. No full-band power or simultaneous-drive condition."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/luxman-r-115",
+      "model": "Luxman R-115",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://retronik.silicium.org/DOCUMENTS/Audiovideo/Luxman/Luxman-R-115-Owners-Manual.pdf#page=21",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer owner manual printed p20 text: 70 W x2 continuous into 8 Ω, 20 Hz–20 kHz, 0.03% THD; dynamic 150/210/270 W x2 at 8/4/2 Ω, 1 kHz 20 ms. Phono and CD/tape/video. Screenshot unavailable; corroborating service-manual text independently confirms 70 W, bandwidth and THD."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/nad-7100",
+      "model": "NAD 7100",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://synthetic242.se/hifi/nad7100.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original NAD 7100 brochure: introduction 50 W/ch continuous; p2 table visually confirms 60 W into 8 Ω, rated THD 0.03%; footnote both channels, 20 Hz–20 kHz. Dynamic 200/250/330 W at 8/4/2 Ω; MM/MC, line, preamp and tape outputs. Do not treat peak figures as continuous."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/sansui-210",
+      "model": "Sansui 210",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4125034/Sansui-210.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer operating/service manual p7 indexed specification: 10 W RMS per channel, both driven, 8 Ω, 40 Hz–20 kHz, less than 1% THD from AUX. 34 W music power into 4 Ω at 1 kHz is distinct."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/pioneer-sx-1250",
+      "model": "Pioneer SX-1250",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzz.com/doc/html/28753250/pioneer-sx-1250-service-manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Pioneer service manual specification text: 160 W/ch 8 Ω and 200 W/ch 4 Ω, both driven 20 Hz–20 kHz, rated output THD no more than 0.1% from AUX. Phono 1/2, mic, AUX, tape, power amp input, pre out, headphone and speaker A/B/C."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/bowers-wilkins-dm602-s1",
+      "model": "Bowers & Wilkins DM602 S1",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_europe_shared/default/dw7522bf68/archive-manuals/eng_fp10252_dm602_info_sheet.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original unsuffixed DM602 manufacturer sheet visually checked (not S2): 52 Hz–20 kHz ±3 dB on axis, 90 dB SPL 2.83 V/1 m, 8 Ω nominal/4.3 Ω minimum; 180 mm woofer, 25 mm tweeter, 25–120 W at 8 Ω unclipped programme."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/technics-sl-pg470a",
+      "model": "Technics SL-PG470A",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://audiocircuit.dk/downloads/technics/Technics-SLPG470A-cd-sm.pdf#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "1995 exact service manual cover visually reviewed: 2 V at 0 dB, 1 kΩ output, load >10 kΩ, 2–20000 Hz ±0.5 dB, 0.004% THD at 1 kHz 0 dB, European 230–240 V 50/60 Hz variants."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/schiit-magni-3-plus",
+      "model": "Schiit Magni 3+",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.schiit.com/past-products",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer past-products list separately identifies Magni 3+ as 2.4 W discrete CFA headphone amplifier, not Heresy or Magni+; load/THD conditions not in listing."
+            ]
+          },
+          {
+            "url": "https://www.schiit.com/public/upload/PDF/magni%203plus%20heresy%20and%20IEMagni%20manual.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer shared manual text specifies 3+ gain 0/+15 dB, RCA input, preamp output muted by headphone insertion, quarter-inch headphone jack, 14–16 VAC adapter. No load-specific power table."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/turntable/pro-ject-debut-carbon-esprit-sb",
+      "model": "Pro-Ject Debut Carbon Esprit SB",
+      "categories": [
+        "turntable"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manualzilla.com/doc/5671009/pro-ject-debut-carbon-esprit-sb---pro",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Exact non-DC-name manual revision 2013.11.15: factory 2M Red, 47 kΩ MM phono input required, phono output and earth; 33/45/78 rpm, belt drive, 6 g effective tonearm mass, 15 V/1.6 A DC external supply. Distinct from 2016 DC Esprit SB manual."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/mixer_recorder/tascam-model-12",
+      "model": "TASCAM Model 12",
+      "categories": [
+        "mixer_recorder"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.tascam.eu/en/model12",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer product and comparison table: eight XLR microphone inputs, ten mixer input channels, USB 12 in/10 out, SD 12 tracks (10 inputs + stereo mix), 10-track playback, 44.1/48 kHz up to 24-bit WAV, simultaneous USB/SD, switchable phantom."
             ]
           }
         ],

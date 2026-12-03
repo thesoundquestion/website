@@ -43,7 +43,7 @@ test('Budget and creator expansion includes XLR dynamics, condensers, hybrid USB
  assert.equal(catalog.records.length,catalog.summary.totalModels);
  assert.equal(catalog.records.filter(r=>r.categories.includes('microphone')).length,25);
  assert.equal(catalog.records.filter(r=>r.categories.includes('audio_interface')).length,21);
- assert.equal(catalog.records.filter(r=>r.categories.includes('mixer_recorder')).length,8);
+ assert.equal(catalog.records.filter(r=>r.categories.includes('mixer_recorder')).length,9);
  for(const name of ['Behringer XM8500','Behringer C-1','AKG P120',
    'FIFINE AmpliGame AM8 (USB/XLR)','MAONO PD200X (USB/XLR)',
    'RØDE smartLav+','RØDE VideoMicro II','Elgato Wave:3 MK.2']){

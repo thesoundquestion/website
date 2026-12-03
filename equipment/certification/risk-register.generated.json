@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 521,
+    "total": 533,
     "baseline": 197,
-    "high": 286,
-    "medium": 102,
-    "lower": 133,
+    "high": 295,
+    "medium": 103,
+    "lower": 135,
     "grandfathered": 195,
-    "certified": 326,
+    "certified": 338,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2048,6 +2048,34 @@
       "fingerprint": "a18001a48cc96492"
     },
     {
+      "id": "research/amp/luxman-r-114",
+      "model": "Luxman R-114",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "79e693411469a5ae"
+    },
+    {
+      "id": "research/amp/luxman-r-115",
+      "model": "Luxman R-115",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b34fdd8f769129cd"
+    },
+    {
       "id": "research/amp/marantz-2230b",
       "model": "Marantz 2230B",
       "categories": [
@@ -2146,6 +2174,20 @@
       "fingerprint": "b81c7667385e43c4"
     },
     {
+      "id": "research/amp/nad-7100",
+      "model": "NAD 7100",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "89f04989bf66d36c"
+    },
+    {
       "id": "research/amp/nad-c-326bee",
       "model": "NAD C 326BEE",
       "categories": [
@@ -2216,6 +2258,20 @@
       "fingerprint": "fb6edc8e990df122"
     },
     {
+      "id": "research/amp/pioneer-sx-1250",
+      "model": "Pioneer SX-1250",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "c33283f5814c90ca"
+    },
+    {
       "id": "research/amp/pioneer-sx-636",
       "model": "Pioneer SX-636",
       "categories": [
@@ -2230,6 +2286,20 @@
       "fingerprint": "886b6e5099249b13"
     },
     {
+      "id": "research/amp/pioneer-vsx-822-k",
+      "model": "Pioneer VSX-822-K",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "7f2639cf1547f976"
+    },
+    {
       "id": "research/amp/sabaj-a4",
       "model": "Sabaj A4",
       "categories": [
@@ -2242,6 +2312,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "6a14eaa3a0f9ba8c"
+    },
+    {
+      "id": "research/amp/sansui-210",
+      "model": "Sansui 210",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d1dbd7bbf0fda4ee"
     },
     {
       "id": "research/amp/sansui-5000x",
@@ -2326,6 +2410,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "87424f69c54631eb"
+    },
+    {
+      "id": "research/amp/sony-str-k880",
+      "model": "Sony STR-K880",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "05a7f5946613442e"
     },
     {
       "id": "research/amp/wiim-amp-pro",
@@ -2536,6 +2634,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 4,
       "fingerprint": "19189872e47de66e"
+    },
+    {
+      "id": "research/headphone_amplifier/schiit-magni-3-plus",
+      "model": "Schiit Magni 3+",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 0,
+      "fingerprint": "b8aad3f4ec2104a6"
     },
     {
       "id": "research/headphone_amplifier/schiit-magni-6",
@@ -2774,6 +2886,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "c55cd14f7d5566e0"
+    },
+    {
+      "id": "research/speaker/bowers-wilkins-dm602-s1",
+      "model": "Bowers & Wilkins DM602 S1",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "022fd04720518d43"
     },
     {
       "id": "research/speaker/bowers-wilkins-matrix-804",
@@ -5381,6 +5507,20 @@
       "fingerprint": "40090d9d03294f99"
     },
     {
+      "id": "research/mixer_recorder/tascam-model-12",
+      "model": "TASCAM Model 12",
+      "categories": [
+        "mixer_recorder"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a7cc2c647814f16d"
+    },
+    {
       "id": "research/mixer_recorder/yamaha-ag03mk2",
       "model": "Yamaha AG03MK2",
       "categories": [
@@ -6529,6 +6669,20 @@
       "fingerprint": "ba4caf53a1953769"
     },
     {
+      "id": "research/source/technics-sl-pg470a",
+      "model": "Technics SL-PG470A",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "98b0497b539dda56"
+    },
+    {
       "id": "research/source/technics-sl-pg490",
       "model": "Technics SL-PG490",
       "categories": [
@@ -7143,6 +7297,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "660902ff03695615"
+    },
+    {
+      "id": "research/turntable/pro-ject-debut-carbon-esprit-sb",
+      "model": "Pro-Ject Debut Carbon Esprit SB",
+      "categories": [
+        "turntable"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "8fc5bb739aeb5bb7"
     },
     {
       "id": "research/turntable/pro-ject-debut-carbon-evo",
