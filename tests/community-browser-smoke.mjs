@@ -63,6 +63,11 @@ try{
   await page.locator('#sb-build-intent').selectOption('subwoofer');
   await page.locator('[name="amp"]').selectOption('WiiM Vibelink Amp');
   await page.locator('[name="source"]').selectOption('WiiM Ultra');
+  await page.locator('#sb-form button[type="submit"]').click();
+  await visible('.sb-sub-intent-report');
+  assert.match(await page.locator('.sb-sub-intent-report').innerText(),/Your proposed subwoofer setup/);
+  await page.getByRole('button',{name:'Plan with Polk PSW10'}).click();
+  await page.waitForFunction(()=>document.querySelector('[name="subName"]')?.value==='Polk PSW10');
   await page.locator('[name="subName"]').fill('RSL Speedwoofer 10S MKII');
   await page.locator('[name="subHighPass"]').selectOption('none');
   await page.locator('#sb-form button[type="submit"]').click();

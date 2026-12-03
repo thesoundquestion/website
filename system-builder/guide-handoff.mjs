@@ -96,6 +96,8 @@ export function guideBuilderContext(query){
     title='Find a headphone setup for your listening needs';
     prefill.architecture='headphone_first';
     prefill.headphoneUse=answers.use==='noisy'?'portable':answers.use==='gaming'?'shared':answers.use==='create'?'tracking':'quiet';
+    if(answers.source==='receiver')prefill.headphoneSource='receiver_headphones';
+    prefill.headphoneAmpChoice='unsure';prefill.headphoneDacChoice='unsure';
     summary='Explore a headphone listening route without assuming you need to purchase a separate DAC or amplifier.';
     checks=['Verify the headphone output, plug, available output level and comfort/fit on your actual source.'];
   }else if(intent==='tv'){

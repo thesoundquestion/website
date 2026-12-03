@@ -41,7 +41,7 @@ export const BUILDER_INTENTS=Object.freeze({
   },
   subwoofer:{
     label:'Add a subwoofer to my system',
-    description:'Start with the amplifier or speakers you have, then tell us what connections are available. We will show the wiring, any extra hardware and whether the main speakers lose bass.',
+    description:'Start with the amplifier or speakers you have. Leave connection details unknown if you are not sure. We will propose documented subwoofer options and show how to connect them.',
     fields:['amp','ampOther','speaker','speakerOther','source','sourceOther','subOwned','subName','subOutputDevice','subAmpOutput','subInput','subHighPass','region','budget'],
     architecture:null,
     requiredOwn:null,

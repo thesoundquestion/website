@@ -71,5 +71,7 @@ export function exactOwnedPath({source,amp,speaker,connection='undecided'}={}){
    if(!ratings.length&&speaker)limits.push('We do not have a published power rating for this speaker impedance and the input you selected.');
    if(ratings.length)limits.push('These ratings describe particular tests or advertised maximums. We cannot use them to promise sustained clean volume or treat them as continuous power.');
  }
- return {messages,limits,routes,ratings,headroomStatus:'not_certified',references:[source,amp,speaker].filter(Boolean).map(r=>({model:r.model,url:r.evidence?.find(e=>/^https:\/\//.test(e.url))?.url||null})).filter(r=>r.url)};
+ const suggested=routes.find(x=>x.kind===connection)||routes[0];
+ const proposedRoute=suggested&&source&&sink?{...suggested,source:source.model,sink:sink.model,passive:!powered}:null;
+ return {messages,limits,routes,ratings,proposedRoute,headroomStatus:'not_certified',references:[source,amp,speaker].filter(Boolean).map(r=>({model:r.model,url:r.evidence?.find(e=>/^https:\/\//.test(e.url))?.url||null})).filter(r=>r.url)};
 }

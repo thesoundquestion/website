@@ -60,7 +60,7 @@ function detail(parent,header,items,cls){
  const box=add(parent,'section',cls||'goal-detail');add(box,'h3','',header);const ul=add(box,'ul','');
  for(const item of items)add(ul,'li','',item);
 }
-function render(plan,answers={}){
+function render(plan,answers={},manual=true){
  result.replaceChildren();
  const intro=add(result,'div','goal-result-intro');
  add(intro,'p','section-kicker','YOUR PATH / EQUIPMENT FIRST');
@@ -70,7 +70,7 @@ function render(plan,answers={}){
    const action=add(intro,'section','goal-builder-handoff');
    add(action,'h3','','Put these choices to work');
    add(action,'p','','Continue with the options you selected. The Listening Builder will use the system type or listening priority where appropriate, then ask for exact equipment models and missing details. Your model names and other personal details are not included in this link.');
-   action.append(makeLink(plan.goalId==='vinyl'?vinylGuideHref(answers):guideBuilderHref(plan.goalId,answers),plan.goalId==='vinyl'?'Check my turntable and phono connections →':'Continue in Listening Builder with my choices →','button button-primary'));
+   action.append(makeLink(plan.goalId==='vinyl'?vinylGuideHref(answers):guideBuilderHref(plan.goalId,answers),plan.goalId==='vinyl'?'Build my vinyl setup →':'Continue in Listening Builder with my choices →','button button-primary'));
    if(plan.goalId==='vinyl')action.append(makeLink(guideBuilderHref(plan.goalId,answers),'Explore amplifier and speaker options →','goal-secondary-link'));
    if(plan.goalId==='match')action.append(makeLink('/system-check/','Already have exact models? Open System Check →','goal-secondary-link'));
    else if(plan.goalId==='vinyl'||plan.goalId==='digital')action.append(makeLink('/decoder/playback-sources/','Review connection details →','goal-secondary-link'));
@@ -127,31 +127,37 @@ function render(plan,answers={}){
   const row=add(result,'section','goal-builder-handoff');
   add(row,'h3','','Explore a listening system');
   add(row,'p','','The Listening Builder covers speakers, amplifiers, room choices and headphones. Your guide answers are not silently applied; choose the actual equipment and requirements there.');
-  row.append(makeLink('/system-builder/','Continue to Listening Builder →','button button-primary'));
+  row.append(makeLink(guideBuilderHref(plan.goalId,answers),'Continue to Listening Builder →','button button-primary'));
   if(plan.goalId==='headphones')row.append(makeLink('/system-check/compare/?type=headphone_amplifier','Compare headphone amplifier output ratings →','goal-secondary-link'));
  } else if(['vocal','songwriter','drums','band','stream','podcast','live'].includes(plan.goalId)){
   const row=add(result,'section','goal-builder-handoff');
   add(row,'h3','','Build a system for this project');
   add(row,'p','','The Creating Builder covers recording, podcasting, streaming and live-sound signal chains using documented equipment facts. This guide does not silently assume device compatibility.');
-  row.append(makeLink('/system-builder/creating/?goal='+encodeURIComponent(plan.goalId),'Continue to Creating Builder →','button button-primary'));
+  const setup=new URLSearchParams();
+  if(plan.goalId==='vocal'&&['usb','xlr'].includes(answers.mic))setup.set('route',answers.mic);
+  if(plan.goalId==='podcast'){if(['solo','two'].includes(answers.guests))setup.set('count',answers.guests==='solo'?'1':'2');if(['separate','combined'].includes(answers.edit))setup.set('tracks',answers.edit==='separate'?'1':'0');}
+  if(plan.goalId==='stream'&&['one','two'].includes(answers.people))setup.set('count',answers.people==='one'?'1':'2');
+  if(plan.goalId==='drums'&&answers.kit==='acoustic'&&answers.control==='stereo')setup.set('count','2');
+  if(plan.goalId==='live'&&answers.show==='speech')setup.set('count','1');
+  row.append(makeLink('/system-builder/creating/?goal='+encodeURIComponent(plan.goalId)+(setup.size?'&'+setup.toString():''),'Continue to Creating Builder →','button button-primary'));
  }
  const end=add(result,'p','goal-result-foot','Equipment types are educational starting points, not verified compatibility or product recommendations. We do not calculate prices or send your choices to a server.');
  result.hidden=false;
  $('goal-after').hidden=false;
- result.scrollIntoView({block:'start',behavior:'auto'});
- const title=result.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});
+ if(manual){result.scrollIntoView({block:'start',behavior:'auto'});const title=result.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});}
 }
-form.addEventListener('submit',event=>{
- event.preventDefault();
+function updatePath(manual){
  const answers={};
  const g=byId.get(selected);if(!g)return;
  for(const q of g.questions){
   const answer=form.querySelector('input[name="'+q.id+'"]:checked');
-  if(!answer){notice.textContent='Please choose an answer for: '+q.prompt;form.querySelector('input[name="'+q.id+'"]')?.focus();return;}
+  if(!answer){notice.textContent='Please choose an answer for: '+q.prompt;if(manual)form.querySelector('input[name="'+q.id+'"]')?.focus();return;}
   answers[q.id]=answer.value;
  }
- try{render(buildPath(selected,answers),answers);notice.textContent='Your suggested path is below.';}catch(e){notice.textContent='Could not build that path. Please review your choices.';}
-});
+ try{render(buildPath(selected,answers),answers,manual);notice.textContent='Your suggested path is below.';}catch(e){notice.textContent='Could not build that path. Please review your choices.';}
+}
+form.addEventListener('submit',event=>{event.preventDefault();updatePath(true)});
+form.addEventListener('change',()=>{if(!result.hidden)updatePath(false);});
 $('goal-edit').addEventListener('click',()=>{form.hidden=false;result.hidden=true;$('goal-after').hidden=true;form.scrollIntoView({block:'start',behavior:'auto'});form.querySelector('input')?.focus({preventScroll:true})});
 $('goal-reset').addEventListener('click',()=>{form.hidden=true;result.hidden=true;result.replaceChildren();$('goal-after').hidden=true;selected='';current.textContent='';notice.textContent='';for(const b of picker.querySelectorAll('button[data-goal]'))b.setAttribute('aria-pressed','false');picker.scrollIntoView({block:'start',behavior:'auto'});picker.querySelector('button')?.focus({preventScroll:true})});
 const initial=params.get('goal');if(initial && byId.has(initial))showGoal(initial,{scroll:false,focus:false});

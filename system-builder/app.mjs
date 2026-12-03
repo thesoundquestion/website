@@ -849,6 +849,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if(owned[0])addText(box,'p','Building around: '+owned[0]+(model?' · Subwoofer: '+model:''));
     if(!amp.name&&!speakers.name)
       addText(box,'p','You can explore the wiring without entering a model. We will need your equipment’s exact connections before calling a particular hookup ready.');
+    // A shopper need not know the subwoofer's input before choosing a model.
+    // Only propose exact, documented line-level paths; never assume safe
+    // speaker-level wiring, acoustic performance, or a verified total price.
+    if(!model&&subOwned==='no'&&!outputChoice.ambiguous&&outputDevice&&String(data.get('subAmpOutput')||'unknown')==='unknown'&&String(data.get('subInput')||'unknown')==='unknown'){
+      const mode=String(data.get('subHighPass'))==='none'?'full':'default';
+      const proposals=Object.values(SUB_INPUT_MODELS).map(s=>({s,route:evaluateSubwooferConnection({sourceModel:outputDevice,subModel:s.name,mainBassMode:mode})})).filter(x=>x.route.compatible).slice(0,3);
+      if(proposals.length){
+        const primary=proposals[0];
+        addText(box,'h4','Your proposed subwoofer setup');
+        addText(box,'p','Keep '+outputDevice+' and your main speakers. '+primary.s.name+' is one documented connection option, not a sound-quality or price ranking.');
+        addText(box,'p',primary.route.wiring);addText(box,'p',primary.route.mains);
+        addText(box,'p','You need the powered subwoofer, '+primary.route.cable+', and a power outlet. Local price and room coverage still need checking.');
+        for(const {s,route} of proposals){
+          const button=el('button','button button-secondary','Plan with '+s.name);button.type='button';
+          button.addEventListener('click',()=>{form.elements.namedItem('subName').value=s.name;refreshRecommendations(false);});box.append(button);
+          link(box,subwooferCheckerLink({sourceModel:outputDevice,subModel:s.name,mainBassMode:mode}),'Connection instructions for '+s.name);
+        }
+        addText(box,'p','Use the controls above only if you want to check another subwoofer or a different connection.');
+        body.append(box);return;
+      }
+    }
     const kind=plan.direct?'A connection route to check':'Further information or hardware needed';
     addText(box,'p',kind,'sb-sub-connection-kind');
     renderSetupWorkflow(box,{
@@ -992,6 +1013,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if(exactPath&&(exactPath.messages.length||exactPath.limits.length)){
       const block=el('section','sb-exact-owned-path');
       addText(block,'h3','Your exact equipment connections');
+      if(exactPath.proposedRoute){
+        const chosen=exactPath.proposedRoute;
+        addText(block,'p','Proposed connection: '+chosen.source+' → '+chosen.sink+' using '+chosen.label+'. No separate converter is needed for this documented signal path. '+(chosen.passive?'Check the speaker load and amplifier before connecting the speakers.':'Check the actual sockets and volume control.'),'sb-help');
+        const f=form.elements.namedItem('connection');
+        if([...f.options].some(o=>o.value===chosen.kind)){const button=el('button','button button-secondary','Use '+chosen.label+' connection');button.type='button';button.addEventListener('click',()=>{advanced.open=true;f.value=chosen.kind;refreshRecommendations(false);});block.append(button);}
+      }
       for(const line of exactPath.messages)addText(block,'p',line);
       for(const line of exactPath.limits)addText(block,'p',line,'sb-help');
       for(const rating of exactPath.ratings)addText(block,'p',rating.wattsPerChannel+' W/channel at '+rating.loadOhms+' Ω · '+(rating.channelsDriven?rating.channelsDriven+' channel(s) driven · ':'')+rating.testConditions,'sb-facts');

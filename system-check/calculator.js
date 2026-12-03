@@ -719,6 +719,8 @@ function calculate() {
   status.textContent = mode === 'upgrade' ? 'Here’s the output to look for at your seat.' : 'Here’s what your speakers ask for at your seat.';
   const overall = summarizePower({ mode, entries, load, minimum, distance, peakV, averageV, peakW, averageW, average, peak });
   if (overall) status.textContent = overall.label + '. ' + overall.detail;
+  addText('h3','What should I do next?');
+  addText('p',mode==='upgrade'?'Look for an amplifier with documented output at your speakers’ load. These estimated requirements are a starting point, not a safety guarantee.':!overall?'Find the published amplifier power rating for your speakers’ impedance and enter its test conditions.':overall.code==='fail'||overall.code==='estimate'?'Try a lower listening level or a shorter distance and calculate again. If you cannot change either, compare an amplifier with more documented output at the supported speaker load, or speakers that need less power.':overall.code==='unverified'||overall.code==='not_assessed'?'Keep your equipment for now. Find a published rating at the missing load or duration before deciding you need another amplifier.':overall.code==='caution'?'The amplifier meets the entered targets, but the speakers have a separate power-handling concern. Review that warning before raising the volume.':'The entered ratings cover the estimated listening target. No power-related reason to replace the amplifier has been established; the actual speaker load and connections must still be suitable.');
   if (minimum > 0) {
     const hz = num('minimumHz');
     const phase = num('phase');
@@ -1108,9 +1110,11 @@ document.querySelector('#example').addEventListener('click', () => {
   sync();
   form.requestSubmit();
 });
-form.addEventListener('submit', event => {
-  event.preventDefault();
+let checkedOnce=false;
+function refreshCheck(manual){
+  checkedOnce=true;
   body.replaceChildren();
+  if(!form.checkValidity()){status.textContent='Complete the required values to update this estimate. Do not rely on the previous result.';return;}
   try {
     calculate();
   } catch (error) {
@@ -1121,8 +1125,11 @@ form.addEventListener('submit', event => {
   // from the selected build card to the embedded headroom iframe. The iframe
   // may finish loading well after the parent has scrolled to its first card.
   // Standalone System Check still focuses the result for keyboard users.
-  if (builderParams.get('embedded') !== '1') output.focus();
-});
+  if (manual&&builderParams.get('embedded') !== '1') output.focus();
+}
+form.addEventListener('submit',event=>{event.preventDefault();refreshCheck(true);});
+form.addEventListener('change',()=>{if(checkedOnce)refreshCheck(false);});
+form.addEventListener('input',()=>{if(checkedOnce){body.replaceChildren();status.textContent='Values changed. Finish editing or select Calculate to update this estimate.';}});
 
 function runModelHandoff(){
   if(builderParams.get('autocheck')!=='1')return;

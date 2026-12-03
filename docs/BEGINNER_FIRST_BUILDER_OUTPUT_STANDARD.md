@@ -28,3 +28,7 @@ Every Builder must answer: will the selected setup work for the stated goal, wha
 ## Build first, check second (owner direction 2026-12-03)
 
 Default Builders propose the simplest source-supported setup from the selected models without requiring electrical settings or knowledge of standard accessories. Show included parts, missing parts, which sockets to use and plain-language setup steps. Where actual installed hardware is unknown, show a clearly labelled standard-configuration proposal and identify what to confirm; never convert an assumption into verified compatibility. Manual settings and technical checks are optional. Test the actual novice path without opening advanced settings.
+
+### Build-first specialist handoffs
+
+When only a documented amplifier or source is selected for a new subwoofer, propose documented model/connection examples and the required cable before asking for technical details. Do not infer high-level wiring safety. For known source and receiving equipment, offer a matching documented signal route without requiring the listener to choose the connector first. Preserve explicitly supported guide answers, and invalidate stale calculator results when inputs change. The recording and headphone plans keep owned hardware visible, identify proposed replacements, and avoid inventing price, compatibility or performance evidence.

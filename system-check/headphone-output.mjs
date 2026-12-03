@@ -25,6 +25,8 @@ function render() {
   paragraph(result,check.checks.find(row => row.code === 'rated_load').summary);
   paragraph(result,check.checks.find(row => row.code === 'connector_evidence').summary);
   paragraph(result,'Check the socket and cable you use. Start with the volume low.');
+  if(!check.powerRatingsAtNominalLoad.length)paragraph(result,'No directly comparable output rating is saved for these headphones. That does not mean the output cannot work. Find the manufacturer rating at the same load or try the existing socket at a comfortable volume before buying another amplifier.');
+  else paragraph(result,'A rating at this load is available. It does not guarantee clear sound at every volume. Try the existing output before adding a separate amplifier.');
   const detail = document.createElement('details');
   const summary = document.createElement('summary');
   summary.textContent = 'Published test conditions and sources';
