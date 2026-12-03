@@ -85,3 +85,13 @@ test('paired Blind Melon opening songs count as one recommendation for the entir
  assert.equal([...html.matchAll(/<article class="curator-track"/g)].length,51);
  assert.match(html,/51 selections cover 55 tracks/);
 });
+
+ test('reference guide links to seven existing selections without duplicating songs or playback links',()=>{
+ const guide=html.match(/<section class="curator-reference container" id="audiophile-reference"[\s\S]*?<\/section>/)?.[0]||'';
+ assert.match(guide,/Episode 3/i);assert.match(guide,/roughly equal volume/);assert.match(guide,/Different releases and mastering/);
+ const ids=["track-riffs-and-grooves-8","track-dynamics-6","track-riffs-and-grooves-5","track-dynamics-8","track-spatial-1","track-spatial-4","track-riffs-and-grooves-12"];
+ assert.equal((guide.match(/class="curator-reference-item"/g)||[]).length,ids.length);
+ assert.equal((html.match(/class="curator-reference-label"/g)||[]).length,ids.length);
+ for(const id of ids){assert.ok(guide.includes('href="#'+id+'"'));const card=html.match(new RegExp('<article class="curator-track" id="'+id+'">([\\s\\S]*?)<\\/article>'))?.[1]||'';assert.match(card,/Audiophile reference/);assert.match(card,/curator-reference-sources/);}
+ assert.equal((html.match(/<article class="curator-track"/g)||[]).length,51);
+});
