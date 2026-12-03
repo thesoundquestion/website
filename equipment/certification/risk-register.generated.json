@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 498,
+    "total": 501,
     "baseline": 197,
-    "high": 273,
+    "high": 276,
     "medium": 100,
     "lower": 125,
     "grandfathered": 195,
-    "certified": 303,
+    "certified": 306,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1964,6 +1964,20 @@
       "fingerprint": "5248174c68cf3265"
     },
     {
+      "id": "research/amp/harman-kardon-430",
+      "model": "Harman Kardon 430",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "0a712021a496cf56"
+    },
+    {
       "id": "research/amp/integra-drx-3-4",
       "model": "Integra DRX-3.4",
       "categories": [
@@ -2004,6 +2018,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "a18001a48cc96492"
+    },
+    {
+      "id": "research/amp/marantz-2230b",
+      "model": "Marantz 2230B",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "345a0c043ff15dec"
     },
     {
       "id": "research/amp/marantz-cinema-40",
@@ -2158,6 +2186,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "fb6edc8e990df122"
+    },
+    {
+      "id": "research/amp/pioneer-sx-636",
+      "model": "Pioneer SX-636",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "886b6e5099249b13"
     },
     {
       "id": "research/amp/sabaj-a4",

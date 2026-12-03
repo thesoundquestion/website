@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 240,
-    "source_review_pending": 40,
+    "admitted_comparison_only": 243,
+    "source_review_pending": 37,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -1734,7 +1734,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/harman-kardon-430"
     },
     {
       "model": "Luxman R-114",
@@ -1761,7 +1762,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/marantz-2230b"
     },
     {
       "model": "Marantz SR4023",
@@ -1808,7 +1810,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/pioneer-sx-636"
     },
     {
       "model": "Saba RS 910",

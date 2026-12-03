@@ -3416,14 +3416,14 @@
     "status": "research_only",
     "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
     "counts": {
-      "models": 352,
+      "models": 355,
       "ownedComparisonAnchors": 3,
       "newHeadphoneModels": 3,
       "newHeadphoneAmplifierModels": 5,
       "addedSpeakerModels": 13,
       "addedVinylModels": 13,
       "addedCommunityExpansionModels": 18,
-      "addedLocalIntakeModels": 262
+      "addedLocalIntakeModels": 265
     },
     "records": [
       {
@@ -19031,6 +19031,139 @@
           }
         ],
         "editorialNote": "The large 475 W figure is a peak rating, not continuous output. Frequency range tolerance and main-speaker filtering unknown; confirm actual inputs.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "harman-kardon-430",
+        "model": "Harman Kardon 430",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo receiver",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 25,
+            "loadOhms": 8,
+            "channelsDriven": 2,
+            "testConditions": "Minimum RMS, 20 Hz–20 kHz, THD below 0.3%"
+          }
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "phono"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals",
+          "rec_out"
+        ],
+        "ratingCaveat": "Rated 8-ohm output is not a minimum speaker load specification.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.manualzz.com/doc/22525568/harman-kardon-430-receiver-user-manual",
+            "fields": [
+              "Manufacturer owner manual amplifier specification: minimum 25 W RMS per channel, both channels, 8 Ω, 20 Hz–20 kHz, THD below 0.3%. Phono, tape, AUX identified. Minimum load not inferred from rating."
+            ]
+          }
+        ],
+        "editorialNote": "Rated 8-ohm output is not a minimum speaker load specification. Published ratings do not establish safe pairing or listening-position loudness.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "pioneer-sx-636",
+        "model": "Pioneer SX-636",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo receiver",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [
+          {
+            "wattsPerChannel": 25,
+            "loadOhms": 8,
+            "channelsDriven": 2,
+            "testConditions": "20 Hz–20 kHz, maximum 0.5% THD"
+          },
+          {
+            "wattsPerChannel": 27,
+            "loadOhms": 4,
+            "channelsDriven": 2,
+            "testConditions": "20 Hz–20 kHz, maximum 0.5% THD"
+          }
+        ],
+        "physicalInputTypes": [
+          "rca_line",
+          "phono",
+          "microphone"
+        ],
+        "physicalOutputTypes": [
+          "speaker_terminals",
+          "rec_out",
+          "headphone_out"
+        ],
+        "ratingCaveat": "Separate 1 kHz ratings are not full-band ratings; do not infer a safe simultaneous A/B load.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://manualzz.com/doc/23324040/pioneer-sx-636-receivers-user-manual",
+            "fields": [
+              "Manufacturer spec table: 25 W/ch at 8 Ω and 27 W/ch at 4 Ω, 20 Hz–20 kHz, max 0.5% THD. Separate 1 kHz two-channel ratings 27 W at 8 and 30 W at 4. Phono, mic, AUX, tape playback and record, speaker A/B and low impedance headphone. Do not infer minimum simultaneous load."
+            ]
+          }
+        ],
+        "editorialNote": "Separate 1 kHz ratings are not full-band ratings; do not infer a safe simultaneous A/B load. Published ratings do not establish safe pairing or listening-position loudness.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "amp",
+        "id": "marantz-2230b",
+        "model": "Marantz 2230B",
+        "role": [
+          "home_listening",
+          "speaker_amplification"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "amplifierKind": "stereo receiver",
+        "amplifierChannels": 2,
+        "publishedPowerRatings": [],
+        "physicalInputTypes": [],
+        "physicalOutputTypes": [],
+        "ratingCaveat": "Exact 2230B service manual lists 30 W/ch continuous average, both channels, 20 Hz–20 kHz, 8 or 4 ohms and 0.3% THD; table alignment insufficient to associate all conditions with each load. Structured power withheld. Not the original 2230.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.manualslib.com/manual/4143270/Marantz-2230b.html?page=37",
+            "fields": [
+              "Service manual p37 technical table lists 30 W/ch continuous average both channels, 20 Hz–20 kHz, THD 0.3%, load 8 or 4 Ω. OCR alignment not sufficient for assigning THD individually to both loads; retain as conditional manufacturer statement; 2230B not 2230."
+            ]
+          }
+        ],
+        "editorialNote": "Exact 2230B service manual lists 30 W/ch continuous average, both channels, 20 Hz–20 kHz, 8 or 4 ohms and 0.3% THD; table alignment insufficient to associate all conditions with each load. Structured power withheld. Not the original 2230. Published ratings do not establish safe pairing or listening-position loudness.",
         "price": null,
         "priceCurrency": null,
         "priceCheckedDate": null,

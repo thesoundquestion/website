@@ -15,9 +15,9 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 498,
+    "totalModels": 501,
     "byCategory": {
-      "amp": 97,
+      "amp": 100,
       "headphone": 45,
       "speaker": 160,
       "source": 52,
@@ -31,7 +31,7 @@
       "subwoofer": 18,
       "turntable": 28
     },
-    "researchProfiles": 352,
+    "researchProfiles": 355,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -16592,6 +16592,103 @@
       }
     },
     {
+      "id": "research/amp/harman-kardon-430",
+      "model": "Harman Kardon 430",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "harman-kardon-430",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo receiver",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 25,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "Minimum RMS, 20 Hz–20 kHz, THD below 0.3%"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "rec_out"
+            ],
+            "ratingCaveat": "Rated 8-ohm output is not a minimum speaker load specification."
+          },
+          "note": "Rated 8-ohm output is not a minimum speaker load specification. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.manualzz.com/doc/22525568/harman-kardon-430-receiver-user-manual",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer owner manual amplifier specification: minimum 25 W RMS per channel, both channels, 8 Ω, 20 Hz–20 kHz, THD below 0.3%. Phono, tape, AUX identified. Minimum load not inferred from rating."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/integra-drx-3-4",
       "model": "Integra DRX-3.4",
       "aliases": [],
@@ -16897,6 +16994,68 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Official Sabaj/LOXJIE manual index alternate resolves earlier inaccessible product page. English specification and connections visually reviewed pages 12 and 14: 165 W x2 at 4 Ω, 85 W x2 at 8 Ω; separate THD+N 0.003% not tied to rated power; RCA, USB audio, optical, coaxial, Bluetooth, phono (type not established), HDMI ARC, speaker terminals, sub out, 4.4 and 6.35 mm headphone jacks; AC 100–240 V. Main high pass unknown."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/marantz-2230b",
+      "model": "Marantz 2230B",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "marantz-2230b",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo receiver",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [],
+            "physicalInputTypes": [],
+            "physicalOutputTypes": [],
+            "ratingCaveat": "Exact 2230B service manual lists 30 W/ch continuous average, both channels, 20 Hz–20 kHz, 8 or 4 ohms and 0.3% THD; table alignment insufficient to associate all conditions with each load. Structured power withheld. Not the original 2230."
+          },
+          "note": "Exact 2230B service manual lists 30 W/ch continuous average, both channels, 20 Hz–20 kHz, 8 or 4 ohms and 0.3% THD; table alignment insufficient to associate all conditions with each load. Structured power withheld. Not the original 2230. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4143270/Marantz-2230b.html?page=37",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Service manual p37 technical table lists 30 W/ch continuous average both channels, 20 Hz–20 kHz, THD 0.3%, load 8 or 4 Ω. OCR alignment not sufficient for assigning THD individually to both loads; retain as conditional manufacturer statement; 2230B not 2230."
           ],
           "checkedDate": "2026-12-03"
         }
@@ -17749,6 +17908,121 @@
             "Canadian table states 140 W minimum RMS, 8 ohms, both channels, 20 Hz–20 kHz, 0.08% THD. Despite all-channels heading, test explicitly says both channels."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/pioneer-sx-636",
+      "model": "Pioneer SX-636",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "microphone",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "pioneer-sx-636",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo receiver",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 25,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, maximum 0.5% THD"
+              },
+              {
+                "wattsPerChannel": 27,
+                "loadOhms": 4,
+                "channelsDriven": 2,
+                "testConditions": "20 Hz–20 kHz, maximum 0.5% THD"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono",
+              "microphone"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "rec_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "Separate 1 kHz ratings are not full-band ratings; do not infer a safe simultaneous A/B load."
+          },
+          "note": "Separate 1 kHz ratings are not full-band ratings; do not infer a safe simultaneous A/B load. Published ratings do not establish safe pairing or listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/23324040/pioneer-sx-636-receivers-user-manual",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer spec table: 25 W/ch at 8 Ω and 27 W/ch at 4 Ω, 20 Hz–20 kHz, max 0.5% THD. Separate 1 kHz two-channel ratings 27 W at 8 and 30 W at 4. Phono, mic, AUX, tape playback and record, speaker A/B and low impedance headphone. Do not infer minimum simultaneous load."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {

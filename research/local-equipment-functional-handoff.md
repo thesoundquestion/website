@@ -130,3 +130,8 @@ Ten comparison-only records: 480 canonical, 244/302 admitted, 58 pending, four m
 ## Recovered original research intake 18, December 3
 
 18 comparison-only records: 498 canonical, 262/302 admitted, 40 pending, four matches, 33 separate holds. Original recovered field records used; source-specific checks confirm retained facts and withhold unverified connector, tolerance, regional or power assumptions. No pairing, routing, headroom, price or shopping approval. Manual inspection final stage.
+
+
+## Recovered receiver intake 19, December 3
+
+Three comparison-only receivers: 501 canonical, 265/302 admitted, 37 pending, four matches and 33 separate holds. Preserve historical power conditions and unresolved Marantz table alignment. No safe-load, acoustic output, wiring, price or shopping approval. Manual and functional reviews remain open.
