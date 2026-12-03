@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 205,
-    "source_review_pending": 75,
+    "admitted_comparison_only": 212,
+    "source_review_pending": 68,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -420,7 +420,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/monitor-audio-bronze-bx5"
     },
     {
       "model": "iFi ZEN Air Phono",
@@ -893,7 +894,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/monitor-audio-silver-c250-7g"
     },
     {
       "model": "Polk Monitor XT35",
@@ -969,7 +971,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/topping-e70-velvet"
     },
     {
       "model": "Denon DVD-2900",
@@ -1445,7 +1448,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/monitor-audio-silver-50-7g"
     },
     {
       "model": "Paradigm 9se Mk II",
@@ -1918,7 +1922,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/presonus-eris-4-5-bt"
     },
     {
       "model": "Klipsch RP-1200SW",
@@ -1966,7 +1971,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/wharfedale-sw150"
     },
     {
       "model": "Monitor Audio Bronze FX",
@@ -2945,7 +2951,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/polk-signature-s20e"
     },
     {
       "model": "Triangle Borea BR02",

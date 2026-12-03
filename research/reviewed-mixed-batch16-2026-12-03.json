@@ -1,0 +1,191 @@
+[
+  {
+    "category": "source",
+    "intakeCategory": "dac",
+    "id": "topping-e70-velvet",
+    "model": "Topping E70 Velvet",
+    "sourceKind": "DAC with volume control",
+    "hasBuiltInDac": true,
+    "physicalInputTypes": [
+      "usb_audio",
+      "optical_spdif",
+      "coaxial_spdif",
+      "bluetooth"
+    ],
+    "physicalOutputTypes": [
+      "rca_line",
+      "balanced_xlr_line"
+    ],
+    "lineOutputVoltageStatement": "Selectable RCA 2/2.5 V RMS and XLR 4/5 V RMS at 0 dBFS.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://dl.topping.audio/usermanual/e70v.pdf#page=2",
+        "claims": "English manual sheet 2 visually checked. USB, Bluetooth, optical and coaxial digital inputs; RCA and balanced XLR line outputs; USB 96 kHz test AC220V/50Hz default mode. Output impedance RCA 50Ω, XLR 100Ω. Selectable 4V/5V XLR, 2V/2.5V RCA at 0dBFS; DAC fixed output or adjustable preamp mode. 125/131dB RCA/XLR SNR A-weighted at 1kHz; English screenshot and indexed table differ in THD detail, omit precise distortion values until reconciled. Trigger jacks not audio. Do not infer headphone amplification."
+      }
+    ],
+    "note": "Check fixed DAC versus adjustable preamp mode and output voltage setting. Turn down the downstream amplifier before changing mode. No headphone output or automatic routing approval."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "polk-signature-s20e",
+    "model": "Polk Signature S20e",
+    "powered": false,
+    "speakerKind": "passive_bookshelf",
+    "speakerMinimumImpedanceOhms": null,
+    "wooferInches": 6.5,
+    "tweeterInches": 1,
+    "crossoverHz": 2400,
+    "speakerFrequencyRangeHz": [
+      44,
+      40000
+    ],
+    "frequencyRangeToleranceDb": null,
+    "speakerSensitivityDb": null,
+    "manufacturerNominalLoadDescription": "Compatible with 8-ohm amplifier outputs; actual nominal and minimum not established.",
+    "powerHandlingStatement": "Recommended amplifier 20–125 W",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.polkaudio.com/on/demandware.static/-/Library-Sites-polk_europe_shared/default/dw208a5a81/downloads/signature-s10e-owners-manual-en.pdf#page=8",
+        "claims": "Exact European S20e manual p8 visually checked: passive bookshelf, 6.5-inch midbass, 1-inch tweeter, 2.4kHz crossover, 20–125W recommended amplification, compatible with 8Ω outputs (not actual impedance or measured minimum), 44Hz–40kHz overall frequency response without tolerance, 88dB sensitivity without reference. Single 5-way binding posts. Withhold numerical sensitivity from calculation."
+      }
+    ],
+    "note": "Published 88 dB sensitivity has no reference condition; overall frequency range has no tolerance. Neither establishes headroom or safe pairing."
+  },
+  {
+    "category": "subwoofer",
+    "intakeCategory": "subwoofer",
+    "id": "wharfedale-sw150",
+    "model": "Wharfedale SW150",
+    "mainSpeakerHighPass": null,
+    "internalAmplificationWatts": 150,
+    "internalAmplificationConditions": "Manufacturer RMS; load and distortion conditions not stated",
+    "physicalInputTypes": [
+      "rca_line",
+      "speaker_level"
+    ],
+    "crossoverRangeHz": [
+      35,
+      85
+    ],
+    "phaseRangeDegrees": [
+      0,
+      180
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.wharfedale.co.uk/products/sw-150",
+        "claims": "Manufacturer SW-150 page: 150W RMS amplifier, 10kΩ input, 35–110Hz response no tolerance, 107dB max SPL at 1m without test signal/distortion condition, 35–85Hz low-pass in 10Hz steps, 12dB/octave, 0/180-degree phase switch, line and high-level inputs. Do not assume main speaker high-pass or qualify acoustic headroom."
+      }
+    ],
+    "note": "The 35–110 Hz published range has no tolerance; the maximum SPL lacks test signal/distortion conditions. Do not assume connecting the sub filters the main speakers. Confirm actual wiring separately."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "studio_monitor",
+    "id": "presonus-eris-4-5-bt",
+    "model": "PreSonus Eris 4.5 BT",
+    "powered": true,
+    "speakerKind": "powered_bookshelf",
+    "unitsPerRetailPackage": 2,
+    "passiveSpeakerOutputRequired": false,
+    "speakerMinimumImpedanceOhms": null,
+    "wooferInches": 4.5,
+    "tweeterInches": 1,
+    "physicalInputTypes": [
+      "rca_stereo_line_in",
+      "balanced_trs_line",
+      "3.5mm_stereo_line",
+      "bluetooth_stream"
+    ],
+    "internalAmplificationWatts": {
+      "combined": 50
+    },
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.presonus.com/products/eris-e45-bt-studio-monitor",
+        "claims": "Original E4.5 BT page (not 2nd Gen): 4.5-inch woofer, 1-inch tweeter, Bluetooth 5.0 stereo, rear RCA and balanced 1/4-inch TRS, front 1/8-inch stereo line input and headphone jack, 50W total Class AB 25W per side. No maximum SPL condition supplied. Support confirms per-side watts: https://support.presonus.com/hc/en-us/articles/210049613-Eris-3-5-4-5-BT-Wattage-per-speaker"
+      }
+    ],
+    "note": "Original E4.5 BT, not second generation. The 50 W amplifier rating is for both speakers together. Use a line source, not an external speaker amplifier. Maximum acoustic output is unverified."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "monitor-audio-bronze-bx5",
+    "model": "Monitor Audio Bronze BX5",
+    "powered": false,
+    "speakerKind": "passive_floorstanding",
+    "speakerMinimumImpedanceOhms": null,
+    "wooferInches": 5.5,
+    "tweeterInches": 1,
+    "speakerSensitivityDb": 90,
+    "speakerSensitivityBasis": "1_W_at_1_m",
+    "speakerFrequencyRangeHz": [
+      37,
+      30000
+    ],
+    "frequencyRangeToleranceDb": null,
+    "manufacturerNominalLoadDescription": "8 ohms nominal; minimum unknown.",
+    "powerHandlingStatement": "120 W RMS; recommended amplifier 30–120 W",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manualsdump.com/en/manuals/monitor_audio-bx_series/15672/13",
+        "claims": "Manufacturer Bronze BX manual printed p11 (2010), mirror table: BX5 2.5 way, 37 Hz–30 kHz tolerance unspecified, 90 dB 1 W/1 m, 8 Ω nominal, 120 W RMS, recommended 30–120 W, two 5.5-inch drivers and 1-inch tweeter."
+      }
+    ],
+    "note": "Original BX5. Nominal 8 ohms is not the minimum load. Compare bass only with the same tolerance and sensitivity only with the same reference."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "monitor-audio-silver-50-7g",
+    "model": "Monitor Audio Silver 50 7G",
+    "powered": false,
+    "speakerKind": "passive_bookshelf",
+    "speakerMinimumImpedanceOhms": 3.9,
+    "wooferInches": 5.25,
+    "tweeterInches": 1,
+    "crossoverHz": 2600,
+    "speakerSensitivityDb": 86,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "manufacturerNominalLoadDescription": "8 ohms nominal; minimum 3.9 ohms at 250 Hz.",
+    "powerHandlingStatement": "100 W power handling; recommended amplifier 40–100 W",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://device.report/m/d8445a585d0e755f9fc9251546400e39e03c5ec8d822ba87e7cf0756decab2a2_optim.pdf#page=9",
+        "claims": "Manufacturer Silver 7G manual V1-2021 printed p8 screenshot: 47 Hz–35 kHz in-room -6 dB; 86 dB at 2.83 V/1 m; nominal 8 Ω, minimum 3.9 Ω at 250 Hz; maximum 104 dB single free-field, distance not stated; 100 W handling, 40–100 W amp suggestion; 2.6 kHz crossover."
+      }
+    ],
+    "note": "The published bass range is in-room at -6 dB, not an anechoic ±3 dB rating. Although nominally 8 ohms, impedance dips to 3.9 ohms. Check your amplifier's load requirements."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "center_speaker",
+    "id": "monitor-audio-silver-c250-7g",
+    "model": "Monitor Audio Silver C250 7G",
+    "powered": false,
+    "speakerKind": "passive_center",
+    "speakerMinimumImpedanceOhms": 3.9,
+    "wooferInches": 5.25,
+    "tweeterInches": 1,
+    "speakerSensitivityDb": 88.5,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "manufacturerNominalLoadDescription": "8 ohms nominal; minimum 3.9 ohms at 170 Hz.",
+    "powerHandlingStatement": "200 W power handling; recommended amplifier 80–200 W",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://device.report/m/d8445a585d0e755f9fc9251546400e39e03c5ec8d822ba87e7cf0756decab2a2_optim.pdf#page=9",
+        "claims": "Manufacturer Silver 7G manual V1-2021 printed p8 screenshot: C250 three-way sealed centre; 65 Hz–35 kHz in-room -6 dB; 88.5 dB at 2.83 V/1 m; nominal 8 Ω, minimum 3.9 Ω at 170 Hz; max 110 dB single free-field distance unstated; 200 W handling, 80–200 W amp suggestion; 650 Hz/3.3 kHz crossover."
+      }
+    ],
+    "note": "This is a centre speaker, not a stereo pair. The in-room -6 dB response is not an anechoic ±3 dB rating; check the amplifier for the 3.9-ohm minimum."
+  }
+]

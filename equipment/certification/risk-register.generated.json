@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 463,
+    "total": 470,
     "baseline": 197,
-    "high": 255,
+    "high": 260,
     "medium": 100,
-    "lower": 108,
+    "lower": 110,
     "grandfathered": 195,
-    "certified": 268,
+    "certified": 275,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -3294,6 +3294,48 @@
       "fingerprint": "1caa1e6be960958d"
     },
     {
+      "id": "research/speaker/monitor-audio-bronze-bx5",
+      "model": "Monitor Audio Bronze BX5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "957e8fe7c32cedd5"
+    },
+    {
+      "id": "research/speaker/monitor-audio-silver-50-7g",
+      "model": "Monitor Audio Silver 50 7G",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "efd379f060bd4eba"
+    },
+    {
+      "id": "research/speaker/monitor-audio-silver-c250-7g",
+      "model": "Monitor Audio Silver C250 7G",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "6ce0cdbf87157dd1"
+    },
+    {
       "id": "research/speaker/neumi-bs5",
       "model": "NEUMI BS5",
       "categories": [
@@ -3392,6 +3434,20 @@
       "fingerprint": "781e56a0b11c5dac"
     },
     {
+      "id": "research/speaker/polk-signature-s20e",
+      "model": "Polk Signature S20e",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "177695e8cb0b7e50"
+    },
+    {
       "id": "research/speaker/polk-t50",
       "model": "Polk T50",
       "categories": [
@@ -3404,6 +3460,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "ca1683ead6241837"
+    },
+    {
+      "id": "research/speaker/presonus-eris-4-5-bt",
+      "model": "PreSonus Eris 4.5 BT",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "f5465c878974c7d5"
     },
     {
       "id": "research/speaker/q-acoustics-3020c",
@@ -5843,6 +5913,20 @@
       "fingerprint": "67fcc36f505be8ad"
     },
     {
+      "id": "research/source/topping-e70-velvet",
+      "model": "Topping E70 Velvet",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "d86c791bf3ec294d"
+    },
+    {
       "id": "research/source/wiim-mini",
       "model": "WiiM Mini",
       "categories": [
@@ -6107,6 +6191,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "4410e03afd8db5a3"
+    },
+    {
+      "id": "research/subwoofer/wharfedale-sw150",
+      "model": "Wharfedale SW150",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "36796ccba5df4efe"
     },
     {
       "id": "research/turntable/at-lp120xusb",

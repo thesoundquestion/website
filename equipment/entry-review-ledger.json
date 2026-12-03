@@ -8945,6 +8945,230 @@
       "testedScenarios": [
         "tests/reviewed-amps-batch15.test.mjs"
       ]
+    },
+    "research/source/topping-e70-velvet": {
+      "model": "Topping E70 Velvet",
+      "fingerprint": "c6682165",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://dl.topping.audio/usermanual/e70v.pdf#page=2",
+          "claims": "English manual sheet 2 visually checked. USB, Bluetooth, optical and coaxial digital inputs; RCA and balanced XLR line outputs; USB 96 kHz test AC220V/50Hz default mode. Output impedance RCA 50Ω, XLR 100Ω. Selectable 4V/5V XLR, 2V/2.5V RCA at 0dBFS; DAC fixed output or adjustable preamp mode. 125/131dB RCA/XLR SNR A-weighted at 1kHz; English screenshot and indexed table differ in THD detail, omit precise distortion values until reconciled. Trigger jacks not audio. Do not infer headphone amplification."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check fixed DAC versus adjustable preamp mode and output voltage setting. Turn down the downstream amplifier before changing mode. No headphone output or automatic routing approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch16.test.mjs"
+      ]
+    },
+    "research/speaker/polk-signature-s20e": {
+      "model": "Polk Signature S20e",
+      "fingerprint": "0c263ae1",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/on/demandware.static/-/Library-Sites-polk_europe_shared/default/dw208a5a81/downloads/signature-s10e-owners-manual-en.pdf#page=8",
+          "claims": "Exact European S20e manual p8 visually checked: passive bookshelf, 6.5-inch midbass, 1-inch tweeter, 2.4kHz crossover, 20–125W recommended amplification, compatible with 8Ω outputs (not actual impedance or measured minimum), 44Hz–40kHz overall frequency response without tolerance, 88dB sensitivity without reference. Single 5-way binding posts. Withhold numerical sensitivity from calculation."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Published 88 dB sensitivity has no reference condition; overall frequency range has no tolerance. Neither establishes headroom or safe pairing. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch16.test.mjs"
+      ]
+    },
+    "research/subwoofer/wharfedale-sw150": {
+      "model": "Wharfedale SW150",
+      "fingerprint": "7f07e819",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wharfedale.co.uk/products/sw-150",
+          "claims": "Manufacturer SW-150 page: 150W RMS amplifier, 10kΩ input, 35–110Hz response no tolerance, 107dB max SPL at 1m without test signal/distortion condition, 35–85Hz low-pass in 10Hz steps, 12dB/octave, 0/180-degree phase switch, line and high-level inputs. Do not assume main speaker high-pass or qualify acoustic headroom."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The 35–110 Hz published range has no tolerance; the maximum SPL lacks test signal/distortion conditions. Do not assume connecting the sub filters the main speakers. Confirm actual wiring separately. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch16.test.mjs"
+      ]
+    },
+    "research/speaker/presonus-eris-4-5-bt": {
+      "model": "PreSonus Eris 4.5 BT",
+      "fingerprint": "c34b7eb9",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.presonus.com/products/eris-e45-bt-studio-monitor",
+          "claims": "Original E4.5 BT page (not 2nd Gen): 4.5-inch woofer, 1-inch tweeter, Bluetooth 5.0 stereo, rear RCA and balanced 1/4-inch TRS, front 1/8-inch stereo line input and headphone jack, 50W total Class AB 25W per side. No maximum SPL condition supplied. Support confirms per-side watts: https://support.presonus.com/hc/en-us/articles/210049613-Eris-3-5-4-5-BT-Wattage-per-speaker"
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original E4.5 BT, not second generation. The 50 W amplifier rating is for both speakers together. Use a line source, not an external speaker amplifier. Maximum acoustic output is unverified. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch16.test.mjs"
+      ]
+    },
+    "research/speaker/monitor-audio-bronze-bx5": {
+      "model": "Monitor Audio Bronze BX5",
+      "fingerprint": "d62a4e64",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manualsdump.com/en/manuals/monitor_audio-bx_series/15672/13",
+          "claims": "Manufacturer Bronze BX manual printed p11 (2010), mirror table: BX5 2.5 way, 37 Hz–30 kHz tolerance unspecified, 90 dB 1 W/1 m, 8 Ω nominal, 120 W RMS, recommended 30–120 W, two 5.5-inch drivers and 1-inch tweeter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original BX5. Nominal 8 ohms is not the minimum load. Compare bass only with the same tolerance and sensitivity only with the same reference. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch16.test.mjs"
+      ]
+    },
+    "research/speaker/monitor-audio-silver-50-7g": {
+      "model": "Monitor Audio Silver 50 7G",
+      "fingerprint": "36d068de",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://device.report/m/d8445a585d0e755f9fc9251546400e39e03c5ec8d822ba87e7cf0756decab2a2_optim.pdf#page=9",
+          "claims": "Manufacturer Silver 7G manual V1-2021 printed p8 screenshot: 47 Hz–35 kHz in-room -6 dB; 86 dB at 2.83 V/1 m; nominal 8 Ω, minimum 3.9 Ω at 250 Hz; maximum 104 dB single free-field, distance not stated; 100 W handling, 40–100 W amp suggestion; 2.6 kHz crossover."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The published bass range is in-room at -6 dB, not an anechoic ±3 dB rating. Although nominally 8 ohms, impedance dips to 3.9 ohms. Check your amplifier's load requirements. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch16.test.mjs"
+      ]
+    },
+    "research/speaker/monitor-audio-silver-c250-7g": {
+      "model": "Monitor Audio Silver C250 7G",
+      "fingerprint": "3d262629",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://device.report/m/d8445a585d0e755f9fc9251546400e39e03c5ec8d822ba87e7cf0756decab2a2_optim.pdf#page=9",
+          "claims": "Manufacturer Silver 7G manual V1-2021 printed p8 screenshot: C250 three-way sealed centre; 65 Hz–35 kHz in-room -6 dB; 88.5 dB at 2.83 V/1 m; nominal 8 Ω, minimum 3.9 Ω at 170 Hz; max 110 dB single free-field distance unstated; 200 W handling, 80–200 W amp suggestion; 650 Hz/3.3 kHz crossover."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a centre speaker, not a stereo pair. The in-room -6 dB response is not an anechoic ±3 dB rating; check the amplifier for the 3.9-ohm minimum. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch16.test.mjs"
+      ]
     }
   },
   "examples": {}

@@ -115,3 +115,8 @@ Five comparison-only integrated amplifiers: 457 canonical, 221/302 admitted, 81 
 ## Stereo amplifier intake 15, December 3
 
 Six comparison-only stereo amplifiers and receivers: 463 canonical, 227/302 admitted, 75 pending, four matches and 33 separate holds. Original CA-1000 service manual resolves Class A rating; AX-592 source recovered; SR4320 headline withheld from structured power. No automatic pairing, wiring, headroom, price or shopping approval. Manual inspection deferred to final intake review.
+
+
+## Mixed intake 16, December 3
+
+Seven comparison-only records: 470 canonical, 234/302 admitted, 68 pending, four matches and 33 separate holds. Five speakers, one DAC and one subwoofer; actual minimum impedance versus nominal, in-room response versus tolerance, original generations and conditional source levels retained. No pairing, routing, headroom, price or shopping approval. Manual inspection final stage.
