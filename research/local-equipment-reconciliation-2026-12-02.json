@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 251,
-    "source_review_pending": 29,
+    "admitted_comparison_only": 263,
+    "source_review_pending": 17,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -918,7 +918,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/jvc-fs-sd990"
     },
     {
       "model": "Cambridge Audio DacMagic 100",
@@ -957,7 +958,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/smsl-d1"
     },
     {
       "model": "Topping E50 III",
@@ -995,7 +997,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/minidsp-2x4"
     },
     {
       "model": "Audeze LCD-X (2021)",
@@ -1034,7 +1037,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/focal-elex"
     },
     {
       "model": "Meze 105 AER",
@@ -1222,7 +1226,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/drop-epos-pc38x"
     },
     {
       "model": "EPOS H6PRO Closed",
@@ -1388,7 +1393,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/bowers-wilkins-matrix-804"
     },
     {
       "model": "Canton C 871",
@@ -1631,7 +1637,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/audio-research-d400"
     },
     {
       "model": "SMSL DA-1",
@@ -1640,7 +1647,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/smsl-da-1"
     },
     {
       "model": "Edifier R2750DB",
@@ -1719,7 +1727,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/audio-research-sp9"
     },
     {
       "model": "Fosi Audio P3",
@@ -1842,7 +1851,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/sansui-5000x"
     },
     {
       "model": "Sansui QRX-3500",
@@ -1975,7 +1985,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/velodyne-impact-10"
     },
     {
       "model": "Wharfedale SW150",
@@ -2748,7 +2759,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/ascend-acoustics-cbm-170-se"
     },
     {
       "model": "Boston Acoustics CR65",

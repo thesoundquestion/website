@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 509,
+    "total": 521,
     "baseline": 197,
-    "high": 280,
-    "medium": 100,
-    "lower": 129,
+    "high": 286,
+    "medium": 102,
+    "lower": 133,
     "grandfathered": 195,
-    "certified": 314,
+    "certified": 326,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1726,6 +1726,20 @@
       "fingerprint": "f8346793c5c6cb08"
     },
     {
+      "id": "research/amp/audio-research-d400",
+      "model": "Audio Research D400",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "8278fa81cff40a7a"
+    },
+    {
       "id": "research/amp/cambridge-audio-axa25",
       "model": "Cambridge Audio AXA25",
       "categories": [
@@ -1992,6 +2006,20 @@
       "fingerprint": "0e0c65b8eb099f68"
     },
     {
+      "id": "research/amp/jvc-fs-sd990",
+      "model": "JVC FS-SD990",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "62089eacaa11364d"
+    },
+    {
       "id": "research/amp/loxjie-a30",
       "model": "Loxjie A30",
       "categories": [
@@ -2216,6 +2244,20 @@
       "fingerprint": "6a14eaa3a0f9ba8c"
     },
     {
+      "id": "research/amp/sansui-5000x",
+      "model": "Sansui 5000X",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "50011f5daf5aad4f"
+    },
+    {
       "id": "research/amp/smsl-a12",
       "model": "SMSL A12",
       "categories": [
@@ -2242,6 +2284,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "05a24cf8c864dffa"
+    },
+    {
+      "id": "research/amp/smsl-da-1",
+      "model": "SMSL DA-1",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "2ac9d66e5f315721"
     },
     {
       "id": "research/amp/smsl-sa100",
@@ -2664,6 +2720,20 @@
       "fingerprint": "56e4fda320ccf032"
     },
     {
+      "id": "research/speaker/ascend-acoustics-cbm-170-se",
+      "model": "Ascend Acoustics CBM-170 SE",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "b0d4628166cccffb"
+    },
+    {
       "id": "research/speaker/boston-acoustics-cr65",
       "model": "Boston Acoustics CR65",
       "categories": [
@@ -2704,6 +2774,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "c55cd14f7d5566e0"
+    },
+    {
+      "id": "research/speaker/bowers-wilkins-matrix-804",
+      "model": "Bowers & Wilkins Matrix 804",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "acf7fb7211582454"
     },
     {
       "id": "research/speaker/cambridge-soundworks-m50",
@@ -4499,6 +4583,20 @@
       "fingerprint": "4c5cb0e4b976b300"
     },
     {
+      "id": "research/headphone/drop-epos-pc38x",
+      "model": "Drop + EPOS PC38X",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "af99023bc00319d0"
+    },
+    {
       "id": "research/headphone/drop-sennheiser-hd-6xx",
       "model": "Drop Sennheiser HD 6XX",
       "categories": [
@@ -4553,6 +4651,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "93a3ccc1abe86129"
+    },
+    {
+      "id": "research/headphone/focal-elex",
+      "model": "Focal Elex",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "a77c71c9425deb2d"
     },
     {
       "id": "research/headphone/hifiman-ananda-nano",
@@ -5997,6 +6109,20 @@
       "fingerprint": "370b926ed7b06761"
     },
     {
+      "id": "research/source/audio-research-sp9",
+      "model": "Audio Research SP9",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "22043ade0b5ff6fa"
+    },
+    {
       "id": "research/source/cambridge-audio-dacmagic-100",
       "model": "Cambridge Audio DacMagic 100",
       "categories": [
@@ -6137,6 +6263,20 @@
       "fingerprint": "d2db6263b80aed5f"
     },
     {
+      "id": "research/source/minidsp-2x4",
+      "model": "miniDSP 2x4",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "a21fb6afba0d334f"
+    },
+    {
       "id": "research/source/nad-c-538",
       "model": "NAD C 538",
       "categories": [
@@ -6219,6 +6359,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "f5c85be069ca87af"
+    },
+    {
+      "id": "research/source/smsl-d1",
+      "model": "SMSL D1",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "91c93979d34561af"
     },
     {
       "id": "research/source/smsl-pl150",
@@ -6737,6 +6891,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "4410e03afd8db5a3"
+    },
+    {
+      "id": "research/subwoofer/velodyne-impact-10",
+      "model": "Velodyne Impact 10",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "56110cbd8f8d18ef"
     },
     {
       "id": "research/subwoofer/wharfedale-sw150",

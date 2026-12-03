@@ -145,3 +145,8 @@ Four comparison-only source records: 505 canonical, 269/302 admitted, 33 pending
 ## Speaker intake 21, December 3
 
 Four comparison-only speaker records: 509 canonical, 273/302 admitted, 29 pending, four matches and 33 separate holds. Original 685 revision, OSD incomplete SPL conditions, Newton M50 unknown sensitivity, AV40 powered pair topology retained. No pairing, acoustic output, wiring, price or shopping approval. Manual and functional reviews open.
+
+
+## Consolidated mixed intake 22, December 3
+
+Twelve comparison-only records: 521 canonical, 285/302 admitted, 17 pending, four matches and 33 separate holds. Exact manufacturer manuals reused and targeted gaps checked. Unspecified power, headphone sensitivity and speaker load conditions remain unknown. No automatic pairing, wiring, output, purchasing or price approval. Manual and functional review open.

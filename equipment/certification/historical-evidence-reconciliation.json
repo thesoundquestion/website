@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 509,
-    "datedEvidence": 471,
+    "records": 521,
+    "datedEvidence": 483,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 501,
+    "withPriorReviewNotes": 513,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 680
+    "sourceReferences": 692
   },
   "records": [
     {
@@ -16845,6 +16845,366 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Legacy manufacturer page: powered pair, 4 inch woofer, 1 inch tweeter, 85–20000 Hz tolerance unspecified, 2.7 kHz crossover, RCA/TRS/AUX line inputs; 20 W/ch into 4 Ω internal rating; 101.5 dB RMS SPL at 1 m with signal/duration and cabinet count unspecified."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/jvc-fs-sd990",
+      "model": "JVC FS-SD990",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/83455/Jvc-Fs-Sd550.html?page=24",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original shared FS-SD550/770/990 operating instructions, printed p22: center unit minimum 19 W/ch into 4 Ω 80 Hz–20 kHz at ≤10% THD; MD/AUX line in/out, optical CD out, speaker terminals 4–16 Ω, sub out, phones. Exact FS-SD990 included speakers 8 cm cones, 4 Ω. North American 120 V/60 Hz."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/smsl-da-1",
+      "model": "SMSL DA-1",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/DA1Manual.pdf#page=6",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Factory manual English pp6–7 visually inspected: TPA3118, 65 W ×2 at 4 Ω without matched conditions, response 20 Hz–20 kHz tolerance unspecified, 0.03% THD+N independent, 530 mV RMS sensitivity; rear RCA input, speaker terminals and 15–24 V DC. Front volume knob."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/audio-research-d400",
+      "model": "Audio Research D400",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/D400_Manual.pdf#page=14",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Factory preliminary specification page 12 visually inspected: 200 W/ch 8 Ω and 400 W/ch 4 Ω at AC120 V/60 Hz; power bandwidth −3 dB 4 Hz–100 kHz; 1.91 V RMS input for rated output, 26.4 dB gain, 150 kΩ unbalanced or 300 kΩ differential balanced input. Peak current separate. No matched THD limit in table."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/audio-research-sp9",
+      "model": "Audio Research SP9",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/SP9_Manual.pdf#page=14",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 1987 SP9 manual preliminary specifications page 12 visually inspected: line response ±0.5 dB 5 Hz–50 kHz; RIAA ±0.3 dB 30 Hz–40 kHz; phono to tape/main gain 46/66 dB, line to main 20 dB; line/phono load 50/40 kΩ; main/recorder output 500/850 Ω; rated 2 V RMS into 60 kΩ; recommended 60 kΩ/100 pF, minimum 20 kΩ and maximum 1000 pF."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/minidsp-2x4",
+      "model": "miniDSP 2x4",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.minidsp.com/aboutus/news/33-products/products/minidsp-in-a-box/products/minidsp-in-a-box/minidsp-2x4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer 2011 product comparison distinguishes unbalanced miniDSP 2x4 from Balanced 2x4. Unbalanced input level up to 2 V RMS and output up to 0.9 V RMS; applications crossover, sub processing and tuning."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/smsl-d1",
+      "model": "SMSL D1",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/portal/product/detail/id/937.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Exact manufacturer D1 product introduction names the ROHM BD34352EKV DAC. Technical diagrams are image-only in retrieved page; connector, output voltage and measurement conditions not established."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/bowers-wilkins-matrix-804",
+      "model": "Bowers & Wilkins Matrix 804",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_northamerica_shared/default/dwf31e8e99/archive-manuals/eng_ft00010_matrix-804_manual.pdf#page=4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original Matrix 804 column visually reviewed: −6 dB range 26 Hz–22 kHz; free-field listening axis ±2 dB 31 Hz–20 kHz; sensitivity 89 dB SPL 2.83 V/1 m; nominal 8 Ω not falling below 4 Ω; suggested amp output 50–200 W into 4 Ω; separate 165 mm bass and bass/midrange, 26 mm tweeter."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/ascend-acoustics-cbm-170-se",
+      "model": "Ascend Acoustics CBM-170 SE",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuzoid.com/manuals/OMN9N-Ascend%20Acoustics%20CBM-170%20SE%20Owner%27s%20manual",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer multi-model owner's manual specifications, exact CBM-170 SE column: 58 Hz–22 kHz ±3 dB, 8 Ω nominal, 25–200 W unclipped peaks, 89 dB sensitivity without reference, rear port bass reflex, 6.5-inch woofer."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/velodyne-impact-10",
+      "model": "Velodyne Impact 10",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.velodyneacoustics.com/pdf/impact/ImpactDatasheet.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "June 2013 Rev A factory data sheet p2 visually inspected: Impact-10 column, 150 W RMS, 250 W dynamic, 10-inch forward driver, 32–140 Hz ±3 dB, 50–200 Hz low-pass, full-range speaker-level stereo output, RCA/LFE/speaker-level inputs, phase 0/180."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/focal-elex",
+      "model": "Focal Elex",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://media.focal-naim.com/dam/elex/notice_elex_74_124.pdf#page=3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer exact ELEX user manual page 3 visually reviewed: 1.8 m four-pin XLR balanced and 6.35 mm TRS unbalanced cables included; headphone connection directions. No nominal impedance or sensitivity in inspected page."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/drop-epos-pc38x",
+      "model": "Drop + EPOS PC38X",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://manuals.plus/m/0b08f9bcf46593837fd3ea0682a9478d9e17a9c8fd31ab622102f9829aab98cd.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "EPOS/Drop manufacturer product sheet pp1–2 visually inspected: exact black 1001108/yellow 1000260 PC38X, open dynamic around-ear, 28 Ω, headphone 10–30000 Hz tolerance unspecified, dual/single 3.5 mm cables. Microphone 50–16000 Hz, bidirectional, −38 dBV/Pa; no headphone sensitivity listed."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/amp/sansui-5000x",
+      "model": "Sansui 5000X",
+      "categories": [
+        "amp"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/4384077/Sansui-5000x.html?page=22",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 5000X operating manual p21: continuous/music power sections include 85/85 W at 4 Ω and 60/60 W at 8 Ω, separate 200/160 W music figures; OCR alignment incomplete for THD and bandwidth. Phono, AUX, microphone, tape recording and speaker selectors documented."
             ]
           }
         ],

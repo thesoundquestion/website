@@ -15,12 +15,12 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 509,
+    "totalModels": 521,
     "byCategory": {
-      "amp": 100,
-      "headphone": 45,
-      "speaker": 164,
-      "source": 56,
+      "amp": 104,
+      "headphone": 47,
+      "speaker": 166,
+      "source": 59,
       "computer_sound_card": 1,
       "headphone_amplifier": 16,
       "audio_interface": 21,
@@ -28,10 +28,10 @@
       "microphone": 25,
       "mixer_recorder": 8,
       "phono_preamp": 14,
-      "subwoofer": 18,
+      "subwoofer": 19,
       "turntable": 28
     },
-    "researchProfiles": 363,
+    "researchProfiles": 375,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -15057,6 +15057,91 @@
       }
     },
     {
+      "id": "research/amp/audio-research-d400",
+      "model": "Audio Research D400",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "balanced_xlr_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "audio-research-d400",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo power amplifier",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [],
+            "physicalInputTypes": [
+              "balanced_xlr_line",
+              "rca_line"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals"
+            ],
+            "voltageGainDb": 26.4,
+            "ratingCaveat": "Preliminary factory specifications at 120 V/60 Hz: 200 W/ch into 8 Ω and 400 W/ch into 4 Ω; distortion limit and simultaneous-drive conditions not stated on the specification page."
+          },
+          "note": "Preliminary published figures are contextual; this is a power amplifier, not a source or volume-controlled integrated amplifier. Verify actual revision, mains and load."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/D400_Manual.pdf#page=14",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Factory preliminary specification page 12 visually inspected: 200 W/ch 8 Ω and 400 W/ch 4 Ω at AC120 V/60 Hz; power bandwidth −3 dB 4 Hz–100 kHz; 1.91 V RMS input for rated output, 26.4 dB gain, 150 kΩ unbalanced or 300 kΩ differential balanced input. Peak current separate. No matched THD limit in table."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/cambridge-audio-axa25",
       "model": "Cambridge Audio AXA25",
       "aliases": [],
@@ -16756,6 +16841,116 @@
       }
     },
     {
+      "id": "research/amp/jvc-fs-sd990",
+      "model": "JVC FS-SD990",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical_spdif",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "subwoofer_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "headphone_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "jvc-fs-sd990",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "compact CD receiver system",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 19,
+                "loadOhms": 4,
+                "channelsDriven": null,
+                "testConditions": "Minimum RMS, 80 Hz–20 kHz, no more than 10% THD; number simultaneously driven not stated"
+              }
+            ],
+            "physicalInputTypes": [
+              "rca_line"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "rec_out",
+              "optical_spdif",
+              "subwoofer_out",
+              "headphone_out"
+            ],
+            "ratingCaveat": "10% distortion condition is not a low-distortion power rating.",
+            "powerSupply": "North American AC120 V 60 Hz"
+          },
+          "note": "Compact matched system. The high-distortion 19 W rating does not establish clean output or safe replacement-speaker pairing."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/83455/Jvc-Fs-Sd550.html?page=24",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original shared FS-SD550/770/990 operating instructions, printed p22: center unit minimum 19 W/ch into 4 Ω 80 Hz–20 kHz at ≤10% THD; MD/AUX line in/out, optical CD out, speaker terminals 4–16 Ω, sub out, phones. Exact FS-SD990 included speakers 8 cm cones, 4 Ω. North American 120 V/60 Hz."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/loxjie-a30",
       "model": "Loxjie A30",
       "aliases": [],
@@ -18160,6 +18355,102 @@
       }
     },
     {
+      "id": "research/amp/sansui-5000x",
+      "model": "Sansui 5000X",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "microphone",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "sansui-5000x",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo receiver",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [],
+            "physicalInputTypes": [
+              "rca_line",
+              "phono",
+              "microphone"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals",
+              "rec_out"
+            ],
+            "ratingCaveat": "Manual reports 85/85 W at 4 Ω, 60/60 W at 8 Ω; extracted table alignment does not establish complete matching THD and bandwidth. Separate IHF music power not continuous."
+          },
+          "note": "Original 5000X, not Z-5000X. Keep historical reported figures contextual until full power table conditions are visually confirmed. No simultaneous speaker-load approval."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4384077/Sansui-5000x.html?page=22",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original 5000X operating manual p21: continuous/music power sections include 85/85 W at 4 Ω and 60/60 W at 8 Ω, separate 200/160 W music figures; OCR alignment incomplete for THD and bandwidth. Phono, AUX, microphone, tape recording and speaker selectors documented."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/smsl-a12",
       "model": "SMSL A12",
       "aliases": [],
@@ -18354,6 +18645,85 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Original AO300 v1.0 English manual sheets 12 and 14 visually checked. 165 W x2 at 4 ohms, 85 W x2 at 8 ohms; separate 0.003% THD+N without power condition. RCA, HDMI ARC, Bluetooth, USB, optical, coax; sub output, speaker outputs, 4.4 and 6.35 mm headphone jacks."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/amp/smsl-da-1",
+      "model": "SMSL DA-1",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "amp documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_terminals",
+            "scope": "amp documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "smsl-da-1",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "stereo power amplifier with volume control",
+            "amplifierChannels": 2,
+            "publishedPowerRatings": [],
+            "physicalInputTypes": [
+              "rca_line"
+            ],
+            "physicalOutputTypes": [
+              "speaker_terminals"
+            ],
+            "powerSupply": "15–24 V DC",
+            "ratingCaveat": "Published 65 W ×2 at 4 Ω; duration, supply voltage and distortion at rated power unspecified. Separate 0.03% THD+N is not tied to this rating."
+          },
+          "note": "Use the correct power adapter and check load requirements. Do not treat the advertised power as continuous clean output."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/DA1Manual.pdf#page=6",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Factory manual English pp6–7 visually inspected: TPA3118, 65 W ×2 at 4 Ω without matched conditions, response 20 Hz–20 kHz tolerance unspecified, 0.03% THD+N independent, 530 mV RMS sensitivity; rear RCA input, speaker terminals and 15–24 V DC. Front volume knob."
           ],
           "checkedDate": "2026-12-03"
         }
@@ -25774,6 +26144,68 @@
       }
     },
     {
+      "id": "research/headphone/drop-epos-pc38x",
+      "model": "Drop + EPOS PC38X",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "drop-epos-pc38x",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "open-back headset",
+            "nominalImpedanceOhms": 28,
+            "sensitivityDb": null,
+            "sensitivityBasis": null,
+            "connectionNotes": "Separate dual 3.5 mm PC cable or single 3.5 mm console cable."
+          },
+          "note": "Microphone sensitivity is not headphone sensitivity. Listening comparison only; host microphone wiring and power remain unqualified."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuals.plus/m/0b08f9bcf46593837fd3ea0682a9478d9e17a9c8fd31ab622102f9829aab98cd.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "EPOS/Drop manufacturer product sheet pp1–2 visually inspected: exact black 1001108/yellow 1000260 PC38X, open dynamic around-ear, 28 Ω, headphone 10–30000 Hz tolerance unspecified, dual/single 3.5 mm cables. Microphone 50–16000 Hz, bidirectional, −38 dBV/Pa; no headphone sensitivity listed."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.sensitivityBasis",
+          "research.sensitivityDb"
+        ]
+      }
+    },
+    {
       "id": "research/headphone/drop-sennheiser-hd-6xx",
       "model": "Drop Sennheiser HD 6XX",
       "aliases": [],
@@ -26038,6 +26470,69 @@
       "review": {
         "status": "source_specific_not_independently_measured",
         "unknowns": []
+      }
+    },
+    {
+      "id": "research/headphone/focal-elex",
+      "model": "Focal Elex",
+      "aliases": [],
+      "categories": [
+        "headphone"
+      ],
+      "goalTags": [
+        "headphone_listening",
+        "recording_monitoring",
+        "role:headphone"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "headphone",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "focal-elex",
+          "roles": [
+            "headphone"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "headphoneKind": "wired headphone",
+            "nominalImpedanceOhms": null,
+            "sensitivityDb": null,
+            "sensitivityBasis": null,
+            "connectionNotes": "Supplied 1.8 m four-pin XLR balanced and 6.35 mm TRS unbalanced cables."
+          },
+          "note": "Exact Elex manual establishes cable choices, not drive requirements. Impedance and sensitivity remain unverified; never adapt a balanced amplifier output to a common-ground plug without approval."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://media.focal-naim.com/dam/elex/notice_elex_74_124.pdf#page=3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer exact ELEX user manual page 3 visually reviewed: 1.8 m four-pin XLR balanced and 6.35 mm TRS unbalanced cables included; headphone connection directions. No nominal impedance or sensitivity in inspected page."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.nominalImpedanceOhms",
+          "research.sensitivityBasis",
+          "research.sensitivityDb"
+        ]
       }
     },
     {
@@ -32114,6 +32609,100 @@
       }
     },
     {
+      "id": "research/source/audio-research-sp9",
+      "model": "Audio Research SP9",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "phono",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rec_out",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "audio-research-sp9",
+          "roles": [
+            "home_listening"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Line and phono preamplifier",
+            "physicalInputTypes": [
+              "rca_line",
+              "phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_line",
+              "rec_out"
+            ],
+            "frequencyResponseHz": [
+              5,
+              50000
+            ],
+            "frequencyResponseToleranceDb": 0.5,
+            "lineOutputVoltageStatement": "Preliminary rated output 2 V RMS, 5 Hz–50 kHz, 60 kΩ load; not maximum output.",
+            "lineOutputImpedanceConditions": "Main output 500 Ω; recorder 850 Ω. Recommended load 60 kΩ/100 pF, minimum 20 kΩ, maximum 1000 pF.",
+            "distortionStatement": "Preliminary <0.01% at 2 V RMS output; frequency not stated for limit.",
+            "phonoRiaaAccuracy": "±0.3 dB, 30 Hz–40 kHz."
+          },
+          "note": "Original SP9, not MkII or MkIII. Line preamp and phono stages do not power passive speakers. Published load conditions are not automatic wiring approval."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/SP9_Manual.pdf#page=14",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original 1987 SP9 manual preliminary specifications page 12 visually inspected: line response ±0.5 dB 5 Hz–50 kHz; RIAA ±0.3 dB 30 Hz–40 kHz; phono to tape/main gain 46/66 dB, line to main 20 dB; line/phono load 50/40 kΩ; main/recorder output 500/850 Ω; rated 2 V RMS into 60 kΩ; recommended 60 kΩ/100 pF, minimum 20 kΩ and maximum 1000 pF."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/source/cambridge-audio-dacmagic-100",
       "model": "Cambridge Audio DacMagic 100",
       "aliases": [],
@@ -33054,6 +33643,80 @@
       }
     },
     {
+      "id": "research/source/minidsp-2x4",
+      "model": "miniDSP 2x4",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "rca_line",
+            "scope": "source documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "minidsp-2x4",
+          "roles": [
+            "home_listening"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Analogue-input digital signal processor",
+            "physicalInputTypes": [
+              "rca_line"
+            ],
+            "physicalOutputTypes": [
+              "rca_line"
+            ],
+            "lineOutputVoltageStatement": "Manufacturer up to 0.9 V RMS; input up to 2 V RMS. Exact configuration and test conditions not specified."
+          },
+          "note": "Original unbalanced 2x4, not 2x4 HD or Balanced 2x4. A line-level processor needs a downstream amplifier. Do not infer crossover settings, channel routing or safe output level."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.minidsp.com/aboutus/news/33-products/products/minidsp-in-a-box/products/minidsp-in-a-box/minidsp-2x4",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer 2011 product comparison distinguishes unbalanced miniDSP 2x4 from Balanced 2x4. Unbalanced input level up to 2 V RMS and output up to 0.9 V RMS; applications crossover, sub processing and tuning."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/source/nad-c-538",
       "model": "NAD C 538",
       "aliases": [],
@@ -33480,6 +34143,62 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Modi 3+ manual identifies stereo RCA analogue outputs, optical and coaxial digital inputs and a Micro USB data/power input. Separate 5 V power socket needed when USB data connection does not supply power. Excludes Modi 3 and Modi+."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/source/smsl-d1",
+      "model": "SMSL D1",
+      "aliases": [],
+      "categories": [
+        "source"
+      ],
+      "goalTags": [
+        "digital_playback",
+        "home_listening",
+        "role:digital_playback"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "source",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "smsl-d1",
+          "roles": [
+            "digital_playback"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "sourceKind": "Digital-to-analogue converter (DAC)",
+            "hasBuiltInDac": true
+          },
+          "note": "Limited exact-model identity comparison; do not infer connectors, gain or sound quality from the DAC chip. D1 is not a D1se or D1se2."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/portal/product/detail/id/937.html",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Exact manufacturer D1 product introduction names the ROHM BD34352EKV DAC. Technical diagrams are image-only in retrieved page; connector, output voltage and measurement conditions not established."
           ],
           "checkedDate": "2026-12-03"
         }
@@ -35637,6 +36356,94 @@
       }
     },
     {
+      "id": "research/speaker/ascend-acoustics-cbm-170-se",
+      "model": "Ascend Acoustics CBM-170 SE",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "ascend-acoustics-cbm-170-se",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_bookshelf",
+            "speakerMinimumImpedanceOhms": null,
+            "speakerSensitivityDb": null,
+            "speakerSensitivityBasis": null,
+            "sensitivityMeasurementCondition": "Manual states 89 dB without measurement reference.",
+            "manufacturerNominalLoadDescription": "8 Ω nominal; minimum unknown.",
+            "responseMinus3DbHz": [
+              58,
+              22000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "powerHandlingStatement": "25–200 W, explicitly unclipped peaks; no continuous rating.",
+            "wooferInches": 6.5
+          },
+          "note": "Original SE version, not SE2. Unknown sensitivity basis withheld from structured sensitivity field; peak power range is not continuous handling."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://manuzoid.com/manuals/OMN9N-Ascend%20Acoustics%20CBM-170%20SE%20Owner%27s%20manual",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer multi-model owner's manual specifications, exact CBM-170 SE column: 58 Hz–22 kHz ±3 dB, 8 Ω nominal, 25–200 W unclipped peaks, 89 dB sensitivity without reference, rear port bass reflex, 6.5-inch woofer."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms",
+          "research.speakerSensitivityBasis",
+          "research.speakerSensitivityDb"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/boston-acoustics-cr65",
       "model": "Boston Acoustics CR65",
       "aliases": [],
@@ -35893,6 +36700,96 @@
       "review": {
         "status": "source_specific_not_independently_measured",
         "unknowns": []
+      }
+    },
+    {
+      "id": "research/speaker/bowers-wilkins-matrix-804",
+      "model": "Bowers & Wilkins Matrix 804",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_floorstanding",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "bowers-wilkins-matrix-804",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_floorstanding",
+            "speakerMinimumImpedanceOhms": null,
+            "manufacturerNominalLoadDescription": "8 Ω nominal; manufacturer states not below 4 Ω, actual measured minimum not supplied.",
+            "speakerSensitivityDb": 89,
+            "speakerSensitivityBasis": "2_83_V_at_1_m",
+            "responseMinus6DbHz": [
+              26,
+              22000
+            ],
+            "speakerFrequencyRangeHz": [
+              31,
+              20000
+            ],
+            "frequencyRangeToleranceDb": 2,
+            "powerHandlingStatement": "Manufacturer suggests 50–200 W amplifier output into 4 Ω.",
+            "wooferInches": 6.5,
+            "tweeterInches": 1
+          },
+          "note": "Matrix 804, not later Nautilus or 800-series revisions. Manufacturer impedance floor is not an exact measured minimum. Amplifier recommendation is not a pairing approval."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_northamerica_shared/default/dwf31e8e99/archive-manuals/eng_ft00010_matrix-804_manual.pdf#page=4",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original Matrix 804 column visually reviewed: −6 dB range 26 Hz–22 kHz; free-field listening axis ±2 dB 31 Hz–20 kHz; sensitivity 89 dB SPL 2.83 V/1 m; nominal 8 Ω not falling below 4 Ω; suggested amp output 50–200 W into 4 Ω; separate 165 mm bass and bass/midrange, 26 mm tweeter."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
       }
     },
     {
@@ -46307,6 +47204,104 @@
         "unknowns": [
           "research.mainSpeakerHighPass"
         ]
+      }
+    },
+    {
+      "id": "research/subwoofer/velodyne-impact-10",
+      "model": "Velodyne Impact 10",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "lfe",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "velodyne-impact-10",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "wooferInches": 10,
+            "internalAmplificationWatts": 150,
+            "internalAmplificationConditions": "150 W RMS, separate 250 W dynamic rating.",
+            "responseMinus3DbHz": [
+              32,
+              140
+            ],
+            "mainSpeakerHighPass": false,
+            "physicalInputTypes": [
+              "rca_line",
+              "lfe",
+              "speaker_level"
+            ],
+            "physicalOutputTypes": [
+              "speaker_level"
+            ],
+            "controls": [
+              "50–200 Hz low-pass",
+              "0°/180° phase"
+            ]
+          },
+          "note": "Full-range speaker-level output does not high-pass the main speakers. No wiring or acoustic headroom approval."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.velodyneacoustics.com/pdf/impact/ImpactDatasheet.pdf#page=2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "June 2013 Rev A factory data sheet p2 visually inspected: Impact-10 column, 150 W RMS, 250 W dynamic, 10-inch forward driver, 32–140 Hz ±3 dB, 50–200 Hz low-pass, full-range speaker-level stereo output, RCA/LFE/speaker-level inputs, phase 0/180."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
       }
     },
     {

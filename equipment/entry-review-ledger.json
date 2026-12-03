@@ -10452,6 +10452,390 @@
       "testedScenarios": [
         "tests/reviewed-speakers-batch21.test.mjs"
       ]
+    },
+    "research/amp/jvc-fs-sd990": {
+      "model": "JVC FS-SD990",
+      "fingerprint": "2691564c",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/83455/Jvc-Fs-Sd550.html?page=24",
+          "claims": "Original shared FS-SD550/770/990 operating instructions, printed p22: center unit minimum 19 W/ch into 4 Ω 80 Hz–20 kHz at ≤10% THD; MD/AUX line in/out, optical CD out, speaker terminals 4–16 Ω, sub out, phones. Exact FS-SD990 included speakers 8 cm cones, 4 Ω. North American 120 V/60 Hz."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Compact matched system. The high-distortion 19 W rating does not establish clean output or safe replacement-speaker pairing. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/amp/smsl-da-1": {
+      "model": "SMSL DA-1",
+      "fingerprint": "53ae48cf",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.smsl-audio.com/upload/portal/download/DA1Manual.pdf#page=6",
+          "claims": "Factory manual English pp6–7 visually inspected: TPA3118, 65 W ×2 at 4 Ω without matched conditions, response 20 Hz–20 kHz tolerance unspecified, 0.03% THD+N independent, 530 mV RMS sensitivity; rear RCA input, speaker terminals and 15–24 V DC. Front volume knob."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Use the correct power adapter and check load requirements. Do not treat the advertised power as continuous clean output. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/amp/audio-research-d400": {
+      "model": "Audio Research D400",
+      "fingerprint": "af96fea8",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/D400_Manual.pdf#page=14",
+          "claims": "Factory preliminary specification page 12 visually inspected: 200 W/ch 8 Ω and 400 W/ch 4 Ω at AC120 V/60 Hz; power bandwidth −3 dB 4 Hz–100 kHz; 1.91 V RMS input for rated output, 26.4 dB gain, 150 kΩ unbalanced or 300 kΩ differential balanced input. Peak current separate. No matched THD limit in table."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Preliminary published figures are contextual; this is a power amplifier, not a source or volume-controlled integrated amplifier. Verify actual revision, mains and load. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/source/audio-research-sp9": {
+      "model": "Audio Research SP9",
+      "fingerprint": "84d82f18",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/SP9_Manual.pdf#page=14",
+          "claims": "Original 1987 SP9 manual preliminary specifications page 12 visually inspected: line response ±0.5 dB 5 Hz–50 kHz; RIAA ±0.3 dB 30 Hz–40 kHz; phono to tape/main gain 46/66 dB, line to main 20 dB; line/phono load 50/40 kΩ; main/recorder output 500/850 Ω; rated 2 V RMS into 60 kΩ; recommended 60 kΩ/100 pF, minimum 20 kΩ and maximum 1000 pF."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original SP9, not MkII or MkIII. Line preamp and phono stages do not power passive speakers. Published load conditions are not automatic wiring approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/source/minidsp-2x4": {
+      "model": "miniDSP 2x4",
+      "fingerprint": "836e77df",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.minidsp.com/aboutus/news/33-products/products/minidsp-in-a-box/products/minidsp-in-a-box/minidsp-2x4",
+          "claims": "Manufacturer 2011 product comparison distinguishes unbalanced miniDSP 2x4 from Balanced 2x4. Unbalanced input level up to 2 V RMS and output up to 0.9 V RMS; applications crossover, sub processing and tuning."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original unbalanced 2x4, not 2x4 HD or Balanced 2x4. A line-level processor needs a downstream amplifier. Do not infer crossover settings, channel routing or safe output level. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/source/smsl-d1": {
+      "model": "SMSL D1",
+      "fingerprint": "be071be9",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.smsl-audio.com/portal/product/detail/id/937.html",
+          "claims": "Exact manufacturer D1 product introduction names the ROHM BD34352EKV DAC. Technical diagrams are image-only in retrieved page; connector, output voltage and measurement conditions not established."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Limited exact-model identity comparison; do not infer connectors, gain or sound quality from the DAC chip. D1 is not a D1se or D1se2. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/speaker/bowers-wilkins-matrix-804": {
+      "model": "Bowers & Wilkins Matrix 804",
+      "fingerprint": "bf9e2028",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_northamerica_shared/default/dwf31e8e99/archive-manuals/eng_ft00010_matrix-804_manual.pdf#page=4",
+          "claims": "Original Matrix 804 column visually reviewed: −6 dB range 26 Hz–22 kHz; free-field listening axis ±2 dB 31 Hz–20 kHz; sensitivity 89 dB SPL 2.83 V/1 m; nominal 8 Ω not falling below 4 Ω; suggested amp output 50–200 W into 4 Ω; separate 165 mm bass and bass/midrange, 26 mm tweeter."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Matrix 804, not later Nautilus or 800-series revisions. Manufacturer impedance floor is not an exact measured minimum. Amplifier recommendation is not a pairing approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/speaker/ascend-acoustics-cbm-170-se": {
+      "model": "Ascend Acoustics CBM-170 SE",
+      "fingerprint": "6665a4e7",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuzoid.com/manuals/OMN9N-Ascend%20Acoustics%20CBM-170%20SE%20Owner%27s%20manual",
+          "claims": "Manufacturer multi-model owner's manual specifications, exact CBM-170 SE column: 58 Hz–22 kHz ±3 dB, 8 Ω nominal, 25–200 W unclipped peaks, 89 dB sensitivity without reference, rear port bass reflex, 6.5-inch woofer."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original SE version, not SE2. Unknown sensitivity basis withheld from structured sensitivity field; peak power range is not continuous handling. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/subwoofer/velodyne-impact-10": {
+      "model": "Velodyne Impact 10",
+      "fingerprint": "9c9f15cb",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.velodyneacoustics.com/pdf/impact/ImpactDatasheet.pdf#page=2",
+          "claims": "June 2013 Rev A factory data sheet p2 visually inspected: Impact-10 column, 150 W RMS, 250 W dynamic, 10-inch forward driver, 32–140 Hz ±3 dB, 50–200 Hz low-pass, full-range speaker-level stereo output, RCA/LFE/speaker-level inputs, phase 0/180."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Full-range speaker-level output does not high-pass the main speakers. No wiring or acoustic headroom approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/headphone/focal-elex": {
+      "model": "Focal Elex",
+      "fingerprint": "eaf58e33",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://media.focal-naim.com/dam/elex/notice_elex_74_124.pdf#page=3",
+          "claims": "Manufacturer exact ELEX user manual page 3 visually reviewed: 1.8 m four-pin XLR balanced and 6.35 mm TRS unbalanced cables included; headphone connection directions. No nominal impedance or sensitivity in inspected page."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Exact Elex manual establishes cable choices, not drive requirements. Impedance and sensitivity remain unverified; never adapt a balanced amplifier output to a common-ground plug without approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/headphone/drop-epos-pc38x": {
+      "model": "Drop + EPOS PC38X",
+      "fingerprint": "5fd185b3",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.plus/m/0b08f9bcf46593837fd3ea0682a9478d9e17a9c8fd31ab622102f9829aab98cd.pdf",
+          "claims": "EPOS/Drop manufacturer product sheet pp1–2 visually inspected: exact black 1001108/yellow 1000260 PC38X, open dynamic around-ear, 28 Ω, headphone 10–30000 Hz tolerance unspecified, dual/single 3.5 mm cables. Microphone 50–16000 Hz, bidirectional, −38 dBV/Pa; no headphone sensitivity listed."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Microphone sensitivity is not headphone sensitivity. Listening comparison only; host microphone wiring and power remain unqualified. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
+    },
+    "research/amp/sansui-5000x": {
+      "model": "Sansui 5000X",
+      "fingerprint": "78c76dc1",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/4384077/Sansui-5000x.html?page=22",
+          "claims": "Original 5000X operating manual p21: continuous/music power sections include 85/85 W at 4 Ω and 60/60 W at 8 Ω, separate 200/160 W music figures; OCR alignment incomplete for THD and bandwidth. Phono, AUX, microphone, tape recording and speaker selectors documented."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original 5000X, not Z-5000X. Keep historical reported figures contextual until full power table conditions are visually confirmed. No simultaneous speaker-load approval. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-final-mixed-batch22.test.mjs"
+      ]
     }
   },
   "examples": {}

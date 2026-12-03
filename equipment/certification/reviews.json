@@ -5929,6 +5929,222 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/jvc-fs-sd990": {
+      "fingerprint": "62089eacaa11364d",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/83455/Jvc-Fs-Sd550.html?page=24",
+          "fields": "Original shared FS-SD550/770/990 operating instructions, printed p22: center unit minimum 19 W/ch into 4 Ω 80 Hz–20 kHz at ≤10% THD; MD/AUX line in/out, optical CD out, speaker terminals 4–16 Ω, sub out, phones. Exact FS-SD990 included speakers 8 cm cones, 4 Ω. North American 120 V/60 Hz."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/smsl-da-1": {
+      "fingerprint": "2ac9d66e5f315721",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/DA1Manual.pdf#page=6",
+          "fields": "Factory manual English pp6–7 visually inspected: TPA3118, 65 W ×2 at 4 Ω without matched conditions, response 20 Hz–20 kHz tolerance unspecified, 0.03% THD+N independent, 530 mV RMS sensitivity; rear RCA input, speaker terminals and 15–24 V DC. Front volume knob."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/audio-research-d400": {
+      "fingerprint": "8278fa81cff40a7a",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/D400_Manual.pdf#page=14",
+          "fields": "Factory preliminary specification page 12 visually inspected: 200 W/ch 8 Ω and 400 W/ch 4 Ω at AC120 V/60 Hz; power bandwidth −3 dB 4 Hz–100 kHz; 1.91 V RMS input for rated output, 26.4 dB gain, 150 kΩ unbalanced or 300 kΩ differential balanced input. Peak current separate. No matched THD limit in table."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/audio-research-sp9": {
+      "fingerprint": "22043ade0b5ff6fa",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://audioresearch.com/new_website/wp-content/uploads/2024/11/SP9_Manual.pdf#page=14",
+          "fields": "Original 1987 SP9 manual preliminary specifications page 12 visually inspected: line response ±0.5 dB 5 Hz–50 kHz; RIAA ±0.3 dB 30 Hz–40 kHz; phono to tape/main gain 46/66 dB, line to main 20 dB; line/phono load 50/40 kΩ; main/recorder output 500/850 Ω; rated 2 V RMS into 60 kΩ; recommended 60 kΩ/100 pF, minimum 20 kΩ and maximum 1000 pF."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/minidsp-2x4": {
+      "fingerprint": "a21fb6afba0d334f",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.minidsp.com/aboutus/news/33-products/products/minidsp-in-a-box/products/minidsp-in-a-box/minidsp-2x4",
+          "fields": "Manufacturer 2011 product comparison distinguishes unbalanced miniDSP 2x4 from Balanced 2x4. Unbalanced input level up to 2 V RMS and output up to 0.9 V RMS; applications crossover, sub processing and tuning."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/source/smsl-d1": {
+      "fingerprint": "91c93979d34561af",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/portal/product/detail/id/937.html",
+          "fields": "Exact manufacturer D1 product introduction names the ROHM BD34352EKV DAC. Technical diagrams are image-only in retrieved page; connector, output voltage and measurement conditions not established."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/bowers-wilkins-matrix-804": {
+      "fingerprint": "acf7fb7211582454",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.bowerswilkins.com/on/demandware.static/-/Library-Sites-bowers_northamerica_shared/default/dwf31e8e99/archive-manuals/eng_ft00010_matrix-804_manual.pdf#page=4",
+          "fields": "Original Matrix 804 column visually reviewed: −6 dB range 26 Hz–22 kHz; free-field listening axis ±2 dB 31 Hz–20 kHz; sensitivity 89 dB SPL 2.83 V/1 m; nominal 8 Ω not falling below 4 Ω; suggested amp output 50–200 W into 4 Ω; separate 165 mm bass and bass/midrange, 26 mm tweeter."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/ascend-acoustics-cbm-170-se": {
+      "fingerprint": "b0d4628166cccffb",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manuzoid.com/manuals/OMN9N-Ascend%20Acoustics%20CBM-170%20SE%20Owner%27s%20manual",
+          "fields": "Manufacturer multi-model owner's manual specifications, exact CBM-170 SE column: 58 Hz–22 kHz ±3 dB, 8 Ω nominal, 25–200 W unclipped peaks, 89 dB sensitivity without reference, rear port bass reflex, 6.5-inch woofer."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/velodyne-impact-10": {
+      "fingerprint": "56110cbd8f8d18ef",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.velodyneacoustics.com/pdf/impact/ImpactDatasheet.pdf#page=2",
+          "fields": "June 2013 Rev A factory data sheet p2 visually inspected: Impact-10 column, 150 W RMS, 250 W dynamic, 10-inch forward driver, 32–140 Hz ±3 dB, 50–200 Hz low-pass, full-range speaker-level stereo output, RCA/LFE/speaker-level inputs, phase 0/180."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/headphone/focal-elex": {
+      "fingerprint": "a77c71c9425deb2d",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://media.focal-naim.com/dam/elex/notice_elex_74_124.pdf#page=3",
+          "fields": "Manufacturer exact ELEX user manual page 3 visually reviewed: 1.8 m four-pin XLR balanced and 6.35 mm TRS unbalanced cables included; headphone connection directions. No nominal impedance or sensitivity in inspected page."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/headphone/drop-epos-pc38x": {
+      "fingerprint": "af99023bc00319d0",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://manuals.plus/m/0b08f9bcf46593837fd3ea0682a9478d9e17a9c8fd31ab622102f9829aab98cd.pdf",
+          "fields": "EPOS/Drop manufacturer product sheet pp1–2 visually inspected: exact black 1001108/yellow 1000260 PC38X, open dynamic around-ear, 28 Ω, headphone 10–30000 Hz tolerance unspecified, dual/single 3.5 mm cables. Microphone 50–16000 Hz, bidirectional, −38 dBV/Pa; no headphone sensitivity listed."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/sansui-5000x": {
+      "fingerprint": "50011f5daf5aad4f",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.manualslib.com/manual/4384077/Sansui-5000x.html?page=22",
+          "fields": "Original 5000X operating manual p21: continuous/music power sections include 85/85 W at 4 Ω and 60/60 W at 8 Ω, separate 200/160 W music figures; OCR alignment incomplete for THD and bandwidth. Phono, AUX, microphone, tape recording and speaker selectors documented."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}
