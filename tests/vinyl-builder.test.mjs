@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {vinylRoute,vinylCompareHref} from '../system-builder/vinyl/engine.mjs';
+import {vinylRoute,vinylCompareHref,vinylNextSteps} from '../system-builder/vinyl/engine.mjs';
 import {buildEquipmentComparison} from '../equipment/comparison-model.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url),'utf8'));
 const cases=[
@@ -214,4 +214,18 @@ test('ART and Fosi phono stages preserve known and unknown input loading',()=>{
  assert.equal(row('inputResistanceOhms').right.known,false);
  assert.deepEqual(row('inputCapacitancePf').left.value,[100,200]);
  assert.equal(row('inputCapacitancePf').right.known,false);
+});
+
+test('vinyl guidance proposes verified fixes, retaining selected equipment',()=>{
+ const q={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',stageId:'none',destinationId:'research/speaker/edifier-mr3-studio',input:'line',downstreamId:'unknown'};
+ const g=vinylNextSteps(catalog,q);
+ assert.ok(g.options.length);
+ for(const o of g.options){assert.equal(o.selection.turntableId,q.turntableId);assert.equal(o.selection.destinationId,q.destinationId);assert.equal(vinylRoute(catalog,o.selection).status,'documented_route');assert.notEqual(o.selection.stageId,'none');}
+ const direct={...q,turntableId:'research/turntable/fluance-rt81',mode:'phono'};
+ const opt=vinylNextSteps(catalog,direct).options[0];assert.equal(opt.buys,0);assert.equal(opt.selection.mode,'line');
+ const uncertain=vinylNextSteps(catalog,{...q,cartridge:'unknown'});assert.equal(uncertain.options.length,0);assert.match(uncertain.tasks.join(' '),/cartridge/);
+ const passive=vinylNextSteps(catalog,{...q,destinationId:'generic-passive'});assert.ok(passive.options.length);for(const o of passive.options)assert.match(o.chain.join(' '),/Compatible passive speakers/);
+ const existing={...q,stageId:'research/phono_preamp/fluance-pa10'};assert.equal(vinylNextSteps(catalog,existing).options.length,0);
+ const double={...existing,turntableId:'research/turntable/fluance-rt81',mode:'line'};assert.equal(vinylNextSteps(catalog,double).options[0].buys,0);
+ const notKnown=vinylNextSteps(catalog,{...q,destinationId:'unknown'});assert.equal(notKnown.options.length,0);assert.match(notKnown.tasks.join(' '),/exact amplifier/);
 });

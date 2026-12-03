@@ -71,3 +71,51 @@ export function vinylCompareHref(catalog,id,category){
  const other=catalog.records.find(r=>r.id!==id&&r.categories.includes(category));
  return '/system-check/compare/?type='+encodeURIComponent(category)+'&left='+encodeURIComponent(id)+(other?'&right='+encodeURIComponent(other.id):'');
 }
+
+/** Find source-backed fixes, not inferred compatibility. Never change the record player
+ * or the cartridge assumption. Retain selected receiving equipment when possible. */
+export function vinylNextSteps(catalog,q){
+ const t=spec(lookup(catalog,q.turntableId,'turntable'),'turntable');
+ const d=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
+ const stages=catalog.records.filter(r=>r.categories.includes('phono_preamp'));
+ const name=id=>catalog.records.find(r=>r.id===id)?.model||VINYL_DESTINATIONS.find(r=>r.id===id)?.model||id;
+ const current=vinylRoute(catalog,q);
+ const tasks=[];
+ if(!t)return {tasks:['Choose the record player first. We will check the type of signal it sends.'],options:[]};
+ if(!d||d.kind==='unknown')tasks.push('Choose the exact amplifier or speakers you want to connect. Powered speakers have an amplifier inside; ordinary passive speakers need a separate amplifier.');
+ if(q.cartridge!=='factory')tasks.push('Check the cartridge (the small part that holds the needle). Choose Original factory cartridge only if it is still fitted, or you are planning to buy the original setup.');
+ if(t.outputModes?.length===1&&q.mode!==t.outputModes[0])tasks.push('This record player only has '+t.outputModes[0].toUpperCase()+' output. Select that setting; it is not an optional switch on this model.');
+ if(d?.kind==='passive')tasks.push('Keep your passive speakers, but add a speaker amplifier between the record player and speakers. Check the amplifier and your exact speakers separately.');
+ if(d?.kind==='preamp'&&(!q.downstreamId||['unknown','generic-passive'].includes(q.downstreamId)))tasks.push('The WiiM Ultra cannot power ordinary speakers. Add an amplifier or choose powered speakers and connect them to its LINE output.');
+ if(d&&['powered','amplifier','preamp'].includes(d.kind)&&!d.inputs.includes(q.input))tasks.push('Available inputs on '+d.model+': '+d.inputs.map(x=>x==='line'?'LINE / AUX / CD (regular audio input)':'PHONO MM (for a compatible record player)').join(' or ')+'.');
+ if(current.status==='documented_route')return {tasks,options:[]};
+ if(!d||d.kind==='unknown'||!Array.isArray(t.outputModes)||!t.outputModes.length||q.cartridge!=='factory')return {tasks,options:[]};
+ const dests=d.kind==='passive'?VINYL_DESTINATIONS.filter(x=>x.kind==='amplifier'): [d];
+ const candidates=[];
+ for(const dest of dests){
+  let downstreams=dest.kind==='preamp'?(q.downstreamId&&!['unknown','generic-passive'].includes(q.downstreamId)?[q.downstreamId]:VINYL_DESTINATIONS.filter(x=>['amplifier','powered'].includes(x.kind)&&(q.downstreamId!=='generic-passive'||x.kind==='amplifier')).map(x=>x.id)):[q.downstreamId||'unknown'];
+  for(const downstreamId of downstreams)for(const mode of t.outputModes)for(const input of dest.inputs)for(const stageId of ['none',...stages.map(s=>s.id)]){
+    const next={...q,mode,input,stageId,destinationId:dest.id,downstreamId};
+    const r=vinylRoute(catalog,next);
+    if(r.status!=='documented_route')continue;
+    const changes=[];
+    if(mode!==q.mode)changes.push(mode==='line'?'Set the record player to LINE (its built-in phono preamp is on).':'Use the record player’s PHONO output (the raw signal from the needle).');
+    if(stageId!==q.stageId)changes.push(stageId==='none'?'Remove or bypass the separate phono preamp; this route already has one.':(q.stageId&&q.stageId!=='none'?'Replace the selected phono preamp with ':'Add a phono preamp: ')+name(stageId)+'.');
+    if(dest.id!==q.destinationId)changes.push('Add '+dest.model+' before your passive speakers.');
+    if(input!==q.input)changes.push('Use the '+(input==='line'?'LINE / AUX / CD':'PHONO MM')+' input on '+dest.model+'.');
+    if(dest.kind==='preamp'&&downstreamId!==q.downstreamId)changes.push('Connect the WiiM Ultra LINE OUT to '+name(downstreamId)+' using its LINE input.');
+    if(!changes.length)continue;
+    const buys=Number(stageId!=='none'&&stageId!==q.stageId)+Number(dest.id!==q.destinationId)+Number(dest.kind==='preamp'&&downstreamId!==q.downstreamId);
+    const score=buys*100+changes.length*3+Number(stageId!=='none');
+    candidates.push({selection:next,changes,chain:r.chain,score,buys});
+  }
+ }
+ candidates.sort((a,b)=>a.score-b.score||a.selection.stageId.localeCompare(b.selection.stageId));
+ const options=[];const seen=new Set();
+ for(const c of candidates){
+  const sig=[c.selection.mode,c.selection.input,c.selection.stageId==='none'?'none':c.selection.stageId,c.selection.destinationId,c.selection.downstreamId].join('|');
+  if(!seen.has(sig)){seen.add(sig);options.push(c);}if(options.length===3)break;
+ }
+ if(!options.length)tasks.push('We could not confirm a corrected combination using the documented equipment. This is not proof the equipment cannot work. Check the manuals or choose another documented component.');
+ return {tasks,options};
+}
