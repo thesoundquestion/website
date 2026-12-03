@@ -82,3 +82,10 @@ test('existing reveal artwork is pinned, local and never present in the initial 
  assert.match(html,/id="speaker-reveal-image"[^>]*alt="" hidden/);
  assert.doesNotMatch(html,/id="speaker-reveal-image"[^>]*src=/);
 });
+
+test('experimental graph view retains raw and compensated vectors with identical point counts', () => {
+ const page=readFileSync(new URL('../library/behind-the-experiments/index.html',import.meta.url),'utf8');
+ const paths=[...page.matchAll(/data-raw-d="([^"]+)" data-compensated-d="([^"]+)"/g)];
+ assert.equal(paths.length,8);
+ for(const [,raw,comp] of paths){assert.equal(raw.match(/[ML]/g).length,107);assert.equal(comp.match(/[ML]/g).length,107);assert.notEqual(raw,comp);}
+});

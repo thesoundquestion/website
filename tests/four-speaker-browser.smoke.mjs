@@ -97,6 +97,13 @@ try {
     await page.getByText('Reveal the models, measurements and listening observations',{exact:true}).click();
     assert.equal(await page.locator('[data-trace]').count(),8);
     assert.equal(await page.locator('#speaker-results').evaluate(node=>node.open),true);
+    const trace=page.locator('#speaker-results [data-trace]').first();
+    const compensated=await trace.getAttribute('d');
+    await page.getByRole('button',{name:'Raw measurements',exact:true}).click();
+    assert.equal(await trace.getAttribute('d'),await trace.getAttribute('data-raw-d'));
+    assert.notEqual(await trace.getAttribute('d'),compensated);
+    await page.getByRole('button',{name:'Compensated (experimental)',exact:true}).click();
+    assert.equal(await trace.getAttribute('d'),compensated);
     const legends=page.locator('.speaker-graph-legend');
     assert.equal(await legends.count(),2);
     const charts=page.locator('#speaker-results svg:has([data-trace])');
