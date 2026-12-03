@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 178,
-    "source_review_pending": 102,
+    "admitted_comparison_only": 183,
+    "source_review_pending": 97,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -993,7 +993,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/audeze-lcd-x-2021"
     },
     {
       "model": "Audio-Technica ATH-R70x",
@@ -1210,7 +1211,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/epos-h6pro-closed"
     },
     {
       "model": "Polk Signature Elite ES10",
@@ -1229,7 +1231,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/kz-zsx"
     },
     {
       "model": "Tangzu Wan'er II",
@@ -1238,7 +1241,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/tangzu-waner-ii"
     },
     {
       "model": "Truthear ZERO (Blue)",
@@ -2474,7 +2478,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone/kz-castor-bass"
     },
     {
       "model": "LETSHUOER S12",

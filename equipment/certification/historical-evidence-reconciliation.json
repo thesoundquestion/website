@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 436,
-    "datedEvidence": 398,
+    "records": 441,
+    "datedEvidence": 403,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 428,
+    "withPriorReviewNotes": 433,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 598
+    "sourceReferences": 604
   },
   "records": [
     {
@@ -14583,6 +14583,164 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Manufacturer S12 PRO listing: 14.8 mm planar driver, 16 Ω ±1 Ω, 102 dB sensitivity without reference; interchangeable 2.5/3.5/4.4 mm plugs, 0.78 mm dual pin."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/epos-h6pro-closed",
+      "model": "EPOS H6PRO Closed",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.eposaudio.com/globalassets/__pim/products/h6-series/h6pro---closed---green/3e6ae19a-9a78-4fee-a8bc-ae04ab3eb042_37374_fact-sheet-h6pro-closed_en_original.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Closed dynamic 42 mm, 28 Ω, 117 dB SPL at 1 kHz/1 V RMS; THD <0.7% at same condition; 20–20000 Hz tolerance unstated; PC split 3.5 mm and console combined 3.5 mm cables, detachable bidirectional microphone. Page 2 visually inspected."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/tangzu-waner-ii",
+      "model": "Tangzu Wan'er II",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://tangzu.net/uk/products/pre-ordertangzu-waner-sg-2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "WANER S.G 2 exact specification panel: 10 mm PET dynamic, 19 Ω at 1 kHz with 20% tolerance, 113.5 dB at 1 kHz without voltage/power reference; 20–20000 Hz tolerance unstated; 0.78 mm flat two-pin. Lower page contains original WANER 20 Ω specifications; do not mix versions."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/kz-zsx",
+      "model": "KZ ZSX",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://kz-audio.com/kz-zsx.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Exact ZSX manufacturer specification panel: impedance 24 Ω (rendered 24Q), 111 dB sensitivity without reference, 7–40000 Hz tolerance unspecified; 3.5 mm plug and 0.75 mm two-pin. Optional microphone cable; not ZSX Pro."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/kz-castor-bass",
+      "model": "KZ Castor Bass Edition",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://kz-audio.com/kz-castor.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Harman Target with Improved Bass variant: impedance range 16–20 Ω; sensitivity 103±3 dB with no reference; separate standard variant 31–35 Ω and 105±3 dB. 3.5 mm plug, 0.75 mm pins; 20–40000 Hz tolerance unstated."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone/audeze-lcd-x-2021",
+      "model": "Audeze LCD-X (2021)",
+      "categories": [
+        "headphone"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.audeze.com/hc/en-us/articles/360061746731-Info-on-the-late-2020-LCD-X-and-XC-driver-update-with-serials-and-production-dates",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Audeze identifies LCD-X late-2020 driver update starting 23 Nov 2020 at serial 7527600 leather and 7527615 leather-free."
+            ]
+          },
+          {
+            "url": "https://www.audeze.com/products/lcd-x",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Current LCD-X table: open planar, 20 Ω, 103 dB per mW at drum reference point, 10–50000 Hz no tolerance, THD <0.1% at 100 dB SPL. Current page is not separately dated 2021; figures are current manufacturer reference, not guaranteed historical specimen."
             ]
           }
         ],

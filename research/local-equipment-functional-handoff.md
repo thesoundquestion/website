@@ -90,3 +90,8 @@ Eleven source comparisons bring the draft to 430 canonical, 194/302 admitted, 10
 ## IEM intake 10, December 3
 
 Six comparison-only IEMs: 436 canonical, 200/302 admitted, 102 pending, four matches, 33 separate holds. Sensitivity reference mismatch and unspecified S12 Pro reference explicitly tested; no listening level, power, pairing or shopping approval. Manual review and functional qualification remain open. See private recovery manifest.
+
+
+## Headphone intake 11, December 3
+
+Five listening comparisons: 441 canonical, 205/302 admitted, 97 pending, four matches, 33 separate holds. Castor bass variant impedance range retained rather than a fabricated nominal value; exact 2021 LCD-X ratings unverified, current table contextual only. No microphone wiring, pairing, power, shopping or price approval. Manual review and functional qualification remain open.

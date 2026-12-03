@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 436,
+    "total": 441,
     "baseline": 197,
     "high": 233,
-    "medium": 95,
+    "medium": 100,
     "lower": 108,
     "grandfathered": 195,
-    "certified": 241,
+    "certified": 246,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -3785,6 +3785,20 @@
       "fingerprint": "3c8cae754827ff78"
     },
     {
+      "id": "research/headphone/audeze-lcd-x-2021",
+      "model": "Audeze LCD-X (2021)",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 3,
+      "fingerprint": "3690a92eb5fdbf89"
+    },
+    {
       "id": "research/headphone/audio-technica-ath-m40x",
       "model": "Audio-Technica ATH-M40x",
       "categories": [
@@ -3839,6 +3853,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 0,
       "fingerprint": "ec1f4e9d8a3ce6d3"
+    },
+    {
+      "id": "research/headphone/epos-h6pro-closed",
+      "model": "EPOS H6PRO Closed",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "84fab5d8ffa07244"
     },
     {
       "id": "research/headphone/fiio-ft1-pro",
@@ -3923,6 +3951,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "3546649a858086fb"
+    },
+    {
+      "id": "research/headphone/kz-castor-bass",
+      "model": "KZ Castor Bass Edition",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "efc18cefb335755b"
+    },
+    {
+      "id": "research/headphone/kz-zsx",
+      "model": "KZ ZSX",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "7f658ad033484954"
     },
     {
       "id": "research/headphone/letshuoer-s12",
@@ -4105,6 +4161,20 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "4c2fd425e5af6d5b"
+    },
+    {
+      "id": "research/headphone/tangzu-waner-ii",
+      "model": "Tangzu Wan'er II",
+      "categories": [
+        "headphone"
+      ],
+      "risk": "medium",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "5ae6d478345ab73e"
     },
     {
       "id": "research/headphone/truthear-hexa",
