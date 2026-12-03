@@ -23,7 +23,7 @@ const choices={
   pa:{select:$('sb-purpose-pa'),other:$('sb-purpose-pa-other'),kind:'powered_pa_speaker'}
 };
 const recModes=new Set(['vocal','songwriter','drums','band','podcast','stream']);
-let catalog=null,prices=null,loadPending=null;
+let catalog=null,prices=null,loadPending=null,hasRun=false;
 const node=(tag,cls,value)=>{
   const item=document.createElement(tag);
   if(cls)item.className=cls;
@@ -107,22 +107,21 @@ async function showMode(){
   $('sb-purpose-description').textContent=CREATING_GOALS[id].why+
     ' You can leave the owned-equipment section empty. We will still suggest a setup.';
   result.hidden=true;body.replaceChildren();
-  try{await loadOnce()}catch{
+  try{await loadOnce();if(hasRun)refreshPlan(false)}catch{
     status.textContent='Equipment inventory could not load. We cannot responsibly recommend specific models. Try reloading this page.';
   }
 }
 for(const choice of Object.values(choices)){
   choice.select.addEventListener('change',()=>{
     if(choice.select.value)choice.other.value='';
-    result.hidden=true;
   });
   choice.other.addEventListener('input',()=>{
     if(choice.other.value.trim())choice.select.value='';
-    result.hidden=true;
+    if(hasRun){result.hidden=true;status.textContent='Your equipment entry changed. Finish typing and leave the field to update the setup.';}
   });
 }
-priceRegion.addEventListener('change',()=>{refreshEquipmentOptions();result.hidden=true});
-pricePreference.addEventListener('change',()=>{refreshEquipmentOptions();result.hidden=true});
+priceRegion.addEventListener('change',refreshEquipmentOptions);
+pricePreference.addEventListener('change',refreshEquipmentOptions);
 mode.addEventListener('change',()=>{
   const url=new URL(location.href);
   url.searchParams.set('goal',mode.value);
@@ -212,6 +211,11 @@ function render(plan){
   append(summary,'div','','Example purchases to research: '+plan.purchased.length);
   append(summary,'div','','Items you already own: '+plan.alreadyOwned.length);
   append(summary,'div','','Total stages to plan: '+plan.stages.length);
+  const unresolved=plan.stages.filter(stage=>stage.need==='verify');
+  const review=append(body,'section','sb-build-alerts');
+  append(review,'h4','',unresolved.length?'Some parts still need checking':'A possible setup to explore');
+  append(review,'p','',unresolved.length?'Before buying or connecting anything, resolve the items below. We cannot confirm a complete working setup yet.':'The parts below are a starting plan. Check the actual models, cables and inputs before connecting; this is not a confirmed complete system.');
+  if(unresolved.length)factsList(review,unresolved.map(x=>x.title+': '+x.purpose));
   if(plan.messages.length){
     const alerts=append(body,'section','sb-build-alerts');
     append(alerts,'h4','','Important limits for this setup');
@@ -281,13 +285,12 @@ function render(plan){
   append(body,'p','sb-chain-disclaimer',plan.disclaimer);
   result.hidden=false;
 }
-form.addEventListener('submit',event=>{
-  event.preventDefault();
+function refreshPlan(manual){
   if(!catalog){status.textContent='The equipment list is unavailable right now, so we cannot suggest specific models. Try reloading the page.';return}
   const count=Number(countInput.value);
   if(!Number.isInteger(count)||count<1||count>32){
     status.textContent='Choose a whole number from 1 to 32 microphones.';
-    countInput.focus();return;
+    result.hidden=true;if(manual)countInput.focus();return;
   }
   try{
     const plan=buildCreatingSystem(catalog,{
@@ -297,12 +300,14 @@ form.addEventListener('submit',event=>{
     });
     render(plan);
     status.textContent='Created a suggested setup with '+plan.stages.length+' stages and '+plan.purchased.length+' possible purchases or details to check.';
-    result.scrollIntoView({block:'start',behavior:'auto'});
+    hasRun=true;if(manual)result.scrollIntoView({block:'start',behavior:'auto'});
   }catch{
     status.textContent='Could not build this setup. Review the microphone count and options.';
     result.hidden=true;
   }
-});
+}
+form.addEventListener('submit',event=>{event.preventDefault();refreshPlan(true)});
+form.addEventListener('change',event=>{if(hasRun&&event.target!==mode)refreshPlan(false)});
 const requested=new URLSearchParams(location.search).get('goal');
 if(requested&&CREATING_GOALS[requested])mode.value=requested;
 showMode();

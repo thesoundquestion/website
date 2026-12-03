@@ -1700,7 +1700,10 @@ document.addEventListener('DOMContentLoaded', () => {
       addText(shop,'p','Check current prices and stock for all the parts you need. Include delivery and taxes when comparing with your budget.','sb-brief-note');
     } else {
       if(speakerFocus){
-        addText(shop,'p','No evidence-backed pairing is available for these inputs in our current catalogue. We need additional models or comparable measurements before making a recommendation.','sb-report-note');
+        addText(shop,'h4','We cannot confirm a speaker match yet');
+        addText(shop,'p','Keep your amplifier for now. We have not found a speaker pairing we can verify for your choices. That does not mean the amplifier is unsuitable.','sb-report-note');
+        addText(shop,'p','Check the amplifier manual for the speaker loads it supports, then select the exact speakers you are considering. If you already have speakers, enter their model in System Check. Do not buy a replacement simply because our information is incomplete.');
+        link(shop,'/system-check/','Check an amplifier and speaker pair');
       }else{
         const missing=explainEmptyExampleShortlist(request,shortlist);
         addText(shop,'h4',missing.title,'sb-report-note');
@@ -2024,14 +2027,16 @@ document.addEventListener('DOMContentLoaded', () => {
     link(limitation,'https://www.erinsaudiocorner.com/measurement-data-policy/','Independent measurement-data usage policy');
   }
 
-  form.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    if (!form.reportValidity()) return;
+  let hasRun=false, revision=0;
+  async function refreshRecommendations(manual){
+    const run=++revision;
+    if (!(manual?form.reportValidity():form.checkValidity())) {if(hasRun){result.hidden=true;setFeedback('Complete the highlighted or required choices, then check again.');}return;}
     const raw=new FormData(form);
     const check=validateBuilderIntent(intentSelect.value,raw);
     if(!check.ok){
       setFeedback(check.message);
-      intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
+      result.hidden=true;
+      if(manual)intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
       return;
     }
     const selected=scopedBuilderInputs(raw,intentSelect.value,advanced.open);
@@ -2041,7 +2046,8 @@ document.addEventListener('DOMContentLoaded', () => {
         shared:sharedCatalog?.records?.filter(x=>x.categories?.includes('speaker'))||[],pairs:POWERED_SUB_PAIRS});
       if(knownPowered||isPoweredSpeakerRecord(speaker.record)){
         setFeedback(POWERED_AMP_MESSAGE);
-        intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
+        result.hidden=true;
+        if(manual)intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
         return;
       }
     }
@@ -2050,12 +2056,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // keep the older preset suggestions, but never silently claim full evidence.
     setFeedback('Checking available verified equipment specifications…');
     await catalogReady;
+    if(run!==revision)return;
     setFeedback('');
     report(selected);
     result.hidden = false;
+    hasRun=true;
+    if(!manual)return;
     // Start with the explanation and any overall system guidance, not the
     // first product. This container is already keyboard-focusable (tabindex -1).
     result.focus({preventScroll:true});
     result.scrollIntoView({behavior:'instant',block:'start'});
-  });
+  }
+  form.addEventListener('submit',ev=>{ev.preventDefault();refreshRecommendations(true);});
+  form.addEventListener('change',()=>{if(hasRun)refreshRecommendations(false);});
+  form.addEventListener('reset',()=>{hasRun=false;revision++;});
 });

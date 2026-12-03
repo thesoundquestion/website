@@ -39,7 +39,7 @@ jobs:
     # The mandatory certification job and packaged release preflight remain unchanged.
     if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 9
     permissions:
       contents: read
     steps:
@@ -58,6 +58,8 @@ jobs:
           sleep 1
           timeout 180s node tests/community-browser-smoke.mjs
           timeout 90s node tests/four-speaker-browser.smoke.mjs
+          timeout 90s node tests/vinyl-builder-browser.smoke.mjs
+          timeout 90s node tests/builder-next-steps-browser.smoke.mjs
 
   draft-full-unit:
     # No production admission override, package, upload or deployment.

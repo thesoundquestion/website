@@ -20,3 +20,7 @@ Owner direction, 2026-12-02: the engineering belongs in the database, not in the
 ## Sweep scope
 
 This pass edits public-facing strings in Listening Builder summary, vinyl, specialist goal plans, recording/headphone checks, powered and subwoofer checks, and expanded comparisons. It does not change algorithms, source data, recommendation eligibility, numerical gates, internal statuses, prices or production deployment. Further dynamic strings in the main app, recommendation evidence and detailed comparison rows need independent review. CI/browser validation is required before release.
+
+## Actionable result behavior (owner direction 2026-12-03)
+
+Every Builder must answer: will the selected setup work for the stated goal, what is missing or uncertain, and exactly what the listener can change or check next. After a first result, changes must update the verdict or clearly invalidate it and guide the listener to a fresh result. For direct connection tools, show supported routes and offer explicit selection changes where evidence supports them. Prefer keeping owned gear and settings-only fixes; never silently relax a budget or safety requirement. Distinguish a research plan, verified connection, calculated capability and a complete compatible system. Unknown is not incompatible. Test successful, blocked, missing-evidence, and revised-choice states on desktop and mobile. Apply the same standard to specialist handoffs and dynamic results, not only the first screen.
