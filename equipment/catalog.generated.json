@@ -15,11 +15,11 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 395,
+    "totalModels": 400,
     "byCategory": {
       "amp": 86,
       "headphone": 34,
-      "speaker": 126,
+      "speaker": 131,
       "source": 28,
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
@@ -31,7 +31,7 @@
       "subwoofer": 14,
       "turntable": 28
     },
-    "researchProfiles": 249,
+    "researchProfiles": 254,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -31437,6 +31437,92 @@
       }
     },
     {
+      "id": "research/speaker/jamo-concert-c-93-ii",
+      "model": "Jamo Concert C 93 II",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "jamo-concert-c-93-ii",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": null,
+            "tweeterInches": 1,
+            "speakerKind": "passive_bookshelf",
+            "manufacturerNominalLoadDescription": "Manufacturer lists 6 ohms without a minimum.",
+            "speakerSensitivityDb": 88,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "wooferInches": 6,
+            "responseMinus3DbHz": [
+              45,
+              24000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "powerHandlingStatement": "120 W rated / 240 W peak"
+          },
+          "note": "These bookshelf speakers need an amplifier. Jamo lists 6 ohms but gives no minimum here. Check the amplifier manual before deciding on a match."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jamo.com/products/c93-ii-bookshelf-speaker?variant=48164203856105",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Concert 9 Series II C93 II passive bookshelf with single-wire terminal, 6-inch woofer and 1-inch tweeter. Listed impedance 6 ohms, minimum unknown. Sensitivity 88 dB at 2.83 V/1 m. Response 45 Hz–24 kHz ±3 dB. Rated 120 W, peak 240 W. No test duration given."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/jamo-s801",
       "model": "Jamo S801",
       "aliases": [],
@@ -32002,6 +32088,96 @@
             "Original L150A owner manual: 8 Ω nominal, 89 dB SPL at 1 W/1 m, recommended maximum amplifier 300 W/channel, crossover 1.1 and 3.7 kHz, passive three-way cabinet and binding posts."
           ],
           "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/jbl-studio-530",
+      "model": "JBL Studio 530",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "passive_speaker_binding_posts",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "jbl-studio-530",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": null,
+            "tweeterInches": 1,
+            "speakerKind": "passive_bookshelf",
+            "physicalInputTypes": [
+              "passive_speaker_binding_posts"
+            ],
+            "speakerNominalImpedanceOhms": 6,
+            "speakerSensitivityDb": 86,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "wooferInches": 5.25,
+            "crossoverHz": 1500
+          },
+          "note": "These need an amplifier. JBL uses a −6 dB limit for its bass figure, so allow for that when comparing speakers rated at −3 dB."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwd1256f0e/pdfs/STUDIO530_SS_EN.pdf#page=1",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Studio 530 bookshelf. 5.25-inch woofer, horn with 1-inch compression driver, dual binding posts, crossover 1500 Hz. Nominal 6 ohms, minimum unspecified. Sensitivity 86 dB at 2.83 V/1 m. The 45 Hz–40 kHz span uses −6 dB. The 125 W figure is amplifier guidance."
+          ],
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
@@ -33045,6 +33221,93 @@
       }
     },
     {
+      "id": "research/speaker/kef-r6-meta",
+      "model": "KEF R6 Meta",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_center",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "kef-r6-meta",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": 3.2,
+            "tweeterInches": 1,
+            "speakerKind": "passive_center",
+            "speakerNominalImpedanceOhms": 4,
+            "speakerSensitivityDb": 88,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "responseMinus3DbHz": [
+              65,
+              28000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "wooferInches": 6.5,
+            "recommendedAmplifierPowerWatts": [
+              15,
+              250
+            ]
+          },
+          "note": "This centre speaker needs an amplifier. Its load dips to 3.2 ohms. Check what your receiver can handle on the centre channel."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://us.kef.com/products/r6-meta?variant=67817594061049",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "R6 Meta centre, twin 6.5-inch bass drivers and 1-inch tweeter. Nominal 4 ohms, minimum 3.2. Sensitivity 88 dB at 2.83 V/1 m. Response 65 Hz–28 kHz ±3 dB, distinct from the in-room bass estimate. Recommended amplifier 15–250 W. Terminal type left open."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/speaker/klipsch-r-610f",
       "model": "Klipsch R-610F",
       "aliases": [],
@@ -33620,6 +33883,200 @@
           "research.maxInputPowerDuration",
           "research.minimumImpedanceOhms",
           "research.phaseResponse"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/polk-monitor-xt35",
+      "model": "Polk Monitor XT35",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "passive_speaker_binding_posts",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_center",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "polk-monitor-xt35",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": 4.2,
+            "tweeterInches": 1,
+            "speakerKind": "passive_center",
+            "physicalInputTypes": [
+              "passive_speaker_binding_posts"
+            ],
+            "speakerSensitivityDb": 87,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "responseMinus3DbHz": [
+              84,
+              26000
+            ],
+            "wooferInches": 3,
+            "crossoverHz": 2500,
+            "recommendedAmplifierPowerWatts": [
+              25,
+              200
+            ]
+          },
+          "note": "This slim centre speaker needs an amplifier. If voices sound thin, check the bass settings on your receiver. Polk gives 84 Hz as the lower limit at −3 dB."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.polkaudio.com/on/demandware.static/-/Library-Sites-polk_northamerica_shared/default/dw9cd07cce/downloads/monitor-xt-series-owners-manual-global.pdf#page=7",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "XT35 column of the owner manual. Passive centre/LCR, four 3-inch woofers, 1-inch tweeter, binding posts. Minimum 4.2 ohms. Output compatibility wording gives no nominal load. Sensitivity 87 dB at 2.83 V/1 m. −3 dB limits 84 Hz and 26 kHz. Crossover 2500 Hz. Recommended 25–200 W."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
+      "id": "research/speaker/polk-signature-elite-es10",
+      "model": "Polk Signature Elite ES10",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "passive_speaker_binding_posts",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "polk-signature-elite-es10",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerMinimumImpedanceOhms": null,
+            "tweeterInches": 1,
+            "speakerKind": "passive_bookshelf",
+            "physicalInputTypes": [
+              "passive_speaker_binding_posts"
+            ],
+            "wooferInches": 4,
+            "unitsPerRetailPackage": 2,
+            "recommendedAmplifierPowerWatts": [
+              20,
+              100
+            ]
+          },
+          "note": "These compact surrounds need an amplifier. Polk gives different sensitivity and bass figures across its documents, so those comparisons are left open."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.polkaudio.com/en-us/product/home-speakers/satellite-surround/signature-elite-es10/300362.html?dwvar_300362_color=Brown",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "US page lists a passive pair with the same drivers, terminals and power guidance. It gives 84 dB at 2.83 V/1 m, 80 Hz lower limit and a conflicting crossover listing. Withhold these fields. Output compatibility does not establish minimum or nominal impedance."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://www.polkaudio.com/on/demandware.static/-/Library-Sites-polk_northamerica_shared/default/dwee85b46a/downloads/signature-elite-es10-infosheet-en.pdf#page=2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "ES10 satellite. Binding posts, 4-inch mid-bass and 1-inch tweeter. Recommended 20–100 W per channel. Sheet gives 87 dB without reference, 75 Hz lower overall limit and 2.5 kHz crossover."
+          ],
+          "checkedDate": "2026-12-03"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
         ]
       }
     },

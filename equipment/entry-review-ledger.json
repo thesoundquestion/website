@@ -6729,6 +6729,171 @@
       "testedScenarios": [
         "tests/reviewed-amp-cartridge-speaker-batch5.test.mjs"
       ]
+    },
+    "research/speaker/kef-r6-meta": {
+      "model": "KEF R6 Meta",
+      "fingerprint": "3a0378e2",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://us.kef.com/products/r6-meta?variant=67817594061049",
+          "claims": "R6 Meta centre, twin 6.5-inch bass drivers and 1-inch tweeter. Nominal 4 ohms, minimum 3.2. Sensitivity 88 dB at 2.83 V/1 m. Response 65 Hz–28 kHz ±3 dB, distinct from the in-room bass estimate. Recommended amplifier 15–250 W. Terminal type left open."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This centre speaker needs an amplifier. Its load dips to 3.2 ohms. Check what your receiver can handle on the centre channel. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-passive-batch6.test.mjs"
+      ]
+    },
+    "research/speaker/polk-monitor-xt35": {
+      "model": "Polk Monitor XT35",
+      "fingerprint": "5f3e7895",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/on/demandware.static/-/Library-Sites-polk_northamerica_shared/default/dw9cd07cce/downloads/monitor-xt-series-owners-manual-global.pdf#page=7",
+          "claims": "XT35 column of the owner manual. Passive centre/LCR, four 3-inch woofers, 1-inch tweeter, binding posts. Minimum 4.2 ohms. Output compatibility wording gives no nominal load. Sensitivity 87 dB at 2.83 V/1 m. −3 dB limits 84 Hz and 26 kHz. Crossover 2500 Hz. Recommended 25–200 W."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This slim centre speaker needs an amplifier. If voices sound thin, check the bass settings on your receiver. Polk gives 84 Hz as the lower limit at −3 dB. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-passive-batch6.test.mjs"
+      ]
+    },
+    "research/speaker/polk-signature-elite-es10": {
+      "model": "Polk Signature Elite ES10",
+      "fingerprint": "efad2a46",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/on/demandware.static/-/Library-Sites-polk_northamerica_shared/default/dwee85b46a/downloads/signature-elite-es10-infosheet-en.pdf#page=2",
+          "claims": "ES10 satellite. Binding posts, 4-inch mid-bass and 1-inch tweeter. Recommended 20–100 W per channel. Sheet gives 87 dB without reference, 75 Hz lower overall limit and 2.5 kHz crossover."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/en-us/product/home-speakers/satellite-surround/signature-elite-es10/300362.html?dwvar_300362_color=Brown",
+          "claims": "US page lists a passive pair with the same drivers, terminals and power guidance. It gives 84 dB at 2.83 V/1 m, 80 Hz lower limit and a conflicting crossover listing. Withhold these fields. Output compatibility does not establish minimum or nominal impedance."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These compact surrounds need an amplifier. Polk gives different sensitivity and bass figures across its documents, so those comparisons are left open. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-passive-batch6.test.mjs"
+      ]
+    },
+    "research/speaker/jbl-studio-530": {
+      "model": "JBL Studio 530",
+      "fingerprint": "6291bba0",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwd1256f0e/pdfs/STUDIO530_SS_EN.pdf#page=1",
+          "claims": "Studio 530 bookshelf. 5.25-inch woofer, horn with 1-inch compression driver, dual binding posts, crossover 1500 Hz. Nominal 6 ohms, minimum unspecified. Sensitivity 86 dB at 2.83 V/1 m. The 45 Hz–40 kHz span uses −6 dB. The 125 W figure is amplifier guidance."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These need an amplifier. JBL uses a −6 dB limit for its bass figure, so allow for that when comparing speakers rated at −3 dB. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-passive-batch6.test.mjs"
+      ]
+    },
+    "research/speaker/jamo-concert-c-93-ii": {
+      "model": "Jamo Concert C 93 II",
+      "fingerprint": "024fc792",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.jamo.com/products/c93-ii-bookshelf-speaker?variant=48164203856105",
+          "claims": "Concert 9 Series II C93 II passive bookshelf with single-wire terminal, 6-inch woofer and 1-inch tweeter. Listed impedance 6 ohms, minimum unknown. Sensitivity 88 dB at 2.83 V/1 m. Response 45 Hz–24 kHz ±3 dB. Rated 120 W, peak 240 W. No test duration given."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These bookshelf speakers need an amplifier. Jamo lists 6 ohms but gives no minimum here. Check the amplifier manual before deciding on a match. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-passive-batch6.test.mjs"
+      ]
     }
   },
   "examples": {}

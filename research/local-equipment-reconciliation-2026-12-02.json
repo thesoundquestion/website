@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 137,
-    "source_review_pending": 143,
+    "admitted_comparison_only": 142,
+    "source_review_pending": 138,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -873,7 +873,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kef-r6-meta"
     },
     {
       "model": "Monitor Audio Silver C250 7G",
@@ -891,7 +892,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/polk-monitor-xt35"
     },
     {
       "model": "JVC FS-SD990",
@@ -1209,7 +1211,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/polk-signature-elite-es10"
     },
     {
       "model": "KZ ZSX",
@@ -2729,7 +2732,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/jamo-concert-c-93-ii"
     },
     {
       "model": "Jamo Concert C 95 II",
@@ -2787,7 +2791,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/jbl-studio-530"
     },
     {
       "model": "Kanto YU Passive 4",

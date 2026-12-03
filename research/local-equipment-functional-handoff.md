@@ -65,3 +65,8 @@ Sixteen exact comparison-only additions, 361 canonical, 125/302 admitted, 177 pe
 ## Bulk intake 5 via TSQBridge
 
 18 comparison-only additions; 395 canonical, 159/302 admitted, 143 pending, four existing matches, 33 holds. Eleven amps/receivers, three cartridges, four passive speakers. Cambridge AXA25 8-ohm-only manufacturer restriction and power-only USB retained; Fosi maximum ratings not treated as continuous; AT-VM740xML and 745xML separate output and cantilever; ELAC Carina exact BS243.4 and 4.8-ohm minimum. Manufacturer manual PDFs visually checked where cited. No automatic pairing, shopping, price or headroom approvals; manual desktop/mobile review outstanding. Prior records unchanged by generator guard. No production merge/deploy.
+
+
+## Passive speaker intake 6, December 3
+
+Five exact comparisons bring the draft to 400 canonical records and 164/302 admissions. There are 138 pending, four matches and 33 holds. See reviewed-passive-batch6-2026-12-03.json, scripts/admit-reviewed-passive-batch6.mjs and the matching test. The KEF centre dips to 3.2 ohms. The ES10 has conflicting sensitivity, response and crossover figures, so those values remain unknown. JBL uses a −6 dB limit. No shopping, wiring, pairing, price or acoustic headroom approval. Model-level comparison tests cover known and missing figures. Manual desktop/mobile output review remains open. See the private recovery manifest for the exact push, receipts, CI and next action.

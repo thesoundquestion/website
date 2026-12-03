@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 395,
+    "total": 400,
     "baseline": 197,
-    "high": 217,
+    "high": 222,
     "medium": 81,
     "lower": 97,
     "grandfathered": 195,
-    "certified": 200,
+    "certified": 205,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2566,6 +2566,20 @@
       "fingerprint": "28130275fd414262"
     },
     {
+      "id": "research/speaker/jamo-concert-c-93-ii",
+      "model": "Jamo Concert C 93 II",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "683480e875d4ceb6"
+    },
+    {
       "id": "research/speaker/jamo-s801",
       "model": "Jamo S801",
       "categories": [
@@ -2648,6 +2662,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "c37d09c3b01ac129"
+    },
+    {
+      "id": "research/speaker/jbl-studio-530",
+      "model": "JBL Studio 530",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "b809c7c3f77631ee"
     },
     {
       "id": "research/speaker/kali-audio-in-5",
@@ -2790,6 +2818,20 @@
       "fingerprint": "2ceb2d531bdef7da"
     },
     {
+      "id": "research/speaker/kef-r6-meta",
+      "model": "KEF R6 Meta",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "54d4991d00442602"
+    },
+    {
       "id": "research/speaker/klipsch-r-610f",
       "model": "Klipsch R-610F",
       "categories": [
@@ -2872,6 +2914,34 @@
       "sourceLinks": 2,
       "declaredUnknowns": 4,
       "fingerprint": "e5e4476e5a9f821e"
+    },
+    {
+      "id": "research/speaker/polk-monitor-xt35",
+      "model": "Polk Monitor XT35",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "6a9e76cc51131541"
+    },
+    {
+      "id": "research/speaker/polk-signature-elite-es10",
+      "model": "Polk Signature Elite ES10",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "a79947b0bad8a7a0"
     },
     {
       "id": "research/speaker/polk-signature-s15",
