@@ -3576,20 +3576,25 @@
     },
     "research/turntable/rega-planar-1": {
       "model": "Rega Planar 1",
-      "fingerprint": "2bdc37fb",
-      "reviewedOn": "2026-12-02",
+      "fingerprint": "c10c1e5a",
+      "reviewedOn": "2026-12-03",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.rega.co.uk/products/planar-1",
           "claims": "Current Planar 1 (not Plus): RB110 arm, factory Carbon MM cartridge, belt, preset bias, 24 V synchronous motor; exact output mode not established by this page."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.rega.co.uk/download/Planar-1---User-Manual-Multilingual---Ver-10.pdf",
+          "claims": "English pages 5–6: standard Planar 1 (not Plus), Carbon cartridge fitted, phono output requires suitable phono stage; use supplied PS2 adaptor."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
@@ -3601,27 +3606,38 @@
         "Installed cartridge, total cable capacitance, accessories and regional purchase total require a separate check."
       ],
       "reviewScope": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval.",
-      "editorialOutputReview": "Confirm actual cartridge, output mode and loading before connecting.",
+      "editorialOutputReview": "Two-model standard MM proposal, unknown fitted cartridge conditional, no complete price or speaker-load approval.",
       "testedScenarios": [
-        "tests/reviewed-reference-decks.test.mjs"
+        "tests/reviewed-reference-decks.test.mjs",
+        "tests/vinyl-builder.test.mjs"
       ]
     },
     "research/turntable/rega-planar-2": {
       "model": "Rega Planar 2",
-      "fingerprint": "1544eff8",
-      "reviewedOn": "2026-12-02",
+      "fingerprint": "ff2b23a5",
+      "reviewedOn": "2026-12-03",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
           "type": "manufacturer",
           "url": "https://www.rega.co.uk/products/planar-2",
           "claims": "RB220 arm, belt, factory Carbon or optional Nd3 MM from May 2024, adjustable bias from autumn 2020. Confirm fitted cartridge and output mode."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.rega.co.uk/download/planar-2-manual-2019.pdf",
+          "claims": "English pages 1–2: external phono leads require integrated or separate phono stage; red right, black left; Carbon fitted in documented configuration."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.rega.co.uk/products/nd3",
+          "claims": "Factory Nd3 option on Planar 2 is moving magnet."
         }
       ],
       "checks": {
         "identity": "verified",
         "manufacturerSpecs": "verified",
-        "signalRoles": "unknown",
+        "signalRoles": "verified",
         "loadsAndSafety": "unknown",
         "acousticHeadroom": "not_applicable",
         "regionalPricing": "unknown",
@@ -3633,9 +3649,10 @@
         "Installed cartridge, total cable capacitance, accessories and regional purchase total require a separate check."
       ],
       "reviewScope": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval.",
-      "editorialOutputReview": "Confirm actual cartridge, output mode and loading before connecting.",
+      "editorialOutputReview": "Two-model standard MM proposal, unknown fitted cartridge conditional, no complete price or speaker-load approval.",
       "testedScenarios": [
-        "tests/reviewed-reference-decks.test.mjs"
+        "tests/reviewed-reference-decks.test.mjs",
+        "tests/vinyl-builder.test.mjs"
       ]
     },
     "research/turntable/technics-sl-1200mk7": {

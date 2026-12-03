@@ -22,7 +22,7 @@ try{
   await page.locator('#check').click();
   assert.match(await page.locator('#verdict').innerText(),/These connections can work/);
   await check('vinyl route');
-  await page.locator('#vinyl-form details > summary').click();await page.locator('#vinyl-region').selectOption('CA');await page.locator('#vinyl-budget').fill('600');await page.locator('#check').click();
+  await page.locator('#vinyl-pricing > summary').click();await page.locator('#vinyl-region').selectOption('CA');await page.locator('#vinyl-budget').fill('600');await page.locator('#check').click();
   assert.match(await page.locator('#vinyl-known-subtotal').innerText(),/659\.97/);assert.match(await page.locator('#vinyl-cost').innerText(),/Known parts alone exceed/);
   await page.locator('[data-owned="turntableId"]').check();await page.locator('#check').click();assert.match(await page.locator('#vinyl-known-subtotal').innerText(),/309\.98/);await check('dated vinyl component costs and ownership');
   await page.locator('#result details > summary').click();

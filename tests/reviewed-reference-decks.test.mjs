@@ -8,8 +8,8 @@ for(const d of manifest)test(d.model+' scoped admission and exact connection',()
  const id='research/turntable/'+d.id,r=catalog.records.find(x=>x.id===id);
  assert.ok(r);assert.equal(r.pricing.currentPrice,null);assert.ok(vinylCompareHref(catalog,id,'turntable').includes(encodeURIComponent(id)));
  const q={turntableId:id,cartridge:'factory',mode:'phono',stageId:'research/phono_preamp/cambridge-audio-alva-solo',destinationId:'research/speaker/kanto-ora4',input:'line'};
- assert.equal(vinylRoute(catalog,q).status,d.route?'documented_route':'conditional');
- if(!d.route)return;
+ assert.equal(vinylRoute(catalog,q).status,(d.route||['rega-planar-1','rega-planar-2'].includes(d.id))?'documented_route':'conditional');
+ if(!d.route&&!['rega-planar-1','rega-planar-2'].includes(d.id))return;
  assert.equal(vinylRoute(catalog,{...q,stageId:'none'}).status,'blocked');
  assert.equal(vinylRoute(catalog,{...q,cartridge:'unknown'}).status,'conditional');
  assert.equal(vinylRoute(catalog,{...q,mode:'line'}).status,'blocked');

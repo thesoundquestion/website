@@ -4,10 +4,10 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 275,
+    "admitted_comparison_only": 273,
     "source_review_pending": 5,
     "held": 33,
-    "admitted_vinyl_route": 13,
+    "admitted_vinyl_route": 15,
     "admitted_recording_capacity": 9
   },
   "rows": [
@@ -2091,7 +2091,7 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "admitted_comparison_only",
+      "state": "admitted_vinyl_route",
       "catalogueId": "research/turntable/rega-planar-1"
     },
     {
@@ -2101,7 +2101,7 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "admitted_comparison_only",
+      "state": "admitted_vinyl_route",
       "catalogueId": "research/turntable/rega-planar-2"
     },
     {

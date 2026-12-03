@@ -2039,13 +2039,17 @@
       "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
     },
     "research/turntable/rega-planar-1": {
-      "fingerprint": "b1e0c4e38ae64bb7",
+      "fingerprint": "1c4ec98b9bca20b4",
       "reviewer": "Codex, AI-assisted source and signal-route review",
-      "reviewedOn": "2026-12-02",
+      "reviewedOn": "2026-12-03",
       "evidence": [
         {
           "url": "https://www.rega.co.uk/products/planar-1",
           "fields": "Current Planar 1 (not Plus): RB110 arm, factory Carbon MM cartridge, belt, preset bias, 24 V synchronous motor; exact output mode not established by this page."
+        },
+        {
+          "url": "https://www.rega.co.uk/download/Planar-1---User-Manual-Multilingual---Ver-10.pdf",
+          "fields": "English pages 5–6: standard Planar 1 (not Plus), Carbon cartridge fitted, phono output requires suitable phono stage; use supplied PS2 adaptor."
         }
       ],
       "checks": {
@@ -2054,16 +2058,24 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+      "decisionNote": "Standard MM phono route only; actual installed cartridge and speaker pairing remain unconfirmed."
     },
     "research/turntable/rega-planar-2": {
-      "fingerprint": "5a15286ad9fa27c0",
+      "fingerprint": "ed2dfa18516ddad9",
       "reviewer": "Codex, AI-assisted source and signal-route review",
-      "reviewedOn": "2026-12-02",
+      "reviewedOn": "2026-12-03",
       "evidence": [
         {
           "url": "https://www.rega.co.uk/products/planar-2",
           "fields": "RB220 arm, belt, factory Carbon or optional Nd3 MM from May 2024, adjustable bias from autumn 2020. Confirm fitted cartridge and output mode."
+        },
+        {
+          "url": "https://www.rega.co.uk/download/planar-2-manual-2019.pdf",
+          "fields": "English pages 1–2: external phono leads require integrated or separate phono stage; red right, black left; Carbon fitted in documented configuration."
+        },
+        {
+          "url": "https://www.rega.co.uk/products/nd3",
+          "fields": "Factory Nd3 option on Planar 2 is moving magnet."
         }
       ],
       "checks": {
@@ -2072,7 +2084,7 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Reviewed exact turntable comparison and, where documented, factory MM signal route. No purchase, cartridge adjustment or complete-system price approval."
+      "decisionNote": "Standard MM phono route only; actual installed cartridge and speaker pairing remain unconfirmed."
     },
     "research/turntable/technics-sl-1200mk7": {
       "fingerprint": "f7496c0b12601b45",

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {vinylRoute,vinylCompareHref,vinylNextSteps} from '../system-builder/vinyl/engine.mjs';
+import {vinylRoute,vinylCompareHref,vinylNextSteps,vinylBuildPlan} from '../system-builder/vinyl/engine.mjs';
 import {buildEquipmentComparison} from '../equipment/comparison-model.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url),'utf8'));
 const cases=[
@@ -228,4 +228,18 @@ test('vinyl guidance proposes verified fixes, retaining selected equipment',()=>
  const existing={...q,stageId:'research/phono_preamp/fluance-pa10'};assert.equal(vinylNextSteps(catalog,existing).options.length,0);
  const double={...existing,turntableId:'research/turntable/fluance-rt81',mode:'line'};assert.equal(vinylNextSteps(catalog,double).options[0].buys,0);
  const notKnown=vinylNextSteps(catalog,{...q,destinationId:'unknown'});assert.equal(notKnown.options.length,0);assert.match(notKnown.tasks.join(' '),/exact amplifier/);
+});
+
+test('beginner builds Rega into R-S700 with only two model choices',()=>{
+ for(const model of ['rega-planar-1','rega-planar-2']){
+ const q={turntableId:'research/turntable/'+model,destinationId:'legacy/amp/yamaha-r-s700',cartridge:'unknown',mode:'unknown',input:'unknown',stageId:'none',downstreamId:'unknown'};
+ const p=vinylBuildPlan(catalog,q);assert.equal(p.status,'proposed');assert.equal(p.selection.input,'phono_mm');assert.equal(p.selection.mode,'phono');assert.equal(p.selection.stageId,'none');assert.equal(p.assumedCartridge,true);assert.equal(p.route.status,'documented_route');assert.equal(vinylRoute(catalog,q).status,'conditional');assert.match(p.chain.join(' '),/Compatible passive speakers/);assert.match(p.cartridge,/Carbon/);
+ assert.equal(vinylRoute(catalog,{...p.selection,mode:'line'}).status,'blocked');
+ }
+});
+test('automatic plan finds missing stage or existing built-in stage without inventing cartridge evidence',()=>{
+ const q={turntableId:'research/turntable/fluance-rt82',destinationId:'research/speaker/edifier-mr3-studio',cartridge:'unknown',mode:'unknown',input:'unknown',stageId:'none'};
+ const p=vinylBuildPlan(catalog,q);assert.equal(p.status,'proposed');assert.notEqual(p.selection.stageId,'none');
+ const built=vinylBuildPlan(catalog,{...q,turntableId:'research/turntable/fluance-rt81'});assert.equal(built.selection.mode,'line');assert.equal(built.selection.stageId,'none');
+ assert.equal(vinylBuildPlan(catalog,{...q,turntableId:'research/turntable/technics-sl-1200mk7'}).status,'needs_evidence');
 });

@@ -9,7 +9,7 @@
     "withCuratedConnections": 17,
     "withPriorReviewNotes": 525,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 705
+    "sourceReferences": 708
   },
   "records": [
     {
@@ -10358,9 +10358,17 @@
         ],
         "sourceReferences": [
           {
+            "url": "https://www.rega.co.uk/download/Planar-1---User-Manual-Multilingual---Ver-10.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "English pages 5–6: standard Planar 1 (not Plus), Carbon cartridge fitted, phono output requires suitable phono stage; use supplied PS2 adaptor."
+            ]
+          },
+          {
             "url": "https://www.rega.co.uk/products/planar-1",
             "origin": "research/recording-input-catalog-v1.json",
-            "checkedDate": "2026-12-02",
+            "checkedDate": "2026-12-03",
             "describedFields": [
               "Current Planar 1 (not Plus): RB110 arm, factory Carbon MM cartridge, belt, preset bias, 24 V synchronous motor; exact output mode not established by this page."
             ]
@@ -10373,7 +10381,7 @@
         "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
         "newFieldAssertions": []
       },
-      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
       "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
     },
     {
@@ -10388,9 +10396,25 @@
         ],
         "sourceReferences": [
           {
+            "url": "https://www.rega.co.uk/download/planar-2-manual-2019.pdf",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "English pages 1–2: external phono leads require integrated or separate phono stage; red right, black left; Carbon fitted in documented configuration."
+            ]
+          },
+          {
+            "url": "https://www.rega.co.uk/products/nd3",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Factory Nd3 option is moving magnet."
+            ]
+          },
+          {
             "url": "https://www.rega.co.uk/products/planar-2",
             "origin": "research/recording-input-catalog-v1.json",
-            "checkedDate": "2026-12-02",
+            "checkedDate": "2026-12-03",
             "describedFields": [
               "RB220 arm, belt, factory Carbon or optional Nd3 MM from May 2024, adjustable bias from autumn 2020. Confirm fitted cartridge and output mode."
             ]
@@ -10403,7 +10427,7 @@
         "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
         "newFieldAssertions": []
       },
-      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "reviewDisposition": "historical_evidence_scoped_vinyl_signal_route",
       "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
     },
     {

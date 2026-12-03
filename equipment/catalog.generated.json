@@ -49881,7 +49881,13 @@
       ],
       "connections": {
         "inputs": [],
-        "outputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
         "descriptions": []
       },
       "facts": {},
@@ -49894,24 +49900,37 @@
             "vinyl_playback"
           ],
           "specifications": {
-            "calculationScope": "comparison_only",
+            "calculationScope": "vinyl_signal_route",
             "driveType": "belt",
             "includedCartridge": "Rega Carbon",
             "cartridgeType": "MM",
-            "builtInPhonoStage": null,
-            "outputModes": []
+            "builtInPhonoStage": false,
+            "outputModes": [
+              "phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono"
+            ]
           },
-          "note": "Confirm the installed cartridge and output setting. Only documented factory configurations have a verified signal route."
+          "note": "Standard configuration only. No built-in phono stage. Use suitable MM phono input or separate stage. Confirm actual fitted cartridge and loading before connecting."
         }
       ],
       "evidence": [
+        {
+          "url": "https://www.rega.co.uk/download/Planar-1---User-Manual-Multilingual---Ver-10.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "English pages 5–6: standard Planar 1 (not Plus), Carbon cartridge fitted, phono output requires suitable phono stage; use supplied PS2 adaptor."
+          ],
+          "checkedDate": "2026-12-03"
+        },
         {
           "url": "https://www.rega.co.uk/products/planar-1",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Current Planar 1 (not Plus): RB110 arm, factory Carbon MM cartridge, belt, preset bias, 24 V synchronous motor; exact output mode not established by this page."
           ],
-          "checkedDate": "2026-12-02"
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
@@ -49923,9 +49942,7 @@
       "comparisonAnchor": false,
       "review": {
         "status": "source_specific_not_independently_measured",
-        "unknowns": [
-          "research.builtInPhonoStage"
-        ]
+        "unknowns": []
       }
     },
     {
@@ -49942,7 +49959,13 @@
       ],
       "connections": {
         "inputs": [],
-        "outputs": [],
+        "outputs": [
+          {
+            "type": "rca_phono",
+            "scope": "turntable documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
         "descriptions": []
       },
       "facts": {},
@@ -49955,24 +49978,45 @@
             "vinyl_playback"
           ],
           "specifications": {
-            "calculationScope": "comparison_only",
+            "calculationScope": "vinyl_signal_route",
             "driveType": "belt",
             "includedCartridge": "Rega Carbon or optional Nd3",
             "cartridgeType": "MM",
-            "builtInPhonoStage": null,
-            "outputModes": []
+            "builtInPhonoStage": false,
+            "outputModes": [
+              "phono"
+            ],
+            "physicalOutputTypes": [
+              "rca_phono"
+            ]
           },
-          "note": "Confirm the installed cartridge and output setting. Only documented factory configurations have a verified signal route."
+          "note": "Standard configuration only. No built-in phono stage. Use suitable MM phono input or separate stage. Confirm actual fitted cartridge and loading before connecting."
         }
       ],
       "evidence": [
+        {
+          "url": "https://www.rega.co.uk/download/planar-2-manual-2019.pdf",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "English pages 1–2: external phono leads require integrated or separate phono stage; red right, black left; Carbon fitted in documented configuration."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://www.rega.co.uk/products/nd3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Factory Nd3 option is moving magnet."
+          ],
+          "checkedDate": "2026-12-03"
+        },
         {
           "url": "https://www.rega.co.uk/products/planar-2",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "RB220 arm, belt, factory Carbon or optional Nd3 MM from May 2024, adjustable bias from autumn 2020. Confirm fitted cartridge and output mode."
           ],
-          "checkedDate": "2026-12-02"
+          "checkedDate": "2026-12-03"
         }
       ],
       "pricing": {
@@ -49984,9 +50028,7 @@
       "comparisonAnchor": false,
       "review": {
         "status": "source_specific_not_independently_measured",
-        "unknowns": [
-          "research.builtInPhonoStage"
-        ]
+        "unknowns": []
       }
     },
     {

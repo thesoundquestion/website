@@ -119,3 +119,16 @@ export function vinylNextSteps(catalog,q){
  if(!options.length)tasks.push('We could not confirm a corrected combination using the documented equipment. This is not proof the equipment cannot work. Check the manuals or choose another documented component.');
  return {tasks,options};
 }
+
+/** Standard factory proposal, not confirmation of an unknown fitted cartridge. */
+export function vinylBuildPlan(catalog,q={}){
+ const deck=lookup(catalog,q.turntableId,'turntable'),t=spec(deck,'turntable');
+ const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
+ if(!deck||!t)return {status:'needs_model',message:'Choose a record player to start building.'};
+ if(!dest||dest.kind==='unknown')return {status:'needs_destination',message:'Choose the amplifier or powered speakers you want to use. We will work out how to join them to '+deck.model+'.'};
+ if(!t.includedCartridge||t.cartridgeType!=='MM'||!t.outputModes?.length)return {status:'needs_evidence',message:deck.model+' has incomplete cartridge or output information in our catalogue. '+(dest.inputs.includes('phono_mm')?dest.model+' already has an input for a moving-magnet cartridge. ':'')+'Check the record player manual before buying a separate preamp.'};
+ const candidate={...q,cartridge:'factory'},checked=vinylRoute(catalog,candidate);
+ const first=checked.status==='documented_route'?{selection:candidate,chain:checked.chain,changes:[],buys:0}:vinylNextSteps(catalog,candidate).options[0];
+ if(!first)return {status:'needs_evidence',message:'We cannot yet establish a complete connection for these models. Keep your equipment and check the source instructions before buying or connecting.'};
+ return {status:'proposed',...first,route:vinylRoute(catalog,first.selection),cartridge:t.includedCartridge,assumedCartridge:q.cartridge!=='factory'};
+}
