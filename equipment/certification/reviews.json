@@ -4673,6 +4673,96 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Confirm the serial against the late-2020 revision notice. Current LCD-X table lists 20 Ω and 103 dB/mW, but the exact 2021 specimen ratings remain unverified. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone listening comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/fiio-k5-pro": {
+      "fingerprint": "91fe66c60648fe35",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.fiio.com/k5pro_parameters",
+          "fields": "Original AK4493 version, 6.35 mm output, RCA line output, USB/line/SPDIF input, gain 0/6/10 dB, 1.65 W at 16 Ω and 1.5 W at 32 Ω with no power distortion condition in this table, output impedance <1.2 Ω, DC15V 1.5A."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Original AKM version, not K5 Pro ESS. Published 1.65 W at 16 Ω and 1.5 W at 32 Ω are contextual only because the table does not specify the power distortion limit. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/fiio-k7": {
+      "fingerprint": "a78942fecd7a6b0e",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.fiio.com/k7_parameters",
+          "fields": "K7/K7 BT shared table: USB B, RCA line, optical, coaxial inputs; RCA line out; 6.35 mm SE and 4.4 mm BAL; SE >=1220 mW/32 Ω, >=140 mW/300 Ω; BAL >=2000 mW/32 Ω, >=560 mW/300 Ω, each THD+N <1%; both output impedance <1 Ω at 32 Ω; 12 V/2 A. Base K7 not BT."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Do not substitute balanced ratings for single-ended. K7 BT is a separate variant. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/fosi-audio-zh3": {
+      "fingerprint": "1c9c92d43858957b",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://fosiaudio.com/pages/zh3-dac-amp",
+          "fields": "USB, coaxial, optical, RCA inputs; 4.4 mm balanced and 6.35 mm single-ended headphones, RCA/XLR outputs; 2570 mW/channel BAL and 640 mW/channel SE at 32 Ω, THD+N <1%; 12 V DC; published headphone range 16–300 Ω."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published maximum values are output-specific, not guaranteed clean listening levels. RCA analog input does not establish built-in phono stage. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/qudelix-5k": {
+      "fingerprint": "19189872e47de66e",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.qudelix.com/products/qudelix-5k",
+          "fields": "Manufacturer discontinued reference page: USB DAC and Bluetooth, 3.5 mm unbalanced max 2 V RMS, 2.5 mm balanced max 4 V RMS; load and distortion at maximum voltage not specified. 20-band PEQ/GEQ."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Maximum voltage is 2 V RMS single-ended or 4 V RMS balanced; no load-specific power inferred. Manufacturer marks this model discontinued, but local availability and price remain unknown. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
+    },
+    "research/headphone_amplifier/smsl-dl200": {
+      "fingerprint": "175ac8e0eee0ca18",
+      "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
+      "reviewedOn": "2026-12-03",
+      "evidence": [
+        {
+          "url": "https://www.smsl-audio.com/upload/portal/download/DL200Manual.pdf#page=13",
+          "fields": "Exact DL200 English manual v1.0 page 13 visually inspected: USB/optical/coaxial/Bluetooth; 6.35/4.4 mm HP outputs; 3 W x2 at 16 Ω, 1.5 W x2 at 32 Ω, path and threshold not specified; gain 0/11 dB; headphone impedance near zero, line output 100 Ω. Rear diagram identifies balanced line output TRS whereas table labels XLR."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Published 3 W/channel at 16 Ω and 1.5 W/channel at 32 Ω lack output-path and distortion conditions; not used for power calculations. Manual line output connector conflict remains unqualified. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone amplifier comparison only. No automatic pairing, listening level or power calculation, price or shopping approval."
     }
   },
   "approvedRemovals": {}

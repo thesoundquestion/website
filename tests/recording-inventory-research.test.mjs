@@ -88,7 +88,8 @@ test('headphone comparison inherits the already catalogued Grado SR80e without d
 });
 test('headphone amplifiers preserve actual input topologies and load-specific ratings',()=>{
  const amps=catalog.records.filter(r=>r.category==='headphone_amplifier');
- assert.equal(amps.length,5);
+ assert.ok(amps.length>=5);
+ for(const id of ['jds-atom-amp-2','fiio-k11','topping-l30-ii','schiit-magni-6','fiio-q11'])assert.ok(amps.some(r=>r.id===id));
  const jds=byId('jds-atom-amp-2');
  assert.equal(jds.hasBuiltInDac,false);
  assert.equal(jds.outputImpedanceOhms,0.7);

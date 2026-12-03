@@ -95,3 +95,8 @@ Six comparison-only IEMs: 436 canonical, 200/302 admitted, 102 pending, four mat
 ## Headphone intake 11, December 3
 
 Five listening comparisons: 441 canonical, 205/302 admitted, 97 pending, four matches, 33 separate holds. Castor bass variant impedance range retained rather than a fabricated nominal value; exact 2021 LCD-X ratings unverified, current table contextual only. No microphone wiring, pairing, power, shopping or price approval. Manual review and functional qualification remain open.
+
+
+## Headphone amplifier intake 12, December 3
+
+Five comparison-only DAC/headphone amplifiers: 446 canonical, 210/302 admitted, 92 pending, four matches, 33 separate holds. Output path and distortion conditions retained; incomplete power ratings contextual only. No pairing, listening level, power calculation, shopping or price approval. Manual review and functional qualification remain open.

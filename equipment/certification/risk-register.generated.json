@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 441,
+    "total": 446,
     "baseline": 197,
-    "high": 233,
+    "high": 238,
     "medium": 100,
     "lower": 108,
     "grandfathered": 195,
-    "certified": 246,
+    "certified": 251,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2202,6 +2202,34 @@
       "fingerprint": "bf63131f36aec137"
     },
     {
+      "id": "research/headphone_amplifier/fiio-k5-pro",
+      "model": "FiiO K5 Pro",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "91fe66c60648fe35"
+    },
+    {
+      "id": "research/headphone_amplifier/fiio-k7",
+      "model": "FiiO K7",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "a78942fecd7a6b0e"
+    },
+    {
       "id": "research/headphone_amplifier/fiio-q11",
       "model": "FiiO Q11",
       "categories": [
@@ -2214,6 +2242,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 3,
       "fingerprint": "cc01a74ead94e7e4"
+    },
+    {
+      "id": "research/headphone_amplifier/fosi-audio-zh3",
+      "model": "Fosi Audio ZH3",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 4,
+      "fingerprint": "1c9c92d43858957b"
     },
     {
       "id": "research/headphone_amplifier/jds-atom-amp-2",
@@ -2230,6 +2272,20 @@
       "fingerprint": "69c7886331ce1e3e"
     },
     {
+      "id": "research/headphone_amplifier/qudelix-5k",
+      "model": "Qudelix-5K",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 4,
+      "fingerprint": "19189872e47de66e"
+    },
+    {
       "id": "research/headphone_amplifier/schiit-magni-6",
       "model": "Schiit Magni 6",
       "categories": [
@@ -2242,6 +2298,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "186f8cff24ebd9d3"
+    },
+    {
+      "id": "research/headphone_amplifier/smsl-dl200",
+      "model": "SMSL DL200",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "175ac8e0eee0ca18"
     },
     {
       "id": "research/headphone_amplifier/topping-l30-ii",

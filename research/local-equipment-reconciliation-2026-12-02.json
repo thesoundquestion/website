@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 183,
-    "source_review_pending": 97,
+    "admitted_comparison_only": 188,
+    "source_review_pending": 92,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -371,7 +371,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/smsl-dl200"
     },
     {
       "model": "Loxjie A30",
@@ -1121,7 +1122,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/fiio-k5-pro"
     },
     {
       "model": "FiiO K7",
@@ -1130,7 +1132,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/fiio-k7"
     },
     {
       "model": "Fosi Audio ZH3",
@@ -1139,7 +1142,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/fosi-audio-zh3"
     },
     {
       "model": "SMSL DL100",
@@ -1582,7 +1586,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/headphone_amplifier/qudelix-5k"
     },
     {
       "model": "AIYIMA A07",

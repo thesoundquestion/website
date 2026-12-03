@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildEquipmentComparison} from '../equipment/comparison-model.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
+const catalog=read('equipment/catalog.generated.json'),data=read('research/reviewed-headphone-amps-batch12-2026-12-03.json');
+const get=d=>catalog.records.find(r=>r.id==='research/headphone_amplifier/'+d.id);
+for(const d of data)test(d.model+' comparison only, conditional ratings',()=>{
+ const r=get(d);assert.ok(r);
+ const s=r.profiles.find(p=>p.specifications?.calculationScope==='comparison_only').specifications;
+ assert.equal(r.pricing.currentPrice,null);
+ for(const k of ['headphoneOutputTypes','sourceInputTypes','ratedOutputMilliwatts','outputImpedanceOhms','outputImpedanceCeilingOhms','gainSettingsDb','headphoneOutputCount','hasBuiltInDac'])assert.deepEqual(s[k]??null,d[k]??null);
+ assert.ok(r.evidence.length);
+ const other=get(data.find(x=>x.id!==d.id));
+ const c=buildEquipmentComparison(r,other,{category:'headphone_amplifier'});
+ assert.equal(c.status,'facts_only');
+ assert.ok(c.notes.some(n=>n.includes(d.note)));
+ const power=c.rows.find(x=>x.key==='ratedOutputMilliwatts');
+ assert.equal(power.directlyComparable,false);
+ if(d.ratedOutputMilliwatts.length)assert.deepEqual(power.left.value,d.ratedOutputMilliwatts);
+ else assert.ok(!power.left.known||Array.isArray(power.left.value)&&power.left.value.length===0);
+ console.log(JSON.stringify({model:d.model,rows:c.rows.map(x=>({label:x.label,left:x.left.display,caution:x.caution})),notes:c.notes}));
+});

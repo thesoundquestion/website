@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 441,
-    "datedEvidence": 403,
+    "records": 446,
+    "datedEvidence": 408,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 433,
+    "withPriorReviewNotes": 438,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 604
+    "sourceReferences": 609
   },
   "records": [
     {
@@ -14741,6 +14741,156 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Current LCD-X table: open planar, 20 Ω, 103 dB per mW at drum reference point, 10–50000 Hz no tolerance, THD <0.1% at 100 dB SPL. Current page is not separately dated 2021; figures are current manufacturer reference, not guaranteed historical specimen."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/fiio-k5-pro",
+      "model": "FiiO K5 Pro",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fiio.com/k5pro_parameters",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original AK4493 version, 6.35 mm output, RCA line output, USB/line/SPDIF input, gain 0/6/10 dB, 1.65 W at 16 Ω and 1.5 W at 32 Ω with no power distortion condition in this table, output impedance <1.2 Ω, DC15V 1.5A."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/fiio-k7",
+      "model": "FiiO K7",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.fiio.com/k7_parameters",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "K7/K7 BT shared table: USB B, RCA line, optical, coaxial inputs; RCA line out; 6.35 mm SE and 4.4 mm BAL; SE >=1220 mW/32 Ω, >=140 mW/300 Ω; BAL >=2000 mW/32 Ω, >=560 mW/300 Ω, each THD+N <1%; both output impedance <1 Ω at 32 Ω; 12 V/2 A. Base K7 not BT."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/fosi-audio-zh3",
+      "model": "Fosi Audio ZH3",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://fosiaudio.com/pages/zh3-dac-amp",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "USB, coaxial, optical, RCA inputs; 4.4 mm balanced and 6.35 mm single-ended headphones, RCA/XLR outputs; 2570 mW/channel BAL and 640 mW/channel SE at 32 Ω, THD+N <1%; 12 V DC; published headphone range 16–300 Ω."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/qudelix-5k",
+      "model": "Qudelix-5K",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.qudelix.com/products/qudelix-5k",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer discontinued reference page: USB DAC and Bluetooth, 3.5 mm unbalanced max 2 V RMS, 2.5 mm balanced max 4 V RMS; load and distortion at maximum voltage not specified. 20-band PEQ/GEQ."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/headphone_amplifier/smsl-dl200",
+      "model": "SMSL DL200",
+      "categories": [
+        "headphone_amplifier"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.smsl-audio.com/upload/portal/download/DL200Manual.pdf#page=13",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Exact DL200 English manual v1.0 page 13 visually inspected: USB/optical/coaxial/Bluetooth; 6.35/4.4 mm HP outputs; 3 W x2 at 16 Ω, 1.5 W x2 at 32 Ω, path and threshold not specified; gain 0/11 dB; headphone impedance near zero, line output 100 Ω. Rear diagram identifies balanced line output TRS whereas table labels XLR."
             ]
           }
         ],
