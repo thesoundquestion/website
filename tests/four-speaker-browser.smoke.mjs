@@ -40,6 +40,9 @@ try {
     assert.match(await stage.getAttribute('aria-label'),/Speaker A, Identity hidden/);
     assert.equal(await page.locator('#speaker-identities').evaluate(node=>node.open),false);
     assert.ok(await page.getByText('Paradigm Phantom V1',{exact:false}).first().isHidden());
+    assert.deepEqual(await page.locator('[data-mode]').evaluateAll(nodes=>nodes.map(node=>node.dataset.mode)),['matched','reference','original']);
+    assert.equal(await page.locator('[data-mode="matched"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.getByText('Forward / midrange presence',{exact:true}).isHidden(),true);
     assert.equal(tracks.size,0);
     await page.getByRole('button',{name:'Load recordings'}).click();
     await page.getByRole('button',{name:'Recordings ready'}).waitFor({timeout:30000});
@@ -53,7 +56,7 @@ try {
     assert.equal(initial.length,4);
     assert.ok(initial.every(args=>args[0]===initial[0][0] && args[1]===36 && args[2]===24));
     await page.getByRole('button',{name:'C',exact:true}).click();
-    await page.getByRole('button',{name:'2–4 kHz matched'}).click();
+    await page.getByRole('button',{name:'2. Narrow-band match (2–4 kHz)',exact:true}).click();
     assert.equal(await page.evaluate(()=>window.timedStarts.length),4);
     assert.ok(Number(await seek.inputValue())>=36);
     const ramps = await page.evaluate(()=>window.gainChanges.slice(-4));
@@ -67,6 +70,7 @@ try {
     assert.equal(Number(await seek.inputValue()),0);
     await page.getByRole('button',{name:'Reveal speaker identities'}).click();
     assert.match(await stage.getAttribute('aria-label'),/Speaker C, PSB Image B5/);
+    assert.match(await page.locator('#speaker-identity').innerText(),/Forward \/ midrange presence/);
     await page.getByRole('button',{name:'Hide speaker identities'}).click();
     assert.match(await stage.getAttribute('aria-label'),/Identity hidden/);
     const native = page.locator('#speaker-sequence');
@@ -87,6 +91,25 @@ try {
     await page.getByText('Reveal the models, measurements and listening observations',{exact:true}).click();
     assert.equal(await page.locator('[data-trace]').count(),8);
     assert.equal(await page.locator('#speaker-results').evaluate(node=>node.open),true);
+    const legends=page.locator('.speaker-graph-legend');
+    assert.equal(await legends.count(),2);
+    const charts=page.locator('#speaker-results svg:has([data-trace])');
+    for(let i=0;i<2;i++) {
+      const controls=legends.nth(i);
+      const chart=charts.nth(i);
+      const b=controls.locator('[data-speaker-trace="Edifier MR3"]');
+      await b.focus();
+      await page.keyboard.press('Space');
+      assert.equal(await b.getAttribute('aria-pressed'),'false');
+      assert.equal(await chart.locator('[data-trace="Edifier MR3"]').evaluate(node=>getComputedStyle(node).visibility),'hidden');
+      await controls.locator('[data-speaker-trace="Paradigm Titan V3"]').click();
+      assert.equal(await chart.locator('.speaker-trace-hidden').count(),2);
+      assert.equal(await charts.nth(1-i).locator('.speaker-trace-hidden').count(),0);
+      await controls.getByRole('button',{name:'Show all',exact:true}).click();
+      assert.equal(await chart.locator('.speaker-trace-hidden').count(),0);
+    }
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    assert.deepEqual(errors,[]);
     await context.close();
     console.log('FOUR_SPEAKER_BROWSER_OK '+name+' 4 synchronized tracks, 3 modes, original 60 s master, keyboard, reveal and plots');
   }

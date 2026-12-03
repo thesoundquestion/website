@@ -33,7 +33,7 @@ test('the four parallel captures and unchanged episode sequence are local, pinne
 
 test('playback uses the same anonymized audio in all three conditions and credits the licensed source', () => {
   const html = read('labs/four-speaker-test/index.html').toString();
-  assert.deepEqual([...html.matchAll(/data-mode="([^"]+)"/g)].map(match=>match[1]),['matched','original','reference']);
+  assert.deepEqual([...html.matchAll(/data-mode="([^"]+)"/g)].map(match=>match[1]),['matched','reference','original']);
   assert.match(html,/id="speaker-sequence"[^>]+preload="none"/);
   assert.match(html,/Night Owl.*Broke For Free/);
   assert.match(html,/creativecommons\.org\/licenses\/by\/3\.0\//);
@@ -45,4 +45,27 @@ test('playback uses the same anonymized audio in all three conditions and credit
       assert.ok(clip.gainDb[mode]<=0 && clip.gainDb[mode]>=-30);
     }
   }
+});
+
+test('mode order and accessible instructions preserve the blind listening sequence', () => {
+ const html=read('labs/four-speaker-test/index.html').toString();
+ for(const mode of ['matched','reference','original']) {
+   assert.match(html,new RegExp('data-mode="'+mode+'"[^>]*aria-describedby="mode-'+mode+'-help"'));
+   assert.match(html,new RegExp('id="mode-'+mode+'-help"'));
+ }
+ assert.match(html,/Narrow-band match \(2–4 kHz\)/);
+ assert.match(html,/not equalized or filtered/);
+ assert.match(html,/id="speaker-identities"/);
+ assert.match(html,/youtube\.com\/watch\?v=Upj9HAdvTaw/);
+});
+
+test('each measured speaker plot has an independently accessible four-trace legend', () => {
+ const evidence=read('library/behind-the-experiments/index.html').toString();
+ const names=['Paradigm Phantom V1','Edifier MR3','PSB Image B5','Paradigm Titan V3'];
+ assert.equal((evidence.match(/class="speaker-graph-legend"/g)||[]).length,2);
+ for(const name of names) {
+  assert.equal(evidence.split('data-speaker-trace="'+name+'"').length-1,2);
+  assert.equal(evidence.split('data-trace="'+name+'"').length-1,2);
+ }
+ assert.equal((evidence.match(/data-show-all/g)||[]).length,2);
 });
