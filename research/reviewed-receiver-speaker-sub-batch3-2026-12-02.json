@@ -1,0 +1,424 @@
+[
+  {
+    "category": "amp",
+    "intakeCategory": "av_receiver",
+    "id": "denon-avr-x3900h",
+    "model": "Denon AVR-X3900H",
+    "amplifierKind": "AV receiver",
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 105,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "20 Hz–20 kHz, 0.08% THD"
+      }
+    ],
+    "ratingCaveat": "Two channels driven; not all-channel output.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manuals.denon.com/AVRX3900H/na/en/DRDZSYifoqoect.php",
+        "claims": "North American audio section: front 105 W + 105 W, 8 ohms, 20 Hz–20 kHz, 0.08% THD."
+      }
+    ],
+    "note": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "av_receiver",
+    "id": "yamaha-rx-a670",
+    "model": "Yamaha RX-A670",
+    "amplifierKind": "AV receiver",
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 80,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "20 Hz–20 kHz, 0.09% THD"
+      }
+    ],
+    "ratingCaveat": "Two channels driven; not all-channel output.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html",
+        "claims": "US specifications: 80 W, 8 ohms, 20 Hz–20 kHz, 0.09% THD, two channels. Other region listings use a different test load."
+      }
+    ],
+    "note": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "av_receiver",
+    "id": "yamaha-rx-v677",
+    "model": "Yamaha RX-V677",
+    "amplifierKind": "AV receiver",
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 90,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "20 Hz–20 kHz, 0.09% THD"
+      }
+    ],
+    "ratingCaveat": "Two channels driven; not all-channel output.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://ca.yamaha.com/en/audio/home-audio/products/av-receivers-amps/rx-v677/",
+        "claims": "Canada overview: 90 W per channel, 8 ohms, 20 Hz–20 kHz, 0.09% THD, two channels."
+      }
+    ],
+    "note": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once."
+  },
+  {
+    "category": "amp",
+    "intakeCategory": "av_receiver",
+    "id": "onkyo-tx-rz70",
+    "model": "Onkyo TX-RZ70",
+    "amplifierKind": "AV receiver",
+    "publishedPowerRatings": [
+      {
+        "wattsPerChannel": 140,
+        "loadOhms": 8,
+        "channelsDriven": 2,
+        "testConditions": "20 Hz–20 kHz, 0.08% THD"
+      }
+    ],
+    "ratingCaveat": "Two channels driven; not all-channel output.",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.onkyo.ca/products/tx-rz70",
+        "claims": "Canadian table states 140 W minimum RMS, 8 ohms, both channels, 20 Hz–20 kHz, 0.08% THD. Despite all-channels heading, test explicitly says both channels."
+      }
+    ],
+    "note": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "jamo-s801",
+    "model": "Jamo S801",
+    "powered": false,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "passive_bookshelf",
+    "speakerNominalImpedanceOhms": 8,
+    "speakerSensitivityDb": 85,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      76,
+      26000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "powerHandlingStatement": "60 W rated; 120 W peak; duration unspecified",
+    "wooferInches": 4,
+    "crossoverHz": 2000,
+    "physicalInputTypes": [
+      "passive_speaker_binding_posts"
+    ],
+    "unitsPerRetailPackage": 2,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.jamo.com/products/s801-bookshelf-speaker",
+        "claims": "Factory table: 8 ohms, 85 dB 2.83 V/1 m, 76–26000 Hz ±3 dB, 60/120 W rated/peak, 4-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+      }
+    ],
+    "note": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "jamo-s803",
+    "model": "Jamo S803",
+    "powered": false,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "passive_bookshelf",
+    "speakerNominalImpedanceOhms": 8,
+    "speakerSensitivityDb": 87,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      57,
+      26000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "powerHandlingStatement": "80 W rated; 160 W peak; duration unspecified",
+    "wooferInches": 5,
+    "crossoverHz": 2000,
+    "physicalInputTypes": [
+      "passive_speaker_binding_posts"
+    ],
+    "unitsPerRetailPackage": 2,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.jamo.com/products/s803-bookshelf-speaker",
+        "claims": "Factory table: 8 ohms, 87 dB 2.83 V/1 m, 57–26000 Hz ±3 dB, 80/160 W rated/peak, 5-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+      }
+    ],
+    "note": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "jamo-s807",
+    "model": "Jamo S807",
+    "powered": false,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "passive_floorstanding",
+    "speakerNominalImpedanceOhms": 8,
+    "speakerSensitivityDb": 90,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      42,
+      26000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "powerHandlingStatement": "100 W rated; 200 W peak; duration unspecified",
+    "wooferInches": 5,
+    "crossoverHz": 2000,
+    "physicalInputTypes": [
+      "passive_speaker_binding_posts"
+    ],
+    "unitsPerRetailPackage": 2,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.jamo.com/products/s807-floor-standing-speaker",
+        "claims": "Factory table: 8 ohms, 90 dB 2.83 V/1 m, 42–26000 Hz ±3 dB, 100/200 W rated/peak, 5-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+      }
+    ],
+    "note": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "jamo-s809",
+    "model": "Jamo S809",
+    "powered": false,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "passive_floorstanding",
+    "speakerNominalImpedanceOhms": 8,
+    "speakerSensitivityDb": 90,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      37,
+      26000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "powerHandlingStatement": "120 W rated; 240 W peak; duration unspecified",
+    "wooferInches": 5,
+    "crossoverHz": 2000,
+    "physicalInputTypes": [
+      "passive_speaker_binding_posts"
+    ],
+    "unitsPerRetailPackage": 2,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.jamo.com/products/s809-floor-standing-speaker",
+        "claims": "Factory table: 8 ohms, 90 dB 2.83 V/1 m, 37–26000 Hz ±3 dB, 120/240 W rated/peak, 5-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+      }
+    ],
+    "note": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "wharfedale-diamond-220",
+    "model": "Wharfedale Diamond 220",
+    "powered": false,
+    "speakerMinimumImpedanceOhms": 4.1,
+    "speakerKind": "passive_bookshelf",
+    "manufacturerNominalLoadDescription": "8 ohm compatible",
+    "speakerSensitivityDb": 86,
+    "speakerSensitivityBasis": "2.83_V_at_1_m",
+    "responseMinus3DbHz": [
+      56,
+      20000
+    ],
+    "frequencyRangeToleranceDb": 3,
+    "recommendedAmplifierPowerWatts": [
+      25,
+      100
+    ],
+    "bassExtensionMinus6DbHz": 45,
+    "crossoverHz": 2200,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.wharfedale.co.uk/products/diamond-220",
+        "claims": "86 dB 2.83 V/1 m, 8-ohm compatible, minimum 4.1 ohms, 56–20000 Hz ±3 dB, 45 Hz -6 dB, 25–100 W recommended, 2.2 kHz crossover. Peak SPL lacks distance."
+      }
+    ],
+    "note": "Check the amplifier's load limits: the published minimum is 4.1 ohms even though the speaker is described as 8-ohm compatible."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "neumi-bs5",
+    "model": "NEUMI BS5",
+    "powered": false,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "passive_bookshelf",
+    "speakerNominalImpedanceOhms": 6,
+    "speakerSensitivityDb": 86,
+    "speakerSensitivityBasis": "1_W_at_1_m",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.neumitech.com/neumi-bs5-bookshelf-speakers/",
+        "claims": "Manufacturer indexed specifications: 6 ohm nominal, 86 dB 1 W/1 m. Direct page challenge prevents further review; remaining fields unknown."
+      }
+    ],
+    "note": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "passive_speaker",
+    "id": "neumi-silk-4",
+    "model": "NEUMI Silk 4",
+    "powered": false,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "passive_bookshelf",
+    "speakerSensitivityDb": 85,
+    "speakerSensitivityBasis": "1_W_at_1_m",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.neumitech.com/neumi-silk-4-bookshelf-speakers/",
+        "claims": "Manufacturer model-specific page indexed sensitivity 85 dB 1 W/1 m; impedance and further conditions not selected."
+      }
+    ],
+    "note": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "powered_speaker",
+    "id": "edifier-r1280db",
+    "model": "Edifier R1280DB",
+    "powered": true,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "powered_bookshelf",
+    "internalAmplificationWatts": {
+      "combined": 42
+    },
+    "unitsPerRetailPackage": 2,
+    "passiveSpeakerOutputRequired": false,
+    "speakerFrequencyRangeHz": [
+      55,
+      20000
+    ],
+    "frequencyRangeToleranceDb": null,
+    "wooferInches": 4,
+    "tweeterInches": 0.5,
+    "physicalInputTypes": [
+      "rca_stereo_line_in",
+      "optical",
+      "coaxial",
+      "bluetooth_stream"
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.edifier.com/int/us/p/bookshelf-speakers/r1280db",
+        "claims": "Factory table: 21+21 W RMS, 4-inch woofer and 0.5-inch tweeter, 55–20000 Hz no tolerance, optical, coaxial, Bluetooth, dual RCA. Original DB not DBs."
+      }
+    ],
+    "note": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "powered_speaker",
+    "id": "edifier-r1280t",
+    "model": "Edifier R1280T",
+    "powered": true,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "powered_bookshelf",
+    "internalAmplificationWatts": {
+      "combined": 42
+    },
+    "unitsPerRetailPackage": 2,
+    "passiveSpeakerOutputRequired": false,
+    "physicalInputTypes": [
+      "rca_stereo_line_in"
+    ],
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.edifier.com/int/ca/p/bookshelf-speakers/r1280t",
+        "claims": "42 W total RMS, two RCA input pairs. Original T not Ts."
+      }
+    ],
+    "note": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "powered_speaker",
+    "id": "edifier-r2000db",
+    "model": "Edifier R2000DB",
+    "powered": true,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "powered_bookshelf",
+    "internalAmplificationWatts": {
+      "combined": 120
+    },
+    "unitsPerRetailPackage": 2,
+    "passiveSpeakerOutputRequired": false,
+    "wooferInches": 5,
+    "tweeterInches": 1,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://ca.edifier.com/products/r2000db",
+        "claims": "120 W RMS system, two 5-inch mid/bass drivers, 25 mm tweeters. Revision-specific Bluetooth and other input settings not selected."
+      }
+    ],
+    "note": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "powered_speaker",
+    "id": "kanto-yu4",
+    "model": "Kanto YU4",
+    "powered": true,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "powered_bookshelf",
+    "internalAmplificationWatts": {
+      "combined": 70
+    },
+    "unitsPerRetailPackage": 2,
+    "passiveSpeakerOutputRequired": false,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://kantoaudio.com/en-us/blogs/news/yu4g2-yu6g2",
+        "claims": "Manufacturer first-versus-second generation comparison: first-generation YU4 70 W total RMS and 140 W peak; second generation is separate at 110 W RMS."
+      }
+    ],
+    "note": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness."
+  },
+  {
+    "category": "speaker",
+    "intakeCategory": "powered_speaker",
+    "id": "kanto-yu6",
+    "model": "Kanto YU6",
+    "powered": true,
+    "speakerMinimumImpedanceOhms": null,
+    "speakerKind": "powered_bookshelf",
+    "internalAmplificationWatts": {
+      "combined": 100
+    },
+    "unitsPerRetailPackage": 2,
+    "passiveSpeakerOutputRequired": false,
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://kantoaudio.com/en-us/blogs/news/yu4g2-yu6g2",
+        "claims": "Manufacturer first-versus-second generation comparison: first-generation YU6 100 W total RMS and 200 W peak; second generation is separate at 130 W RMS."
+      }
+    ],
+    "note": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness."
+  }
+]

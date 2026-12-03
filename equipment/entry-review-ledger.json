@@ -5129,6 +5129,518 @@
       "testedScenarios": [
         "tests/reviewed-receiver-speaker-sub-batch2.test.mjs"
       ]
+    },
+    "research/amp/denon-avr-x3900h": {
+      "model": "Denon AVR-X3900H",
+      "fingerprint": "4ac97f47",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://manuals.denon.com/AVRX3900H/na/en/DRDZSYifoqoect.php",
+          "claims": "North American audio section: front 105 W + 105 W, 8 ohms, 20 Hz–20 kHz, 0.08% THD."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/amp/yamaha-rx-a670": {
+      "model": "Yamaha RX-A670",
+      "fingerprint": "bc300986",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html",
+          "claims": "US specifications: 80 W, 8 ohms, 20 Hz–20 kHz, 0.09% THD, two channels. Other region listings use a different test load."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/amp/yamaha-rx-v677": {
+      "model": "Yamaha RX-V677",
+      "fingerprint": "d4d927c3",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.yamaha.com/en/audio/home-audio/products/av-receivers-amps/rx-v677/",
+          "claims": "Canada overview: 90 W per channel, 8 ohms, 20 Hz–20 kHz, 0.09% THD, two channels."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/amp/onkyo-tx-rz70": {
+      "model": "Onkyo TX-RZ70",
+      "fingerprint": "bbc28bea",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.onkyo.ca/products/tx-rz70",
+          "claims": "Canadian table states 140 W minimum RMS, 8 ohms, both channels, 20 Hz–20 kHz, 0.08% THD. Despite all-channels heading, test explicitly says both channels."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check the receiver's speaker requirements. The stereo power rating is not a guarantee for every channel at once. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/jamo-s801": {
+      "model": "Jamo S801",
+      "fingerprint": "48515966",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.jamo.com/products/s801-bookshelf-speaker",
+          "claims": "Factory table: 8 ohms, 85 dB 2.83 V/1 m, 76–26000 Hz ±3 dB, 60/120 W rated/peak, 4-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/jamo-s803": {
+      "model": "Jamo S803",
+      "fingerprint": "b9da7edc",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.jamo.com/products/s803-bookshelf-speaker",
+          "claims": "Factory table: 8 ohms, 87 dB 2.83 V/1 m, 57–26000 Hz ±3 dB, 80/160 W rated/peak, 5-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/jamo-s807": {
+      "model": "Jamo S807",
+      "fingerprint": "fc6521b2",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.jamo.com/products/s807-floor-standing-speaker",
+          "claims": "Factory table: 8 ohms, 90 dB 2.83 V/1 m, 42–26000 Hz ±3 dB, 100/200 W rated/peak, 5-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/jamo-s809": {
+      "model": "Jamo S809",
+      "fingerprint": "6b8bd6f2",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.jamo.com/products/s809-floor-standing-speaker",
+          "claims": "Factory table: 8 ohms, 90 dB 2.83 V/1 m, 37–26000 Hz ±3 dB, 120/240 W rated/peak, 5-inch woofer(s), 2 kHz crossover and binding posts. Minimum impedance unspecified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/wharfedale-diamond-220": {
+      "model": "Wharfedale Diamond 220",
+      "fingerprint": "ea8d0d82",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.wharfedale.co.uk/products/diamond-220",
+          "claims": "86 dB 2.83 V/1 m, 8-ohm compatible, minimum 4.1 ohms, 56–20000 Hz ±3 dB, 45 Hz -6 dB, 25–100 W recommended, 2.2 kHz crossover. Peak SPL lacks distance."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check the amplifier's load limits: the published minimum is 4.1 ohms even though the speaker is described as 8-ohm compatible. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/neumi-bs5": {
+      "model": "NEUMI BS5",
+      "fingerprint": "9627158f",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.neumitech.com/neumi-bs5-bookshelf-speakers/",
+          "claims": "Manufacturer indexed specifications: 6 ohm nominal, 86 dB 1 W/1 m. Direct page challenge prevents further review; remaining fields unknown."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/neumi-silk-4": {
+      "model": "NEUMI Silk 4",
+      "fingerprint": "8ffb5310",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.neumitech.com/neumi-silk-4-bookshelf-speakers/",
+          "claims": "Manufacturer model-specific page indexed sensitivity 85 dB 1 W/1 m; impedance and further conditions not selected."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers require a separate amplifier. Confirm the amplifier's load limits; published sensitivity and power handling do not guarantee listening-position loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/edifier-r1280db": {
+      "model": "Edifier R1280DB",
+      "fingerprint": "07bf457d",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.edifier.com/int/us/p/bookshelf-speakers/r1280db",
+          "claims": "Factory table: 21+21 W RMS, 4-inch woofer and 0.5-inch tweeter, 55–20000 Hz no tolerance, optical, coaxial, Bluetooth, dual RCA. Original DB not DBs."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/edifier-r1280t": {
+      "model": "Edifier R1280T",
+      "fingerprint": "5398b7c6",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.edifier.com/int/ca/p/bookshelf-speakers/r1280t",
+          "claims": "42 W total RMS, two RCA input pairs. Original T not Ts."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/edifier-r2000db": {
+      "model": "Edifier R2000DB",
+      "fingerprint": "8a333acb",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://ca.edifier.com/products/r2000db",
+          "claims": "120 W RMS system, two 5-inch mid/bass drivers, 25 mm tweeters. Revision-specific Bluetooth and other input settings not selected."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/kanto-yu4": {
+      "model": "Kanto YU4",
+      "fingerprint": "3c97dc6d",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://kantoaudio.com/en-us/blogs/news/yu4g2-yu6g2",
+          "claims": "Manufacturer first-versus-second generation comparison: first-generation YU4 70 W total RMS and 140 W peak; second generation is separate at 110 W RMS."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
+    },
+    "research/speaker/kanto-yu6": {
+      "model": "Kanto YU6",
+      "fingerprint": "9508c212",
+      "reviewedOn": "2026-12-02",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://kantoaudio.com/en-us/blogs/news/yu4g2-yu6g2",
+          "claims": "Manufacturer first-versus-second generation comparison: first-generation YU6 100 W total RMS and 200 W peak; second generation is separate at 130 W RMS."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "These speakers have their own amplifier. Use a suitable source input rather than an external speaker-power output. The amplifier wattage does not establish maximum listening loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-receiver-speaker-sub-batch3.test.mjs"
+      ]
     }
   },
   "examples": {}

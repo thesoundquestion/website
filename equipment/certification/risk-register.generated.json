@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 345,
+    "total": 361,
     "baseline": 197,
-    "high": 172,
+    "high": 188,
     "medium": 81,
     "lower": 92,
     "grandfathered": 195,
-    "certified": 150,
+    "certified": 166,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1810,6 +1810,20 @@
       "fingerprint": "f890420be47d0dc8"
     },
     {
+      "id": "research/amp/denon-avr-x3900h",
+      "model": "Denon AVR-X3900H",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "b0dd3f807e541f91"
+    },
+    {
       "id": "research/amp/fosi-v3-mono",
       "model": "Fosi Audio V3 Mono",
       "categories": [
@@ -1936,6 +1950,20 @@
       "fingerprint": "07a318b3d56aaa80"
     },
     {
+      "id": "research/amp/onkyo-tx-rz70",
+      "model": "Onkyo TX-RZ70",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "fb6edc8e990df122"
+    },
+    {
       "id": "research/amp/wiim-amp-pro",
       "model": "WiiM Amp Pro",
       "categories": [
@@ -1976,6 +2004,34 @@
       "sourceLinks": 2,
       "declaredUnknowns": 0,
       "fingerprint": "82c1aced610289d1"
+    },
+    {
+      "id": "research/amp/yamaha-rx-a670",
+      "model": "Yamaha RX-A670",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "6c766a786f55c36a"
+    },
+    {
+      "id": "research/amp/yamaha-rx-v677",
+      "model": "Yamaha RX-V677",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "bf63131f36aec137"
     },
     {
       "id": "research/headphone_amplifier/fiio-q11",
@@ -2132,6 +2188,20 @@
       "fingerprint": "554023ff5521da42"
     },
     {
+      "id": "research/speaker/edifier-r1280db",
+      "model": "Edifier R1280DB",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "2ad17cc0955064a3"
+    },
+    {
       "id": "research/speaker/edifier-r1280dbs",
       "model": "Edifier R1280DBs",
       "categories": [
@@ -2144,6 +2214,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "12bcfff8f5199444"
+    },
+    {
+      "id": "research/speaker/edifier-r1280t",
+      "model": "Edifier R1280T",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "f446ea9c6d13e14e"
     },
     {
       "id": "research/speaker/edifier-r1280ts",
@@ -2174,6 +2258,20 @@
       "fingerprint": "a1386ea4d218a108"
     },
     {
+      "id": "research/speaker/edifier-r2000db",
+      "model": "Edifier R2000DB",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "09aa3002655f60f9"
+    },
+    {
       "id": "research/speaker/electrovoice-zlx-12p-g2",
       "model": "Electro-Voice ZLX-12P-G2",
       "categories": [
@@ -2200,6 +2298,62 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "28130275fd414262"
+    },
+    {
+      "id": "research/speaker/jamo-s801",
+      "model": "Jamo S801",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "b4cf7b3e39453c30"
+    },
+    {
+      "id": "research/speaker/jamo-s803",
+      "model": "Jamo S803",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d0522af3f22b69e8"
+    },
+    {
+      "id": "research/speaker/jamo-s807",
+      "model": "Jamo S807",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "0629b74d581492e4"
+    },
+    {
+      "id": "research/speaker/jamo-s809",
+      "model": "Jamo S809",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "93a52c370f833254"
     },
     {
       "id": "research/speaker/jbl-305p-mkii-studio",
@@ -2256,6 +2410,62 @@
       "sourceLinks": 2,
       "declaredUnknowns": 2,
       "fingerprint": "e407a1878714cb66"
+    },
+    {
+      "id": "research/speaker/kanto-yu4",
+      "model": "Kanto YU4",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "5b745b070efe4147"
+    },
+    {
+      "id": "research/speaker/kanto-yu6",
+      "model": "Kanto YU6",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "2ceb2d531bdef7da"
+    },
+    {
+      "id": "research/speaker/neumi-bs5",
+      "model": "NEUMI BS5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "b3949e685b3b2e4d"
+    },
+    {
+      "id": "research/speaker/neumi-silk-4",
+      "model": "NEUMI Silk 4",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "a339014367da2ff4"
     },
     {
       "id": "research/speaker/paradigm-premier-800f",
@@ -2382,6 +2592,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "7912ac07539d0672"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-220",
+      "model": "Wharfedale Diamond 220",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "35ddb508a57cb21e"
     },
     {
       "id": "research/speaker/yamaha-hs5-studio",
