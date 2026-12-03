@@ -31,21 +31,24 @@
 <h1>Can you really hear the <span class="gradient-text">difference between speakers?</span></h1>
 <p class="lead">Four speakers play the same minute of music. Switch between the recordings and see if matching their levels changes which one you prefer.</p>
 <p>Our video experiment explores how different loudspeakers present the same recording, and why the speaker with the flattest response is not necessarily the one you enjoy most.</p>
-<p><a class="button button-secondary" href="https://www.youtube.com/@TheSoundQuestion" rel="noopener noreferrer">Visit our YouTube channel</a></p>
+<p>Try the blind comparison before watching <a href="https://www.youtube.com/watch?v=Upj9HAdvTaw" rel="noopener noreferrer">Episode 4 on YouTube</a>, which reveals the speakers.</p>
 </section>
 <section class="section section-border" id="listen"><div class="container narrow-content">
 <h2>Listen first, look later</h2>
+<p>Load the recordings, set a comfortable volume and leave it there. Try A, B, C and D during the same musical passage. Work through the three modes in order, keeping the identities hidden until you have a preference.</p>
 <section class="speaker-player" aria-labelledby="playback-heading">
 <h3 id="playback-heading">Four anonymous speakers</h3>
 <div class="speaker-stage" id="speaker-stage" aria-label="Speaker A, identity hidden">
-<div id="speaker-placeholder" class="speaker-placeholder"><span class="feature-index">BLIND LISTENING</span><strong id="speaker-letter">A</strong><span id="speaker-identity">Identity hidden</span></div>
+<div class="speaker-stage-art" aria-hidden="true"><span></span><span></span><span></span></div><div id="speaker-placeholder" class="speaker-placeholder"><span class="feature-index">BLIND LISTENING</span><strong id="speaker-letter">A</strong><span id="speaker-identity">Identity hidden</span></div>
 </div>
 <p id="speaker-status" class="speaker-status" aria-live="polite">Checking the comparison recordings…</p>
 <div class="speaker-options" role="group" aria-label="Select speaker">
 <button type="button" data-speaker="A" aria-pressed="true">A</button><button type="button" data-speaker="B" aria-pressed="false">B</button><button type="button" data-speaker="C" aria-pressed="false">C</button><button type="button" data-speaker="D" aria-pressed="false">D</button>
 </div>
 <div class="speaker-modes" role="group" aria-label="How to match playback levels">
-<button type="button" data-mode="matched" aria-pressed="true">Loudness matched</button><button type="button" data-mode="original" aria-pressed="false">Original levels</button><button type="button" data-mode="reference" aria-pressed="false">2–4 kHz matched</button>
+<div class="speaker-mode-option"><button type="button" data-mode="matched" aria-pressed="true" aria-describedby="mode-matched-help">1. Loudness matched</button><p id="mode-matched-help">Start here. Match the measured average loudness of the whole excerpt so a louder recording has less advantage. Listen for differences in tone and balance.</p></div>
+<div class="speaker-mode-option"><button type="button" data-mode="reference" aria-pressed="false" aria-describedby="mode-reference-help">2. Narrow-band match (2–4 kHz)</button><p id="mode-reference-help">Next, use only a smaller frequency region where our ears are particularly sensitive as the level reference. Each whole clip is turned up or down together, not equalized or filtered. Listen for bass, mids and treble relative to this region.</p></div>
+<div class="speaker-mode-option"><button type="button" data-mode="original" aria-pressed="false" aria-describedby="mode-original-help">3. Original recorded levels</button><p id="mode-original-help">Try last. Restore the relative levels captured in the room. Notice whether the extra volume changes what you prefer. This is not a calibrated speaker sensitivity test.</p></div>
 </div>
 <div id="speaker-transport" hidden>
 <div class="speaker-transport"><button type="button" id="speaker-prepare">Load recordings</button><button type="button" id="speaker-play" disabled>Play</button><button type="button" id="speaker-reset" disabled>Restart</button></div>
@@ -53,7 +56,7 @@
 </div>
 <button type="button" id="speaker-reveal" aria-expanded="false" aria-controls="speaker-identities">Reveal speaker identities</button>
 </section>
-<p>Set a comfortable volume and leave it there while you switch. Start with <strong>Loudness matched</strong>, then try <strong>Original levels</strong> to hear the differences in recorded volume. <strong>2–4 kHz matched</strong> uses a smaller range of the music as a reference. It turns the whole clip up or down together.</p>
+<p>Repeat the same passage in each mode. Do you still prefer the same speaker? Reveal the identities only after making your own observations. The original edited episode sequence below is a separate listening example.</p>
 <details class="lab-source-details"><summary>Play the original one-minute Episode 4 sequence</summary>
 <p>This is the episode master. It plays A, B, C and D in 7.5-second turns, then repeats the order as the arrangement fills out.</p>
 <audio id="speaker-sequence" aria-label="Original one-minute Episode 4 listening sequence" controls preload="none" src="/assets/speaker-comparison/episode-sequence.flac"></audio>
@@ -64,7 +67,7 @@
 <section class="section section-border" id="reveal"><div class="container narrow-content">
 <h2>Ready to see which was which?</h2>
 <details class="lab-source-details" id="speaker-identities"><summary>Reveal the four speakers</summary>
-<p><strong>A:</strong> Paradigm Phantom V1<br><strong>B:</strong> Edifier MR3<br><strong>C:</strong> PSB Image B5<br><strong>D:</strong> Paradigm Titan V3</p>
+<div class="speaker-profile-grid"><article><span class="feature-index">SPEAKER A</span><h3>Paradigm Phantom V1</h3><p><strong>Warm / full-bodied</strong></p></article><article><span class="feature-index">SPEAKER B</span><h3>Edifier MR3</h3><p><strong>Relatively neutral / balanced</strong></p></article><article><span class="feature-index">SPEAKER C</span><h3>PSB Image B5</h3><p><strong>Forward / midrange presence</strong></p></article><article><span class="feature-index">SPEAKER D</span><h3>Paradigm Titan V3</h3><p><strong>Recessed lower mids / lifted upper treble</strong></p></article></div><p>These are shorthand descriptions of the presenter’s listening impressions and relative recorded balance in this room, not universal or anechoic response ratings. The MR3 is a relatively neutral reference, not a perfect flat response. The Titan’s recessed lower mids and lifted upper treble may contribute to its airy impression; the room also affects those measurements.</p><p><a href="/library/behind-the-experiments/#speakers">Compare the measured profiles using the interactive graph legends →</a> · <a href="https://www.youtube.com/watch?v=Upj9HAdvTaw" rel="noopener noreferrer">Watch Episode 4 →</a></p>
 </details>
 <p>Different speakers can emphasize different parts of the same recording. The room, microphone and your own playback equipment affect what you hear in these examples. There is no correct preference.</p>
 <p class="small-intro">The deeper explanation covers the recordings, the 2–4 kHz reference and what the graphs can tell us.</p>

@@ -3,8 +3,9 @@
 
   const by = id => document.getElementById(id);
   const letters = ['A', 'B', 'C', 'D'];
-  const labels = {matched: 'Loudness matched', original: 'Original levels', reference: '2–4 kHz matched'};
+  const labels = {matched: 'Loudness matched', original: 'Original levels', reference: 'Narrow-band match (2–4 kHz)'};
   const names = {A: 'Paradigm Phantom V1', B: 'Edifier MR3', C: 'PSB Image B5', D: 'Paradigm Titan V3'};
+  const profiles = {"A":"Warm / full-bodied","B":"Relatively neutral / balanced","C":"Forward / midrange presence","D":"Recessed lower mids / lifted upper treble"};
   const root = '/assets/speaker-comparison/';
   const duration = 60;
   const buttons = [...document.querySelectorAll('[data-speaker]')];
@@ -40,7 +41,8 @@
     const name = ui.identities.open ? names[selected] : 'Identity hidden';
     ui.stage.setAttribute('aria-label', 'Speaker ' + selected + ', ' + name);
     ui.letter.textContent = selected;
-    ui.identity.textContent = name;
+    ui.identity.textContent = ui.identities.open ? name + ' · ' + profiles[selected] : name;
+    ui.stage.classList.toggle('is-revealed', ui.identities.open);
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.speaker === selected));
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     ui.reveal.setAttribute('aria-expanded', String(ui.identities.open));
