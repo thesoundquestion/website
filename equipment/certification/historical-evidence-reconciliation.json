@@ -3,13 +3,13 @@
   "baseline": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "meaning": "Historical provenance reconciliation. Prior source research predates new certification ledger. Dated means a check date appears in saved evidence, not external verification performed during reconciliation.",
   "counts": {
-    "records": 470,
-    "datedEvidence": 432,
+    "records": 480,
+    "datedEvidence": 442,
     "undatedEvidence": 38,
     "withCuratedConnections": 17,
-    "withPriorReviewNotes": 462,
+    "withPriorReviewNotes": 472,
     "withSelectedAdditionalChecks": 13,
-    "sourceReferences": 634
+    "sourceReferences": 647
   },
   "records": [
     {
@@ -15619,6 +15619,330 @@
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Manufacturer Silver 7G manual V1-2021 printed p8 screenshot: C250 three-way sealed centre; 65 Hz–35 kHz in-room -6 dB; 88.5 dB at 2.83 V/1 m; nominal 8 Ω, minimum 3.9 Ω at 170 Hz; max 110 dB single free-field distance unstated; 200 W handling, 80–200 W amp suggestion; 650 Hz/3.3 kHz crossover."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/infinity-primus-150",
+      "model": "Infinity Primus 150",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw682e17a7/pdfs/PRIMUS%20THEATER%20PACK%2CPRIMUS%20140%2CPRIMUS%20150%2CPRIMUS%20160%2CPRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C24%2CPRIMUS%20C25%5EINF%5Elit%5E%5E%5E%5E.pdf#page=6",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2003 manufacturer catalogue p6 screenshot: 88 dB at 2.83 V/1 m, nominal 8 ohms, 10–100 W recommended, 5.25-inch LF, 0.75-inch HF, 3300 Hz crossover. Screenshot low endpoint reads 58 Hz while extracted table says 50 Hz; withhold response pending exact owner manual. Minimum impedance unknown."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/infinity-primus-250",
+      "model": "Infinity Primus 250",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":92,\"response_hz\":[49,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,150]}. Harman 2004 owner guide, mirror. Recommended amp range not continuous speaker damage limit. Minimum impedance unknown."
+            ]
+          },
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2003 owner manual p4 visually confirmed 49–20000 Hz ±3 dB, 92 dB at 2.83 V/1 m, nominal 8 ohms, 10–150 W recommended, dual 5.25-inch LF, 0.75-inch HF, 2500 Hz crossover. Minimum impedance unknown."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/infinity-primus-360",
+      "model": "Infinity Primus 360",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":93,\"response_hz\":[38,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,200]}. Harman owner guide; no minimum impedance or continuous input-power limit verified."
+            ]
+          },
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2003 owner manual p4 visually confirmed 38–20000 Hz ±3 dB, 93 dB at 2.83 V/1 m, nominal 8 ohms, 10–200 W recommended, dual 6.5-inch LF, 4-inch mid, 0.75-inch HF, 350/3300 Hz crossovers. Minimum impedance unknown."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/infinity-primus-c25",
+      "model": "Infinity Primus C25",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":90,\"response_hz\":[80,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,150],\"role\":\"center\"}. Harman owner guide; no dispersion measurement or damage limit inferred."
+            ]
+          },
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2003 owner manual p4 visually confirmed 80–20000 Hz ±3 dB, 90 dB at 2.83 V/1 m, nominal 8 ohms, 10–150 W recommended, dual 5.25-inch LF, 0.75-inch HF, 3000 Hz crossover. Minimum impedance unknown."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/infinity-primus-ps-8",
+      "model": "Infinity Primus PS-8",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw682e17a7/pdfs/PRIMUS%20THEATER%20PACK%2CPRIMUS%20140%2CPRIMUS%20150%2CPRIMUS%20160%2CPRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C24%2CPRIMUS%20C25%5EINF%5Elit%5E%5E%5E%5E.pdf#page=6",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2003 manufacturer catalogue p6 visually confirmed PS-8 8-inch driver, maximum amplifier output 100 W RMS, 35–150 Hz range without tolerance, continuously adjustable 50–150 Hz low-pass 24 dB/octave. No main speaker filter or routing qualification."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/pioneer-sp-bs21-lr",
+      "model": "Pioneer SP-BS21-LR",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://assets.pioneerhomeusa.com/spec-sheets/SP-PK21BS20Single20Sheet.pdf?v=1684717972#page=1",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2010 Pioneer package specification table: 4-inch LF, 1-inch HF, 65–20000 Hz with tolerance unspecified, nominal 6 ohms, 84 dB at 2.83 V with distance unspecified, 80 W maximum input, 2 kHz crossover. Do not use sensitivity in calculations."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/pioneer-sp-bs22-lr",
+      "model": "Pioneer SP-BS22-LR",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://cdn-docs.av-iq.com/dataSheet/Andrew%20Jones%20Designed%205.1-Channel%20Speaker%20Package2.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2012 Pioneer package specification sheet p2: 4-inch LF, 1-inch HF, 55–20000 Hz tolerance unspecified, nominal 6 ohms, 85 dB at 2.83 V distance unspecified, 80 W maximum input, 3 kHz crossover. Distinct from BS22A."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/speaker/pioneer-sp-c22",
+      "model": "Pioneer SP-C22",
+      "categories": [
+        "speaker"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://cdn-docs.av-iq.com/dataSheet/Andrew%20Jones%20Designed%205.1-Channel%20Speaker%20Package2.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "2012 Pioneer package specification sheet p2: dual 4-inch LF, 1-inch HF, 55–20000 Hz tolerance unspecified, nominal 6 ohms, 88 dB at 2.83 V distance unspecified, 90 W maximum input, 3 kHz crossover. Distinct from C21."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/subwoofer/polk-psw110",
+      "model": "Polk PSW110",
+      "categories": [
+        "subwoofer"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.polkaudio.com/en-us/product/archive/archive-subwoofers/psw-110/112488.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Manufacturer archive: 10-inch driver, downward port, stereo RCA line and LFE plus speaker-level inputs. Marketing 100 W and specification 200 W with no test conditions; structured amplifier power withheld."
+            ]
+          }
+        ],
+        "legacyPresetsPreserved": false,
+        "datedEvidence": true,
+        "curatedConnectionOverlay": false,
+        "historicalNotesPresent": true,
+        "existingAutomatedGuard": "generated_source_mirror_and_catalog_regression",
+        "newFieldAssertions": []
+      },
+      "reviewDisposition": "historical_evidence_current_draft_research_only",
+      "requiresFreshResearchOnlyIf": "The product revision, field evidence, routing conditions or price changes."
+    },
+    {
+      "id": "research/source/onkyo-dx-6620",
+      "model": "Onkyo DX-6620",
+      "categories": [
+        "source"
+      ],
+      "priorResearch": {
+        "originProfiles": [
+          "research/recording-input-catalog-v1.json"
+        ],
+        "sourceReferences": [
+          {
+            "url": "https://www.manualslib.com/manual/3416609/Onkyo-Dx-6620.html",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "Original 2026-12-02 research of European service manual mirror: {\"line_output_v\":2,\"line_output_test_load_ohm\":50000,\"recommended_input_load_ohm_min_exclusive\":10000,\"outputs\":[\"RCA line\"],\"response_hz\":[2,20000],\"response_tolerance_printed\":\"+0.5 dB\",\"snr_db_min_exclusive\":100,\"dynamic_range_db_min_exclusive\":88,\"thd_percent_max_exclusive\":0.05,\"thd_frequency_hz\":1000,\"mains\":\"220 V AC 50Hz in inspected service manual\"}. Manual mirror European variant. Do not assume North American mains compatibility or optical output. SNR weighting unspecified."
             ]
           }
         ],

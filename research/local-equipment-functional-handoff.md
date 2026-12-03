@@ -120,3 +120,8 @@ Six comparison-only stereo amplifiers and receivers: 463 canonical, 227/302 admi
 ## Mixed intake 16, December 3
 
 Seven comparison-only records: 470 canonical, 234/302 admitted, 68 pending, four matches and 33 separate holds. Five speakers, one DAC and one subwoofer; actual minimum impedance versus nominal, in-room response versus tolerance, original generations and conditional source levels retained. No pairing, routing, headroom, price or shopping approval. Manual inspection final stage.
+
+
+## Existing-evidence intake 17, December 3
+
+Ten comparison-only records: 480 canonical, 244/302 admitted, 58 pending, four matches, 33 separate holds. Seven passive/centre speakers, two subwoofers and one CD player. Reused prior source-review records and original Dec 2 evidence; Pioneer PDF text retrieved but screenshot unavailable, sensitivity basis and other incomplete conditions withheld. No automatic pairing, routing, headroom, price or shopping approval. Manual inspection final stage.

@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 212,
-    "source_review_pending": 68,
+    "admitted_comparison_only": 222,
+    "source_review_pending": 58,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -94,7 +94,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/pioneer-sp-bs21-lr"
     },
     {
       "model": "RSL Speedwoofer 10E",
@@ -411,7 +412,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/infinity-primus-250"
     },
     {
       "model": "Monitor Audio Bronze BX5",
@@ -2156,7 +2158,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/infinity-primus-150"
     },
     {
       "model": "NEUMI BS5",
@@ -2175,7 +2178,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/pioneer-sp-bs22-lr"
     },
     {
       "model": "Polk Signature S15",
@@ -2283,7 +2287,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/source/onkyo-dx-6620"
     },
     {
       "model": "Onkyo DX-6810",
@@ -2429,7 +2434,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/infinity-primus-c25"
     },
     {
       "model": "Pioneer SP-C22",
@@ -2438,7 +2444,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/pioneer-sp-c22"
     },
     {
       "model": "Eversolo DAC-Z6",
@@ -2774,7 +2781,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/infinity-primus-360"
     },
     {
       "model": "Jamo C 91",
@@ -3222,7 +3230,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/infinity-primus-ps-8"
     },
     {
       "model": "Polk PSW110",
@@ -3231,7 +3240,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/polk-psw110"
     },
     {
       "model": "Denon DP-23F",

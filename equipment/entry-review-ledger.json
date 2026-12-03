@@ -9169,6 +9169,341 @@
       "testedScenarios": [
         "tests/reviewed-mixed-batch16.test.mjs"
       ]
+    },
+    "research/speaker/infinity-primus-150": {
+      "model": "Infinity Primus 150",
+      "fingerprint": "ea0dac3f",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw682e17a7/pdfs/PRIMUS%20THEATER%20PACK%2CPRIMUS%20140%2CPRIMUS%20150%2CPRIMUS%20160%2CPRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C24%2CPRIMUS%20C25%5EINF%5Elit%5E%5E%5E%5E.pdf#page=6",
+          "claims": "2003 manufacturer catalogue p6 screenshot: 88 dB at 2.83 V/1 m, nominal 8 ohms, 10–100 W recommended, 5.25-inch LF, 0.75-inch HF, 3300 Hz crossover. Screenshot low endpoint reads 58 Hz while extracted table says 50 Hz; withhold response pending exact owner manual. Minimum impedance unknown."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Use a suitable external amplifier. The original catalogue extraction and image disagree on the low frequency endpoint; the response remains unknown. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/speaker/infinity-primus-250": {
+      "model": "Infinity Primus 250",
+      "fingerprint": "12c392c9",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+          "claims": "2003 owner manual p4 visually confirmed 49–20000 Hz ±3 dB, 92 dB at 2.83 V/1 m, nominal 8 ohms, 10–150 W recommended, dual 5.25-inch LF, 0.75-inch HF, 2500 Hz crossover. Minimum impedance unknown."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+          "claims": "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":92,\"response_hz\":[49,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,150]}. Harman 2004 owner guide, mirror. Recommended amp range not continuous speaker damage limit. Minimum impedance unknown."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Nominal impedance is not the lowest impedance. Compare response at the same tolerance, and do not treat the recommended amplifier range as a damage threshold. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/speaker/infinity-primus-360": {
+      "model": "Infinity Primus 360",
+      "fingerprint": "264ee907",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+          "claims": "2003 owner manual p4 visually confirmed 38–20000 Hz ±3 dB, 93 dB at 2.83 V/1 m, nominal 8 ohms, 10–200 W recommended, dual 6.5-inch LF, 4-inch mid, 0.75-inch HF, 350/3300 Hz crossovers. Minimum impedance unknown."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+          "claims": "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":93,\"response_hz\":[38,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,200]}. Harman owner guide; no minimum impedance or continuous input-power limit verified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original Primus 360, with two woofers and a midrange driver. Minimum load unknown; recommended amplifier range is not a damage threshold. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/speaker/infinity-primus-c25": {
+      "model": "Infinity Primus C25",
+      "fingerprint": "f950ca8b",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+          "claims": "2003 owner manual p4 visually confirmed 80–20000 Hz ±3 dB, 90 dB at 2.83 V/1 m, nominal 8 ohms, 10–150 W recommended, dual 5.25-inch LF, 0.75-inch HF, 3000 Hz crossover. Minimum impedance unknown."
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+          "claims": "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":90,\"response_hz\":[80,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,150],\"role\":\"center\"}. Harman owner guide; no dispersion measurement or damage limit inferred."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is a centre speaker, not a stereo pair. The 80 Hz lower limit is published at ±3 dB; crossover setup in an actual system remains separate. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/subwoofer/infinity-primus-ps-8": {
+      "model": "Infinity Primus PS-8",
+      "fingerprint": "c55bfb16",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw682e17a7/pdfs/PRIMUS%20THEATER%20PACK%2CPRIMUS%20140%2CPRIMUS%20150%2CPRIMUS%20160%2CPRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C24%2CPRIMUS%20C25%5EINF%5Elit%5E%5E%5E%5E.pdf#page=6",
+          "claims": "2003 manufacturer catalogue p6 visually confirmed PS-8 8-inch driver, maximum amplifier output 100 W RMS, 35–150 Hz range without tolerance, continuously adjustable 50–150 Hz low-pass 24 dB/octave. No main speaker filter or routing qualification."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The published 35–150 Hz range has no stated tolerance. The subwoofer low-pass control does not establish a filter on the main speakers. Confirm actual inputs before connection. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/speaker/pioneer-sp-bs21-lr": {
+      "model": "Pioneer SP-BS21-LR",
+      "fingerprint": "7e326465",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://assets.pioneerhomeusa.com/spec-sheets/SP-PK21BS20Single20Sheet.pdf?v=1684717972#page=1",
+          "claims": "2010 Pioneer package specification table: 4-inch LF, 1-inch HF, 65–20000 Hz with tolerance unspecified, nominal 6 ohms, 84 dB at 2.83 V with distance unspecified, 80 W maximum input, 2 kHz crossover. Do not use sensitivity in calculations."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original BS21, not BS22. Published 84 dB at 2.83 V lacks a confirmed distance; not used for sensitivity comparisons. Frequency range has no stated tolerance. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/speaker/pioneer-sp-bs22-lr": {
+      "model": "Pioneer SP-BS22-LR",
+      "fingerprint": "57d310e8",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://cdn-docs.av-iq.com/dataSheet/Andrew%20Jones%20Designed%205.1-Channel%20Speaker%20Package2.pdf#page=2",
+          "claims": "2012 Pioneer package specification sheet p2: 4-inch LF, 1-inch HF, 55–20000 Hz tolerance unspecified, nominal 6 ohms, 85 dB at 2.83 V distance unspecified, 80 W maximum input, 3 kHz crossover. Distinct from BS22A."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Original BS22-LR, not BS22A. Published 85 dB at 2.83 V lacks a confirmed distance; not used for sensitivity comparisons. Frequency range has no stated tolerance. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/speaker/pioneer-sp-c22": {
+      "model": "Pioneer SP-C22",
+      "fingerprint": "ba3c1e68",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://cdn-docs.av-iq.com/dataSheet/Andrew%20Jones%20Designed%205.1-Channel%20Speaker%20Package2.pdf#page=2",
+          "claims": "2012 Pioneer package specification sheet p2: dual 4-inch LF, 1-inch HF, 55–20000 Hz tolerance unspecified, nominal 6 ohms, 88 dB at 2.83 V distance unspecified, 90 W maximum input, 3 kHz crossover. Distinct from C21."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Centre speaker with dual woofers. Published 88 dB at 2.83 V lacks a confirmed distance; not used for sensitivity comparisons. Frequency range has no stated tolerance. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/subwoofer/polk-psw110": {
+      "model": "Polk PSW110",
+      "fingerprint": "2206747e",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.polkaudio.com/en-us/product/archive/archive-subwoofers/psw-110/112488.html",
+          "claims": "Manufacturer archive: 10-inch driver, downward port, stereo RCA line and LFE plus speaker-level inputs. Marketing 100 W and specification 200 W with no test conditions; structured amplifier power withheld."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Manufacturer archive gives conflicting power figures without conditions; numerical amplifier power withheld. Check the exact wiring and main-speaker filtering separately. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
+    },
+    "research/source/onkyo-dx-6620": {
+      "model": "Onkyo DX-6620",
+      "fingerprint": "e468a5ab",
+      "reviewedOn": "2026-12-03",
+      "releaseDecision": "accepted_with_unknowns",
+      "evidence": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.manualslib.com/manual/3416609/Onkyo-Dx-6620.html",
+          "claims": "Original 2026-12-02 research of European service manual mirror: {\"line_output_v\":2,\"line_output_test_load_ohm\":50000,\"recommended_input_load_ohm_min_exclusive\":10000,\"outputs\":[\"RCA line\"],\"response_hz\":[2,20000],\"response_tolerance_printed\":\"+0.5 dB\",\"snr_db_min_exclusive\":100,\"dynamic_range_db_min_exclusive\":88,\"thd_percent_max_exclusive\":0.05,\"thd_frequency_hz\":1000,\"mains\":\"220 V AC 50Hz in inspected service manual\"}. Manual mirror European variant. Do not assume North American mains compatibility or optical output. SNR weighting unspecified."
+        }
+      ],
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+      ],
+      "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "European manual specifies 220 V AC, 50 Hz. Check the actual unit's mains label. The printed response tolerance is +0.5 dB, not a confirmed ±0.5 dB range. Optical output not verified. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "testedScenarios": [
+        "tests/reviewed-mixed-batch17.test.mjs"
+      ]
     }
   },
   "examples": {}

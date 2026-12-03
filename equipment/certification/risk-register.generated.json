@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 470,
+    "total": 480,
     "baseline": 197,
-    "high": 260,
+    "high": 267,
     "medium": 100,
-    "lower": 110,
+    "lower": 113,
     "grandfathered": 195,
-    "certified": 275,
+    "certified": 285,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -2902,6 +2902,62 @@
       "fingerprint": "f4c88196647173d2"
     },
     {
+      "id": "research/speaker/infinity-primus-150",
+      "model": "Infinity Primus 150",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "ef49ab2932eec7a7"
+    },
+    {
+      "id": "research/speaker/infinity-primus-250",
+      "model": "Infinity Primus 250",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "8ee2d98b95c26c5b"
+    },
+    {
+      "id": "research/speaker/infinity-primus-360",
+      "model": "Infinity Primus 360",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "f03f73a4e090c3df"
+    },
+    {
+      "id": "research/speaker/infinity-primus-c25",
+      "model": "Infinity Primus C25",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 2,
+      "declaredUnknowns": 1,
+      "fingerprint": "2f7d3b0df01d16d1"
+    },
+    {
       "id": "research/speaker/jamo-c-91",
       "model": "Jamo C 91",
       "categories": [
@@ -3376,6 +3432,48 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "71420bcf7259cfaa"
+    },
+    {
+      "id": "research/speaker/pioneer-sp-bs21-lr",
+      "model": "Pioneer SP-BS21-LR",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "f0f596b6beeb1da5"
+    },
+    {
+      "id": "research/speaker/pioneer-sp-bs22-lr",
+      "model": "Pioneer SP-BS22-LR",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "53fb2c8ea21b233e"
+    },
+    {
+      "id": "research/speaker/pioneer-sp-c22",
+      "model": "Pioneer SP-C22",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 3,
+      "fingerprint": "22cdef485a7cd6fa"
     },
     {
       "id": "research/speaker/pioneer-sp-fs52",
@@ -5843,6 +5941,20 @@
       "fingerprint": "404539b22684eb93"
     },
     {
+      "id": "research/source/onkyo-dx-6620",
+      "model": "Onkyo DX-6620",
+      "categories": [
+        "source"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "3eb2bc1adcae393f"
+    },
+    {
       "id": "research/source/onkyo-dx-6810",
       "model": "Onkyo DX-6810",
       "categories": [
@@ -6053,6 +6165,20 @@
       "fingerprint": "78497dca4e322eb4"
     },
     {
+      "id": "research/subwoofer/infinity-primus-ps-8",
+      "model": "Infinity Primus PS-8",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "43c49b6c707008dc"
+    },
+    {
       "id": "research/subwoofer/klipsch-rp-1200sw",
       "model": "Klipsch RP-1200SW",
       "categories": [
@@ -6093,6 +6219,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "628cb960f8fc59c7"
+    },
+    {
+      "id": "research/subwoofer/polk-psw110",
+      "model": "Polk PSW110",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d00f2880d0cdea4c"
     },
     {
       "id": "research/subwoofer/rel-t5x",

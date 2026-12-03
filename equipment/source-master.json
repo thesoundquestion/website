@@ -3416,14 +3416,14 @@
     "status": "research_only",
     "description": "Research-stage recording, headphones and powered/passive speaker products, including original Pioneer SP-FS52 manual; numeric unknowns remain explicit.",
     "counts": {
-      "models": 324,
+      "models": 334,
       "ownedComparisonAnchors": 3,
       "newHeadphoneModels": 3,
       "newHeadphoneAmplifierModels": 5,
       "addedSpeakerModels": 13,
       "addedVinylModels": 13,
       "addedCommunityExpansionModels": 18,
-      "addedLocalIntakeModels": 234
+      "addedLocalIntakeModels": 244
     },
     "records": [
       {
@@ -17955,6 +17955,415 @@
           }
         ],
         "editorialNote": "This is a centre speaker, not a stereo pair. The in-room -6 dB response is not an anechoic ±3 dB rating; check the amplifier for the 3.9-ohm minimum.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "speaker",
+        "id": "infinity-primus-150",
+        "model": "Infinity Primus 150",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "powered": false,
+        "speakerKind": "passive_bookshelf",
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": 88,
+        "speakerSensitivityBasis": "2.83_V_at_1_m",
+        "manufacturerNominalLoadDescription": "Nominal 8 ohms; minimum not established.",
+        "powerHandlingStatement": "Manufacturer recommended amplifier 10–100 W; not speaker damage limit.",
+        "wooferInches": 5.25,
+        "tweeterInches": 0.75,
+        "crossoverHz": 3300,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw682e17a7/pdfs/PRIMUS%20THEATER%20PACK%2CPRIMUS%20140%2CPRIMUS%20150%2CPRIMUS%20160%2CPRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C24%2CPRIMUS%20C25%5EINF%5Elit%5E%5E%5E%5E.pdf#page=6",
+            "fields": [
+              "2003 manufacturer catalogue p6 screenshot: 88 dB at 2.83 V/1 m, nominal 8 ohms, 10–100 W recommended, 5.25-inch LF, 0.75-inch HF, 3300 Hz crossover. Screenshot low endpoint reads 58 Hz while extracted table says 50 Hz; withhold response pending exact owner manual. Minimum impedance unknown."
+            ]
+          }
+        ],
+        "editorialNote": "Use a suitable external amplifier. The original catalogue extraction and image disagree on the low frequency endpoint; the response remains unknown.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "speaker",
+        "id": "infinity-primus-250",
+        "model": "Infinity Primus 250",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "powered": false,
+        "speakerKind": "passive_floorstanding",
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": 92,
+        "speakerSensitivityBasis": "2.83_V_at_1_m",
+        "manufacturerNominalLoadDescription": "Nominal 8 ohms; minimum not established.",
+        "powerHandlingStatement": "Manufacturer recommended amplifier 10–150 W; not speaker damage limit.",
+        "wooferInches": 5.25,
+        "tweeterInches": 0.75,
+        "responseMinus3DbHz": [
+          49,
+          20000
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "crossoverHz": 2500,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+            "fields": [
+              "2003 owner manual p4 visually confirmed 49–20000 Hz ±3 dB, 92 dB at 2.83 V/1 m, nominal 8 ohms, 10–150 W recommended, dual 5.25-inch LF, 0.75-inch HF, 2500 Hz crossover. Minimum impedance unknown."
+            ]
+          },
+          {
+            "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+            "fields": [
+              "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":92,\"response_hz\":[49,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,150]}. Harman 2004 owner guide, mirror. Recommended amp range not continuous speaker damage limit. Minimum impedance unknown."
+            ]
+          }
+        ],
+        "editorialNote": "Nominal impedance is not the lowest impedance. Compare response at the same tolerance, and do not treat the recommended amplifier range as a damage threshold.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "speaker",
+        "id": "infinity-primus-360",
+        "model": "Infinity Primus 360",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "powered": false,
+        "speakerKind": "passive_floorstanding",
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": 93,
+        "speakerSensitivityBasis": "2.83_V_at_1_m",
+        "manufacturerNominalLoadDescription": "Nominal 8 ohms; minimum not established.",
+        "powerHandlingStatement": "Manufacturer recommended amplifier 10–200 W; not speaker damage limit.",
+        "wooferInches": 6.5,
+        "tweeterInches": 0.75,
+        "responseMinus3DbHz": [
+          38,
+          20000
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+            "fields": [
+              "2003 owner manual p4 visually confirmed 38–20000 Hz ±3 dB, 93 dB at 2.83 V/1 m, nominal 8 ohms, 10–200 W recommended, dual 6.5-inch LF, 4-inch mid, 0.75-inch HF, 350/3300 Hz crossovers. Minimum impedance unknown."
+            ]
+          },
+          {
+            "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+            "fields": [
+              "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":93,\"response_hz\":[38,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,200]}. Harman owner guide; no minimum impedance or continuous input-power limit verified."
+            ]
+          }
+        ],
+        "editorialNote": "Original Primus 360, with two woofers and a midrange driver. Minimum load unknown; recommended amplifier range is not a damage threshold.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "speaker",
+        "id": "infinity-primus-c25",
+        "model": "Infinity Primus C25",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "powered": false,
+        "speakerKind": "passive_center",
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": 90,
+        "speakerSensitivityBasis": "2.83_V_at_1_m",
+        "manufacturerNominalLoadDescription": "Nominal 8 ohms; minimum not established.",
+        "powerHandlingStatement": "Manufacturer recommended amplifier 10–150 W; not speaker damage limit.",
+        "wooferInches": 5.25,
+        "tweeterInches": 0.75,
+        "responseMinus3DbHz": [
+          80,
+          20000
+        ],
+        "frequencyRangeToleranceDb": 3,
+        "crossoverHz": 3000,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7458586e/pdfs/PRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C25%5EINF%5Eom%5E%5E%5E%5E.pdf#page=4",
+            "fields": [
+              "2003 owner manual p4 visually confirmed 80–20000 Hz ±3 dB, 90 dB at 2.83 V/1 m, nominal 8 ohms, 10–150 W recommended, dual 5.25-inch LF, 0.75-inch HF, 3000 Hz crossover. Minimum impedance unknown."
+            ]
+          },
+          {
+            "url": "https://sc-journal.com/view/651357/harman-primus-infinity-250-owner-s-manual-4/",
+            "fields": [
+              "Original 2026-12-02 research: {\"nominal_impedance_ohm\":8,\"sensitivity_db_2_83v_1m\":90,\"response_hz\":[80,20000],\"response_tolerance_db\":3,\"recommended_amp_w\":[10,150],\"role\":\"center\"}. Harman owner guide; no dispersion measurement or damage limit inferred."
+            ]
+          }
+        ],
+        "editorialNote": "This is a centre speaker, not a stereo pair. The 80 Hz lower limit is published at ±3 dB; crossover setup in an actual system remains separate.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "subwoofer",
+        "id": "infinity-primus-ps-8",
+        "model": "Infinity Primus PS-8",
+        "role": [
+          "home_listening",
+          "bass_extension"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "wooferInches": 8,
+        "internalAmplificationWatts": 100,
+        "internalAmplificationConditions": "Manufacturer maximum RMS amplifier output; distortion and duration unspecified",
+        "mainSpeakerHighPass": null,
+        "crossoverRangeHz": [
+          50,
+          150
+        ],
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://support.infinityspeakers.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw682e17a7/pdfs/PRIMUS%20THEATER%20PACK%2CPRIMUS%20140%2CPRIMUS%20150%2CPRIMUS%20160%2CPRIMUS%20250%2CPRIMUS%20360%2CPRIMUS%20C24%2CPRIMUS%20C25%5EINF%5Elit%5E%5E%5E%5E.pdf#page=6",
+            "fields": [
+              "2003 manufacturer catalogue p6 visually confirmed PS-8 8-inch driver, maximum amplifier output 100 W RMS, 35–150 Hz range without tolerance, continuously adjustable 50–150 Hz low-pass 24 dB/octave. No main speaker filter or routing qualification."
+            ]
+          }
+        ],
+        "editorialNote": "The published 35–150 Hz range has no stated tolerance. The subwoofer low-pass control does not establish a filter on the main speakers. Confirm actual inputs before connection.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "speaker",
+        "id": "pioneer-sp-bs21-lr",
+        "model": "Pioneer SP-BS21-LR",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "powered": false,
+        "speakerKind": "passive_bookshelf",
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": null,
+        "manufacturerNominalLoadDescription": "Nominal 6 ohms; minimum not established.",
+        "powerHandlingStatement": "Published maximum input 80 W; duration unspecified.",
+        "speakerFrequencyRangeHz": [
+          65,
+          20000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "wooferInches": 4,
+        "tweeterInches": 1,
+        "crossoverHz": 2000,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://assets.pioneerhomeusa.com/spec-sheets/SP-PK21BS20Single20Sheet.pdf?v=1684717972#page=1",
+            "fields": [
+              "2010 Pioneer package specification table: 4-inch LF, 1-inch HF, 65–20000 Hz with tolerance unspecified, nominal 6 ohms, 84 dB at 2.83 V with distance unspecified, 80 W maximum input, 2 kHz crossover. Do not use sensitivity in calculations."
+            ]
+          }
+        ],
+        "editorialNote": "Original BS21, not BS22. Published 84 dB at 2.83 V lacks a confirmed distance; not used for sensitivity comparisons. Frequency range has no stated tolerance.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "speaker",
+        "id": "pioneer-sp-bs22-lr",
+        "model": "Pioneer SP-BS22-LR",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "powered": false,
+        "speakerKind": "passive_bookshelf",
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": null,
+        "manufacturerNominalLoadDescription": "Nominal 6 ohms; minimum not established.",
+        "powerHandlingStatement": "Published maximum input 80 W; duration unspecified.",
+        "speakerFrequencyRangeHz": [
+          55,
+          20000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "wooferInches": 4,
+        "tweeterInches": 1,
+        "crossoverHz": 3000,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://cdn-docs.av-iq.com/dataSheet/Andrew%20Jones%20Designed%205.1-Channel%20Speaker%20Package2.pdf#page=2",
+            "fields": [
+              "2012 Pioneer package specification sheet p2: 4-inch LF, 1-inch HF, 55–20000 Hz tolerance unspecified, nominal 6 ohms, 85 dB at 2.83 V distance unspecified, 80 W maximum input, 3 kHz crossover. Distinct from BS22A."
+            ]
+          }
+        ],
+        "editorialNote": "Original BS22-LR, not BS22A. Published 85 dB at 2.83 V lacks a confirmed distance; not used for sensitivity comparisons. Frequency range has no stated tolerance.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "speaker",
+        "id": "pioneer-sp-c22",
+        "model": "Pioneer SP-C22",
+        "role": [
+          "home_listening",
+          "passive_speaker"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "powered": false,
+        "speakerKind": "passive_center",
+        "speakerMinimumImpedanceOhms": null,
+        "speakerSensitivityDb": null,
+        "manufacturerNominalLoadDescription": "Nominal 6 ohms; minimum not established.",
+        "powerHandlingStatement": "Published maximum input 90 W; duration unspecified.",
+        "speakerFrequencyRangeHz": [
+          55,
+          20000
+        ],
+        "frequencyRangeToleranceDb": null,
+        "wooferInches": 4,
+        "tweeterInches": 1,
+        "crossoverHz": 3000,
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://cdn-docs.av-iq.com/dataSheet/Andrew%20Jones%20Designed%205.1-Channel%20Speaker%20Package2.pdf#page=2",
+            "fields": [
+              "2012 Pioneer package specification sheet p2: dual 4-inch LF, 1-inch HF, 55–20000 Hz tolerance unspecified, nominal 6 ohms, 88 dB at 2.83 V distance unspecified, 90 W maximum input, 3 kHz crossover. Distinct from C21."
+            ]
+          }
+        ],
+        "editorialNote": "Centre speaker with dual woofers. Published 88 dB at 2.83 V lacks a confirmed distance; not used for sensitivity comparisons. Frequency range has no stated tolerance.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "subwoofer",
+        "id": "polk-psw110",
+        "model": "Polk PSW110",
+        "role": [
+          "home_listening",
+          "bass_extension"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "wooferInches": 10,
+        "mainSpeakerHighPass": null,
+        "physicalInputTypes": [
+          "rca_line",
+          "speaker_level"
+        ],
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.polkaudio.com/en-us/product/archive/archive-subwoofers/psw-110/112488.html",
+            "fields": [
+              "Manufacturer archive: 10-inch driver, downward port, stereo RCA line and LFE plus speaker-level inputs. Marketing 100 W and specification 200 W with no test conditions; structured amplifier power withheld."
+            ]
+          }
+        ],
+        "editorialNote": "Manufacturer archive gives conflicting power figures without conditions; numerical amplifier power withheld. Check the exact wiring and main-speaker filtering separately.",
+        "price": null,
+        "priceCurrency": null,
+        "priceCheckedDate": null,
+        "availability": null,
+        "ratingsConsensus": null
+      },
+      {
+        "category": "source",
+        "id": "onkyo-dx-6620",
+        "model": "Onkyo DX-6620",
+        "role": [
+          "digital_playback"
+        ],
+        "calculationScope": "comparison_only",
+        "roleOfRecord": "research_comparison_not_published_recommendation",
+        "sourceKind": "CD player",
+        "hasBuiltInDac": true,
+        "physicalOutputTypes": [
+          "rca_line"
+        ],
+        "lineOutputVoltageStatement": "2 V at 50 kΩ test load; RMS convention unspecified. Recommended input load above 10 kΩ.",
+        "frequencyResponseHz": [
+          2,
+          20000
+        ],
+        "frequencyResponseToleranceDb": null,
+        "distortionStatement": "Below 0.05% at 1 kHz; other conditions unspecified.",
+        "evidenceCheckedDate": "2026-12-03",
+        "evidenceTier": "manufacturer_primary_or_documented",
+        "sourceEvidence": [
+          {
+            "url": "https://www.manualslib.com/manual/3416609/Onkyo-Dx-6620.html",
+            "fields": [
+              "Original 2026-12-02 research of European service manual mirror: {\"line_output_v\":2,\"line_output_test_load_ohm\":50000,\"recommended_input_load_ohm_min_exclusive\":10000,\"outputs\":[\"RCA line\"],\"response_hz\":[2,20000],\"response_tolerance_printed\":\"+0.5 dB\",\"snr_db_min_exclusive\":100,\"dynamic_range_db_min_exclusive\":88,\"thd_percent_max_exclusive\":0.05,\"thd_frequency_hz\":1000,\"mains\":\"220 V AC 50Hz in inspected service manual\"}. Manual mirror European variant. Do not assume North American mains compatibility or optical output. SNR weighting unspecified."
+            ]
+          }
+        ],
+        "editorialNote": "European manual specifies 220 V AC, 50 Hz. Check the actual unit's mains label. The printed response tolerance is +0.5 dB, not a confirmed ±0.5 dB range. Optical output not verified.",
         "price": null,
         "priceCurrency": null,
         "priceCheckedDate": null,
