@@ -47,3 +47,8 @@ Nineteen additions: 12 receivers, 3 passive speakers and 4 subwoofers; 345 canon
 ## Bulk intake 3 via TSQBridge
 
 Sixteen exact comparison-only additions, 361 canonical, 125/302 admitted, 177 pending, four existing matches, 33 held. Four receivers, seven passive speakers, five powered speakers. Kanto YU4/YU6 first-generation power ratings retained separately from second-generation. Onkyo both-channel test retained despite table heading; Yamaha RX-A670 North American conditions only; Wharfedale 220 4.1 ohm minimum. No automatic compatibility, purchasing, price or headroom approval. All earlier records and legacy/price projections preserved. Beginner-facing practical notes; manual desktop/mobile output-state review pending. Restartable manifest and generator committed. No production merge/deploy.
+
+
+## Bulk intake 4 via TSQBridge
+
+16 comparison-only additions; 377 canonical, 141/302 admitted, 161 pending, four matches, 33 holds. Primary manufacturer product tables and original Onkyo/Kanto manual pages visually checked. R2750DB and S880DB original versus MKII distinguished; ADAM pair SPL not single monitor output; Kanto ORA is not ORA4; Wharfedale 12.3i minimum 5 ohms. No automatic pairing, price or headroom approvals. Previous records unchanged by generator guard; manual desktop/mobile output-state review outstanding. No production merge/deploy.

@@ -4,8 +4,8 @@
   "intakeCommit": "e72d297e1d822e1f46e02903ccde9809420b1bcc",
   "counts": {
     "existing_identity_review": 4,
-    "admitted_comparison_only": 103,
-    "source_review_pending": 177,
+    "admitted_comparison_only": 119,
+    "source_review_pending": 161,
     "held": 33,
     "admitted_vinyl_route": 13,
     "admitted_recording_capacity": 9
@@ -212,7 +212,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/amp/onkyo-tx-rz30"
     },
     {
       "model": "Ortofon 2M Red",
@@ -464,7 +465,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/edifier-r1855db"
     },
     {
       "model": "Kanto ORA4",
@@ -1478,7 +1480,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/wharfedale-diamond-12-3i"
     },
     {
       "model": "Wharfedale Diamond 220",
@@ -1593,7 +1596,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/edifier-r2750db"
     },
     {
       "model": "Kanto REN",
@@ -1602,7 +1606,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kanto-ren"
     },
     {
       "model": "Kanto YU",
@@ -1827,7 +1832,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/adam-audio-t5v"
     },
     {
       "model": "ADAM Audio T7V",
@@ -1836,7 +1842,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/adam-audio-t7v"
     },
     {
       "model": "JBL 306P",
@@ -1854,7 +1861,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kali-audio-lp-6-v2"
     },
     {
       "model": "PreSonus Eris 4.5 BT",
@@ -2773,7 +2781,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kanto-yu-passive-4"
     },
     {
       "model": "Kanto YU Passive 5",
@@ -2782,7 +2791,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kanto-yu-passive-5"
     },
     {
       "model": "Klipsch R-610F",
@@ -2951,7 +2961,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/edifier-s880db"
     },
     {
       "model": "Edifier S880DB MKII",
@@ -2960,7 +2971,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/edifier-s880db-mkii"
     },
     {
       "model": "Kanto ORA",
@@ -2969,7 +2981,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kanto-ora"
     },
     {
       "model": "Klipsch R-41PM",
@@ -3050,7 +3063,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/speaker/kali-audio-in-5"
     },
     {
       "model": "M-Audio AV40",
@@ -3086,7 +3100,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/dayton-audio-sub-1000"
     },
     {
       "model": "Dayton Audio SUB-1200",
@@ -3095,7 +3110,8 @@
       "exactMatches": [],
       "variantReview": [],
       "intakeCollision": [],
-      "state": "source_review_pending"
+      "state": "admitted_comparison_only",
+      "catalogueId": "research/subwoofer/dayton-audio-sub-1200"
     },
     {
       "model": "Emotiva Airmotiv XS12",

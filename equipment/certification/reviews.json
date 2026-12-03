@@ -3205,6 +3205,294 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/amp/onkyo-tx-rz30": {
+      "fingerprint": "0c62035ab7f29c5c",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://assets.onkyo-av.com/product-manuals/Onkyo_TX-RZ30_Manual_En.pdf#page=175",
+          "fields": "Factory manual specification table visually checked: 100 W stereo at 8 ohms across audio band, 0.08% THD; 220 W single channel at 6 ohms/1 kHz/10% THD; supported load 4–16 ohms."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kanto-yu-passive-4": {
+      "fingerprint": "5fc3f1ec5738fcf4",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
+          "fields": "Manual p3 visually checked: 4-inch woofer, 4 ohm load, 86 dB at 2.83 V/1 m, 60–20000 Hz no tolerance, 70 W per speaker, binding posts, boxed pair."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kanto-yu-passive-5": {
+      "fingerprint": "0a13b810929d588d",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
+          "fields": "Manual p3 visually checked: 5.25-inch woofer, 6 ohm load, 89 dB at 2.83 V/1 m, 50–20000 Hz no tolerance, 100 W per speaker, binding posts, boxed pair."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/wharfedale-diamond-12-3i": {
+      "fingerprint": "9c27c7e7c84e1fa2",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.wharfedale.co.uk/collections/floorstanding-speakers/products/diamond-12-3i",
+          "fields": "Manufacturer 12.3i table: 89 dB at 2.83 V/1 m; 8-ohm compatible, 5 ohm minimum; 45–20000 Hz ±3 dB, 40 Hz -6 dB, 30–150 W suggested, 2.2 kHz crossover; 102 dB peak without distance."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/edifier-r1855db": {
+      "fingerprint": "d48c2389443f7422",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/global/p/bookshelf-speakers/r1855db",
+          "fields": "Manufacturer table 19 W x2 plus 16 W x2 RMS, 60–20000 Hz no tolerance, line/optical/coax/Bluetooth and sub out; main-speaker filter unspecified."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/edifier-r2750db": {
+      "fingerprint": "8a2faf3e0b9f6965",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/int/global/p/bookshelf-speakers/r2750db",
+          "fields": "Original R2750DB table 14+14 W treble, 14+14 W mid, 40+40 W bass RMS; 45–20000 Hz unspecified tolerance, line/optical/coax/Bluetooth. Not MKII."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/edifier-s880db": {
+      "fingerprint": "eb91e1f67c90a2da",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/global/p/bookshelf-speakers/s880db",
+          "fields": "Original product table: 32 W x2 midbass and 12 W x2 treble RMS; 3.75/0.75-inch drivers, 55–40000 Hz no tolerance; AUX/PC, optical/coax, USB and Bluetooth. No sub output inferred."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/edifier-s880db-mkii": {
+      "fingerprint": "bee7812484c749f2",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/int/us/p/bookshelf-speakers/s880db-mkii",
+          "fields": "MKII table 32 W x2 mid-low and 12 W x2 treble RMS, 3.75 and 1.25-inch drivers; USB-C, optical/coax, RCA, Bluetooth, sub output. Filtering not established."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kanto-ren": {
+      "fingerprint": "b3a374252f6c6345",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://kantoaudio.com/powered-speakers/ren/",
+          "fields": "Manufacturer 100 W total RMS, 200 W peak, HDMI ARC. Additional inputs and filtering not selected."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kanto-ora": {
+      "fingerprint": "8c14cba331039a37",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://kantoaudio.com/en-ca/products/ora?variant=49977889358063",
+          "fields": "Original ORA 50 W RMS, 100 W peak, USB-C audio/Bluetooth and automatic redirection below 100 Hz when sub attached. Not ORA4."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/adam-audio-t5v": {
+      "fingerprint": "cfcc2d230451bedc",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.adam-audio.com/en/t-series/t5v/",
+          "fields": "Manufacturer 5-inch woofer, 50 W woofer +20 W tweeter RMS per monitor; 45–25000 Hz -6 dB; XLR/RCA; at least 106 dB per pair at 1 m, not single-speaker output."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/adam-audio-t7v": {
+      "fingerprint": "d1d10619a960d6dc",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.adam-audio.com/en/t-series/t7v/",
+          "fields": "Manufacturer 7-inch woofer, 50 W woofer +20 W tweeter RMS per monitor; 39–25000 Hz -6 dB; XLR/RCA; at least 110 dB per pair at 1 m, not single-speaker output."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kali-audio-lp-6-v2": {
+      "fingerprint": "99d7ece069a10380",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.kaliaudio.com/lone-pine-studio-monitors",
+          "fields": "LP-6 V2 manufacturer table 40 W LF plus 40 W HF, 47–21000 Hz ±3 dB, RCA/XLR/TRS; maximum SPL distance not given in table."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/speaker/kali-audio-in-5": {
+      "fingerprint": "5a8fc02843f382b7",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://www.kaliaudio.com/independence",
+          "fields": "Manufacturer IN-5 table states total 160 W; three-way monitor, distinct from IN-8. Other conditions require review."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/dayton-audio-sub-1000": {
+      "fingerprint": "8a7944f36ff26a92",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://daytonaudio.vortxhosting.com/product/1049/sub-1000-10-100-watt-powered-subwoofer",
+          "fields": "Manufacturer product specifications: 10-inch driver, 100 W RMS, line and speaker level inputs, variable low-pass 40–140 Hz at 12 dB/oct. No verified main-speaker high-pass."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "research/subwoofer/dayton-audio-sub-1200": {
+      "fingerprint": "d6594b032fe6d712",
+      "reviewer": "Codex, AI-assisted source and signal-route review",
+      "reviewedOn": "2026-12-02",
+      "evidence": [
+        {
+          "url": "https://daytonaudio.vortxhosting.com/product/1050/sub-1200-12-120-watt-powered-subwoofer",
+          "fields": "Manufacturer product specifications: 12-inch driver, 120 W RMS, line and speaker level inputs, variable low-pass 40–140 Hz at 12 dB/oct. No verified main-speaker high-pass."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     }
   },
   "approvedRemovals": {}

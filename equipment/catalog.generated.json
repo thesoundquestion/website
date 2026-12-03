@@ -15,11 +15,11 @@
     "system-builder/supplemental-headphones.mjs"
   ],
   "summary": {
-    "totalModels": 361,
+    "totalModels": 377,
     "byCategory": {
-      "amp": 74,
+      "amp": 75,
       "headphone": 34,
-      "speaker": 109,
+      "speaker": 122,
       "source": 28,
       "computer_sound_card": 1,
       "headphone_amplifier": 5,
@@ -28,10 +28,10 @@
       "microphone": 17,
       "mixer_recorder": 8,
       "phono_preamp": 14,
-      "subwoofer": 12,
+      "subwoofer": 14,
       "turntable": 28
     },
-    "researchProfiles": 215,
+    "researchProfiles": 231,
     "legacyProfiles": 132,
     "builderSupplementProfiles": 17
   },
@@ -16181,6 +16181,82 @@
       }
     },
     {
+      "id": "research/amp/onkyo-tx-rz30",
+      "model": "Onkyo TX-RZ30",
+      "aliases": [],
+      "categories": [
+        "amp"
+      ],
+      "goalTags": [
+        "home_listening",
+        "role:home_listening",
+        "role:speaker_amplification",
+        "speaker_amplification"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "amp",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "onkyo-tx-rz30",
+          "roles": [
+            "home_listening",
+            "speaker_amplification"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "amplifierKind": "AV receiver",
+            "manufacturerSpeakerLoadRangeOhms": [
+              4,
+              16
+            ],
+            "publishedPowerRatings": [
+              {
+                "wattsPerChannel": 100,
+                "loadOhms": 8,
+                "channelsDriven": 2,
+                "testConditions": "North America FTC, 20 Hz–20 kHz, 0.08% THD"
+              },
+              {
+                "wattsPerChannel": 220,
+                "loadOhms": 6,
+                "channelsDriven": 1,
+                "testConditions": "North America, 1 kHz, 10% THD"
+              }
+            ],
+            "ratingCaveat": "Two-channel rating not all-channel output."
+          },
+          "note": "Check your speaker load and receiver settings. The larger single-channel figure is not comparable to the stereo rating."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://assets.onkyo-av.com/product-manuals/Onkyo_TX-RZ30_Manual_En.pdf#page=175",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Factory manual specification table visually checked: 100 W stereo at 8 ohms across audio band, 0.08% THD; 220 W single channel at 6 ohms/1 kHz/10% THD; supported load 4–16 ohms."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/amp/onkyo-tx-rz50",
       "model": "Onkyo TX-RZ50",
       "aliases": [],
@@ -27523,6 +27599,210 @@
       }
     },
     {
+      "id": "research/speaker/adam-audio-t5v",
+      "model": "ADAM Audio T5V",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "xlr_balanced_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_studio_monitor",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "adam-audio-t5v",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_studio_monitor",
+            "unitsPerRetailPackage": 1,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 70
+            },
+            "wooferInches": 5,
+            "responseMinus6DbHz": [
+              45,
+              25000
+            ],
+            "physicalInputTypes": [
+              "xlr_balanced_line",
+              "rca_line"
+            ],
+            "manufacturerMaximumSplDb": 106,
+            "maximumSplConditions": "Manufacturer lower bound, pair at 1 m; not a single speaker rating"
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.adam-audio.com/en/t-series/t5v/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer 5-inch woofer, 50 W woofer +20 W tweeter RMS per monitor; 45–25000 Hz -6 dB; XLR/RCA; at least 106 dB per pair at 1 m, not single-speaker output."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/adam-audio-t7v",
+      "model": "ADAM Audio T7V",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "xlr_balanced_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "rca_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_studio_monitor",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "adam-audio-t7v",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_studio_monitor",
+            "unitsPerRetailPackage": 1,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 70
+            },
+            "wooferInches": 7,
+            "responseMinus6DbHz": [
+              39,
+              25000
+            ],
+            "physicalInputTypes": [
+              "xlr_balanced_line",
+              "rca_line"
+            ],
+            "manufacturerMaximumSplDb": 110,
+            "maximumSplConditions": "Manufacturer lower bound, pair at 1 m; not a single speaker rating"
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.adam-audio.com/en/t-series/t7v/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer 7-inch woofer, 50 W woofer +20 W tweeter RMS per monitor; 39–25000 Hz -6 dB; XLR/RCA; at least 110 dB per pair at 1 m, not single-speaker output."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/adam-d3v-studio",
       "model": "ADAM Audio D3V",
       "aliases": [],
@@ -29080,6 +29360,128 @@
       }
     },
     {
+      "id": "research/speaker/edifier-r1855db",
+      "model": "Edifier R1855DB",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_stereo_line_in",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "subwoofer_out",
+            "scope": "speaker documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "edifier-r1855db",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_bookshelf",
+            "unitsPerRetailPackage": 2,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 70
+            },
+            "speakerFrequencyRangeHz": [
+              60,
+              20000
+            ],
+            "frequencyRangeToleranceDb": null,
+            "physicalInputTypes": [
+              "rca_stereo_line_in",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "subwoofer_out"
+            ]
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/global/p/bookshelf-speakers/r1855db",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer table 19 W x2 plus 16 W x2 RMS, 60–20000 Hz no tolerance, line/optical/coax/Bluetooth and sub out; main-speaker filter unspecified."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyRangeToleranceDb",
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/edifier-r2000db",
       "model": "Edifier R2000DB",
       "aliases": [],
@@ -29143,6 +29545,364 @@
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "120 W RMS system, two 5-inch mid/bass drivers, 25 mm tweeters. Revision-specific Bluetooth and other input settings not selected."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/edifier-r2750db",
+      "model": "Edifier R2750DB",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_stereo_line_in",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "edifier-r2750db",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_bookshelf",
+            "unitsPerRetailPackage": 2,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 136
+            },
+            "speakerFrequencyRangeHz": [
+              45,
+              20000
+            ],
+            "frequencyRangeToleranceDb": null,
+            "physicalInputTypes": [
+              "rca_stereo_line_in",
+              "optical",
+              "coaxial",
+              "bluetooth_stream"
+            ]
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/int/global/p/bookshelf-speakers/r2750db",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original R2750DB table 14+14 W treble, 14+14 W mid, 40+40 W bass RMS; 45–20000 Hz unspecified tolerance, line/optical/coax/Bluetooth. Not MKII."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyRangeToleranceDb",
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/edifier-s880db",
+      "model": "Edifier S880DB",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_stereo_line_in",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_audio",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "edifier-s880db",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_bookshelf",
+            "unitsPerRetailPackage": 2,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 88
+            },
+            "wooferInches": 3.75,
+            "tweeterInches": 0.75,
+            "speakerFrequencyRangeHz": [
+              55,
+              40000
+            ],
+            "frequencyRangeToleranceDb": null,
+            "physicalInputTypes": [
+              "rca_stereo_line_in",
+              "optical",
+              "coaxial",
+              "bluetooth_stream",
+              "usb_audio"
+            ]
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/global/p/bookshelf-speakers/s880db",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original product table: 32 W x2 midbass and 12 W x2 treble RMS; 3.75/0.75-inch drivers, 55–40000 Hz no tolerance; AUX/PC, optical/coax, USB and Bluetooth. No sub output inferred."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyRangeToleranceDb",
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/edifier-s880db-mkii",
+      "model": "Edifier S880DB MKII",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_stereo_line_in",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "optical",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "coaxial",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "usb_c_audio",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "subwoofer_out",
+            "scope": "speaker documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "edifier-s880db-mkii",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_bookshelf",
+            "unitsPerRetailPackage": 2,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 88
+            },
+            "wooferInches": 3.75,
+            "tweeterInches": 1.25,
+            "physicalInputTypes": [
+              "rca_stereo_line_in",
+              "optical",
+              "coaxial",
+              "bluetooth_stream",
+              "usb_c_audio"
+            ],
+            "physicalOutputTypes": [
+              "subwoofer_out"
+            ]
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.edifier.com/int/us/p/bookshelf-speakers/s880db-mkii",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "MKII table 32 W x2 mid-low and 12 W x2 treble RMS, 3.75 and 1.25-inch drivers; USB-C, optical/coax, RCA, Bluetooth, sub output. Filtering not established."
           ],
           "checkedDate": "2026-12-02"
         }
@@ -29954,6 +30714,193 @@
       }
     },
     {
+      "id": "research/speaker/kali-audio-in-5",
+      "model": "Kali Audio IN-5",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_studio_monitor",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "kali-audio-in-5",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_studio_monitor",
+            "unitsPerRetailPackage": 1,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 160
+            }
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.kaliaudio.com/independence",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer IN-5 table states total 160 W; three-way monitor, distinct from IN-8. Other conditions require review."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/kali-audio-lp-6-v2",
+      "model": "Kali Audio LP-6 V2",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "xlr_balanced_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "trs_balanced_line",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_studio_monitor",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "kali-audio-lp-6-v2",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_studio_monitor",
+            "unitsPerRetailPackage": 1,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 80
+            },
+            "wooferInches": 6.5,
+            "responseMinus3DbHz": [
+              47,
+              21000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "physicalInputTypes": [
+              "rca_line",
+              "xlr_balanced_line",
+              "trs_balanced_line"
+            ]
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.kaliaudio.com/lone-pine-studio-monitors",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "LP-6 V2 manufacturer table 40 W LF plus 40 W HF, 47–21000 Hz ±3 dB, RCA/XLR/TRS; maximum SPL distance not given in table."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/kali-lp-unf-studio",
       "model": "Kali Audio LP-UNF",
       "aliases": [],
@@ -30119,6 +31066,110 @@
       }
     },
     {
+      "id": "research/speaker/kanto-ora",
+      "model": "Kanto ORA",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "usb_c_audio",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "bluetooth_stream",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "subwoofer_out",
+            "scope": "speaker documented physical output",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "kanto-ora",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_bookshelf",
+            "unitsPerRetailPackage": 2,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 50
+            },
+            "physicalInputTypes": [
+              "usb_c_audio",
+              "bluetooth_stream"
+            ],
+            "physicalOutputTypes": [
+              "subwoofer_out"
+            ]
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://kantoaudio.com/en-ca/products/ora?variant=49977889358063",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Original ORA 50 W RMS, 100 W peak, USB-C audio/Bluetooth and automatic redirection below 100 Hz when sub attached. Not ORA4."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
       "id": "research/speaker/kanto-ora4",
       "model": "Kanto ORA4",
       "aliases": [],
@@ -30242,6 +31293,289 @@
         "unknowns": [
           "research.frequencyRangeToleranceDb",
           "research.manufacturerMaximumSplDb"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/kanto-ren",
+      "model": "Kanto REN",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:powered_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "hdmi_arc",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "powered_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": true,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "kanto-ren",
+          "roles": [
+            "home_listening",
+            "powered_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": true,
+            "speakerKind": "powered_bookshelf",
+            "unitsPerRetailPackage": 2,
+            "passiveSpeakerOutputRequired": false,
+            "speakerMinimumImpedanceOhms": null,
+            "internalAmplificationWatts": {
+              "combined": 100
+            },
+            "physicalInputTypes": [
+              "hdmi_arc"
+            ]
+          },
+          "note": "Use a compatible line or digital input, not an external speaker-power output. Published amplifier power does not establish listening-position loudness."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://kantoaudio.com/powered-speakers/ren/",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer 100 W total RMS, 200 W peak, HDMI ARC. Additional inputs and filtering not selected."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/kanto-yu-passive-4",
+      "model": "Kanto YU Passive 4",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "passive_speaker_binding_posts",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "kanto-yu-passive-4",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_bookshelf",
+            "speakerNominalImpedanceOhms": 4,
+            "speakerMinimumImpedanceOhms": null,
+            "speakerSensitivityDb": 86,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "speakerFrequencyRangeHz": [
+              60,
+              20000
+            ],
+            "frequencyRangeToleranceDb": null,
+            "wooferInches": 4,
+            "tweeterInches": 1,
+            "powerHandlingStatement": "70 W per speaker; conditions unspecified",
+            "unitsPerRetailPackage": 2,
+            "physicalInputTypes": [
+              "passive_speaker_binding_posts"
+            ]
+          },
+          "note": "Requires a separate amplifier. Check the amplifier's load limits; nominal impedance does not establish the minimum."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manual p3 visually checked: 4-inch woofer, 4 ohm load, 86 dB at 2.83 V/1 m, 60–20000 Hz no tolerance, 70 W per speaker, binding posts, boxed pair."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyRangeToleranceDb",
+          "research.speakerMinimumImpedanceOhms"
+        ]
+      }
+    },
+    {
+      "id": "research/speaker/kanto-yu-passive-5",
+      "model": "Kanto YU Passive 5",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "passive_speaker_binding_posts",
+            "scope": "speaker documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_bookshelf",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "kanto-yu-passive-5",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_bookshelf",
+            "speakerNominalImpedanceOhms": 6,
+            "speakerMinimumImpedanceOhms": null,
+            "speakerSensitivityDb": 89,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "speakerFrequencyRangeHz": [
+              50,
+              20000
+            ],
+            "frequencyRangeToleranceDb": null,
+            "wooferInches": 5.25,
+            "tweeterInches": 1,
+            "powerHandlingStatement": "100 W per speaker; conditions unspecified",
+            "unitsPerRetailPackage": 2,
+            "physicalInputTypes": [
+              "passive_speaker_binding_posts"
+            ]
+          },
+          "note": "Requires a separate amplifier. Check the amplifier's load limits; nominal impedance does not establish the minimum."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manual p3 visually checked: 5.25-inch woofer, 6 ohm load, 89 dB at 2.83 V/1 m, 50–20000 Hz no tolerance, 100 W per speaker, binding posts, boxed pair."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.frequencyRangeToleranceDb",
+          "research.speakerMinimumImpedanceOhms"
         ]
       }
     },
@@ -31442,6 +32776,94 @@
       }
     },
     {
+      "id": "research/speaker/wharfedale-diamond-12-3i",
+      "model": "Wharfedale Diamond 12.3i",
+      "aliases": [],
+      "categories": [
+        "speaker"
+      ],
+      "goalTags": [
+        "home_listening",
+        "live_sound",
+        "role:home_listening",
+        "role:passive_speaker",
+        "studio_monitoring"
+      ],
+      "connections": {
+        "inputs": [],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {
+        "speakerKind": {
+          "value": "passive_floorstanding",
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        },
+        "powered": {
+          "value": false,
+          "scope": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "evidenceStatus": "source_stated"
+        }
+      },
+      "profiles": [
+        {
+          "category": "speaker",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "wharfedale-diamond-12-3i",
+          "roles": [
+            "home_listening",
+            "passive_speaker"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "powered": false,
+            "speakerKind": "passive_floorstanding",
+            "manufacturerNominalLoadDescription": "8 ohm compatible",
+            "speakerMinimumImpedanceOhms": 5,
+            "speakerSensitivityDb": 89,
+            "speakerSensitivityBasis": "2.83_V_at_1_m",
+            "responseMinus3DbHz": [
+              45,
+              20000
+            ],
+            "frequencyRangeToleranceDb": 3,
+            "bassExtensionMinus6DbHz": 40,
+            "recommendedAmplifierPowerWatts": [
+              30,
+              150
+            ],
+            "crossoverHz": 2200,
+            "wooferInches": 5
+          },
+          "note": "Check amplifier load limits; the published 5-ohm minimum is more informative than the compatible-with-8-ohm label."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wharfedale.co.uk/collections/floorstanding-speakers/products/diamond-12-3i",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer 12.3i table: 89 dB at 2.83 V/1 m; 8-ohm compatible, 5 ohm minimum; 45–20000 Hz ±3 dB, 40 Hz -6 dB, 30–150 W suggested, 2.2 kHz crossover; 102 dB peak without distance."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": []
+      }
+    },
+    {
       "id": "research/speaker/wharfedale-diamond-121",
       "model": "Wharfedale Diamond 121",
       "aliases": [],
@@ -32025,6 +33447,170 @@
       "review": {
         "status": "source_specific_not_independently_measured",
         "unknowns": []
+      }
+    },
+    {
+      "id": "research/subwoofer/dayton-audio-sub-1000",
+      "model": "Dayton Audio SUB-1000",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "dayton-audio-sub-1000",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "wooferInches": 10,
+            "internalAmplificationWatts": 100,
+            "internalAmplificationConditions": "Published RMS; distortion and duration unspecified",
+            "physicalInputTypes": [
+              "rca_line",
+              "speaker_level"
+            ],
+            "mainSpeakerHighPass": null,
+            "crossoverRangeHz": [
+              40,
+              140
+            ],
+            "crossoverSlopeDbOct": 12
+          },
+          "note": "Check the source output and wiring; a subwoofer connection does not establish main-speaker filtering."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://daytonaudio.vortxhosting.com/product/1049/sub-1000-10-100-watt-powered-subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer product specifications: 10-inch driver, 100 W RMS, line and speaker level inputs, variable low-pass 40–140 Hz at 12 dB/oct. No verified main-speaker high-pass."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
+      }
+    },
+    {
+      "id": "research/subwoofer/dayton-audio-sub-1200",
+      "model": "Dayton Audio SUB-1200",
+      "aliases": [],
+      "categories": [
+        "subwoofer"
+      ],
+      "goalTags": [
+        "bass_extension",
+        "home_listening",
+        "role:bass_extension",
+        "role:home_listening"
+      ],
+      "connections": {
+        "inputs": [
+          {
+            "type": "rca_line",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          },
+          {
+            "type": "speaker_level",
+            "scope": "subwoofer documented physical input",
+            "from": "research/recording-input-catalog-v1.json"
+          }
+        ],
+        "outputs": [],
+        "descriptions": []
+      },
+      "facts": {},
+      "profiles": [
+        {
+          "category": "subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "researchId": "dayton-audio-sub-1200",
+          "roles": [
+            "home_listening",
+            "bass_extension"
+          ],
+          "specifications": {
+            "calculationScope": "comparison_only",
+            "wooferInches": 12,
+            "internalAmplificationWatts": 120,
+            "internalAmplificationConditions": "Published RMS; distortion and duration unspecified",
+            "physicalInputTypes": [
+              "rca_line",
+              "speaker_level"
+            ],
+            "mainSpeakerHighPass": null,
+            "crossoverRangeHz": [
+              40,
+              140
+            ],
+            "crossoverSlopeDbOct": 12
+          },
+          "note": "Check the source output and wiring; a subwoofer connection does not establish main-speaker filtering."
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://daytonaudio.vortxhosting.com/product/1050/sub-1200-12-120-watt-powered-subwoofer",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "Manufacturer product specifications: 12-inch driver, 120 W RMS, line and speaker level inputs, variable low-pass 40–140 Hz at 12 dB/oct. No verified main-speaker high-pass."
+          ],
+          "checkedDate": "2026-12-02"
+        }
+      ],
+      "pricing": {
+        "currentPrice": null,
+        "currency": null,
+        "checkedDate": null,
+        "availability": null
+      },
+      "comparisonAnchor": false,
+      "review": {
+        "status": "source_specific_not_independently_measured",
+        "unknowns": [
+          "research.mainSpeakerHighPass"
+        ]
       }
     },
     {

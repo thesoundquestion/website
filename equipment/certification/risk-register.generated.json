@@ -3,13 +3,13 @@
   "note": "Risk classification is automatic triage, not factual verification or proof of safe pairing. Certification is an editorial attestation, not an independent laboratory measurement.",
   "baselineCommit": "fe50810f62fd47f8c8a0cf05e540e769e0780090",
   "counts": {
-    "total": 361,
+    "total": 377,
     "baseline": 197,
-    "high": 188,
+    "high": 202,
     "medium": 81,
-    "lower": 92,
+    "lower": 94,
     "grandfathered": 195,
-    "certified": 166,
+    "certified": 182,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1936,6 +1936,20 @@
       "fingerprint": "19fc228e4676139c"
     },
     {
+      "id": "research/amp/onkyo-tx-rz30",
+      "model": "Onkyo TX-RZ30",
+      "categories": [
+        "amp"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "0c62035ab7f29c5c"
+    },
+    {
       "id": "research/amp/onkyo-tx-rz50",
       "model": "Onkyo TX-RZ50",
       "categories": [
@@ -2088,6 +2102,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "2edffadaf0cff5be"
+    },
+    {
+      "id": "research/speaker/adam-audio-t5v",
+      "model": "ADAM Audio T5V",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "cfcc2d230451bedc"
+    },
+    {
+      "id": "research/speaker/adam-audio-t7v",
+      "model": "ADAM Audio T7V",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d1d10619a960d6dc"
     },
     {
       "id": "research/speaker/adam-d3v-studio",
@@ -2258,6 +2300,20 @@
       "fingerprint": "a1386ea4d218a108"
     },
     {
+      "id": "research/speaker/edifier-r1855db",
+      "model": "Edifier R1855DB",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "d48c2389443f7422"
+    },
+    {
       "id": "research/speaker/edifier-r2000db",
       "model": "Edifier R2000DB",
       "categories": [
@@ -2270,6 +2326,48 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "09aa3002655f60f9"
+    },
+    {
+      "id": "research/speaker/edifier-r2750db",
+      "model": "Edifier R2750DB",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "8a2faf3e0b9f6965"
+    },
+    {
+      "id": "research/speaker/edifier-s880db",
+      "model": "Edifier S880DB",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "eb91e1f67c90a2da"
+    },
+    {
+      "id": "research/speaker/edifier-s880db-mkii",
+      "model": "Edifier S880DB MKII",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "bee7812484c749f2"
     },
     {
       "id": "research/speaker/electrovoice-zlx-12p-g2",
@@ -2384,6 +2482,34 @@
       "fingerprint": "c37d09c3b01ac129"
     },
     {
+      "id": "research/speaker/kali-audio-in-5",
+      "model": "Kali Audio IN-5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "5a8fc02843f382b7"
+    },
+    {
+      "id": "research/speaker/kali-audio-lp-6-v2",
+      "model": "Kali Audio LP-6 V2",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "99d7ece069a10380"
+    },
+    {
       "id": "research/speaker/kali-lp-unf-studio",
       "model": "Kali Audio LP-UNF",
       "categories": [
@@ -2398,6 +2524,20 @@
       "fingerprint": "1798bd5ba92f8636"
     },
     {
+      "id": "research/speaker/kanto-ora",
+      "model": "Kanto ORA",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "8c14cba331039a37"
+    },
+    {
       "id": "research/speaker/kanto-ora4",
       "model": "Kanto ORA4",
       "categories": [
@@ -2410,6 +2550,48 @@
       "sourceLinks": 2,
       "declaredUnknowns": 2,
       "fingerprint": "e407a1878714cb66"
+    },
+    {
+      "id": "research/speaker/kanto-ren",
+      "model": "Kanto REN",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "b3a374252f6c6345"
+    },
+    {
+      "id": "research/speaker/kanto-yu-passive-4",
+      "model": "Kanto YU Passive 4",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "5fc3f1ec5738fcf4"
+    },
+    {
+      "id": "research/speaker/kanto-yu-passive-5",
+      "model": "Kanto YU Passive 5",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 2,
+      "fingerprint": "0a13b810929d588d"
     },
     {
       "id": "research/speaker/kanto-yu4",
@@ -2578,6 +2760,20 @@
       "sourceLinks": 1,
       "declaredUnknowns": 1,
       "fingerprint": "c197fb6390b973e2"
+    },
+    {
+      "id": "research/speaker/wharfedale-diamond-12-3i",
+      "model": "Wharfedale Diamond 12.3i",
+      "categories": [
+        "speaker"
+      ],
+      "risk": "high",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 0,
+      "fingerprint": "9c27c7e7c84e1fa2"
     },
     {
       "id": "research/speaker/wharfedale-diamond-121",
@@ -4511,6 +4707,34 @@
       "sourceLinks": 1,
       "declaredUnknowns": 2,
       "fingerprint": "f2b92cbc0fe00cb1"
+    },
+    {
+      "id": "research/subwoofer/dayton-audio-sub-1000",
+      "model": "Dayton Audio SUB-1000",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "8a7944f36ff26a92"
+    },
+    {
+      "id": "research/subwoofer/dayton-audio-sub-1200",
+      "model": "Dayton Audio SUB-1200",
+      "categories": [
+        "subwoofer"
+      ],
+      "risk": "lower",
+      "baseline": "new",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
+      "sourceLinks": 1,
+      "declaredUnknowns": 1,
+      "fingerprint": "d6594b032fe6d712"
     },
     {
       "id": "research/subwoofer/edifier-t5",
