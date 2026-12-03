@@ -88,10 +88,12 @@ test('paired Blind Melon opening songs count as one recommendation for the entir
 
  test('reference guide links to seven existing selections without duplicating songs or playback links',()=>{
  const guide=html.match(/<section class="curator-reference container" id="audiophile-reference"[\s\S]*?<\/section>/)?.[0]||'';
- assert.match(guide,/Episode 3/i);assert.match(guide,/roughly equal volume/);assert.match(guide,/Different releases and mastering/);
+ assert.match(guide,/Episode 3/i);assert.match(guide,/roughly equal volume/);assert.match(guide,/different releases of the same song can sound different/);
  const ids=["track-riffs-and-grooves-8","track-dynamics-6","track-riffs-and-grooves-5","track-dynamics-8","track-spatial-1","track-spatial-4","track-riffs-and-grooves-12"];
  assert.equal((guide.match(/class="curator-reference-item"/g)||[]).length,ids.length);
  assert.equal((html.match(/class="curator-reference-label"/g)||[]).length,ids.length);
  for(const id of ids){assert.ok(guide.includes('href="#'+id+'"'));const card=html.match(new RegExp('<article class="curator-track" id="'+id+'">([\\s\\S]*?)<\\/article>'))?.[1]||'';assert.match(card,/Audiophile reference/);assert.match(card,/curator-reference-sources/);}
  assert.equal((html.match(/<article class="curator-track"/g)||[]).length,51);
 });
+
+test('reference cues use everyday listening language and define audiophile',()=>{ const guide=html.match(/<section class="curator-reference container" id="audiophile-reference"[\s\S]*?<\/section>/)?.[0]||''; assert.match(guide,/An audiophile is someone/); assert.match(guide,/quieter sounds just as easily/); assert.match(guide,/quieter taps/); assert.match(guide,/individual low notes/); assert.doesNotMatch(guide,/bass definition|instrument separation|dynamic contrast|dense arrangements|soundstage|acoustic realism|mastering/i); });
