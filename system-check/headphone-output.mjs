@@ -6,6 +6,9 @@ const headphone = document.getElementById('hp-device');
 const output = document.getElementById('hp-output');
 const result = document.getElementById('hp-result');
 const query = new URLSearchParams(location.search);
+if(new URLSearchParams(location.search).get('from')==='digital'){
+ const back=document.createElement('a');back.href='/system-builder/digital/';back.textContent='Return to your digital setup';panel.prepend(back);
+}
 let catalog;
 let loading = false;
 import {rememberPanel} from '../system-builder/remember-panel.mjs';

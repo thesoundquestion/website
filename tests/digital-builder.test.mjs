@@ -6,6 +6,21 @@ test('USB conversion explicitly missing, power-only controller explicitly missin
 test('variable output is required for power amplifier, fixed is blocked and speaker packaging is explicit',()=>{const z={...q,amp:'research/amp/fosi-v3-mono',controller:'research/source/wiim-ultra'};assert.ok(digitalPlan(c,z).missing.includes('Confirm variable volume output'));assert.ok(digitalPlan(c,{...z,volumeMode:'fixed'}).blocked.length);assert.equal(digitalPlan(c,{...q,speakerUnits:'pair'}).parts.find(x=>x.role==='speaker').count,1);assert.ok(digitalPlan(c,{...q,speakerUnits:''}).missing.some(x=>x.includes('priced per cabinet')));});
 test('unknown accessory cost cannot establish budget fit',()=>{const p=digitalPlan(c,q),cost=digitalCosts(p,q);assert.equal(cost.complete,false);assert.equal(cost.known,0);});
 test('powered chain preserves selected speakers and never adds a separate amplifier',()=>{const z={...q,topology:'powered',source:'manual',sourceName:'Computer',output:'rca',amp:'',speaker:'research/speaker/edifier-mr3-studio',speakerUnits:'',poweredVolume:'speaker'};const p=digitalPlan(c,z);assert.equal(p.parts.some(x=>x.role==='amp'),false);assert.equal(p.parts.find(x=>x.role==='speaker').count,1);assert.ok(p.warnings.some(x=>x.includes('companion speaker')));assert.ok(digitalPlan(c,{...z,amp:q.amp}).blocked.length);});
+test('Headphones keep the existing socket option and exclude inactive speaker purchases',()=>{
+ const plan=digitalPlan(c,{...q,topology:'headphones',hpPath:'direct',headphones:'research/headphone/sennheiser-hd-650'});
+ assert.ok(plan.parts.some(x=>x.role==='headphones'));
+ assert.ok(!plan.parts.some(x=>['speaker','amp','dac','hpOutput'].includes(x.role)));
+ assert.ok(plan.missing.length);
+});
+test('An optional bass branch keeps the amplifier and speaker and charges only for unowned items',()=>{
+ const x={...q,amp:'research/amp/wiim-amp-ultra',includeSub:true,tap:'amp',sub:'research/subwoofer/rsl-speedwoofer-10s-mkii'};
+ const plan=digitalPlan(c,x);
+ assert.ok(plan.special.includes('WiiM+Amp+Ultra'));
+ const row=digitalCosts(plan,x).rows.find(r=>r.role==='sub');
+ assert.equal(row.amount,null);
+ assert.equal(digitalCosts(plan,{...x,owned:{[row.ownershipKey]:1}}).rows.find(r=>r.role==='sub').amount,0);
+ assert.ok(plan.parts.some(r=>r.id===q.speaker));
+});
 test('Powered wiring follows the actual input and physical package independently of seller pricing',()=>{
  const base={...q,topology:'powered',source:'manual',sourceName:'Computer',output:'rca',amp:'',dac:'',controller:'',poweredVolume:'speaker'};
  const mr='research/speaker/edifier-mr3-studio',kali=c.records.find(r=>r.model==='Kali Audio LP-6 V2').id;

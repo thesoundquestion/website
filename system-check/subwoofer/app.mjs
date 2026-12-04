@@ -39,6 +39,9 @@ for(const field of ['sub-source','sub-model']){
   if(!$('sub-source').value||!$('sub-model').value)$('sub-manual').open=true;
  });
 }
+if(new URLSearchParams(location.search).get('from')==='digital'){
+ const back=document.createElement('a');back.href='/system-builder/digital/';back.textContent='Return to your digital setup';$('sub-form').prepend(back);
+}
 function render(){
  const args={sourceModel:$('sub-source').value,subModel:$('sub-model').value,
   mainBassMode:$('sub-mode').value,
