@@ -114,11 +114,13 @@ function buildSlots(){
   const group=node('fieldset','sb-panel');group.append(node('legend','','Microphone '+i));
   const field=(text,control)=>{const label=node('label','sb-field',text);label.append(control);group.append(label);};
   const position=node('input');position.id='sb-slot-position-'+i;position.maxLength=70;position.placeholder='e.g. vocal, kick, overhead';field('Source / position',position);
-  const select=node('select');select.id='sb-slot-model-'+i;select.append(new Option(i===1?'Use microphone above / not chosen':'Not chosen',''));
+  const select=node('select');select.id='sb-slot-model-'+i;select.append(new Option(i===1?'Use microphone above':'Not chosen',''));
+  if(i===1)select.append(new Option('Not chosen (do not use microphone above)','missing'));
   for(const m of models)select.append(new Option(m.model,m.id));
   select.append(new Option('Unlisted model','manual'));field('Exact microphone',select);
   const manual=node('input');manual.id='sb-slot-manual-'+i;manual.maxLength=110;field('Unlisted model name',manual);
   const owned=node('input');owned.type='checkbox';owned.id='sb-slot-owned-'+i;field('Already own this microphone',owned);
+  select.addEventListener('change',()=>{owned.checked=false;if(select.value!=='manual')manual.value='';});
   slotList.append(group);
  }
  syncSlots();
@@ -256,7 +258,14 @@ function renderStage(stage,index){
     append(li,'p','sb-build-example','No additional purchase necessary for this stage in the illustrated path.');
   }
   if(stage.detail)append(li,'p','sb-build-detail',stage.detail);
+  const slot=stage.key.match(/^mic_(\d+)$/);
   const choose=pick=>{
+    if(slot){
+      const i=slot[1],select=$('sb-slot-model-'+i);
+      if(!pick?.id||!select||![...select.options].some(o=>o.value===pick.id))return;
+      select.value=pick.id;$('sb-slot-manual-'+i).value='';$('sb-slot-owned-'+i).checked=false;
+      slots.open=true;refreshPlan(false);select.focus();return;
+    }
     const c=choices[stage.key];if(!c||!pick?.id||![...c.select.options].some(o=>o.value===pick.id))return;
     c.select.value=pick.id;c.other.value='';c.state.value='planned';refreshPlan(false);
     c.select.closest('details').open=true;c.select.focus();
@@ -274,7 +283,7 @@ function renderStage(stage,index){
       if(alt.source)link(row,alt.source,'Specifications');
       const comparison=modelComparisonLink(alt,stage.pick);
       if(comparison)link(row,comparison,'Compare these models');
-      if(choices[stage.key]){const btn=append(row,'button','button button-secondary','Choose this model');btn.type='button';btn.addEventListener('click',()=>choose(alt));}
+      if(choices[stage.key]||slot){const btn=append(row,'button','button button-secondary','Choose this model');btn.type='button';btn.addEventListener('click',()=>choose(alt));}
     }
   }
   if(stage.checks?.length){

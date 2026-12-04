@@ -13,6 +13,8 @@ on:
       - 'tests/vinyl-builder.test.mjs'
       - 'tests/digital-builder*'
       - 'tests/builder-real-model-acceptance*'
+      - 'tests/builder-next-steps-browser.smoke.mjs'
+      - 'tests/creating-*.test.mjs'
       - 'equipment/source-master.json'
       - 'equipment/catalog.generated.json'
       - 'equipment/certification/**'
@@ -45,7 +47,7 @@ jobs:
     # The mandatory certification job and packaged release preflight remain unchanged.
     if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 12
     permissions:
       contents: read
     steps:
@@ -66,7 +68,7 @@ jobs:
           timeout 90s node tests/four-speaker-browser.smoke.mjs
           timeout 90s node tests/vinyl-builder-browser.smoke.mjs
           timeout 90s node tests/digital-builder-browser.smoke.mjs
-          timeout 90s node tests/builder-next-steps-browser.smoke.mjs
+          timeout 180s node tests/builder-next-steps-browser.smoke.mjs
 
   draft-full-unit:
     # No production admission override, package, upload or deployment.

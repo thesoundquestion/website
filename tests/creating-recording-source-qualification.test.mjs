@@ -71,3 +71,9 @@ test('vocal recorder change preserves the microphone connection but not the comp
  const p=make({recordingHost:'recorder',recordingHostName:'My standalone recorder',roleChoices:{mic:chosen('Audio-Technica AT2020 (XLR)'),capture:chosen('M-Audio M-Track Duo')}});
  assert.match(steps(p),/Connect 1 × Audio-Technica AT2020 .* by XLR cable/);assert.doesNotMatch(steps(p),/Connect the interface to the computer by USB/);assert.match(steps(p),/Confirm the exact recorder accepts/);assert.match(steps(p),/leave room below clipping/);assert.equal(stage(p,'recording_host').pick.model,'My standalone recorder');
 });
+test('first source can be explicitly unresolved independently of retained aggregate microphone',()=>{
+ const p=make({mode:'songwriter',microphoneCount:2,roleChoices:{mic:chosen('Shure SM58'),capture:chosen('Behringer U-PHORIA UMC404HD')},individualSources:[{id:'missing',position:'Voice'},{id:id('Shure SM57'),position:'Guitar amp',owned:true}],directSources:[{name:'Keys',type:'line'}]});
+ assert.equal(stage(p,'mic_1').selectionState,'missing');assert.equal(stage(p,'mic_1').pick,null);assert.equal(stage(p,'mic_2').pick.id,id('Shure SM57'));assert.equal(p.proposal.documented,false);
+ assert.ok(stage(p,'mic_1').alternatives.length);assert.ok(stage(p,'mic_2').alternatives.every(a=>a.id!==id('Shure SM57')));
+ assert.match(steps(p),/For a combined recording.*shared mix/);
+});

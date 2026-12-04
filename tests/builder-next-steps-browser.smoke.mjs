@@ -179,6 +179,22 @@ try{
   out=await p.locator('.sb-build-workflow').innerText();assert.match(out,/Bass → physical input/);assert.match(out,/Keys → physical input/);
   assert.equal(new Set([...out.matchAll(/physical input (\d+)/g)].map(x=>x[1])).size,4);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
+  // A mixed-source songwriter can change one slot without losing the other inputs or purchase entries.
+  await p.selectOption('#sb-purpose-select','songwriter');await p.fill('#sb-purpose-count','2');
+  await p.locator('#sb-source-slots').evaluate(el=>{el.open=true;});
+  await p.fill('#sb-slot-position-1','Voice');await p.selectOption('#sb-slot-model-1','research/microphone/shure-sm58');await p.check('#sb-slot-owned-1');
+  await p.fill('#sb-slot-position-2','Guitar amp');await p.selectOption('#sb-slot-model-2','research/microphone/shure-sm57');
+  await p.locator('#sb-direct-sources').evaluate(el=>{el.open=true;});await p.fill('#sb-direct-count','1');await p.selectOption('#sb-direct-type-0','hiz');await p.fill('#sb-direct-name-0','My guitar');await p.check('#sb-direct-owned-0');
+  await p.check('#sb-purpose-tracks');await p.locator('#sb-purpose-form button[type=submit]').click();
+  out=await p.locator('.sb-build-workflow').innerText();assert.match(out,/Voice — Shure SM58 → physical input/);assert.match(out,/Guitar amp — Shure SM57 → physical input/);assert.match(out,/My guitar → physical input/);
+  const voiceCost=p.locator('[data-cost-role=mic_1]'),guitarCost=p.locator('[data-cost-role=mic_2]');
+  await enter(voiceCost,'Physical units already owned or included','1');await enter(guitarCost,/Local price per package/,'79');await enter(guitarCost,'Physical units in one priced package','1');
+  assert.match(await voiceCost.innerText(),/No additional units to purchase/);assert.match(await guitarCost.innerText(),/79.00 CAD/);
+  await p.selectOption('#sb-slot-model-1','missing');assert.match(await p.locator('[data-role=mic_1]').innerText(),/No exact component selected/);assert.equal(await p.locator('[data-cost-role=mic_1]').count(),0);
+  const voiceAlternatives=p.locator('[data-role=mic_1] .sb-build-alternatives');await voiceAlternatives.locator('summary').click();await voiceAlternatives.getByRole('button',{name:'Choose this model',exact:true}).first().click();
+  assert.notEqual(await p.inputValue('#sb-slot-model-1'),'missing');assert.equal(await p.isChecked('#sb-slot-owned-1'),false);assert.equal(await p.inputValue('#sb-slot-model-2'),'research/microphone/shure-sm57');assert.equal(await guitarCost.getByLabel(/Local price per package/).inputValue(),'79');assert.equal(await p.inputValue('#sb-direct-name-0'),'My guitar');
+  await p.uncheck('#sb-purpose-tracks');assert.match(await p.locator('.sb-build-workflow').innerText(),/For a combined recording.*shared mix/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }
 }finally{await browser.close();}
