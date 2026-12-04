@@ -10,7 +10,11 @@ test('Headphones keep the existing socket option and exclude inactive speaker pu
  const plan=digitalPlan(c,{...q,topology:'headphones',hpPath:'direct',headphones:'research/headphone/sennheiser-hd-650'});
  assert.ok(plan.parts.some(x=>x.role==='headphones'));
  assert.ok(!plan.parts.some(x=>['speaker','amp','dac','hpOutput'].includes(x.role)));
- assert.ok(plan.missing.length);
+ assert.match(plan.special,/headphoneId=/);
+ assert.ok(plan.warnings.some(x=>x.includes('Keep the headphone output on Marantz CD5004')));
+ const unknown=digitalPlan(c,{...q,source:'manual',sourceName:'Unknown player',topology:'headphones',hpPath:'direct',headphones:'research/headphone/sennheiser-hd-650'});
+ assert.ok(unknown.missing.some(x=>x.includes('real adjustable headphone socket')));
+ assert.equal(unknown.special,undefined);
 });
 test('An optional bass branch keeps the amplifier and speaker and charges only for unowned items',()=>{
  const x={...q,amp:'research/amp/wiim-amp-ultra',includeSub:true,tap:'amp',sub:'research/subwoofer/rsl-speedwoofer-10s-mkii'};
