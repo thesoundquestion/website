@@ -17,3 +17,13 @@ test('passive route retains powered choice outside the purchase list and require
 test('DI and cable quantities follow explicit instrument choices without certifying load or routing',()=>{
  const p=make({liveDI:1},{directSources:[{name:'Bass',type:'hiz'},{name:'Keys',type:'stereo'}]});assert.equal(get(p,'live_di').quantity,1);assert.equal(get(p,'live_di_cables').quantity,1);assert.equal(get(p,'line_cables').quantity,2);assert.match(p.setupGuide.steps.join(' '),/verify simultaneous channel assignment again/);
 });
+test('live mixer separates named XLR, DI and line roles on documented mono inputs',()=>{
+ const p=make({liveDI:1},{directSources:[{name:'Bass',type:'hiz'},{name:'Keys',type:'line'}]});
+ const steps=p.setupGuide.steps.join(' ');assert.match(steps,/Singer — Shure SM58 → mixer mono channel 1/);assert.match(steps,/Guitar amp — Shure SM57 → mixer mono channel 2/);assert.match(steps,/Bass → mixer mono channel 3 \(DI output to microphone input\)/);assert.match(steps,/Keys → mixer mono channel 4 \(line input\)/);assert.doesNotMatch(p.messages.join(' '),/known input\/recording limitation/);
+ const partial=make({liveDI:1},{directSources:[{name:'Bass',type:'hiz'},{name:'Guitar',type:'hiz'}]});assert.match(partial.setupGuide.steps.join(' '),/Identify which individual instruments/);assert.doesNotMatch(partial.setupGuide.steps.join(' '),/→ mixer mono channel/);
+ const tooMany=make({liveDI:3},{directSources:[{name:'Bass',type:'hiz'},{name:'Guitar',type:'hiz'},{name:'Mandolin',type:'hiz'}]});assert.match(tooMany.messages.join(' '),/microphone input capacity is insufficient/);assert.equal(get(tooMany,'capture').pick.id,base.roleChoices.capture.id);
+});
+test('headphone monitor output is not a documented line-level stage monitor feed',()=>{
+ const p=make({liveMonitors:1});const steps=p.setupGuide.steps.join(' ');
+ assert.match(steps,/separate monitor send is not documented/);assert.doesNotMatch(steps,/Documented monitor outputs: headphone/);
+});

@@ -218,8 +218,15 @@
     },
     {
       "id": "creating-live",
-      "status": "unverified",
-      "scenario": "Microphones/instruments, DI/preamp when needed, mixer, output routing, powered PA or power amp plus passive PA, speaker load, monitors/aux sends, cables and power."
+      "status": "passed",
+      "scenario": "Microphones/instruments, DI/preamp when needed, mixer, output routing, powered PA or power amp plus passive PA, speaker load, monitors/aux sends, cables and power.",
+      "finding": "Fresh-form two exact microphones and named bass DI and keyboard line source, documented four distinct mixer mono input assignments on Yamaha MG10XU; QSC K12.2 powered PA, conditional actual auxiliary send (headphone output not treated as line feed), selected stage monitor, power and mounting, line and speaker cable distinction, separate manual passive cabinets and amplifier with unresolved load checks, ownership and local package quotes, inactive path preserved and excluded from costs, reload and restore both routes. Passed at 1365/390/320; scoped functional qualification, not certification of manual gear, venue coverage or physical compatibility. The independent TV/portable reload test failed; listening acceptance remains open.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form two exact microphones and named bass DI and keyboard line source, documented four distinct mixer mono input assignments on Yamaha MG10XU; QSC K12.2 powered PA, conditional actual auxiliary send (headphone output not treated as line feed), selected stage monitor, power and mounting, line and speaker cable distinction, separate manual passive cabinets and amplifier with unresolved load checks, ownership and local package quotes, inactive path preserved and excluded from costs, reload and restore both routes. Passed at 1365/390/320; scoped functional qualification, not certification of manual gear, venue coverage or physical compatibility. Logs: CREATING_GOAL_ACCEPTANCE_OK live at all three widths.",
+        "validatedCommit": "c0e933ab3f5b379a110438440b429a2f9a515c17",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47449230769"
+      }
     },
     {
       "id": "creating-cost-ownership",
