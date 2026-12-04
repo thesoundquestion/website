@@ -266,3 +266,26 @@ test('vinyl preserves exact passive speaker choice and quantity through factory 
  assert.equal(vinylSpeakerEndpoint(catalog,{...q,destinationId:'research/speaker/edifier-mr3-studio'}).speaker,null);
  const kef=vinylPassiveSpeakers(catalog).find(r=>r.model==='KEF R6 Meta');assert.ok(kef);assert.equal(vinylSpeakerEndpoint(catalog,{...q,speakerId:kef.id,destinationId:'legacy/amp/yamaha-r-s202'}).blocked,true);
 });
+
+test('vinyl receiver inventory includes all canonical amplifiers and powered models without certifying unchecked routes',async()=>{
+ const {vinylDestinationOptions,vinylDestination,vinylSpeakerEndpoint}=await import('../system-builder/vinyl/engine.mjs');
+ const {vinylCostPlan}=await import('../system-builder/vinyl/cost-evidence.mjs');
+ const all=vinylDestinationOptions(catalog);
+ for(const r of catalog.records.filter(r=>r.categories.includes('amp')))assert.ok(all.some(x=>x.id===r.id),r.model);
+ const avr=catalog.records.find(r=>r.model==='Denon AVR-X3800H');
+ assert.equal(vinylDestination(catalog,avr.id).conditional,true);
+ const sp=catalog.records.find(r=>r.model==='PSB Alpha P5');
+ const q={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',stageId:'none',destinationId:avr.id,input:'phono_mm',speakerId:sp.id,speakerCount:2};
+ const plan=conditionalVinylPlan(catalog,q);
+ assert.match(plan.chain.join(' '),/Denon AVR-X3800H/);assert.match(plan.chain.join(' '),/PSB Alpha P5 × 2/);
+ assert.match(plan.steps.join(' '),/conditional, not a verified wiring diagram/);
+ assert.notEqual(vinylRoute(catalog,q).status,'documented_route');
+ const price=vinylCostPlan(catalog,q,{status:'conditional'},{region:'CA',owned:[avr.id]});
+ assert.equal(price.parts.find(x=>x.id===avr.id).amount,0);assert.equal(price.fullTotal,null);
+ const mono=catalog.records.find(r=>r.model==='Fosi Audio V3 Mono');assert.equal(vinylDestination(catalog,mono.id).powerOnly,true);
+ const power=conditionalVinylPlan(catalog,{...q,destinationId:mono.id,input:'line'});
+ assert.match(power.chain.join(' '),/volume-controlled line preamp/);
+ const powered=catalog.records.find(r=>r.model==='JBL 305P MkII');
+ assert.equal(vinylDestination(catalog,powered.id).kind,'powered');
+ assert.equal(vinylSpeakerEndpoint(catalog,{...q,destinationId:powered.id}).speaker,null);
+});

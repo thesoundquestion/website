@@ -31,6 +31,15 @@ try{
  const passiveId=await p.locator('#speaker option').filter({hasText:'PSB Alpha P5'}).getAttribute('value');
  await p.selectOption('#speaker',passiveId);assert.match(await p.locator('#vinyl-flow').textContent(),/PSB Alpha P5 × 2/);
  await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);assert.equal(await p.locator('#speaker').inputValue(),passiveId);
+ const ids=await p.evaluate(async()=>{const c=await (await fetch('/equipment/catalog.generated.json')).json();return c.records.filter(r=>r.categories.includes('amp')).map(r=>r.id);});
+ const available=await p.locator('#destination').evaluate(el=>Array.from(el.options).map(o=>o.value));
+ for(const id of ids)assert.ok(available.includes(id),id);
+ await p.selectOption('#destination','research/amp/denon-avr-x3800h');
+ assert.match(await p.locator('#vinyl-flow').textContent(),/Denon AVR-X3800H/);
+ assert.match(await p.locator('#vinyl-flow').textContent(),/PSB Alpha P5/);
+ assert.equal(await p.locator('#result').getAttribute('data-verdict'),'conditional');
+ await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);
+ assert.equal(await p.locator('#destination').inputValue(),'research/amp/denon-avr-x3800h');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  assert.deepEqual(errors,[]);await p.close();console.log('VINYL_BROWSER_OK '+width);
  }

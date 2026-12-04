@@ -1,5 +1,5 @@
 import {loadEquipmentCatalog} from '../../equipment/catalog-client.mjs';
-import {conditionalVinylPlan,VINYL_DESTINATIONS,vinylRoute,vinylCompareHref,vinylNextSteps,vinylBuildPlan,vinylPassiveSpeakers,vinylSpeakerEndpoint} from './engine.mjs';
+import {conditionalVinylPlan,VINYL_DESTINATIONS,vinylRoute,vinylCompareHref,vinylNextSteps,vinylBuildPlan,vinylPassiveSpeakers,vinylSpeakerEndpoint,vinylDestinationOptions,vinylDestination} from './engine.mjs';
 import {vinylCostPlan} from './cost-evidence.mjs';
 const $=id=>document.getElementById(id);let catalog;
 const option=(id,label)=>{const o=document.createElement('option');o.value=id;o.textContent=label;return o;};
@@ -63,13 +63,13 @@ function conditionalResults(plan,q){
    $('stage').value=id||'none';
    const owned=document.querySelector('[data-owned="stageId"]');if(owned)owned.checked=false;
  });
- for(const id of [q.turntableId,q.cartId,q.stageId,vinylSpeakerEndpoint(catalog,q).speaker?.id]){
+ for(const id of [q.turntableId,q.cartId,q.stageId,q.destinationId,vinylDestination(catalog,q.destinationId)?.kind==='preamp'?q.downstreamId:null,vinylSpeakerEndpoint(catalog,q).speaker?.id]){
    const row=item(id);if(!row)continue;
    const href=vinylCompareHref(catalog,id,row.categories[0]);
    if(href)$('compare-links').append(link(href,'Compare '+row.model),node('br'));
    const source=row.evidence?.[0]?.url;if(source?.startsWith('https://'))$('evidence').append(link(source,row.model+' source documentation'),node('br'));
  }
- if(q.cartId&&$('vinyl-region').value){
+ if($('vinyl-region').value){
    const owned=[...document.querySelectorAll('[data-owned]:checked')].map(el=>q[el.dataset.owned]).filter(Boolean);
    const price=vinylCostPlan(catalog,q,{status:'conditional'},{region:$('vinyl-region').value,owned,budget:$('vinyl-budget').value===''?null:Number($('vinyl-budget').value)});
    const area=$('vinyl-cost');area.append(node('h3','Selected component cost references (incomplete setup)'));
@@ -131,7 +131,7 @@ $('notes').replaceChildren(...r.notes.map(n=>{const li=document.createElement('l
  const n=document.createElement('p');n.textContent='Not a complete installed cost. '+cost.missing.join('; ')+'. '+(cost.budgetStatus==='known_parts_exceed_budget'?'Known parts alone exceed the entered budget.':'Full budget fit is not established.');costBox.append(n);
  }else if($('vinyl-region').value){const n=document.createElement('p');n.textContent=pending?'Choose the required component before estimating the cost. No product has been selected for you.':'Choose a setup with confirmed connection types before checking the price.';costBox.append(n);}
  $('result').hidden=false;}
-async function init(){try{catalog=await loadEquipmentCatalog();for(const r of vinylPassiveSpeakers(catalog).sort((a,b)=>a.model.localeCompare(b.model)))$('speaker').append(option(r.id,r.model));for(const r of catalog.records.filter(x=>x.categories.includes('cartridge')).sort((a,b)=>a.model.localeCompare(b.model)))$('vinyl-cartridge-models').append(option(r.id,r.model));for(const [id,category] of [['deck','turntable'],['stage','phono_preamp']])for(const r of catalog.records.filter(x=>x.categories.includes(category)))$(id).append(option(r.id,r.model));for(const d of [...VINYL_DESTINATIONS].sort((a,b)=>Number(b.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))-Number(a.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))))if(d.kind==='unknown'||d.kind==='passive'||item(d.id))$('destination').append(option(d.id,d.model));$('destination').value='unknown';for(const d of VINYL_DESTINATIONS)if(d.kind==='passive'||(['powered','amplifier'].includes(d.kind)&&item(d.id)))$('downstream').append(option(d.id,d.model));const p=new URLSearchParams(location.search);for(const id of fields){const v=p.get(id);if(v&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;}if(['cartridge','mode','stage','input'].some(id=>p.has(id)))$('vinyl-advanced').open=true;memory=rememberPanel($('vinyl-form'),'vinyl',{extra:()=>({cartId,advanced:$('vinyl-advanced').open,region:$('vinyl-region').value,budget:$('vinyl-budget').value,owned:[...document.querySelectorAll('[data-owned]:checked')].map(x=>x.dataset.owned)})});
+async function init(){try{catalog=await loadEquipmentCatalog();for(const r of vinylPassiveSpeakers(catalog).sort((a,b)=>a.model.localeCompare(b.model)))$('speaker').append(option(r.id,r.model));for(const r of catalog.records.filter(x=>x.categories.includes('cartridge')).sort((a,b)=>a.model.localeCompare(b.model)))$('vinyl-cartridge-models').append(option(r.id,r.model));for(const [id,category] of [['deck','turntable'],['stage','phono_preamp']])for(const r of catalog.records.filter(x=>x.categories.includes(category)))$(id).append(option(r.id,r.model));for(const d of vinylDestinationOptions(catalog).sort((a,b)=>Number(b.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))-Number(a.kind===(guideSystem==='powered'?'powered':['passive','receiver'].includes(guideSystem)?'amplifier':'unknown'))))if(d.kind==='unknown'||d.kind==='passive'||item(d.id))$('destination').append(option(d.id,d.model+(d.conditional?' · check inputs':'')));$('destination').value='unknown';for(const d of vinylDestinationOptions(catalog))if(d.kind==='passive'||(['powered','amplifier'].includes(d.kind)&&item(d.id)))$('downstream').append(option(d.id,d.model+(d.conditional?' · check inputs':'')));const p=new URLSearchParams(location.search);for(const id of fields){const v=p.get(id);if(v&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;}if(['cartridge','mode','stage','input'].some(id=>p.has(id)))$('vinyl-advanced').open=true;memory=rememberPanel($('vinyl-form'),'vinyl',{extra:()=>({cartId,advanced:$('vinyl-advanced').open,region:$('vinyl-region').value,budget:$('vinyl-budget').value,owned:[...document.querySelectorAll('[data-owned]:checked')].map(x=>x.dataset.owned)})});
 memory.restore();
 const previous=memory.saved?.extra;
 if(previous){

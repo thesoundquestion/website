@@ -28,12 +28,32 @@ export const VINYL_DESTINATIONS=Object.freeze([
  {id:'generic-passive',model:'Passive speakers alone',kind:'passive',inputs:[]},
  {id:'unknown',model:'Another amplifier or speaker system',kind:'unknown',inputs:[]}
 ]);
+// Expose catalogue models without upgrading comparison evidence into a
+// documented wiring verdict. Only VINYL_DESTINATIONS certify routes.
+export function vinylDestinationOptions(catalog){
+ const known=VINYL_DESTINATIONS.filter(d=>['unknown','passive'].includes(d.kind)||catalog.records.some(r=>r.id===d.id));
+ const ids=new Set(known.map(d=>d.id));
+ for(const r of catalog.records){
+  if(ids.has(r.id))continue;
+  const powered=r.categories.includes('speaker')&&(isPoweredSpeakerRecord(r)||poweredSubPairFor(r.model)||spec(r,'speaker')?.powered===true);
+  if(!powered&&!r.categories.includes('amp'))continue;
+  const p=spec(r,powered?'speaker':'amp'),ports=p?.physicalInputTypes||[];
+  const inputs=[];
+  if(ports.some(x=>['rca_line','rca_stereo_line_in','balanced_xlr_line','6.35mm_trs_line','line_in','3.5mm_line'].includes(x)))inputs.push('line');
+  if(ports.includes('phono_mm'))inputs.push('phono_mm');
+  const kind=powered?'powered':'amplifier';
+  const powerOnly=!powered&&/power amplifier|monoblock/i.test(p?.amplifierKind||'')&&!/volume control/i.test(p?.amplifierKind||'');
+  known.push({id:r.id,model:r.model,kind,inputs,ports,volume:null,powerOnly,conditional:true,source:r.evidence?.[0]?.url||null});
+ }
+ return known;
+}
+export function vinylDestination(catalog,id){return vinylDestinationOptions(catalog).find(x=>x.id===id);}
 export function vinylPassiveSpeakers(catalog){
  return catalog.records.filter(r=>r.categories.includes('speaker')&&!isPoweredSpeakerRecord(r)&&!poweredSubPairFor(r.model)&&!r.profiles.some(p=>p.category==='speaker'&&p.specifications?.powered===true));
 }
 export function vinylSpeakerEndpoint(catalog,q){
- const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
- const final=dest?.kind==='preamp'?VINYL_DESTINATIONS.find(x=>x.id===q.downstreamId):dest;
+ const dest=vinylDestination(catalog,q.destinationId);
+ const final=dest?.kind==='preamp'?vinylDestination(catalog,q.downstreamId):dest;
  const active=['amplifier','passive'].includes(final?.kind);
  const speaker=active?vinylPassiveSpeakers(catalog).find(r=>r.id===q.speakerId):null;
  const count=Number(q.speakerCount)===1?1:2;
@@ -154,11 +174,12 @@ export function vinylNextSteps(catalog,q,{limit=3}={}){
 /** Standard factory proposal, not confirmation of an unknown fitted cartridge. */
 export function conditionalVinylPlan(catalog,q){
  const deck=lookup(catalog,q.turntableId,'turntable'),t=spec(deck,'turntable');
- const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
+ const dest=vinylDestination(catalog,q.destinationId);
+ const downstream=dest?.kind==='preamp'?vinylDestination(catalog,q.downstreamId):null;
  if(!deck||!dest||dest.kind==='unknown')return null;
  const used=q.cartridge==='changed',bare=q.cartridge==='absent';
  const cart=lookup(catalog,q.cartridge,'cartridge')||lookup(catalog,q.cartId,'cartridge');
- if(!cart&&!used&&!bare&&t?.includedCartridge&&t.cartridgeType==='MM'&&t.outputModes?.length)return null;
+ if(!cart&&!used&&!bare&&t?.includedCartridge&&t.cartridgeType==='MM'&&t.outputModes?.length&&!dest.conditional&&!downstream?.conditional)return null;
  const stage=lookup(catalog,q.stageId,'phono_preamp');
  const cp=spec(cart,'cartridge'),sp=spec(stage,'phono_preamp');
  const type=cp?.cartridgeType,mc=type==='MC',mi=type==='MI/MP'||type==='MI';
@@ -167,8 +188,13 @@ export function conditionalVinylPlan(catalog,q){
  const line=q.mode==='line'||(q.mode==='unknown'&&!mc&&t?.outputModes?.includes('line')&&!stage&&q.input!=='phono_mm');
  const direct=!mc&&!stage&&dest.inputs.includes('phono_mm')&&q.input!=='line';
  const needsStage=!line&&!direct&&!stage&&dest.kind!=='passive';
- const chain=[deck.model,cart?.model||(bare?'Add a cartridge':'Identify the fitted cartridge')];
+ const standard=!cart&&!used&&!bare&&t?.includedCartridge&&t.cartridgeType==='MM';
+ const chain=[deck.model,cart?.model||(bare?'Add a cartridge':standard?t.includedCartridge+' (standard package; confirm fitted)':'Identify the fitted cartridge')];
  const steps=[];
+ for(const d of [dest,downstream].filter(x=>x?.conditional)){
+  steps.push(d.model+': catalogue model retained. '+(d.ports.length?'Published inputs: '+d.ports.join(', ').replaceAll('_',' ')+'. ':'Input types not verified. ')+'Confirm the exact analogue input, signal level and volume control in its manual. This route is conditional, not a verified wiring diagram.');
+  if(d.powerOnly)steps.push('This is a power amplifier. Add a suitable volume-controlled line preamp unless an upstream device already provides verified volume control; a fixed-output phono stage alone is not a volume control.');
+ }
  if(cart){
   steps.push('Selected cartridge: '+cart.model+' ('+type+'). Confirm mounting, cartridge and headshell mass, arm adjustment and alignment before use.');
   if(Number.isFinite(cp.outputMv))steps.push('Published output: '+cp.outputMv+' mV'+(cp.outputReference?' ('+cp.outputReference+')':'')+'. '+(mc?'Use suitable low-output MC gain and loading; an MM input alone is not sufficient.':'Use a suitable high-output MM'+(mi?'/MI':'')+' phono input; check gain and loading.'));
@@ -196,11 +222,16 @@ export function conditionalVinylPlan(catalog,q){
  }
  const endpoint=vinylSpeakerEndpoint(catalog,q);
  if(dest.kind==='passive')chain.push('Speaker amplifier with a suitable input');
- chain.push(dest.model+(dest.kind==='passive'?'':!line&&direct?' (PHONO MM)':' (LINE)'));
+ if(dest.powerOnly)chain.push('Required: volume-controlled line preamp (unless already provided)');
+ chain.push(dest.model+(dest.kind==='passive'?'':!line&&direct?' (PHONO MM)':dest.conditional&&!dest.inputs.includes('line')?' (analogue input to confirm)':' (LINE)'));
  if(dest.kind==='amplifier'||dest.kind==='passive')chain.push(endpoint.label);
- if(dest.kind==='preamp')chain.push(endpoint.active?(endpoint.amp?.model||'Choose amplifier')+' → '+endpoint.label:'Amplifier and speakers or powered speakers');
+ if(dest.kind==='preamp'){
+  if(downstream&&['amplifier','powered'].includes(downstream.kind)){chain.push(downstream.model+(downstream.conditional?' (input to confirm)':' (LINE)'));if(endpoint.active)chain.push(endpoint.label);}
+  else chain.push('Choose amplifier or powered speakers');
+ }
  steps.push(...endpoint.details);
  if(endpoint.blocked)return {blocked:true,message:'The selected passive speaker load conflicts with the amplifier requirements.',chain,steps,carts:[],stages:[]};
+ if((q.input==='phono_mm'&&dest.conditional&&!dest.inputs.includes('phono_mm'))||(q.input==='line'&&dest.conditional&&!dest.inputs.includes('line')))steps.push('The selected input is not documented for this model in our catalogue. Check the actual socket and manual; do not assume a connection.');
  steps.push('Use the matching audio cable and the ground terminal if the manual calls for it. Confirm cartridge fit, input settings and local prices before buying. This example has no confirmed total.');
  return {message:'You can plan the rest of the setup while you check the cartridge and output.',chain,steps,
  carts:bare?catalog.records.filter(r=>r.categories.includes('cartridge')):[],
