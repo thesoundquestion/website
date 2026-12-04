@@ -134,6 +134,29 @@ try{
   assert.equal(await p.inputValue('#sb-slot-model-1'),'research/microphone/shure-sm57');assert.equal(await p.inputValue('#sb-slot-model-2'),'research/microphone/audio-technica-at2020-xlr');
   await p.locator('[data-role=mic_2] .sb-build-checks summary').click();assert.match(await p.locator('[data-role=mic_2]').innerText(),/Requires 48 V phantom power/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
+  // Two named podcast sources: direct shared mix versus independent mixes.
+  await p.selectOption('#sb-purpose-select','podcast');await p.fill('#sb-purpose-count','2');
+  await p.locator('#sb-source-slots').evaluate(el=>{el.open=true;});
+  await p.fill('#sb-slot-position-1','Host');await p.selectOption('#sb-slot-model-1','research/microphone/shure-sm58');
+  await p.fill('#sb-slot-position-2','Guest');await p.selectOption('#sb-slot-model-2','research/microphone/shure-sm57');
+  await p.selectOption('#sb-monitor-path','direct');await p.fill('#sb-monitor-listeners','2');await p.selectOption('#sb-monitor-mix','shared');
+  await p.locator('#sb-purpose-form button[type=submit]').click();
+  out=await p.locator('#sb-purpose-result-body').innerText();assert.match(out,/Host — Shure SM58 → physical input/);assert.match(out,/Guest — Shure SM57 → physical input/);assert.match(out,/Direct Mono.*Direct Stereo/);
+  assert.equal(await p.locator('[data-role=distribution]').count(),1);
+  await p.selectOption('#sb-monitor-mix','independent');assert.equal(await p.locator('[data-role=independent_monitor_mixes]').count(),1);assert.equal(await p.locator('[data-role=distribution]').count(),0);
+  await p.selectOption('#sb-monitor-path','software');assert.doesNotMatch(await p.locator('.sb-build-workflow').innerText(),/Direct Mono/);
+  // Mixed band: preserve selected insufficient interface, then explicitly upgrade.
+  await p.selectOption('#sb-purpose-select','band');await p.fill('#sb-purpose-count','2');await p.check('#sb-purpose-tracks');
+  await p.locator('#sb-direct-sources').evaluate(el=>{el.open=true;});await p.fill('#sb-direct-count','2');
+  await p.selectOption('#sb-direct-type-0','hiz');await p.fill('#sb-direct-name-0','Bass');await p.selectOption('#sb-direct-type-1','line');await p.fill('#sb-direct-name-1','Keys');
+  await p.locator('#sb-purpose-form button[type=submit]').click();assert.equal(await p.inputValue('#sb-purpose-input'),'research/audio_interface/maudio-mtrack-duo');
+  assert.match(await p.locator('.sb-build-workflow').innerText(),/capacity is insufficient/);
+  if(!await p.locator('.sb-own-equipment').evaluate(el=>el.open))await p.locator('.sb-own-equipment > summary').click();
+  assert.ok(await p.locator('#sb-purpose-input').isVisible());
+  await p.selectOption('#sb-purpose-input','research/audio_interface/behringer-umc404hd');
+  out=await p.locator('.sb-build-workflow').innerText();assert.match(out,/Bass → physical input/);assert.match(out,/Keys → physical input/);
+  assert.equal(new Set([...out.matchAll(/physical input (\d+)/g)].map(x=>x[1])).size,4);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }
 }finally{await browser.close();}
