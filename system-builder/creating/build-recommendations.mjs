@@ -7,6 +7,7 @@
 import {regionalPriceLabel} from '../../equipment/price-tier-client.mjs';
 import {validPricePreference} from '../../equipment/price-preference.mjs';
 import {allocateRecordingInputs} from './input-allocation.mjs';
+import {applyCreatingConnections} from './connection-plan.mjs';
 import {assessRecordingChain} from '../../equipment/recording-chain-check.mjs';
 
 export const CREATING_GOALS=Object.freeze({
@@ -464,5 +465,6 @@ export function buildCreatingProposal(catalog,input={}){
   plan.stages.splice(plan.stages.findIndex(x=>x.key==='software'),0,stage('recording_host','Recording destination',input.recordingHost==='computer'?'Computer with compatible USB audio, drivers and recording software':input.recordingHost==='recorder'?'Standalone recorder: verify the actual routing, track count and media':input.recordingHost==='camera'?'Camera or phone: verify microphone input/adapter and app':'Select the actual recording destination',{pick:host?{model:host,reason:'User-reported device; compatibility is not certified.'}:null,need:'verify'}));
  }
  plan.purchased=plan.stages.filter(x=>x.need==='research');plan.alreadyOwned=plan.stages.filter(x=>x.need==='reuse');
+ plan=applyCreatingConnections(catalog,plan,input);
  return {...plan,proposal:{changes,kept,documented:directSources.length?individualComplete&&captureQualifies(actualCapture,rule())&&directSources.every(s=>s.name):selections?individualComplete&&captureQualifies(actualCapture,rule()):documented,automatic}};
 }

@@ -48,6 +48,30 @@ try{
   await p.waitForFunction(()=>document.querySelector('.sb-headphone-amp-result')?.textContent.includes('FiiO K11'));
   assert.match(await p.locator('.sb-headphone-amp-result').textContent(),/We selected a documented way/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
+  // Dedicated shared Creating connection journeys from a blank form.
+  await p.goto(base+'/system-builder/creating/');await p.getByRole('button',{name:'Start again'}).click();
+  await p.waitForFunction(()=>document.querySelector('#sb-purpose-status').textContent.includes('Ready'));
+  assert.equal(await p.inputValue('#sb-purpose-select'),'vocal');
+  await p.locator('.sb-own-equipment > summary').click();await p.selectOption('#sb-purpose-input','research/audio_interface/maudio-mtrack-duo');
+  await p.fill('#sb-monitor-listeners','2');await p.fill('#sb-recording-host-name','My laptop');await p.check('#sb-recording-host-owned');
+  await p.locator('#sb-connection-parts summary').click();await p.fill('#sb-part-mic_cables-name','My XLR lead');await p.fill('#sb-part-mic_cables-owned','1');
+  await p.fill('#sb-part-distribution-name','My distribution amp');await p.fill('#sb-part-distribution-quote','30');
+  await p.locator('#sb-purpose-form button[type=submit]').click();await p.locator('#sb-purpose-result').waitFor({state:'visible'});
+  let out=await p.locator('#sb-purpose-result-body').innerText();
+  assert.match(out,/1 documented headphone output/);assert.match(out,/My distribution amp/);assert.match(out,/Known accessory quotes: 30.00 CAD/);
+  assert.match(out,/My XLR lead/);assert.match(out,/1 owned\/included · 0 additional unit/);
+  await p.selectOption('#sb-monitor-mix','independent');assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Independent headphone mixes/);
+  await p.selectOption('#sb-monitor-mix','shared');await p.selectOption('#sb-price-region','US');assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Known accessory quotes: 0.00 USD/);
+  await p.selectOption('#sb-price-region','CA');await p.selectOption('#sb-recording-host','camera');assert.match(await p.locator('#sb-purpose-result-body').innerText(),/does not match the illustrated connection/);
+  await p.selectOption('#sb-recording-host','computer');await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
+  assert.equal(await p.inputValue('#sb-monitor-listeners'),'2');assert.equal(await p.inputValue('#sb-part-distribution-quote'),'30');
+  assert.equal(await p.inputValue('#sb-recording-host-name'),'My laptop');
+  await p.selectOption('#sb-purpose-select','songwriter');await p.locator('#sb-direct-sources summary').click();await p.fill('#sb-direct-count','1');await p.fill('#sb-direct-name-0','My guitar');
+  await p.locator('#sb-purpose-form button[type=submit]').click();assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Instrument connections/);
+  await p.selectOption('#sb-purpose-select','drums');await p.fill('#sb-purpose-count','0');await p.selectOption('#sb-direct-type-0','stereo');await p.fill('#sb-direct-name-0','My drum module');
+  await p.locator('#sb-purpose-form button[type=submit]').click();out=await p.locator('#sb-purpose-result-body').innerText();assert.match(out,/Line channel connections/);assert.doesNotMatch(out,/XLR microphone cables/);
+  await p.getByRole('button',{name:'Start again'}).click();await p.waitForFunction(()=>document.querySelector('#sb-purpose-status').textContent.includes('Ready'));assert.equal(await p.inputValue('#sb-part-distribution-quote'),'');assert.equal(await p.inputValue('#sb-monitor-listeners'),'1');
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }
 }finally{await browser.close();}

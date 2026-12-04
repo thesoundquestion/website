@@ -8,6 +8,7 @@ import {preferVerifiedPriceTier,pricingPreferenceCoverage,validPricePreference} 
 import {CREATING_GOALS,DEFAULT_GOAL_COUNTS,buildCreatingProposal} from './build-recommendations.mjs';
 import {compareCatalogHandoff} from '../compare-handoff.mjs';
 import {poweredEvidenceFor} from '../powered-output-evidence.mjs';
+import {accessoryRoles} from './connection-plan.mjs';
 
 const $=id=>document.getElementById(id);
 const mode=$('sb-purpose-select'),form=$('sb-purpose-form'),result=$('sb-purpose-result');
@@ -77,6 +78,18 @@ function refreshEquipmentOptions(){
 }
 const slots=$('sb-source-slots'),slotList=$('sb-source-slot-list');
 const directCount=$('sb-direct-count'),directList=$('sb-direct-list');
+const partList=$('sb-connection-parts-list');
+for(const [key,title] of Object.entries(accessoryRoles)){
+ const group=node('fieldset','sb-panel');group.append(node('legend','',title));
+ const field=(label,control,suffix)=>{control.id='sb-part-'+key+'-'+suffix;const l=node('label','sb-field',label);l.append(control);group.append(l);};
+ const name=node('input');name.maxLength=110;field('Exact model or description',name,'name');
+ const owned=node('input');owned.type='number';owned.min='0';owned.max='64';owned.step='1';owned.value='0';field('Quantity already owned or included',owned,'owned');
+ const quote=node('input');quote.type='number';quote.min='0';quote.step='0.01';field('Local price per unit (optional)',quote,'quote');
+ const region=node('select');for(const option of priceRegion.options)region.append(new Option(option.textContent,option.value));field('Quote region',region,'region');partList.append(group);
+}
+function connectionPlan(){
+ return {path:$('sb-monitor-path').value,listeners:$('sb-monitor-listeners').value,mix:$('sb-monitor-mix').value,hostOwned:$('sb-recording-host-owned').checked,parts:Object.fromEntries(Object.keys(accessoryRoles).map(key=>[key,Object.fromEntries(['name','owned','quote','region'].map(s=>[s,$('sb-part-'+key+'-'+s).value]))]))};
+}
 function directSources(){
  const n=Number(directCount.value);
  return Array.from({length:Number.isInteger(n)&&n>=0&&n<=8?n:0},(_,i)=>({type:$('sb-direct-type-'+i).value,name:$('sb-direct-name-'+i).value.trim(),owned:$('sb-direct-owned-'+i).checked}));
@@ -148,6 +161,7 @@ async function showMode(){
   visible('.sb-headphone',recModes.has(id));
   visible('.sb-monitor',recModes.has(id));
   visible('.sb-live',id==='live');
+  visible('.sb-recording-detail',id!=='live');
   $('sb-purpose-description').textContent=CREATING_GOALS[id].why+
     ' You can leave the owned-equipment section empty. We will still suggest a setup.';
   result.hidden=true;body.replaceChildren();
@@ -201,6 +215,8 @@ function renderStage(stage,index){
   append(titles,'h4','',stage.title);
   append(titles,'p','sb-build-status sb-build-status-'+stage.need,statuses[stage.need]||'Review');
   if(stage.quantity>1)append(top,'span','sb-build-qty','× '+stage.quantity);
+  if(stage.ownedQuantity!==undefined)append(li,'p','sb-build-detail',stage.ownedQuantity+' owned/included · '+stage.purchaseQuantity+' additional unit(s) to account for');
+  if(stage.unitQuote!==undefined&&stage.purchaseQuantity>0)append(li,'p','sb-build-detail',stage.unitQuote===null?'Local unit price not entered for this region.':'User-entered local unit quote: '+stage.unitQuote.toFixed(2)+' ('+stage.quoteRegion+')');
   if(stage.cabinetCount&&stage.pick?.unitsPerRetailPackage===2)append(top,'span','sb-build-qty','Stereo pair · one package');
   append(li,'p','sb-build-purpose',stage.purpose);
   if(stage.pick){
@@ -289,7 +305,7 @@ function render(plan){
   }
   const shopping=append(body,'section','sb-shopping-summary');
   append(shopping,'h4','','What you might need to get');
-  const missing=plan.stages.filter(x=>x.need==='research'||x.need==='verify');
+  const missing=plan.stages.filter(x=>(x.need==='research'||x.need==='verify')&&x.purchaseQuantity!==0);
   if(missing.length){
     const ul=append(shopping,'ul');
     for(const item of missing){
@@ -299,11 +315,16 @@ function render(plan){
       const multipleSources=item.key==='mic'&&item.quantity>1&&['drums','band'].includes(plan.mode);
       const description=multipleSources
         ?item.quantity+' microphones selected for the individual sound sources (example to investigate: '+label+')'
-        :((item.quantity||1)>1?(item.quantity+' × '):'')+label;
+        :((item.purchaseQuantity??item.quantity??1)>1?((item.purchaseQuantity??item.quantity)+' × '):'')+label;
       append(ul,'li','',description+
         (item.need==='verify'?' (requirements still to research)':' (compare local options)'));
     }
   }else append(shopping,'p','','All listed stages are already owned or included. Double-check connections and accessories before assuming there is nothing to buy.');
+  if(plan.accessoryCosts){
+    const c=plan.accessoryCosts,currency={CA:'CAD',US:'USD',GB:'GBP',EU:'EUR',AU:'AUD'}[c.region]||c.region;
+    append(shopping,'p','sb-build-detail','Known accessory quotes: '+c.knownSubtotal.toFixed(2)+' '+currency+' ('+c.knownCount+' priced roles); '+c.unknownCount+' accessory roles still have unknown prices.');
+    append(shopping,'p','sb-help','This is an accessory subtotal only. Equipment, compatibility, tax, shipping and package quantities are not fully accounted for; no complete system total or budget fit is established.');
+  }
   append(shopping,'p','sb-help','Before buying, check the total price including taxes and cables, local stock, whether it fits your room, and whether everything connects to your computer and other gear.');
   if(plan.notes.length){
     const considerations=append(body,'section','sb-build-next');
@@ -341,7 +362,7 @@ function refreshPlan(manual){
     const plan=buildCreatingProposal(catalog,{
       mode:mode.value,microphoneCount:count,independentTracks:tracks.checked,
       micConnection:route.value,includeMonitors:addStudio.checked,
-      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned(),individualSources:individualSources(),directSources:directSources(),recordingHost:$('sb-recording-host').value,recordingHostName:$('sb-recording-host-name').value
+      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned(),individualSources:individualSources(),directSources:directSources(),recordingHost:$('sb-recording-host').value,recordingHostName:$('sb-recording-host-name').value,connectionPlan:connectionPlan()
     });
     render(plan);
     status.textContent='Created a suggested setup with '+plan.stages.length+' stages and '+plan.purchased.length+' possible purchases or details to check.';
