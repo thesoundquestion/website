@@ -76,6 +76,23 @@ function refreshEquipmentOptions(){
     'Missing prices are not treated as cheap, and cost does not establish sound quality or compatibility.';
 }
 const slots=$('sb-source-slots'),slotList=$('sb-source-slot-list');
+const directCount=$('sb-direct-count'),directList=$('sb-direct-list');
+function directSources(){
+ const n=Number(directCount.value);
+ return Array.from({length:Number.isInteger(n)&&n>=0&&n<=8?n:0},(_,i)=>({type:$('sb-direct-type-'+i).value,name:$('sb-direct-name-'+i).value.trim(),owned:$('sb-direct-owned-'+i).checked}));
+}
+function syncDirect(){
+ const n=Number(directCount.value);
+ [...directList.children].forEach((x,i)=>x.hidden=i>=n);
+}
+for(let i=0;i<8;i++){
+ const group=node('fieldset','sb-panel');group.append(node('legend','','Direct source '+(i+1)));
+ const field=(text,control)=>{const label=node('label','sb-field',text);label.append(control);group.append(label);};
+ const type=node('select');type.id='sb-direct-type-'+i;for(const [v,t] of [['hiz','Instrument / Hi-Z'],['line','Mono line output'],['stereo','Stereo line output (two channels)']])type.append(new Option(t,v));field('Signal type',type);
+ const name=node('input');name.id='sb-direct-name-'+i;name.maxLength=110;name.placeholder='Exact guitar, keyboard or module';field('Source model',name);
+ const own=node('input');own.id='sb-direct-owned-'+i;own.type='checkbox';field('Already owned',own);directList.append(group);
+}
+directCount.addEventListener('input',syncDirect);syncDirect();
 function buildSlots(){
  if(slotList.children.length)return;
  const models=modelsFor(choices.mic);
@@ -316,15 +333,15 @@ function render(plan){
 function refreshPlan(manual){
   if(!catalog){status.textContent='The equipment list is unavailable right now, so we cannot suggest specific models. Try reloading the page.';return}
   const count=Number(countInput.value);
-  if(!Number.isInteger(count)||count<1||count>32){
-    status.textContent='Choose a whole number from 1 to 32 microphones.';
+  if(!Number.isInteger(count)||count<0||count>32||(!count&&!directSources().length)||!Number.isInteger(Number(directCount.value))||Number(directCount.value)<0||Number(directCount.value)>8){
+    status.textContent='Choose 0–32 microphones and 0–8 direct sources, with at least one source.';
     result.hidden=true;if(manual)countInput.focus();return;
   }
   try{
     const plan=buildCreatingProposal(catalog,{
       mode:mode.value,microphoneCount:count,independentTracks:tracks.checked,
       micConnection:route.value,includeMonitors:addStudio.checked,
-      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned(),individualSources:individualSources()
+      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned(),individualSources:individualSources(),directSources:directSources(),recordingHost:$('sb-recording-host').value,recordingHostName:$('sb-recording-host-name').value
     });
     render(plan);
     status.textContent='Created a suggested setup with '+plan.stages.length+' stages and '+plan.purchased.length+' possible purchases or details to check.';
@@ -341,4 +358,4 @@ const memory=rememberPanel(form,'creating',{extra:()=>({hasRun})});
 memory.restore(['sb-purpose-select','sb-price-region','sb-price-preference']);
 const requested=new URLSearchParams(location.search).get('goal');
 if(requested&&CREATING_GOALS[requested])mode.value=requested;
-showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';memory.restore();syncSlots();if((requested||memory.saved?.extra?.hasRun)&&catalog)refreshPlan(false);});
+showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr','camera_trs','phone_trrs'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';memory.restore();syncSlots();syncDirect();if((requested||memory.saved?.extra?.hasRun)&&catalog)refreshPlan(false);});

@@ -48,7 +48,7 @@
   <form id="sb-purpose-form">
     <div class="sb-beginner-questions">
       <label class="sb-field sb-capture sb-count" for="sb-purpose-count">How many microphones will you use at the same time?
-        <input type="number" id="sb-purpose-count" min="1" max="32" step="1" value="1">
+        <input type="number" id="sb-purpose-count" min="0" max="32" step="1" value="1">
         <span class="sb-field-explain">For example, one for a singer, two for an interview, or several to record a drum kit. A person or instrument plugged directly into an interface may need an extra input instead.</span>
       </label>
       <label class="sb-field sb-mic-route" for="sb-mic-route">How will the microphone connect?
@@ -99,7 +99,12 @@
         </label>
       </div>
     </details>
-    <details id="sb-source-slots" hidden><summary>Choose the individual microphone models and positions</summary><p>Choose each microphone separately. The first slot can reuse the microphone above. Leave unknown positions unresolved; the example is not a purchase instruction.</p><div id="sb-source-slot-list" class="sb-grid"></div></details>
+    <details id="sb-direct-sources"><summary>Add instruments or line-level sources</summary>
+<p>These sources need their own simultaneous input channels. A stereo keyboard or electronic drum module needs two line inputs; a passive guitar needs a suitable high-impedance input or DI.</p>
+<label class="sb-field">Number of direct sources <input id="sb-direct-count" type="number" min="0" max="8" step="1" value="0"></label>
+<div id="sb-direct-list" class="sb-grid"></div></details>
+<label class="sb-field">Recording or streaming destination <select id="sb-recording-host"><option value="computer">Computer and recording software</option><option value="recorder">Standalone recorder (verify actual inputs and recording media)</option><option value="camera">Camera / phone (verify actual input and recording app)</option><option value="unknown">Not chosen yet</option></select><input id="sb-recording-host-name" maxlength="110" placeholder="Exact computer, recorder, camera or phone model (optional)"></label>
+<details id="sb-source-slots" hidden><summary>Choose the individual microphone models and positions</summary><p>Choose each microphone separately. The first slot can reuse the microphone above. Leave unknown positions unresolved; the example is not a purchase instruction.</p><div id="sb-source-slot-list" class="sb-grid"></div></details>
     <div class="sb-actions"><button class="button button-primary" type="submit">Build my creating setup</button></div>
     <p class="sb-help">No account, live price feed or paid AI is needed. The Builder suggests real example models and explains the missing pieces; <a href="/system-check/compare/">Compare My Gear</a> shows source-backed microphone, interface and mixer specifications, including documented inputs, outputs and track limits.</p>
   </form>

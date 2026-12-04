@@ -85,3 +85,10 @@ test('Individual source rows preserve different models and unresolved positions 
  const p=buildCreatingProposal(catalog,{mode:'drums',microphoneCount:3,independentTracks:true,individualSources:[{id:one.id,position:'Kick',owned:true},{id:two.id,position:'Overhead'},{id:'',position:'Snare'}]});
  assert.equal(stage(p,'mic_1').pick.id,one.id);assert.equal(stage(p,'mic_1').need,'reuse');assert.equal(stage(p,'mic_2').pick.id,two.id);assert.equal(stage(p,'mic_2').need,'research');assert.equal(stage(p,'mic_3').need,'verify');assert.equal(p.proposal.documented,false);assert.ok(!stage(p,'mic'));assert.equal(p.purchased.filter(x=>x.key.startsWith('mic_')).length,1);
 });
+
+test('Mixed source allocation reserves distinct physical channels and rejects shared socket overcommit',async()=>{
+ const {allocateRecordingInputs}=await import('../system-builder/creating/input-allocation.mjs');const solo=catalog.records.find(r=>r.id==='research/audio_interface/maudio-mtrack-solo');const guitar={type:'hiz',name:'Guitar',owned:true};const stereo={type:'stereo',name:'Drum module',owned:true};
+ const a=allocateRecordingInputs(solo,1,[guitar],true);assert.equal(a.status,'documented');assert.equal(new Set(a.assignments.map(x=>x.channel)).size,2);assert.equal(allocateRecordingInputs(solo,1,[stereo],true).status,'limit');
+ const p=buildCreatingProposal(catalog,{mode:'songwriter',microphoneCount:1,independentTracks:true,owned:{mic:lookup('Shure SM58','microphone').id,capture:solo.id},directSources:[guitar],recordingHost:'computer',recordingHostName:'My laptop'});assert.equal(stage(p,'capture').pick.id,solo.id);assert.equal(stage(p,'direct_1').need,'reuse');assert.match(p.setupGuide.steps.join(' '),/Guitar.*physical input/);assert.equal(stage(p,'recording_host').need,'verify');
+ const d=buildCreatingProposal(catalog,{mode:'drums',microphoneCount:0,directSources:[stereo],independentTracks:true});assert.ok(!stage(d,'mic'));assert.match(d.setupGuide.steps.join(' '),/Drum module left/);assert.match(d.setupGuide.steps.join(' '),/Drum module right/);
+});

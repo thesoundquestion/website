@@ -24,6 +24,10 @@ try{
   await p.selectOption('#sb-purpose-select','drums');
   await p.locator('#sb-purpose-result').waitFor({state:'visible'});
   assert.match(await p.locator('#sb-purpose-result-body').textContent(),/possible setup to explore|parts still need checking/);
+  await p.goto(base+'/system-builder/creating/?goal=songwriter&count=1&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
+  await p.locator('#sb-direct-sources summary').click();await p.fill('#sb-direct-count','1');await p.fill('#sb-direct-name-0','My guitar');await p.check('#sb-direct-owned-0');await p.fill('#sb-recording-host-name','My laptop');await p.locator('#sb-purpose-form button[type=submit]').click();
+  assert.match(await p.locator('#sb-purpose-result-body').innerText(),/My guitar.*physical input/s);assert.match(await p.locator('#sb-purpose-result-body').innerText(),/My laptop/);
+  await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);assert.equal(await p.inputValue('#sb-direct-name-0'),'My guitar');assert.ok(await p.isChecked('#sb-direct-owned-0'));
   await p.goto(base+'/system-builder/creating/?goal=drums&count=3&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
   await p.locator('#sb-source-slots summary').click();
   const micOptions=await p.locator('#sb-slot-model-1').evaluate(el=>Array.from(el.options).filter(o=>o.value&&o.value!=='manual').map(o=>({id:o.value,name:o.textContent})));
