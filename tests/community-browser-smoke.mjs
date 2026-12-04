@@ -25,7 +25,7 @@ try{
   await page.locator('#vinyl-pricing > summary').click();await page.locator('#vinyl-region').selectOption('CA');await page.locator('#vinyl-budget').fill('600');await page.locator('#check').click();
   assert.match(await page.locator('#vinyl-known-subtotal').innerText(),/659\.97/);assert.match(await page.locator('#vinyl-cost').innerText(),/Known parts alone exceed/);
   await page.locator('[data-owned="turntableId"]').check();await page.locator('#check').click();assert.match(await page.locator('#vinyl-known-subtotal').innerText(),/309\.98/);await check('dated vinyl component costs and ownership');
-  await page.locator('#result details > summary').click();
+  await page.locator('#result details > summary').filter({hasText:'Connection details and source documentation'}).click();
   await page.locator('#compare-links a').first().click();
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
   assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Fluance RT82/);
@@ -33,7 +33,7 @@ try{
   await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&stage=research%2Fphono_preamp%2Fcambridge-audio-alva-solo&destination=research%2Fspeaker%2Fedifier-mr3-studio&input=line&cartridge=factory');
   await page.locator('#check').click();
   assert.match(await page.locator('#verdict').innerText(),/These connections can work/);
-  await page.locator('#result details > summary').click();
+  await page.locator('#result details > summary').filter({hasText:'Connection details and source documentation'}).click();
   assert.match(await page.locator('#notes').innerText(),/39 dB/);
   await page.getByRole('link',{name:'Compare Cambridge Audio Alva Solo with another model'}).click();
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/phono_preamp/cambridge-audio-alva-solo');
