@@ -151,6 +151,8 @@ try{
   await p.selectOption('#sb-direct-type-0','hiz');await p.fill('#sb-direct-name-0','Bass');await p.selectOption('#sb-direct-type-1','line');await p.fill('#sb-direct-name-1','Keys');
   await p.locator('#sb-purpose-form button[type=submit]').click();assert.equal(await p.inputValue('#sb-purpose-input'),'research/audio_interface/maudio-mtrack-duo');
   assert.match(await p.locator('.sb-build-workflow').innerText(),/capacity is insufficient/);
+  if(!await p.locator('.sb-own-equipment').evaluate(el=>el.open))await p.locator('.sb-own-equipment > summary').click();
+  assert.ok(await p.locator('#sb-purpose-input').isVisible());
   await p.selectOption('#sb-purpose-input','research/audio_interface/behringer-umc404hd');
   out=await p.locator('.sb-build-workflow').innerText();assert.match(out,/Bass → physical input/);assert.match(out,/Keys → physical input/);
   assert.equal(new Set([...out.matchAll(/physical input (\d+)/g)].map(x=>x[1])).size,4);
