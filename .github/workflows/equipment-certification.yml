@@ -74,7 +74,7 @@ jobs:
           done
 
   accepted-creating-goals:
-    # Independent recheck of the five evidence-qualified recording goals.
+    # Independent recheck of the evidence-qualified Creating workflows.
     # Unaccepted goals remain required by the product acceptance ledger and full QA.
     if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
     runs-on: ubuntu-latest
@@ -95,7 +95,7 @@ jobs:
           trap 'kill "$server_pid" || true' EXIT
           sleep 1
           for width in 1365 390 320; do
-            TSQ_TEST_WIDTH="$width" TSQ_TEST_GOALS=songwriter,drums,band,podcast,stream timeout 180s node tests/creating-goal-acceptance.browser.mjs
+            TSQ_TEST_WIDTH="$width" TSQ_TEST_GOALS=songwriter,drums,band,podcast,stream,ownership timeout 180s node tests/creating-goal-acceptance.browser.mjs
           done
 
   draft-full-unit:
