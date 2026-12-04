@@ -377,3 +377,18 @@ test('Regional price quotes charge only units still needed and wait for missing 
  assert.equal(complete.fullTotal,300);
  assert.equal(complete.budgetStatus,'within_entered_budget');
 });
+
+test('Complete quotes on a conditional route show selected cost without claiming budget fit',()=>{
+ const q={turntableId:'research/turntable/technics-sl-1200mk7',cartridge:'research/cartridge/denon-dl-103',
+   mode:'phono',input:'line',stageId:'research/phono_preamp/cambridge-audio-alva-duo',
+   destinationId:'research/speaker/edifier-mr3-studio',deckUsed:true};
+ const route={status:'conditional',selectionComplete:true};
+ const initial=componentCosts(catalog,q,route,{region:'CA'});
+ assert.equal(initial.parts.find(r=>r.role==='ground').included,false);
+ const quotes=Object.fromEntries(initial.parts.filter(r=>!r.included).map(r=>[r.key,{amount:20}]));
+ const priced=componentCosts(catalog,q,route,{region:'CA',quotes,budget:500});
+ assert.ok(priced.selectedTotal>0);
+ assert.equal(priced.fullTotal,null);
+ assert.equal(priced.budgetStatus,'not_established');
+ assert.equal(componentCosts(catalog,q,{status:'blocked'},{region:'CA',quotes}).selectedTotal,null);
+});

@@ -62,9 +62,9 @@ export function vinylCostPlan(catalog,q,route,{region='',owned=[],quotes={},onHa
  const isLine=q.mode==='line'||(q.mode==='unknown'&&deckSpecs?.outputModes?.length===1&&deckSpecs.outputModes[0]==='line');
  const accessory=(id,model,help,rest={})=>add(id,'accessory/'+id,{model,accessory:true,help,...rest});
  if(deck){
-  const rt82=deck.id==='research/turntable/fluance-rt82';
-  accessory('deck-lead','Turntable audio lead',isLine?'Connect the LINE output to a line input.':'Connect the PHONO output to the first phono input.',{included:rt82});
-  if(!isLine)accessory('ground','Turntable ground lead','Use the ground terminal if the turntable and phono-stage manuals call for it.',{included:rt82});
+  const includedLeads=['research/turntable/fluance-rt82','research/turntable/technics-sl-1200mk7'].includes(deck.id)&&!q.deckUsed;
+  accessory('deck-lead','Turntable audio lead',isLine?'Connect the LINE output to a line input.':'Connect the PHONO output to the first phono input.',{included:includedLeads});
+  if(!isLine)accessory('ground','Turntable ground lead','Use the ground terminal if the turntable and phono-stage manuals call for it.',{included:includedLeads});
   const lineHops=Number(Boolean(stage))+Number(Boolean(volume))+Number(dest?.kind==='preamp'&&Boolean(final&&['amplifier','powered'].includes(final.kind)));
   if(lineHops)accessory('line-lead','Stereo line cable','Allow one cable set between each pair of line-level components. Check both sockets before buying.',{quantity:lineHops});
   if(final?.kind==='amplifier'&&endpoint.speaker)accessory('speaker-wire','Speaker cable run','Allow one run from the amplifier to each passive speaker.',{quantity:endpoint.count});
@@ -79,10 +79,12 @@ export function vinylCostPlan(catalog,q,route,{region='',owned=[],quotes={},onHa
  if(!stage&&!isLine&&(q.input==='line'||q.input==='unknown'&&dest?.inputs?.includes('line')&&!dest.inputs.includes('phono_mm')))missing.push('Choose the required phono stage');
  if(dest?.powerOnly&&!volume)missing.push('Choose a volume controller');
  if(endpoint.active&&!endpoint.speaker)missing.push('Choose passive speakers');
- const known=parts.filter(x=>x.amount!==null);
+ const known=parts.filter(x=>x.amount!==null&&!x.included);
  const knownSubtotal=currency&&known.length?known.reduce((n,r)=>n+Math.round(r.amount*100),0)/100:null;
- const fullTotal=currency&&!missing.length&&!priceIncomplete.length&&route?.status==='documented_route'?knownSubtotal:null;
+ const selectedTotal=currency&&!missing.length&&!priceIncomplete.length&&
+   (route?.status==='documented_route'||route?.status==='conditional'&&route.selectionComplete)?knownSubtotal:null;
+ const fullTotal=route?.status==='documented_route'?selectedTotal:null;
  const budgetStatus=Number.isFinite(budget)&&knownSubtotal!==null&&knownSubtotal>budget?'known_parts_exceed_budget':
    Number.isFinite(budget)&&fullTotal!==null?'within_entered_budget':'not_established';
- return {status:!currency?'unavailable':fullTotal===null?'partial':'complete',currency,parts,knownSubtotal,fullTotal,budgetStatus,missing:[...missing,...priceIncomplete]};
+ return {status:!currency||route?.status==='blocked'?'unavailable':fullTotal===null?'partial':'complete',currency,parts,knownSubtotal,fullTotal,selectedTotal,budgetStatus,missing:[...missing,...priceIncomplete]};
 }

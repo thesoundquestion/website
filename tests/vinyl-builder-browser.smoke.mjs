@@ -105,6 +105,9 @@ try{
  await p.click('#check');
  assert.match(await p.locator('#vinyl-flow').innerText(),/Denon DL-103.*Alva Duo.*A-S301.*PSB Alpha P5/s);
  assert.match(await p.locator('#phono-settings').textContent(),/60 dB/);
+ assert.match(await p.locator('#vinyl-assumptions').innerText(),/Alva Duo LINE OUT to a regular line input on Yamaha A-S301/);
+ await p.getByText('Cartridge mounting and alignment',{exact:true}).click();
+ assert.match(await p.locator('#vinyl-assumptions').innerText(),/8.5 g, within the SL-1200MK7/);
  assert.doesNotMatch(await p.locator('#phono-settings').textContent(),/39 dB/);
  const powerAmpId=await p.locator('#destination option').filter({hasText:/^Fosi Audio V3 Mono/}).getAttribute('value');
  await p.selectOption('#destination',powerAmpId);
@@ -125,6 +128,10 @@ try{
  const speakerPrice=p.getByRole('group',{name:'PSB Alpha P5',exact:true});
  await speakerPrice.getByLabel('Your quote (CAD)',{exact:true}).fill('180');
  assert.match(await p.locator('#vinyl-cost').innerText(),/CAD\s*360\.00/);
+ assert.match(await p.locator('#vinyl-cost').innerText(),/Turntable ground lead.*Included in the equipment package/);
+ await p.check('#vinyl-deck-used');
+ assert.match(await p.locator('#vinyl-cost').innerText(),/Turntable ground lead.*Local price not verified/);
+ await p.uncheck('#vinyl-deck-used');
  await speakerPrice.getByLabel('Quantity already on hand (of 2)',{exact:true}).fill('1');
  assert.match(await p.locator('#vinyl-cost').innerText(),/CAD\s*180\.00/);
  await p.selectOption('#vinyl-region','US');

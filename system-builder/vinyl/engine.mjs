@@ -280,7 +280,7 @@ export function conditionalVinylPlan(catalog,q){
  ];
  return {message:missing.length?'Choose '+missing.join(', ')+' to finish planning the signal path.':
    'The selected components give you a possible signal path. Check the connection details and the cartridge fit before using it.',chain,steps,missing,
- carts:bare?catalog.records.filter(r=>r.categories.includes('cartridge')&&!r.manual):[],
+ connection:{line,integrated:direct},carts:bare?catalog.records.filter(r=>r.categories.includes('cartridge')&&!r.manual):[],
  stages:needsStage?stageChoices.filter(r=>!r.manual):[],destinations,downstreamChoices,speakerChoices};
 }
 

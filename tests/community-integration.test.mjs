@@ -70,7 +70,12 @@ test('vinyl price references retain region, package quantity, ownership, expiry 
  const q={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',stageId:'research/phono_preamp/fluance-pa10',destinationId:'research/speaker/edifier-mr3-studio',input:'line'};
  const route=vinylRoute(catalog,q);
  const opt={region:'CA',referenceDate:'2026-12-02',budget:600};
- const r=vinylCostPlan(catalog,q,route,opt);assert.equal(r.knownSubtotal,659.97);assert.equal(r.fullTotal,null);assert.equal(r.budgetStatus,'known_parts_exceed_budget');assert.equal(r.parts.length,3);assert.equal(r.parts[2].quantity,1);
+ const r=vinylCostPlan(catalog,q,route,opt);assert.equal(r.knownSubtotal,659.97);assert.equal(r.fullTotal,null);assert.equal(r.budgetStatus,'known_parts_exceed_budget');const equipment=r.parts.filter(part=>!part.accessory&&!part.included);
+ assert.deepEqual(equipment.map(part=>part.id),[q.turntableId,q.stageId,q.destinationId]);
+ assert.equal(equipment.find(part=>part.id===q.destinationId).quantity,1);
+ assert.equal(r.parts.find(part=>part.role==='cartridge').included,true);
+ assert.equal(r.parts.find(part=>part.role==='deck-lead').included,true);
+ assert.equal(r.parts.find(part=>part.role==='line-lead').amount,null);
  assert.equal(vinylCostPlan(catalog,q,route,{...opt,owned:[q.turntableId]}).knownSubtotal,309.98);
  assert.equal(vinylCostPlan(catalog,q,route,{...opt,region:'US'}).knownSubtotal,null);
  assert.equal(vinylCostPlan(catalog,q,route,{...opt,referenceDate:'2027-01-01'}).knownSubtotal,null);
