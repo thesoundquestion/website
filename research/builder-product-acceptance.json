@@ -31,8 +31,8 @@
     {
       "id": "existing-system-upgrade",
       "status": "unverified",
-      "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution. Compare complete owned amplifier menu against canonical inventory; verify Yamaha R-S700 remains selectable across price preference and reload.",
-      "finding": "Owner again reports Yamaha R-S700 absent from visible amplifier menu. Current draft catalogue contains exact record; main catalogue does not. Cached catalogue policy corrected and full amp dropdown/reorder/reload tests added; actual viewed preview revision and browser results remain unverified."
+      "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution. Compare complete owned amplifier menu against canonical inventory; verify Yamaha R-S700 remains selectable across price preference and reload. Test comparison-only published nominal-load speaker matching, including KEF R6 Meta, with useful conditional candidates instead of empty output.",
+      "finding": "Owner again reports Yamaha R-S700 absent from visible amplifier menu. Current draft catalogue contains exact record; main catalogue does not. Cached catalogue policy corrected and full amp dropdown/reorder/reload tests added; actual viewed preview revision and browser results remain unverified. Owner-reproduced KEF R6 Meta empty amplifier shortlist caused by comparison-only adapter stripping published nominal impedance. Conditional exact-model screening and unit regression implemented, pending CI."
     },
     {
       "id": "purchase-completeness",

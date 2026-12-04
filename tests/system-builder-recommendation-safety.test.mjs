@@ -72,3 +72,16 @@ test('the documented passive and powered full-system examples remain eligible',(
  assert.equal(selected[0].id,'studio-jbl');
  assert.ok(selected.every(item=>screenRecommendationSafety(item,request).eligible));
 });
+
+test('KEF R6 Meta comparison-only record gives qualified amplifier leads at six feet without promoting its calculator scope',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {ownershipPlan}=await import('../system-builder/owned-gear-options.mjs');
+ const {sharedGearAsLegacyView}=await import('../system-builder/shared-gear-adapter.mjs');
+ const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url),'utf8'));
+ const sp=catalog.records.find(r=>r.model==='KEF R6 Meta');
+ const speaker=sharedGearAsLegacyView(sp,'speaker');assert.equal(speaker.values.load,undefined);
+ const plan=ownershipPlan({own:{speaker:{name:sp.model,record:speaker}},request:{architecture:'passive_separates',buildIntent:'amp_for_speakers',distanceFt:6,level:'moderate',goal:'natural',connection:'undecided',region:'CA',currency:'CAD'},catalog});
+ assert.ok(plan.selected.length>0);assert.ok(plan.selected.every(r=>r.matchEvidence==='published_speaker_planning_only'));
+ assert.ok(plan.selected.some(r=>/centre-channel speaker/.test(r.amplifierReason)));assert.ok(plan.selected.some(r=>/95 dB peaks/.test(r.amplifierReason)));
+ assert.ok(!plan.selected.some(r=>r.amplifierModel==='Sony STR-DH190'));assert.equal(speaker.values.load,undefined);
+});
