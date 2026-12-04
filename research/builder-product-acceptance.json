@@ -20,8 +20,19 @@
     },
     {
       "id": "digital-complete-chain",
-      "status": "unverified",
-      "scenario": "Blank-form digital source through DAC or integrated conversion, volume control, amplifier and passive speakers; alternatives and owned components."
+      "status": "passed",
+      "scenario": "Blank-form digital source through DAC or integrated conversion, volume control, amplifier and passive speakers; alternatives and owned components.",
+      "finding": "Qualified the scoped passive digital journey from blank form: unlisted computer / USB / explicit Topping E30 II / Yamaha A-S301 / PSB Alpha P5; switch to two Fosi V3 Mono amplifiers, require an explicit WiiM Ultra controller, reject fixed output and require variable output; retain unrelated choices, distinguish pair versus cabinet purchase units and partial ownership, keep regional quotes separate, reset and reload. Alternative Marantz CD5004 optical to integrated Yamaha conversion requires no separate DAC. Exact selected amplifier and speaker are passed to System Check and restored on return. Guide handoff preserves computer/powered intent without selecting equipment. This is a workflow qualification, not universal compatibility certification or powered-speaker acceptance; unsupported ports, load/headroom and unknown costs remain conditional. Cross-tool and purchase completeness have independent remaining rows.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Blank form USB and optical passive chains, missing DAC/controller, fixed-output rejection, variable confirmation, per-package prices, partial ownership, regional quote isolation, reload/reset, actual exact-model Check return and guide handoff; 1365/390/320 px.",
+        "validatedCommit": "e97b09b2a12c8d2e46319ccdc2b8fbc0d368e49c",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47349878853",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47349878555",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-digital-ffb8af4-acceptance-run.json"
+        ]
+      }
     },
     {
       "id": "powered-complete-chain",
