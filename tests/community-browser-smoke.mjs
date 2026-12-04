@@ -185,6 +185,12 @@ try{
   for(const [name,value] of Object.entries({buildIntent:'improve_existing',architecture:'consumer_powered_pair',amp:'',ampOther:'',customAverage:'80',customGap:'15',headphone:'Sennheiser HD 650',source:'JDS Labs Atom Amp 2'}))
     assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
   await check('explicitly adopt powered checked equipment while retaining unrelated choices');
+  await visit('/system-check/?amp=Yamaha%20A-S301&speaker=PSB%20Alpha%20P5&distanceFt=9&average=78&gap=18');
+  await page.getByRole('button',{name:'Use this equipment as my existing setup in Builder'}).click();
+  await page.waitForFunction(()=>document.querySelector('[name="speaker"]')?.value==='PSB Alpha P5'&&document.querySelector('[name="amp"]')?.value==='Yamaha A-S301');
+  for(const [name,value] of Object.entries({buildIntent:'improve_existing',architecture:'passive_separates',distanceFt:'9',customAverage:'78',customGap:'18',headphone:'Sennheiser HD 650',source:'JDS Labs Atom Amp 2'}))
+    assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
+  await check('standalone passive System Check to Builder with exact models and edited targets');
   await context.close();
  }
 }finally{await browser.close();}
