@@ -36,19 +36,31 @@
     },
     {
       "id": "powered-complete-chain",
-      "status": "unverified",
+      "status": "passed",
       "scenario": "Source to powered pair, actual input and volume control, no unnecessary amplifier, practical seat-level suitability and return handoff.",
-      "finding": "Exact implementation 201b6968 passed local full suite 1561/1561, packaged digital/powered browser at 1365/390/320, vinyl/community/real-model/next-steps suites, and exact CI unit/browser/real-model/audit/free-only jobs. Before formal closure, verify explicit seat-distance/listening-target entry and return, documented input compatibility and nonduplicated line cable quantities, including boxed pair vs individual monitors. Unknown acoustic evidence must remain conditional. No universal compatibility claim."
+      "finding": "Scoped powered workflow qualified: Edifier MR3 boxed pair and Kali LP-6 V2 individual monitors, no external speaker amplifier, explicit volume location, matching input or missing conversion, distinct channel lead quantities, unknown acoustic evidence conditional, editable seat distance/average/peak gap roundtrip retaining source, model, ownership and quote. Browser at 1365/390/320 and exact CI technical jobs passed. Not universal acoustic or electrical certification.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "MR3 and Kali powered chains, input mismatch, quantity and ownership, custom seat targets and exact return/reload/reset at three widths",
+        "validatedCommit": "1a874317cff3fe302b5dcb394a96a57709b2a7fe",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47363153684",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47363153789",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-seat-d66f-e-run.json"
+        ]
+      }
     },
     {
       "id": "headphone-complete-chain",
       "status": "unverified",
-      "scenario": "Source to headphone output and headphones; distinguish optional DAC/amp, usable output evidence and connector limits, preserve selections."
+      "scenario": "Source to headphone output and headphones; distinguish optional DAC/amp, usable output evidence and connector limits, preserve selections.",
+      "finding": "Direct and external output, complete inventory, HD650/Atom Amp 2 exact handoff and ownership tested at 1a874317. Before closure verify separate DAC path, connector and output evidence, manual output and integrated DAC/amp alternatives; validate role selection and duplicate devices."
     },
     {
       "id": "subwoofer-complete-chain",
       "status": "unverified",
-      "scenario": "Owned or planned sub, correct upstream device and level/connector, documented crossover versus unknown, retain downstream chain."
+      "scenario": "Owned or planned sub, correct upstream device and level/connector, documented crossover versus unknown, retain downstream chain.",
+      "finding": "WiiM Amp Ultra / RSL Speedwoofer 10S MKII exact branch, full-range mains, ownership, wrong upstream and return tested at 1a874317. Before closure verify documented crossover/high-pass versus unknown, incompatible level path, powered main chain and manual subwoofer."
     },
     {
       "id": "existing-system-upgrade",
