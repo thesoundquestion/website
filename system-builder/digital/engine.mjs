@@ -1,17 +1,19 @@
 // Signal-path planning, not acoustic or electrical certification.
 import {vinylDestination,vinylPassiveSpeakers,vinylSpeakerEndpoint} from '../vinyl/engine.mjs';
-export const ports={usb:'USB audio',optical:'Optical S/PDIF (stereo PCM)',coaxial:'Coaxial S/PDIF (stereo PCM)',rca:'RCA analogue line',jack:'3.5 mm analogue',network:'Network streaming'};
+export const ports={usb:'USB audio',optical:'Optical S/PDIF (stereo PCM)',coaxial:'Coaxial S/PDIF (stereo PCM)',rca:'RCA analogue line',jack:'3.5 mm analogue',network:'Network streaming',arc:'HDMI ARC / eARC (TV audio return)',bluetooth:'Bluetooth audio'};
 const p=(r,c)=>r?.profiles?.find(x=>x.category===c);
 const kind=r=>p(r,'source')?.specifications?.sourceKind||p(r,'source')?.details?.deviceType||'';
 const sourceRecord=r=>r.categories.includes('source');
 const isDac=r=>sourceRecord(r)&&/DAC|digital.to.analogue converter|sound card/i.test(kind(r))&&!/streamer|CD player/i.test(kind(r));
 const isController=r=>sourceRecord(r)&&/preamplifier|volume control|preamp outputs/i.test(kind(r));
 const adjustable=r=>isController(r||{categories:[]});
-const digitalSignal=s=>['usb','optical','coaxial'].includes(s);
+const digitalSignal=s=>['usb','optical','coaxial','arc'].includes(s);
 const analogSignal=s=>['rca','jack'].includes(s);
 const find=(c,id)=>c.records.find(r=>r.id===id);
 const normalize=t=>{
  if(/phono|subwoofer|speaker_level|speaker_terminal|record_line|headphone/i.test(t))return null;
+ if(/^hdmi_(?:e?arc)(?:_|$)/i.test(t))return 'arc';
+ if(/^bluetooth(?:_|$)/i.test(t))return 'bluetooth';
  if(/optical|toslink/i.test(t))return 'optical';
  if(/coaxial/i.test(t))return 'coaxial';
  if(/usb_audio|^usb$/i.test(t))return 'usb';
@@ -41,7 +43,7 @@ export function digitalOptions(c,role,q={}){
   if(role==='dac')return isDac(r);
   if(role==='controller')return isController(r);
   if(role==='amp')return r.categories.includes('amp');
-  if(role==='speaker')return r.categories.includes('speaker')&&(q.topology==='powered'?!passive.has(r.id):passive.has(r.id));
+  if(role==='speaker')return r.categories.includes('speaker')&&(q.topology==='powered'?!passive.has(r.id)&&(q.listeningUse!=='pa'||r.facts?.speakerKind?.value==='powered_pa_speaker'):passive.has(r.id));
   return false;
  }).sort((a,b)=>a.model.localeCompare(b.model));
 }
@@ -150,10 +152,13 @@ function speakerPlan(c,q){
  };
  const cable=(name,count=1)=>{const row=parts.find(x=>x.accessory&&x.id===name);if(row)row.count+=count;else parts.push({role:name,id:name,name,count,accessory:true});};
  const source=selected('source','music player');
+ const portable=q.listeningUse==='portable',pa=q.listeningUse==='pa',special=portable||pa;
+ if(special&&q.topology!=='powered')missing.push('Choose the actual powered portable or PA speaker path; passive equipment needs a separate verified amplification and power plan.');
  let signal=q.output;
  if(!signal||!ports[signal]){missing.push('Music player output');signal='';}
  const outs=digitalPorts(source,'outputs');
  if(source&&signal&&!outs.includes(signal)){const message='The selected output is not documented for '+source.model+'. Confirm its actual audio output before connecting.';warnings.push(message);missing.push('Verified music player output');}
+ if(signal==='arc'){warnings.push('Connect the TV socket specifically labelled ARC or eARC to an audio receiver supporting audio return. Ordinary HDMI inputs do not establish ARC. Start with stereo PCM and verify TV audio settings, control and format support.');}
  if(signal==='network'){missing.push('Actual audio output from the network player');warnings.push('Wi-Fi or Ethernet brings music to a streamer; choose its actual audio output to the next component.');signal='';}
  const receiving=lookup(q.topology==='powered'?'speaker':'amp');
  const amp=lookup('amp'), dest=amp?vinylDestination(c,amp.id):null;
@@ -166,6 +171,7 @@ function speakerPlan(c,q){
  const ctl=lookup('controller'),dac=lookup('dac');
  const nextInputs=q.controller?digitalPorts(ctl,'inputs'):receivingInputs;
  const needDac=digitalSignal(signal)&&!nextInputs.includes(signal);
+ if(signal==='bluetooth'&&q.dac)blocked.push('Do not insert a wired DAC for a Bluetooth route unless the exact device supports Bluetooth reception. Choose its actual supported output and input.');
  const controllerConverts=!q.dac&&!!ctl&&digitalSignal(signal)&&nextInputs.includes(signal)&&digitalPorts(ctl,'outputs').includes('rca')&&p(ctl,'source')?.specifications?.hasBuiltInDac===true;
  const dacControls=!!q.dac&&adjustable(dac);
  const sourceControls=!!source&&adjustable(source)&&analogSignal(signal);
@@ -209,10 +215,13 @@ function speakerPlan(c,q){
   if(q.amp)blocked.push('Do not connect a separate speaker amplifier to powered speakers. Change the system type or clear the amplifier.');
  }else selected('amp','speaker amplifier',mono?2:1);
  if(q.topology!=='powered'&&receiving&&signal&&!receivingInputs.includes(signal)&&!(!q.dac&&needDac))warnings.push('Confirm a matching '+ports[signal]+' input on '+receiving.model+'; do not connect speaker outputs to line inputs.');
- if(signal&&q.topology!=='powered')cable(ports[signal]+' cable');
+ if(signal&&q.topology!=='powered'&&signal!=='bluetooth')cable(ports[signal]+' cable');
+ if(signal==='bluetooth'&&q.topology!=='powered'&&!receivingInputs.includes(signal))missing.push('Confirm Bluetooth reception or choose a compatible receiver.');
  const sp=lookup('speaker'),packageCount=p(sp,'speaker')?.specifications?.unitsPerRetailPackage;
  const boxedPair=packageCount===2||poweredDest?.stereoPackage===true;
- const speakerCount=q.speakerUnits==='pair'?1:q.speakerUnits==='single'?2:boxedPair?1:2;
+ const single=special&&q.topology==='powered'&&q.speakerUnits==='one';
+ const speakerCount=single?1:q.speakerUnits==='pair'?1:q.speakerUnits==='single'?2:boxedPair?1:2;
+ if(single&&boxedPair)missing.push('The selected model is a stereo package, not a single independent cabinet. Choose its actual package or a different speaker.');
  selected('speaker',q.topology==='powered'?'powered speakers':'passive speakers',speakerCount);
  if(q.speaker&&!q.speakerUnits&&!boxedPair)missing.push('Confirm whether speakers are priced per cabinet or per pair');
  if(boxedPair&&q.speakerUnits==='single')warnings.push('The documented model is a boxed stereo pair. Confirm the actual seller package before entering quotes.');
@@ -222,11 +231,18 @@ function speakerPlan(c,q){
   if(end.blocked)blocked.push('The published speaker load conflicts with the selected amplifier. Do not connect this combination.');
   if(end.speaker&&end.amp)warnings.push(...end.details);
  }else if(sp){
-  if(boxedPair){warnings.push('Use the documented stereo input and connect the companion speaker as the manufacturer describes; do not attach an external speaker amplifier.');}
+  if(single){warnings.push('Use the selected single powered cabinet; confirm whether it accepts both channels and how the stereo recording is mixed. Never short left and right outputs together.');}
+  else if(boxedPair){warnings.push('Use the documented stereo input and connect the companion speaker as the manufacturer describes; do not attach an external speaker amplifier.');}
   else{warnings.push('For two individually powered monitors, route left and right line-level channels separately. Confirm the matching input connectors, channel assignment and power for each cabinet. Do not use speaker-level outputs.');}
  }
  if(!q.controller&&!powerOnly&&(!dest||dest.conditional)&&!(q.topology==='powered'&&receiving&&vinylDestination(c,receiving.id)?.volume))warnings.push('Confirm usable volume adjustment on the selected equipment.');
- cable('Power leads / required power supplies (confirm package contents)');
+ if(portable){
+  cable('Charging / power supply (confirm package contents)');
+  if(sp?.facts?.batteryPowered?.value!==true)missing.push('Confirm actual battery operation, charging and runtime for the selected portable speaker; a Bluetooth input does not establish battery power.');
+  warnings.push('Check operating time at your listening level and outdoor rating. Do not assume mains-powered speakers work away from an outlet.');
+ }else {cable('Power leads / required power supplies (confirm package contents)');}
+ if(pa){warnings.push('Check audience coverage, placement, safe mounting, clean output and venue power. Cabinet count alone does not establish usable loudness.');if(q.topology==='powered')cable('Rated PA speaker mounting (if needed)',single?1:2);}
+ if(special&&q.topology==='powered'&&!q.speakerUnits)missing.push('Choose one cabinet, two separate cabinets or a boxed pair.');
  if(q.topology==='powered'&&boxedPair) cable('Link cable if required (confirm package contents)');
  if(q.topology==='powered'&&signal&&q.speaker){
   // Retail quantity does not change the physical channel wiring.
@@ -237,13 +253,16 @@ function speakerPlan(c,q){
   if(!target){
    missing.push('Confirm a compatible speaker input or choose a converter');
    warnings.push('No matching '+ports[signal]+' input is documented here. '+(inputs.length?'Listed connections include '+inputs.join(', ').replaceAll('_',' ')+'. ':'')+'Check the manual before buying cables. A plug adapter cannot convert digital audio to analogue.');
+  }else if(signal==='bluetooth'){
+   warnings.push('Pair the source and speaker directly; verify Bluetooth reception and latency. No signal cable is required for this connection.');
   }else if(digitalSignal(signal)){
    cable(ports[signal]+' cable');
    warnings.push('Use the corresponding digital input. Confirm the supported format and how both channels reach the speakers.');
   }else{
    const route=ports[signal]+' to '+ports[target];
    warnings.push('Use the '+ports[target]+' line input. '+(adapt?'Choose a stereo adapter lead with the correct ends. ':'')+'Keep left and right channels separate.');
-   if(boxedPair)cable(route+' stereo cable set');
+   if(single)cable(route+' lead (verify stereo input or suitable summing device)');
+   else if(boxedPair)cable(route+' stereo cable set');
    else if(signal==='jack')cable(route+' stereo breakout lead (left and right ends)');
    else cable(route+' individual channel lead',2);
   }

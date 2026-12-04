@@ -59,3 +59,15 @@ test('Purchase totals distinguish missing, owned, explicit zero, invalid and reg
  assert.equal(digitalCosts({...plan,missing:['Required DAC']},full).complete,false);assert.equal(digitalCosts({...plan,blocked:['Mismatch']},full).complete,false);
  assert.equal(digitalCosts(plan,{...full,region:'USD'}).complete,false);assert.equal(digitalCosts(plan,{...full,budget:null}).over,false);assert.equal(digitalCosts(plan,{...full,budget:' '}).over,false);assert.equal(digitalCosts(plan,{...full,budget:'0'}).over,true);
 });
+
+test('TV audio return requires documented ARC rather than ordinary HDMI',()=>{
+ const z={...q,listeningUse:'tv',source:'manual',sourceName:'My TV',output:'arc',amp:'research/amp/wiim-amp-pro'};
+ const p=digitalPlan(c,z);assert.ok(p.warnings.some(x=>x.includes('Ordinary HDMI inputs')));assert.ok(!p.missing.some(x=>x.includes('Compatible DAC')));assert.ok(p.parts.some(x=>x.name.includes('HDMI ARC')));
+ const wrong=digitalPlan(c,{...z,amp:'research/amp/denon-avr-x3800h'});assert.ok(wrong.missing.some(x=>x.includes('Compatible DAC')));
+});
+test('single powered PA and portable battery paths do not invent a separate amp or battery specification',()=>{
+ const z={...q,topology:'powered',amp:'',source:'manual',sourceName:'My phone',output:'bluetooth',speaker:'research/speaker/electrovoice-zlx-12p-g2',speakerUnits:'one',listeningUse:'pa'};
+ const p=digitalPlan(c,z);assert.equal(p.parts.find(x=>x.role==='speaker').count,1);assert.ok(!p.parts.some(x=>x.role==='amp'));assert.ok(!p.parts.some(x=>x.name.includes('Bluetooth audio cable')));assert.ok(p.warnings.some(x=>x.includes('audience coverage')));
+ const b=digitalPlan(c,{...z,listeningUse:'portable'});assert.ok(b.missing.some(x=>x.includes('battery operation')));assert.ok(b.parts.some(x=>x.name.includes('Charging')));
+ const bad=digitalPlan(c,{...z,speaker:'research/speaker/edifier-mr3-studio'});assert.ok(bad.blocked.length);
+});
