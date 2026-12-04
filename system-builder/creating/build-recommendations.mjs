@@ -7,7 +7,8 @@
 import {regionalPriceLabel} from '../../equipment/price-tier-client.mjs';
 import {validPricePreference} from '../../equipment/price-preference.mjs';
 import {allocateRecordingInputs} from './input-allocation.mjs';
-import {applyCreatingConnections} from './connection-plan.mjs';
+import {applyCreatingConnections,accessoryRoles} from './connection-plan.mjs';
+import {applyLivePlan} from './live-plan.mjs';
 import {resolveCreatingRole} from './role-choice.mjs';
 import {assessRecordingChain} from '../../equipment/recording-chain-check.mjs';
 
@@ -514,6 +515,7 @@ export function buildCreatingProposal(catalog,input={}){
   software.need='verify';software.selectionState=input.softwareOwned?'retained':'planned';
  }
  plan=applyCreatingConnections(catalog,plan,input);
+ plan=applyLivePlan(catalog,plan,input,accessoryRoles);
  if(plan.stages.find(s=>s.key==='capture')?.need==='included'&&actualMic())plan.stages.find(s=>s.key==='capture').includedBy=actualMic().model+' USB microphone';
  return {...plan,proposal:{changes,kept,documented:directSources.length?individualComplete&&captureQualifies(actualCapture,rule())&&directSources.every(s=>s.name):selections?individualComplete&&captureQualifies(actualCapture,rule()):documented,automatic}};
 }

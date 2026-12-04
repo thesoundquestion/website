@@ -8,7 +8,9 @@ import {preferVerifiedPriceTier,pricingPreferenceCoverage,validPricePreference} 
 import {CREATING_GOALS,DEFAULT_GOAL_COUNTS,buildCreatingProposal} from './build-recommendations.mjs';
 import {compareCatalogHandoff} from '../compare-handoff.mjs';
 import {poweredEvidenceFor} from '../powered-output-evidence.mjs';
-import {accessoryRoles} from './connection-plan.mjs';
+import {accessoryRoles as recordingAccessoryRoles} from './connection-plan.mjs';
+import {liveAccessoryRoles} from './live-plan.mjs';
+const accessoryRoles={...recordingAccessoryRoles,...liveAccessoryRoles};
 import {renderCreatingPurchasePanel} from './purchase-panel.mjs';
 
 const $=id=>document.getElementById(id);
@@ -83,13 +85,13 @@ const directCount=$('sb-direct-count'),directList=$('sb-direct-list');
 const partList=$('sb-connection-parts-list');
 for(const [key,title] of Object.entries(accessoryRoles)){
  if(key==='power')continue; // the power checklist is not a retail item
- const group=node('fieldset','sb-panel');group.append(node('legend','',title));
+ const group=node('fieldset','sb-panel');group.append(node('legend','',title));group.dataset.accessoryRole=key;
  const field=(label,control,suffix)=>{control.id='sb-part-'+key+'-'+suffix;const l=node('label','sb-field',label);l.append(control);group.append(l);};
  const name=node('input');name.maxLength=110;field('Exact model or description',name,'name');
  const state=node('select');for(const [v,t] of [['missing','Not chosen yet'],['retained','Keep this exact item'],['planned','Choose this exact item to buy']])state.append(new Option(t,v));field('Accessory choice',state,'state');partList.append(group);
 }
 function connectionPlan(){
- return {accounting:'identity',desktopAudio:$('sb-desktop-audio').value,remoteGuest:$('sb-remote-guest').value==='remote',path:$('sb-monitor-path').value,listeners:$('sb-monitor-listeners').value,mix:$('sb-monitor-mix').value,hostOwned:$('sb-recording-host-owned').checked,parts:Object.fromEntries(Object.keys(accessoryRoles).filter(key=>key!=='power').map(key=>[key,Object.fromEntries(['name','state'].map(s=>[s,$('sb-part-'+key+'-'+s).value]))]))};
+ return {accounting:'identity',liveTopology:$('sb-live-topology').value,liveCabinets:$('sb-live-cabinets').value,liveMonitors:$('sb-live-monitors').value,liveDI:$('sb-live-di').value,desktopAudio:$('sb-desktop-audio').value,remoteGuest:$('sb-remote-guest').value==='remote',path:$('sb-monitor-path').value,listeners:$('sb-monitor-listeners').value,mix:$('sb-monitor-mix').value,hostOwned:$('sb-recording-host-owned').checked,parts:Object.fromEntries(Object.keys(accessoryRoles).filter(key=>key!=='power').map(key=>[key,Object.fromEntries(['name','state'].map(s=>[s,$('sb-part-'+key+'-'+s).value]))]))};
 }
 function directSources(){
  const n=Number(directCount.value);
@@ -164,6 +166,8 @@ async function showMode(){
   visible('.sb-headphone',recModes.has(id));
   visible('.sb-monitor',recModes.has(id));
   visible('.sb-live',id==='live');
+  visible('[data-accessory-role^=live_]',id==='live');
+  for(const key of ['host_cable','distribution','distribution_link','monitor_cables'])visible('[data-accessory-role='+key+']',id!=='live');
   visible('.sb-recording-detail',id!=='live');
   visible('.sb-remote-audio',id==='podcast'||id==='stream');
   $('sb-purpose-description').textContent=CREATING_GOALS[id].why+
@@ -385,7 +389,25 @@ function refreshPlan(manual){
   }
 }
 form.addEventListener('submit',event=>{event.preventDefault();refreshPlan(true)});
-form.addEventListener('change',event=>{if(hasRun&&event.target!==mode)refreshPlan(false)});
+// Commit number edits while the user is still in the form. A redraw on blur
+// can otherwise remove the cost input the user just clicked before its input
+// event arrives. Do not redraw again for the same committed numeric value.
+const renderedNumbers=new WeakMap();
+form.addEventListener('input',event=>{
+  const field=event.target;
+  if(hasRun&&field instanceof HTMLInputElement&&field.type==='number'){
+    refreshPlan(false);renderedNumbers.set(field,field.value);
+  }
+});
+form.addEventListener('change',event=>{
+  const field=event.target;
+  if(!hasRun||field===mode)return;
+  if(renderedNumbers.has(field)){
+    const same=renderedNumbers.get(field)===field.value;renderedNumbers.delete(field);
+    if(same)return;
+  }
+  refreshPlan(false);
+});
 import {rememberPanel} from '../remember-panel.mjs';
 const memory=rememberPanel(form,'creating',{extra:()=>({hasRun,costBook})});
 if(memory.saved?.extra?.costBook)costBook=memory.saved.extra.costBook;

@@ -69,10 +69,12 @@ jobs:
           timeout 90s node tests/four-speaker-browser.smoke.mjs
           timeout 90s node tests/vinyl-builder-browser.smoke.mjs
           timeout 90s node tests/digital-builder-browser.smoke.mjs
-          timeout 180s node tests/builder-next-steps-browser.smoke.mjs
+          for width in 1365 390 320; do
+            TSQ_TEST_WIDTH="$width" timeout 180s node tests/builder-next-steps-browser.smoke.mjs
+          done
 
   accepted-creating-goals:
-    # Independent recheck of the three newly evidence-qualified recording goals.
+    # Independent recheck of the five evidence-qualified recording goals.
     # Unaccepted goals remain required by the product acceptance ledger and full QA.
     if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
     runs-on: ubuntu-latest
@@ -93,7 +95,7 @@ jobs:
           trap 'kill "$server_pid" || true' EXIT
           sleep 1
           for width in 1365 390 320; do
-            TSQ_TEST_WIDTH="$width" TSQ_TEST_GOALS=songwriter,drums,band timeout 180s node tests/creating-goal-acceptance.browser.mjs
+            TSQ_TEST_WIDTH="$width" TSQ_TEST_GOALS=songwriter,drums,band,podcast,stream timeout 180s node tests/creating-goal-acceptance.browser.mjs
           done
 
   draft-full-unit:

@@ -39,6 +39,7 @@ async function roundtrip(p,key,id){
 const allGoals=['songwriter','drums','band','podcast','stream'];
 const goals=process.env.TSQ_TEST_GOALS?process.env.TSQ_TEST_GOALS.split(','):allGoals;
 assert.ok(goals.length&&goals.every(g=>allGoals.includes(g)));
+const failures=[];
 try{
  for(const width of widths){
   for(const goal of goals){
@@ -71,7 +72,12 @@ try{
      for(const n of names)assert.ok(out.includes(n+' — '),out);
      assert.match(out,/each named source reaches its own recording track/);
      assert.equal(new Set([...out.matchAll(/physical input (\d+)/g)].map(x=>x[1])).size,goal==='band'||goal==='songwriter'?4:2);
-     if(goal==='podcast')await p.fill('#sb-monitor-listeners','1');
+     if(goal==='podcast'){
+      // Changing listener quantity must update results before the next cost edit.
+      // Do not submit or blur explicitly: reproduce a direct click into the cost row.
+      await p.fill('#sb-monitor-listeners','1');
+      assert.equal(await role(p,'distribution').count(),0);
+     }
      await commonChecks(p);await own(p,'mic_1');
      await roundtrip(p,'mic_1',models[0]);assert.equal(await p.inputValue('#sb-slot-model-2'),models[1]);assert.equal(await p.inputValue('#sb-purpose-input'),goal==='songwriter'||goal==='band'?umc:duo);
      await open(p,'#sb-source-slots');
@@ -92,7 +98,9 @@ try{
      }
     }
     await clean(p);assert.deepEqual(errors,[]);console.log('CREATING_GOAL_ACCEPTANCE_OK '+goal+' '+width);
-   }finally{await p.close();}
+   }catch(error){failures.push(goal+' '+width+': '+error.message);console.error('CREATING_GOAL_ACCEPTANCE_FAIL '+goal+' '+width,error);}
+   finally{await p.close();}
   }
  }
 }finally{await browser.close();}
+assert.equal(failures.length,0,failures.join('\n'));

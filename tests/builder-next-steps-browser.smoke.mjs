@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base=process.env.TSQ_PREVIEW_URL||'http://127.0.0.1:8766';
 const browser=await chromium.launch({...(process.env.TSQ_CHROMIUM?{executablePath:process.env.TSQ_CHROMIUM}:{channel:'chrome'}),headless:true,args:['--no-sandbox']});
+const widths=process.env.TSQ_TEST_WIDTH?[Number(process.env.TSQ_TEST_WIDTH)]:[1365,390,320];
+assert.ok(widths.every(w=>[1365,390,320].includes(w)));
 try{
- for(const width of [1365,390,320]){
+ for(const width of widths){
   const p=await browser.newPage({viewport:{width,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   await p.goto(base+'/system-check/subwoofer/?source=WiiM%20Amp&sub=Edifier%20T5');
@@ -197,6 +199,17 @@ try{
   const voiceAlternatives=p.locator('[data-role=mic_1] .sb-build-alternatives');await voiceAlternatives.locator('summary').click();await voiceAlternatives.getByRole('button',{name:'Choose this model',exact:true}).first().click();
   assert.notEqual(await p.inputValue('#sb-slot-model-1'),'missing');assert.equal(await p.isChecked('#sb-slot-owned-1'),false);assert.equal(await p.inputValue('#sb-slot-model-2'),'research/microphone/shure-sm57');assert.equal(await guitarCost.getByLabel(/Local price per package/).inputValue(),'79');assert.equal(await p.inputValue('#sb-direct-name-0'),'My guitar');
   await p.uncheck('#sb-purpose-tracks');assert.match(await p.locator('.sb-build-workflow').innerText(),/For a combined recording.*shared mix/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
+  // Live sound: powered versus passive paths retain unrelated selected equipment.
+  await p.selectOption('#sb-purpose-select','live');await p.fill('#sb-purpose-count','1');await p.fill('#sb-direct-count','0');
+  if(!await p.locator('.sb-own-equipment').evaluate(el=>el.open))await p.locator('.sb-own-equipment > summary').click();
+  await p.selectOption('#sb-purpose-input','research/mixer_recorder/yamaha-mg10xu');await p.selectOption('#sb-purpose-pa','research/speaker/qsc-k12-2-pa');await p.selectOption('#sb-role-state-pa','retained');
+  await p.selectOption('#sb-live-topology','powered');await p.fill('#sb-live-monitors','1');await p.locator('#sb-purpose-form button[type=submit]').click();
+  assert.match(await p.locator('.sb-build-workflow').innerText(),/Mixer line output → powered PA line input/);assert.equal(await p.locator('[data-role=live_amp]').count(),0);assert.equal(await p.locator('[data-role=live_monitor]').count(),1);
+  await p.selectOption('#sb-live-topology','passive');assert.equal(await p.locator('[data-role=pa]').count(),0);assert.equal(await p.locator('[data-role=live_amp]').count(),1);assert.match(await p.locator('.sb-build-workflow').innerText(),/Never connect speaker-level power output/);
+  if(!await p.locator('#sb-connection-parts').evaluate(el=>el.open))await p.locator('#sb-connection-parts > summary').click();
+  await p.fill('#sb-part-live_amp-name','My PA amplifier');await p.selectOption('#sb-part-live_amp-state','retained');await p.locator('#sb-purpose-form button[type=submit]').click();assert.match(await p.locator('[data-cost-role=live_amp]').innerText(),/My PA amplifier/);
+  await p.selectOption('#sb-live-topology','powered');assert.equal(await p.inputValue('#sb-purpose-pa'),'research/speaker/qsc-k12-2-pa');assert.equal(await p.locator('[data-cost-role=live_amp]').count(),0);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }

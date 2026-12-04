@@ -194,13 +194,27 @@
     },
     {
       "id": "creating-podcast",
-      "status": "unverified",
-      "scenario": "Individual host/guest microphones, inputs, separate or combined tracks, return/monitor mix and headphone distribution, recording host and accessories."
+      "status": "passed",
+      "scenario": "Individual host/guest microphones, inputs, separate or combined tracks, return/monitor mix and headphone distribution, recording host and accessories.",
+      "finding": "Fresh-form two distinct host and guest microphones, retained M-Track Duo, exact headphone model, laptop and recording program, owned cables and quoted stands, separate physical inputs and tracks, Compare/back and missing individual source without substitution, owned quantity immediately after listener count edit, shared headphone distribution, Direct Mono/Stereo, combined recording, remote guest return and independent monitor mix checks. Passed at 1365/390/320 px, with all technical candidate checks green. Scoped workflow qualification, not universal compatibility or certification of unknown adapter, app or actual independent mix.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form two distinct host and guest microphones, retained M-Track Duo, exact headphone model, laptop and recording program, owned cables and quoted stands, separate physical inputs and tracks, Compare/back and missing individual source without substitution, owned quantity immediately after listener count edit, shared headphone distribution, Direct Mono/Stereo, combined recording, remote guest return and independent monitor mix checks. Logs: CREATING_GOAL_ACCEPTANCE_OK podcast at all three widths.",
+        "validatedCommit": "c7a7f3a9f2463e025142d0ece79383ef08a98581",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47445588062"
+      }
     },
     {
       "id": "creating-stream",
-      "status": "unverified",
-      "scenario": "USB/XLR/camera/phone path, exact compatible device or adapter, game/app/guest audio and return routing, recording/streaming host, monitoring."
+      "status": "passed",
+      "scenario": "USB/XLR/camera/phone path, exact compatible device or adapter, game/app/guest audio and return routing, recording/streaming host, monitoring.",
+      "finding": "Fresh-form exact Wave:3 MK.2 USB, software game/app capture and remote guest return without invented purchases, explicit change to SM58 XLR and retained M-Track Duo, camera VideoMicro II TRS and phone smartLav+ TRRS input/adapter guidance, incompatible host and desktop-audio route, retained inactive interface, reload and source/routing persistence. Passed at 1365/390/320 px, with all technical candidate checks green. Scoped workflow qualification, not universal compatibility or certification of unknown adapter, app or actual independent mix.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form exact Wave:3 MK.2 USB, software game/app capture and remote guest return without invented purchases, explicit change to SM58 XLR and retained M-Track Duo, camera VideoMicro II TRS and phone smartLav+ TRRS input/adapter guidance, incompatible host and desktop-audio route, retained inactive interface, reload and source/routing persistence. Logs: CREATING_GOAL_ACCEPTANCE_OK stream at all three widths.",
+        "validatedCommit": "c7a7f3a9f2463e025142d0ece79383ef08a98581",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47445588062"
+      }
     },
     {
       "id": "creating-live",
