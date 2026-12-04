@@ -1,0 +1,123 @@
+// Signal-path planning, not acoustic or electrical certification.
+import {vinylDestination,vinylPassiveSpeakers,vinylSpeakerEndpoint} from '../vinyl/engine.mjs';
+export const ports={usb:'USB audio',optical:'Optical S/PDIF (stereo PCM)',coaxial:'Coaxial S/PDIF (stereo PCM)',rca:'RCA analogue line',jack:'3.5 mm analogue',network:'Network streaming'};
+const p=(r,c)=>r?.profiles?.find(x=>x.category===c);
+const kind=r=>p(r,'source')?.specifications?.sourceKind||p(r,'source')?.details?.deviceType||'';
+const sourceRecord=r=>r.categories.includes('source');
+const isDac=r=>sourceRecord(r)&&/DAC|digital.to.analogue converter|sound card/i.test(kind(r))&&!/streamer|CD player/i.test(kind(r));
+const isController=r=>sourceRecord(r)&&/preamplifier|volume control/i.test(kind(r));
+const find=(c,id)=>c.records.find(r=>r.id===id);
+const normalize=t=>{
+ if(/phono|subwoofer|speaker_level|speaker_terminal|record_line|headphone|usb_audio_out/i.test(t))return null;
+ if(/optical|toslink/i.test(t))return 'optical';
+ if(/coaxial/i.test(t))return 'coaxial';
+ if(/usb_audio|^usb$/i.test(t))return 'usb';
+ if(/network_audio/i.test(t))return 'network';
+ if(/3\.5.?mm/i.test(t))return 'jack';
+ if(/rca.*line|^RCA$/i.test(t))return 'rca';
+ return null;
+};
+export function digitalPorts(r,direction){
+ const found=(r?.connections?.[direction]||[]).map(x=>normalize(x.type)).filter(Boolean);
+ const details=p(r,'source')?.details?.digitalInputs||'';
+ if(direction==='inputs'&&isDac(r||{categories:[]})&&p(r,'source')?.details?.reviewStatus==='manufacturer-checked'){
+  if(/USB/i.test(details)&&!/no USB/i.test(details))found.push('usb');
+  if(/optical/i.test(details))found.push('optical');
+  if(/coaxial/i.test(details))found.push('coaxial');
+ }
+ if(direction==='outputs'&&r?.id==='legacy/source/wiim-pro-plus-rca')found.push('optical','coaxial');
+ return [...new Set(found)];
+}
+export function digitalOptions(c,role,q={}){
+ const passive=new Set(vinylPassiveSpeakers(c).map(r=>r.id));
+ return c.records.filter(r=>{
+  if(role==='source')return sourceRecord(r)&&!isDac(r)&&!/preamplifier|processor/i.test(kind(r))||r.id==='research/source/wiim-ultra';
+  if(role==='dac')return isDac(r);
+  if(role==='controller')return isController(r);
+  if(role==='amp')return r.categories.includes('amp');
+  if(role==='speaker')return r.categories.includes('speaker')&&(q.topology==='powered'?!passive.has(r.id):passive.has(r.id));
+  return false;
+ }).sort((a,b)=>a.model.localeCompare(b.model));
+}
+export function digitalPlan(c,q){
+ const missing=[],warnings=[],blocked=[],chain=[],links=[],parts=[];
+ const lookup=role=>find(c,q[role]);
+ const selected=(role,label,count=1)=>{
+  const id=q[role],r=lookup(role),manual=id==='manual';
+  if(!id){missing.push(label);chain.push('Required: '+label);return null;}
+  const name=r?.model||(manual?(q[role+'Name']||'Unlisted '+label):'');
+  if(!name||(!r&&!manual)){missing.push(label+' model');return null;}
+  if(manual)warnings.push('Check the exact '+label+' model, ports and specifications in its manual.');
+  if(manual&&!q[role+'Name']?.trim())missing.push(label+' model name');
+  if(r&&!digitalOptions(c,role,q).some(x=>x.id===id)){blocked.push('The selected '+label+' does not serve that role. Choose the correct type.');return null;}
+  chain.push(name+(count>1?' × '+count:''));parts.push({role,id,name,count});return r;
+ };
+ const cable=(name,count=1)=>parts.push({role:name,id:name,name,count,accessory:true});
+ const source=selected('source','music player');
+ let signal=q.output;
+ if(!signal||!ports[signal]){missing.push('Music player output');signal='';}
+ const outs=digitalPorts(source,'outputs');
+ if(source&&signal&&!outs.includes(signal))warnings.push('The selected output is not documented for '+source.model+'. Confirm its actual audio output before connecting.');
+ const receiving=lookup(q.topology==='powered'?'speaker':'amp');
+ const amp=lookup('amp'), dest=amp?vinylDestination(c,amp.id):null;
+ const mono=dest?.monoblock===true;
+ const powerOnly=dest?.powerOnly===true;
+ const receivingInputs=digitalPorts(receiving,'inputs');
+ if(dest?.inputs.includes('line')&&!receivingInputs.includes('rca')&&!dest.conditional)receivingInputs.push('rca');
+ const needDac=['usb','optical','coaxial'].includes(signal)&&!receivingInputs.includes(signal);
+ let conversion=signal==='rca'||signal==='jack'?'Conversion already takes place in your music player.':signal?'Use the receiving device’s matching digital input if documented.':'Choose the source output first.';
+ if(q.dac){
+  const dac=selected('dac','DAC');
+  if(['rca','jack'].includes(signal))blocked.push('A separate digital-to-analogue converter cannot accept this analogue signal. Remove it or select a documented digital output.');
+  if(dac&&signal&&!digitalPorts(dac,'inputs').includes(signal))warnings.push('Confirm '+dac.model+' accepts '+ports[signal]+'. This input is not documented in our reviewed record.');
+  if(dac&&!digitalPorts(dac,'outputs').includes('rca'))warnings.push('Confirm a stereo RCA line output on '+dac.model+'.');
+  if(signal)cable(ports[signal]+' cable');
+  signal='rca';conversion='The selected DAC changes digital audio into an analogue line signal.';
+ }else if(needDac&&receiving){
+  missing.push('Compatible DAC or receiver with matching digital input');chain.push('Required: DAC or matching digital input');
+  conversion='Your selected receiving device has no documented '+ports[signal]+' input. Choose a compatible DAC or change the receiving device.';
+ }else if(needDac&&!receiving)conversion='Select an amplifier or powered speakers first. If they lack this digital input, a separate DAC is needed.';
+ if(q.controller){
+  const controller=selected('controller','volume controller');
+  if(controller&&signal&&!digitalPorts(controller,'inputs').includes(signal))warnings.push('Confirm that the controller accepts the selected signal. Its matching input is not documented.');
+  if(controller&&!digitalPorts(controller,'outputs').includes('rca'))warnings.push('Confirm a variable RCA line output on the controller.');
+  if(signal)cable(ports[signal]+' cable');
+  signal='rca';
+ }
+ const volume=q.controller?'Set the controller to adjustable output, not fixed/bypass. Turn it down before powering the speakers.':
+  powerOnly?'A power amplifier needs a separate adjustable line-level volume control.':
+  dest&&!dest.conditional&&dest.volume?'Adjust volume on the selected amplifier.':
+  q.topology==='powered'&&receiving&&vinylDestination(c,receiving.id)?.volume?'Adjust volume on the powered speaker system.':'Confirm where volume is controlled before playback.';
+ if(powerOnly&&!q.controller){missing.push('Variable volume controller');chain.push('Required: volume controller');}
+ if(q.topology==='powered'){
+  if(q.amp)blocked.push('Do not connect a separate speaker amplifier to powered speakers. Change the system type or clear the amplifier.');
+ }else selected('amp','speaker amplifier',mono?2:1);
+ if(receiving&&signal&&!receivingInputs.includes(signal)&&!(!q.dac&&needDac))warnings.push('Confirm a matching '+ports[signal]+' input on '+receiving.model+'; do not connect speaker outputs to line inputs.');
+ if(signal)cable(ports[signal]+' cable');
+ const sp=lookup('speaker'),packageCount=p(sp,'speaker')?.specifications?.unitsPerRetailPackage;
+ const speakerCount=q.topology==='powered'&&packageCount===2?1:2;
+ selected('speaker',q.topology==='powered'?'powered speakers':'passive speakers',speakerCount);
+ if(q.topology!=='powered'){
+  cable('Speaker cable (one run per channel)',2);
+  const end=vinylSpeakerEndpoint(c,{destinationId:q.amp,speakerId:q.speaker,speakerCount:2});
+  if(end.blocked)blocked.push('The published speaker load conflicts with the selected amplifier. Do not connect this combination.');
+  if(end.speaker&&end.amp)warnings.push(...end.details);
+ }else if(sp&&packageCount!==2)warnings.push('Confirm the exact cabinet count, stereo routing and volume control. Some monitors are sold singly.');
+ if(!q.controller&&!powerOnly&&(!dest||dest.conditional)&&!(q.topology==='powered'&&receiving&&vinylDestination(c,receiving.id)?.volume))warnings.push('Confirm usable volume adjustment on the selected equipment.');
+ cable('Power leads / required power supplies (confirm package contents)');
+ if(q.topology==='powered'&&packageCount===2) cable('Link cable if required (confirm package contents)');
+ return {chain,parts,missing:[...new Set(missing)],warnings:[...new Set(warnings)],blocked:[...new Set(blocked)],conversion,volume,
+ status:blocked.length?'blocked':missing.length?'missing':warnings.length?'conditional':'proposed'};
+}
+export function digitalCosts(plan,q){
+ const rows=plan.parts.map(part=>{
+  const key=q.region+'|'+part.role+'|'+part.id,ownershipKey=part.role+'|'+part.id;
+  const owned=Math.min(part.count,Math.max(0,Number(q.owned?.[ownershipKey])||0));
+  const quantity=part.count-owned,raw=q.quotes?.[key];
+  const price=raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):null;
+  return {...part,key,ownershipKey,owned,quantity,price,amount:quantity===0?0:price===null?null:quantity*price};
+ });
+ const known=rows.reduce((s,r)=>s+(r.amount??0),0);
+ const complete=plan.missing.length===0&&plan.blocked.length===0&&rows.every(r=>r.amount!==null);
+ return {rows,known,complete,over:q.budget!==''&&Number.isFinite(Number(q.budget))&&known>Number(q.budget)};
+}

@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {digitalPlan,digitalCosts} from '../system-builder/digital/engine.mjs';
+const c=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url)));
+const q={source:'research/source/marantz-cd5004',output:'optical',topology:'passive',amp:'legacy/amp/yamaha-a-s301',speaker:'builder/speaker/psb-alpha-p5',region:'CAD',budget:'',owned:{},quotes:{}};
+test('digital integrated conversion, no silent DAC',()=>{const p=digitalPlan(c,q);assert.equal(p.missing.length,0);assert.equal(p.parts.some(x=>x.role==='dac'),false);assert.equal(p.blocked.length,0);});
+test('USB conversion explicitly missing, power-only controller explicitly missing',()=>{let p=digitalPlan(c,{...q,source:'manual',sourceName:'PC',output:'usb'});assert.ok(p.missing.some(x=>x.includes('DAC')));p=digitalPlan(c,{...q,amp:'research/amp/fosi-v3-mono',dac:'legacy/source/topping-e30-ii-rca'});assert.ok(p.missing.includes('Variable volume controller'));assert.equal(p.parts.find(x=>x.role==='amp').count,2);});
+test('unknown accessory cost cannot establish budget fit',()=>{const p=digitalPlan(c,q),cost=digitalCosts(p,q);assert.equal(cost.complete,false);assert.equal(cost.known,0);});
+test('powered speaker cannot be passive load; analogue into separate DAC blocked',()=>{assert.ok(digitalPlan(c,{...q,speaker:'research/speaker/edifier-mr3-studio'}).blocked.length);assert.ok(digitalPlan(c,{...q,output:'rca',dac:'legacy/source/topping-e30-ii-rca'}).blocked.length);});

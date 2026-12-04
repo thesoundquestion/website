@@ -1,0 +1,81 @@
+import {loadEquipmentCatalog} from '../../equipment/catalog-client.mjs';
+import {digitalOptions,digitalPlan,digitalCosts,digitalPorts,ports} from './engine.mjs';
+const $=id=>document.getElementById(id);
+const roles={source:'Music player / streamer / CD player',dac:'Separate DAC (only if needed)',controller:'Separate volume controller (only if needed)',amp:'Speaker amplifier',speaker:'Speakers'};
+const key='tsq-digital-builder-v1';
+const blank=()=>({topology:'passive',output:'',region:'CAD',budget:'',owned:{},quotes:{}});
+let q=blank(),catalog,priceSignature='';
+const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const opt=(v,t)=>new Option(t,v);
+function save(){try{sessionStorage.setItem(key,JSON.stringify(q));}catch{}}
+function load(){try{q={...blank(),...JSON.parse(sessionStorage.getItem(key)||'{}')};}catch{q=blank();}}
+function choice(role){
+ const div=node('div');div.id=role+'-field';
+ const label=node('label',roles[role]);label.className='sb-field';
+ const select=node('select');select.id=role;
+ const candidates=digitalOptions(catalog,role,q);
+ select.append(opt('',role==='dac'||role==='controller'?'None selected / check if needed':'Choose exact model'));
+ for(const r of candidates){
+  const inputs=digitalPorts(r,'inputs');
+  const extra=role==='dac'&&q.output?(inputs.includes(q.output)?' · matching input':' · check input'):'';
+  select.append(opt(r.id,r.model+extra));
+ }
+ select.append(opt('manual','Enter unlisted model'));
+ // Keep a selected model visible even when topology changes. Require an explicit correction.
+ if(q[role]&&!Array.from(select.options).some(o=>o.value===q[role]))select.append(opt(q[role],catalog.records.find(r=>r.id===q[role])?.model+' · check system type'));
+ select.value=q[role]||'';label.append(select);div.append(label);
+ const ml=node('label','Exact unlisted model name');ml.className='sb-field';ml.hidden=select.value!=='manual';
+ const input=node('input');input.id=role+'Name';input.maxLength=120;input.value=q[role+'Name']||'';ml.append(input);div.append(ml);
+ select.addEventListener('change',()=>{q[role]=select.value;ml.hidden=select.value!=='manual';render();if(role==='source'||role==='amp')refreshOptions();});
+ input.addEventListener('change',()=>{q[role+'Name']=input.value;render();});
+ return div;
+}
+function refreshOptions(){ $('digital-fields').replaceChildren(choice('source'));$('digital-rest').replaceChildren(...['dac','controller','amp','speaker'].map(choice));$('amp-field').hidden=q.topology==='powered'&&!q.amp; }
+function showPrice(plan){
+ const cost=digitalCosts(plan,q),sig=JSON.stringify([q.region,cost.rows.map(r=>[r.role,r.id,r.count])]);
+ if(sig!==priceSignature){
+  priceSignature=sig;const target=$('digital-prices');target.replaceChildren();
+  for(const r of cost.rows){
+   const group=node('fieldset');group.className='sb-panel';group.append(node('legend',r.name+' · '+r.count+' needed'));
+   const label=node('label','Quantity already on hand');label.className='sb-field';const owned=node('input');owned.type='number';owned.min='0';owned.max=String(r.count);owned.step='1';owned.value=String(r.owned);label.append(owned);
+   const priceLabel=node('label','Your quote per listed unit ('+q.region+')');priceLabel.className='sb-field';const price=node('input');price.type='number';price.min='0';price.step='0.01';price.value=r.price??'';priceLabel.append(price);
+   owned.addEventListener('input',()=>{q.owned[r.ownershipKey]=owned.value;showPrice(plan);save();});
+   price.addEventListener('input',()=>{q.quotes[r.key]=price.value;showPrice(plan);save();});
+   group.append(label,priceLabel);target.append(group);
+  }
+ }
+ const message='Known subtotal: '+q.region+' '+cost.known.toFixed(2)+'. '+(cost.complete?'All listed costs entered; confirm the actual package and remaining setup checks.':'Total incomplete: missing parts or local prices. We cannot confirm budget fit.')+(cost.over?' Known parts alone exceed your budget.':'');
+ $('digital-total').textContent=message;
+}
+function render(){
+ const plan=digitalPlan(catalog,q);$('digital-result').hidden=false;
+ $('digital-verdict').textContent={blocked:'Change this connection before using it',missing:'Your setup needs more information or equipment',conditional:'Your proposed setup needs a few checks',proposed:'Your proposed connection path'}[plan.status];
+ $('digital-result').dataset.verdict=plan.status;
+ $('digital-chain').replaceChildren(...plan.chain.map(x=>node('li',x)));
+ $('digital-conversion').textContent=plan.conversion;$('digital-volume').textContent=plan.volume;
+ const warnings=$('digital-warnings');warnings.replaceChildren();for(const x of [...plan.blocked,...plan.missing.map(x=>'Still needed: '+x),...plan.warnings])warnings.append(node('p',x));
+ const evidence=$('digital-evidence');evidence.replaceChildren();
+ for(const part of plan.parts){const r=catalog.records.find(x=>x.id===part.id);if(!r)continue;
+  const line=node('p'),a=node('a','Compare '+r.model);a.href='/system-check/compare/?type='+encodeURIComponent(r.categories[0])+'&left='+encodeURIComponent(r.id);line.append(a);
+  const url=r.evidence?.find(x=>x.url?.startsWith('https://'))?.url;if(url){const s=node('a','Source documentation');s.href=url;line.append(' · ',s);}evidence.append(line);
+ }
+ const links=$('digital-links');links.replaceChildren();
+ const amp=catalog.records.find(r=>r.id===q.amp),speaker=catalog.records.find(r=>r.id===q.speaker);
+ if(amp&&speaker&&q.topology==='passive'&&!plan.blocked.length){const a=node('a','Check these exact speakers and amplifier');a.href='/system-check/?amp='+encodeURIComponent(amp.model)+'&speaker='+encodeURIComponent(speaker.model);links.append(a,' · Return with your browser Back button to keep this setup.');}
+ showPrice(plan);save();
+}
+async function init(){
+ try{catalog=await loadEquipmentCatalog();load();const params=new URLSearchParams(location.search);
+ if(!sessionStorage.getItem(key)&&params.get('listen')==='powered')q.topology='powered';
+ $('topology').value=q.topology;$('output').append(...Object.entries(ports).map(([v,t])=>opt(v,t)));$('output').value=q.output;$('region').value=q.region;$('budget').value=q.budget;
+ refreshOptions();$('digital-check').disabled=false;$('digital-status').textContent='Ready. Select the parts you want to use.';
+ if(q.source||q.amp||q.speaker)render();
+ }catch(e){$('digital-status').textContent='Equipment catalogue unavailable. No connection assessment can be shown.';console.error(e);}
+}
+$('digital-form').addEventListener('submit',e=>{e.preventDefault();if(catalog){render();$('digital-verdict').focus();}});
+$('topology').addEventListener('change',()=>{q.topology=$('topology').value;refreshOptions();render();});
+$('output').addEventListener('change',()=>{q.output=$('output').value;refreshOptions();render();});
+$('region').addEventListener('change',()=>{q.region=$('region').value;q.budget='';$('budget').value='';render();});
+$('budget').addEventListener('input',()=>{q.budget=$('budget').value;showPrice(digitalPlan(catalog,q));save();});
+$('digital-reset').addEventListener('click',()=>{q=blank();sessionStorage.removeItem(key);$('topology').value=q.topology;$('output').value='';$('budget').value='';$('region').value=q.region;refreshOptions();$('digital-result').hidden=true;priceSignature='';});
+init();

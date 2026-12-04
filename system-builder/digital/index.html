@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Digital Listening Builder | The Sound Question</title><link rel="canonical" href="https://thesoundquestion.com/system-builder/digital/"><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/system-builder/style.css"><script type="module" src="./app.mjs"></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner">
+<a class="brand" href="/" aria-label="The Sound Question home"><img src="/assets/mark.svg" width="42" height="42" alt=""><span>The Sound <b>Question</b></span></a>
+<nav class="main-nav" aria-label="Primary navigation"><a href="/decoder/">Lessons</a><a href="/labs/">Labs</a><a href="/tools/" aria-current="location">Tools</a><a href="/library/">Library</a><a href="/about/">About</a><a href="/connect/">Connect</a></nav><details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile primary navigation"><a href="/decoder/">Lessons</a><a href="/labs/">Labs</a><a href="/tools/" aria-current="location">Tools</a><a href="/library/">Library</a><a href="/about/">About</a><a href="/connect/">Connect</a></nav></details>
+</div></header>
+
+<main id="main" class="container sb"><header class="sb-hero"><p class="section-kicker">LISTENING BUILDER · DIGITAL</p><h1>Build your digital music setup.</h1><p class="lead">Keep the music player you have. Choose the pieces between it and your speakers, one at a time.</p><p>A DAC changes digital audio into an analogue signal. If the player or amplifier already does that, you may not need another box.</p></header>
+<p><a href="/system-builder/">Listening Builder</a> · <a href="/system-builder/vinyl/">Vinyl Builder</a></p>
+<form id="digital-form" class="sb-panel"><h2>Choose your signal path</h2><p>Nothing is purchased or selected for you. Choose the exact models you own or are considering. Leave unknown parts empty.</p>
+<label class="sb-field">Speaker system<select id="topology"><option value="passive">Passive speakers and amplifier</option><option value="powered">Powered speakers (amplifier built in)</option></select></label>
+<div id="digital-fields"></div>
+<label class="sb-field">Output from your music player<select id="output"><option value="">Not sure / choose an output</option></select></label>
+<div id="digital-rest"></div>
+<p id="digital-status" role="status">Loading catalogue…</p><button id="digital-check" class="button button-primary" disabled>Show my setup</button> <button id="digital-reset" type="button" class="button button-secondary">Start again</button></form>
+<section id="digital-result" class="sb-panel" hidden aria-live="polite"><h2 id="digital-verdict" tabindex="-1"></h2><ol id="digital-chain"></ol><p id="digital-conversion"></p><p id="digital-volume"></p><div id="digital-warnings"></div><p id="digital-links"></p>
+<details><summary>Compare selected equipment and check sources</summary><div id="digital-evidence"></div></details>
+<h3>What would I need to buy?</h3><p>Prices are your local quotes per listed unit or package, not live prices. Check cables and supplies included in the box; mark those already on hand.</p>
+<div class="sb-grid"><label class="sb-field">Currency<select id="region"><option value="CAD">CAD</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option></select></label><label class="sb-field">Budget (optional)<input id="budget" type="number" min="0" step="0.01"></label></div>
+<div id="digital-prices"></div><p id="digital-total" role="status"></p></section>
+</main></body></html>

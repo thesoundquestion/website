@@ -70,7 +70,7 @@ function render(plan,answers={},manual=true){
    const action=add(intro,'section','goal-builder-handoff');
    add(action,'h3','','Put these choices to work');
    add(action,'p','','Continue with the options you selected. The Listening Builder will use the system type or listening priority where appropriate, then ask for exact equipment models and missing details. Your model names and other personal details are not included in this link.');
-   action.append(makeLink(plan.goalId==='vinyl'?vinylGuideHref(answers):guideBuilderHref(plan.goalId,answers),plan.goalId==='vinyl'?'Build my vinyl setup →':'Continue in Listening Builder with my choices →','button button-primary'));
+   action.append(makeLink(plan.goalId==='vinyl'?vinylGuideHref(answers):plan.goalId==='digital'?'/system-builder/digital/?'+new URLSearchParams({player:answers.player,listen:answers.listen}):guideBuilderHref(plan.goalId,answers),plan.goalId==='vinyl'?'Build my vinyl setup →':plan.goalId==='digital'?'Build my digital setup →':'Continue in Listening Builder with my choices →','button button-primary'));
    if(plan.goalId==='vinyl')action.append(makeLink(guideBuilderHref(plan.goalId,answers),'Explore amplifier and speaker options →','goal-secondary-link'));
    if(plan.goalId==='match')action.append(makeLink('/system-check/','Already have exact models? Open System Check →','goal-secondary-link'));
    else if(plan.goalId==='vinyl'||plan.goalId==='digital')action.append(makeLink('/decoder/playback-sources/','Review connection details →','goal-secondary-link'));
