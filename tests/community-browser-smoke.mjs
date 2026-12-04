@@ -191,6 +191,18 @@ try{
   for(const [name,value] of Object.entries({buildIntent:'improve_existing',architecture:'passive_separates',distanceFt:'9',customAverage:'78',customGap:'18',headphone:'Sennheiser HD 650',source:'JDS Labs Atom Amp 2'}))
     assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
   await check('standalone passive System Check to Builder with exact models and edited targets');
+  await visit('/system-check/?headphoneId=research%2Fheadphone%2Fhifiman-ananda-nano&headphoneOutputId=research%2Fheadphone_amplifier%2Fjds-atom-amp-2#headphone-output');
+  await page.getByRole('link',{name:'Use these headphones and output in Builder'}).click();
+  await page.waitForFunction(()=>document.querySelector('[name="headphone"]')?.value==='HIFIMAN Ananda Nano');
+  assert.equal(await page.locator('[name="source"]').inputValue(),'JDS Labs Atom Amp 2');
+  assert.equal(await page.locator('[name="speaker"]').inputValue(),'PSB Alpha P5');
+  await check('adopt exact headphone and output without replacing speakers');
+  await visit('/system-check/subwoofer/?source=WiiM%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
+  await page.getByRole('link',{name:'Use this subwoofer and output device in Builder'}).click();
+  await page.waitForFunction(()=>document.querySelector('[name="subName"]')?.value==='RSL Speedwoofer 10S MKII');
+  for(const [name,value] of Object.entries({buildIntent:'subwoofer',source:'WiiM Ultra',subOutputDevice:'source',subOwned:'yes',subHighPass:'none',amp:'Yamaha A-S301',speaker:'PSB Alpha P5'}))
+    assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
+  await check('adopt exact subwoofer and preamp without replacing downstream amplifier');
   await context.close();
  }
 }finally{await browser.close();}

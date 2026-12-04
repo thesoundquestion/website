@@ -59,6 +59,12 @@ function render(){
  const choices=Object.values(SUB_INPUT_MODELS).filter(x=>evaluateSubwooferConnection({...args,subModel:x.name}).compatible).slice(0,3);
  if(choices.length){const p=document.createElement('p');p.textContent='If you are shopping for a subwoofer, these models have a documented connection to your selected device. This is not a sound or price ranking.';next.append(p);for(const x of choices){const button=document.createElement('button');button.type='button';button.className='button button-secondary';button.textContent='Check '+x.name;button.addEventListener('click',()=>{$('sub-model').value=x.name;render();});next.append(button);}}
  }
+ if(result.sourceVerified&&result.subVerified){
+  const adopt=document.createElement('a');adopt.className='button button-secondary';
+  adopt.textContent='Use this subwoofer and output device in Builder';
+  adopt.href='/system-builder/?'+new URLSearchParams({resume:1,adopt:'subwoofer',subSource:args.sourceModel,subModel:args.subModel,bassMode:args.mainBassMode});
+  next.append(adopt);
+ }
  $('sub-details').hidden=false;
  $('sub-wiring').textContent=result.wiring;
  $('sub-mains').textContent=result.mains;

@@ -49,6 +49,13 @@ function render() {
     }
   }
   result.append(detail);
+  const outputRecord=catalog.records.find(r=>r.id===output.value);
+  if(outputRecord?.categories.some(c=>['source','computer_sound_card','audio_interface','headphone_amplifier'].includes(c))){
+    const adopt=document.createElement('a');adopt.className='button button-secondary';
+    adopt.textContent='Use these headphones and output in Builder';
+    adopt.href='/system-builder/?'+new URLSearchParams({resume:1,adopt:'headphone',headphoneId:headphone.value,headphoneOutputId:output.value});
+    result.append(adopt);
+  }
 }
 
 async function load() {

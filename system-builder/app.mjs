@@ -2141,7 +2141,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch{}
       const q=new URLSearchParams(location.search);
       if(!saved||!Array.isArray(saved.controls)){
-        if(q.get('apply')!=='1'||q.get('adoptGear')!=='1')return;
+        if(!(q.get('apply')==='1'&&q.get('adoptGear')==='1')&&!['headphone','subwoofer'].includes(q.get('adopt')))return;
         saved={controls:[],advanced:false,hasRun:false};
       }
       const intent=saved.controls.find(x=>x.name==='buildIntent')?.value;
@@ -2155,6 +2155,49 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       advanced.open=Boolean(saved.advanced);subOwnershipChosen=true;syncGoals();syncHeadphoneInputs();syncSub();updateFieldRequirements();
       for(const kind of ['speaker','amp','source','headphone'])refreshGearSearch(kind);
+      const setModel=(kind,name,extra)=>{
+        const preset=control(kind),other=control(kind+'Other');
+        const previous=preset.value||other.value;
+        if(previous!==name){
+          for(const field of extra){const input=control(field);if(input)input.value='';}
+        }
+        const exact=[...preset.options].find(o=>o.value===name);
+        preset.value=exact?name:'';
+        other.value=exact?'':name;
+        refreshGearSearch(kind);
+      };
+      if(q.get('adopt')==='headphone'){
+        const head=availableShared('headphone').find(r=>r.id===q.get('headphoneId'));
+        const out=availableShared('source').find(r=>r.id===q.get('headphoneOutputId'));
+        if(head&&out){
+          intentSelect.value='improve_existing';setBuilderIntent({preserveGuide:true});
+          setModel('headphone',head.model,['headphoneSpecUrl','headphoneLoad','headphoneSensitivity','headphoneBasis']);
+          setModel('source',out.model,['sourceSpecUrl','sourceOutput']);
+          updateFieldRequirements();
+          history.replaceState(null,'',location.pathname+'?resume=1');
+        }
+      }
+      if(q.get('adopt')==='subwoofer'){
+        const source=q.get('subSource'),sub=q.get('subModel');
+        // Exact registry roles, not an inference from product name or connector.
+        const roles={'WiiM Amp':'amp','WiiM Amp Pro':'amp','WiiM Amp Ultra':'amp','Denon AVR-S650H':'amp','WiiM Ultra':'source','Kanto ORA':'speaker','Kanto ORA4':'speaker','Edifier R1280DBs':'speaker'};
+        const role=Object.hasOwn(roles,source)?roles[source]:null;
+        if(role&&Object.hasOwn(SUB_OUTPUT_MODELS,source)&&Object.hasOwn(SUB_INPUT_MODELS,sub)){
+          intentSelect.value='subwoofer';setBuilderIntent({preserveGuide:true});
+          const extras={amp:['ampSpecUrl','ampMinLoad','ampRatedWatts','ampRatedLoad'],source:['sourceSpecUrl','sourceOutput'],speaker:['speakerSpecUrl','speakerLoad','speakerMinimum','speakerSensitivity','speakerBasis','speakerSensitivityEnvironment','speakerAnechoic','speakerRecommendedAmpMin','speakerRecommendedAmpMax','speakerMaxInput']};
+          setModel(role,source,extras[role]);
+          if(role==='speaker')control('speakerPowerType').value='powered';
+          control('subOutputDevice').value=role;
+          control('subName').value=sub;
+          control('subOwned').value='yes';subOwnershipChosen=true;
+          control('subAmpOutput').value=SUB_OUTPUT_MODELS[source].connector==='rca'?'sub_rca':'unknown';
+          control('subInput').value=SUB_INPUT_MODELS[sub].speakerLevelAlso?'both':'rca_line';
+          const checked=evaluateSubwooferConnection({sourceModel:source,subModel:sub,mainBassMode:q.get('bassMode')==='full'?'full':'default'});
+          control('subHighPass').value=checked.highPassVerified?'documented':q.get('bassMode')==='full'&&['configurable','receiver_speaker_small'].includes(SUB_OUTPUT_MODELS[source].bass)?'none':'unknown';
+          syncSub();updateFieldRequirements();
+          history.replaceState(null,'',location.pathname+'?resume=1');
+        }
+      }
       if(q.get('apply')==='1'){
         const d=Number(q.get('distance')),avg=Number(q.get('average')),gap=Number(q.get('gap'));
         if(d>=.5&&d<=300&&avg>=40&&avg<=115&&q.has('gap')&&gap>=0&&gap<=45&&avg+gap<=135){
@@ -2167,17 +2210,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if(speaker&&(powerType==='powered'||(powerType==='passive'&&amp))){
               intentSelect.value='improve_existing';
               setBuilderIntent({preserveGuide:true});
-              const setModel=(kind,name,extra)=>{
-                const preset=control(kind),other=control(kind+'Other');
-                const previous=preset.value||other.value;
-                if(previous!==name){
-                  for(const field of extra){const input=control(field);if(input)input.value='';}
-                }
-                const exact=[...preset.options].find(o=>o.value===name);
-                preset.value=exact?name:'';
-                other.value=exact?'':name;
-                refreshGearSearch(kind);
-              };
               setModel('speaker',speaker,['speakerSpecUrl','speakerLoad','speakerMinimum','speakerSensitivity','speakerBasis','speakerSensitivityEnvironment','speakerAnechoic','speakerRecommendedAmpMin','speakerRecommendedAmpMax','speakerMaxInput']);
               setModel('amp',powerType==='powered'?'':amp,['ampSpecUrl','ampMinLoad','ampRatedWatts','ampRatedLoad']);
               control('speakerPowerType').value=powerType;
