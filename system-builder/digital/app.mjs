@@ -41,7 +41,7 @@ function choice(role){
  select.value=q[role]||'';label.append(select);div.append(label);
  const ml=node('label','Exact unlisted model name');ml.className='sb-field';ml.hidden=select.value!=='manual';
  const input=node('input');input.id=role+'Name';input.maxLength=120;input.value=q[role+'Name']||'';ml.append(input);div.append(ml);
- select.addEventListener('change',()=>{q[role]=select.value;if(['source','dac','controller'].includes(role)){q.volumeMode='';$('volume-mode').value='';}if(role==='speaker'){q.speakerUnits='';$('speaker-units').value='';q.poweredVolume='';$('powered-volume').value='';}ml.hidden=select.value!=='manual';render();if(role==='source'||role==='amp')refreshOptions();});
+ select.addEventListener('change',()=>{q[role]=select.value;if(role==='sub'){q.bassIn='';q.bassInConnector='';}if(role===q.tap){q.bassOut='';q.bassOutConnector='';}if(['source','dac','controller'].includes(role)){q.volumeMode='';$('volume-mode').value='';}if(role==='speaker'){q.speakerUnits='';$('speaker-units').value='';q.poweredVolume='';$('powered-volume').value='';}ml.hidden=select.value!=='manual';render();if(role==='source'||role==='amp'||role==='sub'||role===q.tap)refreshOptions();});
  input.addEventListener('change',()=>{q[role+'Name']=input.value;render();});
  return div;
 }
@@ -55,10 +55,11 @@ function refreshOptions(){
  if(!hp)$('amp-field').hidden=q.topology==='powered'&&!q.amp;
  $('bass-panel').hidden=hp;$('include-sub').checked=!!q.includeSub;
  $('bass-fields').hidden=!q.includeSub;$('bass-tap').value=q.tap||'';$('bass-mode').value=q.bassMode||'default';
+ for(const [id,k] of [['bass-out','bassOut'],['bass-in','bassIn'],['bass-out-connector','bassOutConnector'],['bass-in-connector','bassInConnector']])$(id).value=q[k]||'';
  $('bass-choice').replaceChildren(...(!hp&&q.includeSub?[choice('sub')]:[]));
 }
-for(const [id,k] of [['hp-path','hpPath'],['include-sub','includeSub'],['bass-tap','tap'],['bass-mode','bassMode']]){
- $(id).addEventListener('change',ev=>{q[k]=id==='include-sub'?ev.target.checked:ev.target.value;refreshOptions();render();});
+for(const [id,k] of [['hp-path','hpPath'],['include-sub','includeSub'],['bass-tap','tap'],['bass-mode','bassMode'],['bass-out','bassOut'],['bass-in','bassIn'],['bass-out-connector','bassOutConnector'],['bass-in-connector','bassInConnector']]){
+ $(id).addEventListener('change',ev=>{q[k]=id==='include-sub'?ev.target.checked:ev.target.value;if(id==='bass-tap'){q.bassOut='';q.bassOutConnector='';}refreshOptions();render();});
 }
 function showPrice(plan){
  const cost=digitalCosts(plan,q),sig=JSON.stringify([q.region,cost.rows.map(r=>[r.key,r.count])]);

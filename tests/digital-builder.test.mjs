@@ -36,3 +36,16 @@ test('Powered wiring follows the actual input and physical package independently
  assert.ok(digitalPlan(c,{...base,speaker:mr,output:'optical'}).missing.some(x=>x.includes('DAC')));
 });
 test('powered speaker cannot be passive load; analogue into separate DAC blocked',()=>{assert.ok(digitalPlan(c,{...q,speaker:'research/speaker/edifier-mr3-studio'}).blocked.length);assert.ok(digitalPlan(c,{...q,output:'rca',dac:'legacy/source/topping-e30-ii-rca'}).blocked.length);});
+
+test('Headphone DAC paths retain separate components, reject duplicates and preserve manual unknowns',()=>{
+ const x={...q,topology:'headphones',hpPath:'external',headphones:'research/headphone/sennheiser-hd-650',hpOutput:'research/headphone_amplifier/jds-atom-amp-2',dac:'research/source/cambridge-audio-dacmagic-100'};
+ const plan=digitalPlan(c,x);assert.equal(plan.blocked.length,0);assert.ok(plan.parts.some(r=>r.role==='dac'));assert.ok(plan.parts.some(r=>r.role==='hpOutput'));assert.match(plan.conversion,/converter, then/);
+ const integrated='research/source/cambridge-audio-dacmagic-200m';const y={...x,dac:'',hpOutput:integrated};assert.equal(digitalPlan(c,y).blocked.length,0);assert.ok(!digitalPlan(c,y).parts.some(r=>r.role==='dac'));assert.ok(digitalPlan(c,{...y,dac:integrated}).blocked.some(v=>v.includes('duplicated device')));
+ const manual=digitalPlan(c,{...x,hpOutput:'manual',hpOutputName:'Unlisted headphone amp'});assert.ok(manual.parts.some(r=>r.name==='Unlisted headphone amp'));assert.equal(manual.special,undefined);assert.ok(manual.missing.length);
+});
+test('Reported subwoofer levels reject unsafe mismatch and never certify unlisted hardware',()=>{
+ const x={...q,includeSub:true,tap:'amp',amp:'manual',ampName:'My amplifier',sub:'manual',subName:'My sub',bassOut:'speaker',bassIn:'line'};
+ assert.ok(digitalPlan(c,x).blocked.some(v=>v.includes('different signal levels')));
+ const y=digitalPlan(c,{...x,bassOut:'line',bassOutConnector:'rca',bassInConnector:'rca'});assert.ok(y.missing.some(v=>v.includes('matching output')));assert.ok(y.parts.some(r=>r.name==='My sub'));assert.equal(y.special,undefined);assert.ok(y.parts.some(r=>r.name==='RCA line-level signal lead'));
+ const powered=digitalPlan(c,{...q,topology:'powered',amp:'',output:'rca',speaker:'research/speaker/kanto-ora4',includeSub:true,tap:'speaker',sub:'research/subwoofer/rsl-speedwoofer-10s-mkii'});assert.ok(powered.warnings.some(v=>v.includes('80 Hz')));assert.ok(powered.parts.some(r=>r.role==='speaker'));
+});

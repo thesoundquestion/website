@@ -109,12 +109,15 @@ function headphones(c,q){
 function withSub(c,q,z){
  if(!q.includeSub)return z;
  const roles=['source','dac','controller',q.topology==='powered'?'speaker':'amp'];
- const upstream=roles.includes(q.tap)?find(c,q[q.tap]):null;
+ const selectedTap=roles.includes(q.tap)&&!!q[q.tap];
+ const upstream=selectedTap&&digitalOptions(c,q.tap,q).some(x=>x.id===q[q.tap])?find(c,q[q.tap]):null;
+ const manualTap=selectedTap&&q[q.tap]==='manual'&&q[q.tap+'Name']?.trim();
  const sub=addRole(c,q,z,'sub','Choose a subwoofer');
  const subName=sub?.model||(q.sub==='manual'?q.subName?.trim():'');
- if(subName)z.chain[z.chain.length-1]='Separate bass connection from '+(upstream?.model||(roles.includes(q.tap)&&q[q.tap]==='manual'?q[q.tap+'Name']:'')||'the chosen output')+' to '+subName;
- if(!upstream)z.missing.push('Identify which selected device supplies the bass signal. Confirm its actual output.');
- const args={sourceModel:upstream?.model||'',subModel:sub?.model||'',mainBassMode:q.bassMode||'default'};
+ if(subName&&z.parts.some(x=>x.role==='sub'))z.chain[z.chain.length-1]='Separate bass connection from '+(upstream?.model||(roles.includes(q.tap)&&q[q.tap]==='manual'?q[q.tap+'Name']:'')||'the chosen output')+' to '+subName;
+ if(!upstream&&!manualTap)z.missing.push('Identify which selected device supplies the bass signal. Confirm its actual output.');
+ if(manualTap)z.warnings.push('Confirm the actual subwoofer output and volume tracking on '+manualTap+'.');
+ const args={sourceModel:upstream?.model||'',subModel:sub?.model||'',mainBassMode:q.bassMode||'default',reportedSourceOutput:q.bassOut||null,reportedSubInput:q.bassIn||null,reportedSourceConnector:q.bassOutConnector||null,reportedSubConnector:q.bassInConnector||null};
  if(upstream&&!upstream.connections?.outputs?.some(x=>/subwoofer|sub_out/i.test(x.type))&&!evaluateSubwooferConnection(args).sourceVerified)z.warnings.push('No dedicated subwoofer output is verified on this device. Do not use speaker terminals as a line output.');
  const r=evaluateSubwooferConnection(args);
  if(r.status==='incompatible')z.blocked.push(r.text);
