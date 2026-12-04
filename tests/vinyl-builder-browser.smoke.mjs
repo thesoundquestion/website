@@ -41,6 +41,43 @@ try{
  await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);
  assert.equal(await p.locator('#destination').inputValue(),'research/amp/denon-avr-x3800h');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+ // Exercise an exact package, a separate replacement and a real over-budget subtotal.
+ await p.goto(base+'/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&destination=research%2Fspeaker%2Fedifier-mr3-studio&stage=research%2Fphono_preamp%2Ffluance-pa10');
+ await p.waitForFunction(()=>!document.querySelector('#check').disabled);
+ await p.selectOption('#cartridge',{label:'Ortofon OM 10'});
+ await p.locator('#vinyl-region').evaluate(el=>{el.closest('details').open=true;});
+ await p.selectOption('#vinyl-region','CA');await p.fill('#vinyl-budget','100');
+ await p.click('#check');
+ assert.match(await p.locator('#vinyl-cost').innerText(),/Included with the record player/);
+ assert.match(await p.locator('#vinyl-cost').innerText(),/exceed the entered budget/);
+ await p.check('#buy-replacement');
+ assert.doesNotMatch(await p.locator('#vinyl-cost').innerText(),/Included with the record player/);
+ await p.fill('#cable-pf','120');await p.click('#phono-settings summary');
+ assert.match(await p.locator('#phono-settings').innerText(),/220 pF/);
+ await p.selectOption('#deck','manual/deck');await p.fill('#manual-deck-name','My used deck');
+ await p.selectOption('#manual-deck-output','phono');
+ await p.selectOption('#cartridge','manual/cartridge');await p.fill('#manual-cartridge-name','My fitted cartridge');
+ await p.selectOption('#manual-cartridge-type','MC');
+ assert.equal(await p.locator('#result').getAttribute('data-verdict'),'blocked');
+ await p.selectOption('#stage','manual/stage');await p.selectOption('#manual-stage-type','MC');
+ await p.fill('#manual-stage-gain','60');await p.fill('#manual-cartridge-mv','0.3');
+ await p.selectOption('#destination','manual/destination');await p.fill('#manual-destination-name','My power amp');
+ await p.selectOption('#manual-destination-kind','Power amplifier');await p.selectOption('#manual-destination-port','LINE');
+ await p.selectOption('#speaker','manual/speaker');await p.fill('#manual-speaker-name','My speakers');
+ await p.click('#check');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/volume-controlled/);
+ await p.fill('#volume-model','My controller');
+ await p.check('[data-owned="cartId"]');
+ await p.click('#check');
+ assert.equal(await p.locator('#result').getAttribute('data-verdict'),'conditional');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/My controller/);
+ assert.match(await p.locator('#phono-settings').textContent(),/0.3 V/);
+ assert.doesNotMatch(p.url(),/My%20|My\+/);
+ await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);
+ assert.equal(await p.locator('#manual-speaker-name').inputValue(),'My speakers');
+ assert.ok(await p.locator('[data-owned="cartId"]').isChecked());
+ assert.match(await p.locator('#vinyl-flow').innerText(),/My fitted cartridge/);
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  assert.deepEqual(errors,[]);await p.close();console.log('VINYL_BROWSER_OK '+width);
  }
 }finally{await browser.close();}

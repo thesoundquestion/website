@@ -190,3 +190,9 @@ The owner again cannot find Yamaha R-S700 in the amp list. Verified exact legacy
 ## Continued product acceptance repair
 
 Prioritize the still-open vinyl chain. Exact passive speaker endpoint selection, quantity, ownership, source-backed nominal conflicts and selected-component cost/handoff added; cartridge model retained on deck changes and conditional result choice synchronized to primary picker. New tests exercise real PSB Alpha P5 and KEF R6 Meta, powered endpoint exclusion and reload. No qualification credit until actual CI passes. Latest visible green workflow predates the product gate (72e8e26); newer workflow results not yet returned. No deployment.
+
+## December 4 Vinyl implementation
+
+Use the private BUILDER_RECOVERY.json for the exact validated commit and test receipts. Manual components are tab-local and conditional. Never send a typed model name through a comparison link. The cartridge settings panel estimates reference voltage, compares available resistance and includes arm wiring in total capacitance when supplied. Check the applicable mode and overload limits separately. Matching package cartridges have no extra charge unless a replacement is requested. A known subtotal above budget triggers a warning even when other prices are missing.
+
+Keep the workflow blocked. Verify all missing component choices, controller routing, accessory prices and return paths. Recheck actual mobile and desktop submissions before qualification. No deployment or inventory expansion.

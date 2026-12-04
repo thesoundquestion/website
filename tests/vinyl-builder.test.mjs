@@ -289,3 +289,30 @@ test('vinyl receiver inventory includes all canonical amplifiers and powered mod
  assert.equal(vinylDestination(catalog,powered.id).kind,'powered');
  assert.equal(vinylSpeakerEndpoint(catalog,{...q,destinationId:powered.id}).speaker,null);
 });
+
+import {stageAdvice,packageCartridge} from '../system-builder/vinyl/phono-match.mjs';
+import {vinylCostPlan as componentCosts} from '../system-builder/vinyl/cost-evidence.mjs';
+test('Factory cartridge is counted once and a replacement stays an incomplete purchase',()=>{
+ const turntableId='research/turntable/fluance-rt82',cartId=packageCartridge(catalog,turntableId).id;
+ const q={turntableId,cartId,stageId:'research/phono_preamp/fluance-pa10',destinationId:'research/speaker/edifier-mr3-studio'};
+ const price=(extra={},owned=[])=>componentCosts(catalog,{...q,...extra},{status:'conditional'},{region:'CA',referenceDate:'2026-12-03',budget:600,owned});
+ const line=p=>p.parts.find(r=>r.id===cartId);
+ assert.equal(line(price()).included,true);assert.equal(line(price()).amount,0);
+ assert.equal(price().budgetStatus,'known_parts_exceed_budget');
+ assert.equal(line(price({replacement:true})).amount,null);
+ assert.equal(line(price({replacement:true},[cartId])).amount,0);
+ assert.equal(price({replacement:true}).fullTotal,null);
+});
+test('All 15 cartridges and 14 stages preserve evidence limits, including unknown MC resistance',()=>{
+ const carts=catalog.records.filter(r=>r.categories.includes('cartridge'));
+ const stages=catalog.records.filter(r=>r.categories.includes('phono_preamp'));
+ assert.equal(carts.length,15);assert.equal(stages.length,14);
+ for(const c of carts)for(const s of stages)assert.doesNotMatch(stageAdvice(c,s,120).join(' '),/NaN|undefined|Infinity/);
+ const find=name=>catalog.records.find(r=>r.model===name);
+ const mm=pf=>stageAdvice(find('Ortofon OM 10'),find('Fluance PA10'),pf).join(' ');
+ assert.match(mm(120),/220 pF/);assert.match(mm(120),/0.318 V/);
+ assert.match(mm(450),/None of the listed settings/);
+ assert.match(mm(null),/100–400 pF/);
+ const mc=stageAdvice(find('Denon DL-103'),find('Cambridge Audio Alva Duo')).join(' ');
+ assert.match(mc,/60 dB gives about 0.3 V/);assert.match(mc,/100/);assert.doesNotMatch(mc,/47000|resistance matches/);
+});
