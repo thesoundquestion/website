@@ -129,3 +129,16 @@ test('ABX release matrix matches the actual browser and scored allowlist, withou
  for(const trace of traces)assert.equal((trace[2].match(/[ML]/g)||[]).length,107);
  for(const term of ['original recorded levels','2–4 kHz','not equalization','not calibrated sound-pressure','listening impressions'])assert.ok(detail.toLowerCase().includes(term.toLowerCase()),term);
  });
+
+test('speaker music attribution is visible on the experiment, evidence page and Labs contributor overview',()=>{
+ const lab=load('labs/four-speaker-test/index.html'),detail=section('speakers'),hub=load('labs/index.html');
+ for(const page of [lab,detail,hub]){
+   assert.match(page,/Night Owl/);assert.match(page,/Broke For Free/);
+   assert.match(page,/https:\/\/freemusicarchive\.org\/music\/Broke_For_Free\/Directionless_EP\//);
+   assert.match(page,/https:\/\/creativecommons\.org\/licenses\/by\/3\.0\//);
+   assert.match(page,/re-recorded/);
+ }
+ assert.ok(lab.indexOf('id="speaker-music-credits"')<lab.indexOf('id="speaker-identities"'));
+ assert.ok(detail.indexOf('id="speaker-music-credits"')<detail.indexOf('id="speaker-results"'));
+ assert.match(hub,/href="\/library\/behind-the-experiments\/#speaker-music-credits"/);
+});
