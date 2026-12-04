@@ -69,6 +69,11 @@ try{
   await page.locator('#sub-form button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#sub-mains')?.innerText.includes('80 Hz'));
   await check('ORA4 crossover');
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#sub-mains')?.innerText.includes('80 Hz'));
+  assert.equal(await page.locator('#sub-source').inputValue(),'Kanto ORA4');
+  await visit('/system-check/subwoofer/?source=WiiM%20Amp%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
+  assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Amp Ultra');assert.equal(await page.locator('#sub-model').inputValue(),'RSL Speedwoofer 10S MKII');
+  await check('subwoofer refresh and explicit handoff precedence');
   await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt85&mode=phono&stage=research%2Fphono_preamp%2Fcambridge-audio-alva-duo&destination=research%2Fspeaker%2Fkanto-ora4&input=line&cartridge=factory');
   await page.locator('#check').click();
   assert.match(await page.locator('#verdict').innerText(),/These connections can work/);

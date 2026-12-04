@@ -30,7 +30,7 @@ for(const [key,field] of [
  const value=q.get(key);
  if(value&&[...$(field).options].some(option=>option.value===value))$(field).value=value;
 }
-import {rememberPanel} from '../system-builder/remember-panel.mjs';
+import {rememberPanel} from '../../system-builder/remember-panel.mjs';
 const memory=rememberPanel($('sub-form'),'subwoofer');
 memory.restore();
 if(!$('sub-source').value||!$('sub-model').value)$('sub-manual').open=true;
@@ -76,6 +76,7 @@ function render(){
   if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
  }
  history.replaceState(null,'',url);
+ memory.save();
 }
 $('sub-form').addEventListener('submit',event=>{event.preventDefault();render()});$('sub-form').addEventListener('change',render);
 if(memory.saved||q.has('source')||q.has('sub'))render();
