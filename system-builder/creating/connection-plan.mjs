@@ -47,6 +47,31 @@ export function applyCreatingConnections(catalog,plan,input){
  else if(hostStage){hostStage.detail=hostMessage;hostStage.need='verify';if(hostName&&cfg.hostOwned)hostStage.ownedQuantity=1;hostStage.purchaseQuantity=hostStage.ownedQuantity?0:1;}
  plan.messages.push(hostMessage);
  if(hostMismatch||host!=='computer')plan.setupGuide.steps=plan.setupGuide.steps.filter(s=>!/computer|recording program|USB/.test(s)).concat(hostMessage);
+ // App playback and call returns are separate from physical microphone channels.
+ if(['podcast','stream'].includes(plan.mode)){
+  const desktop=['software','loopback'].includes(cfg.desktopAudio)?cfg.desktopAudio:'none';
+  const guest=cfg.remoteGuest===true;
+  const device=route==='usb'?mic:route==='xlr'?capture:null;
+  const label=device?.model||'the selected recording device';
+  const addRoute=(key,title,purpose,detail,checks)=>{
+   stages.push(stage(key,title,purpose,{detail,checks}));
+   plan.setupGuide.steps.push(detail);
+  };
+  if(desktop!=='none'){
+   const support=device?.facts?.loopback?.value;
+   const detail=host!=='computer'?'Computer audio has been requested, but the selected destination is not a computer. Identify a separate supported audio route or change the destination before relying on this plan.':
+    desktop==='software'?'Capture the game or app once in your recording program, separately from the microphone. Select the actual playback device or application and check its recording meter.':
+    support===true?label+' has documented loopback. Select the supported return input in the recording software and test whether the desired app audio is included.':
+    support===false?label+' does not document loopback support as available. Keep this device for the microphone; use a supported software capture route or explicitly select another device.':
+    'Loopback support is unverified for '+label+'. Check the exact model and driver; use software capture if supported, rather than buying another interface automatically.';
+   addRoute('desktop_audio','Computer / game audio','Record the desired app or playback signal separately from the microphone.',detail,['Avoid capturing the same playback through both an app source and loopback. Test each meter separately and check a short recording.']);
+  }
+  if(guest){
+   const detail=host!=='computer'?'A remote guest needs an actual two-way call and recording route. Confirm how the guest audio reaches this destination and how your microphone reaches the call.':
+    'In the call app, select your actual microphone and playback output. Capture the guest in the recording program, and send the guest a return mix that excludes their own voice (mix-minus).';
+   addRoute('guest_return','Remote guest and return mix','Record the guest and let them hear the host without feeding their own voice back.',detail,['Keep local microphone monitoring separate from the call return. A documented loopback feature alone does not establish a mix-minus route.','Test both directions with a guest before recording. Check echo, double capture and independent tracks if requested.']);
+  }
+ }
  const headphone=stages.find(x=>x.key==='headphones');
  const listeners=Number(cfg.listeners),n=Number.isInteger(listeners)&&listeners>=0&&listeners<=32?listeners:1;
  const path=['direct','software','host','none'].includes(cfg.path)?cfg.path:'direct';
@@ -70,7 +95,7 @@ export function applyCreatingConnections(catalog,plan,input){
   }
   monitoring.push(known===null?'The headphone output count is unverified for '+label+'. Confirm the exact output, level and plug.':
     label+' has '+known+' documented headphone output'+(known===1?'':'s')+'. Physical outputs do not establish independent mixes.');
-  stages.push(stage('monitoring_path','Selected monitoring path',monitoring[0],{detail:monitoring[1]}));
+  stages.push(stage('monitoring_path','Selected monitoring path',monitoring[0],{detail:monitoring.at(-1)}));
   if(!shared&&n>1){
    monitoring.push('Separate listener mixes need independently routed outputs and controls. A splitter or shared headphone amplifier cannot create separate mixes.');
    stages.push(stage('independent_monitor_mixes','Independent headphone mixes','Verify independently routed playback channels and a separate mix for each listener.',{detail:'Do not assume separate sockets or separate volume knobs mean separate mixes.'}));

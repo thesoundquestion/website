@@ -30,7 +30,7 @@ try{
   await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);assert.equal(await p.inputValue('#sb-direct-name-0'),'My guitar');assert.ok(await p.isChecked('#sb-direct-owned-0'));
   await p.goto(base+'/system-builder/creating/?goal=drums&count=3&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
   await p.locator('#sb-source-slots summary').click();
-  const micOptions=await p.locator('#sb-slot-model-1').evaluate(el=>Array.from(el.options).filter(o=>o.value&&o.value!=='manual').map(o=>({id:o.value,name:o.textContent})));
+  const micOptions=await p.locator('#sb-slot-model-1').evaluate(el=>Array.from(el.options).filter(o=>o.value&&!['manual','missing'].includes(o.value)).map(o=>({id:o.value,name:o.textContent})));
   const sm58=micOptions.find(o=>o.name==='Shure SM58'),other=micOptions.find(o=>o.id!==sm58.id);assert.ok(sm58&&other);
   await p.fill('#sb-slot-position-1','Kick');await p.selectOption('#sb-slot-model-1',sm58.id);await p.check('#sb-slot-owned-1');
   await p.fill('#sb-slot-position-2','Overhead');await p.selectOption('#sb-slot-model-2',other.id);
@@ -167,6 +167,9 @@ try{
   assert.equal(await p.locator('[data-role=distribution]').count(),1);
   await p.selectOption('#sb-monitor-mix','independent');assert.equal(await p.locator('[data-role=independent_monitor_mixes]').count(),1);assert.equal(await p.locator('[data-role=distribution]').count(),0);
   await p.selectOption('#sb-monitor-path','software');assert.doesNotMatch(await p.locator('.sb-build-workflow').innerText(),/Direct Mono/);
+  await p.selectOption('#sb-remote-guest','remote');await p.selectOption('#sb-desktop-audio','software');
+  assert.match(await p.locator('[data-role=guest_return]').innerText(),/excludes their own voice/);assert.match(await p.locator('[data-role=desktop_audio]').innerText(),/Capture the game or app once/);
+  assert.equal(await p.locator('[data-cost-role=guest_return]').count(),0);
   // Mixed band: preserve selected insufficient interface, then explicitly upgrade.
   await p.selectOption('#sb-purpose-select','band');await p.fill('#sb-purpose-count','2');await p.check('#sb-purpose-tracks');
   await p.locator('#sb-direct-sources').evaluate(el=>{el.open=true;});await p.fill('#sb-direct-count','2');
@@ -178,6 +181,22 @@ try{
   await p.selectOption('#sb-purpose-input','research/audio_interface/behringer-umc404hd');
   out=await p.locator('.sb-build-workflow').innerText();assert.match(out,/Bass → physical input/);assert.match(out,/Keys → physical input/);
   assert.equal(new Set([...out.matchAll(/physical input (\d+)/g)].map(x=>x[1])).size,4);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
+  // A mixed-source songwriter can change one slot without losing the other inputs or purchase entries.
+  await p.selectOption('#sb-purpose-select','songwriter');await p.fill('#sb-purpose-count','2');
+  await p.locator('#sb-source-slots').evaluate(el=>{el.open=true;});
+  await p.fill('#sb-slot-position-1','Voice');await p.selectOption('#sb-slot-model-1','research/microphone/shure-sm58');await p.check('#sb-slot-owned-1');
+  await p.fill('#sb-slot-position-2','Guitar amp');await p.selectOption('#sb-slot-model-2','research/microphone/shure-sm57');
+  await p.locator('#sb-direct-sources').evaluate(el=>{el.open=true;});await p.fill('#sb-direct-count','1');await p.selectOption('#sb-direct-type-0','hiz');await p.fill('#sb-direct-name-0','My guitar');await p.check('#sb-direct-owned-0');
+  await p.check('#sb-purpose-tracks');await p.locator('#sb-purpose-form button[type=submit]').click();
+  out=await p.locator('.sb-build-workflow').innerText();assert.match(out,/Voice — Shure SM58 → physical input/);assert.match(out,/Guitar amp — Shure SM57 → physical input/);assert.match(out,/My guitar → physical input/);
+  const voiceCost=p.locator('[data-cost-role=mic_1]'),guitarCost=p.locator('[data-cost-role=mic_2]');
+  await enter(voiceCost,'Physical units already owned or included','1');await enter(guitarCost,/Local price per package/,'79');await enter(guitarCost,'Physical units in one priced package','1');
+  assert.match(await voiceCost.innerText(),/No additional units to purchase/);assert.match(await guitarCost.innerText(),/79.00 CAD/);
+  await p.selectOption('#sb-slot-model-1','missing');assert.match(await p.locator('[data-role=mic_1]').innerText(),/No exact component selected/);assert.equal(await p.locator('[data-cost-role=mic_1]').count(),0);
+  const voiceAlternatives=p.locator('[data-role=mic_1] .sb-build-alternatives');await voiceAlternatives.locator('summary').click();await voiceAlternatives.getByRole('button',{name:'Choose this model',exact:true}).first().click();
+  assert.notEqual(await p.inputValue('#sb-slot-model-1'),'missing');assert.equal(await p.isChecked('#sb-slot-owned-1'),false);assert.equal(await p.inputValue('#sb-slot-model-2'),'research/microphone/shure-sm57');assert.equal(await guitarCost.getByLabel(/Local price per package/).inputValue(),'79');assert.equal(await p.inputValue('#sb-direct-name-0'),'My guitar');
+  await p.uncheck('#sb-purpose-tracks');assert.match(await p.locator('.sb-build-workflow').innerText(),/For a combined recording.*shared mix/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }

@@ -107,6 +107,10 @@
 <label class="sb-inline sb-recording-detail"><input id="sb-recording-host-owned" type="checkbox"> Keep this exact recording destination (confirm its quantity in purchase accounting)</label>
 <label class="sb-field sb-recording-detail">Recording or streaming program <input id="sb-software-name" maxlength="110" placeholder="Exact program (optional)"></label>
 <label class="sb-inline sb-recording-detail"><input id="sb-software-owned" type="checkbox"> Already available to use</label>
+<fieldset class="sb-panel sb-remote-audio" id="sb-remote-audio" hidden><legend>Other sound in the recording or stream</legend>
+<div class="sb-grid"><label class="sb-field">Computer or game sound<select id="sb-desktop-audio"><option value="none">Not needed</option><option value="software">Capture the app in the recording program</option><option value="loopback">Use a recording device's loopback (computer playback sent back to recording)</option></select></label>
+<label class="sb-field">Remote guest or voice chat<select id="sb-remote-guest"><option value="none">Not needed</option><option value="remote">Include a remote guest and let them hear me</option></select></label></div>
+<p class="sb-field-explain">These are separate from the microphone inputs. Check the actual apps and routes so you do not record a source twice or send a guest their own voice back.</p></fieldset>
 <fieldset class="sb-panel sb-recording-detail" id="sb-monitor-plan"><legend>How will you hear the recording?</legend>
 <div class="sb-grid"><label class="sb-field">Monitoring path<select id="sb-monitor-path"><option value="direct">Directly through the recording device</option><option value="software">Through the recording program</option><option value="host">Through the computer, camera or recorder output</option><option value="none">No live headphone monitoring</option></select></label>
 <label class="sb-field">People listening at once<input id="sb-monitor-listeners" type="number" min="0" max="32" step="1" value="1"></label>

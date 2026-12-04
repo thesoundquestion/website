@@ -71,3 +71,26 @@ test('vocal recorder change preserves the microphone connection but not the comp
  const p=make({recordingHost:'recorder',recordingHostName:'My standalone recorder',roleChoices:{mic:chosen('Audio-Technica AT2020 (XLR)'),capture:chosen('M-Audio M-Track Duo')}});
  assert.match(steps(p),/Connect 1 × Audio-Technica AT2020 .* by XLR cable/);assert.doesNotMatch(steps(p),/Connect the interface to the computer by USB/);assert.match(steps(p),/Confirm the exact recorder accepts/);assert.match(steps(p),/leave room below clipping/);assert.equal(stage(p,'recording_host').pick.model,'My standalone recorder');
 });
+test('first source can be explicitly unresolved independently of retained aggregate microphone',()=>{
+ const p=make({mode:'songwriter',microphoneCount:2,roleChoices:{mic:chosen('Shure SM58'),capture:chosen('Behringer U-PHORIA UMC404HD')},individualSources:[{id:'missing',position:'Voice'},{id:id('Shure SM57'),position:'Guitar amp',owned:true}],directSources:[{name:'Keys',type:'line'}]});
+ assert.equal(stage(p,'mic_1').selectionState,'missing');assert.equal(stage(p,'mic_1').pick,null);assert.equal(stage(p,'mic_2').pick.id,id('Shure SM57'));assert.equal(p.proposal.documented,false);
+ assert.ok(stage(p,'mic_1').alternatives.length);assert.ok(stage(p,'mic_2').alternatives.every(a=>a.id!==id('Shure SM57')));
+ assert.match(steps(p),/For a combined recording.*shared mix/);
+});
+test('stream computer audio and guest return are separate verification routes, not invented purchases',()=>{
+ const cfg={accounting:'identity',path:'software',listeners:1,desktopAudio:'software',remoteGuest:true};
+ const p=make({mode:'stream',micConnection:'usb',roleChoices:{mic:chosen('Elgato Wave:3 MK.2')},connectionPlan:cfg});
+ assert.match(steps(p),/Capture the game or app once/);assert.match(steps(p),/excludes their own voice/);
+ assert.equal(stage(p,'capture').need,'included');assert.equal(stage(p,'mic_cables'),undefined);
+ for(const role of ['desktop_audio','guest_return'])assert.equal(describeCreatingStages(p).find(x=>x.role===role).state,'check');
+ assert.equal(stage(make({mode:'vocal',connectionPlan:cfg}),'desktop_audio'),undefined);
+});
+test('loopback and guest return never infer compatibility from microphone capacity',()=>{
+ const cfg={accounting:'identity',path:'direct',listeners:1,desktopAudio:'loopback',remoteGuest:true};
+ const p=make({mode:'podcast',micConnection:'xlr',roleChoices:{mic:chosen('Shure SM58'),capture:chosen('M-Audio M-Track Duo')},connectionPlan:cfg});
+ const detail=stage(p,'desktop_audio').detail;
+ assert.match(detail,/M-Audio M-Track Duo/);assert.match(detail,/Loopback support is unverified|does not document loopback support|has documented loopback/);
+ assert.match(text(p,'guest_return'),/loopback feature alone does not establish/);
+ const camera=make({mode:'stream',recordingHost:'camera',connectionPlan:cfg});
+ assert.match(stage(camera,'desktop_audio').detail,/destination is not a computer/);assert.match(stage(camera,'guest_return').detail,/two-way call/);
+});

@@ -2,7 +2,7 @@
 // The accounting engine never turns a planning example into a chosen purchase.
 import {calculateCreatingCosts,componentKey,quoteKey} from './cost-accounting.mjs';
 const core=new Set(['mic','capture','headphones','monitors','pa']);
-const verificationOnly=new Set(['power','monitoring_path','independent_monitor_mixes']);
+const verificationOnly=new Set(['power','monitoring_path','independent_monitor_mixes','desktop_audio','guest_return']);
 const states=new Set(['planned','retained','missing','example']);
 const text=v=>typeof v==='string'?v.trim():'';
 const qty=v=>Number.isSafeInteger(v)&&v>=0&&v<=1024;

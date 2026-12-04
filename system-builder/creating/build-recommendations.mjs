@@ -422,7 +422,7 @@ export function buildCreatingSystem(catalog,{
   if(mode==='podcast'||mode==='stream')notes.push('Remote guests or desktop sound may need software capture/loopback. A product’s microphone count does not guarantee clean guest/game routing, echo cancellation or a mix-minus return.');
   if(mode==='stream')notes.push('Streaming and content creation can be a one-mic USB desktop setup, XLR with an interface, a powered 3.5 mm camera microphone, or a compatible phone lavalier. Those are different signal chains.');
   if(independent)notes.push('Separate tracks mean you can change the volume or edit each microphone later. A mixer with many channels may still send only one combined stereo recording to the computer.');
-  else if(count>1&&!live)notes.push('You chose a combined recording. Everyone is recorded together, so you usually cannot turn down one microphone afterward without affecting the others.');
+  else if(totalSources>1&&!live)notes.push('You chose a combined recording. Confirm the device or recording program actually creates a shared mix. Once sources are combined into one recording, you cannot independently adjust them afterward.');
   const setupGuide=recordingSetupGuide({mode,count,requestedRoute:routeRequested,route:chosenPath,mic,capture:selectedCapture,captureReady,independent});
   const purchased=stages.filter(x=>x.need==='research');
   return {
@@ -451,7 +451,7 @@ export function buildCreatingProposal(catalog,input={}){
  }
  const slots=Array.isArray(input.individualSources)&&Number.isInteger(count)&&count>1&&count<=32?Array.from({length:count},(_,i)=>input.individualSources[i]||{}):null;
  const selections=slots?.map((slot,i)=>{
-  const fallback=i===0&&!slot.id&&!slot.name;
+  const fallback=i===0&&!slot.id;
   const selected=fallback?mic:from(catalog,slot.id);
   const record=has(selected,'microphone')?selected:null;
   const name=slot.id==='manual'?String(slot.name||'').trim():fallback?(roleChoices.mic?(micChoice&&!micChoice.id?micChoice.model:''):customOwned(input.ownedNames,'mic')):'';
@@ -476,9 +476,11 @@ export function buildCreatingProposal(catalog,input={}){
  const documented=Boolean(actualMic()&&routeSupports(actualMic(),plan.settings.route)&&(plan.settings.route==='xlr'?captureQualifies(actualCapture,rule()):plan.settings.route==='usb'));
  const individualComplete=selections?selections.length===count&&mixedIds.length===count:count===0||Boolean(actualMic()&&routeSupports(actualMic(),plan.settings.route));
  if(selections){
+  const candidates=sorted(category(catalog,'microphone').filter(r=>shoppingReviewed(r)&&routeSupports(r,'xlr')),r=>microphoneRank(r,mode),input.prices,input.region,input.pricePreference);
   const individual=selections.map((x,i)=>stage('mic_'+(i+1),x.position,'Individual source microphone',{
    pick:x.record?equipmentItem(x.record,{prices:input.prices,region:input.region,reason:'Selected for this individual source; confirm placement and connection.'}):x.name?{model:x.name,reason:'Unlisted model; verify connector and power.'}:null,
    need:x.record&&routeSupports(x.record,'xlr')?(x.owned?'reuse':'research'):x.name&&x.owned?'reuse':'verify',
+   alternatives:diverse(candidates,x.record,'mic',2).map(r=>equipmentItem(r,{prices:input.prices,region:input.region,reason:'XLR microphone option for this position; compare placement, power and cost before choosing.'})),
    checks:[x.record&&routeSupports(x.record,'xlr')?'Confirm input assignment and gain.':'Confirm an actual compatible microphone, connector and power before recording.',...microphoneChecks(x.record,'xlr')]
   }));
   for(const [i,s] of individual.entries())s.selectionState=s.pick?(selections[i].owned?'retained':'planned'):'missing';
@@ -497,6 +499,7 @@ export function buildCreatingProposal(catalog,input={}){
   if(!individualComplete)steps.push('These are planned input roles only. Resolve the microphone connections before using this allocation.');
   steps.push(...lines,'Set the appropriate input mode and gain. Assign recording tracks separately from the physical input numbers.');
   if(plan.settings.independentTracks)steps.push('In the recording software, verify each named source reaches its own recording track. Physical input numbers do not establish track routing.');
+  else if(count+directSources.reduce((n,s)=>n+(s.type==='stereo'?2:1),0)>1)steps.push('For a combined recording, verify that the device or recording software creates a shared mix of the selected sources. Physical input numbers do not establish which signals are mixed.');
   plan.setupGuide={...plan.setupGuide,steps};
   if(allocation.status!=='documented')plan.messages.push(allocation.reason);
  }
