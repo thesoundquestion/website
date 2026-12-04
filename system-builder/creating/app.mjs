@@ -9,6 +9,7 @@ import {CREATING_GOALS,DEFAULT_GOAL_COUNTS,buildCreatingProposal} from './build-
 import {compareCatalogHandoff} from '../compare-handoff.mjs';
 import {poweredEvidenceFor} from '../powered-output-evidence.mjs';
 import {accessoryRoles} from './connection-plan.mjs';
+import {renderCreatingPurchasePanel} from './purchase-panel.mjs';
 
 const $=id=>document.getElementById(id);
 const mode=$('sb-purpose-select'),form=$('sb-purpose-form'),result=$('sb-purpose-result');
@@ -25,6 +26,7 @@ const choices={
 };
 const recModes=new Set(['vocal','songwriter','drums','band','podcast','stream']);
 let catalog=null,prices=null,loadPending=null,hasRun=false;
+let costBook={};
 const node=(tag,cls,value)=>{
   const item=document.createElement(tag);
   if(cls)item.className=cls;
@@ -58,7 +60,7 @@ function refreshEquipmentOptions(){
   for(const choice of Object.values(choices)){
     const previous=choice.select.value;
     choice.select.replaceChildren();
-    const empty=node('option','','I don’t own one / not listed below');empty.value='';choice.select.append(empty);
+    const empty=node('option','','No catalogue model selected');empty.value='';choice.select.append(empty);
     const options=preferVerifiedPriceTier(modelsFor(choice),prices,{region,preference});
     for(const model of options){
       relevant.push(model);
@@ -80,15 +82,14 @@ const slots=$('sb-source-slots'),slotList=$('sb-source-slot-list');
 const directCount=$('sb-direct-count'),directList=$('sb-direct-list');
 const partList=$('sb-connection-parts-list');
 for(const [key,title] of Object.entries(accessoryRoles)){
+ if(key==='power')continue; // the power checklist is not a retail item
  const group=node('fieldset','sb-panel');group.append(node('legend','',title));
  const field=(label,control,suffix)=>{control.id='sb-part-'+key+'-'+suffix;const l=node('label','sb-field',label);l.append(control);group.append(l);};
  const name=node('input');name.maxLength=110;field('Exact model or description',name,'name');
- const owned=node('input');owned.type='number';owned.min='0';owned.max='64';owned.step='1';owned.value='0';field('Quantity already owned or included',owned,'owned');
- const quote=node('input');quote.type='number';quote.min='0';quote.step='0.01';field('Local price per unit (optional)',quote,'quote');
- const region=node('select');for(const option of priceRegion.options)region.append(new Option(option.textContent,option.value));field('Quote region',region,'region');partList.append(group);
+ const state=node('select');for(const [v,t] of [['missing','Not chosen yet'],['retained','Keep this exact item'],['planned','Choose this exact item to buy']])state.append(new Option(t,v));field('Accessory choice',state,'state');partList.append(group);
 }
 function connectionPlan(){
- return {path:$('sb-monitor-path').value,listeners:$('sb-monitor-listeners').value,mix:$('sb-monitor-mix').value,hostOwned:$('sb-recording-host-owned').checked,parts:Object.fromEntries(Object.keys(accessoryRoles).map(key=>[key,Object.fromEntries(['name','owned','quote','region'].map(s=>[s,$('sb-part-'+key+'-'+s).value]))]))};
+ return {accounting:'identity',path:$('sb-monitor-path').value,listeners:$('sb-monitor-listeners').value,mix:$('sb-monitor-mix').value,hostOwned:$('sb-recording-host-owned').checked,parts:Object.fromEntries(Object.keys(accessoryRoles).filter(key=>key!=='power').map(key=>[key,Object.fromEntries(['name','state'].map(s=>[s,$('sb-part-'+key+'-'+s).value]))]))};
 }
 function directSources(){
  const n=Number(directCount.value);
@@ -163,13 +164,19 @@ async function showMode(){
   visible('.sb-live',id==='live');
   visible('.sb-recording-detail',id!=='live');
   $('sb-purpose-description').textContent=CREATING_GOALS[id].why+
-    ' You can leave the owned-equipment section empty. We will still suggest a setup.';
+    ' You can leave the equipment choices empty. We will still suggest a setup.';
   result.hidden=true;body.replaceChildren();
   try{await loadOnce();if(hasRun)refreshPlan(false)}catch{
     status.textContent='Equipment inventory could not load. We cannot responsibly recommend specific models. Try reloading this page.';
   }
 }
-for(const choice of Object.values(choices)){
+for(const [key,choice] of Object.entries(choices)){
+  const original=choice.select.closest('label');
+  const group=node('div');original.before(group);group.append(original);
+  const label=node('label','sb-field '+[...original.classList].filter(x=>x!=='sb-field').join(' '),'How should this model be treated?');
+  const state=node('select');state.id='sb-role-state-'+key;
+  for(const [v,t] of [['legacy','Use owned choice or show an example'],['retained','Keep this exact model'],['planned','Choose this exact model to buy'],['missing','Not selected yet']])state.append(new Option(t,v));
+  label.append(state);group.append(label);choice.state=state;
   choice.select.addEventListener('change',()=>{
     if(choice.select.value)choice.other.value='';
   });
@@ -187,13 +194,14 @@ mode.addEventListener('change',()=>{
   showMode();
 });
 function chosenOwned(){
-  const owned={},ownedNames={};
+  const owned={},ownedNames={},roleChoices={};
   for(const [key,choice] of Object.entries(choices)){
     const custom=choice.other.value.trim();
-    if(custom)ownedNames[key]=custom;
+    if(choice.state.value!=='legacy')roleChoices[key]={state:choice.state.value,id:custom?'':choice.select.value,name:custom};
+    else if(custom)ownedNames[key]=custom;
     else if(choice.select.value)owned[key]=choice.select.value;
   }
-  return {owned,ownedNames};
+  return {owned,ownedNames,roleChoices};
 }
 const statuses={
   research:'Suggested equipment to investigate',
@@ -214,6 +222,11 @@ function renderStage(stage,index){
   const titles=append(top,'div','sb-build-step-title');
   append(titles,'h4','',stage.title);
   append(titles,'p','sb-build-status sb-build-status-'+stage.need,statuses[stage.need]||'Review');
+  li.dataset.role=stage.key;
+  if(stage.selectionState==='retained'&&stage.need!=='reuse')append(titles,'p','sb-build-status','Keep this model if suitable. Confirm the quantity below.');
+  if(stage.selectionState==='planned')append(titles,'p','sb-build-status','Explicitly chosen to buy');
+  if(stage.selectionState==='example')append(titles,'p','sb-build-status','Example only · not a selected purchase');
+  if(stage.selectionState==='missing')append(titles,'p','sb-build-status','No exact component selected');
   if(stage.quantity>1)append(top,'span','sb-build-qty','× '+stage.quantity);
   if(stage.ownedQuantity!==undefined)append(li,'p','sb-build-detail',stage.ownedQuantity+' owned/included · '+stage.purchaseQuantity+' additional unit(s) to account for');
   if(stage.unitQuote!==undefined&&stage.purchaseQuantity>0)append(li,'p','sb-build-detail',stage.unitQuote===null?'Local unit price not entered for this region.':'User-entered local unit quote: '+stage.unitQuote.toFixed(2)+' ('+stage.quoteRegion+')');
@@ -243,6 +256,12 @@ function renderStage(stage,index){
     append(li,'p','sb-build-example','No additional purchase necessary for this stage in the illustrated path.');
   }
   if(stage.detail)append(li,'p','sb-build-detail',stage.detail);
+  const choose=pick=>{
+    const c=choices[stage.key];if(!c||!pick?.id||![...c.select.options].some(o=>o.value===pick.id))return;
+    c.select.value=pick.id;c.other.value='';c.state.value='planned';refreshPlan(false);
+    c.select.closest('details').open=true;c.select.focus();
+  };
+  if(stage.selectionState==='example'&&choices[stage.key]&&stage.pick?.id){const btn=append(li,'button','button button-secondary','Choose this example model');btn.type='button';btn.addEventListener('click',()=>choose(stage.pick));}
   if(stage.alternatives?.length){
     const alts=append(li,'details','sb-build-alternatives');
     append(alts,'summary','','Other documented models to compare');
@@ -255,6 +274,7 @@ function renderStage(stage,index){
       if(alt.source)link(row,alt.source,'Specifications');
       const comparison=modelComparisonLink(alt,stage.pick);
       if(comparison)link(row,comparison,'Compare these models');
+      if(choices[stage.key]){const btn=append(row,'button','button button-secondary','Choose this model');btn.type='button';btn.addEventListener('click',()=>choose(alt));}
     }
   }
   if(stage.checks?.length){
@@ -268,8 +288,8 @@ function render(plan){
   body.replaceChildren();
   append(body,'p','sb-build-opening','A practical example for: '+plan.title+'. These are the parts you would need to put together or reuse, not a generic list of expensive gear.');
   const summary=append(body,'div','sb-build-summary');
-  append(summary,'div','','Example purchases to research: '+plan.purchased.length);
-  append(summary,'div','','Items you already own: '+plan.alreadyOwned.length);
+  append(summary,'div','','Stages needing selection or review: '+plan.stages.filter(s=>s.need!=='included').length);
+  append(summary,'div','','Roles marked to retain: '+plan.stages.filter(s=>s.selectionState==='retained'||s.need==='reuse').length);
   append(summary,'div','','Total stages to plan: '+plan.stages.length);
   const unresolved=plan.stages.filter(stage=>stage.need==='verify');
   if(plan.proposal){const block=append(body,'section','sb-build-alerts');append(block,'h4','','Your proposed recording setup');factsList(block,plan.proposal.changes);append(block,'p','',plan.proposal.documented?'The microphone connection and recording input count are documented for this proposal. Confirm the actual devices and accessories before buying.':'The recording path still has an unconfirmed connection or input requirement. The remaining checks below explain what is missing.');}
@@ -305,27 +325,9 @@ function render(plan){
   }
   const shopping=append(body,'section','sb-shopping-summary');
   append(shopping,'h4','','What you might need to get');
-  const missing=plan.stages.filter(x=>(x.need==='research'||x.need==='verify')&&x.purchaseQuantity!==0);
-  if(missing.length){
-    const ul=append(shopping,'ul');
-    for(const item of missing){
-      const label=item.pick?.model||item.title;
-      // A drum-kit plan cannot infer that every microphone is the same model.
-      // Show one sourced model as an example, not an instruction to buy N copies.
-      const multipleSources=item.key==='mic'&&item.quantity>1&&['drums','band'].includes(plan.mode);
-      const description=multipleSources
-        ?item.quantity+' microphones selected for the individual sound sources (example to investigate: '+label+')'
-        :((item.purchaseQuantity??item.quantity??1)>1?((item.purchaseQuantity??item.quantity)+' × '):'')+label;
-      append(ul,'li','',description+
-        (item.need==='verify'?' (requirements still to research)':' (compare local options)'));
-    }
-  }else append(shopping,'p','','All listed stages are already owned or included. Double-check connections and accessories before assuming there is nothing to buy.');
-  if(plan.accessoryCosts){
-    const c=plan.accessoryCosts,currency={CA:'CAD',US:'USD',GB:'GBP',EU:'EUR',AU:'AUD'}[c.region]||c.region;
-    append(shopping,'p','sb-build-detail','Known accessory quotes: '+c.knownSubtotal.toFixed(2)+' '+currency+' ('+c.knownCount+' priced roles); '+c.unknownCount+' accessory roles still have unknown prices.');
-    append(shopping,'p','sb-help','This is an accessory subtotal only. Equipment, compatibility, tax, shipping and package quantities are not fully accounted for; no complete system total or budget fit is established.');
-  }
+  append(shopping,'p','','Enter quantities and local package prices below for the models you chose. Examples and unresolved roles are not purchases.');
   append(shopping,'p','sb-help','Before buying, check the total price including taxes and cables, local stock, whether it fits your room, and whether everything connects to your computer and other gear.');
+  renderCreatingPurchasePanel(body,plan,costBook,next=>{costBook=next;memory.save();});
   if(plan.notes.length){
     const considerations=append(body,'section','sb-build-next');
     append(considerations,'h4','','Practical things beginners should know');
@@ -362,7 +364,7 @@ function refreshPlan(manual){
     const plan=buildCreatingProposal(catalog,{
       mode:mode.value,microphoneCount:count,independentTracks:tracks.checked,
       micConnection:route.value,includeMonitors:addStudio.checked,
-      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned(),individualSources:individualSources(),directSources:directSources(),recordingHost:$('sb-recording-host').value,recordingHostName:$('sb-recording-host-name').value,connectionPlan:connectionPlan()
+      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned(),individualSources:individualSources(),directSources:directSources(),recordingHost:$('sb-recording-host').value,recordingHostName:$('sb-recording-host-name').value,connectionPlan:connectionPlan(),softwareName:$('sb-software-name').value,softwareOwned:$('sb-software-owned').checked
     });
     render(plan);
     status.textContent='Created a suggested setup with '+plan.stages.length+' stages and '+plan.purchased.length+' possible purchases or details to check.';
@@ -375,7 +377,8 @@ function refreshPlan(manual){
 form.addEventListener('submit',event=>{event.preventDefault();refreshPlan(true)});
 form.addEventListener('change',event=>{if(hasRun&&event.target!==mode)refreshPlan(false)});
 import {rememberPanel} from '../remember-panel.mjs';
-const memory=rememberPanel(form,'creating',{extra:()=>({hasRun})});
+const memory=rememberPanel(form,'creating',{extra:()=>({hasRun,costBook})});
+if(memory.saved?.extra?.costBook)costBook=memory.saved.extra.costBook;
 memory.restore(['sb-purpose-select','sb-price-region','sb-price-preference']);
 const requested=new URLSearchParams(location.search).get('goal');
 if(requested&&CREATING_GOALS[requested])mode.value=requested;

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base=process.env.TSQ_PREVIEW_URL||'http://127.0.0.1:8766';
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({...(process.env.TSQ_CHROMIUM?{executablePath:process.env.TSQ_CHROMIUM}:{channel:'chrome'}),headless:true,args:['--no-sandbox']});
 try{
- for(const width of [1365,390]){
+ for(const width of [1365,390,320]){
   const p=await browser.newPage({viewport:{width,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   await p.goto(base+'/system-check/subwoofer/?source=WiiM%20Amp&sub=Edifier%20T5');
@@ -54,23 +54,48 @@ try{
   assert.equal(await p.inputValue('#sb-purpose-select'),'vocal');
   await p.locator('.sb-own-equipment > summary').click();await p.selectOption('#sb-purpose-input','research/audio_interface/maudio-mtrack-duo');
   await p.fill('#sb-monitor-listeners','2');await p.fill('#sb-recording-host-name','My laptop');await p.check('#sb-recording-host-owned');
-  await p.locator('#sb-connection-parts summary').click();await p.fill('#sb-part-mic_cables-name','My XLR lead');await p.fill('#sb-part-mic_cables-owned','1');
-  await p.fill('#sb-part-distribution-name','My distribution amp');await p.fill('#sb-part-distribution-quote','30');
+  await p.locator('#sb-connection-parts summary').click();await p.fill('#sb-part-mic_cables-name','My XLR lead');await p.selectOption('#sb-part-mic_cables-state','retained');
+  await p.fill('#sb-part-distribution-name','My distribution amp');await p.selectOption('#sb-part-distribution-state','planned');
   await p.locator('#sb-purpose-form button[type=submit]').click();await p.locator('#sb-purpose-result').waitFor({state:'visible'});
+  const dist=p.locator('[data-cost-role=distribution]'),lead=p.locator('[data-cost-role=mic_cables]');
+  const enter=async(el,label,value)=>{const field=el.getByLabel(label);await field.fill(value);await field.press('Tab');};
+  await enter(lead,'Physical units already owned or included','1');
+  await enter(dist,/Local price per package/,'30');await enter(dist,'Physical units in one priced package','1');
+  await enter(dist,'Physical units in one priced package','0');
+  assert.doesNotMatch(await p.locator('[data-cost-subtotal]').innerText(),/30.00 CAD/);
+  assert.match(await p.locator('[data-cost-issues]').innerText(),/Invalid entries are excluded/);
+  await enter(dist,'Physical units in one priced package','1');
+  await p.selectOption('#sb-role-state-capture','planned');
+  const capture=p.locator('[data-cost-role=capture]');
+  assert.match(await capture.innerText(),/M-Track Duo/);
+  await enter(capture,/Local price per package/,'99');
+  await enter(capture,'Physical units in one priced package','1');
+  assert.match(await p.locator('[data-cost-subtotal]').innerText(),/129.00 CAD/);
+  await p.selectOption('#sb-role-state-capture','retained');
+  assert.equal(await capture.getByLabel('Physical units already owned or included').inputValue(),'');
+  await enter(capture,'Physical units already owned or included','1');
+  assert.match(await capture.innerText(),/No additional units/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   let out=await p.locator('#sb-purpose-result-body').innerText();
-  assert.match(out,/1 documented headphone output/);assert.match(out,/My distribution amp/);assert.match(out,/Known accessory quotes: 30.00 CAD/);
-  assert.match(out,/My XLR lead/);assert.match(out,/1 owned\/included · 0 additional unit/);
+  assert.match(out,/1 documented headphone output/);assert.match(out,/My distribution amp/);assert.match(out,/Known selected-parts subtotal: 30.00 CAD/);
+  assert.match(out,/My XLR lead/);assert.match(await lead.innerText(),/No additional units to purchase/);
+  assert.equal(await p.locator('#sb-part-distribution-quote').count(),0);
+  assert.doesNotMatch(out,/Known accessory quotes:/);
+  await p.fill('#sb-part-distribution-name','Other amp');await p.locator('#sb-purpose-form button[type=submit]').click();
+  assert.equal(await dist.getByLabel(/Local price per package/).inputValue(),'');
+  await p.fill('#sb-part-distribution-name','My distribution amp');await p.locator('#sb-purpose-form button[type=submit]').click();
+  assert.equal(await dist.getByLabel(/Local price per package/).inputValue(),'30');
   await p.selectOption('#sb-monitor-mix','independent');assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Independent headphone mixes/);
-  await p.selectOption('#sb-monitor-mix','shared');await p.selectOption('#sb-price-region','US');assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Known accessory quotes: 0.00 USD/);
+  await p.selectOption('#sb-monitor-mix','shared');await p.selectOption('#sb-price-region','US');assert.equal(await dist.getByLabel(/Local price per package/).inputValue(),'');assert.doesNotMatch(await p.locator('#sb-purpose-result-body').innerText(),/30.00 USD/);
   await p.selectOption('#sb-price-region','CA');await p.selectOption('#sb-recording-host','camera');assert.match(await p.locator('#sb-purpose-result-body').innerText(),/does not match the illustrated connection/);
   await p.selectOption('#sb-recording-host','computer');await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
-  assert.equal(await p.inputValue('#sb-monitor-listeners'),'2');assert.equal(await p.inputValue('#sb-part-distribution-quote'),'30');
+  assert.equal(await p.inputValue('#sb-monitor-listeners'),'2');assert.equal(await dist.getByLabel(/Local price per package/).inputValue(),'30');
   assert.equal(await p.inputValue('#sb-recording-host-name'),'My laptop');
   await p.selectOption('#sb-purpose-select','songwriter');await p.locator('#sb-direct-sources summary').click();await p.fill('#sb-direct-count','1');await p.fill('#sb-direct-name-0','My guitar');
   await p.locator('#sb-purpose-form button[type=submit]').click();assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Instrument connections/);
   await p.selectOption('#sb-purpose-select','drums');await p.fill('#sb-purpose-count','0');await p.selectOption('#sb-direct-type-0','stereo');await p.fill('#sb-direct-name-0','My drum module');
   await p.locator('#sb-purpose-form button[type=submit]').click();out=await p.locator('#sb-purpose-result-body').innerText();assert.match(out,/Line channel connections/);assert.doesNotMatch(out,/XLR microphone cables/);
-  await p.getByRole('button',{name:'Start again'}).click();await p.waitForFunction(()=>document.querySelector('#sb-purpose-status').textContent.includes('Ready'));assert.equal(await p.inputValue('#sb-part-distribution-quote'),'');assert.equal(await p.inputValue('#sb-monitor-listeners'),'1');
+  await p.getByRole('button',{name:'Start again'}).click();await p.waitForFunction(()=>document.querySelector('#sb-purpose-status').textContent.includes('Ready'));assert.equal(await p.inputValue('#sb-part-distribution-name'),'');assert.equal(await p.inputValue('#sb-part-distribution-state'),'missing');assert.equal(await p.inputValue('#sb-monitor-listeners'),'1');
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
   assert.deepEqual(errors,[]);await p.close();console.log('BUILDER_NEXT_STEPS_OK '+width);
  }

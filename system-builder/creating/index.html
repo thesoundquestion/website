@@ -79,8 +79,8 @@
     </div>
     <p class="sb-help" id="sb-price-evidence" role="status">The pricing preference only influences models with verified recent local retail evidence. It never replaces a necessary feature or proves sound quality.</p>
     <details class="sb-own-equipment">
-      <summary>I already own some equipment (optional)</summary>
-      <p>Choose only the things you already own. Leave everything else blank and we'll suggest examples. If a model is missing from our catalogue, type its exact name; we'll include it but won't invent specifications.</p>
+      <summary>Equipment I own or plan to buy (optional)</summary>
+      <p>Choose exact equipment you already own or plan to buy, or leave a role unresolved. Blank choices show examples. Unlisted equipment needs verification.</p>
       <div class="sb-grid">
         <label class="sb-field sb-capture" for="sb-purpose-microphone">My microphone<select id="sb-purpose-microphone"></select>
           <input id="sb-purpose-microphone-other" maxlength="110" placeholder="Or enter my exact model">
@@ -104,13 +104,15 @@
 <label class="sb-field">Number of direct sources <input id="sb-direct-count" type="number" min="0" max="8" step="1" value="0"></label>
 <div id="sb-direct-list" class="sb-grid"></div></details>
 <label class="sb-field">Recording or streaming destination <select id="sb-recording-host"><option value="computer">Computer and recording software</option><option value="recorder">Standalone recorder (verify actual inputs and recording media)</option><option value="camera">Camera / phone (verify actual input and recording app)</option><option value="unknown">Not chosen yet</option></select><input id="sb-recording-host-name" maxlength="110" placeholder="Exact computer, recorder, camera or phone model (optional)"></label>
-<label class="sb-inline sb-recording-detail"><input id="sb-recording-host-owned" type="checkbox"> I already own the recording destination</label>
+<label class="sb-inline sb-recording-detail"><input id="sb-recording-host-owned" type="checkbox"> Keep this exact recording destination (confirm its quantity in purchase accounting)</label>
+<label class="sb-field sb-recording-detail">Recording or streaming program <input id="sb-software-name" maxlength="110" placeholder="Exact program (optional)"></label>
+<label class="sb-inline sb-recording-detail"><input id="sb-software-owned" type="checkbox"> Already available to use</label>
 <fieldset class="sb-panel sb-recording-detail" id="sb-monitor-plan"><legend>How will you hear the recording?</legend>
 <div class="sb-grid"><label class="sb-field">Monitoring path<select id="sb-monitor-path"><option value="direct">Directly through the recording device</option><option value="software">Through the recording program</option><option value="host">Through the computer, camera or recorder output</option><option value="none">No live headphone monitoring</option></select></label>
 <label class="sb-field">People listening at once<input id="sb-monitor-listeners" type="number" min="0" max="32" step="1" value="1"></label>
 <label class="sb-field">What should they hear?<select id="sb-monitor-mix"><option value="shared">Same mix for everyone</option><option value="independent">Separate mixes for each person</option></select></label></div>
 <p class="sb-field-explain">Direct monitoring can reduce the delay between playing and hearing yourself. Separate mixes need independently routed outputs, not just more headphone sockets.</p></fieldset>
-<details class="sb-recording-detail" id="sb-connection-parts"><summary>Choose cables, accessories and owned quantities</summary><p>Enter only actual choices. Leave unknown models or prices blank. Quotes are per physical unit or connection shown, for the region you select; check retail package quantities separately.</p><div id="sb-connection-parts-list" class="sb-grid"></div></details>
+<details class="sb-recording-detail" id="sb-connection-parts"><summary>Choose cables and accessories</summary><p>Select the actual accessory and whether to keep it or buy it. Enter physical owned quantities and local package quotes in the results. Old role-only quotes and quantities must be confirmed again for the exact model. Power requirements are checked separately.</p><div id="sb-connection-parts-list" class="sb-grid"></div></details>
 <details id="sb-source-slots" hidden><summary>Choose the individual microphone models and positions</summary><p>Choose each microphone separately. The first slot can reuse the microphone above. Leave unknown positions unresolved; the example is not a purchase instruction.</p><div id="sb-source-slot-list" class="sb-grid"></div></details>
     <div class="sb-actions"><button class="button button-primary" type="submit">Build my creating setup</button></div>
     <p class="sb-help">No account, live price feed or paid AI is needed. The Builder suggests real example models and explains the missing pieces; <a href="/system-check/compare/">Compare My Gear</a> shows source-backed microphone, interface and mixer specifications, including documented inputs, outputs and track limits.</p>
