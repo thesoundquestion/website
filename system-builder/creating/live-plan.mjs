@@ -8,6 +8,24 @@ export const liveAccessoryRoles=Object.freeze({
 const number=(v,min,max,fallback)=>{const n=Number(v);return Number.isInteger(n)&&n>=min&&n<=max?n:fallback;};
 const ports=(r,d)=>r?.connections?.[d]?.map(p=>p.type)||[];
 const name=(s)=>s?.pick?.model||s?.title||'Unselected component';
+// Only allocate physical channels where the catalogue identifies a distinct
+// mono channel group. Stereo-labelled sockets and USB tracks are not extra mic inputs.
+export function allocateLiveInputs(mixer,count,direct=[],diCount=0,labels=[]){
+ const inputs=ports(mixer,'inputs'),pre=mixer?.facts?.micPreampCount?.value;
+ const hiz=direct.filter(s=>s.type==='hiz');
+ if(!Number.isInteger(diCount)||diCount<0||diCount>hiz.length)return {status:'unknown',lines:[],reason:'Choose how many instrument sources actually use a DI.'};
+ if(diCount>0&&diCount<hiz.length)return {status:'unknown',lines:[],reason:'Some instruments use a DI. Identify which individual instruments and their actual output levels before assigning mixer inputs.'};
+ const required=[...Array.from({length:count},(_,i)=>({label:labels[i]||'Microphone '+(i+1),role:'mic'})),...direct.flatMap((s,i)=>{
+  const label=s.name||'Direct source '+(i+1);
+  return s.type==='stereo'?[{label:label+' left',role:'line'},{label:label+' right',role:'line'}]:[{label,role:s.type==='hiz'&&diCount===hiz.length?'di':s.type}];
+ })];
+ const micCount=required.filter(s=>['mic','di'].includes(s.role)).length;
+ if(Number.isInteger(pre)&&pre<micCount)return {status:'limit',lines:[],reason:'Published microphone input capacity is insufficient for the microphones and DI outputs.'};
+ const mono=inputs.includes('four_mono_mic_line_channels_xlr')||inputs.includes('four_xlr_mic_preamp_inputs_with_line_inputs_same_mono_channels')?4:inputs.includes('eight_mono_xlr_trs_combo_mic_line_inputs')?8:0;
+ if(required.some(s=>s.role==='hiz'))return {status:'unknown',lines:[],reason:'Verify the exact high-impedance instrument inputs or choose a suitable DI before assigning channels.'};
+ if(!mono||pre!==mono||required.length>mono)return {status:'unknown',lines:[],reason:'The complete physical mixer channel layout for these sources is unverified; check the remaining line input pairs and input modes in the manual.'};
+ return {status:'documented',lines:required.map((s,i)=>s.label+' → mixer mono channel '+(i+1)+' ('+(s.role==='di'?'DI output to microphone input':s.role==='mic'?'microphone input':'line input')+')'),reason:'Documented mono input group can accommodate this plan; confirm gain, DI output level and phantom switching before connecting.'};
+}
 export function applyLivePlan(catalog,plan,input,accessoryRoles){
  const cfg=input.connectionPlan;
  if(plan.mode!=='live'||!cfg||cfg.accounting!=='identity'||!['powered','passive'].includes(cfg.liveTopology))return plan;
@@ -20,6 +38,11 @@ export function applyLivePlan(catalog,plan,input,accessoryRoles){
  const main=outputs.filter(v=>/main|master/.test(v));
  const add=(key,qty,purpose,detail)=>{if(qty>0)stages.push(identityAccessoryStage(key,liveAccessoryRoles[key]||accessoryRoles[key],purpose,qty,detail,cfg.parts?.[key]));};
  const steps=[main.length?name(mixer)+' documents these main outputs: '+main.map(v=>v.replaceAll('_',' ')).join(', ')+'. Confirm their connector and signal level.':'The exact mixer main output is not verified. Identify a suitable line-level output before connecting the audience system.'];
+ const labels=stages.filter(s=>s.key==='mic'||/^mic_\d+$/.test(s.key)).map(s=>s.title+(s.pick?.model?' — '+s.pick.model:''));
+ const allocation=allocateLiveInputs(m,count,direct,di,labels);
+ steps.unshift(allocation.reason,...allocation.lines);
+ if(allocation.status!=='documented')plan.messages.push(allocation.reason);
+ const aux=outputs.filter(v=>/aux|monitor_out/.test(v));
  if(passive){
   add('live_amp',1,'Amplify the mixer line signal for passive PA speakers.','Choose a suitable PA amplifier; verify channel count, rated minimum load, continuous output, protection and ventilation.');
   add('live_passive_pa',cabinets,'Convert amplifier output into audience sound.','Choose the exact passive PA cabinets. Verify impedance, power handling, wiring per amplifier channel and manufacturer limits before connecting.');
@@ -44,6 +67,7 @@ export function applyLivePlan(catalog,plan,input,accessoryRoles){
   add('live_monitor',monitors,'Let performers hear the mix.','Choose the exact powered monitor; verify mixer auxiliary or monitor sends, signal level and whether a separate mix is supported.');
   add('live_monitor_cables',monitors,'Connect the stage monitors.','Verify line-level send and input; never connect speaker power to a powered monitor.');
   steps.push('Check the mixer auxiliary sends (separate monitor feeds) and the actual monitor input. A second output does not prove an independent mix.');
+  steps.push(aux.length?'Documented monitor outputs: '+aux.map(v=>v.replaceAll('_',' ')).join(', ')+'. Verify the mix and output level.':'The separate monitor send is not documented in this catalogue entry; verify the mixer manual before buying or connecting the monitor.');
  }else steps.push('No separate stage monitors selected. Check whether performers can hear enough without them.');
  stages.push({key:'power',title:'Power supplies and safe placement',purpose:'Check every powered device and the venue before use.',need:'verify',quantity:1,pick:null,alternatives:[],checks:['Verify the mixer, amplifier or powered cabinets, any powered DI and monitors against their actual supply ratings.','Confirm safe mounting, cable routing, feedback control and venue electrical capacity. Start at low gain and raise levels gradually.'],detail:'This is a verification checklist, not a single retail power supply.'});
  steps.push('Check coverage, safe placement, feedback and usable sound level at the actual venue. Cabinet quantity alone cannot establish coverage or loudness.');

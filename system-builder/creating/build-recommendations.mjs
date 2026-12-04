@@ -8,7 +8,7 @@ import {regionalPriceLabel} from '../../equipment/price-tier-client.mjs';
 import {validPricePreference} from '../../equipment/price-preference.mjs';
 import {allocateRecordingInputs} from './input-allocation.mjs';
 import {applyCreatingConnections,accessoryRoles} from './connection-plan.mjs';
-import {applyLivePlan} from './live-plan.mjs';
+import {applyLivePlan,allocateLiveInputs} from './live-plan.mjs';
 import {resolveCreatingRole} from './role-choice.mjs';
 import {assessRecordingChain} from '../../equipment/recording-chain-check.mjs';
 
@@ -102,12 +102,12 @@ function microphoneRank(record,mode){
   if(mode==='podcast'&&tags.includes('podcasting'))score+=4;
   return score;
 }
-function captureQualifies(record,{count,independent,live,phantom,directSources=[]}){
+function captureQualifies(record,{count,independent,live,phantom,directSources=[],liveDI=0}){
   if(!has(record,'audio_interface')&&!has(record,'mixer_recorder'))return false;
   const preamps=fact(record,'micPreampCount');
   if(!Number.isInteger(preamps)||preamps<count)return false;
   if(phantom&&fact(record,'hasPhantom48v')!==true)return false;
-  if(directSources.length&&allocateRecordingInputs(record,count,directSources,independent).status!=='documented')return false;
+  if(directSources.length&&(live?allocateLiveInputs(record,count,directSources,liveDI):allocateRecordingInputs(record,count,directSources,independent)).status!=='documented')return false;
   if(live){
     // A live mixer needs a documented output route, not just USB to a laptop.
     return has(record,'mixer_recorder')&&record.connections.outputs.some(x=>/main|master/.test(x.type));
@@ -272,7 +272,7 @@ function recordingSetupGuide({mode,count,requestedRoute,route,mic,capture,captur
 export function buildCreatingSystem(catalog,{
   mode='vocal',microphoneCount=1,independentTracks=false,micConnection='xlr',
   includeMonitors=false,region='CA',pricePreference='any',prices=null,
-  owned={},ownedNames={},mixedPhantom=false,mixedIds=null,directSources=[],roleChoices={}
+  owned={},ownedNames={},mixedPhantom=false,mixedIds=null,directSources=[],roleChoices={},connectionPlan={}
 }={}){
   if(!Array.isArray(catalog?.records))throw new TypeError('Shared equipment catalogue required');
   if(!CREATING_GOALS[mode])throw new RangeError('Unknown creating goal');
@@ -310,7 +310,7 @@ export function buildCreatingSystem(catalog,{
   const directUSB=chosenPath==='usb'&&count===1&&routeSupports(mic,chosenPath);
   const directCamera=chosenPath==='camera_trs'&&routeSupports(mic,chosenPath);
   const directPhone=chosenPath==='phone_trrs'&&routeSupports(mic,chosenPath);
-  const captureRule={count,independent,live,phantom:requiresPhantom,directSources};
+  const captureRule={count,independent,live,phantom:requiresPhantom,directSources,liveDI:Number(connectionPlan?.liveDI??0)};
   if(directUSB){
     stages.push(stage('capture','Computer microphone connection',
       'The chosen USB microphone can connect to the computer without a second external microphone interface.',{
@@ -467,7 +467,7 @@ export function buildCreatingProposal(catalog,input={}){
   if(replacement){kept.push(mic.model);changes.push('Keep '+mic.model+' for another suitable job. This plan needs a different microphone connection; the proposed example uses '+replacement.model+'.');plan=candidate;}else owned.mic=mic.id;
  }
  const actualMic=()=>from(catalog,plan.stages.find(x=>x.key==='mic')?.pick?.id);
- const rule=()=>({count,independent:plan.settings.independentTracks,live:mode==='live',phantom:count>0&&(selections?mixedPhantom:fact(actualMic(),'requires48v')===true),directSources});
+ const rule=()=>({count,independent:plan.settings.independentTracks,live:mode==='live',phantom:count>0&&(selections?mixedPhantom:fact(actualMic(),'requires48v')===true),directSources,liveDI:Number(input.connectionPlan?.liveDI??0)});
  const c=plan.stages.find(x=>x.key==='capture');
  if(!roleChoices.capture&&capture&&plan.settings.route==='xlr'&&c?.pick?.id===capture.id&&!captureQualifies(capture,rule())){
   delete owned.capture;const candidate=build(),replacement=candidate.stages.find(x=>x.key==='capture')?.pick;

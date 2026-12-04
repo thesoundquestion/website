@@ -36,7 +36,7 @@ async function roundtrip(p,key,id){
  await p.goBack();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
  assert.match(await cost(p,'stands').getByLabel(/Local price per package/).inputValue(),/^25$/);
 }
-const allGoals=['songwriter','drums','band','podcast','stream'];
+const allGoals=['songwriter','drums','band','podcast','stream','live','ownership'];
 const goals=process.env.TSQ_TEST_GOALS?process.env.TSQ_TEST_GOALS.split(','):allGoals;
 assert.ok(goals.length&&goals.every(g=>allGoals.includes(g)));
 const failures=[];
@@ -48,8 +48,39 @@ try{
     await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
     await p.goto(base+'/system-builder/creating/');await p.waitForFunction(()=>document.querySelector('#sb-purpose-status').textContent.includes('Ready'));
     assert.equal(await p.inputValue('#sb-purpose-select'),'vocal');
-    await p.selectOption('#sb-purpose-select',goal);
-    if(goal==='stream'){
+    await p.selectOption('#sb-purpose-select',goal==='ownership'?'vocal':goal);
+    if(goal==='live'){
+     await p.fill('#sb-purpose-count','2');await open(p,'.sb-own-equipment');
+     await choose(p,'input','research/mixer_recorder/yamaha-mg10xu');await p.selectOption('#sb-role-state-capture','retained');
+     await choose(p,'pa','research/speaker/qsc-k12-2-pa');await p.selectOption('#sb-role-state-pa','retained');
+     await slot(p,1,'Singer',sm58,true);await slot(p,2,'Guitar amp',sm57,true);
+     await open(p,'#sb-direct-sources');await p.fill('#sb-direct-count','2');await direct(p,0,'hiz','Bass');await direct(p,1,'line','Keys');
+     await p.fill('#sb-live-di','1');await p.fill('#sb-live-monitors','1');
+     for(const [key,name] of [['mic_cables','My XLR leads'],['stands','My microphone stands'],['instrument_cables','My bass lead'],['line_cables','My keys lead'],['live_di','My DI'],['live_di_cables','My DI output lead'],['live_pa_cables','My PA line leads'],['live_stands','My speaker mounts'],['live_monitor','My stage monitor'],['live_monitor_cables','My monitor lead']])await part(p,key,name);
+     await submit(p);const out=await text(p);
+     assert.match(out,/Singer — Shure SM58 → mixer mono channel 1/);assert.match(out,/Guitar amp — Shure SM57 → mixer mono channel 2/);assert.match(out,/Bass → mixer mono channel 3/);assert.match(out,/Keys → mixer mono channel 4/);assert.match(out,/Mixer line output → powered PA line input/);assert.match(out,/separate monitor send is not documented/);
+     assert.equal(await role(p,'live_amp').count(),0);assert.equal(await role(p,'live_monitor').count(),1);
+     for(const [k,n] of [['capture','1'],['mic_1','1'],['mic_2','1'],['mic_cables','2'],['stands','2'],['live_di','1'],['live_di_cables','1'],['live_pa_cables','2'],['live_monitor','1'],['live_monitor_cables','1']])await own(p,k,n);
+     await enter(cost(p,'pa'),'Physical units already owned or included','1');await enter(cost(p,'pa'),/Local price per package/,'450');await enter(cost(p,'pa'),'Physical units in one priced package','1');assert.match(await cost(p,'pa').innerText(),/1 additional physical unit.*450\.00 CAD/);
+     await p.selectOption('#sb-live-topology','passive');assert.equal(await role(p,'pa').count(),0);assert.match(await text(p),/Never connect speaker-level power output/);assert.match(await text(p),/verify combined load/);
+     await part(p,'live_amp','My power amplifier');await part(p,'live_passive_pa','My passive speakers','planned');await part(p,'live_speaker_cables','My speaker cables');await submit(p);
+     await own(p,'live_amp');await own(p,'live_speaker_cables','2');await enter(cost(p,'live_passive_pa'),/Local price per package/,'600');await enter(cost(p,'live_passive_pa'),'Physical units in one priced package','2');assert.match(await cost(p,'live_passive_pa').innerText(),/1 retail package.*600\.00 CAD/);
+     await p.selectOption('#sb-live-topology','powered');assert.equal(await cost(p,'live_amp').count(),0);assert.equal(await p.inputValue('#sb-purpose-pa'),'research/speaker/qsc-k12-2-pa');assert.equal(await cost(p,'pa').getByLabel(/Local price per package/).inputValue(),'450');
+     await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);assert.equal(await p.inputValue('#sb-live-topology'),'powered');assert.equal(await p.inputValue('#sb-slot-model-2'),sm57);assert.equal(await cost(p,'pa').getByLabel(/Local price per package/).inputValue(),'450');
+     await p.selectOption('#sb-live-topology','passive');assert.equal(await cost(p,'live_passive_pa').getByLabel(/Local price per package/).inputValue(),'600');assert.match(await p.locator('[data-cost-complete]').innerText(),/Complete compatible-system total not established/);
+    }else if(goal==='ownership'){
+     await p.fill('#sb-purpose-count','1');await common(p,duo);await choose(p,'microphone',at2020);await p.selectOption('#sb-role-state-mic','planned');await submit(p);
+     await own(p,'capture');await own(p,'headphones');await own(p,'recording_host');await own(p,'software');await own(p,'host_cable');await own(p,'mic_cables');
+     await enter(cost(p,'stands'),'Physical units already owned or included','0');await enter(cost(p,'stands'),/Local price per package/,'25');await enter(cost(p,'stands'),'Physical units in one priced package','1');
+     await enter(cost(p,'mic'),/Local price per package/,'100');await enter(cost(p,'mic'),'Physical units in one priced package','1');assert.match(await p.locator('[data-cost-subtotal]').innerText(),/125\.00 CAD/);
+     await roundtrip(p,'mic',at2020);assert.equal(await cost(p,'mic').getByLabel(/Local price per package/).inputValue(),'100');
+     await open(p,'.sb-own-equipment');await choose(p,'microphone',sm58);assert.equal(await cost(p,'mic').getByLabel(/Local price per package/).inputValue(),'');assert.match(await p.locator('[data-cost-subtotal]').innerText(),/25\.00 CAD/);
+     await p.selectOption('#sb-role-state-mic','missing');assert.equal(await cost(p,'mic').count(),0);assert.match(await p.locator('[data-cost-selected]').innerText(),/incomplete/);
+     await choose(p,'microphone',at2020);await p.selectOption('#sb-role-state-mic','planned');assert.equal(await cost(p,'mic').getByLabel(/Local price per package/).inputValue(),'100');
+     await p.selectOption('#sb-price-region','US');assert.equal(await cost(p,'mic').getByLabel(/Local price per package/).inputValue(),'');assert.match(await cost(p,'capture').innerText(),/No additional units to purchase/);
+     await p.selectOption('#sb-price-region','CA');assert.equal(await cost(p,'mic').getByLabel(/Local price per package/).inputValue(),'100');assert.match(await p.locator('[data-cost-subtotal]').innerText(),/125\.00 CAD/);
+     await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);assert.match(await p.locator('[data-cost-subtotal]').innerText(),/125\.00 CAD/);assert.match(await p.locator('[data-cost-complete]').innerText(),/Complete compatible-system total not established/);
+    }else if(goal==='stream'){
      await p.fill('#sb-purpose-count','1');await common(p,duo);await choose(p,'microphone','research/microphone/elgato-wave3-mk2');await p.selectOption('#sb-role-state-mic','retained');await p.selectOption('#sb-mic-route','usb');
      await p.selectOption('#sb-desktop-audio','software');await p.selectOption('#sb-remote-guest','remote');await p.selectOption('#sb-monitor-path','software');await submit(p);
      assert.match(await role(p,'capture').innerText(),/No additional purchase/);assert.equal(await role(p,'mic_cables').count(),0);assert.match(await role(p,'desktop_audio').innerText(),/Capture the game or app once/);assert.match(await role(p,'guest_return').innerText(),/excludes their own voice/);assert.equal(await cost(p,'guest_return').count(),0);
