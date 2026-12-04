@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base=process.env.TSQ_PREVIEW_URL||'http://127.0.0.1:8766';
 const browser=await chromium.launch({...(process.env.TSQ_CHROMIUM?{executablePath:process.env.TSQ_CHROMIUM}:{channel:'chrome'}),headless:true,args:['--no-sandbox']});
+const widths=process.env.TSQ_TEST_WIDTH?[Number(process.env.TSQ_TEST_WIDTH)]:[1365,390,320];
+assert.ok(widths.every(w=>[1365,390,320].includes(w)));
 try{
- for(const width of [1365,390,320]){
+ for(const width of widths){
   const p=await browser.newPage({viewport:{width,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   await p.goto(base+'/system-check/subwoofer/?source=WiiM%20Amp&sub=Edifier%20T5');

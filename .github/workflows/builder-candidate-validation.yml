@@ -49,7 +49,7 @@ jobs:
           node --version
           git rev-parse 'HEAD^{tree}'
       - run: node scripts/build-public-site.mjs
-      - name: Run all six packaged Builder browser suites
+      - name: Run packaged Builder browser and individual-goal acceptance suites
         shell: bash
         run: |
           set -euo pipefail
@@ -61,10 +61,27 @@ jobs:
           failed=0
           for suite in digital-builder-browser.smoke vinyl-builder-browser.smoke community-browser-smoke builder-real-model-acceptance.browser builder-next-steps-browser.smoke four-speaker-browser.smoke; do
             echo "RUN $suite"
-            if timeout 180s node "tests/$suite.mjs"; then
+            if [ "$suite" = builder-next-steps-browser.smoke ]; then
+              for width in 1365 390 320; do
+                if TSQ_TEST_WIDTH="$width" timeout 180s node "tests/$suite.mjs"; then
+                  echo "PASS $suite $width"
+                else
+                  echo "FAIL $suite $width"
+                  failed=1
+                fi
+              done
+            elif timeout 180s node "tests/$suite.mjs"; then
               echo "PASS $suite"
             else
               echo "FAIL $suite"
+              failed=1
+            fi
+          done
+          for width in 1365 390 320; do
+            if TSQ_TEST_WIDTH="$width" timeout 180s node tests/creating-goal-acceptance.browser.mjs; then
+              echo "PASS creating-goal-acceptance $width"
+            else
+              echo "FAIL creating-goal-acceptance $width"
               failed=1
             fi
           done
