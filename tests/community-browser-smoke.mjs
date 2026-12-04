@@ -52,6 +52,12 @@ try{
   await page.locator('#cartridge').selectOption('changed');
   assert.match(await page.locator('#vinyl-assumptions').innerText(),/Keep the fitted cartridge/);
   assert.doesNotMatch(await page.locator('#vinyl-flow').innerText(),/AT-VM95E/);
+  await page.reload();
+  await visible('#vinyl-assumptions');
+  assert.equal(await page.locator('#cartridge').inputValue(),'changed');
+  assert.match(await page.locator('#vinyl-assumptions').innerText(),/Keep the fitted cartridge/);
+  await page.getByRole('button',{name:'Start again',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('#check')?.disabled===false&&!document.querySelector('#deck').value);
   await check('bare and used turntable choices');
   await visit('/system-check/subwoofer/?source=WiiM%20Amp%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
   assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Amp Ultra');

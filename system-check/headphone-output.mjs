@@ -8,6 +8,7 @@ const result = document.getElementById('hp-result');
 const query = new URLSearchParams(location.search);
 let catalog;
 let loading = false;
+import {rememberPanel} from '../system-builder/remember-panel.mjs';
 
 function paragraph(parent, text) {
   const p = document.createElement('p');
@@ -63,6 +64,7 @@ async function load() {
       const requested = query.get(key);
       if (requested && Array.from(select.options).some(option => option.value === requested)) select.value = requested;
     }
+    rememberPanel(panel,'headphone').restore();
     render();
   } catch {
     result.textContent = 'Equipment information could not be loaded. Close and reopen this section to try again.';

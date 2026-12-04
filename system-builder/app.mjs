@@ -2043,9 +2043,9 @@ document.addEventListener('DOMContentLoaded', () => {
     else experiments.push('Confirm L/R polarity, placement symmetry and room/setup constraints before attributing congestion or imaging issues to a component.');
     if (data.get('keepWorking') && anyOwned) experiments.unshift('Run your present setup through System Check first. If it already meets your level, connectivity and tonal needs, no upgrade may be necessary.');
     list(first,experiments);
-    const referrals = addText(first,'p','Cross-check rather than inventing numbers: ');
-    const currentCheck=checkerHandoffLink({architecture:'passive_separates',speakerModel:own.speaker.name,amplifierModel:own.amp.name},request);
-    const poweredModel=own.speaker.name&&isPoweredSpeakerRecord(own.speaker.record)?own.speaker.name:null;
+    const referrals = addText(first,'p','Check the setup in more detail. ');
+    const currentCheck=checkerHandoffLink({architecture:'passive_separates',speakerModel:own.speaker.record?.model,amplifierModel:own.amp.record?.model},request);
+    const poweredModel=own.speaker.record&&isPoweredSpeakerRecord(own.speaker.record)?own.speaker.record.model:null;
     const profileTarget=listeningTarget(request);
     const poweredQuery=new URLSearchParams({powered:'1',model:poweredModel||'',distanceFt:String(distanceFt),average:String(profileTarget.average),gap:String(profileTarget.gap)});
     link(referrals,poweredModel?'/system-check/?'+poweredQuery:currentCheck,'System Check with your selected equipment and listening goal');

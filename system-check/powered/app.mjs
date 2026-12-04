@@ -1,6 +1,9 @@
 import {POWERED_ACOUSTIC_RECORDS,poweredListeningAssessment} from '../../system-builder/powered-output-evidence.mjs';
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+import {rememberPanel} from '../../system-builder/remember-panel.mjs';
+import {listeningTarget} from '../../system-builder/listening-target.mjs';
 const select=$('powered-model');
+select.append(new Option('Choose your exact model',''));
 for(const record of Object.values(POWERED_ACOUSTIC_RECORDS)){
  const option=document.createElement('option');
  option.value=record.model;option.textContent=record.model;select.append(option);
@@ -27,9 +30,23 @@ if(Number.isFinite(d)&&d>=0.5&&d<=300&&q.has('distance'))$('powered-distance').v
 else if(!q.has('distance'))$('powered-distance').value='';
 if(['quiet','moderate','high'].includes(q.get('level')))$('powered-level').value=q.get('level');
 if(['1','2'].includes(q.get('count')))$('powered-count').value=q.get('count');
+const average=$('powered-average'),gap=$('powered-gap');
+function preset(){
+ const t=listeningTarget({level:$('powered-level').value});
+ average.value=t.average;gap.value=t.gap;
+}
+preset();
+if(q.has('average')&&q.has('gap')){average.value=q.get('average');gap.value=q.get('gap');}
+$('powered-level').addEventListener('change',preset);
+const memory=rememberPanel($('powered-form'),'powered');
+memory.restore();
 function nextSteps(lines){const box=$('powered-next');box.replaceChildren();if(!lines.length)return;const h=document.createElement('h3');h.textContent='What to do next';const ul=document.createElement('ul');for(const line of lines){const li=document.createElement('li');li.textContent=line;ul.append(li);}box.append(h,ul);}
 function render(){
  $('powered-technical').hidden=true;nextSteps([]);
+ const a=average.valueAsNumber,g=gap.valueAsNumber;
+ if(!(a>=40&&a<=115&&g>=0&&g<=45&&a+g<=135)){
+   $('powered-verdict').textContent='Check the average and peak allowance. Their sum must be 135 dB or less.';return;
+ }
  let original=POWERED_ACOUSTIC_RECORDS[select.value];
  if(select.value==='__manual__'){
   const peakRaw=$('powered-manual-peak').value.trim();
@@ -59,7 +76,7 @@ function render(){
    nextSteps(['Check the manufacturer’s manual for the distance used to measure the maximum sound level. Try your existing speakers at a comfortable volume before deciding to replace them.']);return;
  }
  const result=poweredListeningAssessment({...original,units:Number($('powered-count').value)},
- {distanceFt:Number($('powered-distance').value),level:$('powered-level').value});
+ {distanceFt:Number($('powered-distance').value),level:$('powered-level').value,averageDb:a,peakDb:a+g});
  if(!result){$('powered-verdict').textContent='Please enter a valid listening distance.';nextSteps(['Measure from the speakers to where you sit, in feet, and enter that distance.']);return;}
  $('powered-verdict').textContent=result.text;
  const below=result.estimatedPeakDb<result.targetPeakDb||(result.estimatedContinuousDb!==null&&result.estimatedContinuousDb<result.targetAverageDb);
@@ -79,8 +96,8 @@ function render(){
  if(result.source)$('powered-source').href=result.source;
  const url=new URL(location.href);
  for(const [key,value]of Object.entries({model:select.value,distance:$('powered-distance').value,
- level:$('powered-level').value,count:$('powered-count').value}))url.searchParams.set(key,value);
+ average:a,gap:g,level:$('powered-level').value,count:$('powered-count').value}))url.searchParams.set(key,value);
  history.replaceState(null,'',url);
 }
 $('powered-form').addEventListener('submit',e=>{e.preventDefault();render()});$('powered-form').addEventListener('change',render);
-if(q.has('model')&&(q.has('distance')||!select.value))render();
+if(memory.saved||(q.has('model')&&(q.has('distance')||!select.value)))render();

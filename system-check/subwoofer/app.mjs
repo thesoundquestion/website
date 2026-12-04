@@ -30,6 +30,9 @@ for(const [key,field] of [
  const value=q.get(key);
  if(value&&[...$(field).options].some(option=>option.value===value))$(field).value=value;
 }
+import {rememberPanel} from '../system-builder/remember-panel.mjs';
+const memory=rememberPanel($('sub-form'),'subwoofer');
+memory.restore();
 if(!$('sub-source').value||!$('sub-model').value)$('sub-manual').open=true;
 for(const field of ['sub-source','sub-model']){
  $(field).addEventListener('change',()=>{
@@ -75,4 +78,4 @@ function render(){
  history.replaceState(null,'',url);
 }
 $('sub-form').addEventListener('submit',event=>{event.preventDefault();render()});$('sub-form').addEventListener('change',render);
-if(q.has('source')||q.has('sub'))render();
+if(memory.saved||q.has('source')||q.has('sub'))render();

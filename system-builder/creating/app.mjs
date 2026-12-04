@@ -301,7 +301,7 @@ function refreshPlan(manual){
     });
     render(plan);
     status.textContent='Created a suggested setup with '+plan.stages.length+' stages and '+plan.purchased.length+' possible purchases or details to check.';
-    hasRun=true;if(manual)result.scrollIntoView({block:'start',behavior:'auto'});
+    hasRun=true;memory.save();if(manual)result.scrollIntoView({block:'start',behavior:'auto'});
   }catch{
     status.textContent='Could not build this setup. Review the microphone count and options.';
     result.hidden=true;
@@ -309,6 +309,9 @@ function refreshPlan(manual){
 }
 form.addEventListener('submit',event=>{event.preventDefault();refreshPlan(true)});
 form.addEventListener('change',event=>{if(hasRun&&event.target!==mode)refreshPlan(false)});
+import {rememberPanel} from '../remember-panel.mjs';
+const memory=rememberPanel(form,'creating',{extra:()=>({hasRun})});
+memory.restore(['sb-purpose-select','sb-price-region','sb-price-preference']);
 const requested=new URLSearchParams(location.search).get('goal');
 if(requested&&CREATING_GOALS[requested])mode.value=requested;
-showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';if(requested&&catalog)refreshPlan(false);});
+showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';memory.restore();if((requested||memory.saved?.extra?.hasRun)&&catalog)refreshPlan(false);});

@@ -1,5 +1,13 @@
 # Beginner-first Builder output standard
 
+### December 3 draft implementation review
+
+The Listening Builder and its checks use the same quiet, normal and occasionally loud planning targets. Visitors can change the average and the allowance for peaks. A return action applies those numbers and distance without changing owned equipment. The tab remembers form choices. Start again clears the relevant setup.
+
+The six-foot R1700BTs example describes everyday use, possible loss of bass impact and what to try first. It makes no numerical clean-output claim. A used or bare turntable can show an example MM signal path. Cartridge examples require a physical fit check. Unknown prices and unselected parts cannot establish a complete budget. Preserve explicit connection warnings.
+
+The preceding draft passed the desktop and mobile browser smoke runs, including changed targets, owned headphones and conditional vinyl choices. Recheck the latest head separately. Remaining review includes exact model evidence, all tool transitions, physical fit, regional pricing, independent layout inspection and complete release acceptance.
+
 ## Mandatory application and review
 
 This is an owner-confirmed standing requirement for all future customer-facing website implementations, including new tools, equipment ingestion, Builder/Checker results, comparisons, recommendation logic and revisions. Read it at task intake alongside AGENTS.md. Before marking work ready, record a representative default result and missing/conditional-data state, check any applicable safety prohibition, pricing and owned-equipment advice, ensure optional technical details remain accessible, and report automated/browser validation or blockers in the existing PR or handoff. Review new and changed screens and dynamic output states, not just static text. Do not invent an editorial or technical pass when verification is incomplete. No production approval is implied.
