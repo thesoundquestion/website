@@ -4,7 +4,20 @@ import {poweredEvidenceFor} from '../powered-output-evidence.mjs';
 const $=id=>document.getElementById(id);
 const roles={source:'Music player / streamer / CD player',dac:'Separate DAC (only if needed)',controller:'Separate volume controller (only if needed)',amp:'Speaker amplifier',speaker:'Speakers'};
 const key='tsq-digital-builder-v1';
-const blank=()=>({topology:'passive',output:'',volumeMode:'',speakerUnits:'',poweredVolume:'',player:'',region:'CAD',budget:'',owned:{},quotes:{}});
+import {listeningTarget} from '../listening-target.mjs';
+import {poweredPracticalGuidance} from '../../system-check/powered-headroom-model.mjs';
+import {poweredListeningAssessment} from '../powered-output-evidence.mjs';
+const validSeat=({distance,average,gap})=>distance!==''&&average!==''&&gap!==''&&distance>=.5&&distance<=300&&average>=40&&average<=115&&gap>=0&&gap<=45&&Number(average)+Number(gap)<=135;
+function syncSeat(){for(const k of ['distance','level','average','gap'])$('seat-'+k).value=q[k];}
+$('seat-level').addEventListener('change',()=>{
+ q.level=$('seat-level').value;
+ if(q.level!=='custom'){const t=listeningTarget(q);q.average=t.average;q.gap=t.gap;}
+ syncSeat();render();
+});
+for(const k of ['distance','average','gap'])$('seat-'+k).addEventListener('input',ev=>{
+ q[k]=ev.target.value;if(k!=='distance')$('seat-level').value=q.level='custom';render();
+});
+const blank=()=>({distance:6,level:'moderate',average:listeningTarget().average,gap:listeningTarget().gap,topology:'passive',output:'',volumeMode:'',speakerUnits:'',poweredVolume:'',player:'',region:'CAD',budget:'',owned:{},quotes:{}});
 let q=blank(),catalog,priceSignature='';
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 const opt=(v,t)=>new Option(t,v);
@@ -54,6 +67,7 @@ function render(){
  const source=catalog.records.find(r=>r.id===q.source),outputs=digitalPorts(source,'outputs').filter(x=>x!=='network');
  $('digital-port-hint').textContent=source?(outputs.length?'Documented audio outputs on '+source.model+': '+outputs.map(x=>ports[x]).join(', ')+'. Choose the one you will actually use.':'Check the source manual for its audio output.'):q.player==='computer'||q.player==='phone'?'For a computer or phone, enter the exact model if unlisted and confirm USB audio or an analogue output.':'Choose the source model and its actual output; do not assume a connector.';
  $('volume-mode-field').hidden=!q.controller&&!q.dac&&!q.source;
+ $('seat').disabled=$('seat').hidden=q.topology!=='powered';
  $('powered-volume-field').hidden=q.topology!=='powered';
  $('digital-verdict').textContent={blocked:'Change this connection before using it',missing:'Your setup needs more information or equipment',conditional:'Your proposed setup needs a few checks',proposed:'Your proposed connection path'}[plan.status];
  $('digital-result').dataset.verdict=plan.status;
@@ -67,7 +81,19 @@ function render(){
  }
  const links=$('digital-links');links.replaceChildren();
  const amp=catalog.records.find(r=>r.id===q.amp),speaker=catalog.records.find(r=>r.id===q.speaker);
- if(speaker&&q.topology==='powered'&&!plan.blocked.length){const evidence=poweredEvidenceFor({model:speaker.model});const a=node('a','Check listening level for these exact powered speakers');a.href='/system-check/powered/?'+new URLSearchParams({from:'digital',model:evidence?.model||speaker.model,count:'2'});links.append(a,' · A listening-level estimate needs published acoustic output, not amplifier watts.');}
+ if(speaker&&q.topology==='powered'&&!plan.blocked.length){
+  if(!validSeat(q))links.append(node('p','Check the seat distance and levels. Keep the combined peak at or below 135 dB.'));
+  else{
+   const evidence=poweredEvidenceFor({model:speaker.model}),averageDb=Number(q.average),peakDb=averageDb+Number(q.gap),distanceFt=Number(q.distance);
+   const target={averageDb,peakDb,distanceFt};
+   const assessment=poweredListeningAssessment(evidence&&{...evidence,units:2},target);
+   const practical=poweredPracticalGuidance(speaker.model,target);
+   links.append(node('p',distanceFt+' ft · '+averageDb+' dB average / '+peakDb+' dB peak. '+(assessment?.text||practical?.summary||'Try a familiar loud passage at a comfortable level. If bass loses definition, sit closer or turn down. A clean output limit is unavailable for this setup.')));
+   const a=node('a','Check listening level for these exact powered speakers');
+   a.href='/system-check/powered/?'+new URLSearchParams({from:'digital',model:evidence?.model||speaker.model,count:'2',distance:distanceFt,average:averageDb,gap:q.gap,level:q.level});
+   links.append(a);
+  }
+ }
  if(amp&&speaker&&q.topology==='passive'&&!plan.blocked.length){const a=node('a','Check these exact speakers and amplifier');a.href='/system-check/?from=digital&amp='+encodeURIComponent(amp.model)+'&speaker='+encodeURIComponent(speaker.model);links.append(a,' · Return to this setup without replacing any equipment.');}
  showPrice(plan);save();
 }
@@ -75,6 +101,12 @@ async function init(){
  try{catalog=await loadEquipmentCatalog();load();const params=new URLSearchParams(location.search);
  if(params.has('player')&&['computer','streamer','cd','phone'].includes(params.get('player'))){q.player=params.get('player');if(!q.speaker&&!q.amp&&['powered','receiver','passive'].includes(params.get('listen')))q.topology=params.get('listen')==='powered'?'powered':'passive';}
  $('digital-guide').textContent=q.player?'From your guide: '+({computer:'computer',phone:'phone or tablet',cd:'CD player',streamer:'network streamer'}[q.player])+'. Choose its exact model or enter it as unlisted. Existing selected equipment is kept.':'';
+ if(params.get('applySeat')==='1'){
+  const incoming=Object.fromEntries(['distance','average','gap'].map(k=>[k,params.get(k)??'']));
+  if(validSeat(incoming))Object.assign(q,incoming,{level:'custom'});
+  history.replaceState(null,'',location.pathname);
+ }
+ syncSeat();
  $('volume-mode').value=q.volumeMode;$('speaker-units').value=q.speakerUnits;$('powered-volume').value=q.poweredVolume;
  $('topology').value=q.topology;$('output').append(...Object.entries(ports).map(([v,t])=>opt(v,t)));$('output').value=q.output;$('region').value=q.region;$('budget').value=q.budget;
  refreshOptions();$('digital-check').disabled=false;$('digital-status').textContent='Ready. Select the parts you want to use.';
@@ -89,5 +121,5 @@ $('powered-volume').addEventListener('change',()=>{q.poweredVolume=$('powered-vo
 $('speaker-units').addEventListener('change',()=>{q.speakerUnits=$('speaker-units').value;render();});
 $('region').addEventListener('change',()=>{q.region=$('region').value;q.budget='';$('budget').value='';render();});
 $('budget').addEventListener('input',()=>{q.budget=$('budget').value;showPrice(digitalPlan(catalog,q));save();});
-$('digital-reset').addEventListener('click',()=>{q=blank();sessionStorage.removeItem(key);$('topology').value=q.topology;$('output').value='';$('volume-mode').value='';$('speaker-units').value='';$('powered-volume').value='';$('digital-guide').textContent='';$('digital-port-hint').textContent='';$('budget').value='';$('region').value=q.region;refreshOptions();$('digital-result').hidden=true;priceSignature='';});
+$('digital-reset').addEventListener('click',()=>{q=blank();syncSeat();$('seat').hidden=$('seat').disabled=true;sessionStorage.removeItem(key);$('topology').value=q.topology;$('output').value='';$('volume-mode').value='';$('speaker-units').value='';$('powered-volume').value='';$('digital-guide').textContent='';$('digital-port-hint').textContent='';$('budget').value='';$('region').value=q.region;refreshOptions();$('digital-result').hidden=true;priceSignature='';});
 init();

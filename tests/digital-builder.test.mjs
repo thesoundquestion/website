@@ -6,4 +6,14 @@ test('USB conversion explicitly missing, power-only controller explicitly missin
 test('variable output is required for power amplifier, fixed is blocked and speaker packaging is explicit',()=>{const z={...q,amp:'research/amp/fosi-v3-mono',controller:'research/source/wiim-ultra'};assert.ok(digitalPlan(c,z).missing.includes('Confirm variable volume output'));assert.ok(digitalPlan(c,{...z,volumeMode:'fixed'}).blocked.length);assert.equal(digitalPlan(c,{...q,speakerUnits:'pair'}).parts.find(x=>x.role==='speaker').count,1);assert.ok(digitalPlan(c,{...q,speakerUnits:''}).missing.some(x=>x.includes('priced per cabinet')));});
 test('unknown accessory cost cannot establish budget fit',()=>{const p=digitalPlan(c,q),cost=digitalCosts(p,q);assert.equal(cost.complete,false);assert.equal(cost.known,0);});
 test('powered chain preserves selected speakers and never adds a separate amplifier',()=>{const z={...q,topology:'powered',source:'manual',sourceName:'Computer',output:'rca',amp:'',speaker:'research/speaker/edifier-mr3-studio',speakerUnits:'',poweredVolume:'speaker'};const p=digitalPlan(c,z);assert.equal(p.parts.some(x=>x.role==='amp'),false);assert.equal(p.parts.find(x=>x.role==='speaker').count,1);assert.ok(p.warnings.some(x=>x.includes('companion speaker')));assert.ok(digitalPlan(c,{...z,amp:q.amp}).blocked.length);});
+test('Powered wiring follows the actual input and physical package independently of seller pricing',()=>{
+ const base={...q,topology:'powered',source:'manual',sourceName:'Computer',output:'rca',amp:'',dac:'',controller:'',poweredVolume:'speaker'};
+ const mr='research/speaker/edifier-mr3-studio',kali=c.records.find(r=>r.model==='Kali Audio LP-6 V2').id;
+ const leads=z=>digitalPlan(c,{...base,...z}).parts.filter(x=>x.accessory&&/channel lead|stereo cable set|breakout lead|RCA analogue line cable/.test(x.name));
+ assert.deepEqual(leads({speaker:mr}).map(x=>x.count),[1]);
+ assert.deepEqual(leads({speaker:kali,speakerUnits:'pair'}).map(x=>x.count),[2]);
+ assert.deepEqual(leads({speaker:kali,output:'jack'}).map(x=>x.count),[1]);
+ assert.equal(leads({speaker:mr,output:'optical'}).length,0);
+ assert.ok(digitalPlan(c,{...base,speaker:mr,output:'optical'}).missing.some(x=>x.includes('DAC')));
+});
 test('powered speaker cannot be passive load; analogue into separate DAC blocked',()=>{assert.ok(digitalPlan(c,{...q,speaker:'research/speaker/edifier-mr3-studio'}).blocked.length);assert.ok(digitalPlan(c,{...q,output:'rca',dac:'legacy/source/topping-e30-ii-rca'}).blocked.length);});

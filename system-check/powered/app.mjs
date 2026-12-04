@@ -32,9 +32,13 @@ if(['quiet','moderate','high'].includes(q.get('level')))$('powered-level').value
 if(['1','2'].includes(q.get('count')))$('powered-count').value=q.get('count');
 const average=$('powered-average'),gap=$('powered-gap');
 function preset(){
+ if($('powered-level').value==='custom')return;
  const t=listeningTarget({level:$('powered-level').value});
  average.value=t.average;gap.value=t.gap;
 }
+$('powered-level').append(new Option('My own levels','custom'));
+if(q.get('level')==='custom')$('powered-level').value='custom';
+for(const input of [average,gap])input.addEventListener('input',()=>{$('powered-level').value='custom';});
 preset();
 if(q.has('average')&&q.has('gap')){average.value=q.get('average');gap.value=q.get('gap');}
 $('powered-level').addEventListener('change',preset);
@@ -62,6 +66,13 @@ function transferButton(label,adopt){
  transfer.append(button);
 }
 if(q.get('from')==='digital'){
+ const apply=document.createElement('button');apply.type='button';apply.textContent='Apply only distance and levels to my digital setup';
+ apply.addEventListener('click',()=>{
+  const distance=$('powered-distance').valueAsNumber,a=average.valueAsNumber,g=gap.valueAsNumber;
+  if(!(distance>=.5&&distance<=300&&a>=40&&a<=115&&g>=0&&g<=45&&a+g<=135)){transferNote.textContent='Check distance and levels first.';return;}
+  location.assign('/system-builder/digital/?'+new URLSearchParams({applySeat:1,distance,average:a,gap:g}));
+ });
+ transfer.append(apply);
  const back=document.createElement('a');back.href='/system-builder/digital/';back.textContent='Return to your digital setup';transfer.append(back);
  if(q.has('model')&&!Object.hasOwn(POWERED_ACOUSTIC_RECORDS,q.get('model'))){const notice=document.createElement('p');notice.textContent='Selected in your digital setup: '+q.get('model')+'. No matching published output profile is stored. Check its manual; do not substitute another speaker.';transfer.append(notice);}
 }else{

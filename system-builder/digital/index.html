@@ -11,6 +11,12 @@
 <label class="sb-field">Output from your music player<select id="output"><option value="">Not sure / choose an output</option></select></label>
 <div id="digital-rest"></div>
 <label class="sb-field" id="volume-mode-field">Output mode of the selected volume-control device<select id="volume-mode"><option value="">Not sure / confirm before playback</option><option value="variable">Variable (adjustable preamp output)</option><option value="fixed">Fixed / bypass</option></select></label>
+<fieldset id="seat" hidden><legend>What do you want to hear at your seat?</legend>
+<label class="sb-field">Distance (ft)<input id="seat-distance" type="number" min=".5" max="300" step="any" required></label>
+<label class="sb-field">Listening preference<select id="seat-level"><option value="quiet">Quiet</option><option value="moderate">Comfortable</option><option value="high">Occasionally loud</option><option value="custom">My own levels</option></select></label>
+<label class="sb-field">Average (dB)<input id="seat-average" type="number" min="40" max="115" step="any" required></label>
+<label class="sb-field">Brief peaks above average (dB)<input id="seat-gap" type="number" min="0" max="45" step="any" required></label>
+<p>These are planning examples. Dynamic recordings can need more room for peaks than compressed music.</p></fieldset>
 <label class="sb-field" id="powered-volume-field" hidden>Where will you adjust the listening volume?<select id="powered-volume"><option value="">Not sure / check the manual</option><option value="speaker">On the powered speakers</option><option value="external">On a separate adjustable line-level device</option></select></label>
 <label class="sb-field">Speaker shopping unit<select id="speaker-units"><option value="">Not sure / check seller package</option><option value="single">Each cabinet separately (two needed)</option><option value="pair">One boxed stereo pair</option></select></label>
 <p id="digital-port-hint" class="sb-help"></p><p id="digital-guide" class="sb-help"></p>

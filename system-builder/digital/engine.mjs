@@ -115,8 +115,8 @@ export function digitalPlan(c,q){
  if(q.topology==='powered'){
   if(q.amp)blocked.push('Do not connect a separate speaker amplifier to powered speakers. Change the system type or clear the amplifier.');
  }else selected('amp','speaker amplifier',mono?2:1);
- if(receiving&&signal&&!receivingInputs.includes(signal)&&!(!q.dac&&needDac))warnings.push('Confirm a matching '+ports[signal]+' input on '+receiving.model+'; do not connect speaker outputs to line inputs.');
- if(signal)cable(ports[signal]+' cable');
+ if(q.topology!=='powered'&&receiving&&signal&&!receivingInputs.includes(signal)&&!(!q.dac&&needDac))warnings.push('Confirm a matching '+ports[signal]+' input on '+receiving.model+'; do not connect speaker outputs to line inputs.');
+ if(signal&&q.topology!=='powered')cable(ports[signal]+' cable');
  const sp=lookup('speaker'),packageCount=p(sp,'speaker')?.specifications?.unitsPerRetailPackage;
  const boxedPair=packageCount===2||poweredDest?.stereoPackage===true;
  const speakerCount=q.speakerUnits==='pair'?1:q.speakerUnits==='single'?2:boxedPair?1:2;
@@ -135,7 +135,26 @@ export function digitalPlan(c,q){
  if(!q.controller&&!powerOnly&&(!dest||dest.conditional)&&!(q.topology==='powered'&&receiving&&vinylDestination(c,receiving.id)?.volume))warnings.push('Confirm usable volume adjustment on the selected equipment.');
  cable('Power leads / required power supplies (confirm package contents)');
  if(q.topology==='powered'&&boxedPair) cable('Link cable if required (confirm package contents)');
- if(q.topology==='powered'&&sp&&!boxedPair)cable('Separate left/right line leads (confirm connector and package)',2);
+ if(q.topology==='powered'&&signal&&q.speaker){
+  // Retail quantity does not change the physical channel wiring.
+  const inputs=p(sp,'speaker')?.specifications?.physicalInputTypes||[];
+  const matched=receivingInputs.includes(signal);
+  const adapt=analogSignal(signal)&&receivingInputs.includes(signal==='jack'?'rca':'jack');
+  const target=matched?signal:adapt?(signal==='jack'?'rca':'jack'):null;
+  if(!target){
+   missing.push('Confirm a compatible speaker input or choose a converter');
+   warnings.push('No matching '+ports[signal]+' input is documented here. '+(inputs.length?'Listed connections include '+inputs.join(', ').replaceAll('_',' ')+'. ':'')+'Check the manual before buying cables. A plug adapter cannot convert digital audio to analogue.');
+  }else if(digitalSignal(signal)){
+   cable(ports[signal]+' cable');
+   warnings.push('Use the corresponding digital input. Confirm the supported format and how both channels reach the speakers.');
+  }else{
+   const route=ports[signal]+' to '+ports[target];
+   warnings.push('Use the '+ports[target]+' line input. '+(adapt?'Choose a stereo adapter lead with the correct ends. ':'')+'Keep left and right channels separate.');
+   if(boxedPair)cable(route+' stereo cable set');
+   else if(signal==='jack')cable(route+' stereo breakout lead (left and right ends)');
+   else cable(route+' individual channel lead',2);
+  }
+ }
  return {chain,parts,missing:[...new Set(missing)],warnings:[...new Set(warnings)],blocked:[...new Set(blocked)],conversion,volume,
  status:blocked.length?'blocked':missing.length?'missing':warnings.length?'conditional':'proposed'};
 }

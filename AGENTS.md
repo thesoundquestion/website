@@ -1,5 +1,11 @@
 # Website authoring
 
+## Builder execution and acceptance
+
+Use the live private recovery manifest, the product acceptance contract and its ledger. Apply the same complete-chain checks to every Listening, Vinyl and Creating path, including each recording goal. Test every essential role, integrated alternatives, exact and unlisted choices, real ports and direction, physical quantities versus selling units, ownership, regional cost gaps, practical suitability and explicit reversible transfers. Exercise blank, incomplete, incompatible and revised setups on desktop and mobile. Preserve unrelated choices. Record the tested commit, browser journey and CI evidence before passing a row. General regressions alone cannot qualify a workflow.
+
+Reserve bridge IDs before dispatch. Verify inner exit codes. Keep failed candidates and unrelated work intact. On Windows inspect both index and working tree before and after generation. Only restore deployment/lesson-tutor/approved-answers.generated.js when HEAD, index and working bytes agree after CRLF normalization and no mode changed. Stop on any other unexpected difference. Recheck remote HEAD and ancestry before a guarded push. Save the exact result and next action in BUILDER_RECOVERY.json.
+
 Use feet (`ft`) for reader-facing physical distances and room dimensions, and feet per second (`ft/s`) for speeds. Apply this to lessons, worked examples, graph and figure labels, captions, alt text, tutor answers, and downloadable guides. Use inches for small hardware dimensions when appropriate. Keep established audio and electrical units such as Hz, dB, ms, V, W, and Ω.
 
 Convert source distances and round at display time. Preserve the original measurement conditions, including the standard speaker sensitivity test distance of approximately 3.28 ft. Internal calculations may use the source units.
