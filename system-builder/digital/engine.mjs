@@ -51,6 +51,7 @@ function addRole(c,q,plan,role,label){
  const id=q[role],manual=id==='manual',r=find(c,id);
  const name=manual?q[role+'Name']?.trim():r?.model;
  if(!name){plan.missing.push(label);return null;}
+ if(r&&!digitalOptions(c,role,q).some(x=>x.id===id)){plan.blocked.push('The selected '+label+' does not serve that role.');return null;}
  if(!plan.parts.some(x=>x.id===id&&!manual)){
   plan.parts.push({role,id:manual?'manual:'+name:id,name,count:1});plan.chain.push(name);
  }
@@ -89,7 +90,7 @@ function headphones(c,q){
    }
    z.conversion=q.dac?'Connect the player to the converter, then its line output to the headphone device.':digitalSignal(q.output)?'The headphone device must accept and convert the selected digital signal.':'The player already supplies analogue audio. Use a matching line input.';
   }
-  if(output&&digitalSignal(q.output)&&!q.dac&&output.connections.inputs.length&&output.connections.inputs.every(x=>/^(rca_stereo_analog|rca_line|3.5mm_line)$/.test(x.type)))z.blocked.push('This headphone amplifier lists analogue inputs. Choose an analogue player output or add a compatible DAC before the amplifier.');
+  if(output&&digitalSignal(q.output)&&!q.dac&&output.connections?.inputs?.length&&output.connections.inputs.every(x=>/^(rca_stereo_analog|rca_line|3.5mm_line)$/.test(x.type)))z.blocked.push('This headphone amplifier lists analogue inputs. Choose an analogue player output or add a compatible DAC before the amplifier.');
   if(output&&(output.id===source?.id||output.id===dac?.id))z.blocked.push('Use the integrated output once. Remove the duplicated device.');
   supply(z,'Power supply or USB power for the output device (check what is included)');
  }
@@ -99,6 +100,8 @@ function headphones(c,q){
   if(source&&direct)z.warnings.push('Keep the headphone output on '+source.model+' and try it first. Buy an external amplifier only if this output cannot meet your needs.');
   const check=assessHeadphoneChain(c,{headphoneId:hp.id,amplifierId:output.id});
   z.warnings.push(...check.checks.map(x=>x.summary));
+  const connector=check.checks.find(x=>x.code==='connector_evidence');
+  if(connector?.status==='unverified')z.warnings.push(connector.explanation);
   z.special='/system-check/?'+new URLSearchParams({from:'digital',headphoneId:hp.id,headphoneOutputId:output.id})+'#headphone-output';
  }else z.missing.push('Verify headphone load, socket and available output before relying on this pairing');
  return finish(z);
@@ -112,6 +115,7 @@ function withSub(c,q,z){
  if(subName)z.chain[z.chain.length-1]='Separate bass connection from '+(upstream?.model||(roles.includes(q.tap)&&q[q.tap]==='manual'?q[q.tap+'Name']:'')||'the chosen output')+' to '+subName;
  if(!upstream)z.missing.push('Identify which selected device supplies the bass signal. Confirm its actual output.');
  const args={sourceModel:upstream?.model||'',subModel:sub?.model||'',mainBassMode:q.bassMode||'default'};
+ if(upstream&&!upstream.connections?.outputs?.some(x=>/subwoofer|sub_out/i.test(x.type))&&!evaluateSubwooferConnection(args).sourceVerified)z.warnings.push('No dedicated subwoofer output is verified on this device. Do not use speaker terminals as a line output.');
  const r=evaluateSubwooferConnection(args);
  if(r.status==='incompatible')z.blocked.push(r.text);
  else if(!r.compatible)z.missing.push('Confirm matching output and input levels. Never connect speaker terminals to a line input.');
