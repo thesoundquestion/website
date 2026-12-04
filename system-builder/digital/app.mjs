@@ -42,7 +42,7 @@ function choice(role){
  const ml=node('label','Exact unlisted model name');ml.className='sb-field';ml.hidden=select.value!=='manual';
  const input=node('input');input.id=role+'Name';input.maxLength=120;input.value=q[role+'Name']||'';ml.append(input);div.append(ml);
  select.addEventListener('change',()=>{q[role]=select.value;if(role==='sub'){q.bassIn='';q.bassInConnector='';}if(role===q.tap){q.bassOut='';q.bassOutConnector='';}if(['source','dac','controller'].includes(role)){q.volumeMode='';$('volume-mode').value='';}if(role==='speaker'){q.speakerUnits='';$('speaker-units').value='';q.poweredVolume='';$('powered-volume').value='';}ml.hidden=select.value!=='manual';render();if(role==='source'||role==='amp'||role==='sub'||role===q.tap)refreshOptions();});
- input.addEventListener('change',()=>{q[role+'Name']=input.value;render();});
+ input.addEventListener('change',()=>{if(q[role+'Name']!==input.value){if(role==='sub'){q.bassIn='';q.bassInConnector='';$('bass-in').value='';$('bass-in-connector').value='';}if(role===q.tap){q.bassOut='';q.bassOutConnector='';$('bass-out').value='';$('bass-out-connector').value='';}}q[role+'Name']=input.value;render();});
  return div;
 }
 function refreshOptions(){

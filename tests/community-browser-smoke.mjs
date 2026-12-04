@@ -222,7 +222,8 @@ try{
   assert.deepEqual(await ampOptions(),expectedAmps);
   assert.equal(await page.locator('#sb-amp').inputValue(),'Yamaha R-S700');
   await page.reload();await page.waitForFunction(()=>document.querySelector('#sb-amp')?.value==='Yamaha R-S700');
-  await check('complete amplifier dropdown and Yamaha R-S700 selection, pricing reorder and reload');
+  await page.locator('#sb-form button[type="submit"]').click();await visible('#sb-results');assert.match(await page.locator('#sb-result-body').innerText(),/Yamaha R-S700/);
+  await check('complete amplifier dropdown and Yamaha R-S700 selection, pricing reorder, reload and actual submission');
   await context.close();
  }
 }finally{await browser.close();}

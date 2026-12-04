@@ -49,3 +49,13 @@ test('Reported subwoofer levels reject unsafe mismatch and never certify unliste
  const y=digitalPlan(c,{...x,bassOut:'line',bassOutConnector:'rca',bassInConnector:'rca'});assert.ok(y.missing.some(v=>v.includes('matching output')));assert.ok(y.parts.some(r=>r.name==='My sub'));assert.equal(y.special,undefined);assert.ok(y.parts.some(r=>r.name==='RCA line-level signal lead'));
  const powered=digitalPlan(c,{...q,topology:'powered',amp:'',output:'rca',speaker:'research/speaker/kanto-ora4',includeSub:true,tap:'speaker',sub:'research/subwoofer/rsl-speedwoofer-10s-mkii'});assert.ok(powered.warnings.some(v=>v.includes('80 Hz')));assert.ok(powered.parts.some(r=>r.role==='speaker'));
 });
+
+test('Purchase totals distinguish missing, owned, explicit zero, invalid and regional quotes',()=>{
+ const plan={parts:[{role:'amp',id:'amp1',name:'Amplifier',count:2},{role:'cable',id:'cable',name:'Cable',count:1,accessory:true}],missing:[],blocked:[]};
+ const base={region:'CAD',budget:'100',owned:{'amp|amp1':1},quotes:{'CAD|amp|amp1':'80'}};
+ let cost=digitalCosts(plan,base);assert.equal(cost.known,80);assert.equal(cost.complete,false);assert.equal(cost.over,false);
+ for(const raw of [null,' ','',-1,'invalid'])assert.equal(digitalCosts(plan,{...base,quotes:{...base.quotes,'CAD|cable|cable':raw}}).complete,false);
+ const full={...base,quotes:{...base.quotes,'CAD|cable|cable':'0'}};assert.equal(digitalCosts(plan,full).complete,true);
+ assert.equal(digitalCosts({...plan,missing:['Required DAC']},full).complete,false);assert.equal(digitalCosts({...plan,blocked:['Mismatch']},full).complete,false);
+ assert.equal(digitalCosts(plan,{...full,region:'USD'}).complete,false);assert.equal(digitalCosts(plan,{...full,budget:null}).over,false);assert.equal(digitalCosts(plan,{...full,budget:' '}).over,false);assert.equal(digitalCosts(plan,{...full,budget:'0'}).over,true);
+});

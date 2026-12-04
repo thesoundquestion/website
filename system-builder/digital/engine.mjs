@@ -257,10 +257,10 @@ export function digitalCosts(plan,q){
   const key=q.region+'|'+part.role+'|'+part.id+basis,ownershipKey=part.role+'|'+part.id+basis;
   const owned=Math.min(part.count,Math.max(0,Math.floor(Number(q.owned?.[ownershipKey])||0)));
   const quantity=part.count-owned,raw=q.quotes?.[key];
-  const price=raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):null;
+  const price=raw!==undefined&&raw!==null&&String(raw).trim()!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):null;
   return {...part,key,ownershipKey,owned,quantity,price,amount:quantity===0?0:price===null?null:quantity*price};
  });
  const known=rows.reduce((s,r)=>s+(r.amount??0),0);
  const complete=plan.missing.length===0&&plan.blocked.length===0&&rows.every(r=>r.amount!==null);
- return {rows,known,complete,over:q.budget!==''&&Number.isFinite(Number(q.budget))&&known>Number(q.budget)};
+ return {rows,known,complete,over:q.budget!==null&&q.budget!==undefined&&String(q.budget).trim()!==''&&Number.isFinite(Number(q.budget))&&Number(q.budget)>=0&&known>Number(q.budget)};
 }
