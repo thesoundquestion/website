@@ -16,7 +16,7 @@ export function vinylConnections(catalog,q,{line,integrated}){
   if(next&&receiver.kind!=='unknown'&&receiver.kind!=='passive')
    out.push('Set '+deck.model+' to LINE if it has an output switch. Connect LINE OUT to the regular audio input on '+next+'.');
  }else if(integrated&&receiver){
-  out.push('Connect '+deck.model+' PHONO OUT to the PHONO MM input on '+receiver.model+'. Follow the turntable and receiver manuals for the ground lead.');
+  out.push('Connect '+deck.model+' PHONO OUT to the '+(integrated==='phono_mc'?'PHONO MC':'PHONO MM')+' input on '+receiver.model+'. Follow the turntable and receiver manuals for the ground lead.');
  }else if(stage){
   out.push('Connect '+deck.model+' PHONO OUT to '+stage.model+(type==='MC'?' using its MC setting or input':type?' using its MM or MI setting as specified':' using the input for the fitted cartridge')+'. Connect the ground lead if the manuals call for it.');
   const next=receiver?.powerOnly?q.volumeControlName:receiver?.model;
@@ -30,6 +30,8 @@ export function vinylConnections(catalog,q,{line,integrated}){
    (downstream.powerOnly?'. Disable fixed volume and turn the WiiM volume down before switching on the power amplifier.':'.'));
  if(speakers.amp&&speakers.speaker&&!speakers.blocked)
   out.push('Use one speaker cable from each amplifier channel in use to '+(speakers.count===1?'the selected speaker.':'its speaker. Connect left to left and right to right.'));
+ if(final?.kind==='powered'&&q.poweredCount===2&&!final.stereoPackage)
+  out.push('Run left and right line channels to their own powered cabinets. Connect each cabinet to power and use the upstream volume control if the speakers adjust separately.');
  if(final?.id==='research/speaker/edifier-mr3-studio')
   out.push('Connect the two MR3 cabinets with the supplied speaker link cable. Adjust listening volume on the powered cabinet.');
  return out;

@@ -25,6 +25,7 @@ export function vinylCostPlan(catalog,q,route,{region='',owned=[],quotes={},onHa
  const bundled=Boolean(cartId&&factory?.id===cartId&&!q.replacement);
  const deck=catalog.records.find(x=>x.id===q.turntableId);
  const deckSpecs=deck?.profiles.find(x=>x.category==='turntable')?.specifications;
+ const poweredUnits=final?.kind==='powered'&&!final.stereoPackage&&q.poweredCount===2?2:1;
  const stage=q.stageId&&q.stageId!=='none'?q.stageId:null;
  const volume=dest?.powerOnly?q.volumeControlId:null;
  const parts=[];
@@ -56,8 +57,8 @@ export function vinylCostPlan(catalog,q,route,{region='',owned=[],quotes={},onHa
  if(!cartId&&factorySelected&&variant)add('cartridge','package/'+variant.model,{model:variant.model,included:true});
  add('stage',stage);
  add('controller',volume,{model:q.volumeControlName});
- add('receiver',q.destinationId,{quantity:dest?.monoblock?endpoint.count:1});
- if(dest?.kind==='preamp')add('downstream',q.downstreamId,{quantity:final?.monoblock?endpoint.count:1});
+ add('receiver',q.destinationId,{quantity:dest?.monoblock?endpoint.count:dest?.kind==='powered'?poweredUnits:1});
+ if(dest?.kind==='preamp')add('downstream',q.downstreamId,{quantity:final?.monoblock?endpoint.count:poweredUnits});
  add('speaker',endpoint.speaker?.id,{quantity:endpoint.count});
  const isLine=q.mode==='line'||(q.mode==='unknown'&&deckSpecs?.outputModes?.length===1&&deckSpecs.outputModes[0]==='line');
  const accessory=(id,model,help,rest={})=>add(id,'accessory/'+id,{model,accessory:true,help,...rest});

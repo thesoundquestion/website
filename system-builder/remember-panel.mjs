@@ -8,8 +8,9 @@ export function rememberPanel(panel,key,{extra=()=>({})}={}){
  let saved=null,reset=false;
  try{
   const value=JSON.parse(sessionStorage.getItem(storageKey));
-  const reload=performance.getEntriesByType('navigation')[0]?.type==='reload';
-  if(value&&(!signature||(reload&&signature===value.signature)))saved=value;
+  const navigation=performance.getEntriesByType('navigation')[0]?.type;
+  const returning=navigation==='reload'||navigation==='back_forward';
+  if(value&&(!signature||(returning&&signature===value.signature)))saved=value;
  }catch{}
  const save=()=>{
   if(reset)return;

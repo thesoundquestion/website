@@ -3,7 +3,10 @@
 const evoManual='https://www.project-audio.com/wp-content/uploads/2020/08/DebutCarbonEVO-Userguide.pdf#page=3';
 export function vinylPackageVariants(deckId){
  if(deckId!=='research/turntable/pro-ject-debut-carbon-evo')return [];
- return ['Ortofon 2M Red','Sumiko Rainier'].map(model=>({model,source:evoManual}));
+ return [
+  {model:'Ortofon 2M Red',label:'Ortofon 2M Red',source:evoManual},
+  {model:'Sumiko Rainier',label:'Sumiko Rainier (documented US package)',source:'https://www.project-audio.com/wp-content/uploads/2020/10/Debut-Carbon-EVO-Folder.pdf#page=12'}
+ ];
 }
 export function packageCartridge(catalog,deckId,variant){
  const variants=vinylPackageVariants(deckId);
@@ -16,16 +19,22 @@ export function packageCartridge(catalog,deckId,variant){
 }
 const duo='research/phono_preamp/cambridge-audio-alva-duo';
 const zen='research/phono_preamp/ifi-zen-phono';
-export function integratedPhono(device){
- if(!device?.inputs.includes('phono_mm'))return null;
+export function integratedPhono(device,input='phono_mm'){
+ if(!['phono_mm','phono_mc'].includes(input)||!device?.inputs.includes(input))return null;
+ const mc=input==='phono_mc';
+ const a720=device.id==='legacy/amp/yamaha-a-720';
  const yamaha=['a-s301','a-s501','a-s701'].some(model=>device.id==='legacy/amp/yamaha-'+model);
- return {id:device.id,model:device.model+' PHONO input',profiles:[{category:'phono_preamp',specifications:{
-  cartridgeTypes:['MM'],...(yamaha?{
+ return {id:device.id,model:device.model+' PHONO '+(mc?'MC':'MM')+' input',profiles:[{category:'phono_preamp',specifications:{
+  cartridgeTypes:[mc?'MC':'MM'],...(a720?{
+   inputResistanceOhms:47000,mcResistanceOptionsOhms:[220],
+   maximumInputMv:mc?10:165,nominalInputMv:mc?0.16:2.5,
+   maximumInputCondition:'at 1 kHz and 0.01% distortion'
+  }:yamaha?{
    inputResistanceOhms:47000,maximumInputMv:45,maximumInputMinimum:true,
    maximumInputCondition:'at 1 kHz and 0.03% distortion (Yamaha publishes a minimum rating)',
    nominalInputMv:3
   }:{})
- }}],source:yamaha?'https://au.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=19':device.phonoSource||device.source};
+ }}],source:a720?'https://audiocircuit.dk/downloads/yamaha/Yamaha-A720-int-sm.pdf#page=2':yamaha?'https://au.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=19':device.phonoSource||device.source};
 }
 export function stageAdvice(cart,stage,cablePf=null){
  if(!cart||!stage)return [];
@@ -40,7 +49,11 @@ export function stageAdvice(cart,stage,cablePf=null){
  const modes=stage.id===duo?[mc?60:39]:stage.id===zen?(mc?[48,60,72]:[36]):null;
  const loads=mc?s.mcResistanceOptionsOhms:[s.inputResistanceOhms];
  const valid=loads?.filter(x=>Number.isFinite(x)&&x>0)||[];
- if(valid.length){
+ if(valid.length&&cart.id==='research/cartridge/denon-dl-103'){
+  const compatible=valid.filter(value=>value>=100);
+  notes.push('Denon recommends at least 100 Ω when connecting the DL-103 directly to a phono input. '+
+    (compatible.length?'These listed loads meet that recommendation: '+compatible.join(', ')+' Ω.':'The listed loads are below that recommendation. Check for a different input setting or stage.'));
+ }else if(valid.length){
   const match=Number.isFinite(c.recommendedLoadOhms)?valid.includes(c.recommendedLoadOhms)
     ?'The listed resistance matches the cartridge recommendation.'
     :'No listed resistance exactly matches the cartridge recommendation. Check the permitted range before buying.'

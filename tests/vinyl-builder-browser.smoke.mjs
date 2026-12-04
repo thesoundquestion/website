@@ -86,6 +86,10 @@ try{
  assert.equal(await p.locator('[name="speakerModel"]').inputValue(),'My speakers');
  assert.equal(await p.locator('[name="load"]').inputValue(),'8');
  assert.doesNotMatch(p.url(),/My%20|My\+/);
+ await p.goBack();
+ await p.waitForFunction(()=>!document.querySelector('#check').disabled);
+ assert.equal(await p.locator('#manual-stage-gain').inputValue(),'60');
+ await p.goForward();
  await p.getByRole('link',{name:'Return to your vinyl setup'}).click();
  await p.waitForFunction(()=>!document.querySelector('#check').disabled);
  assert.equal(await p.locator('#manual-cartridge-name').inputValue(),'My fitted cartridge');
@@ -116,11 +120,20 @@ try{
  assert.match(await p.locator('#vinyl-flow').innerText(),/Alva Duo.*WiiM Ultra.*V3 Mono.*Alpha P5/s);
  await p.selectOption('#volume-choice','manual/volume');await p.fill('#volume-model','Fixed-output box');await p.selectOption('#volume-kind','fixed');
  assert.equal(await p.locator('#result').getAttribute('data-verdict'),'blocked');
- await p.selectOption('#destination','legacy/amp/yamaha-a-s301');
- await p.selectOption('#stage','none');
- await p.selectOption('#cartridge',{label:'Ortofon 2M Red'});
+ await p.selectOption('#destination','legacy/amp/yamaha-a-720');await p.selectOption('#stage','none');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/Yamaha A-720 \(PHONO MC\).*Alpha P5/s);
+ assert.match(await p.locator('#phono-settings').textContent(),/220.*0.16 mV.*10 mV/s);
+ await p.selectOption('#input','phono_mm');
+ assert.equal(await p.locator('#result').getAttribute('data-verdict'),'blocked');
+ await p.selectOption('#input','phono_mc');await p.selectOption('#cartridge',{label:'Ortofon 2M Red'});
+ assert.equal(await p.locator('#result').getAttribute('data-verdict'),'blocked');
+ await p.selectOption('#input','unknown');await p.selectOption('#destination','legacy/amp/yamaha-a-s301');
  assert.match(await p.locator('#vinyl-flow').innerText(),/A-S301 \(PHONO MM\).*Alpha P5/s);
  assert.match(await p.locator('#phono-settings').textContent(),/45 mV/);
+ await p.selectOption('#cartridge','research/cartridge/nagaoka-mp-110');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/Nagaoka MP-110.*A-S301 \(PHONO MM\).*Alpha P5/s);
+ assert.match(await p.locator('#vinyl-assumptions').innerText(),/MI\/MP.*47000 Ω/s);
+ await p.selectOption('#cartridge',{label:'Ortofon 2M Red'});
  assert.equal(await p.locator('#speaker').inputValue(),passiveId);
  await p.locator('#vinyl-pricing summary').first().click();
  await p.selectOption('#vinyl-region','CA');
@@ -147,6 +160,21 @@ try{
  await p.selectOption('#vinyl-package','Ortofon 2M Red');
  assert.match(await p.locator('#vinyl-flow').innerText(),/Ortofon 2M Red/);
  assert.doesNotMatch(await p.locator('#vinyl-flow').innerText(),/Rainier/);
+ const jblId=await p.locator('#destination option').filter({hasText:/^JBL 305P MkII/}).getAttribute('value');
+ await p.selectOption('#destination',jblId);
+ assert.equal(await p.locator('#powered-count').inputValue(),'1');
+ await p.selectOption('#powered-count','2');
+ await p.selectOption('#vinyl-stage-choice','research/phono_preamp/fluance-pa10');
+ assert.match(await p.locator('#vinyl-assumptions').innerText(),/left and right line channels/);
+ await p.locator('#vinyl-pricing summary').first().click();
+ await p.getByText('Enter prices and accessory ownership in CAD',{exact:true}).click();
+ const monitors=p.getByRole('group',{name:'JBL 305P MkII',exact:true});
+ await monitors.getByLabel('Your quote (CAD)',{exact:true}).fill('235');
+ assert.match(await p.locator('#vinyl-cost').innerText(),/JBL 305P MkII × 2.*CAD\s*470\.00/);
+ await p.selectOption('#destination','research/speaker/edifier-mr3-studio');
+ assert.ok(await p.locator('#vinyl-powered-quantity').isHidden());
+ assert.doesNotMatch(await p.locator('#vinyl-cost').innerText(),/JBL 305P MkII/);
+
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  assert.deepEqual(errors,[]);await p.close();console.log('VINYL_BROWSER_OK '+width);
  }

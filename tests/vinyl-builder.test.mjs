@@ -392,3 +392,34 @@ test('Complete quotes on a conditional route show selected cost without claiming
  assert.equal(priced.budgetStatus,'not_established');
  assert.equal(componentCosts(catalog,q,{status:'blocked'},{region:'CA',quotes}).selectedTotal,null);
 });
+
+test('Yamaha A-720 supports a direct low-output MC chain without swapping the speakers or buying a stage',async()=>{
+ const {integratedPhono}=await import('../system-builder/vinyl/phono-match.mjs');
+ const {vinylDestination}=await import('../system-builder/vinyl/engine.mjs');
+ const q={turntableId:'research/turntable/technics-sl-1200mk7',cartridge:'research/cartridge/denon-dl-103',
+   destinationId:'legacy/amp/yamaha-a-720',input:'unknown',stageId:'none',mode:'phono'};
+ const plan=conditionalVinylPlan(catalog,q);
+ assert.equal(plan.connection.integrated,'phono_mc');
+ assert.match(plan.chain.join(' '),/Yamaha A-720 \(PHONO MC\)/);
+ assert.equal(plan.stages.length,0);
+ assert.equal(conditionalVinylPlan(catalog,{...q,input:'phono_mm'}).blocked,true);
+ assert.equal(conditionalVinylPlan(catalog,{...q,cartridge:'research/cartridge/ortofon-2m-red',input:'phono_mc'}).blocked,true);
+ assert.equal(conditionalVinylPlan(catalog,{...q,stageId:'research/phono_preamp/cambridge-audio-alva-duo',input:'phono_mc'}).blocked,true);
+ const stage=integratedPhono(vinylDestination(catalog,q.destinationId),'phono_mc');
+ const advice=stageAdvice(catalog.records.find(r=>r.id===q.cartridge),stage).join(' ');
+ assert.match(advice,/at least 100 Ω.*meet that recommendation: 220 Ω.*0\.16 mV.*10 mV/);
+ assert.doesNotMatch(advice,/47000|165 mV/);
+});
+
+test('Vinyl quote quantities distinguish an MR3 package from two individually sold powered cabinets',()=>{
+ const jbl=catalog.records.find(r=>r.model==='JBL 305P MkII');
+ const q={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',input:'line',
+   stageId:'research/phono_preamp/fluance-pa10',destinationId:jbl.id,poweredCount:2};
+ const route={status:'conditional'};
+ const individual=componentCosts(catalog,q,route,{region:'CA'}).parts.find(x=>x.role==='receiver');
+ assert.equal(individual.quantity,2);
+ const quoted=componentCosts(catalog,q,route,{region:'CA',quotes:{[individual.key]:{amount:235}}});
+ assert.equal(quoted.parts.find(x=>x.role==='receiver').amount,470);
+ const stereo=componentCosts(catalog,{...q,destinationId:'research/speaker/edifier-mr3-studio'},route,{region:'CA'});
+ assert.equal(stereo.parts.find(x=>x.role==='receiver').quantity,1);
+});
