@@ -1,7 +1,10 @@
 // Returning levels alone never replaces the user's equipment.
 // Adopting a checked setup is a separate, explicit choice.
 const q=new URLSearchParams(location.search);
-if(window.self===window.top&&!q.has('scenario')&&!q.has('headphoneId')&&!q.has('headphoneOutputId')&&location.hash!=='#headphone-output'){
+if(q.get('from')==='digital'){
+ const back=document.querySelector('.sc-tool-tabs a[href="/system-builder/?resume=1"]');
+ if(back){back.href='/system-builder/digital/';back.textContent='Return to your digital setup →';}
+}else if(window.self===window.top&&!q.has('scenario')&&!q.has('headphoneId')&&!q.has('headphoneOutputId')&&location.hash!=='#headphone-output'){
  const powered=q.get('powered')==='1';
  const form=document.querySelector(powered?'#sc-powered-form':'#check');
  const button=document.createElement('button'),gearButton=document.createElement('button'),note=document.createElement('p');

@@ -18,6 +18,11 @@ try{for(const width of [1365,390,320]){
  assert.match(await p.locator('#digital-warnings').innerText(),/Still needed: Variable volume controller/);
  assert.equal(await p.locator('#controller').inputValue(),'');
  await p.selectOption('#controller','research/source/wiim-ultra');
+ assert.match(await p.locator('#digital-warnings').innerText(),/Confirm variable volume output/);
+ await p.selectOption('#volume-mode','fixed');assert.equal(await p.locator('#digital-result').getAttribute('data-verdict'),'blocked');
+ await p.selectOption('#volume-mode','variable');assert.doesNotMatch(await p.locator('#digital-warnings').innerText(),/Confirm variable volume output/);
+ await p.selectOption('#speaker-units','pair');
+ const speakers=p.getByRole('group',{name:'PSB Alpha P5 · 1 needed',exact:true});assert.equal(await speakers.getByLabel('Quantity already on hand').getAttribute('max'),'1');
  assert.match(await p.locator('#digital-chain').innerText(),/WiiM Ultra.*Fosi Audio V3 Mono × 2.*PSB Alpha P5/s);
  const amp=p.getByRole('group',{name:'Fosi Audio V3 Mono · 2 needed',exact:true});await amp.getByLabel('Your quote per listed unit (CAD)').fill('150');
  assert.match(await p.locator('#digital-total').innerText(),/CAD 300.00/);
@@ -32,9 +37,15 @@ try{for(const width of [1365,390,320]){
  await p.selectOption('#source','research/source/marantz-cd5004');await p.selectOption('#output','optical');await p.selectOption('#amp','legacy/amp/yamaha-a-s301');await p.selectOption('#speaker','builder/speaker/psb-alpha-p5');
  assert.equal(await p.locator('#dac').inputValue(),'');assert.doesNotMatch(await p.locator('#digital-warnings').innerText(),/Still needed: Compatible DAC/);
  assert.match(await p.locator('#digital-conversion').innerText(),/matching digital input/);
- await p.getByRole('link',{name:'Check these exact speakers and amplifier'}).click();await p.waitForURL('**/system-check/?**');await p.goBack();await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);
+ await p.getByRole('link',{name:'Check these exact speakers and amplifier'}).click();await p.waitForURL('**/system-check/?**');
+ assert.equal(await p.locator('[name="ampModel"]').inputValue(),'Yamaha A-S301');assert.equal(await p.locator('[name="speakerModel"]').inputValue(),'PSB Alpha P5');
+ await p.getByRole('link',{name:'Return to your digital setup'}).click();await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);
  assert.equal(await p.locator('#source').inputValue(),'research/source/marantz-cd5004');
  assert.equal(await p.locator('#speaker').inputValue(),'builder/speaker/psb-alpha-p5');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
+ await p.click('#digital-reset');await p.goto(base+'/tools/find-my-setup/?goal=digital');
+ await p.locator('input[name="player"][value="computer"]').check();await p.locator('input[name="listen"][value="powered"]').check();await p.locator('#goal-submit').click();
+ await p.getByRole('link',{name:'Build my digital setup'}).click();await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);
+ assert.equal(await p.locator('#topology').inputValue(),'powered');assert.match(await p.locator('#digital-guide').innerText(),/computer/);assert.equal(await p.locator('#source').inputValue(),'');
  assert.deepEqual(errors,[]);await p.close();console.log('PASS DIGITAL '+width);
 }}finally{await browser.close();}

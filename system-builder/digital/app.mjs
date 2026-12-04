@@ -3,7 +3,7 @@ import {digitalOptions,digitalPlan,digitalCosts,digitalPorts,ports} from './engi
 const $=id=>document.getElementById(id);
 const roles={source:'Music player / streamer / CD player',dac:'Separate DAC (only if needed)',controller:'Separate volume controller (only if needed)',amp:'Speaker amplifier',speaker:'Speakers'};
 const key='tsq-digital-builder-v1';
-const blank=()=>({topology:'passive',output:'',region:'CAD',budget:'',owned:{},quotes:{}});
+const blank=()=>({topology:'passive',output:'',volumeMode:'',speakerUnits:'',player:'',region:'CAD',budget:'',owned:{},quotes:{}});
 let q=blank(),catalog,priceSignature='';
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 const opt=(v,t)=>new Option(t,v);
@@ -14,6 +14,7 @@ function choice(role){
  const label=node('label',roles[role]);label.className='sb-field';
  const select=node('select');select.id=role;
  const candidates=digitalOptions(catalog,role,q);
+ if(role==='source'&&q.player){const term=q.player==='cd'?/CD|disc/i:q.player==='streamer'?/streamer/i:null;if(term)candidates.sort((a,b)=>Number(term.test(b.model+' '+JSON.stringify(b.profiles)))-Number(term.test(a.model+' '+JSON.stringify(a.profiles))));}
  select.append(opt('',role==='dac'||role==='controller'?'None selected / check if needed':'Choose exact model'));
  for(const r of candidates){
   const inputs=digitalPorts(r,'inputs');
@@ -26,7 +27,7 @@ function choice(role){
  select.value=q[role]||'';label.append(select);div.append(label);
  const ml=node('label','Exact unlisted model name');ml.className='sb-field';ml.hidden=select.value!=='manual';
  const input=node('input');input.id=role+'Name';input.maxLength=120;input.value=q[role+'Name']||'';ml.append(input);div.append(ml);
- select.addEventListener('change',()=>{q[role]=select.value;ml.hidden=select.value!=='manual';render();if(role==='source'||role==='amp')refreshOptions();});
+ select.addEventListener('change',()=>{q[role]=select.value;if(['source','dac','controller'].includes(role)){q.volumeMode='';$('volume-mode').value='';}if(role==='speaker'){q.speakerUnits='';$('speaker-units').value='';}ml.hidden=select.value!=='manual';render();if(role==='source'||role==='amp')refreshOptions();});
  input.addEventListener('change',()=>{q[role+'Name']=input.value;render();});
  return div;
 }
@@ -49,6 +50,9 @@ function showPrice(plan){
 }
 function render(){
  const plan=digitalPlan(catalog,q);$('digital-result').hidden=false;
+ const source=catalog.records.find(r=>r.id===q.source),outputs=digitalPorts(source,'outputs').filter(x=>x!=='network');
+ $('digital-port-hint').textContent=source?(outputs.length?'Documented audio outputs on '+source.model+': '+outputs.map(x=>ports[x]).join(', ')+'. Choose the one you will actually use.':'Check the source manual for its audio output.'):q.player==='computer'||q.player==='phone'?'For a computer or phone, enter the exact model if unlisted and confirm USB audio or an analogue output.':'Choose the source model and its actual output; do not assume a connector.';
+ $('volume-mode-field').hidden=!q.controller&&!q.dac&&!q.source;
  $('digital-verdict').textContent={blocked:'Change this connection before using it',missing:'Your setup needs more information or equipment',conditional:'Your proposed setup needs a few checks',proposed:'Your proposed connection path'}[plan.status];
  $('digital-result').dataset.verdict=plan.status;
  $('digital-chain').replaceChildren(...plan.chain.map(x=>node('li',x)));
@@ -61,12 +65,14 @@ function render(){
  }
  const links=$('digital-links');links.replaceChildren();
  const amp=catalog.records.find(r=>r.id===q.amp),speaker=catalog.records.find(r=>r.id===q.speaker);
- if(amp&&speaker&&q.topology==='passive'&&!plan.blocked.length){const a=node('a','Check these exact speakers and amplifier');a.href='/system-check/?amp='+encodeURIComponent(amp.model)+'&speaker='+encodeURIComponent(speaker.model);links.append(a,' · Return with your browser Back button to keep this setup.');}
+ if(amp&&speaker&&q.topology==='passive'&&!plan.blocked.length){const a=node('a','Check these exact speakers and amplifier');a.href='/system-check/?from=digital&amp='+encodeURIComponent(amp.model)+'&speaker='+encodeURIComponent(speaker.model);links.append(a,' · Return to this setup without replacing any equipment.');}
  showPrice(plan);save();
 }
 async function init(){
  try{catalog=await loadEquipmentCatalog();load();const params=new URLSearchParams(location.search);
- if(!sessionStorage.getItem(key)&&params.get('listen')==='powered')q.topology='powered';
+ if(params.has('player')&&['computer','streamer','cd','phone'].includes(params.get('player'))){q.player=params.get('player');if(!q.speaker&&!q.amp&&['powered','receiver','passive'].includes(params.get('listen')))q.topology=params.get('listen')==='powered'?'powered':'passive';}
+ $('digital-guide').textContent=q.player?'From your guide: '+({computer:'computer',phone:'phone or tablet',cd:'CD player',streamer:'network streamer'}[q.player])+'. Choose its exact model or enter it as unlisted. Existing selected equipment is kept.':'';
+ $('volume-mode').value=q.volumeMode;$('speaker-units').value=q.speakerUnits;
  $('topology').value=q.topology;$('output').append(...Object.entries(ports).map(([v,t])=>opt(v,t)));$('output').value=q.output;$('region').value=q.region;$('budget').value=q.budget;
  refreshOptions();$('digital-check').disabled=false;$('digital-status').textContent='Ready. Select the parts you want to use.';
  if(q.source||q.amp||q.speaker)render();
@@ -75,7 +81,9 @@ async function init(){
 $('digital-form').addEventListener('submit',e=>{e.preventDefault();if(catalog){render();$('digital-verdict').focus();}});
 $('topology').addEventListener('change',()=>{q.topology=$('topology').value;refreshOptions();render();});
 $('output').addEventListener('change',()=>{q.output=$('output').value;refreshOptions();render();});
+$('volume-mode').addEventListener('change',()=>{q.volumeMode=$('volume-mode').value;render();});
+$('speaker-units').addEventListener('change',()=>{q.speakerUnits=$('speaker-units').value;render();});
 $('region').addEventListener('change',()=>{q.region=$('region').value;q.budget='';$('budget').value='';render();});
 $('budget').addEventListener('input',()=>{q.budget=$('budget').value;showPrice(digitalPlan(catalog,q));save();});
-$('digital-reset').addEventListener('click',()=>{q=blank();sessionStorage.removeItem(key);$('topology').value=q.topology;$('output').value='';$('budget').value='';$('region').value=q.region;refreshOptions();$('digital-result').hidden=true;priceSignature='';});
+$('digital-reset').addEventListener('click',()=>{q=blank();sessionStorage.removeItem(key);$('topology').value=q.topology;$('output').value='';$('volume-mode').value='';$('speaker-units').value='';$('digital-guide').textContent='';$('digital-port-hint').textContent='';$('budget').value='';$('region').value=q.region;refreshOptions();$('digital-result').hidden=true;priceSignature='';});
 init();
