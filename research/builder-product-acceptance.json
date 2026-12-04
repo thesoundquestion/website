@@ -158,18 +158,39 @@
     },
     {
       "id": "creating-songwriter",
-      "status": "unverified",
-      "scenario": "Multiple microphones AND instrument/line/Hi-Z sources, independent input types and simultaneous channels, capture, monitoring, software and accessories."
+      "status": "passed",
+      "scenario": "Multiple microphones AND instrument/line/Hi-Z sources, independent input types and simultaneous channels, capture, monitoring, software and accessories.",
+      "finding": "Fresh-form two independently selected microphones plus named high-impedance bass and mono line keyboard, four distinct simultaneous channels, UMC404HD, retained owned sources, laptop and Audacity, monitoring headphones, cable/stand selections, physical ownership and stand quote, exact Compare/back, explicit missing slot, retained insufficient Duo and explicit return to UMC404HD, combined and separate track routing. Passed at 1365/390/320 px on the candidate. Scoped product journey, not certification of every model or physical connection. The same run's Podcast quantity assertion failed; Streaming was not reached. Those rows remain open. No catalogue change.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form two independently selected microphones plus named high-impedance bass and mono line keyboard, four distinct simultaneous channels, UMC404HD, retained owned sources, laptop and Audacity, monitoring headphones, cable/stand selections, physical ownership and stand quote, exact Compare/back, explicit missing slot, retained insufficient Duo and explicit return to UMC404HD, combined and separate track routing. Browser logs: CREATING_GOAL_ACCEPTANCE_OK songwriter at all three widths.",
+        "validatedCommit": "8609fcb47344b3842df14f357687b17f6f5467c5",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47443441624"
+      }
     },
     {
       "id": "creating-drums",
-      "status": "unverified",
-      "scenario": "Separate microphone models for individual kit positions, each connector and phantom requirement, input count, independent tracks, capture and monitoring; electronic drum alternatives."
+      "status": "passed",
+      "scenario": "Separate microphone models for individual kit positions, each connector and phantom requirement, input count, independent tracks, capture and monitoring; electronic drum alternatives.",
+      "finding": "Fresh-form separate SM57 snare and AT2020 overhead, distinct physical input assignments and independent tracks, retained Duo, named laptop and software, headphones and cables, stand quantity and local quote, exact Compare/back, missing first slot and retained other model, phantom power, electronic stereo drum module with left/right inputs and no microphone cables. Passed at 1365/390/320 px on the candidate. Scoped product journey, not certification of every model or physical connection. The same run's Podcast quantity assertion failed; Streaming was not reached. Those rows remain open. No catalogue change.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form separate SM57 snare and AT2020 overhead, distinct physical input assignments and independent tracks, retained Duo, named laptop and software, headphones and cables, stand quantity and local quote, exact Compare/back, missing first slot and retained other model, phantom power, electronic stereo drum module with left/right inputs and no microphone cables. Browser logs: CREATING_GOAL_ACCEPTANCE_OK drums at all three widths.",
+        "validatedCommit": "8609fcb47344b3842df14f357687b17f6f5467c5",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47443441624"
+      }
     },
     {
       "id": "creating-band",
-      "status": "unverified",
-      "scenario": "Mixed microphone/instrument/line sources and per-source input assignment, simultaneous capture, independent tracks, monitoring, recorder and accessories."
+      "status": "passed",
+      "scenario": "Mixed microphone/instrument/line sources and per-source input assignment, simultaneous capture, independent tracks, monitoring, recorder and accessories.",
+      "finding": "Fresh-form separate singer and guitar-amp mics, named high-impedance bass and mono line keys, four distinct physical inputs and independent tracks on UMC404HD; monitoring, laptop/software, accessory choice, ownership, quoted stands, Compare/back, missing slot and retained other selections, insufficient Duo explicitly retained before selecting UMC404HD, combined mix routing. Passed at 1365/390/320 px on the candidate. Scoped product journey, not certification of every model or physical connection. The same run's Podcast quantity assertion failed; Streaming was not reached. Those rows remain open. No catalogue change.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form separate singer and guitar-amp mics, named high-impedance bass and mono line keys, four distinct physical inputs and independent tracks on UMC404HD; monitoring, laptop/software, accessory choice, ownership, quoted stands, Compare/back, missing slot and retained other selections, insufficient Duo explicitly retained before selecting UMC404HD, combined mix routing. Browser logs: CREATING_GOAL_ACCEPTANCE_OK band at all three widths.",
+        "validatedCommit": "8609fcb47344b3842df14f357687b17f6f5467c5",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47443441624"
+      }
     },
     {
       "id": "creating-podcast",

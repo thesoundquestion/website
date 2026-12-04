@@ -389,7 +389,25 @@ function refreshPlan(manual){
   }
 }
 form.addEventListener('submit',event=>{event.preventDefault();refreshPlan(true)});
-form.addEventListener('change',event=>{if(hasRun&&event.target!==mode)refreshPlan(false)});
+// Commit number edits while the user is still in the form. A redraw on blur
+// can otherwise remove the cost input the user just clicked before its input
+// event arrives. Do not redraw again for the same committed numeric value.
+const renderedNumbers=new WeakMap();
+form.addEventListener('input',event=>{
+  const field=event.target;
+  if(hasRun&&field instanceof HTMLInputElement&&field.type==='number'){
+    refreshPlan(false);renderedNumbers.set(field,field.value);
+  }
+});
+form.addEventListener('change',event=>{
+  const field=event.target;
+  if(!hasRun||field===mode)return;
+  if(renderedNumbers.has(field)){
+    const same=renderedNumbers.get(field)===field.value;renderedNumbers.delete(field);
+    if(same)return;
+  }
+  refreshPlan(false);
+});
 import {rememberPanel} from '../remember-panel.mjs';
 const memory=rememberPanel(form,'creating',{extra:()=>({hasRun,costBook})});
 if(memory.saved?.extra?.costBook)costBook=memory.saved.extra.costBook;
