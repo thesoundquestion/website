@@ -52,15 +52,35 @@
     },
     {
       "id": "headphone-complete-chain",
-      "status": "unverified",
+      "status": "passed",
       "scenario": "Source to headphone output and headphones; distinguish optional DAC/amp, usable output evidence and connector limits, preserve selections.",
-      "finding": "Direct and external output, complete inventory, HD650/Atom Amp 2 exact handoff and ownership tested at 1a874317. Before closure verify separate DAC path, connector and output evidence, manual output and integrated DAC/amp alternatives; validate role selection and duplicate devices."
+      "finding": "Scoped direct and external headphone paths validated: complete exact-model selectors, Marantz CD5004 direct, HD650 / Atom Amp 2, optical via DacMagic 100 separate converter, integrated DacMagic 200M, duplicate device blocked, manual amplifier uncertainty, connector and output checks, ownership and exact checker return. No universal headphone electrical certification.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Direct, separate DAC and amplifier, integrated DAC/output, duplicate and manual alternatives, exact model/ownership return and reset at 1365/390/320",
+        "validatedCommit": "3bf9637a644b675ec966b2f05f6bdb7953d666a1",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47377064127",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47377059312",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-hp-sub-efficiency-1-recover-run.json"
+        ]
+      }
     },
     {
       "id": "subwoofer-complete-chain",
-      "status": "unverified",
+      "status": "passed",
       "scenario": "Owned or planned sub, correct upstream device and level/connector, documented crossover versus unknown, retain downstream chain.",
-      "finding": "WiiM Amp Ultra / RSL Speedwoofer 10S MKII exact branch, full-range mains, ownership, wrong upstream and return tested at 1a874317. Before closure verify documented crossover/high-pass versus unknown, incompatible level path, powered main chain and manual subwoofer."
+      "finding": "Scoped passive and powered bass branches validated: WiiM Amp Ultra / RSL Speedwoofer 10S MKII, full-range mains, wrong upstream, Kanto ORA4 documented 80 Hz crossover, manual subwoofer reported speaker-level mismatch rejected, reported matching line-level remains conditional, connector entry, reload and ownership/return. No unsupported filter or wiring certification.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Passive and powered mains, exact sub connection/return, documented crossover, manual signal mismatch and conditional line route, reload/ownership/reset at 1365/390/320",
+        "validatedCommit": "3bf9637a644b675ec966b2f05f6bdb7953d666a1",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47377064127",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47377059312",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-hp-sub-efficiency-1-recover-run.json"
+        ]
+      }
     },
     {
       "id": "existing-system-upgrade",
