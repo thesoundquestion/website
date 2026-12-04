@@ -56,7 +56,7 @@ if(panel&&form&&result&&query.get('powered')==='1'){
     if(estimate.status==='unverified'){
       if(estimate.practical){
         add(result,'p',estimate.practical.summary,'sc-powered-number');
-        add(result,'p','This is a listening estimate. The review helps judge everyday use, but it does not measure the loudest clean peak at your seat.','sc-powered-explain');
+        add(result,'p','This is a qualitative listening estimate based on the selected distance, level and available model evidence, not a measured clean SPL limit.','sc-powered-explain');
         add(result,'p',estimate.practical.evidence,'sc-powered-explain');
       }else{
         add(result,'p','Numeric headroom is not established for this exact model.','sc-powered-number');

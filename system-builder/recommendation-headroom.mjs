@@ -46,7 +46,7 @@ export function recommendationHeadroom(item={},request={},catalog=null){
       linkText:'Check powered-speaker output',
       basis:isKnown?'Projected from manufacturer acoustic SPL limit(s) to '+distanceFt+
         ' ft (single speaker, simplified free-field distance loss; no stereo or room gain).':
-        'Practical guidance is not a numerical headroom calculation. Amplifier watts alone cannot establish maximum acoustic output.'
+        'Planning judgement from the model’s intended use and available review evidence, not a measured SPL limit. No verified dB margin.'
     };
   }
   if(item.architecture==='passive_separates'){

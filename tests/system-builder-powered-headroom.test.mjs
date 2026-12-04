@@ -181,3 +181,15 @@ test('the powered deep link carries exact model, distance, average and gap',()=>
  assert.equal(url.searchParams.get('average'),'65');
  assert.equal(url.searchParams.get('gap'),'15');
 });
+
+test('qualitative verdict distinguishes quiet, everyday, loud and distant R1700BTs goals without fake SPL',()=>{
+ const estimate=(distanceFt,averageDb,peakDb)=>poweredHeadroomEstimate('Edifier R1700BTs',{distanceFt,averageDb,peakDb});
+ for(const [distance,average,peak,verdict] of [[6,65,80,'likely_suitable'],[6,80,95,'plausible'],[6,85,105,'limited'],[12,65,80,'conditional'],[12,85,105,'poor_fit']]){
+  const x=estimate(distance,average,peak);
+  assert.equal(x.practical.suitability,verdict);
+  assert.equal(x.peakMarginDb,null);
+  assert.equal(x.averageMarginDb,null);
+ }
+ assert.equal(estimate(12,85,105).practical.summary.includes('Unlikely'),true);
+ assert.equal(poweredHeadroomEstimate('Unlisted exact model').practical,null);
+});

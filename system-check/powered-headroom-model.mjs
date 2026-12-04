@@ -121,8 +121,12 @@ export function poweredPracticalGuidance(model,{distanceFt=6,averageDb=65,peakDb
   const quiet=averageDb<=70&&peakDb<=85;
   const normal=averageDb<=80&&peakDb<=95;
   const nearby=quiet?guidance.quiet:normal?guidance.normal:guidance.loud;
-  const message=close?nearby:guidance.far;
-  return {status:'indicative',summary:message,
+  // Qualitative planning judgement, not a measured output threshold.
+  const suitability=close?(quiet?'likely_suitable':normal?'plausible':'limited'):
+    quiet?'conditional':normal?'limited':'poor_fit';
+  const labels={likely_suitable:'Likely suitable for this listening goal.',plausible:'Probably suitable for everyday listening, with some limitations.',limited:'Likely limited for this listening goal.',conditional:'May work for quiet listening; verify at your seat.',poor_fit:'Unlikely to be a good fit for this distance and loudness.'};
+  const message=labels[suitability]+' '+(close?nearby:guidance.far+' '+nearby);
+  return {status:'indicative',suitability,summary:message,
     evidence:guidance.evidence,reviewUrl:guidance.reviewUrl};
 }
 
