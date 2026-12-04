@@ -186,3 +186,7 @@ The previous qualification above measured existing implemented behavior. It did 
 ## Repeated missing R-S700 report — December 3
 
 The owner again cannot find Yamaha R-S700 in the amp list. Verified exact legacy/amp/yamaha-r-s700 record in the 533-model draft; main has 197 records and no R-S700. The source menu already includes every amp-category entry, but the shared loader used force-cache and old static version keys. Revalidate the catalogue, bump Builder runtime URLs, and test full amplifier dropdown parity, exact R-S700 ratings, regional price reorder and reload. Do not claim the viewed preview has been updated without checking its actual revision. This remains open pending browser CI and owner-facing preview parity. No deployment authorized.
+
+## Continued product acceptance repair
+
+Prioritize the still-open vinyl chain. Exact passive speaker endpoint selection, quantity, ownership, source-backed nominal conflicts and selected-component cost/handoff added; cartridge model retained on deck changes and conditional result choice synchronized to primary picker. New tests exercise real PSB Alpha P5 and KEF R6 Meta, powered endpoint exclusion and reload. No qualification credit until actual CI passes. Latest visible green workflow predates the product gate (72e8e26); newer workflow results not yet returned. No deployment.

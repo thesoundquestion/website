@@ -2,7 +2,7 @@
  * Never infer a missing accessory price, use a different region, or count a
  * built-in cartridge/phono stage as an additional product.
  */
-import {VINYL_DESTINATIONS} from './engine.mjs';
+import {VINYL_DESTINATIONS,vinylSpeakerEndpoint} from './engine.mjs';
 import {PRICE_REFERENCE_DAYS} from '../price-references.mjs';
 export const VINYL_PRICE_OBSERVATIONS=Object.freeze([
  {id:'research/turntable/fluance-rt82',region:'CA',currency:'CAD',amount:349.99,checkedOn:'2026-12-02',seller:'Fluance Canada',package:'One turntable with factory cartridge, RCA and ground lead',url:'https://www.fluance.com/rt82t-reference-high-fidelity-vinyl-turntable-black-gloss?___store=fluance_ca'},
@@ -15,17 +15,18 @@ export function vinylCostPlan(catalog,q,route,{region='',owned=[],referenceDate=
  if((route?.status!=='documented_route'&&!(q.cartId&&route?.status==='conditional'))||!currency)return {status:'unavailable',currency,parts:[],knownSubtotal:null,fullTotal:null,budgetStatus:'unknown',missing:[]};
  const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
  const final=dest?.kind==='preamp'?VINYL_DESTINATIONS.find(x=>x.id===q.downstreamId):dest;
- const ids=[q.turntableId,q.cartId||null,q.stageId!=='none'?q.stageId:null,q.destinationId,dest?.kind==='preamp'?q.downstreamId:null].filter(id=>id&&id!=='unknown'&&id!=='generic-passive');
+ const endpoint=vinylSpeakerEndpoint(catalog,q);
+ const ids=[q.turntableId,q.cartId||null,endpoint.speaker?.id,q.stageId!=='none'?q.stageId:null,q.destinationId,dest?.kind==='preamp'?q.downstreamId:null].filter(id=>id&&id!=='unknown'&&id!=='generic-passive');
  const rows=ids.map(id=>{
   const r=catalog.records.find(x=>x.id===id),alreadyOwned=owned.includes(id);
   const observation=VINYL_PRICE_OBSERVATIONS.find(x=>x.id===id&&x.region===region&&x.currency===currency);
   const age=observation?(Date.parse(referenceDate)-Date.parse(observation.checkedOn))/86400000:NaN;
   const current=Boolean(observation&&age>=0&&age<PRICE_REFERENCE_DAYS);
-  return {id,model:r?.model||id,quantity:1,owned:alreadyOwned,amount:alreadyOwned?0:current?observation.amount:null,observation:current?observation:null};
+  return {id,model:r?.model||id,quantity:id===endpoint.speaker?.id?endpoint.count:1,owned:alreadyOwned,amount:alreadyOwned?0:current?observation.amount:null,observation:current?observation:null};
  });
  const missing=rows.filter(x=>x.amount===null).map(x=>x.model+' local price');
  if(route.status!=='documented_route')missing.push('Confirm cartridge fit, phono stage and all required connections before estimating a complete system');
- if(final?.kind==='amplifier')missing.push('Compatible passive stereo speakers and speaker cable');
+ if(final?.kind==='amplifier')missing.push(endpoint.speaker?'Confirm speaker cable and amplifier load; verify whether local speaker prices are per cabinet or pair':'Compatible passive stereo speakers and speaker cable');
  if(q.stageId!=='none'||dest?.kind==='preamp')missing.push('Confirm enough suitable stereo RCA leads for every line-level connection');
  missing.push('Taxes, delivery and any missing setup accessories');
  const known=rows.filter(x=>x.amount!==null);

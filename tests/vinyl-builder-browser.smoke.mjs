@@ -27,6 +27,10 @@ try{
  assert.equal(await p.locator('#vinyl-stage-choice option[value="research/phono_preamp/fluance-pa10"]').count(),0);
  await p.selectOption('#vinyl-stage-choice','research/phono_preamp/cambridge-audio-alva-duo');assert.match(await p.locator('#vinyl-flow').textContent(),/Alva Duo/);
  await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);assert.equal(await p.locator('#cartridge').inputValue(),'research/cartridge/denon-dl-103');
+ await p.selectOption('#deck','research/turntable/fluance-rt82');await p.selectOption('#cartridge','factory');await p.selectOption('#stage','none');await p.selectOption('#destination','legacy/amp/yamaha-r-s700');await p.selectOption('#input','phono_mm');
+ const passiveId=await p.locator('#speaker option').filter({hasText:'PSB Alpha P5'}).getAttribute('value');
+ await p.selectOption('#speaker',passiveId);assert.match(await p.locator('#vinyl-flow').textContent(),/PSB Alpha P5 × 2/);
+ await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);assert.equal(await p.locator('#speaker').inputValue(),passiveId);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  assert.deepEqual(errors,[]);await p.close();console.log('VINYL_BROWSER_OK '+width);
  }

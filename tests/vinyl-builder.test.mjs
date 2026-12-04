@@ -255,3 +255,14 @@ test('all exact catalogue cartridge types can inform the conditional signal path
  assert.equal(conditionalVinylPlan(catalog,{...q,stageId:'research/phono_preamp/fluance-pa10'}).blocked,true);
  const mi=conditionalVinylPlan(catalog,{...q,cartridge:'research/cartridge/nagaoka-mp-110'});assert.match(mi.steps.join(' '),/MI\/MP/);assert.match(mi.steps.join(' '),/47000 Ω/);assert.ok(mi.stages.some(r=>r.id==='research/phono_preamp/fluance-pa10'));
 });
+
+test('vinyl preserves exact passive speaker choice and quantity through factory route',async()=>{
+ const {vinylSpeakerEndpoint,vinylPassiveSpeakers}=await import('../system-builder/vinyl/engine.mjs');
+ const {vinylCostPlan}=await import('../system-builder/vinyl/cost-evidence.mjs');
+ const speaker=vinylPassiveSpeakers(catalog).find(r=>r.model==='PSB Alpha P5');assert.ok(speaker);
+ const q={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',input:'phono_mm',stageId:'none',destinationId:'legacy/amp/yamaha-r-s700',speakerId:speaker.id,speakerCount:2};
+ const r=vinylRoute(catalog,q);assert.match(r.chain.join(' '),/PSB Alpha P5 × 2/);
+ const c=vinylCostPlan(catalog,q,r,{region:'CA',owned:[speaker.id],referenceDate:'2026-12-03'});assert.equal(c.parts.find(x=>x.id===speaker.id)?.quantity,2);assert.equal(c.parts.find(x=>x.id===speaker.id)?.amount,0);assert.equal(c.fullTotal,null);
+ assert.equal(vinylSpeakerEndpoint(catalog,{...q,destinationId:'research/speaker/edifier-mr3-studio'}).speaker,null);
+ const kef=vinylPassiveSpeakers(catalog).find(r=>r.model==='KEF R6 Meta');assert.ok(kef);assert.equal(vinylSpeakerEndpoint(catalog,{...q,speakerId:kef.id,destinationId:'legacy/amp/yamaha-r-s202'}).blocked,true);
+});

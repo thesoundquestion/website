@@ -5,7 +5,7 @@
     {
       "id": "vinyl-complete-chain",
       "status": "blocked",
-      "finding": "15 cartridge records, no primary exact-model picker; conditional planner assumes MM.",
+      "finding": "15 cartridge records, no primary exact-model picker; conditional planner assumes MM. Exact cartridge selector and type-aware conditional routes implemented earlier. This pass adds exact passive speaker selection, quantity, cost/ownership and explicit known load conflict handling, preserves cartridge on deck changes and provides exact System Check link. Unverified CI; full destination inventory, MC load/gain qualification, unlisted inputs and complete purchase flow remain open.",
       "scenario": "Bare deck and replacement cartridge; choose MM, MI and low-output MC; correct preamp type and loading guidance, explicit missing stages, preserve cartridge choice and separate cost; factory package not double counted."
     },
     {
