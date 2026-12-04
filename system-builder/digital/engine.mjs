@@ -65,8 +65,10 @@ export function digitalPlan(c,q){
  const receiving=lookup(q.topology==='powered'?'speaker':'amp');
  const amp=lookup('amp'), dest=amp?vinylDestination(c,amp.id):null;
  const mono=dest?.monoblock===true;
- const powerOnly=dest?.powerOnly===true;
+ const powerOnly=q.topology!=='powered'&&dest?.powerOnly===true;
  const receivingInputs=digitalPorts(receiving,'inputs');
+ const poweredDest=q.topology==='powered'?vinylDestination(c,receiving?.id):null;
+ if(poweredDest?.ports)for(const port of poweredDest.ports){const type=normalize(port);if(type&&!receivingInputs.includes(type))receivingInputs.push(type);}
  if(dest?.inputs.includes('line')&&!receivingInputs.includes('rca')&&!dest.conditional)receivingInputs.push('rca');
  const ctl=lookup('controller'),dac=lookup('dac');
  const nextInputs=q.controller?digitalPorts(ctl,'inputs'):receivingInputs;
@@ -97,6 +99,12 @@ export function digitalPlan(c,q){
   if(signal)cable(ports[signal]+' cable');
   signal='rca';
  }
+ const externalPoweredControl=q.topology==='powered'&&receiving&&poweredDest?.volume!==true&&q.poweredVolume==='external';
+ if(q.topology==='powered'&&receiving&&poweredDest?.volume!==true&&!q.poweredVolume)missing.push('Confirm where powered speaker volume is adjusted');
+ if(externalPoweredControl&&!selectedControl)missing.push('Variable volume controller');
+ if(externalPoweredControl&&selectedControl&&mode==='fixed')blocked.push('Do not use fixed or bypass output when the separate controller is your only volume adjustment.');
+ if(externalPoweredControl&&selectedControl&&!mode)missing.push('Confirm variable volume output');
+ if(q.topology==='powered'&&receiving&&poweredDest?.volume!==true&&q.poweredVolume==='speaker')warnings.push('Check the speaker manual for usable listening-volume adjustment, not just an input sensitivity trim.');
  const volume=selectedControl?'Volume is controlled by the selected '+selectedControl+'. Use adjustable output, not fixed/bypass, when feeding a power amplifier. Start at low volume.':
   powerOnly?'A power amplifier needs a separate adjustable line-level volume control.':
   dest&&!dest.conditional&&dest.volume?'Adjust volume on the selected amplifier.':
@@ -110,19 +118,24 @@ export function digitalPlan(c,q){
  if(receiving&&signal&&!receivingInputs.includes(signal)&&!(!q.dac&&needDac))warnings.push('Confirm a matching '+ports[signal]+' input on '+receiving.model+'; do not connect speaker outputs to line inputs.');
  if(signal)cable(ports[signal]+' cable');
  const sp=lookup('speaker'),packageCount=p(sp,'speaker')?.specifications?.unitsPerRetailPackage;
- const speakerCount=q.speakerUnits==='pair'?1:q.speakerUnits==='single'?2:packageCount===2?1:2;
+ const boxedPair=packageCount===2||poweredDest?.stereoPackage===true;
+ const speakerCount=q.speakerUnits==='pair'?1:q.speakerUnits==='single'?2:boxedPair?1:2;
  selected('speaker',q.topology==='powered'?'powered speakers':'passive speakers',speakerCount);
- if(q.speaker&&!q.speakerUnits&&packageCount!==2)missing.push('Confirm whether speakers are priced per cabinet or per pair');
- if(packageCount===2&&q.speakerUnits==='single')warnings.push('The documented model is a boxed stereo pair. Confirm the actual seller package before entering quotes.');
+ if(q.speaker&&!q.speakerUnits&&!boxedPair)missing.push('Confirm whether speakers are priced per cabinet or per pair');
+ if(boxedPair&&q.speakerUnits==='single')warnings.push('The documented model is a boxed stereo pair. Confirm the actual seller package before entering quotes.');
  if(q.topology!=='powered'){
   cable('Speaker cable (one run per channel)',2);
   const end=vinylSpeakerEndpoint(c,{destinationId:q.amp,speakerId:q.speaker,speakerCount:2});
   if(end.blocked)blocked.push('The published speaker load conflicts with the selected amplifier. Do not connect this combination.');
   if(end.speaker&&end.amp)warnings.push(...end.details);
- }else if(sp&&packageCount!==2)warnings.push('Confirm the exact cabinet count, stereo routing and volume control. Some monitors are sold singly.');
+ }else if(sp){
+  if(boxedPair){warnings.push('Use the documented stereo input and connect the companion speaker as the manufacturer describes; do not attach an external speaker amplifier.');}
+  else{warnings.push('For two individually powered monitors, route left and right line-level channels separately. Confirm the matching input connectors, channel assignment and power for each cabinet. Do not use speaker-level outputs.');}
+ }
  if(!q.controller&&!powerOnly&&(!dest||dest.conditional)&&!(q.topology==='powered'&&receiving&&vinylDestination(c,receiving.id)?.volume))warnings.push('Confirm usable volume adjustment on the selected equipment.');
  cable('Power leads / required power supplies (confirm package contents)');
- if(q.topology==='powered'&&packageCount===2) cable('Link cable if required (confirm package contents)');
+ if(q.topology==='powered'&&boxedPair) cable('Link cable if required (confirm package contents)');
+ if(q.topology==='powered'&&sp&&!boxedPair)cable('Separate left/right line leads (confirm connector and package)',2);
  return {chain,parts,missing:[...new Set(missing)],warnings:[...new Set(warnings)],blocked:[...new Set(blocked)],conversion,volume,
  status:blocked.length?'blocked':missing.length?'missing':warnings.length?'conditional':'proposed'};
 }

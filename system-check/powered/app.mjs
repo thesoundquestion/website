@@ -61,8 +61,13 @@ function transferButton(label,adopt){
  });
  transfer.append(button);
 }
-if(q.get('from')==='builder')transferButton('Apply distance and levels to my Builder',false);
-transferButton('Use this equipment as my existing setup in Builder',true);
+if(q.get('from')==='digital'){
+ const back=document.createElement('a');back.href='/system-builder/digital/';back.textContent='Return to your digital setup';transfer.append(back);
+ if(q.has('model')&&!Object.hasOwn(POWERED_ACOUSTIC_RECORDS,q.get('model'))){const notice=document.createElement('p');notice.textContent='Selected in your digital setup: '+q.get('model')+'. No matching published output profile is stored. Check its manual; do not substitute another speaker.';transfer.append(notice);}
+}else{
+ if(q.get('from')==='builder')transferButton('Apply distance and levels to my Builder',false);
+ transferButton('Use this equipment as my existing setup in Builder',true);
+}
 transfer.append(transferNote);$('powered-form').after(transfer);
 function nextSteps(lines){const box=$('powered-next');box.replaceChildren();if(!lines.length)return;const h=document.createElement('h3');h.textContent='What to do next';const ul=document.createElement('ul');for(const line of lines){const li=document.createElement('li');li.textContent=line;ul.append(li);}box.append(h,ul);}
 function render(){
