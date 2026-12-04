@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs';
 const ledger=JSON.parse(readFileSync(new URL('../research/builder-product-acceptance.json',import.meta.url),'utf8'));
-const required=['vinyl-complete-chain','digital-complete-chain','powered-complete-chain','headphone-complete-chain','subwoofer-complete-chain','existing-system-upgrade','purchase-completeness','cross-tool-roundtrip'];
+const required=['vinyl-complete-chain','digital-complete-chain','powered-complete-chain','headphone-complete-chain','subwoofer-complete-chain','existing-system-upgrade','purchase-completeness','cross-tool-roundtrip',"listening-pa-tv","creating-vocal","creating-songwriter","creating-drums","creating-band","creating-podcast","creating-stream","creating-live","creating-cost-ownership","guide-and-specialist-parity"];
 const errors=[];
 for(const id of required){
  const rows=ledger.items.filter(r=>r.id===id);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {vinylRoute,vinylCompareHref,vinylNextSteps,vinylBuildPlan} from '../system-builder/vinyl/engine.mjs';
+import {conditionalVinylPlan,vinylRoute,vinylCompareHref,vinylNextSteps,vinylBuildPlan} from '../system-builder/vinyl/engine.mjs';
 import {buildEquipmentComparison} from '../equipment/comparison-model.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url),'utf8'));
 const cases=[
@@ -247,4 +247,11 @@ test('automatic plan finds missing stage or existing built-in stage without inve
 test('a missing amplifier remains a choice, not an automatically selected purchase',()=>{
  const q={turntableId:'research/turntable/fluance-rt81',destinationId:'generic-passive',cartridge:'unknown',mode:'unknown',input:'unknown',stageId:'none'};
  const p=vinylBuildPlan(catalog,q);assert.equal(p.status,'needs_component');assert.equal(p.required.key,'destinationId');assert.equal(p.selection.destinationId,'generic-passive');assert.ok(p.required.choices.length>1);
+});
+
+test('all exact catalogue cartridge types can inform the conditional signal path without pretending physical fit',()=>{
+ const q={turntableId:'research/turntable/technics-sl-1200mk7',destinationId:'research/speaker/edifier-mr3-studio',cartridge:'research/cartridge/denon-dl-103',mode:'phono',input:'line',stageId:'none'};
+ const mc=conditionalVinylPlan(catalog,q);assert.match(mc.chain.join(' '),/Denon DL-103/);assert.match(mc.chain.join(' '),/MC phono preamp/);assert.ok(mc.stages.some(r=>r.id==='research/phono_preamp/cambridge-audio-alva-duo'));assert.ok(!mc.stages.some(r=>r.id==='research/phono_preamp/fluance-pa10'));
+ assert.equal(conditionalVinylPlan(catalog,{...q,stageId:'research/phono_preamp/fluance-pa10'}).blocked,true);
+ const mi=conditionalVinylPlan(catalog,{...q,cartridge:'research/cartridge/nagaoka-mp-110'});assert.match(mi.steps.join(' '),/MI\/MP/);assert.match(mi.steps.join(' '),/47000 Ω/);assert.ok(mi.stages.some(r=>r.id==='research/phono_preamp/fluance-pa10'));
 });

@@ -134,15 +134,29 @@ export function conditionalVinylPlan(catalog,q){
  const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
  if(!deck||!dest||dest.kind==='unknown')return null;
  const used=q.cartridge==='changed',bare=q.cartridge==='absent';
- if(!used&&!bare&&t?.includedCartridge&&t.cartridgeType==='MM'&&t.outputModes?.length)return null;
+ const cart=lookup(catalog,q.cartridge,'cartridge')||lookup(catalog,q.cartId,'cartridge');
+ if(!cart&&!used&&!bare&&t?.includedCartridge&&t.cartridgeType==='MM'&&t.outputModes?.length)return null;
  const stage=lookup(catalog,q.stageId,'phono_preamp');
- const cart=lookup(catalog,q.cartId,'cartridge');
- const line=q.mode==='line'||(q.mode==='unknown'&&t?.outputModes?.includes('line')&&!stage&&q.input!=='phono_mm');
- const direct=!stage&&dest.inputs.includes('phono_mm')&&q.input!=='line';
+ const cp=spec(cart,'cartridge'),sp=spec(stage,'phono_preamp');
+ const type=cp?.cartridgeType,mc=type==='MC',mi=type==='MI/MP'||type==='MI';
+ const matches=r=>{const p=spec(r,'phono_preamp');return p?.cartridgeTypes?.includes(mc?'MC':'MM')||(mi&&p?.cartridgeTypes?.includes('MI'));};
+ const stageChoices=catalog.records.filter(r=>r.categories.includes('phono_preamp')&&matches(r));
+ const line=q.mode==='line'||(q.mode==='unknown'&&!mc&&t?.outputModes?.includes('line')&&!stage&&q.input!=='phono_mm');
+ const direct=!mc&&!stage&&dest.inputs.includes('phono_mm')&&q.input!=='line';
  const needsStage=!line&&!direct&&!stage&&dest.kind!=='passive';
  const chain=[deck.model,cart?.model||(bare?'Add a cartridge':'Identify the fitted cartridge')];
  const steps=[];
- if(used)steps.push('Keep the fitted cartridge for now. Read the model on its body or ask the seller. A replacement needle alone may be all you need.');
+ if(cart){
+  steps.push('Selected cartridge: '+cart.model+' ('+type+'). Confirm mounting, cartridge and headshell mass, arm adjustment and alignment before use.');
+  if(Number.isFinite(cp.outputMv))steps.push('Published output: '+cp.outputMv+' mV'+(cp.outputReference?' ('+cp.outputReference+')':'')+'. '+(mc?'Use suitable low-output MC gain and loading; an MM input alone is not sufficient.':'Use a suitable high-output MM'+(mi?'/MI':'')+' phono input; check gain and loading.'));
+  if(Number.isFinite(cp.recommendedLoadOhms))steps.push('Recommended load: '+cp.recommendedLoadOhms+' Ω.');
+  if(cp.recommendedCapacitancePf?.length)steps.push('Recommended total capacitance: '+cp.recommendedCapacitancePf.join('–')+' pF, including tonearm and cable.');
+  if(cp.trackingForceG?.length)steps.push('Published tracking-force range: '+cp.trackingForceG.join('–')+' g.');
+  if(cart.profiles.find(p=>p.category==='cartridge')?.note)steps.push(cart.profiles.find(p=>p.category==='cartridge').note);
+  if(t?.cartridgeReplaceable===false&&!(t.includedCartridge||'').includes(cart.model.replace('Audio-Technica ','')))return {blocked:true,message:'This deck has a fixed cartridge. Check the correct replacement stylus instead of fitting another cartridge body.',chain,steps,carts:[],stages:[]};
+  if(mc&&(q.input==='phono_mm'||line))return {blocked:true,message:'This selected low-output MC cartridge needs a documented suitable MC phono stage. Use raw PHONO output and feed its LINE output to a regular line input.',chain,steps,carts:[],stages:stageChoices};
+  if(stage&&!matches(stage))return {blocked:true,message:'The selected phono preamp does not document support for this cartridge type. Choose an appropriate alternative.',chain:[...chain,stage.model],steps,carts:[],stages:stageChoices};
+ }else if(used)steps.push('Keep the fitted cartridge for now. Read the model on its body or ask the seller. A replacement needle alone may be all you need.');
  else if(bare)steps.push('Add a cartridge with a stylus. Check the mounting, weight range and tracking force against the arm manual. Allow for fitting and alignment.');
  else steps.push((t?.includedCartridge?'One listed package has '+t.includedCartridge+'. ':'')+'Check what comes with this exact deck. If there is no cartridge, choose “No cartridge fitted” above. If it has one, identify it before buying anything.');
  if(line&&(stage||q.input==='phono_mm'))return {blocked:true,message:'Use LINE into LINE, AUX or CD. Remove the extra phono stage and avoid the PHONO input.',steps:[],chain:[deck.model]};
@@ -150,11 +164,12 @@ export function conditionalVinylPlan(catalog,q){
  if(stage&&q.input==='phono_mm')return {blocked:true,message:'Connect the separate preamp to LINE, AUX or CD. Do not feed a second phono stage.',steps:[],chain:[deck.model]};
  if(line){chain.push('LINE output');steps.push('Confirm the deck has a working built-in preamp and use its LINE setting. Connect to LINE or AUX.');}
  else{
-  steps.push('This example assumes a PHONO output and a moving-magnet (MM) cartridge. Check both labels first. A moving-coil cartridge may need a different input. If the deck offers LINE, you may be able to skip a separate preamp.');
+  if(!cart)steps.push('This example assumes a PHONO output and a moving-magnet (MM) cartridge. Check both labels first. A moving-coil cartridge may need a different input. If the deck offers LINE, you may be able to skip a separate preamp.');
+  else if(stage){if(sp.loadingNote)steps.push(sp.loadingNote);if(sp.gainDb?.length)steps.push('Published gain options: '+sp.gainDb.join(', ')+' dB. Select the correct mode and check headroom; these are not automatically chosen settings.');if(mc&&sp.mcResistanceOptionsOhms?.length)steps.push('Published MC load options: '+sp.mcResistanceOptionsOhms.join(', ')+' Ω. Check against the cartridge maker’s instructions.');}
   if(direct)steps.push('Keep the built-in MM input. No separate phono preamp is needed for that example.');
-  if(needsStage)steps.push('Add an MM phono preamp between the deck and the line input. It brings the quiet cartridge signal up to the level the input expects.');
+  if(needsStage)steps.push('Add a suitable '+(mc?'MC':'MM')+' phono preamp between the deck and the line input. It brings the quiet cartridge signal up to the level the input expects.');
   if(stage)chain.push(stage.model);
-  else if(needsStage)chain.push('Choose an MM phono preamp');
+  else if(needsStage)chain.push('Choose '+(mc?'an MC':'an MM')+' phono preamp');
  }
  if(dest.kind==='passive')chain.push('Speaker amplifier with a suitable input');
  chain.push(dest.model+(dest.kind==='passive'?'':!line&&direct?' (PHONO MM)':' (LINE)'));
@@ -162,8 +177,8 @@ export function conditionalVinylPlan(catalog,q){
  if(dest.kind==='preamp')chain.push('Amplifier and speakers or powered speakers');
  steps.push('Use the matching audio cable and the ground terminal if the manual calls for it. Confirm cartridge fit, input settings and local prices before buying. This example has no confirmed total.');
  return {message:'You can plan the rest of the setup while you check the cartridge and output.',chain,steps,
- carts:bare?catalog.records.filter(r=>spec(r,'cartridge')?.cartridgeType==='MM'):[],
- stages:needsStage?catalog.records.filter(r=>spec(r,'phono_preamp')?.cartridgeTypes?.includes('MM')):[]};
+ carts:bare?catalog.records.filter(r=>r.categories.includes('cartridge')):[],
+ stages:needsStage?stageChoices:[]};
 }
 
 export function vinylBuildPlan(catalog,q={}){

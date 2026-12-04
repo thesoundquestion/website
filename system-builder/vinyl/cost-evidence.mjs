@@ -12,10 +12,10 @@ export const VINYL_PRICE_OBSERVATIONS=Object.freeze([
 const currencies={CA:'CAD',US:'USD',GB:'GBP',AU:'AUD',EU:'EUR'};
 export function vinylCostPlan(catalog,q,route,{region='',owned=[],referenceDate=new Date().toISOString().slice(0,10),budget=null}={}){
  const currency=currencies[region]||null;
- if(route?.status!=='documented_route'||!currency)return {status:'unavailable',currency,parts:[],knownSubtotal:null,fullTotal:null,budgetStatus:'unknown',missing:[]};
+ if((route?.status!=='documented_route'&&!(q.cartId&&route?.status==='conditional'))||!currency)return {status:'unavailable',currency,parts:[],knownSubtotal:null,fullTotal:null,budgetStatus:'unknown',missing:[]};
  const dest=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
  const final=dest?.kind==='preamp'?VINYL_DESTINATIONS.find(x=>x.id===q.downstreamId):dest;
- const ids=[q.turntableId,q.stageId!=='none'?q.stageId:null,q.destinationId,dest?.kind==='preamp'?q.downstreamId:null].filter(Boolean);
+ const ids=[q.turntableId,q.cartId||null,q.stageId!=='none'?q.stageId:null,q.destinationId,dest?.kind==='preamp'?q.downstreamId:null].filter(id=>id&&id!=='unknown'&&id!=='generic-passive');
  const rows=ids.map(id=>{
   const r=catalog.records.find(x=>x.id===id),alreadyOwned=owned.includes(id);
   const observation=VINYL_PRICE_OBSERVATIONS.find(x=>x.id===id&&x.region===region&&x.currency===currency);
@@ -24,6 +24,7 @@ export function vinylCostPlan(catalog,q,route,{region='',owned=[],referenceDate=
   return {id,model:r?.model||id,quantity:1,owned:alreadyOwned,amount:alreadyOwned?0:current?observation.amount:null,observation:current?observation:null};
  });
  const missing=rows.filter(x=>x.amount===null).map(x=>x.model+' local price');
+ if(route.status!=='documented_route')missing.push('Confirm cartridge fit, phono stage and all required connections before estimating a complete system');
  if(final?.kind==='amplifier')missing.push('Compatible passive stereo speakers and speaker cable');
  if(q.stageId!=='none'||dest?.kind==='preamp')missing.push('Confirm enough suitable stereo RCA leads for every line-level connection');
  missing.push('Taxes, delivery and any missing setup accessories');

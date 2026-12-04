@@ -21,6 +21,12 @@ try{
  assert.equal(await p.locator('#verdict').textContent(),'These connections can work');
  await p.selectOption('#cartridge','unknown');assert.equal(await p.locator('#verdict').textContent(),'Your proposed vinyl setup');assert.match(await p.locator('#vinyl-assumptions').textContent(),/confirm which one is fitted/);
  assert.equal(await p.getByRole('button',{name:'Use this setup'}).count(),0);
+ assert.equal(await p.locator('#vinyl-cartridge-models option').count(),15);
+ await p.selectOption('#deck','research/turntable/technics-sl-1200mk7');await p.selectOption('#cartridge','research/cartridge/denon-dl-103');await p.selectOption('#stage','none');
+ assert.match(await p.locator('#vinyl-flow').textContent(),/Denon DL-103/);assert.match(await p.locator('#vinyl-flow').textContent(),/MC phono preamp/);
+ assert.equal(await p.locator('#vinyl-stage-choice option[value="research/phono_preamp/fluance-pa10"]').count(),0);
+ await p.selectOption('#vinyl-stage-choice','research/phono_preamp/cambridge-audio-alva-duo');assert.match(await p.locator('#vinyl-flow').textContent(),/Alva Duo/);
+ await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);assert.equal(await p.locator('#cartridge').inputValue(),'research/cartridge/denon-dl-103');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  assert.deepEqual(errors,[]);await p.close();console.log('VINYL_BROWSER_OK '+width);
  }

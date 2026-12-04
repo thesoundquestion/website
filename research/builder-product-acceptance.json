@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "release": "PR51",
   "items": [
     {
@@ -42,6 +42,56 @@
       "id": "cross-tool-roundtrip",
       "status": "unverified",
       "scenario": "Desktop/mobile Builder to Check and back, exact gear and targets, level-only versus explicit adoption, reload and reset."
+    },
+    {
+      "id": "listening-pa-tv",
+      "status": "unverified",
+      "scenario": "TV/HDMI, computer, portable/battery and party/PA playback: exact source/input/output, conversion, amplification and speakers, power supply and practical output; distinguish supported paths and unsupported ones."
+    },
+    {
+      "id": "creating-vocal",
+      "status": "unverified",
+      "scenario": "Vocal source, exact mic, cable, phantom/gain or USB, capture device, computer/recorder, monitoring and accessories."
+    },
+    {
+      "id": "creating-songwriter",
+      "status": "unverified",
+      "scenario": "Multiple microphones AND instrument/line/Hi-Z sources, independent input types and simultaneous channels, capture, monitoring, software and accessories."
+    },
+    {
+      "id": "creating-drums",
+      "status": "unverified",
+      "scenario": "Separate microphone models for individual kit positions, each connector and phantom requirement, input count, independent tracks, capture and monitoring; electronic drum alternatives."
+    },
+    {
+      "id": "creating-band",
+      "status": "unverified",
+      "scenario": "Mixed microphone/instrument/line sources and per-source input assignment, simultaneous capture, independent tracks, monitoring, recorder and accessories."
+    },
+    {
+      "id": "creating-podcast",
+      "status": "unverified",
+      "scenario": "Individual host/guest microphones, inputs, separate or combined tracks, return/monitor mix and headphone distribution, recording host and accessories."
+    },
+    {
+      "id": "creating-stream",
+      "status": "unverified",
+      "scenario": "USB/XLR/camera/phone path, exact compatible device or adapter, game/app/guest audio and return routing, recording/streaming host, monitoring."
+    },
+    {
+      "id": "creating-live",
+      "status": "unverified",
+      "scenario": "Microphones/instruments, DI/preamp when needed, mixer, output routing, powered PA or power amp plus passive PA, speaker load, monitors/aux sends, cables and power."
+    },
+    {
+      "id": "creating-cost-ownership",
+      "status": "unverified",
+      "scenario": "Each essential Creating component can be selected, changed, compared, retained, marked owned or missing; account for per-role quantities, accessory costs and uncertain local prices."
+    },
+    {
+      "id": "guide-and-specialist-parity",
+      "status": "unverified",
+      "scenario": "Every advertised guide/goal links to the relevant complete Builder workflow; specialist tools and Compare reuse exact IDs and do not substitute or drop core components."
     }
   ]
 }
