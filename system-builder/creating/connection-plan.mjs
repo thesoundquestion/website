@@ -83,6 +83,23 @@ export function applyCreatingConnections(catalog,plan,input){
  if(host==='computer'||cameraPath||host==='camera')add('host_cable',1,'Connect the recording source to its destination.','Verify actual USB, microphone cable or adapter support, including audio data and microphone power where needed.');
  if(input.includeMonitors)add('monitor_cables',2,'Connect left and right powered studio speakers.','Confirm two compatible line outputs, speaker inputs, volume control and cable packaging.');
  add('power',1,'Check power for the selected equipment.','Confirm each device’s required supply, included adapters, USB bus power, battery or mains connections. This is a checklist, not a count of outlets or universal power supplies.');
+ if(identity){
+  const power=stages.find(s=>s.key==='power');
+  const check=(key,detail)=>{const selected=stages.find(s=>s.key===key);if(selected)power.checks.push((selected.pick?.model||selected.title)+': '+detail);};
+  for(const source of stages.filter(s=>s.key==='mic'||/^mic_\d+$/.test(s.key))){
+   const device=record(catalog,source.pick?.id),phantom=device?.facts?.requires48v?.value;
+   const label=source.title+(source.pick?.model?' — '+source.pick.model:'');
+   const hasXlr=device?.connections?.outputs?.some(p=>p.type.includes('xlr_3pin'));
+   const detail=route==='xlr'&&device&&!hasXlr?'No documented XLR output on this model; resolve the signal connection before selecting power.':route==='xlr'?(phantom===true?'Requires 48 V phantom power from a compatible input; check switching and wiring.':phantom===false?'No 48 V phantom supply required; verify safe wiring before enabling shared phantom power.':'Phantom power requirement unknown; check the exact model.'):
+    route==='usb'?'Check USB power, data cable and host compatibility.':'Check plug-in power, battery and adapter requirements.';
+   power.checks.push(label+': '+detail);
+  }
+  if(route==='xlr')check('capture','Confirm the required power supply, voltage and included adapter. A USB socket does not establish bus-power support.');
+  check('recording_host','Confirm charging or mains power and adequate power for any connected devices.');
+  for(const source of stages.filter(s=>/^direct_\d+$/.test(s.key)))check(source.key,'Verify whether the exact instrument or module needs its own battery or power supply.');
+  check('distribution','Confirm whether a separate rated supply is needed and included.');
+  check('monitors','Confirm power for each active cabinet or powered master unit and whether any required cable or supply is included. Do not infer the number of power leads from the stereo package count.');
+ }
  if(!identity){
  const accessoryRows=stages.filter(s=>Object.hasOwn(accessoryRoles,s.key));
  const known=accessoryRows.filter(s=>s.purchaseQuantity>0&&s.unitQuote!==null);
