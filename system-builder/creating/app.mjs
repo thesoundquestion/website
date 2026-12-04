@@ -75,13 +75,40 @@ function refreshEquipmentOptions(){
     'This snapshot has '+coverage.unknown+' models without a supported local price category. '+
     'Missing prices are not treated as cheap, and cost does not establish sound quality or compatibility.';
 }
+const slots=$('sb-source-slots'),slotList=$('sb-source-slot-list');
+function buildSlots(){
+ if(slotList.children.length)return;
+ const models=modelsFor(choices.mic);
+ for(let i=1;i<=32;i++){
+  const group=node('fieldset','sb-panel');group.append(node('legend','','Microphone '+i));
+  const field=(text,control)=>{const label=node('label','sb-field',text);label.append(control);group.append(label);};
+  const position=node('input');position.id='sb-slot-position-'+i;position.maxLength=70;position.placeholder='e.g. vocal, kick, overhead';field('Source / position',position);
+  const select=node('select');select.id='sb-slot-model-'+i;select.append(new Option(i===1?'Use microphone above / not chosen':'Not chosen',''));
+  for(const m of models)select.append(new Option(m.model,m.id));
+  select.append(new Option('Unlisted model','manual'));field('Exact microphone',select);
+  const manual=node('input');manual.id='sb-slot-manual-'+i;manual.maxLength=110;field('Unlisted model name',manual);
+  const owned=node('input');owned.type='checkbox';owned.id='sb-slot-owned-'+i;field('Already own this microphone',owned);
+  slotList.append(group);
+ }
+ syncSlots();
+}
+function syncSlots(){
+ const n=Number(countInput.value);slots.hidden=!(Number.isInteger(n)&&n>1);
+ [...slotList.children].forEach((x,i)=>x.hidden=i>=n);
+}
+function individualSources(){
+ const n=Number(countInput.value);
+ if(n<2)return null;
+ return Array.from({length:n},(_,j)=>{const i=j+1;return {id:$('sb-slot-model-'+i)?.value||'',name:$('sb-slot-manual-'+i)?.value.trim()||'',position:$('sb-slot-position-'+i)?.value.trim()||'',owned:!!$('sb-slot-owned-'+i)?.checked};});
+}
+countInput.addEventListener('input',syncSlots);
 async function loadOnce(){
   if(catalog)return catalog;
   if(loadPending)return loadPending;
   loadPending=(async()=>{
     catalog=await loadEquipmentCatalog();
     try{prices=await loadRegionalPriceTiers()}catch{prices=null}
-    refreshEquipmentOptions();
+    refreshEquipmentOptions();buildSlots();
     status.textContent='Ready to suggest a complete setup. The equipment you already own is optional.';
     return catalog;
   })().catch(err=>{loadPending=null;throw err});
@@ -93,7 +120,7 @@ function visible(selector,show){
 async function showMode(){
   const id=mode.value;
   if(!CREATING_GOALS[id])return;
-  countInput.value=DEFAULT_GOAL_COUNTS[id];
+  countInput.value=DEFAULT_GOAL_COUNTS[id];syncSlots();
   // A solo desktop creator usually needs no second USB interface. When the
   // project changes, reset only the recording route, never the owned gear.
   route.value='auto';
@@ -297,7 +324,7 @@ function refreshPlan(manual){
     const plan=buildCreatingProposal(catalog,{
       mode:mode.value,microphoneCount:count,independentTracks:tracks.checked,
       micConnection:route.value,includeMonitors:addStudio.checked,
-      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned()
+      region:priceRegion.value,pricePreference:pricePreference.value,prices,...chosenOwned(),individualSources:individualSources()
     });
     render(plan);
     status.textContent='Created a suggested setup with '+plan.stages.length+' stages and '+plan.purchased.length+' possible purchases or details to check.';
@@ -314,4 +341,4 @@ const memory=rememberPanel(form,'creating',{extra:()=>({hasRun})});
 memory.restore(['sb-purpose-select','sb-price-region','sb-price-preference']);
 const requested=new URLSearchParams(location.search).get('goal');
 if(requested&&CREATING_GOALS[requested])mode.value=requested;
-showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';memory.restore();if((requested||memory.saved?.extra?.hasRun)&&catalog)refreshPlan(false);});
+showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';memory.restore();syncSlots();if((requested||memory.saved?.extra?.hasRun)&&catalog)refreshPlan(false);});

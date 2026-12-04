@@ -24,6 +24,15 @@ try{
   await p.selectOption('#sb-purpose-select','drums');
   await p.locator('#sb-purpose-result').waitFor({state:'visible'});
   assert.match(await p.locator('#sb-purpose-result-body').textContent(),/possible setup to explore|parts still need checking/);
+  await p.goto(base+'/system-builder/creating/?goal=drums&count=3&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
+  await p.locator('#sb-source-slots summary').click();
+  const micOptions=await p.locator('#sb-slot-model-1').evaluate(el=>Array.from(el.options).filter(o=>o.value&&o.value!=='manual').map(o=>({id:o.value,name:o.textContent})));
+  const sm58=micOptions.find(o=>o.name==='Shure SM58'),other=micOptions.find(o=>o.id!==sm58.id);assert.ok(sm58&&other);
+  await p.fill('#sb-slot-position-1','Kick');await p.selectOption('#sb-slot-model-1',sm58.id);await p.check('#sb-slot-owned-1');
+  await p.fill('#sb-slot-position-2','Overhead');await p.selectOption('#sb-slot-model-2',other.id);
+  await p.locator('#sb-purpose-form button[type=submit]').click();
+  assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Kick/);assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Overhead/);assert.match(await p.locator('#sb-purpose-result-body').innerText(),/Individual microphone positions remain unresolved/);
+  await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);assert.equal(await p.inputValue('#sb-slot-model-1'),sm58.id);assert.equal(await p.inputValue('#sb-slot-model-2'),other.id);assert.ok(await p.isChecked('#sb-slot-owned-1'));
   await p.goto(base+'/system-builder/creating/?goal=podcast&count=2&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);await p.locator('.sb-own-equipment > summary').click();await p.selectOption('#sb-purpose-input','research/audio_interface/maudio-mtrack-solo');assert.match(await p.locator('#sb-purpose-result-body').textContent(),/Keep it for smaller jobs/);assert.match(await p.locator('#sb-purpose-result-body').textContent(),/M-Audio M-Track Duo/);
   await p.goto(base+'/tools/find-my-setup/?goal=podcast');
   await p.locator('input[name="guests"][value="solo"]').check();await p.locator('input[name="edit"][value="combined"]').check();await p.locator('#goal-submit').click();

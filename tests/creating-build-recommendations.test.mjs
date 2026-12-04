@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {buildCreatingSystem,CREATING_GOALS,DEFAULT_GOAL_COUNTS} from '../system-builder/creating/build-recommendations.mjs';
+import {buildCreatingSystem,buildCreatingProposal,CREATING_GOALS,DEFAULT_GOAL_COUNTS} from '../system-builder/creating/build-recommendations.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=x=>readFileSync(path.join(root,x),'utf8');
@@ -78,4 +78,10 @@ test('owned MR3 pair uses one package but retains two cabinets; passive model ca
  const plan=buildCreatingSystem(catalog,{mode:'songwriter',includeMonitors:true,owned:{monitors:mr3.id}});
  const mon=stage(plan,'monitors');assert.equal(mon.pick.id,mr3.id);assert.equal(mon.quantity,1);assert.equal(mon.cabinetCount,2);
  const passive=lookup('PSB Image B5','speaker');const bad=stage(buildCreatingSystem(catalog,{mode:'songwriter',includeMonitors:true,owned:{monitors:passive.id}}),'monitors');assert.notEqual(bad.pick?.id,passive.id);
+});
+
+test('Individual source rows preserve different models and unresolved positions without duplicated shopping',()=>{
+ const one=lookup('Shure SM58','microphone');const two=catalog.records.find(r=>r.categories.includes('microphone')&&r.id!==one.id&&r.facts?.requires48v?.value===true&&r.connections.outputs.some(x=>x.type==='xlr_3pin'));assert.ok(two);
+ const p=buildCreatingProposal(catalog,{mode:'drums',microphoneCount:3,independentTracks:true,individualSources:[{id:one.id,position:'Kick',owned:true},{id:two.id,position:'Overhead'},{id:'',position:'Snare'}]});
+ assert.equal(stage(p,'mic_1').pick.id,one.id);assert.equal(stage(p,'mic_1').need,'reuse');assert.equal(stage(p,'mic_2').pick.id,two.id);assert.equal(stage(p,'mic_2').need,'research');assert.equal(stage(p,'mic_3').need,'verify');assert.equal(p.proposal.documented,false);assert.ok(!stage(p,'mic'));assert.equal(p.purchased.filter(x=>x.key.startsWith('mic_')).length,1);
 });

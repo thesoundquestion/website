@@ -238,7 +238,7 @@ function recordingSetupGuide({mode,count,requestedRoute,route,mic,capture,captur
 export function buildCreatingSystem(catalog,{
   mode='vocal',microphoneCount=1,independentTracks=false,micConnection='xlr',
   includeMonitors=false,region='CA',pricePreference='any',prices=null,
-  owned={},ownedNames={}
+  owned={},ownedNames={},mixedPhantom=false,mixedIds=null
 }={}){
   if(!Array.isArray(catalog?.records))throw new TypeError('Shared equipment catalogue required');
   if(!CREATING_GOALS[mode])throw new RangeError('Unknown creating goal');
@@ -270,7 +270,7 @@ export function buildCreatingSystem(catalog,{
     checks:[count>1?'Quantity '+count+' is a planning placeholder. Different sources may need different microphone types.':'Placement and room sound matter as much as model choice.']});
   stages.push(micStage);
   const mic=ownMic||(!owningCustomMic?micCandidates[0]||null:null);
-  const requiresPhantom=fact(mic,'requires48v')===true;
+  const requiresPhantom=mixedPhantom||fact(mic,'requires48v')===true;
   const directUSB=chosenPath==='usb'&&count===1&&routeSupports(mic,chosenPath);
   const directCamera=chosenPath==='camera_trs'&&routeSupports(mic,chosenPath);
   const directPhone=chosenPath==='phone_trrs'&&routeSupports(mic,chosenPath);
@@ -315,11 +315,11 @@ export function buildCreatingSystem(catalog,{
       if(alternative&&!stageCapture.alternatives.some(x=>x.id===alternative.id))
         stageCapture.alternatives.unshift(equipmentItem(alternative,{region,reason:'Alternative with documented capacity'}));
     }
-    if(selectedCapture&&mic&&routeSupports(mic,'xlr')){
+    if(selectedCapture&&mic&&routeSupports(mic,'xlr')&&(!mixedIds||mixedIds.length===count)){
       try{
         const audit=assessRecordingChain(catalog,{
           captureDeviceId:selectedCapture.id,
-          microphoneIds:Array.from({length:count},()=>mic.id),
+          microphoneIds:mixedIds||Array.from({length:count},()=>mic.id),
           independentTracks:independent
         });
         for(const item of audit.checks){
@@ -410,14 +410,24 @@ export function buildCreatingProposal(catalog,input={}){
   route=count>1||mode==='live'?'xlr':mic?((capture&&routeSupports(mic,'xlr'))?'xlr':(['usb','xlr','camera_trs','phone_trrs'].find(x=>routeSupports(mic,x))||'xlr')):mode==='stream'&&!capture?'usb':'xlr';
   changes.push('We chose '+(route==='usb'?'a USB microphone that connects straight to the computer':route==='xlr'?'microphones connected to a recording box using XLR cables':route==='camera_trs'?'the microphone socket on a compatible camera':'a compatible phone microphone connection')+'.');
  }
- const build=()=>buildCreatingSystem(catalog,{...input,mode,microphoneCount:count,micConnection:route,owned});
+ const slots=Array.isArray(input.individualSources)&&count>1?input.individualSources.slice(0,count):null;
+ const selections=slots?.map((slot,i)=>{
+  const fallback=i===0&&!slot.id&&!slot.name;
+  const selected=fallback?mic:from(catalog,slot.id);
+  const record=has(selected,'microphone')?selected:null;
+  const name=slot.id==='manual'?String(slot.name||'').trim():fallback?customOwned(input.ownedNames,'mic'):'';
+  return {record,name,position:String(slot.position||'').trim()||'Microphone '+(i+1),owned:fallback?Boolean(record||name):Boolean(slot.owned)};
+ })||null;
+ const mixedIds=selections?selections.filter(x=>x.record&&routeSupports(x.record,'xlr')).map(x=>x.record.id):null;
+ const mixedPhantom=selections?.some(x=>fact(x.record,'requires48v')===true)||false;
+ const build=()=>buildCreatingSystem(catalog,{...input,mode,microphoneCount:count,micConnection:route,owned,mixedIds,mixedPhantom});
  let plan=build();
  if(automatic&&mic&&!routeSupports(mic,plan.settings.route)&&['usb','xlr','camera_trs','phone_trrs'].some(x=>routeSupports(mic,x))){
   delete owned.mic;const candidate=build(),replacement=candidate.stages.find(x=>x.key==='mic')?.pick;
   if(replacement){kept.push(mic.model);changes.push('Keep '+mic.model+' for another suitable job. This plan needs a different microphone connection; the proposed example uses '+replacement.model+'.');plan=candidate;}else owned.mic=mic.id;
  }
  const actualMic=()=>from(catalog,plan.stages.find(x=>x.key==='mic')?.pick?.id);
- const rule=()=>({count,independent:plan.settings.independentTracks,live:mode==='live',phantom:fact(actualMic(),'requires48v')===true});
+ const rule=()=>({count,independent:plan.settings.independentTracks,live:mode==='live',phantom:mixedPhantom||fact(actualMic(),'requires48v')===true});
  const c=plan.stages.find(x=>x.key==='capture');
  if(capture&&plan.settings.route==='xlr'&&c?.pick?.id===capture.id&&!captureQualifies(capture,rule())){
   delete owned.capture;const candidate=build(),replacement=candidate.stages.find(x=>x.key==='capture')?.pick;
@@ -425,5 +435,18 @@ export function buildCreatingProposal(catalog,input={}){
  }else if(capture&&c?.need==='included'){kept.push(capture.model);changes.push('You do not need to use your '+capture.model+' with this USB microphone. Keep it for other recordings.');}
  const actualCapture=from(catalog,plan.stages.find(x=>x.key==='capture')?.pick?.id);
  const documented=Boolean(actualMic()&&routeSupports(actualMic(),plan.settings.route)&&(plan.settings.route==='xlr'?captureQualifies(actualCapture,rule()):plan.settings.route==='usb'));
+ if(selections){
+  const individual=selections.map((x,i)=>stage('mic_'+(i+1),x.position,'Individual source microphone',{
+   pick:x.record?equipmentItem(x.record,{prices:input.prices,region:input.region,reason:'Selected for this individual source; confirm placement and connection.'}):x.name?{model:x.name,reason:'Unlisted model; verify connector and power.'}:null,
+   need:x.record&&routeSupports(x.record,'xlr')?(x.owned?'reuse':'research'):x.name&&x.owned?'reuse':'verify',
+   checks:[x.record&&routeSupports(x.record,'xlr')?'Confirm input assignment and gain.':'Confirm an actual compatible microphone, connector and power before recording.']
+  }));
+  const complete=selections.length===count&&mixedIds.length===count;
+  plan.stages.splice(plan.stages.findIndex(x=>x.key==='mic'),1,...individual);
+  plan.purchased=plan.stages.filter(x=>x.need==='research');plan.alreadyOwned=plan.stages.filter(x=>x.need==='reuse');
+  plan.setupGuide={steps:['Assign each selected XLR microphone to its own suitable microphone preamp. Verify phantom power requirements and individual input assignment before connecting.',complete?'Confirm the recording device has sufficient documented input capacity and configure the desired track routing.':'Select or verify every individual source before treating this as a complete recording path.'],monitoring:['Confirm headphone outputs and monitoring mixes for the actual performers.'],links:[]};
+  if(!complete)plan.messages.push('Individual microphone positions remain unresolved. Do not buy multiple copies of an example microphone or assume unlisted models are compatible.');
+  return {...plan,proposal:{changes,kept,documented:complete&&captureQualifies(actualCapture,rule()),automatic}};
+ }
  return {...plan,proposal:{changes,kept,documented,automatic}};
 }
