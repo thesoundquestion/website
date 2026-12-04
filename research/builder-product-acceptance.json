@@ -84,19 +84,60 @@
     },
     {
       "id": "existing-system-upgrade",
-      "status": "unverified",
+      "status": "passed",
       "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution. Compare complete owned amplifier menu against canonical inventory; verify Yamaha R-S700 remains selectable across price preference and reload. Test comparison-only published nominal-load speaker matching, including KEF R6 Meta, with useful conditional candidates instead of empty output.",
-      "finding": "Owner again reports Yamaha R-S700 absent from visible amplifier menu. Current draft catalogue contains exact record; main catalogue does not. Cached catalogue policy corrected and full amp dropdown/reorder/reload tests added; actual viewed preview revision and browser results remain unverified. Owner-reproduced KEF R6 Meta empty amplifier shortlist caused by comparison-only adapter stripping published nominal impedance. Conditional exact-model screening and unit regression implemented, pending CI. Exact-head real-model CI passed 85 tests and 10 browser submissions (run 47242705350). Broader browser test selected R-S700 successfully but timed out on price preference inside closed advanced details; open details as visitor would before selecting. Reverify exact next head."
+      "finding": "Scoped existing-system upgrade workflow verified on draft. Exact R-S700 selectable and submits; KEF R6 Meta yields conditional choices without empty result; retained exact equipment and input-dependent ratings. Owner's old deployed preview is not updated.",
+      "evidence": {
+        "browserTest": "tests/community-browser-smoke.mjs",
+        "scenario": "Owned WiiM Vibelink analogue/optical comparison, exact powered and passive adoption, full Yamaha R-S700 inventory/reorder/reload/actual submission and KEF R6 Meta conditional matches on desktop/mobile",
+        "validatedCommit": "2b2345fd8f5f2c89cec00513b5e7613c4e4e0527",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47383897710",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47383897731",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-builder-upgrade-cost-roundtrip-1-run.json",
+          "tests/digital-builder-browser.smoke.mjs",
+          "tests/vinyl-builder-browser.smoke.mjs",
+          "tests/builder-real-model-acceptance.browser.mjs"
+        ]
+      }
     },
     {
       "id": "purchase-completeness",
-      "status": "unverified",
-      "scenario": "Complete required parts, explicit missing selections, owned exclusions and unknown accessory/local prices; do not claim budget fit from incomplete subtotal."
+      "status": "passed",
+      "scenario": "Complete required parts, explicit missing selections, owned exclusions and unknown accessory/local prices; do not claim budget fit from incomplete subtotal.",
+      "finding": "Scoped listening purchase completeness verified; incomplete subtotal never asserts budget fit, explicit zero distinguished from null/blank/invalid, owned items excluded, region-specific quote and reload preserved. Creating costs remain a separate open row.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Digital and vinyl missing DAC/controller/phono roles, explicit quantities, owned exclusions, local quote and budget checks, currency isolation, missing accessory and invalid price regression",
+        "validatedCommit": "2b2345fd8f5f2c89cec00513b5e7613c4e4e0527",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47383897710",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47383897731",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-builder-upgrade-cost-roundtrip-1-run.json",
+          "tests/digital-builder-browser.smoke.mjs",
+          "tests/vinyl-builder-browser.smoke.mjs",
+          "tests/builder-real-model-acceptance.browser.mjs"
+        ]
+      }
     },
     {
       "id": "cross-tool-roundtrip",
-      "status": "unverified",
-      "scenario": "Desktop/mobile Builder to Check and back, exact gear and targets, level-only versus explicit adoption, reload and reset."
+      "status": "passed",
+      "scenario": "Desktop/mobile Builder to Check and back, exact gear and targets, level-only versus explicit adoption, reload and reset.",
+      "finding": "Scoped existing listening and specialist tool handoffs passed desktop/mobile with exact model and target retention, explicit adoption vs level-only edits, no unwanted substitution. Creating and guide parity remain independently open.",
+      "evidence": {
+        "browserTest": "tests/community-browser-smoke.mjs",
+        "scenario": "Exact passive, powered, headphone and subwoofer transfers; level-only versus explicit gear adoption; digital and vinyl return/reload/reset; retained prices and ownership",
+        "validatedCommit": "2b2345fd8f5f2c89cec00513b5e7613c4e4e0527",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47383897710",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47383897731",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-builder-upgrade-cost-roundtrip-1-run.json",
+          "tests/digital-builder-browser.smoke.mjs",
+          "tests/vinyl-builder-browser.smoke.mjs",
+          "tests/builder-real-model-acceptance.browser.mjs"
+        ]
+      }
     },
     {
       "id": "listening-pa-tv",
