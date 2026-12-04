@@ -223,8 +223,15 @@
     },
     {
       "id": "creating-cost-ownership",
-      "status": "unverified",
-      "scenario": "Each essential Creating component can be selected, changed, compared, retained, marked owned or missing; account for per-role quantities, accessory costs and uncertain local prices."
+      "status": "passed",
+      "scenario": "Each essential Creating component can be selected, changed, compared, retained, marked owned or missing; account for per-role quantities, accessory costs and uncertain local prices.",
+      "finding": "Fresh-form retained capture device, headphones, recording host, software and cables; explicit planned mic and stand, owned quantity and package quote, 125 CAD subtotal, exact Compare/back, model replacement without quote inheritance, missing choice excluded, regional quote isolation with ownership retained, original model/quote restored and reload; compatible-system total remains unestablished. Supplementary passing recording journeys exercise individual microphone slots, shared distribution, direct sources and no purchase of built-in roles. Scoped purchase-accounting workflow; live topology qualification remains independent. Ownership passed at 1365/390/320 in a run with a separate Live monitor-output assertion failure. Live remains open.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form retained capture device, headphones, recording host, software and cables; explicit planned mic and stand, owned quantity and package quote, 125 CAD subtotal, exact Compare/back, model replacement without quote inheritance, missing choice excluded, regional quote isolation with ownership retained, original model/quote restored and reload; compatible-system total remains unestablished. Supplementary passing recording journeys exercise individual microphone slots, shared distribution, direct sources and no purchase of built-in roles. Scoped purchase-accounting workflow; live topology qualification remains independent. CREATING_GOAL_ACCEPTANCE_OK ownership at all three widths.",
+        "validatedCommit": "9b81ccc11b894bed8ea1533acc4c0ad7b169cd44",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47447459696"
+      }
     },
     {
       "id": "guide-and-specialist-parity",

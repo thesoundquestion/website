@@ -42,7 +42,7 @@ export function applyLivePlan(catalog,plan,input,accessoryRoles){
  const allocation=allocateLiveInputs(m,count,direct,di,labels);
  steps.unshift(allocation.reason,...allocation.lines);
  if(allocation.status!=='documented')plan.messages.push(allocation.reason);
- const aux=outputs.filter(v=>/aux|monitor_out/.test(v));
+ const aux=outputs.filter(v=>/aux|monitor_out/.test(v)&&!/headphone|phones/i.test(v));
  if(passive){
   add('live_amp',1,'Amplify the mixer line signal for passive PA speakers.','Choose a suitable PA amplifier; verify channel count, rated minimum load, continuous output, protection and ventilation.');
   add('live_passive_pa',cabinets,'Convert amplifier output into audience sound.','Choose the exact passive PA cabinets. Verify impedance, power handling, wiring per amplifier channel and manufacturer limits before connecting.');

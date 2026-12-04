@@ -85,7 +85,8 @@ function headphones(c,q){
    if(q.dac&&analogSignal(q.output))z.blocked.push('Remove the separate DAC for an analogue signal.');
    const receiver=q.dac?dac:output;
    if(!digitalPorts(receiver,'inputs').includes(q.output))z.missing.push(digitalSignal(q.output)?'Confirm a matching digital input with conversion or choose a compatible DAC':'Confirm a matching analogue line input and adapter if needed');
-   supply(z,ports[q.output]+' lead');
+   if(q.output!=='bluetooth')supply(z,ports[q.output]+' lead');
+   else z.warnings.push('Verify Bluetooth pairing, actual reception support and playback delay. No signal cable is needed for wireless audio.');
    if(q.dac){
     supply(z,'Stereo line lead from converter to headphone device');
     if(!digitalPorts(dac,'outputs').includes('rca')||!digitalPorts(output,'inputs').includes('rca'))z.missing.push('Confirm the converter line output and headphone amplifier line input');
@@ -171,7 +172,7 @@ function speakerPlan(c,q){
  const ctl=lookup('controller'),dac=lookup('dac');
  const nextInputs=q.controller?digitalPorts(ctl,'inputs'):receivingInputs;
  const needDac=digitalSignal(signal)&&!nextInputs.includes(signal);
- if(signal==='bluetooth'&&q.dac)blocked.push('Do not insert a wired DAC for a Bluetooth route unless the exact device supports Bluetooth reception. Choose its actual supported output and input.');
+ if(signal==='bluetooth'&&(q.dac||q.controller))blocked.push('For this Bluetooth path, choose a receiving speaker or amplifier with a documented Bluetooth input. To use a separate receiver or converter, verify its reception and line output, then plan the wired downstream connection separately.');
  const controllerConverts=!q.dac&&!!ctl&&digitalSignal(signal)&&nextInputs.includes(signal)&&digitalPorts(ctl,'outputs').includes('rca')&&p(ctl,'source')?.specifications?.hasBuiltInDac===true;
  const dacControls=!!q.dac&&adjustable(dac);
  const sourceControls=!!source&&adjustable(source)&&analogSignal(signal);
@@ -221,6 +222,7 @@ function speakerPlan(c,q){
  const boxedPair=packageCount===2||poweredDest?.stereoPackage===true;
  const single=special&&q.topology==='powered'&&q.speakerUnits==='one';
  const speakerCount=single?1:q.speakerUnits==='pair'?1:q.speakerUnits==='single'?2:boxedPair?1:2;
+ if(q.speakerUnits==='one'&&!single)missing.push('Choose the correct cabinet quantity for this listening system; the single powered cabinet option belongs to portable or PA listening.');
  if(single&&boxedPair)missing.push('The selected model is a stereo package, not a single independent cabinet. Choose its actual package or a different speaker.');
  selected('speaker',q.topology==='powered'?'powered speakers':'passive speakers',speakerCount);
  if(q.speaker&&!q.speakerUnits&&!boxedPair)missing.push('Confirm whether speakers are priced per cabinet or per pair');

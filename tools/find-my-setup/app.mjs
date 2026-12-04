@@ -117,6 +117,11 @@ function render(plan,answers={},manual=true){
   const first=plan.learn[0];
   if(first)row.append(makeLink(first.href,'Start with this explanation →','button button-primary'));
   row.append(makeLink('/system-check/','Check amplifier and speaker headroom if relevant →','goal-secondary-link'));
+ } else if(plan.goalId==='tv'){
+  const row=add(result,'section','goal-builder-handoff');
+  add(row,'h3','','Build your television audio path');
+  add(row,'p','','Choose the actual TV model and its audio output, then the receiving device. HDMI ARC, optical and analogue are different connections; no model or compatibility is assumed.');
+  row.append(makeLink('/system-builder/digital/?use=tv','Build my TV setup →','button button-primary'));
  } else if(plan.next==='builder'){
   const row=add(result,'section','goal-builder-handoff');
   add(row,'h3','','Ready to explore a listening setup?');

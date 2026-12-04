@@ -34,7 +34,7 @@ jobs:
           node --input-type=module -e "import fs from 'node:fs'; const x=JSON.parse(fs.readFileSync('site-dist/_routes.json','utf8')); if(x.include.length!==1||x.include[0]!=='/api/lesson-tutor'||x.exclude.length!==0)process.exit(1);"
   packaged-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,6 +82,14 @@ jobs:
               echo "PASS creating-goal-acceptance $width"
             else
               echo "FAIL creating-goal-acceptance $width"
+              failed=1
+            fi
+          done
+          for width in 1365 390 320; do
+            if TSQ_TEST_WIDTH="$width" timeout 180s node tests/listening-use-acceptance.browser.mjs; then
+              echo "PASS listening-use-acceptance $width"
+            else
+              echo "FAIL listening-use-acceptance $width"
               failed=1
             fi
           done
