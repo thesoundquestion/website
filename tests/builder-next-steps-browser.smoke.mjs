@@ -30,7 +30,7 @@ try{
   await p.reload();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);assert.equal(await p.inputValue('#sb-direct-name-0'),'My guitar');assert.ok(await p.isChecked('#sb-direct-owned-0'));
   await p.goto(base+'/system-builder/creating/?goal=drums&count=3&tracks=1');await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
   await p.locator('#sb-source-slots summary').click();
-  const micOptions=await p.locator('#sb-slot-model-1').evaluate(el=>Array.from(el.options).filter(o=>o.value&&o.value!=='manual').map(o=>({id:o.value,name:o.textContent})));
+  const micOptions=await p.locator('#sb-slot-model-1').evaluate(el=>Array.from(el.options).filter(o=>o.value&&!['manual','missing'].includes(o.value)).map(o=>({id:o.value,name:o.textContent})));
   const sm58=micOptions.find(o=>o.name==='Shure SM58'),other=micOptions.find(o=>o.id!==sm58.id);assert.ok(sm58&&other);
   await p.fill('#sb-slot-position-1','Kick');await p.selectOption('#sb-slot-model-1',sm58.id);await p.check('#sb-slot-owned-1');
   await p.fill('#sb-slot-position-2','Overhead');await p.selectOption('#sb-slot-model-2',other.id);
@@ -167,6 +167,9 @@ try{
   assert.equal(await p.locator('[data-role=distribution]').count(),1);
   await p.selectOption('#sb-monitor-mix','independent');assert.equal(await p.locator('[data-role=independent_monitor_mixes]').count(),1);assert.equal(await p.locator('[data-role=distribution]').count(),0);
   await p.selectOption('#sb-monitor-path','software');assert.doesNotMatch(await p.locator('.sb-build-workflow').innerText(),/Direct Mono/);
+  await p.selectOption('#sb-remote-guest','remote');await p.selectOption('#sb-desktop-audio','software');
+  assert.match(await p.locator('[data-role=guest_return]').innerText(),/excludes their own voice/);assert.match(await p.locator('[data-role=desktop_audio]').innerText(),/Capture the game or app once/);
+  assert.equal(await p.locator('[data-cost-role=guest_return]').count(),0);
   // Mixed band: preserve selected insufficient interface, then explicitly upgrade.
   await p.selectOption('#sb-purpose-select','band');await p.fill('#sb-purpose-count','2');await p.check('#sb-purpose-tracks');
   await p.locator('#sb-direct-sources').evaluate(el=>{el.open=true;});await p.fill('#sb-direct-count','2');

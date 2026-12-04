@@ -89,7 +89,7 @@ for(const [key,title] of Object.entries(accessoryRoles)){
  const state=node('select');for(const [v,t] of [['missing','Not chosen yet'],['retained','Keep this exact item'],['planned','Choose this exact item to buy']])state.append(new Option(t,v));field('Accessory choice',state,'state');partList.append(group);
 }
 function connectionPlan(){
- return {accounting:'identity',path:$('sb-monitor-path').value,listeners:$('sb-monitor-listeners').value,mix:$('sb-monitor-mix').value,hostOwned:$('sb-recording-host-owned').checked,parts:Object.fromEntries(Object.keys(accessoryRoles).filter(key=>key!=='power').map(key=>[key,Object.fromEntries(['name','state'].map(s=>[s,$('sb-part-'+key+'-'+s).value]))]))};
+ return {accounting:'identity',desktopAudio:$('sb-desktop-audio').value,remoteGuest:$('sb-remote-guest').value==='remote',path:$('sb-monitor-path').value,listeners:$('sb-monitor-listeners').value,mix:$('sb-monitor-mix').value,hostOwned:$('sb-recording-host-owned').checked,parts:Object.fromEntries(Object.keys(accessoryRoles).filter(key=>key!=='power').map(key=>[key,Object.fromEntries(['name','state'].map(s=>[s,$('sb-part-'+key+'-'+s).value]))]))};
 }
 function directSources(){
  const n=Number(directCount.value);
@@ -165,6 +165,7 @@ async function showMode(){
   visible('.sb-monitor',recModes.has(id));
   visible('.sb-live',id==='live');
   visible('.sb-recording-detail',id!=='live');
+  visible('.sb-remote-audio',id==='podcast'||id==='stream');
   $('sb-purpose-description').textContent=CREATING_GOALS[id].why+
     ' You can leave the equipment choices empty. We will still suggest a setup.';
   result.hidden=true;body.replaceChildren();
