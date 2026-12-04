@@ -4,9 +4,19 @@
   "items": [
     {
       "id": "vinyl-complete-chain",
-      "status": "blocked",
-      "finding": "Exact cartridges, passive endpoints, receiver inventory and conditional manual entries are implemented. Added reference-level output estimates, load checks, package versus replacement pricing, owned-state recovery and conditional speaker handoffs. Tests cover the RT82 package and a manually entered MC chain. Verify execution at the exact commit in BUILDER_RECOVERY.json. Integrated settings, complete accessory pricing, missing slots, cross-tool transfer and the full novice journey remain open.",
-      "scenario": "Bare deck and replacement cartridge; choose MM, MI and low-output MC; correct preamp type and loading guidance, explicit missing stages, preserve cartridge choice and separate cost; factory package not double counted."
+      "status": "passed",
+      "finding": "Qualified the complete Vinyl scenario at f34d4c0, not universal physical or electrical certification. Three viewport widths passed from a blank form and through a bare Technics SL-1200MK7 / Denon DL-103 / Alva Duo / Yamaha A-S301 / PSB Alpha P5 journey. The same journey exercises MM and MI substitutions, integrated MM/MC inputs, explicit incompatible modes, selected controller and fixed-output rejection, regional prices and quantities, manual names, exact return, reload and reset. Standard Rega and Fluance paths, missing receiver/stage/speaker choices and factory variants remain explicit; no silent purchase. Community smoke independently verified exact Compare handoffs, owned-cost exclusion and WiiM downstream selection. Physical fit, unknown local prices and unverified specifications remain conditional; no claim of exhaustive pairwise compatibility. Catalogue unchanged.",
+      "scenario": "Bare deck and replacement cartridge; choose MM, MI and low-output MC; correct preamp type and loading guidance, explicit missing stages, preserve cartridge choice and separate cost; factory package not double counted.",
+      "evidence": {
+        "browserTest": "tests/vinyl-builder-browser.smoke.mjs",
+        "scenario": "Blank standard package and bare Technics full chain; independent MM/MI/MC checks, required pickers, package vs replacement, controller, accessory/quote ownership, regional isolation, manual roundtrip and reset; 1365/390/320 px. Supplementary tests/community-browser-smoke.mjs exact Compare, pricing and owned exclusion at desktop/mobile.",
+        "validatedCommit": "f34d4c004e79bc35d46b3f457975539dc4ca4993",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47326175878",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47326175984",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-vinyl-e2d3a3a-dec04-novice-run.json"
+        ]
+      }
     },
     {
       "id": "digital-complete-chain",
