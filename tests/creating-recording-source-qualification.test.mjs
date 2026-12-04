@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildCreatingProposal} from '../system-builder/creating/build-recommendations.mjs';
+import {allocateRecordingInputs} from '../system-builder/creating/input-allocation.mjs';
+import {describeCreatingStages} from '../system-builder/creating/stage-accounting.mjs';
+const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.json',import.meta.url),'utf8'));
+const byName=name=>catalog.records.find(r=>r.model===name);
+const id=name=>byName(name).id;
+const stage=(plan,key)=>plan.stages.find(s=>s.key===key);
+const chosen=name=>({state:'retained',id:id(name)});
+const make=(opts={})=>buildCreatingProposal(catalog,{mode:'vocal',microphoneCount:1,recordingHost:'computer',recordingHostName:'Laptop',connectionPlan:{accounting:'identity',path:'direct',listeners:1,hostOwned:true},...opts});
+const text=(p,key)=>stage(p,key).checks.join(' ');
+const steps=p=>p.setupGuide.steps.join(' ');
+test('XLR vocal shows exact output and separate phantom requirement',()=>{
+ const p=make({roleChoices:{mic:chosen('Audio-Technica AT2020 (XLR)'),capture:chosen('M-Audio M-Track Duo')}});
+ assert.match(text(p,'mic'),/xlr 3pin/);assert.match(text(p,'mic'),/Requires 48 V phantom power/);
+ assert.match(text(p,'power'),/Audio-Technica AT2020.*Requires 48 V/);assert.match(text(p,'power'),/M-Audio M-Track Duo.*Confirm the required power supply/);assert.match(text(p,'power'),/Laptop.*charging or mains power/);
+ assert.equal(describeCreatingStages(p).find(x=>x.role==='power').state,'check');
+});
+test('USB vocal does not inherit phantom requirement or separate interface',()=>{
+ const p=make({roleChoices:{mic:chosen('Elgato Wave:3 MK.2')}});
+ assert.equal(p.settings.route,'usb');assert.equal(stage(p,'capture').need,'included');assert.equal(stage(p,'mic_cables'),undefined);assert.match(text(p,'mic'),/USB data connection, power/);assert.doesNotMatch(text(p,'mic'),/Requires 48 V/);assert.match(text(p,'power'),/Elgato Wave:3 MK.2.*USB power/);
+});
+test('Explicit USB-only mic in XLR setup is retained but unresolved',()=>{
+ const p=make({micConnection:'xlr',roleChoices:{mic:chosen('Elgato Wave:3 MK.2'),capture:chosen('M-Audio M-Track Duo')}});
+ assert.equal(stage(p,'mic').pick.id,id('Elgato Wave:3 MK.2'));assert.equal(p.proposal.documented,false);assert.match(text(p,'mic'),/does not have a documented XLR output/);
+});
+test('Unlisted vocal microphone does not acquire guessed connector or power',()=>{
+ const p=make({roleChoices:{mic:{state:'retained',name:'My vintage mic'}}});assert.equal(p.proposal.documented,false);assert.match(text(p,'mic'),/unknown/);assert.match(text(p,'power'),/My vintage mic.*requirement unknown/);
+});
+test('Songwriter input guide retains named sources and distinct physical inputs',()=>{
+ const p=make({mode:'songwriter',independentTracks:true,roleChoices:{mic:chosen('Shure SM58'),capture:chosen('M-Audio M-Track Duo')},directSources:[{type:'hiz',name:'My guitar',owned:true}]});
+ assert.match(steps(p),/Shure SM58 → physical input [12] \(mic\)/);assert.match(steps(p),/My guitar → physical input [12] \(hiz\)/);assert.match(steps(p),/each named source reaches its own recording track/);assert.match(text(p,'power'),/My guitar.*battery or power supply/);
+});
+test('mixed acoustic drums use actual source power requirements and named input positions',()=>{
+ const p=make({mode:'drums',microphoneCount:2,independentTracks:true,roleChoices:{mic:{state:'missing'},capture:chosen('M-Audio M-Track Duo')},individualSources:[{position:'Snare',id:id('Shure SM57'),owned:true},{position:'Overhead',id:id('Audio-Technica AT2020 (XLR)')}]});
+ assert.match(text(p,'mic_1'),/not required/);assert.match(text(p,'mic_2'),/Requires 48 V/);assert.match(steps(p),/Snare — Shure SM57 → physical input/);assert.match(steps(p),/Overhead — Audio-Technica AT2020 \(XLR\) → physical input/);assert.match(text(p,'power'),/Overhead — Audio-Technica AT2020 \(XLR\): Requires 48 V/);assert.equal(p.proposal.documented,true);
+});
+test('short individual source list retains every requested microphone slot',()=>{
+ const p=make({mode:'drums',microphoneCount:3,individualSources:[{position:'Kick',id:id('Shure SM57')}]});assert.equal(p.stages.filter(s=>/^mic_\d+$/.test(s.key)).length,3);assert.equal(stage(p,'mic_3').selectionState,'missing');assert.equal(p.proposal.documented,false);assert.match(steps(p),/planned input roles only/);
+});
+test('unknown phantom needs remain unknown per model',()=>{
+ const p=make({mode:'drums',microphoneCount:2,individualSources:[{id:id('Shure SM57')},{id:id('Audio-Technica AT4040')}]});assert.match(text(p,'mic_2'),/48 V phantom power requirement is unknown/);
+});
+test('electronic drum stereo route requires two line inputs and no microphone power',()=>{
+ const p=make({mode:'drums',microphoneCount:0,independentTracks:true,roleChoices:{capture:chosen('M-Audio M-Track Duo')},directSources:[{name:'Drum module',type:'stereo'}]});assert.match(steps(p),/Drum module left → physical input/);assert.match(steps(p),/Drum module right → physical input/);assert.equal(stage(p,'mic_cables'),undefined);assert.equal(stage(p,'stands'),undefined);assert.doesNotMatch(text(p,'power'),/phantom/);
+});
+test('documented allocation label changes never add channels or alter capacity checks',()=>{
+ const r=byName('M-Audio M-Track Solo');const a=allocateRecordingInputs(r,1,[{type:'hiz',name:'Guitar'}],true,['Voice']);assert.equal(a.status,'documented');assert.equal(new Set(a.assignments.map(x=>x.channel)).size,2);assert.ok(a.assignments.some(x=>x.label==='Voice'));assert.equal(allocateRecordingInputs(r,2,[{type:'hiz',name:'Guitar'}],true,['Voice','Overhead']).status,'limit');
+});
+test('live multiple microphone selection does not invent a recording guide',()=>{
+ const p=make({mode:'live',microphoneCount:2,individualSources:[{id:id('Shure SM58')},{id:id('Shure SM57')}]});assert.equal(p.setupGuide,null);assert.ok(stage(p,'mic_1'));assert.ok(stage(p,'pa'));
+});

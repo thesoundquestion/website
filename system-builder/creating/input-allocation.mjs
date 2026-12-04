@@ -19,10 +19,10 @@ const layouts={
  'research/mixer_recorder/yamaha-ag03mk2':[['mic','line'],['hiz','line']]
 };
 const fact=(r,k)=>r?.facts?.[k]?.value??null;
-export function allocateRecordingInputs(record,microphoneCount,directSources=[],independent=false){
+export function allocateRecordingInputs(record,microphoneCount,directSources=[],independent=false,microphoneLabels=[]){
  const mic=Number(microphoneCount),sources=Array.isArray(directSources)?directSources:[];
  if(!Number.isInteger(mic)||mic<0||mic>32||sources.some(x=>!['hiz','line','stereo'].includes(x.type)))return {status:'unknown',assignments:[],reason:'Invalid source requirements.'};
- const required=[...Array.from({length:mic},(_,i)=>({role:'mic',label:'Microphone '+(i+1)})),...sources.flatMap((s,i)=>{const name=s.name||'Direct source '+(i+1);return s.type==='stereo'?[{role:'line',label:name+' left'},{role:'line',label:name+' right'}]:[{role:s.type,label:name}];})];
+ const required=[...Array.from({length:mic},(_,i)=>({role:'mic',label:typeof microphoneLabels?.[i]==='string'&&microphoneLabels[i].trim()?microphoneLabels[i].trim():'Microphone '+(i+1)})),...sources.flatMap((s,i)=>{const name=s.name||'Direct source '+(i+1);return s.type==='stereo'?[{role:'line',label:name+' left'},{role:'line',label:name+' right'}]:[{role:s.type,label:name}];})];
  const total=required.length,analog=fact(record,'simultaneousAnalogInputs'),tracks=fact(record,'computerRecordingInputs');
  if(Number.isInteger(analog)&&analog<total||Number.isInteger(fact(record,'micPreampCount'))&&fact(record,'micPreampCount')<mic||independent&&(Number.isInteger(tracks)&&tracks<total||fact(record,'usbRecordingMode')==='stereo_mix_only'&&total>1))return {status:'limit',assignments:[],total,reason:'Published simultaneous input or independent recording capacity is insufficient.'};
  const channels=layouts[record?.id];
