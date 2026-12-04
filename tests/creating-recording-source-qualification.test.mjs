@@ -52,3 +52,18 @@ test('documented allocation label changes never add channels or alter capacity c
 test('live multiple microphone selection does not invent a recording guide',()=>{
  const p=make({mode:'live',microphoneCount:2,individualSources:[{id:id('Shure SM58')},{id:id('Shure SM57')}]});assert.equal(p.setupGuide,null);assert.ok(stage(p,'mic_1'));assert.ok(stage(p,'pa'));
 });
+test('podcast direct monitoring retains exact Duo guidance for individual sources without promising independent mixes',()=>{
+ const opts={mode:'podcast',microphoneCount:2,independentTracks:true,roleChoices:{capture:chosen('M-Audio M-Track Duo')},individualSources:[{position:'Host',id:id('Shure SM58')},{position:'Guest',id:id('Shure SM57')}]};
+ const p=make({...opts,connectionPlan:{accounting:'identity',path:'direct',listeners:2,mix:'shared'}});
+ assert.match(steps(p),/Host — Shure SM58 → physical input/);assert.match(steps(p),/Guest — Shure SM57 → physical input/);
+ assert.match(p.setupGuide.monitoring.join(' '),/Direct Mono.*Direct Stereo.*Neither setting creates separate listener mixes/);assert.ok(stage(p,'distribution'));
+ const separate=make({...opts,connectionPlan:{accounting:'identity',path:'direct',listeners:2,mix:'independent'}});assert.ok(stage(separate,'independent_monitor_mixes'));assert.equal(stage(separate,'distribution'),undefined);
+ const software=make({...opts,connectionPlan:{accounting:'identity',path:'software',listeners:2,mix:'shared'}});assert.doesNotMatch(software.setupGuide.monitoring.join(' '),/Direct Mono/);
+});
+test('band mixed microphones, Hi-Z and line inputs require four distinct physical channels',()=>{
+ const opts={mode:'band',microphoneCount:2,independentTracks:true,individualSources:[{position:'Vocal',id:id('Shure SM58')},{position:'Room',id:id('Shure SM57')}],directSources:[{name:'Bass',type:'hiz'},{name:'Keys',type:'line'}]};
+ const p=make({...opts,roleChoices:{capture:chosen('Behringer U-PHORIA UMC404HD')}});
+ assert.equal(p.proposal.documented,true);for(const name of ['Vocal — Shure SM58','Room — Shure SM57','Bass','Keys'])assert.ok(steps(p).includes(name+' → physical input'));
+ const channels=[...steps(p).matchAll(/physical input (\d+)/g)].map(x=>x[1]);assert.equal(new Set(channels).size,4);
+ const short=make({...opts,roleChoices:{capture:chosen('M-Audio M-Track Duo')}});assert.equal(short.proposal.documented,false);assert.equal(stage(short,'capture').pick.id,id('M-Audio M-Track Duo'));assert.doesNotMatch(steps(short),/→ physical input/);
+});

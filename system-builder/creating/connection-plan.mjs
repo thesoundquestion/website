@@ -64,6 +64,10 @@ export function applyCreatingConnections(catalog,plan,input){
   monitoring.push(path==='direct'?'Direct monitoring: hear the incoming signal through the recording device if it supports this feature.':
     path==='software'?'Software monitoring: hear the recording program through the selected device output. Check delay, driver and playback routing.':
     'Host monitoring: listen through the recording destination. Confirm its actual output and whether it can hear the incoming recording signal.');
+  if(path==='direct'&&route==='xlr'&&capture?.id==='research/audio_interface/maudio-mtrack-duo'&&count===2&&!direct.length){
+   monitoring.push('On the M-Track Duo, Direct Mono places both input signals in the shared headphone mix; Direct Stereo places input 1 on the left and input 2 on the right. Confirm the inputs and gain first. Neither setting creates separate listener mixes.');
+   if(!plan.setupGuide.links.some(x=>x.url==='https://www.m-audio.com/audio-midi-interfaces/m-track-duo.html'))plan.setupGuide.links.push({label:'M-Audio M-Track Duo inputs and monitoring',url:'https://www.m-audio.com/audio-midi-interfaces/m-track-duo.html'});
+  }
   monitoring.push(known===null?'The headphone output count is unverified for '+label+'. Confirm the exact output, level and plug.':
     label+' has '+known+' documented headphone output'+(known===1?'':'s')+'. Physical outputs do not establish independent mixes.');
   stages.push(stage('monitoring_path','Selected monitoring path',monitoring[0],{detail:monitoring[1]}));
