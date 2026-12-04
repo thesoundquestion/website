@@ -51,6 +51,11 @@ try{for(const width of [1365,390,320]){
  assert.equal(await p.locator('#amp').inputValue(),'');assert.ok(await p.locator('#amp-field').isHidden());assert.match(await p.locator('#digital-chain').innerText(),/My computer.*Edifier MR3/s);assert.equal(await p.getByRole('group',{name:'Edifier MR3 · 1 needed',exact:true}).getByLabel('Quantity already on hand').getAttribute('max'),'1');assert.match(await p.locator('#digital-warnings').innerText(),/companion speaker/);
  await p.getByRole('link',{name:'Check listening level for these exact powered speakers'}).click();await p.waitForURL('**/system-check/powered/?**');assert.equal(new URL(p.url()).searchParams.get('model'),'Edifier MR3');assert.match(await p.locator('main').innerText(),/Selected in your digital setup: Edifier MR3/);await p.getByRole('link',{name:'Return to your digital setup',exact:true}).click();await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);assert.equal(await p.locator('#speaker').inputValue(),'research/speaker/edifier-mr3-studio');assert.equal(await p.locator('#sourceName').inputValue(),'My computer');
  const separate=await p.locator('#speaker option').evaluateAll(opts=>opts.find(o=>/Kali Audio LP-6 V2/.test(o.textContent))?.value);assert.ok(separate);await p.selectOption('#speaker',separate);await p.selectOption('#speaker-units','single');await p.selectOption('#powered-volume','speaker');assert.match(await p.locator('#digital-warnings').innerText(),/left and right line-level channels/);await p.getByRole('link',{name:'Check listening level for these exact powered speakers'}).click();await p.waitForURL('**/system-check/powered/?**');assert.equal(await p.locator('#powered-model').inputValue(),'Kali Audio LP-6 V2');await p.fill('#powered-distance','6');await p.locator('#powered-form button[type=submit]').click();assert.match(await p.locator('#powered-verdict').innerText(),/peak|brief|continuous/i);await p.getByRole('link',{name:'Return to your digital setup',exact:true}).click();await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);assert.equal(await p.locator('#speaker').inputValue(),separate);assert.equal(await p.locator('#speaker-units').inputValue(),'single');await p.reload();await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);assert.equal(await p.locator('#speaker').inputValue(),separate);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+8),false);
+ const monitors=p.getByRole('group',{name:'Kali Audio LP-6 V2 · 2 needed',exact:true});
+ await monitors.getByLabel('Quantity already on hand').fill('1');
+ await monitors.getByLabel(/Your quote per listed unit/).fill('125');
+ assert.match(await p.locator('#digital-total').innerText(),/125.00.*incomplete/);
+ assert.equal(await p.getByRole('group',{name:/individual channel lead · 2 needed/}).count(),1);
  await p.selectOption('#seat-level','high');assert.equal(await p.inputValue('#seat-gap'),'10');
  await p.fill('#seat-distance','8.5');await p.fill('#seat-average','73');await p.fill('#seat-gap','19');
  await p.getByRole('link',{name:'Check listening level for these exact powered speakers'}).click();
@@ -65,6 +70,8 @@ try{for(const width of [1365,390,320]){
  await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);
  assert.equal(await p.inputValue('#speaker'),separate);assert.equal(await p.inputValue('#sourceName'),'My computer');
  for(const [k,v] of Object.entries({distance:'7',average:'76',gap:'13'}))assert.equal(await p.inputValue('#seat-'+k),v);
+ assert.equal(await monitors.getByLabel('Quantity already on hand').inputValue(),'1');
+ assert.equal(await monitors.getByLabel(/Your quote per listed unit/).inputValue(),'125');
  await p.selectOption('#output','optical');assert.match(await p.locator('#digital-warnings').innerText(),/matching digital input/);
  await p.selectOption('#output','rca');await p.click('#digital-reset');assert.equal(await p.inputValue('#speaker'),'');
  await p.selectOption('#topology','headphones');
@@ -86,7 +93,9 @@ try{for(const width of [1365,390,320]){
  await p.selectOption('#output','optical');assert.match(await p.locator('#digital-warnings').innerText(),/add a compatible DAC/);
  await p.selectOption('#output','rca');
  const ownedPhones=p.getByRole('group',{name:'Sennheiser HD 650 · 1 needed',exact:true}).getByLabel('Quantity already on hand');
- await ownedPhones.fill('1');
+ await p.getByRole('group',{name:'Sennheiser HD 650 · 1 needed',exact:true}).getByLabel(/Your quote per listed unit/).fill('275');
+ assert.match(await p.locator('#digital-total').innerText(),/275.00.*incomplete/);
+ await ownedPhones.fill('1');assert.doesNotMatch(await p.locator('#digital-total').innerText(),/275.00/);
  await p.getByRole('link',{name:'Check this headphone output'}).click();
  await p.waitForFunction(()=>document.querySelector('#hp-device')?.value==='research/headphone/sennheiser-hd-650');
  assert.equal(await p.inputValue('#hp-output'),'research/headphone_amplifier/jds-atom-amp-2');
@@ -94,6 +103,9 @@ try{for(const width of [1365,390,320]){
  await p.waitForFunction(()=>!document.querySelector('#digital-check').disabled);
  assert.equal(await p.inputValue('#headphones'),'research/headphone/sennheiser-hd-650');
  assert.equal(await ownedPhones.inputValue(),'1');
+ await p.click('#digital-reset');
+ assert.equal(await p.inputValue('#source'),'');
+ await p.selectOption('#source','research/source/marantz-cd5004');await p.selectOption('#output','rca');
  await p.selectOption('#topology','passive');await p.selectOption('#amp','research/amp/wiim-amp-ultra');
  await p.selectOption('#speaker','builder/speaker/psb-alpha-p5');
  await p.check('#include-sub');await p.selectOption('#bass-tap','amp');
@@ -103,8 +115,13 @@ try{for(const width of [1365,390,320]){
  assert.match(await p.locator('#digital-chain').innerText(),/Separate bass connection from WiiM Amp Ultra/);
  await p.selectOption('#bass-mode','full');assert.match(await p.locator('#digital-warnings').innerText(),/full-range/);
  const ownedSub=p.getByRole('group',{name:'RSL Speedwoofer 10S MKII · 1 needed',exact:true}).getByLabel('Quantity already on hand');
- await ownedSub.fill('1');
+ await p.getByRole('group',{name:'RSL Speedwoofer 10S MKII · 1 needed',exact:true}).getByLabel(/Your quote per listed unit/).fill('450');
+ assert.match(await p.locator('#digital-total').innerText(),/450.00.*incomplete/);
+ await ownedSub.fill('1');assert.doesNotMatch(await p.locator('#digital-total').innerText(),/450.00/);
  await p.getByRole('link',{name:'Check the subwoofer connection'}).click();
+ await p.waitForURL('**/system-check/subwoofer/?**');
+ await p.getByRole('link',{name:'Return to your digital setup',exact:true}).waitFor();
+ assert.equal(new URL(p.url()).searchParams.get('source'),'WiiM Amp Ultra');
  assert.equal(await p.inputValue('#sub-source'),'WiiM Amp Ultra');
  assert.equal(await p.inputValue('#sub-model'),'RSL Speedwoofer 10S MKII');
  await p.getByRole('link',{name:'Return to your digital setup',exact:true}).click();
