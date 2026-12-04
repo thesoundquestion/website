@@ -40,6 +40,30 @@ if(q.has('average')&&q.has('gap')){average.value=q.get('average');gap.value=q.ge
 $('powered-level').addEventListener('change',preset);
 const memory=rememberPanel($('powered-form'),'powered');
 memory.restore();
+// The dedicated powered checker is also used by Builder recommendation cards.
+const transfer=document.createElement('div'),transferNote=document.createElement('p');
+transferNote.setAttribute('role','status');
+function transferButton(label,adopt){
+ const button=document.createElement('button');button.type='button';button.className='button button-secondary';button.textContent=label;
+ button.addEventListener('click',()=>{
+  const distance=$('powered-distance').valueAsNumber,a=average.valueAsNumber,g=gap.valueAsNumber;
+  if(!(distance>=.5&&distance<=300&&a>=40&&a<=115&&g>=0&&g<=45&&a+g<=135)){
+   transferNote.textContent='Enter valid distance and listening levels first.';return;
+  }
+  const params=new URLSearchParams({resume:1,apply:1,distance,average:a,gap:g});
+  if(adopt){
+   if(!Object.hasOwn(POWERED_ACOUSTIC_RECORDS,select.value)){
+    transferNote.textContent='Choose a listed exact speaker model before transferring equipment. Manually entered ratings are not a model identity.';return;
+   }
+   params.set('adoptGear','1');params.set('speaker',select.value);params.set('amp','');params.set('speakerPowerType','powered');
+  }
+  location.assign('/system-builder/?'+params);
+ });
+ transfer.append(button);
+}
+if(q.get('from')==='builder')transferButton('Apply distance and levels to my Builder',false);
+transferButton('Use this equipment as my existing setup in Builder',true);
+transfer.append(transferNote);$('powered-form').after(transfer);
 function nextSteps(lines){const box=$('powered-next');box.replaceChildren();if(!lines.length)return;const h=document.createElement('h3');h.textContent='What to do next';const ul=document.createElement('ul');for(const line of lines){const li=document.createElement('li');li.textContent=line;ul.append(li);}box.append(h,ul);}
 function render(){
  $('powered-technical').hidden=true;nextSteps([]);

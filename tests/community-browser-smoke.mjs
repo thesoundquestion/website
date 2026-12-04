@@ -203,6 +203,12 @@ try{
   for(const [name,value] of Object.entries({buildIntent:'subwoofer',source:'WiiM Ultra',subOutputDevice:'source',subOwned:'yes',subHighPass:'none',amp:'Yamaha A-S301',speaker:'PSB Alpha P5'}))
     assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
   await check('adopt exact subwoofer and preamp without replacing downstream amplifier');
+  await visit('/system-check/powered/?model=JBL%20305P%20MkII&distance=5&average=70&gap=12&from=builder');
+  await page.getByRole('button',{name:'Use this equipment as my existing setup in Builder'}).click();
+  await page.waitForFunction(()=>document.querySelector('[name="speaker"]')?.value==='JBL 305P MkII'||document.querySelector('[name="speakerOther"]')?.value==='JBL 305P MkII');
+  for(const [name,value] of Object.entries({architecture:'consumer_powered_pair',amp:'',ampOther:'',distanceFt:'5',customAverage:'70',customGap:'12'}))
+    assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
+  await check('dedicated powered checker returns exact speaker and custom levels');
   await context.close();
  }
 }finally{await browser.close();}
