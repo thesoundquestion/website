@@ -43,13 +43,9 @@ import {subwooferConnections,knownSubExamplePlan} from './subwoofer-connection.m
 
 // These are illustrative, unweighted seat-level inputs, NOT a measured
 // translation of the Builder's broad listening categories or a safety target.
-const BUILDER_HEADROOM_PROFILES=Object.freeze({
-  quiet:{average:65,gap:15,label:'Quiet / background'},
-  moderate:{average:80,gap:15,label:'Comfortable / normal'},
-  high:{average:85,gap:20,label:'Occasionally loud'}
-});
-function headroomHandoff(item,distanceFt,level,useCase='living_room'){
-  const profile=BUILDER_HEADROOM_PROFILES[level]||BUILDER_HEADROOM_PROFILES.moderate;
+import {listeningTarget} from './listening-target.mjs';
+function headroomHandoff(item,distanceFt,level,useCase='living_room',request={level}){
+  const profile=listeningTarget(request);
   const params=new URLSearchParams({
     embedded:'1',autocheck:'1',speaker:item.speakerModel,amp:item.amplifierModel,
     distanceFt:String(distanceFt),average:String(profile.average),
@@ -77,7 +73,7 @@ function poweredCheckerLinkFor(item,request) {
   const published=poweredEvidenceFor(item);
   if(!published)return null;
   const params=new URLSearchParams({
-    model:published.model,level:request.level||'moderate',
+    model:published.model,level:request.level||'moderate',average:String(listeningTarget(request).average),gap:String(listeningTarget(request).gap),
     count:String(published.units>=2?2:1)
   });
   const distance=Number(request.distanceFt);
@@ -991,6 +987,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const preference=validPricePreference(String(data.get('pricePreference')||'any'));
     const budget = budgetText ? Number(budgetText) : null;
     const request = {
+      ...readTarget(),
       architecture:arch, useCase, goal:primary, level:String(data.get('level')), subMode:bassMode,
       buildIntent:String(data.get('buildIntent')||''),
       distanceFt, power:powered, connection:String(data.get('connection')),
@@ -1456,7 +1453,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Only a short, real calculation verdict belongs in the first view.
         // The original System Check calculation remains unmodified below.
         const inline=el('details','sb-inline-system-check');
-        const {profile,params}=headroomHandoff(headroomModels,distanceFt,request.level,request.useCase);
+        const {profile,params}=headroomHandoff(headroomModels,distanceFt,request.level,request.useCase,request);
         const summary=el('summary','sb-headroom-summary');
         addText(summary,'strong','Headroom for these exact models');
         const verdict=addText(summary,'span','Checking the saved ratings…','sb-headroom-verdict');
@@ -1505,7 +1502,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(Number.isFinite(distanceFt)&&distanceFt>=0.5&&distanceFt<=300)
           checkParams.set('distanceFt',String(distanceFt));
         if(checkAmp&&checkSpeaker){
-          const checkProfile=BUILDER_HEADROOM_PROFILES[request.level]||BUILDER_HEADROOM_PROFILES.moderate;
+          const checkProfile=listeningTarget(request);
           checkParams.set('autocheck','1');
           checkParams.set('average',String(checkProfile.average));
           checkParams.set('gap',String(checkProfile.gap));
@@ -2047,7 +2044,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (data.get('keepWorking') && anyOwned) experiments.unshift('Run your present setup through System Check first. If it already meets your level, connectivity and tonal needs, no upgrade may be necessary.');
     list(first,experiments);
     const referrals = addText(first,'p','Cross-check rather than inventing numbers: ');
-    link(referrals,'/system-check/','System Check for verified headroom');
+    const currentCheck=checkerHandoffLink({architecture:'passive_separates',speakerModel:own.speaker.name,amplifierModel:own.amp.name},request);
+    const poweredModel=own.speaker.name&&isPoweredSpeakerRecord(own.speaker.record)?own.speaker.name:null;
+    const profileTarget=listeningTarget(request);
+    const poweredQuery=new URLSearchParams({powered:'1',model:poweredModel||'',distanceFt:String(distanceFt),average:String(profileTarget.average),gap:String(profileTarget.gap)});
+    link(referrals,poweredModel?'/system-check/?'+poweredQuery:currentCheck,'System Check with your selected equipment and listening goal');
     link(referrals,'/system-check/compare/','Compare My Gear source notes');
     const limitation = section('Evidence limits');
     addText(limitation,'p','This Builder does not have a rights-cleared, method-compatible, catalogue-wide acoustic measurement dataset, only limited source-verified category-specific regional price samples, and no calibrated preference-to-product scoring. Manufacturer specs, independent review links and original measurements are different evidence tiers. No data is scraped or copied from third-party review graphs.');
@@ -2088,7 +2089,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setFeedback('');
     try{report(selected);}catch(error){console.error(error);result.hidden=true;setFeedback('We could not update this setup. Check the selected equipment and required choices, then try again.');return;}
     result.hidden = false;
-    hasRun=true;
+    hasRun=true;saveSetup();
     if(!manual)return;
     // Start with the explanation and any overall system guidance, not the
     // first product. This container is already keyboard-focusable (tabindex -1).
@@ -2098,5 +2099,69 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit',ev=>{ev.preventDefault();refreshRecommendations(true);});
   form.addEventListener('change',()=>{if(hasRun)refreshRecommendations(false);});
   form.addEventListener('input',ev=>{if(hasRun&&ev.target.matches('input:not([type=checkbox]):not([type=radio])')){revision++;result.hidden=true;setFeedback('Your choices changed. Finish editing and leave the field to update your recommendations.');}});
-  form.addEventListener('reset',()=>{hasRun=false;revision++;});
+  // Save only this tab's original choices, not the recommended purchase.
+  const storageKey='tsq-listening-builder-v1';
+  const control=name=>form.elements.namedItem(name);
+  const averageBox=control('customAverage'),gapBox=control('customGap');
+  function readTarget(){
+    const level=control('level').value,preset=listeningTarget({level});
+    averageBox.placeholder=String(preset.average);gapBox.placeholder=String(preset.gap);
+    const averageDb=averageBox.value===''?preset.average:Number(averageBox.value);
+    const gap=gapBox.value===''?preset.gap:Number(gapBox.value);
+    gapBox.setCustomValidity(averageDb+gap>135?'Choose a combined peak of 135 dB or less.':'');
+    if(!averageBox.value&&!gapBox.value)return {};
+    return {averageDb,peakDb:averageDb+gap};
+  }
+  readTarget();
+  form.addEventListener('input',readTarget,true);
+  form.addEventListener('change',readTarget,true);
+  control('level').addEventListener('change',ev=>{
+    if(ev.isTrusted){averageBox.value='';gapBox.value='';readTarget();}
+  });
+  const saveSetup=()=>{
+    try{
+      const controls=[...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(x=>!['password','file','submit','button'].includes(x.type)).map(x=>({name:x.name,value:x.value,checked:['checkbox','radio'].includes(x.type)?x.checked:null}));
+      sessionStorage.setItem(storageKey,JSON.stringify({controls,advanced:advanced.open,hasRun}));
+    }catch{}
+  };
+  form.addEventListener('change',saveSetup);
+  form.addEventListener('input',saveSetup);
+  window.addEventListener('pagehide',()=>{if(intentSelect.value)saveSetup()});
+  document.addEventListener('click',e=>{
+    const anchor=e.target.closest?.('a[href]');
+    if(!anchor)return;
+    const url=new URL(anchor.href,location.href);
+    if(url.origin===location.origin&&url.pathname.startsWith('/system-check/')){
+      saveSetup();url.searchParams.set('from','builder');anchor.href=url.href;
+    }
+  });
+  form.addEventListener('reset',()=>{hasRun=false;revision++;queueMicrotask(readTarget);try{sessionStorage.removeItem(storageKey)}catch{}});
+  if(!guideHandoff){
+    catalogReady.then(()=>{
+      let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch{}
+      if(!saved||!Array.isArray(saved.controls))return;
+      const intent=saved.controls.find(x=>x.name==='buildIntent')?.value;
+      if(intent&&[...intentSelect.options].some(o=>o.value===intent)){intentSelect.value=intent;setBuilderIntent({preserveGuide:true});}
+      for(const row of saved.controls){
+        if(typeof row.name!=='string'||typeof row.value!=='string')continue;
+        for(const x of [...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(x=>x.name===row.name)){
+          if(['checkbox','radio'].includes(x.type)){if(x.value===row.value)x.checked=Boolean(row.checked);}
+          else if(x.tagName!=='SELECT'||[...x.options].some(o=>o.value===row.value))x.value=row.value;
+        }
+      }
+      advanced.open=Boolean(saved.advanced);subOwnershipChosen=true;syncGoals();syncHeadphoneInputs();syncSub();updateFieldRequirements();
+      for(const kind of ['speaker','amp','source','headphone'])refreshGearSearch(kind);
+      const q=new URLSearchParams(location.search);
+      if(q.get('apply')==='1'){
+        const d=Number(q.get('distance')),avg=Number(q.get('average')),gap=Number(q.get('gap'));
+        if(d>=.5&&d<=300&&avg>=40&&avg<=115&&q.has('gap')&&gap>=0&&gap<=45&&avg+gap<=135){
+          control('distanceFt').value=d;averageBox.value=avg;gapBox.value=gap;
+          reference.open=true;
+          history.replaceState(null,'',location.pathname+'?resume=1');
+        }
+      }
+      readTarget();saveSetup();
+      if(saved.hasRun)refreshRecommendations(false);
+    });
+  }
 });

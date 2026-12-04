@@ -39,6 +39,7 @@
 <aside class="tsq-recommend-link" aria-label="Recommend missing equipment"><p><strong>Don't see your model?</strong> Help us grow the verified presets for everyone using these tools.</p><a href="/tools/recommend-gear/">Recommend your gear →</a></aside>
 
 <noscript><p class="sb-noscript">JavaScript is required to generate a pathway report. You can still use the <a href="/system-check/">System Check</a> for amplifier headroom and read the <a href="/decoder/">Decoder lessons</a> for the engineering behind the choices.</p></noscript>
+<p class="sb-help">This tab remembers your setup while you compare equipment. Start again clears it.</p>
 <form id="sb-form" class="sb-form">
 <section class="sb-panel sb-intent-panel" aria-labelledby="sb-intent-heading">
 <div class="sb-step"><span>01</span><div><h2 id="sb-intent-heading">What are you looking for?</h2><p>Choose one thing you want help with. We will ask about the equipment you <em>already have</em>, not the equipment you're trying to buy.</p></div></div>
@@ -155,14 +156,17 @@
 <label class="sb-field">Where will you listen?
 <select name="useCase"><option value="living_room">Living room / shared room</option><option value="desk">Desk / nearfield</option><option value="bedroom">Bedroom / small room</option><option value="outdoors">Backyard / outdoors</option><option value="party">Gathering / event / party</option></select></label>
 <label class="sb-field">Distance to listening position (ft)
-<input type="number" name="distanceFt" min="0.5" max="300" step="0.5" value="8">
+<input type="number" name="distanceFt" min="0.5" max="300" step="any" value="8">
 <span class="sb-distance-hint" data-distance-hint>Suggested: 8 ft for living room. Edit for your actual seat.</span></label>
 <label class="sb-field">Usual listening level
 <select name="level"><option value="quiet">Quiet / background</option><option value="moderate" selected>Comfortable / normal</option><option value="high">Occasionally loud, clean peaks important</option></select>
 <span class="sb-distance-hint" data-level-hint>Suggested: comfortable/normal.</span></label>
 
 <details class="sb-listening-reference" aria-labelledby="sb-listening-reference-title">
-  <summary id="sb-listening-reference-title">What do these listening levels feel like?</summary>
+  <summary id="sb-listening-reference-title">Adjust the listening level or see examples</summary>
+  <p>Leave both boxes empty to use your listening preference. These are planning examples, not exposure advice. Compressed music often has smaller peaks above the average. A dynamic recording may need more room for a drum hit or a loud chorus.</p>
+  <label>Average at your seat (dB)<input name="customAverage" type="number" min="40" max="115" step="any"></label>
+  <label>Brief peaks above average (dB)<input name="customGap" type="number" min="0" max="45" step="any"></label>
   <p class="sb-help">These are listening preferences, not measured volume settings or pass/fail thresholds. Comfortable music at the seat may average roughly 65–75 dB SPL for some people; louder listening can be substantially higher. Brief musical peaks can greatly exceed the average, and room, music and distance change the result. Loudness and exposure time both matter for hearing safety.</p>
   <p class="sb-help"><strong>Think of the music at your listening chair, not the volume knob position.</strong> These approximate references describe <em>average</em> sound level (dBA), not a precise setting for every stereo or recording:</p>
   <ul class="sb-listening-examples">

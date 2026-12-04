@@ -1011,14 +1011,14 @@ if (typeof systemCheckGear !== 'undefined') mountGearPresets(systemCheckGear);
 // certification of manufacturer performance.
 function applySourceAwareBuilderTransfer() {
   const q=builderParams;
-  if(!['distance','builderSensitivity','builderAmpWatts'].some(key=>q.has(key)))return;
+  if(!['distance','distanceFt','speaker','amp','average','gap','peak','builderSensitivity','builderAmpWatts'].some(key=>q.has(key)))return;
   const bounded=(key,low,high)=>{
     const raw=q.get(key);
     if(raw===null||!raw.trim())return null;
     const n=Number(raw);
     return Number.isFinite(n)&&n>=low&&n<=high?n:null;
   };
-  const distance=bounded('distance',0.5,300);
+  const distance=bounded('distance',0.5,300)??bounded('distanceFt',0.5,300);
   if(distance!==null)field('distance').value=String(distance);
   const peak=bounded('peak',20,135),average=bounded('average',20,135);
   if(peak!==null)field('peak').value=String(peak);
@@ -1031,6 +1031,7 @@ function applySourceAwareBuilderTransfer() {
   }
   const speakerChoice=document.querySelector('[data-gear="speaker"] select');
   const speakerModel=String(q.get('speaker')||'').slice(0,120);
+  if(speakerModel&&speakerChoice?.value==='')field('speakerModel').value=speakerModel;
   const sensitivity=bounded('builderSensitivity',40,130);
   const load=bounded('builderLoad',0.5,32);
   if(speakerChoice?.value===''&&speakerModel&&sensitivity!==null&&load!==null&&q.get('builderBasis')==='power'){
@@ -1043,11 +1044,15 @@ function applySourceAwareBuilderTransfer() {
   }
   const ampChoice=document.querySelector('[data-gear="amp"] select');
   const ampModel=String(q.get('amp')||'').slice(0,120);
+  if(ampModel&&ampChoice?.value==='')field('ampModel').value=ampModel;
   const watts=bounded('builderAmpWatts',0.001,100000),ohms=bounded('builderAmpOhms',0.5,32);
   if(ampChoice?.value===''&&ampModel&&watts!==null&&ohms!==null){
     field('ampModel').value=ampModel;
     ratings.replaceChildren();
     addRating(watts,ohms,'continuous','Builder-transferred rating; verify source and test conditions');
+  }
+  if(average!==null){
+    field('targetMode').value='both';levelAnchor='average';sync();
   }
   const note=document.getElementById('builder-handoff-note');
   if(note){

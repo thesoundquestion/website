@@ -50,6 +50,7 @@ export function poweredEvidenceFor(item={}) {
    .reduce((n,x)=>n+(Number(x.count)||0),0);
  return {...r,units:quantity||r.units};
 }
+import {listeningTarget} from './listening-target.mjs';
 export function poweredListeningAssessment(evidence,request={}) {
  const distanceFt=Number(request.distanceFt),level=request.level||'moderate';
  if(!evidence||!Number.isFinite(distanceFt)||distanceFt<=0||
@@ -60,8 +61,7 @@ export function poweredListeningAssessment(evidence,request={}) {
  const continuous=Number.isFinite(evidence.maxContinuousDb)
    ?evidence.maxContinuousDb+gain-loss:null;
  const peak=evidence.maxPeakDb+gain-loss;
- const targetPeak=level==='high'?95:level==='quiet'?80:90;
- const targetAverage=targetPeak-15;
+ const {peakDb:targetPeak,averageDb:targetAverage}=listeningTarget(request);
  const margin=continuous===null?peak-targetPeak:
    Math.min(continuous-targetAverage,peak-targetPeak);
  if(evidence.evidenceType==='user_reported')return {

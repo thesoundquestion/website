@@ -19,7 +19,8 @@ if(panel&&form&&result&&query.get('powered')==='1'){
     model.append(option);
   }
   const chosen=query.get('model');
-  if(chosen&&Object.hasOwn(POWERED_OUTPUT_EVIDENCE,chosen))model.value=chosen;
+  model.prepend(new Option(chosen&&!Object.hasOwn(POWERED_OUTPUT_EVIDENCE,chosen)?'Model unavailable. Choose your exact speakers':'Choose your powered speakers',''));
+  model.value=Object.hasOwn(POWERED_OUTPUT_EVIDENCE,chosen)?chosen:'';
   const numeric=(key,min,max,fallback)=>{
     const raw=Number(query.get(key));
     return query.has(key)&&Number.isFinite(raw)&&raw>=min&&raw<=max?raw:fallback;
@@ -38,6 +39,8 @@ if(panel&&form&&result&&query.get('powered')==='1'){
   const signed=n=>(n>=0?'+':'')+fmt(n)+' dB';
   const update=()=>{
     result.replaceChildren();
+    if(!model.value){add(result,'p','Select the exact model to check your listening goal.');return;}
+    if(!form.checkValidity()){add(result,'p','Check your distance and levels above.');return;}
     const distanceFt=Number(get('distanceFt').value),
       averageDb=Number(get('average').value),
       gap=Number(get('gap').value);
@@ -53,7 +56,7 @@ if(panel&&form&&result&&query.get('powered')==='1'){
     if(estimate.status==='unverified'){
       if(estimate.practical){
         add(result,'p',estimate.practical.summary,'sc-powered-number');
-        add(result,'p','Practical guidance only. No verified numerical dB margin for this distance and listening target.','sc-powered-explain');
+        add(result,'p','This is a listening estimate. The review helps judge everyday use, but it does not measure the loudest clean peak at your seat.','sc-powered-explain');
         add(result,'p',estimate.practical.evidence,'sc-powered-explain');
       }else{
         add(result,'p','Numeric headroom is not established for this exact model.','sc-powered-number');
@@ -94,6 +97,6 @@ if(panel&&form&&result&&query.get('powered')==='1'){
   };
   form.addEventListener('submit',ev=>{ev.preventDefault();update();});
   for(const name of ['model','distanceFt','average','gap'])
-    get(name).addEventListener('change',update);
+    get(name).addEventListener('input',update);
   update();
 }

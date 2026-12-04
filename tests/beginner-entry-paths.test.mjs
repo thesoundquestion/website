@@ -153,15 +153,17 @@ test('improve route passes a listening priority and owned gear category, not a d
   assert.match(p.checks.join(' '),/cannot identify the cause/);
 });
 
-test('guide and Builder reference the same explicit handoff contract without storage',async()=>{
+test('guide and Builder reference the same explicit handoff contract with tab-only Builder recovery',async()=>{
   const source=await readFile(new URL('../tools/find-my-setup/app.mjs',import.meta.url),'utf8');
   const builder=await readFile(new URL('../system-builder/app.mjs',import.meta.url),'utf8');
   assert.match(source,/guideBuilderHref\(plan.goalId,answers\)/);
   assert.match(builder,/guideBuilderContext\(window.location.search\)/);
   assert.match(builder,/guideHandoff.prefill/);
   assert.match(builder,/displayed price does not include your record player, cartridge or phono preamp/);
-  for(const script of [source,builder])
-    assert.doesNotMatch(script,/\b(?:localStorage|sessionStorage|XMLHttpRequest|sendBeacon)\b/);
+  assert.doesNotMatch(source,/\b(?:localStorage|sessionStorage|XMLHttpRequest|sendBeacon)\b/);
+  assert.doesNotMatch(builder,/\b(?:localStorage|XMLHttpRequest|sendBeacon)\b/);
+  assert.match(builder,/sessionStorage\.setItem\(storageKey/);
+  assert.match(builder,/sessionStorage\.removeItem\(storageKey/);
 });
 
 test('listening level dropdown explains 80, 85 and 110 dB without treating a peak as an average',async()=>{

@@ -145,7 +145,7 @@ test('Builder link loads selected Yamaha PSB system and listening level into Sys
  assert.equal(url.searchParams.get('speaker'),'PSB Alpha P5');
  assert.equal(url.searchParams.get('amp'),'Yamaha A-S301');
  assert.equal(url.searchParams.get('distance'),'6');
- assert.equal(url.searchParams.get('peak'),'105');
+ assert.equal(url.searchParams.get('peak'),'95');
  assert.equal(url.searchParams.get('average'),'85');
  assert.equal(url.searchParams.get('builderSensitivity'),'87');
  assert.equal(url.searchParams.get('builderBasis'),'power');

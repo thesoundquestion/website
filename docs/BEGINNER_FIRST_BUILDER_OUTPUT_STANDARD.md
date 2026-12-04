@@ -36,3 +36,7 @@ When only a documented amplifier or source is selected for a new subwoofer, prop
 ### Required component slots, not silent purchases
 
 When a proposed connection needs additional equipment, identify its function and why it is needed, leave the product choice empty, offer documented compatible choices, and let the visitor explicitly select one. Do not turn the first alphabetical or internal search result into a purchase recommendation. Unselected products must not appear as confirmed components or in cost totals. Distinguish an optional example from a selected model. Test that missing equipment remains unselected and selecting a compatible model updates the result.
+
+### Reversible system-tool handoffs
+
+Retain the original Builder selections in the same browser tab, and restore them on return from System Check. Pass the actual model identities, distance and listening target into the checker even if numeric evidence is missing. Do not convert suggested purchases into owned equipment. Occasionally loud planning defaults to 85 dB average and 95 dB brief peaks; larger dynamic ranges remain editable.

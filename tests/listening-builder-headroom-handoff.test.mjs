@@ -9,17 +9,18 @@ const css=readFileSync(new URL('../system-check/style.css',import.meta.url),'utf
 const supplement=readFileSync(new URL('../system-check/verified-speaker-supplements.js',import.meta.url),'utf8');
 const checkerPage=readFileSync(new URL('../system-check/index.html',import.meta.url),'utf8');
 const classic=readFileSync(new URL('../equipment/legacy-presets.generated.js',import.meta.url),'utf8');
-const from=app.indexOf('const BUILDER_HEADROOM_PROFILES');
+import {listeningTarget} from '../system-builder/listening-target.mjs';
+const from=app.indexOf('function headroomHandoff');
 const to=app.indexOf('\nconst el = ',from);
 assert.ok(from>=0&&to>from,'Headroom handoff logic missing');
-const context={URLSearchParams};
+const context={URLSearchParams,listeningTarget};
 vm.runInNewContext(app.slice(from,to)+'\nglobalThis.build=headroomHandoff;',context);
 const handoff=context.build;
 
 test('builder carries exact model names, distance and broad volume profile to System Check',()=>{
   const item={amplifierModel:'Yamaha R-S202',speakerModel:'Paradigm Phantom v1'};
   const cases=[
-    ['quiet',65,15],['moderate',80,15],['high',85,20]
+    ['quiet',65,15],['moderate',80,15],['high',85,10]
   ];
   for(const [level,average,gap] of cases){
     const {params}=handoff(item,9.5,level);
@@ -39,7 +40,7 @@ test('outdoor and party headroom use their room-specific seat distance without i
   assert.equal(handoff(item,20,'high','party').params.get('preferRoom'),'0');
   assert.equal(handoff(item,8,'moderate','living_room').params.get('preferRoom'),'1');
   assert.equal(handoff(item,6,'quiet','bedroom').params.get('distanceFt'),'6');
-  assert.match(app,/headroomHandoff\(headroomModels,distanceFt,request.level,request.useCase\)/);
+  assert.match(app,/headroomHandoff\(headroomModels,distanceFt,request.level,request.useCase,request\)/);
   assert.match(app,/checkParams.set\('preferRoom',\['outdoors','party'\]/);
 });
 

@@ -39,10 +39,20 @@ try{
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/phono_preamp/cambridge-audio-alva-solo');
   await check('exact admitted phono stage to Compare');
   await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&destination=research%2Fsource%2Fwiim-ultra&input=phono_mm&cartridge=factory');
-  await page.locator('#check').click();assert.match(await page.locator('#verdict').innerText(),/Not enough information yet/);
+  await page.locator('#check').click();assert.match(await page.locator('#verdict').innerText(),/Your setup needs one more component/);assert.equal(await page.locator('#vinyl-required-component').inputValue(),'');
   await page.locator('#downstream').selectOption('research/amp/wiim-vibelink-amp');await page.locator('#check').click();
   assert.match(await page.locator('#verdict').innerText(),/These connections can work/);assert.match(await page.locator('#vinyl-flow').innerText(),/WiiM Vibelink Amp/);
   await check('WiiM Ultra downstream vinyl route');
+  await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Ftechnics-sl-1200mk7&destination=research%2Fspeaker%2Fedifier-mr3-studio&cartridge=absent');
+  await visible('#vinyl-cart-choice');
+  assert.equal(await page.locator('#vinyl-cart-choice').inputValue(),'');
+  assert.equal(await page.locator('#vinyl-stage-choice').inputValue(),'');
+  await page.locator('#vinyl-cart-choice').selectOption({label:'Audio-Technica AT-VM95E'});
+  assert.match(await page.locator('#vinyl-flow').innerText(),/AT-VM95E/);
+  await page.locator('#cartridge').selectOption('changed');
+  assert.match(await page.locator('#vinyl-assumptions').innerText(),/Keep the fitted cartridge/);
+  assert.doesNotMatch(await page.locator('#vinyl-flow').innerText(),/AT-VM95E/);
+  await check('bare and used turntable choices');
   await visit('/system-check/subwoofer/?source=WiiM%20Amp%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
   assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Amp Ultra');
   assert.equal(await page.locator('#sub-model').inputValue(),'RSL Speedwoofer 10S MKII');
@@ -132,6 +142,28 @@ try{
   assert.match(await page.locator('#hp-result').innerText(),/14 Ω load/);
   assert.doesNotMatch(await page.locator('#hp-result').innerText(),/286 mW/);
   await check('owned headphone to editable System Check');
+  await page.locator('.sc-tool-tabs a[href="/system-builder/?resume=1"]').click();
+  await page.waitForFunction(()=>document.querySelector('[name="headphone"]')?.value==='Sennheiser HD 650');
+  assert.equal(await page.locator('[name="source"]').inputValue(),'JDS Labs Atom Amp 2');
+  assert.equal(await page.locator('#sb-build-intent').inputValue(),'improve_existing');
+  await visible('.sb-owned-headphone-evidence');
+  await check('return to original Builder inputs');
+  await page.reload();
+  await visible('.sb-owned-headphone-evidence');
+  assert.equal(await page.locator('[name="headphone"]').inputValue(),'Sennheiser HD 650');
+  await visit('/system-check/?powered=1&from=builder&model=Edifier%20R1700BTs&distanceFt=6&average=65&gap=15');
+  const assessment=page.locator('#sc-powered-result');
+  assert.match(await assessment.innerText(),/good fit for background/i);
+  await page.locator('#sc-powered-form [name=average]').fill('80');
+  assert.match(await assessment.innerText(),/everyday music/i);
+  await page.locator('#sc-powered-form [name=gap]').fill('10');
+  await page.locator('#sc-powered-form [name=average]').fill('85');
+  assert.match(await assessment.innerText(),/struggle with deep bass/i);
+  await page.getByRole('button',{name:'Apply distance and levels to my Builder'}).click();
+  await visible('.sb-owned-headphone-evidence');
+  for(const [name,value] of Object.entries({distanceFt:'6',customAverage:'85',customGap:'10',headphone:'Sennheiser HD 650'}))
+    assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
+  await check('apply edited target without replacing owned gear');
   await context.close();
  }
 }finally{await browser.close();}
