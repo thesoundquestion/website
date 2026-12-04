@@ -67,3 +67,7 @@ test('band mixed microphones, Hi-Z and line inputs require four distinct physica
  const channels=[...steps(p).matchAll(/physical input (\d+)/g)].map(x=>x[1]);assert.equal(new Set(channels).size,4);
  const short=make({...opts,roleChoices:{capture:chosen('M-Audio M-Track Duo')}});assert.equal(short.proposal.documented,false);assert.equal(stage(short,'capture').pick.id,id('M-Audio M-Track Duo'));assert.doesNotMatch(steps(short),/→ physical input/);
 });
+test('vocal recorder change preserves the microphone connection but not the computer routing assumption',()=>{
+ const p=make({recordingHost:'recorder',recordingHostName:'My standalone recorder',roleChoices:{mic:chosen('Audio-Technica AT2020 (XLR)'),capture:chosen('M-Audio M-Track Duo')}});
+ assert.match(steps(p),/Connect 1 × Audio-Technica AT2020 .* by XLR cable/);assert.doesNotMatch(steps(p),/Connect the interface to the computer by USB/);assert.match(steps(p),/Confirm the exact recorder accepts/);assert.match(steps(p),/leave room below clipping/);assert.equal(stage(p,'recording_host').pick.model,'My standalone recorder');
+});

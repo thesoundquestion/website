@@ -233,7 +233,8 @@ function recordingSetupGuide({mode,count,requestedRoute,route,mic,capture,captur
     steps.push('This suggested two-microphone setup uses XLR connections instead of two separate USB microphone devices.');
   if(route==='xlr'){
     if(xlr&&captureReady){
-      steps.push('Connect '+count+' × '+micName+' by XLR cable to '+count+' separate microphone inputs on '+captureName+'. Connect the interface to the computer by USB.');
+      steps.push('Connect '+count+' × '+micName+' by XLR cable to '+count+' separate microphone inputs on '+captureName+'.');
+      steps.push('Connect the interface to the computer by USB.');
       if(dualOutput)steps.push('The microphones also have USB sockets, but this setup uses their XLR outputs.');
       if(independent)steps.push('In the recording program, assign each interface input to its own mono track so you can edit the voices separately afterward.');
     }else if(xlr){
@@ -251,6 +252,10 @@ function recordingSetupGuide({mode,count,requestedRoute,route,mic,capture,captur
     monitoring.push('Check the microphone’s headphone monitoring features and select its input in the recording software.');
   }else{
     steps.push('Connect the microphone through the compatible '+(route==='camera_trs'?'camera mic input':'phone mic input / adapter')+'. A desktop XLR interface is not used for this route.');
+  }
+  if(mode==='vocal'){
+    steps.push('Position the microphone securely, use a pop filter if needed, and start with the input gain and headphone volume low. Raise the input gain while singing at the loudest expected level; leave room below clipping.');
+    steps.push('Select the actual recording input in the recording program, make a short test take, and listen back for clipping, room noise and unwanted monitoring feedback before recording the full performance.');
   }
   // Additional Windows device-routing warnings belong ONLY to genuinely
   // independent USB microphone setups, not to a normal two-XLR Duo.

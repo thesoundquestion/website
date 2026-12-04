@@ -104,7 +104,29 @@ try{
   await p.selectOption('#sb-role-state-capture','retained');
   await p.fill('#sb-recording-host-name','My laptop');await p.check('#sb-recording-host-owned');
   await p.fill('#sb-software-name','Audacity');await p.check('#sb-software-owned');
+  await p.selectOption('#sb-purpose-headphone','legacy/headphone/sony-mdr-7506');await p.selectOption('#sb-role-state-headphones','retained');
+  await p.locator('#sb-connection-parts > summary').click();
+  for(const [role,name] of [['mic_cables','My XLR cable'],['stands','My mic stand'],['host_cable','My USB data cable']]){
+   await p.fill('#sb-part-'+role+'-name',name);await p.selectOption('#sb-part-'+role+'-state',role==='stands'?'planned':'retained');
+  }
   await p.locator('#sb-purpose-form button[type=submit]').click();await p.locator('#sb-purpose-result').waitFor({state:'visible'});
+  for(const role of ['mic','capture','headphones','recording_host','software','mic_cables','host_cable']){
+   const row=p.locator('[data-cost-role='+role+']');await enter(row,'Physical units already owned or included','1');assert.match(await row.innerText(),/No additional units to purchase/);
+  }
+  const stand=p.locator('[data-cost-role=stands]');await enter(stand,/Local price per package/,'25');await enter(stand,'Physical units in one priced package','1');
+  assert.match(await p.locator('[data-cost-subtotal]').innerText(),/25.00 CAD/);assert.match(await p.locator('[data-cost-selected]').innerText(),/Selected-parts quoted total: 25.00 CAD/);
+  assert.match(await p.locator('[data-cost-complete]').innerText(),/Complete compatible-system total not established/);
+  assert.match(await p.locator('.sb-build-workflow').innerText(),/leave room below clipping/);
+  const micCompare=p.locator('[data-role=mic]').getByRole('link',{name:'Compare this exact model and alternatives'});
+  await micCompare.click();await p.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/microphone/audio-technica-at2020-xlr');
+  await p.goBack();await p.waitForFunction(()=>!document.querySelector('#sb-purpose-result').hidden);
+  assert.equal(await p.inputValue('#sb-purpose-headphone'),'legacy/headphone/sony-mdr-7506');assert.equal(await stand.getByLabel(/Local price per package/).inputValue(),'25');
+  if(!await p.locator('.sb-own-equipment').evaluate(el=>el.open))await p.locator('.sb-own-equipment > summary').click();
+  await p.fill('#sb-purpose-microphone-other','My unlisted vocal mic');await p.locator('#sb-purpose-form button[type=submit]').click();
+  assert.match(await p.locator('[data-role=mic]').innerText(),/My unlisted vocal mic/);assert.equal(await p.locator('[data-role=mic]').getByRole('link',{name:'Compare this exact model and alternatives'}).count(),0);
+  await p.selectOption('#sb-purpose-microphone','research/microphone/audio-technica-at2020-xlr');
+  await p.selectOption('#sb-recording-host','recorder');assert.match(await p.locator('.sb-build-workflow').innerText(),/Confirm the exact recorder accepts/);assert.doesNotMatch(await p.locator('.sb-build-workflow').innerText(),/Connect the interface to the computer by USB/);
+  await p.selectOption('#sb-recording-host','computer');
   await p.locator('[data-role=mic] .sb-build-checks summary').click();
   assert.match(await p.locator('[data-role=mic]').innerText(),/Requires 48 V phantom power/);
   await p.locator('[data-role=power] .sb-build-checks summary').click();
