@@ -1,15 +1,17 @@
-// Applying a listening goal never replaces the owner's gear with a suggested model.
+// Returning levels alone never replaces the user's equipment.
+// Adopting a checked setup is a separate, explicit choice.
 const q=new URLSearchParams(location.search);
 if(q.get('from')==='builder'&&window.self===window.top){
  const powered=q.get('powered')==='1';
  const form=document.querySelector(powered?'#sc-powered-form':'#check');
- const button=document.createElement('button'),note=document.createElement('p');
- button.type='button';button.className='button button-secondary';
+ const button=document.createElement('button'),gearButton=document.createElement('button'),note=document.createElement('p');
+ for(const b of [button,gearButton]){b.type='button';b.className='button button-secondary';}
  button.textContent='Apply distance and levels to my Builder';
+ gearButton.textContent='Use this equipment as my existing setup in Builder';
  note.setAttribute('role','status');
- note.textContent='Your equipment stays as you chose it.';
- form.after(button,note);
- button.addEventListener('click',()=>{
+ note.textContent='Apply levels only to keep your equipment unchanged, or explicitly adopt the checked models as equipment you own. Other choices are retained; a powered speaker setup does not need a separate power amplifier.';
+ form.after(button,gearButton,note);
+ function apply(adopt){
    const field=name=>form.elements.namedItem(name);
    const distance=field(powered?'distanceFt':'distance').valueAsNumber;
    const average=field('average').valueAsNumber,gap=field('gap').valueAsNumber;
@@ -19,6 +21,16 @@ if(q.get('from')==='builder'&&window.self===window.top){
    if(!(distance>=.5&&distance<=300&&average>=40&&average<=115&&gap>=0&&gap<=45&&average+gap<=135)){
      note.textContent='Enter a distance of 0.5 to 300 ft, an average of 40 to 115 dB and a gap of 0 to 45 dB. Keep the combined peak at or below 135 dB.';return;
    }
-   location.assign('/system-builder/?'+new URLSearchParams({resume:1,apply:1,distance,average,gap}));
- });
+   const params=new URLSearchParams({resume:1,apply:1,distance,average,gap});
+   if(adopt){
+     const speaker=field(powered?'model':'speakerModel').value.trim();
+     const amp=powered?'':field('ampModel').value.trim();
+     if(!speaker||(!powered&&!amp)){note.textContent='Choose the exact speaker and, for passive speakers, amplifier model first.';return;}
+     params.set('adoptGear','1');params.set('speaker',speaker);
+     params.set('amp',amp);params.set('speakerPowerType',powered?'powered':'passive');
+   }
+   location.assign('/system-builder/?'+params);
+ }
+ button.addEventListener('click',()=>apply(false));
+ gearButton.addEventListener('click',()=>apply(true));
 }

@@ -179,6 +179,12 @@ try{
   for(const [name,value] of Object.entries({distanceFt:'6',customAverage:'85',customGap:'10',headphone:'Sennheiser HD 650'}))
     assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
   await check('apply edited target without replacing owned gear');
+  await visit('/system-check/?powered=1&from=builder&model=Edifier%20R1700BTs&distanceFt=6&average=80&gap=15');
+  await page.getByRole('button',{name:'Use this equipment as my existing setup in Builder'}).click();
+  await page.waitForFunction(()=>document.querySelector('[name="speaker"]')?.value==='Edifier R1700BTs'||document.querySelector('[name="speakerOther"]')?.value==='Edifier R1700BTs');
+  for(const [name,value] of Object.entries({buildIntent:'improve_existing',architecture:'consumer_powered_pair',amp:'',ampOther:'',customAverage:'80',customGap:'15',headphone:'Sennheiser HD 650',source:'JDS Labs Atom Amp 2'}))
+    assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
+  await check('explicitly adopt powered checked equipment while retaining unrelated choices');
   await context.close();
  }
 }finally{await browser.close();}

@@ -2139,7 +2139,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if(!guideHandoff){
     catalogReady.then(()=>{
       let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch{}
-      if(!saved||!Array.isArray(saved.controls))return;
+      const q=new URLSearchParams(location.search);
+      if(!saved||!Array.isArray(saved.controls)){
+        if(q.get('apply')!=='1'||q.get('adoptGear')!=='1')return;
+        saved={controls:[],advanced:false,hasRun:false};
+      }
       const intent=saved.controls.find(x=>x.name==='buildIntent')?.value;
       if(intent&&[...intentSelect.options].some(o=>o.value===intent)){intentSelect.value=intent;setBuilderIntent({preserveGuide:true});}
       for(const row of saved.controls){
@@ -2151,12 +2155,37 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       advanced.open=Boolean(saved.advanced);subOwnershipChosen=true;syncGoals();syncHeadphoneInputs();syncSub();updateFieldRequirements();
       for(const kind of ['speaker','amp','source','headphone'])refreshGearSearch(kind);
-      const q=new URLSearchParams(location.search);
       if(q.get('apply')==='1'){
         const d=Number(q.get('distance')),avg=Number(q.get('average')),gap=Number(q.get('gap'));
         if(d>=.5&&d<=300&&avg>=40&&avg<=115&&q.has('gap')&&gap>=0&&gap<=45&&avg+gap<=135){
           control('distanceFt').value=d;averageBox.value=avg;gapBox.value=gap;
           reference.open=true;
+          if(q.get('adoptGear')==='1'){
+            const powerType=q.get('speakerPowerType');
+            const speaker=String(q.get('speaker')||'').trim().slice(0,120);
+            const amp=String(q.get('amp')||'').trim().slice(0,120);
+            if(speaker&&(powerType==='powered'||(powerType==='passive'&&amp))){
+              intentSelect.value='improve_existing';
+              setBuilderIntent({preserveGuide:true});
+              const setModel=(kind,name,extra)=>{
+                const preset=control(kind),other=control(kind+'Other');
+                const previous=preset.value||other.value;
+                if(previous!==name){
+                  for(const field of extra){const input=control(field);if(input)input.value='';}
+                }
+                const exact=[...preset.options].find(o=>o.value===name);
+                preset.value=exact?name:'';
+                other.value=exact?'':name;
+                refreshGearSearch(kind);
+              };
+              setModel('speaker',speaker,['speakerSpecUrl','speakerLoad','speakerMinimum','speakerSensitivity','speakerBasis','speakerSensitivityEnvironment','speakerAnechoic','speakerRecommendedAmpMin','speakerRecommendedAmpMax','speakerMaxInput']);
+              setModel('amp',powerType==='powered'?'':amp,['ampSpecUrl','ampMinLoad','ampRatedWatts','ampRatedLoad']);
+              control('speakerPowerType').value=powerType;
+              architecture.value=powerType==='powered'?'consumer_powered_pair':'passive_separates';
+              reference.open=true;
+              updateFieldRequirements();
+            }
+          }
           history.replaceState(null,'',location.pathname+'?resume=1');
         }
       }
