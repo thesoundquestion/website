@@ -146,8 +146,15 @@
     },
     {
       "id": "creating-vocal",
-      "status": "unverified",
-      "scenario": "Vocal source, exact mic, cable, phantom/gain or USB, capture device, computer/recorder, monitoring and accessories."
+      "status": "passed",
+      "scenario": "Vocal source, exact mic, cable, phantom/gain or USB, capture device, computer/recorder, monitoring and accessories.",
+      "finding": "Qualified a blank-to-selected vocal recording journey at 941bbb9, not universal physical compatibility. Exact AT2020 XLR, M-Track Duo, MDR-7506, named laptop/software, cable and stand ownership and package quotes; selected-parts subtotal and incomplete compatible-system total; exact Compare and return preserves model and quote; unlisted mic remains explicit; recorder path preserves signal wiring without assuming computer USB; phantom/power guidance, USB direct route and incompatible explicit XLR choice retained. Gain and test-take guidance verified. Actual recorder support, adapters, gain settings, power and connection checks remain conditional. Browser runs at 1365/390/320 passed. No new catalogue admission.",
+      "evidence": {
+        "browserTest": "tests/builder-next-steps-browser.smoke.mjs",
+        "scenario": "Blank vocal XLR setup with selected mic/interface/headphone, host and software, owned cables and quoted stand; exact model Compare/back, unlisted selection, recorder and USB changes, incompatible XLR selection, phantom and power checks, no horizontal overflow or page errors at 1365/390/320.",
+        "validatedCommit": "941bbb9c648eb0dabdf4b92857a95e36d4713c2e",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47437999187"
+      }
     },
     {
       "id": "creating-songwriter",
