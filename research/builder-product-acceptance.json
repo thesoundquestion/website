@@ -5,7 +5,7 @@
     {
       "id": "vinyl-complete-chain",
       "status": "blocked",
-      "finding": "15 cartridge records, no primary exact-model picker; conditional planner assumes MM. Exact cartridge selector and type-aware conditional routes implemented earlier. This pass adds exact passive speaker selection, quantity, cost/ownership and explicit known load conflict handling, preserves cartridge on deck changes and provides exact System Check link. Unverified CI; full destination inventory, MC load/gain qualification, unlisted inputs and complete purchase flow remain open.",
+      "finding": "15 cartridge records, no primary exact-model picker; conditional planner assumes MM. Exact cartridge selector and type-aware conditional routes implemented earlier. This pass adds exact passive speaker selection, quantity, cost/ownership and explicit known load conflict handling, preserves cartridge on deck changes and provides exact System Check link. Unverified CI; full destination inventory, MC load/gain qualification, unlisted inputs and complete purchase flow remain open. Local exact-head focused and vinyl browser tests passed at 95487e6; remaining contract items still open.",
       "scenario": "Bare deck and replacement cartridge; choose MM, MI and low-output MC; correct preamp type and loading guidance, explicit missing stages, preserve cartridge choice and separate cost; factory package not double counted."
     },
     {
@@ -32,7 +32,7 @@
       "id": "existing-system-upgrade",
       "status": "unverified",
       "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution. Compare complete owned amplifier menu against canonical inventory; verify Yamaha R-S700 remains selectable across price preference and reload. Test comparison-only published nominal-load speaker matching, including KEF R6 Meta, with useful conditional candidates instead of empty output.",
-      "finding": "Owner again reports Yamaha R-S700 absent from visible amplifier menu. Current draft catalogue contains exact record; main catalogue does not. Cached catalogue policy corrected and full amp dropdown/reorder/reload tests added; actual viewed preview revision and browser results remain unverified. Owner-reproduced KEF R6 Meta empty amplifier shortlist caused by comparison-only adapter stripping published nominal impedance. Conditional exact-model screening and unit regression implemented, pending CI."
+      "finding": "Owner again reports Yamaha R-S700 absent from visible amplifier menu. Current draft catalogue contains exact record; main catalogue does not. Cached catalogue policy corrected and full amp dropdown/reorder/reload tests added; actual viewed preview revision and browser results remain unverified. Owner-reproduced KEF R6 Meta empty amplifier shortlist caused by comparison-only adapter stripping published nominal impedance. Conditional exact-model screening and unit regression implemented, pending CI. Exact-head real-model CI passed 85 tests and 10 browser submissions (run 47242705350). Broader browser test selected R-S700 successfully but timed out on price preference inside closed advanced details; open details as visitor would before selecting. Reverify exact next head."
     },
     {
       "id": "purchase-completeness",

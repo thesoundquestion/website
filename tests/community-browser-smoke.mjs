@@ -217,6 +217,7 @@ try{
   assert.deepEqual(await ampOptions(),expectedAmps);
   await page.locator('#sb-amp').selectOption('Yamaha R-S700');
   await page.locator('[name="region"]').selectOption('US');
+  if(!await page.locator('#sb-advanced-form').evaluate(el=>el.open))await page.locator('#sb-advanced-form > summary').click();
   await page.locator('[name="pricePreference"]').selectOption('budget');
   assert.deepEqual(await ampOptions(),expectedAmps);
   assert.equal(await page.locator('#sb-amp').inputValue(),'Yamaha R-S700');
