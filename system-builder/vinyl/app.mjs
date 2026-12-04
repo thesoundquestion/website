@@ -282,7 +282,13 @@ $('notes').replaceChildren(...r.notes.map(n=>{const li=document.createElement('l
  if(!pending&&!proposed&&r.status==='documented_route')appendConnections(box,q,{line:q.mode==='line',integrated:isVinylPhonoInput(q.input)?q.input:null});
  const endpoint=vinylSpeakerEndpoint(catalog,q);
  if(!pending&&r.status!=='blocked'&&endpoint.active&&!endpoint.speaker){
-  $('vinyl-assumptions').append(node('p','Choose passive speakers above to check this amplifier’s speaker load and complete the setup.'));
+  const label=node('label','Choose passive speakers for this amplifier');label.className='sb-field';
+  const select=node('select');select.id='vinyl-speaker-choice';label.htmlFor=select.id;
+  select.append(option('','Choose a model…'));
+  for(const speaker of vinylPassiveSpeakers(catalog).filter(s=>!s.manual&&!vinylSpeakerEndpoint(catalog,{...q,speakerId:s.id}).blocked).sort((a,b)=>a.model.localeCompare(b.model)))select.append(option(speaker.id,speaker.model));
+  select.append(option('manual/speaker','Enter unlisted passive speakers'));
+  select.addEventListener('change',()=>{if(select.value)chooseComponent('speaker',select.value);});
+  label.append(select);box.append(node('p','Your amplifier still needs speakers. Choose a model to check the load and complete the selected setup.'),label);
  }
  showCosts(q,proposed&&plan.assumedCartridge?{status:'conditional'}:r);
  $('result').hidden=false;}
@@ -300,7 +306,7 @@ if(previous){
  for(const x of document.querySelectorAll('[data-owned]'))x.checked=previous.owned?.includes(x.dataset.owned)&&!!selection()[x.dataset.owned];
 }
 describe();$('check').disabled=false;if($('deck').value)render();$('status').textContent=guideSystem==='powered'?'You chose powered speakers. Confirm the exact receiving model and input.':['receiver','passive'].includes(guideSystem)?'You chose a receiver or passive speaker system. Confirm the exact amplifier and input.':'Select your equipment and check the signal path.';}catch{$('status').textContent='Equipment catalogue unavailable. No connection verdict can be shown.';}}
-$('vinyl-form').addEventListener('submit',e=>{e.preventDefault();if(catalog){render();$('verdict').focus();}});for(const id of fields)$(id).addEventListener('change',()=>{if(catalog){if(id==='deck'||id==='cartridge')$('buy-replacement').checked=false;if(id==='cartridge'){const ownedCart=document.querySelector('[data-owned="cartId"]');if(ownedCart)ownedCart.checked=false;}const key=Object.keys(selectedFields).find(k=>selectedFields[k]===id);const owned=document.querySelector('[data-owned="'+key+'"]');if(owned)owned.checked=false;describe();render();}});for(const el of document.querySelectorAll('#vinyl-deck-used,#vinyl-package,#volume-choice,#volume-kind,#vinyl-region,#vinyl-budget,[data-owned]'))el.addEventListener('change',()=>{if(el.id==='volume-choice')document.querySelector('[data-owned="volumeControlId"]').checked=false;if(catalog&&$('deck').value)render();});
+$('vinyl-form').addEventListener('submit',e=>{e.preventDefault();if(catalog){render();$('verdict').focus();}});for(const id of fields)$(id).addEventListener('change',()=>{if(catalog){if(id==='deck'||id==='cartridge')$('buy-replacement').checked=false;if(id==='cartridge'){const ownedCart=document.querySelector('[data-owned="cartId"]');if(ownedCart)ownedCart.checked=false;}const key=Object.keys(selectedFields).find(k=>selectedFields[k]===id);const owned=document.querySelector('[data-owned="'+key+'"]');if(owned)owned.checked=false;describe();render();}});for(const el of document.querySelectorAll('#vinyl-deck-used,#vinyl-package,#volume-choice,#volume-kind,#vinyl-region,#vinyl-budget,[data-owned]'))el.addEventListener('change',()=>{if(el.id==='volume-choice')document.querySelector('[data-owned="volumeControlId"]').checked=false;if(el.id==='vinyl-region')$('vinyl-budget').value='';if(catalog&&$('deck').value)render();else memory?.save();});
 $('vinyl-form').addEventListener('input',event=>{
  const id=event.target.id;
  if(!baseCatalog||!id.match(/^(manual-|volume-model|cable-pf|buy-replacement|vinyl-budget)/))return;

@@ -184,12 +184,11 @@ export function conditionalVinylPlan(catalog,q){
  const dest=vinylDestination(catalog,q.destinationId);
  const downstream=dest?.kind==='preamp'?vinylDestination(catalog,q.downstreamId):null;
  if(!deck||!dest)return null;
- if(dest.kind==='unknown'&&!['absent','changed'].includes(q.cartridge)&&!lookup(catalog,q.cartridge,'cartridge'))return null;
  const used=q.cartridge==='changed',bare=q.cartridge==='absent';
  const exactCart=lookup(catalog,q.cartridge,'cartridge')||lookup(catalog,q.cartId,'cartridge');
  const cart=exactCart||(q.cartridge==='factory'?packageCartridge(catalog,q.turntableId,q.packageVariant):null);
  const hasManual=[deck.id,dest.id,downstream?.id,q.stageId,vinylSpeakerEndpoint(catalog,q).speaker?.id].some(id=>id?.startsWith('manual/'));
- if(!hasManual&&!exactCart&&!used&&!bare&&!vinylPackageVariants(q.turntableId).length&&t?.includedCartridge&&t.cartridgeType==='MM'&&t.outputModes?.length&&!dest.conditional&&!downstream?.conditional)return null;
+ if(!hasManual&&!exactCart&&!used&&!bare&&!vinylPackageVariants(q.turntableId).length&&t?.includedCartridge&&t.cartridgeType==='MM'&&t.outputModes?.length&&dest.kind!=='unknown'&&!dest.conditional&&!downstream?.conditional)return null;
  const stage=lookup(catalog,q.stageId,'phono_preamp');
  const cp=spec(cart,'cartridge'),sp=spec(stage,'phono_preamp');
  const type=cp?.cartridgeType||'',mc=type==='MC',mi=type==='MI/MP'||type==='MI';
