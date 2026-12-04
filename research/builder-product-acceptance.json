@@ -31,7 +31,8 @@
     {
       "id": "existing-system-upgrade",
       "status": "unverified",
-      "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution."
+      "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution. Compare complete owned amplifier menu against canonical inventory; verify Yamaha R-S700 remains selectable across price preference and reload.",
+      "finding": "Owner again reports Yamaha R-S700 absent from visible amplifier menu. Current draft catalogue contains exact record; main catalogue does not. Cached catalogue policy corrected and full amp dropdown/reorder/reload tests added; actual viewed preview revision and browser results remain unverified."
     },
     {
       "id": "purchase-completeness",

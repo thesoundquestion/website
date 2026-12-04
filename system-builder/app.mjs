@@ -784,7 +784,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   async function attachSharedInventory(){
     try{
-      sharedCatalog=await loadEquipmentCatalog({url:'/equipment/catalog.generated.json?v=community-integration-20261201'});
+      sharedCatalog=await loadEquipmentCatalog({url:'/equipment/catalog.generated.json?v=builder-inventory-20261203'});
       try{priceSnapshot=await loadRegionalPriceTiers()}catch{priceSnapshot=null}
       reorderListeningPriceChoices();
       if(inventory)showCatalogAlert('');

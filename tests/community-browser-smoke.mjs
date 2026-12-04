@@ -209,6 +209,19 @@ try{
   for(const [name,value] of Object.entries({architecture:'consumer_powered_pair',amp:'',ampOther:'',distanceFt:'5',customAverage:'70',customGap:'12'}))
     assert.equal(await page.locator('[name="'+name+'"]').inputValue(),value);
   await check('dedicated powered checker returns exact speaker and custom levels');
+  await visit('/system-builder/');
+  await page.waitForFunction(()=>document.querySelector('#sb-inventory-state')?.textContent.includes('Canonical equipment catalogue loaded:'));
+  await page.locator('#sb-build-intent').selectOption('speakers_for_amp');
+  const expectedAmps=await page.evaluate(async()=>{const catalog=await (await fetch('/equipment/catalog.generated.json',{cache:'no-cache'})).json();return [...new Set(catalog.records.filter(r=>r.categories.includes('amp')).map(r=>r.model))].sort();});
+  const ampOptions=async()=>await page.locator('#sb-amp').evaluate(el=>Array.from(el.options).map(o=>o.value).filter(Boolean).sort());
+  assert.deepEqual(await ampOptions(),expectedAmps);
+  await page.locator('#sb-amp').selectOption('Yamaha R-S700');
+  await page.locator('[name="region"]').selectOption('US');
+  await page.locator('[name="pricePreference"]').selectOption('budget');
+  assert.deepEqual(await ampOptions(),expectedAmps);
+  assert.equal(await page.locator('#sb-amp').inputValue(),'Yamaha R-S700');
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#sb-amp')?.value==='Yamaha R-S700');
+  await check('complete amplifier dropdown and Yamaha R-S700 selection, pricing reorder and reload');
   await context.close();
  }
 }finally{await browser.close();}
