@@ -2,7 +2,7 @@
 const roles={
  deck:['record player','turntable',[['output','Output',['','phono','line','switchable']]]],
  cartridge:['cartridge','cartridge',[['type','Type',['','MM','MC','MI']],['mv','Output (mV)'],['load','Recommended resistance (ohms)']]],
- stage:['phono preamp','phono_preamp',[['type','Selected input',['','MM','MC','MI']],['gain','Gain for this input (dB)'],['load','Input resistance (ohms)'],['cap','Input capacitance (pF)']]],
+ stage:['phono preamp','phono_preamp',[['type','Selected input',['','MM','MC','MI']],['gain','Gain for this input (dB)'],['load','Input resistance (ohms)'],['cap','Input capacitance (pF)'],['maximum','Maximum phono input in this mode (mV)']]],
  destination:['receiving device','amp',[['kind','Equipment type',['','Integrated amplifier or receiver','Power amplifier','Powered speakers']],['port','Available input',['','LINE','PHONO MM','Both']]]],
  downstream:['downstream device','amp',[['kind','Equipment type',['','Integrated amplifier or receiver','Power amplifier','Powered speakers']],['port','Available input',['','LINE']]]],
  speaker:['passive speaker','speaker',[['load','Nominal impedance (ohms)']]]
@@ -38,7 +38,7 @@ export function manualCatalog(base){
   const s={calculationScope:'comparison_only'};
   if(role==='deck')s.outputModes=output==='switchable'?['phono','line']:output?[output]:[];
   if(role==='cartridge')Object.assign(s,{cartridgeType:type,outputMv:num('mv'),recommendedLoadOhms:num('load')});
-  if(role==='stage')Object.assign(s,{cartridgeTypes:type?[type]:[],gainDb:[num('gain')],inputResistanceOhms:num('load'),mcResistanceOptionsOhms:[num('load')].filter(Number.isFinite),inputCapacitancePf:[num('cap')].filter(Number.isFinite)});
+  if(role==='stage')Object.assign(s,{cartridgeTypes:type?[type]:[],gainDb:[num('gain')],maximumInputMv:num('maximum'),inputResistanceOhms:num('load'),mcResistanceOptionsOhms:[num('load')].filter(Number.isFinite),inputCapacitancePf:[num('cap')].filter(Number.isFinite)});
   if(role==='speaker')s.speakerNominalImpedanceOhms=num('load');
   if(category==='amp')Object.assign(s,{powered,amplifierKind:kind,physicalInputTypes:[...(['Both','LINE'].includes(port)?['line_in']:[]),...(['Both','PHONO MM'].includes(port)?['phono_mm']:[])]});
   records.push({id,manual:true,model:value('name')||'Your '+label,categories:[cat],profiles:[{category:cat,specifications:s}],evidence:[],connections:{inputs:[],outputs:[]}});

@@ -316,3 +316,64 @@ test('All 15 cartridges and 14 stages preserve evidence limits, including unknow
  const mc=stageAdvice(find('Denon DL-103'),find('Cambridge Audio Alva Duo')).join(' ');
  assert.match(mc,/60 dB gives about 0.3 V/);assert.match(mc,/100/);assert.doesNotMatch(mc,/47000|resistance matches/);
 });
+
+test('A bare deck keeps every missing component empty and filters known incompatible speaker loads',()=>{
+ const turntableId='research/turntable/technics-sl-1200mk7';
+ const base={turntableId,cartridge:'absent',mode:'unknown',stageId:'none',destinationId:'unknown',input:'unknown'};
+ const bare=conditionalVinylPlan(catalog,base);
+ assert.ok(bare.carts.some(r=>r.model==='Denon DL-103'));
+ assert.ok(bare.destinations.some(r=>r.id==='legacy/amp/yamaha-a-s301'));
+ assert.match(bare.chain.join(' '),/Add a cartridge/);
+ assert.equal(base.destinationId,'unknown');
+ const plan=conditionalVinylPlan(catalog,{...base,cartridge:'research/cartridge/denon-dl-103',destinationId:'legacy/amp/yamaha-r-s202'});
+ assert.ok(plan.stages.some(r=>r.model==='Cambridge Audio Alva Duo'));
+ assert.ok(!plan.speakerChoices.some(r=>r.model==='KEF R6 Meta'));
+ assert.ok(plan.missing.includes('passive speakers'));
+});
+
+test('Integrated MM and separate MC use the published input-specific settings',async()=>{
+ const {integratedPhono}=await import('../system-builder/vinyl/phono-match.mjs');
+ const {vinylDestination}=await import('../system-builder/vinyl/engine.mjs');
+ const find=name=>catalog.records.find(r=>r.model===name);
+ const duo=find('Cambridge Audio Alva Duo');
+ assert.doesNotMatch(stageAdvice(find('Denon DL-103'),duo).join(' '),/39 dB/);
+ assert.doesNotMatch(stageAdvice(find('Ortofon 2M Red'),duo).join(' '),/60 dB/);
+ const yamaha=integratedPhono(vinylDestination(catalog,'legacy/amp/yamaha-a-s301'));
+ assert.match(stageAdvice(find('Ortofon 2M Red'),yamaha).join(' '),/45 mV.*1 kHz/);
+ assert.match(stageAdvice(find('Denon DL-103'),yamaha).join(' '),/does not support/);
+});
+
+test('Factory variants require exact package selection and do not copy Rainier settings from 2M Red',()=>{
+ const turntableId='research/turntable/pro-ject-debut-carbon-evo';
+ assert.equal(packageCartridge(catalog,turntableId),null);
+ assert.equal(packageCartridge(catalog,turntableId,'Ortofon 2M Red').model,'Ortofon 2M Red');
+ assert.equal(packageCartridge(catalog,turntableId,'Sumiko Rainier'),null);
+ const q={turntableId,cartridge:'factory',packageVariant:'Sumiko Rainier',stageId:'none',destinationId:'legacy/amp/yamaha-a-s301'};
+ const price=componentCosts(catalog,q,{status:'conditional'},{region:'CA'});
+ assert.ok(price.parts.some(r=>r.model==='Sumiko Rainier'&&r.included));
+ assert.ok(!price.parts.some(r=>r.model==='Ortofon 2M Red'));
+ const plan=conditionalVinylPlan(catalog,{...q,mode:'unknown',input:'unknown'});
+ assert.match(plan.chain.join(' '),/Sumiko Rainier/);
+ assert.doesNotMatch(plan.chain.join(' '),/Ortofon 2M Red/);
+});
+
+test('Regional price quotes charge only units still needed and wait for missing accessories',()=>{
+ const speakerId=catalog.records.find(r=>r.model==='PSB Alpha P5').id;
+ const q={turntableId:'research/turntable/fluance-rt82',cartridge:'factory',mode:'phono',input:'phono_mm',stageId:'none',
+   destinationId:'legacy/amp/yamaha-r-s700',speakerId,speakerCount:2};
+ const route=vinylRoute(catalog,q),owned=[q.turntableId,q.destinationId];
+ const ca={region:'CA',owned},base=componentCosts(catalog,q,route,ca);
+ const speakers=base.parts.find(r=>r.id===speakerId),wire=base.parts.find(r=>r.role==='speaker-wire'),power=base.parts.find(r=>r.role==='power');
+ const quotes={[speakers.key]:{amount:300,units:2},[wire.key]:{ownedQuantity:2}};
+ const onHand={[speakers.ownershipKey]:1};
+ const pricing={...ca,quotes,onHand};
+ assert.equal(componentCosts(catalog,q,route,pricing).parts.find(r=>r.id===speakerId).amount,300);
+ assert.equal(componentCosts(catalog,q,route,pricing).fullTotal,null);
+ const usSpeaker=componentCosts(catalog,q,route,{...pricing,region:'US'}).parts.find(r=>r.id===speakerId);
+ assert.equal(usSpeaker.amount,null);
+ assert.equal(usSpeaker.ownedQuantity,1);
+ quotes[power.key]={ownedQuantity:1};
+ const complete=componentCosts(catalog,q,route,{...pricing,budget:320});
+ assert.equal(complete.fullTotal,300);
+ assert.equal(complete.budgetStatus,'within_entered_budget');
+});

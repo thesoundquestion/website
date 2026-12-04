@@ -3,42 +3,86 @@
  * built-in cartridge/phono stage as an additional product.
  */
 import {vinylDestination,vinylSpeakerEndpoint} from './engine.mjs';
-import {packageCartridge} from './phono-match.mjs';
+import {packageCartridge,vinylPackageVariants} from './phono-match.mjs';
 import {PRICE_REFERENCE_DAYS} from '../price-references.mjs';
 export const VINYL_PRICE_OBSERVATIONS=Object.freeze([
  {id:'research/turntable/fluance-rt82',region:'CA',currency:'CAD',amount:349.99,checkedOn:'2026-12-02',seller:'Fluance Canada',package:'One turntable with factory cartridge, RCA and ground lead',url:'https://www.fluance.com/rt82t-reference-high-fidelity-vinyl-turntable-black-gloss?___store=fluance_ca'},
  {id:'research/phono_preamp/fluance-pa10',region:'CA',currency:'CAD',amount:139.99,checkedOn:'2026-12-02',seller:'Walmart Canada listing',package:'One PA10 with power supply; additional RCA cable not included',url:'https://www.walmart.ca/en/ip/Fluance-PA10-High-Fidelity-Phono-Preamp-Preamplifier-with-RIAA-Equalization-for-MM-Turntables-Vinyl-Record-Players/14HDZ8NNZ0SX'},
  {id:'research/speaker/edifier-mr3-studio',region:'CA',currency:'CAD',amount:169.99,checkedOn:'2026-12-02',seller:'Edifier Canada',package:'One stereo package (one active and one passive cabinet), included interspeaker cable',url:'https://edifier-online.ca/products/edifier-mr3-powered-studio-monitor-speakers'}
 ]);
-const currencies={CA:'CAD',US:'USD',GB:'GBP',AU:'AUD',EU:'EUR'};
-export function vinylCostPlan(catalog,q,route,{region='',owned=[],referenceDate=new Date().toISOString().slice(0,10),budget=null}={}){
- const currency=currencies[region]||null;
- if((route?.status!=='documented_route'&&route?.status!=='conditional')||!currency)return {status:'unavailable',currency,parts:[],knownSubtotal:null,fullTotal:null,budgetStatus:'unknown',missing:[]};
+export const VINYL_CURRENCIES={CA:'CAD',US:'USD',GB:'GBP',AU:'AUD',EU:'EUR'};
+
+export function vinylCostPlan(catalog,q,route,{region='',owned=[],quotes={},onHand={},referenceDate=new Date().toISOString().slice(0,10),budget=null}={}){
+ const currency=VINYL_CURRENCIES[region]||null;
  const dest=vinylDestination(catalog,q.destinationId);
  const final=dest?.kind==='preamp'?vinylDestination(catalog,q.downstreamId):dest;
  const endpoint=vinylSpeakerEndpoint(catalog,q);
- const cartId=q.cartId||catalog.records.find(x=>x.id===q.cartridge&&x.categories.includes('cartridge'))?.id;
- const bundled=Boolean(cartId&&packageCartridge(catalog,q.turntableId)?.id===cartId&&!q.replacement);
- const ids=[q.turntableId,cartId,dest?.powerOnly?q.volumeControlId:null,endpoint.speaker?.id,q.stageId!=='none'?q.stageId:null,q.destinationId,dest?.kind==='preamp'?q.downstreamId:null].filter(id=>id&&id!=='unknown'&&id!=='generic-passive');
- const rows=ids.map(id=>{
-  const r=catalog.records.find(x=>x.id===id),alreadyOwned=owned.includes(id);
+ const factory=packageCartridge(catalog,q.turntableId,q.packageVariant);
+ const variant=vinylPackageVariants(q.turntableId).find(v=>v.model===q.packageVariant);
+ const exactCart=q.cartId||catalog.records.find(x=>x.id===q.cartridge&&x.categories.includes('cartridge'))?.id;
+ const factorySelected=['factory','unknown'].includes(q.cartridge);
+ const cartId=exactCart||(factorySelected?factory?.id:null);
+ const bundled=Boolean(cartId&&factory?.id===cartId&&!q.replacement);
+ const deck=catalog.records.find(x=>x.id===q.turntableId);
+ const deckSpecs=deck?.profiles.find(x=>x.category==='turntable')?.specifications;
+ const stage=q.stageId&&q.stageId!=='none'?q.stageId:null;
+ const volume=dest?.powerOnly?q.volumeControlId:null;
+ const parts=[];
+ const priceIncomplete=[];
+ const missing=[];
+ const add=(role,id,{model,quantity=1,included=false,accessory=false,help='',ownedCount}={})=>{
+  if(!id||id==='unknown'||id==='generic-passive')return;
+  model=model||catalog.records.find(x=>x.id===id)?.model||id;
+  const identity=[role,id,model,role==='deck'?q.packageVariant||'':''];
+  const key=JSON.stringify([region,...identity]);
+  const ownershipKey=JSON.stringify(identity);
+  const quote=quotes[key]||{};
+  const enteredOwnership=onHand[ownershipKey]??quote.ownedQuantity;
   const observation=VINYL_PRICE_OBSERVATIONS.find(x=>x.id===id&&x.region===region&&x.currency===currency);
   const age=observation?(Date.parse(referenceDate)-Date.parse(observation.checkedOn))/86400000:NaN;
   const current=Boolean(observation&&age>=0&&age<PRICE_REFERENCE_DAYS);
-  const included=bundled&&id===cartId;
-  return {id,included,model:r?.model||(id===q.volumeControlId?q.volumeControlName:id),quantity:id===endpoint.speaker?.id?endpoint.count:1,owned:alreadyOwned,amount:alreadyOwned||included?0:current?observation.amount:null,observation:current&&!included?observation:null};
- });
- const missing=rows.filter(x=>x.amount===null).map(x=>x.model+' local price');
- if(bundled)missing.push('Confirm the cartridge is supplied with this exact package. Mark it as a separate replacement if buying another one');
- if(q.cartridge==='absent'&&!cartId)missing.push('A cartridge, stylus and fitting');
- if(cartId&&!bundled&&!owned.includes(cartId))missing.push('Confirm cartridge mounting and alignment costs');
- if(route.status!=='documented_route')missing.push('Confirm cartridge fit, phono stage and all required connections before estimating a complete system');
- if(final?.powerOnly)missing.push('Confirm a suitable volume-controlled upstream preamp');
- if(final?.kind==='amplifier')missing.push(endpoint.speaker?'Confirm speaker cable and amplifier load; verify whether local speaker prices are per cabinet or pair':'Compatible passive stereo speakers and speaker cable');
- if(q.stageId!=='none'||dest?.kind==='preamp')missing.push('Confirm enough suitable stereo RCA leads for every line-level connection');
- missing.push('Taxes, delivery and any missing setup accessories');
- const known=rows.filter(x=>x.amount!==null);
- const knownSubtotal=known.length?known.reduce((n,r)=>n+Math.round(r.amount*100),0)/100:null;
- const budgetStatus=Number.isFinite(budget)&&knownSubtotal!==null&&knownSubtotal>budget?'known_parts_exceed_budget':'not_established';
- return {status:'partial',currency,parts:rows,knownSubtotal,fullTotal:null,budgetStatus,missing};
+  const ownedQuantity=included?0:Math.min(quantity,Number.isInteger(enteredOwnership)&&enteredOwnership>=0?enteredOwnership:ownedCount??(owned.includes(id)?quantity:0));
+  const buyQuantity=included?0:quantity-ownedQuantity;
+  const override=currency&&typeof quote.amount==='number'&&Number.isFinite(quote.amount)&&quote.amount>=0&&quote.amount<=100000000;
+  const unitQuantity=override&&Number.isInteger(quote.units)&&quote.units>0?quote.units:1;
+  const unitPrice=override?quote.amount:current?observation.amount:null;
+  const amount=buyQuantity===0?0:unitPrice===null?null:Math.ceil(buyQuantity/unitQuantity)*Math.round(unitPrice*100)/100;
+  if(amount===null)priceIncomplete.push(model+' local price');
+  parts.push({role,id,key,ownershipKey,enteredOwnership,model,quantity,ownedQuantity,buyQuantity,included,accessory,help,owned:ownedQuantity===quantity,
+    quote,unitPrice,unitQuantity,amount,observation:current&&!override&&buyQuantity>0?observation:null});
+ };
+ add('deck',q.turntableId);
+ add('cartridge',cartId,{included:bundled});
+ if(!cartId&&factorySelected&&variant)add('cartridge','package/'+variant.model,{model:variant.model,included:true});
+ add('stage',stage);
+ add('controller',volume,{model:q.volumeControlName});
+ add('receiver',q.destinationId,{quantity:dest?.monoblock?endpoint.count:1});
+ if(dest?.kind==='preamp')add('downstream',q.downstreamId,{quantity:final?.monoblock?endpoint.count:1});
+ add('speaker',endpoint.speaker?.id,{quantity:endpoint.count});
+ const isLine=q.mode==='line'||(q.mode==='unknown'&&deckSpecs?.outputModes?.length===1&&deckSpecs.outputModes[0]==='line');
+ const accessory=(id,model,help,rest={})=>add(id,'accessory/'+id,{model,accessory:true,help,...rest});
+ if(deck){
+  const rt82=deck.id==='research/turntable/fluance-rt82';
+  accessory('deck-lead','Turntable audio lead',isLine?'Connect the LINE output to a line input.':'Connect the PHONO output to the first phono input.',{included:rt82});
+  if(!isLine)accessory('ground','Turntable ground lead','Use the ground terminal if the turntable and phono-stage manuals call for it.',{included:rt82});
+  const lineHops=Number(Boolean(stage))+Number(Boolean(volume))+Number(dest?.kind==='preamp'&&Boolean(final&&['amplifier','powered'].includes(final.kind)));
+  if(lineHops)accessory('line-lead','Stereo line cable','Allow one cable set between each pair of line-level components. Check both sockets before buying.',{quantity:lineHops});
+  if(final?.kind==='amplifier'&&endpoint.speaker)accessory('speaker-wire','Speaker cable run','Allow one run from the amplifier to each passive speaker.',{quantity:endpoint.count});
+  if(final?.id==='research/speaker/edifier-mr3-studio')accessory('speaker-link','Edifier MR3 speaker link cable','Connect the powered cabinet to its partner with the supplied cable.',{included:true});
+  if(exactCart&&!bundled)accessory('mounting','Cartridge mounting and alignment','Check the mounting hardware, headshell, tracking force and alignment. Enter the cost of parts or fitting if needed.');
+  accessory('power','Required power cords and supplies','Confirm that each powered component comes with the correct supply or cord. Enter any additional cost here.');
+ }
+ if(!deck)missing.push('Choose a turntable');
+ if(!cartId&&!(factorySelected&&(variant||deckSpecs?.includedCartridge&&vinylPackageVariants(deck?.id).length===0)))missing.push('Confirm the fitted cartridge or select one');
+ if(!dest||['passive','unknown'].includes(dest.kind))missing.push('Choose an amplifier or powered speakers');
+ if(dest?.kind==='preamp'&&(!final||['passive','unknown'].includes(final.kind)))missing.push('Choose an amplifier or powered speakers after the line preamp');
+ if(!stage&&!isLine&&(q.input==='line'||q.input==='unknown'&&dest?.inputs?.includes('line')&&!dest.inputs.includes('phono_mm')))missing.push('Choose the required phono stage');
+ if(dest?.powerOnly&&!volume)missing.push('Choose a volume controller');
+ if(endpoint.active&&!endpoint.speaker)missing.push('Choose passive speakers');
+ const known=parts.filter(x=>x.amount!==null);
+ const knownSubtotal=currency&&known.length?known.reduce((n,r)=>n+Math.round(r.amount*100),0)/100:null;
+ const fullTotal=currency&&!missing.length&&!priceIncomplete.length&&route?.status==='documented_route'?knownSubtotal:null;
+ const budgetStatus=Number.isFinite(budget)&&knownSubtotal!==null&&knownSubtotal>budget?'known_parts_exceed_budget':
+   Number.isFinite(budget)&&fullTotal!==null?'within_entered_budget':'not_established';
+ return {status:!currency?'unavailable':fullTotal===null?'partial':'complete',currency,parts,knownSubtotal,fullTotal,budgetStatus,missing:[...missing,...priceIncomplete]};
 }

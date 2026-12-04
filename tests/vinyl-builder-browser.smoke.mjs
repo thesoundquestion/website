@@ -3,7 +3,7 @@ import {chromium} from 'playwright';
 const base=process.env.TSQ_PREVIEW_URL||'http://127.0.0.1:8766';
 const browser=await chromium.launch({headless:true,...(process.env.TSQ_CHROMIUM?{executablePath:process.env.TSQ_CHROMIUM}:{channel:'chrome'}),args:['--no-sandbox']});
 try{
- for(const width of [1365,390]){
+ for(const width of [1365,390,320]){
  const p=await browser.newPage({viewport:{width,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  await p.goto(base+'/system-builder/vinyl/');await p.waitForFunction(()=>!document.querySelector('#check').disabled);
@@ -66,7 +66,7 @@ try{
  await p.selectOption('#speaker','manual/speaker');await p.fill('#manual-speaker-name','My speakers');
  await p.click('#check');
  assert.match(await p.locator('#vinyl-flow').innerText(),/volume-controlled/);
- await p.fill('#volume-model','My controller');
+ await p.selectOption('#volume-choice','manual/volume');await p.fill('#volume-model','My controller');
  await p.check('[data-owned="cartId"]');
  await p.click('#check');
  assert.equal(await p.locator('#result').getAttribute('data-verdict'),'conditional');
@@ -77,6 +77,69 @@ try{
  assert.equal(await p.locator('#manual-speaker-name').inputValue(),'My speakers');
  assert.ok(await p.locator('[data-owned="cartId"]').isChecked());
  assert.match(await p.locator('#vinyl-flow').innerText(),/My fitted cartridge/);
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+ // Transfer manual names and load within the current tab and retain the original plan on return.
+ await p.fill('#manual-speaker-load','8');
+ await p.getByRole('link',{name:'Check these exact speakers and amplifier'}).click();
+ await p.waitForURL('**/system-check/?from=vinyl');
+ assert.equal(await p.locator('[name="ampModel"]').inputValue(),'My power amp');
+ assert.equal(await p.locator('[name="speakerModel"]').inputValue(),'My speakers');
+ assert.equal(await p.locator('[name="load"]').inputValue(),'8');
+ assert.doesNotMatch(p.url(),/My%20|My\+/);
+ await p.getByRole('link',{name:'Return to your vinyl setup'}).click();
+ await p.waitForFunction(()=>!document.querySelector('#check').disabled);
+ assert.equal(await p.locator('#manual-cartridge-name').inputValue(),'My fitted cartridge');
+ await p.getByRole('button',{name:'Start again'}).click();
+ await p.waitForFunction(()=>!document.querySelector('#check').disabled);
+ assert.ok(await p.locator('#result').isHidden());
+ // Start with a bare Technics, walk each role, then make isolated changes.
+ await p.selectOption('#deck','research/turntable/technics-sl-1200mk7');
+ await p.selectOption('#cartridge','absent');
+ assert.equal(await p.locator('#vinyl-cart-choice').inputValue(),'');
+ await p.selectOption('#vinyl-cart-choice','research/cartridge/denon-dl-103');
+ assert.equal(await p.locator('#vinyl-destination-choice').inputValue(),'');
+ await p.selectOption('#vinyl-destination-choice','legacy/amp/yamaha-a-s301');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/MC phono preamp/);
+ await p.selectOption('#vinyl-stage-choice','research/phono_preamp/cambridge-audio-alva-duo');
+ await p.selectOption('#vinyl-speaker-choice',passiveId);
+ await p.click('#check');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/Denon DL-103.*Alva Duo.*A-S301.*PSB Alpha P5/s);
+ assert.match(await p.locator('#phono-settings').textContent(),/60 dB/);
+ assert.doesNotMatch(await p.locator('#phono-settings').textContent(),/39 dB/);
+ const powerAmpId=await p.locator('#destination option').filter({hasText:/^Fosi Audio V3 Mono/}).getAttribute('value');
+ await p.selectOption('#destination',powerAmpId);
+ assert.equal(await p.locator('#volume-choice').inputValue(),'');
+ await p.selectOption('#volume-choice','research/source/wiim-ultra');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/Alva Duo.*WiiM Ultra.*V3 Mono.*Alpha P5/s);
+ await p.selectOption('#volume-choice','manual/volume');await p.fill('#volume-model','Fixed-output box');await p.selectOption('#volume-kind','fixed');
+ assert.equal(await p.locator('#result').getAttribute('data-verdict'),'blocked');
+ await p.selectOption('#destination','legacy/amp/yamaha-a-s301');
+ await p.selectOption('#stage','none');
+ await p.selectOption('#cartridge',{label:'Ortofon 2M Red'});
+ assert.match(await p.locator('#vinyl-flow').innerText(),/A-S301 \(PHONO MM\).*Alpha P5/s);
+ assert.match(await p.locator('#phono-settings').textContent(),/45 mV/);
+ assert.equal(await p.locator('#speaker').inputValue(),passiveId);
+ await p.locator('#vinyl-pricing summary').first().click();
+ await p.selectOption('#vinyl-region','CA');
+ await p.getByText('Enter prices and accessory ownership in CAD',{exact:true}).click();
+ const speakerPrice=p.getByRole('group',{name:'PSB Alpha P5',exact:true});
+ await speakerPrice.getByLabel('Your quote (CAD)',{exact:true}).fill('180');
+ assert.match(await p.locator('#vinyl-cost').innerText(),/CAD\s*360\.00/);
+ await speakerPrice.getByLabel('Quantity already on hand (of 2)',{exact:true}).fill('1');
+ assert.match(await p.locator('#vinyl-cost').innerText(),/CAD\s*180\.00/);
+ await p.selectOption('#vinyl-region','US');
+ assert.doesNotMatch(await p.locator('#vinyl-cost').innerText(),/180\.00/);
+ assert.match(await p.locator('#vinyl-cost').innerText(),/PSB Alpha P5.*1 already owned/);
+ await p.selectOption('#vinyl-region','CA');
+ await p.reload();await p.waitForFunction(()=>!document.querySelector('#check').disabled);
+ assert.match(await p.locator('#vinyl-cost').innerText(),/CAD\s*180\.00/);
+ await p.selectOption('#deck','research/turntable/pro-ject-debut-carbon-evo');
+ await p.selectOption('#cartridge','factory');await p.selectOption('#vinyl-package','Sumiko Rainier');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/Sumiko Rainier/);
+ assert.match(await p.locator('#vinyl-cost').innerText(),/Sumiko Rainier.*Included with the record player/);
+ await p.selectOption('#vinyl-package','Ortofon 2M Red');
+ assert.match(await p.locator('#vinyl-flow').innerText(),/Ortofon 2M Red/);
+ assert.doesNotMatch(await p.locator('#vinyl-flow').innerText(),/Rainier/);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  assert.deepEqual(errors,[]);await p.close();console.log('VINYL_BROWSER_OK '+width);
  }
