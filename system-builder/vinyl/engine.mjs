@@ -9,6 +9,14 @@ export const VINYL_DESTINATIONS=Object.freeze([
    ['kanto-ora4','Kanto ORA4','https://kantoaudio.com/powered-speakers/ora4/']
  ].map(([id,model,source])=>({id:'research/speaker/'+id,model,kind:'powered',inputs:['line'],volume:true,source})),
  {id:'research/speaker/edifier-mr3-studio',model:'Edifier MR3',kind:'powered',inputs:['line'],volume:true,source:'https://edifier-online.ca/products/edifier-mr3-powered-studio-monitor-speakers'},
+ // Existing reviewed catalogue connections: integrated amplifiers with stereo line input and speaker outputs.
+ {"id":"legacy/amp/cambridge-audio-axa35","model":"Cambridge Audio AXA35","kind":"amplifier","inputs":["line","phono_mm"],"volume":true,"source":"https://www.cambridgeaudio.com/eur/en/manuals/axa35"},
+ {"id":"legacy/amp/denon-pma-600ne","model":"Denon PMA-600NE","kind":"amplifier","inputs":["line","phono_mm"],"volume":true,"source":"https://manuals.denon.com/PMA600NE/NA/en/OBAOSYecuyrqrs.php"},
+ {"id":"legacy/amp/yamaha-a-720","model":"Yamaha A-720","kind":"amplifier","inputs":["line","phono_mm"],"volume":true,"source":"https://audiocircuit.dk/downloads/yamaha/Yamaha-A720-int-sm.pdf"},
+ {"id":"legacy/amp/yamaha-a-s301","model":"Yamaha A-S301","kind":"amplifier","inputs":["line","phono_mm"],"volume":true,"source":"https://ca.yamaha.com/files/download/other_assets/8/332208/web_VEX7880_A-S701_A-S501_A-S301_om_U_EnFr_A0.pdf"},
+ {"id":"legacy/amp/yamaha-a-s501","model":"Yamaha A-S501","kind":"amplifier","inputs":["line","phono_mm"],"volume":true,"source":"https://ca.yamaha.com/files/download/other_assets/8/332208/web_VEX7880_A-S701_A-S501_A-S301_om_U_EnFr_A0.pdf"},
+ {"id":"legacy/amp/yamaha-a-s701","model":"Yamaha A-S701","kind":"amplifier","inputs":["line","phono_mm"],"volume":true,"source":"https://ca.yamaha.com/files/download/other_assets/8/332208/web_VEX7880_A-S701_A-S501_A-S301_om_U_EnFr_A0.pdf"},
+ {"id":"legacy/amp/yamaha-r-s202","model":"Yamaha R-S202","kind":"amplifier","inputs":["line"],"volume":true,"source":"https://www.manualslib.com/manual/2234369/Yamaha-R-S202.html?page=14"},
  {id:'legacy/amp/yamaha-r-s700',model:'Yamaha R-S700',kind:'amplifier',inputs:['line','phono_mm'],volume:true,source:'https://usa.yamaha.com/products/audio_visual/hifi_components/r-s700/specs.html',phonoSource:'https://ca.yamaha.com/files/download/other_assets/1/330561/R-S700_S500_om_CA-3.pdf'},
  {id:'research/amp/wiim-amp-pro',model:'WiiM Amp Pro',kind:'amplifier',inputs:['line'],volume:true,source:'https://faq.wiimhome.com/en/support/solutions/articles/72000616447-how-to-use-audio-input-ports-of-the-wiim-amp-or-wiim-amp-pro'},
  {id:'research/amp/wiim-amp-ultra',model:'WiiM Amp Ultra',kind:'amplifier',inputs:['line'],volume:true,source:'https://faq.wiimhome.com/en/support/solutions/articles/72000646021'},

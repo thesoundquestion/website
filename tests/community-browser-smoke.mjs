@@ -59,6 +59,10 @@ try{
   await page.getByRole('button',{name:'Start again',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('#check')?.disabled===false&&!document.querySelector('#deck').value);
   await check('bare and used turntable choices');
+  await visit('/system-builder/vinyl/?deck=research%2Fturntable%2Frega-planar-1&destination=legacy%2Famp%2Fyamaha-a-s301');
+  await visible('#vinyl-assumptions');assert.match(await page.locator('#vinyl-flow').innerText(),/Yamaha A-S301/);assert.match(await page.locator('#vinyl-assumptions').innerText(),/No separate phono preamp required/);
+  await page.locator('#destination').selectOption('legacy/amp/yamaha-r-s202');await visible('#vinyl-required-component');assert.equal(await page.locator('#vinyl-required-component').inputValue(),'');assert.match(await page.locator('#vinyl-flow').innerText(),/Required: phono preamp/);
+  await check('existing catalogue amplifier and required preamp choice');
   await visit('/system-check/subwoofer/?source=WiiM%20Amp%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
   assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Amp Ultra');
   assert.equal(await page.locator('#sub-model').inputValue(),'RSL Speedwoofer 10S MKII');

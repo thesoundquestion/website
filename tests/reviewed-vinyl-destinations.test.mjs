@@ -26,3 +26,11 @@ test('ORA4 and original ORA retain different physical crossover settings',()=>{
     assert.equal(evaluateSubwooferConnection({sourceModel:model,subModel:'Unknown'}).compatible,false);
   }
 });
+
+// The new destinations use existing reviewed input/output evidence, not amplifier wattage as a routing proxy.
+for(const id of ["cambridge-audio-axa35","denon-pma-600ne","yamaha-a-720","yamaha-a-s301","yamaha-a-s501","yamaha-a-s701","yamaha-r-s202"])test('existing catalogue amplifier usable in vinyl plan: '+id,()=>{
+ const destinationId='legacy/amp/'+id;
+ const q={turntableId:'research/turntable/rega-planar-1',cartridge:'factory',mode:'phono',stageId:'none',destinationId,input:'phono_mm'};
+ assert.equal(vinylRoute(catalog,q).status,id==='yamaha-r-s202'?'blocked':'documented_route');
+ assert.equal(vinylRoute(catalog,{...q,stageId:'research/phono_preamp/cambridge-audio-alva-solo',input:'line'}).status,'documented_route');
+});
