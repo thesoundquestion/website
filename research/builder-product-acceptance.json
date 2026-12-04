@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "release": "PR51",
+  "items": [
+    {
+      "id": "vinyl-complete-chain",
+      "status": "blocked",
+      "finding": "15 cartridge records, no primary exact-model picker; conditional planner assumes MM.",
+      "scenario": "Bare deck and replacement cartridge; choose MM, MI and low-output MC; correct preamp type and loading guidance, explicit missing stages, preserve cartridge choice and separate cost; factory package not double counted."
+    },
+    {
+      "id": "digital-complete-chain",
+      "status": "unverified",
+      "scenario": "Blank-form digital source through DAC or integrated conversion, volume control, amplifier and passive speakers; alternatives and owned components."
+    },
+    {
+      "id": "powered-complete-chain",
+      "status": "unverified",
+      "scenario": "Source to powered pair, actual input and volume control, no unnecessary amplifier, practical seat-level suitability and return handoff."
+    },
+    {
+      "id": "headphone-complete-chain",
+      "status": "unverified",
+      "scenario": "Source to headphone output and headphones; distinguish optional DAC/amp, usable output evidence and connector limits, preserve selections."
+    },
+    {
+      "id": "subwoofer-complete-chain",
+      "status": "unverified",
+      "scenario": "Owned or planned sub, correct upstream device and level/connector, documented crossover versus unknown, retain downstream chain."
+    },
+    {
+      "id": "existing-system-upgrade",
+      "status": "unverified",
+      "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution."
+    },
+    {
+      "id": "purchase-completeness",
+      "status": "unverified",
+      "scenario": "Complete required parts, explicit missing selections, owned exclusions and unknown accessory/local prices; do not claim budget fit from incomplete subtotal."
+    },
+    {
+      "id": "cross-tool-roundtrip",
+      "status": "unverified",
+      "scenario": "Desktop/mobile Builder to Check and back, exact gear and targets, level-only versus explicit adoption, reload and reset."
+    }
+  ]
+}

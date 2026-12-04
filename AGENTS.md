@@ -119,3 +119,11 @@ This supersedes any older documentation suggesting automatic GitHub-to-Cloudflar
 - Continue to use GitHub commits and GitHub Actions regression checks for ordinary website development. The Pages Git integration must remain set to no automatic builds; do not consume Cloudflare builds or deployments, including previews, without explicit owner approval for that exact deployment.
 - Before account-level Cloudflare changes, inspect affected resources, minimize requested authorization scopes, and request explicit approval for writes to DNS, domains, deployment configuration, billing, or other live infrastructure.
 - Full setup and connection status: `deployment/cloudflare-agent-setup.md`.
+
+## Mandatory Builder product acceptance (owner feedback 2026-12-03)
+
+Before any Builder implementation or release work, read `docs/BUILDER_PRODUCT_ACCEPTANCE.md` and the active `research/builder-product-acceptance.json`. This is a separate gate from catalogue certification, mathematical regression coverage and screenshot inspection. Do not claim release readiness from those checks alone.
+
+Every advertised architecture must be walked from a blank form through a complete signal chain, including each essential component, known versus unknown and owned versus missing states, explicit model selection, meaningful compatibility/limitations, retained selections, next action and partial/complete costs. A catalogue record, comparison-only listing or generic conditional warning is not functional integration. Record the actual end-to-end scenario and executable browser test; unknown measurements must not prevent qualified practical advice. Never substitute another model or invent a rating.
+
+On resuming work, reconcile the current PR head and all open acceptance items before adding features. Fix confirmed core-component blockers first; do not reset the checklist or mark an item passed on code inspection alone. Preserve open failures in handoffs, report exact test execution and commit, and run the independent product acceptance gate in CI. A failed product gate blocks declaring the Builder release-ready, even with green catalogue certification. No Cloudflare build or deployment without explicit owner approval.

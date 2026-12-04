@@ -2,6 +2,10 @@ name: Equipment certification gate
 on:
   pull_request:
     paths:
+      - 'AGENTS.md'
+      - 'docs/BUILDER_PRODUCT_ACCEPTANCE.md'
+      - 'research/builder-product-acceptance.json'
+      - 'scripts/check-builder-product-acceptance.mjs'
       - 'system-builder/**'
       - 'system-check/**'
       - 'tools/find-my-setup/**'
@@ -75,3 +79,15 @@ jobs:
           node-version: '22'
       - name: Run all source-only site tests and existing release matrix
         run: node --test tests/*.test.mjs tests/lesson-tutor/*.test.mjs
+
+  builder-product-acceptance:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require full novice workflow acceptance evidence
+        run: node scripts/check-builder-product-acceptance.mjs
