@@ -37,7 +37,8 @@
     {
       "id": "powered-complete-chain",
       "status": "unverified",
-      "scenario": "Source to powered pair, actual input and volume control, no unnecessary amplifier, practical seat-level suitability and return handoff."
+      "scenario": "Source to powered pair, actual input and volume control, no unnecessary amplifier, practical seat-level suitability and return handoff.",
+      "finding": "Exact implementation 201b6968 passed local full suite 1561/1561, packaged digital/powered browser at 1365/390/320, vinyl/community/real-model/next-steps suites, and exact CI unit/browser/real-model/audit/free-only jobs. Before formal closure, verify explicit seat-distance/listening-target entry and return, documented input compatibility and nonduplicated line cable quantities, including boxed pair vs individual monitors. Unknown acoustic evidence must remain conditional. No universal compatibility claim."
     },
     {
       "id": "headphone-complete-chain",
