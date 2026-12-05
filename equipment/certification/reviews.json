@@ -6409,6 +6409,166 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Historical model-level display only; retain revision uncertainty and existing comparison behavior. No new recommendation, load safety or purchase claim. Unsafe redirect removed."
+    },
+    "legacy/amp/pioneer-sx-950": {
+      "fingerprint": "517082f1ec1bdce2",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://www.preservationsound.com/wp-content/uploads/2012/08/Pioneer_1977_Catalog.pdf#page=2",
+          "fields": "Original Pioneer 1977 catalogue physical page 2: SX-950 continuous 85 W per channel into 8 ohms at 20 Hz to 20 kHz, 0.1% THD, both channels driven. Also reports 110 W into 4 ohms; not newly admitted."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Replace period catalogue citation only; retain the existing 85 W at 8 ohms continuous rating and do not add the separate 4-ohm rating or compatibility approval. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
+    },
+    "legacy/speaker/cerwin-vega-d-3": {
+      "fingerprint": "8ff9f7d294a3101f",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://gotnorice.com/cerwin.JPG",
+          "fields": "Cerwin-Vega D-3 preserved original manufacturer D-series brochure table: 94 dB at 1 W / 1 m, 8 ohms nominal as printed; brochure edition unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Replace the failed brochure URL only and qualify original source-stated figures by edition; no new recommendation or amplifier compatibility claim. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
+    },
+    "legacy/speaker/cerwin-vega-d-5": {
+      "fingerprint": "4387e12cc007542f",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://gotnorice.com/cerwin.JPG",
+          "fields": "Cerwin-Vega D-5 preserved original manufacturer D-series brochure table: 96 dB at 1 W / 1 m, 8 ohms nominal as printed; brochure edition unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Replace the failed brochure URL only and qualify original source-stated figures by edition; no new recommendation or amplifier compatibility claim. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
+    },
+    "legacy/speaker/cerwin-vega-d-7": {
+      "fingerprint": "aa86a69b056d10c0",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://gotnorice.com/cerwin.JPG",
+          "fields": "Cerwin-Vega D-7 preserved original manufacturer D-series brochure table: 98 dB at 1 W / 1 m, 8 ohms nominal as printed; brochure edition unknown."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Replace the failed brochure URL only and qualify original source-stated figures by edition; no new recommendation or amplifier compatibility claim. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
+    },
+    "legacy/speaker/cerwin-vega-d-9": {
+      "fingerprint": "5327e66542e60451",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://gotnorice.com/cerwin.JPG",
+          "fields": "Cerwin-Vega D-9 preserved original manufacturer D-series brochure table: 101 dB at 1 W / 1 m, 8 ohms nominal as printed; brochure edition unknown."
+        },
+        {
+          "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/90s/Stereo-Directory-1990.pdf#page=162",
+          "fields": "Indexed text of printed page 160 gives D-9 4 ohms and 101 dB. Conflicts with original brochure. Full PDF visual retrieval unavailable; corroboration retained privately, not an additional reader-facing citation."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Withhold disputed D-9 nominal impedance, preserve source-specific sensitivity, and visibly qualify both historical values. No safe pairing or new recommendation is asserted. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
+    },
+    "legacy/speaker/elac-debut-3-0-db53": {
+      "fingerprint": "1c4a51c93a973a19",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3",
+          "fields": "ELAC Debut 3.0 DB53 manufacturer sales sheet physical page 3: 86.5 dB at 2.83 V/1 m, nominal 6 ohms, minimum 4.8 ohms at 200 Hz."
+        },
+        {
+          "url": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
+          "fields": "ELAC Debut 3.0 DB53 owner manual physical page 13: nominal/peak 50/70 W, recommended amplifier maximum 120 W. Distinct from the conflicting introduction/sales power rows; not a measured failure threshold."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Correct two malformed manufacturer document hostnames and preserve distinct published electrical and power-handling conditions. No numerical changes or expanded pairing permissions. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
+    },
+    "legacy/speaker/elac-debut-3-0-db63": {
+      "fingerprint": "c5ebc7875141a861",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3",
+          "fields": "ELAC Debut 3.0 DB63 manufacturer sales sheet physical page 3: 87 dB at 2.83 V/1 m, nominal 6 ohms, minimum 4.8 ohms at 200 Hz."
+        },
+        {
+          "url": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
+          "fields": "ELAC Debut 3.0 DB63 owner manual physical page 13: nominal/peak 60/80 W, recommended amplifier maximum 140 W. Distinct from the conflicting introduction/sales power rows; not a measured failure threshold."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Correct two malformed manufacturer document hostnames and preserve distinct published electrical and power-handling conditions. No numerical changes or expanded pairing permissions. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
+    },
+    "legacy/speaker/elac-debut-3-0-df63": {
+      "fingerprint": "2887a88d979d0169",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted scoped historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3",
+          "fields": "ELAC Debut 3.0 DF63 manufacturer sales sheet physical page 3: 87.5 dB at 2.83 V/1 m, nominal 4 ohms, minimum 3.6 ohms at 500 Hz."
+        },
+        {
+          "url": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
+          "fields": "ELAC Debut 3.0 DF63 owner manual physical page 13: nominal/peak 100/150 W, recommended amplifier maximum 180 W. Distinct from the conflicting introduction/sales power rows; not a measured failure threshold."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Correct two malformed manufacturer document hostnames and preserve distinct published electrical and power-handling conditions. No numerical changes or expanded pairing permissions. Scope is the reviewed existing display and conservative unknown-data handling only; no new connection or purchase approval."
     }
   },
   "approvedRemovals": {}

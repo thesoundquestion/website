@@ -188,7 +188,7 @@ const compareGearDetails = {
       "frequencyResponse": null,
       "responseBasis": null,
       "crossover": null,
-      "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "reference": "https://gotnorice.com/cerwin.JPG"
     },
     "Cerwin-Vega D-5": {
       "configuration": "3-way",
@@ -197,7 +197,7 @@ const compareGearDetails = {
       "frequencyResponse": null,
       "responseBasis": null,
       "crossover": null,
-      "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "reference": "https://gotnorice.com/cerwin.JPG"
     },
     "Cerwin-Vega D-7": {
       "configuration": "3-way",
@@ -206,7 +206,7 @@ const compareGearDetails = {
       "frequencyResponse": null,
       "responseBasis": null,
       "crossover": null,
-      "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "reference": "https://gotnorice.com/cerwin.JPG"
     },
     "Cerwin-Vega D-9": {
       "configuration": "3-way",
@@ -215,7 +215,8 @@ const compareGearDetails = {
       "frequencyResponse": null,
       "responseBasis": null,
       "crossover": null,
-      "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "reference": "https://gotnorice.com/cerwin.JPG",
+      "detailNote": "Published nominal impedance differs: 8 Ω on the preserved D-series brochure, 4 Ω in the 1990 Stereo Buyer's Guide (printed p160). Exact unit and minimum impedance unverified; no automatic nominal load is assigned."
     },
     "Cerwin-Vega XLS-12": {
       "configuration": "3-way",

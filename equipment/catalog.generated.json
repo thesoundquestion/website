@@ -3286,7 +3286,7 @@
       ],
       "evidence": [
         {
-          "url": "https://hifigoteborg.se/pdf/Pioneer_1976-77.pdf",
+          "url": "https://www.preservationsound.com/wp-content/uploads/2012/08/Pioneer_1977_Catalog.pdf#page=2",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"
@@ -8955,7 +8955,7 @@
             "load": 8
           },
           "ratings": [],
-          "note": "Original D-Series brochure. Sensitivity is for one speaker at 1 W / 3.28 ft.",
+          "note": "Original D-series brochure lists 94 dB at 1 W / 3.28 ft and 8 Ω nominal for this model. Historical published figures can differ by edition; confirm the exact unit before relying on a calculated estimate.",
           "details": {
             "configuration": "3-way",
             "drivers": "Not verified; other driver sizes/materials not yet verified",
@@ -8963,14 +8963,14 @@
             "frequencyResponse": null,
             "responseBasis": null,
             "crossover": null,
-            "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+            "reference": "https://gotnorice.com/cerwin.JPG"
           },
           "otherFields": {}
         }
       ],
       "evidence": [
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/compare/specs.js",
           "fields": [
             "supplemental specifications"
@@ -8978,7 +8978,7 @@
           "checkedDate": null
         },
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"
@@ -9042,7 +9042,7 @@
             "load": 8
           },
           "ratings": [],
-          "note": "12-inch three-way. The original D-Series brochure lists 96 dB at 1 W / 3.28 ft and 8 Ω nominal.",
+          "note": "Original D-series brochure lists 96 dB at 1 W / 3.28 ft and 8 Ω nominal for this model. Historical published figures can differ by edition; confirm the exact unit before relying on a calculated estimate.",
           "details": {
             "configuration": "3-way",
             "drivers": "12″ woofer; other driver sizes/materials not yet verified",
@@ -9050,14 +9050,14 @@
             "frequencyResponse": null,
             "responseBasis": null,
             "crossover": null,
-            "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+            "reference": "https://gotnorice.com/cerwin.JPG"
           },
           "otherFields": {}
         }
       ],
       "evidence": [
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/compare/specs.js",
           "fields": [
             "supplemental specifications"
@@ -9065,7 +9065,7 @@
           "checkedDate": null
         },
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"
@@ -9129,7 +9129,7 @@
             "load": 8
           },
           "ratings": [],
-          "note": "12-inch three-way. The original D-Series brochure lists 98 dB at 1 W / 3.28 ft and 8 Ω nominal.",
+          "note": "Original D-series brochure lists 98 dB at 1 W / 3.28 ft and 8 Ω nominal for this model. Historical published figures can differ by edition; confirm the exact unit before relying on a calculated estimate.",
           "details": {
             "configuration": "3-way",
             "drivers": "12″ woofer; other driver sizes/materials not yet verified",
@@ -9137,14 +9137,14 @@
             "frequencyResponse": null,
             "responseBasis": null,
             "crossover": null,
-            "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+            "reference": "https://gotnorice.com/cerwin.JPG"
           },
           "otherFields": {}
         }
       ],
       "evidence": [
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/compare/specs.js",
           "fields": [
             "supplemental specifications"
@@ -9152,7 +9152,7 @@
           "checkedDate": null
         },
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"
@@ -9190,12 +9190,6 @@
         "descriptions": []
       },
       "facts": {
-        "speakerNominalImpedanceOhms": {
-          "value": 8,
-          "scope": "speaker",
-          "from": "system-check/gear.js",
-          "evidenceStatus": "source_stated"
-        },
         "speakerSensitivityDb": {
           "value": 101,
           "scope": "speaker",
@@ -9212,11 +9206,10 @@
           "legacyOrder": 5,
           "values": {
             "sensitivity": 101,
-            "basis": "power",
-            "load": 8
+            "basis": "power"
           },
           "ratings": [],
-          "note": "15-inch three-way. The original D-Series brochure lists 101 dB at 1 W / 3.28 ft and 8 Ω nominal.",
+          "note": "15-inch three-way. The preserved D-series brochure lists 101 dB at 1 W / 3.28 ft and 8 Ω; the 1990 Stereo Buyer's Guide lists 4 Ω for D-9. Check the nominal impedance marked on your actual speaker and your amplifier’s load requirements before connecting. Do not assume 8 Ω.",
           "details": {
             "configuration": "3-way",
             "drivers": "15″ woofer; other driver sizes/materials not yet verified",
@@ -9224,14 +9217,15 @@
             "frequencyResponse": null,
             "responseBasis": null,
             "crossover": null,
-            "reference": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+            "reference": "https://gotnorice.com/cerwin.JPG",
+            "detailNote": "Published nominal impedance differs: 8 Ω on the preserved D-series brochure, 4 Ω in the 1990 Stereo Buyer's Guide (printed p160). Exact unit and minimum impedance unverified; no automatic nominal load is assigned."
           },
           "otherFields": {}
         }
       ],
       "evidence": [
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/compare/specs.js",
           "fields": [
             "supplemental specifications"
@@ -9239,7 +9233,7 @@
           "checkedDate": null
         },
         {
-          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+          "url": "https://gotnorice.com/cerwin.JPG",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"
@@ -10148,7 +10142,7 @@
             "speakerPowerNominal": 50,
             "speakerPowerPeak": 70,
             "speakerRecommendedAmpMax": 120,
-            "speakerPowerSource": "https://w.elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf",
+            "speakerPowerSource": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
             "speakerPowerNote": "Owner's manual: nominal/peak handling 50/70 W; recommended amplifier maximum 120 W. The separate introduction page displays conflicting power figures, so these are explicitly sourced to the manual."
           },
           "ratings": [],
@@ -10178,7 +10172,7 @@
           "checkedDate": "2026-11-11"
         },
         {
-          "url": "https://1www.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf",
+          "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"
@@ -10251,7 +10245,7 @@
             "speakerPowerNominal": 60,
             "speakerPowerPeak": 80,
             "speakerRecommendedAmpMax": 140,
-            "speakerPowerSource": "https://w.elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf",
+            "speakerPowerSource": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
             "speakerPowerNote": "Owner's manual: nominal/peak handling 60/80 W; recommendation up to 140 W. Not a measured failure threshold."
           },
           "ratings": [],
@@ -10281,7 +10275,7 @@
           "checkedDate": "2026-11-11"
         },
         {
-          "url": "https://1www.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf",
+          "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"
@@ -10354,7 +10348,7 @@
             "speakerPowerNominal": 100,
             "speakerPowerPeak": 150,
             "speakerRecommendedAmpMax": 180,
-            "speakerPowerSource": "https://w.elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf",
+            "speakerPowerSource": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
             "speakerPowerNote": "Owner's manual: nominal/peak handling 100/150 W; amplifier recommendation up to 180 W. Manufacturer's introduction page conflicts with manual's nominal/peak figures."
           },
           "ratings": [],
@@ -10385,7 +10379,7 @@
           "checkedDate": "2026-11-11"
         },
         {
-          "url": "https://1www.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf",
+          "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3",
           "from": "system-check/gear.js",
           "fields": [
             "catalogue preset"

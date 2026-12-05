@@ -34,12 +34,14 @@ test('frozen adoption baseline passes exactly against the reviewed draft data',(
  assert.deepEqual(x.errors,[]);
  // The frozen adoption hashes remain untouched. The reviewed HPM-100
  // source quarantine is an intentional legacy change, not a baseline refresh.
- const pioneer=registry.records.find(r=>r.id==='legacy/speaker/pioneer-hpm-100');
- assert.deepEqual(x.pending,[{kind:'record',id:pioneer.id,model:pioneer.model,
-   fingerprint:catalogFingerprint(pioneer),reason:'changed'}]);
- const withoutReview=structuredClone(ledger);
- delete withoutReview.records[pioneer.id];
- assert.ok(inspect(registry,withoutReview).errors.some(e=>e.includes(pioneer.id)&&e.includes('attestation')));
+ const reviewedIds=["legacy/speaker/pioneer-hpm-100","legacy/amp/pioneer-sx-950","legacy/speaker/cerwin-vega-d-3","legacy/speaker/cerwin-vega-d-5","legacy/speaker/cerwin-vega-d-7","legacy/speaker/cerwin-vega-d-9","legacy/speaker/elac-debut-3-0-db53","legacy/speaker/elac-debut-3-0-db63","legacy/speaker/elac-debut-3-0-df63"];
+ const reviewed=registry.records.filter(r=>reviewedIds.includes(r.id));
+ assert.equal(reviewed.length,reviewedIds.length);
+ assert.deepEqual(x.pending,reviewed.map(r=>({kind:'record',id:r.id,model:r.model,fingerprint:catalogFingerprint(r),reason:'changed'})));
+ for(const r of reviewed){
+  const withoutReview=structuredClone(ledger);delete withoutReview.records[r.id];
+  assert.ok(inspect(registry,withoutReview).errors.some(e=>e.includes(r.id)&&e.includes('attestation')));
+ }
  assert.deepEqual(x.checked,{records:197,examples:22});
  assert.equal(Object.keys(baseline.recordFingerprints).length,197);
  assert.equal(baseline.exampleIds.length,22);

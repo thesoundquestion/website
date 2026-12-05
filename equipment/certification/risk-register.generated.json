@@ -8,8 +8,8 @@
     "high": 295,
     "medium": 103,
     "lower": 135,
-    "grandfathered": 194,
-    "certified": 339,
+    "grandfathered": 186,
+    "certified": 347,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -499,12 +499,12 @@
         "amp"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "0378e9fcd652b910"
+      "fingerprint": "517082f1ec1bdce2"
     },
     {
       "id": "legacy/amp/sansui-au-517",
@@ -850,12 +850,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "7ea5699ddc23f124"
+      "fingerprint": "8ff9f7d294a3101f"
     },
     {
       "id": "legacy/speaker/cerwin-vega-d-5",
@@ -864,12 +864,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "5227ee0c20846e43"
+      "fingerprint": "4387e12cc007542f"
     },
     {
       "id": "legacy/speaker/cerwin-vega-d-7",
@@ -878,12 +878,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "ff471bb723026cd4"
+      "fingerprint": "aa86a69b056d10c0"
     },
     {
       "id": "legacy/speaker/cerwin-vega-d-9",
@@ -892,12 +892,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "3faf35f309b2dc4a"
+      "fingerprint": "5327e66542e60451"
     },
     {
       "id": "legacy/speaker/cerwin-vega-xls-12",
@@ -1032,12 +1032,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "58f7668208b14b7d"
+      "fingerprint": "1c4a51c93a973a19"
     },
     {
       "id": "legacy/speaker/elac-debut-3-0-db63",
@@ -1046,12 +1046,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "883696ed4a834bad"
+      "fingerprint": "c5ebc7875141a861"
     },
     {
       "id": "legacy/speaker/elac-debut-3-0-df63",
@@ -1060,12 +1060,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "4739cb09c65dcf31"
+      "fingerprint": "2887a88d979d0169"
     },
     {
       "id": "legacy/speaker/elac-debut-reference-dbr62",
