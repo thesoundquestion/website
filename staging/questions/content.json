@@ -45,12 +45,12 @@
         {
           "title": "Before you replace it",
           "paragraphs": [
-            "A 1987 controlled magazine comparison reported 388 correct identifications in 772 choices, close to chance overall. Levels were trimmed within ±0.05 dB. The tests included blind manual swaps as well as double-blind relay comparisons. That's useful historical evidence, not a test of every modern receiver, processing mode or speaker load.",
+            "A bench test can show how much clean output an amp supplies or whether its response changes with a speaker load. It cannot tell us on its own whether you would identify a difference between two complete systems at your usual listening level.",
             "Check whether your receiver has enough clean output for your speakers and listening distance. Compare at the same listening level, with the same recording, speakers and position. Check input settings and processing, and keep both amps within their safe operating limits.",
             "A simpler system, different connections or more usable power are perfectly good reasons to look at another amp. You don't need to buy a stereo amplifier simply because you listen in stereo."
           ],
           "sources": [
-            "historical-listening"
+            "bench"
           ]
         }
       ],
@@ -78,12 +78,6 @@
           "title": "Stereophile: NAD C 3050 LE BluOS streaming integrated amplifier Measurements",
           "url": "https://stereophile.com/content/nad-c-3050-le-bluos-streaming-integrated-amplifier-measurements",
           "note": "Measured line-input response and square-wave behaviour; digitisation is the reviewer's inference, not a listening result."
-        },
-        {
-          "id": "historical-listening",
-          "title": "Ian G Masters, Stereo Review: Do All Amplifiers Sound the Same?",
-          "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/80s/HiFi-Stereo-Review-1987-01.pdf#page=86",
-          "note": "January 1987 Stereo Review comparison, setup and aggregate results. Repeated choices, mixed protocols; no universal equivalence conclusion."
         }
       ],
       "links": [
@@ -1483,7 +1477,7 @@
           "title": "What might really change?",
           "paragraphs": [
             "A different converter and analogue output stage may have a different signal level, noise, distortion or frequency response. Filter settings can change response near the top of the audio band, and a receiving input can load different outputs differently.",
-            "The Topping DM7 measurements illustrate how filter choices can change the response near 20 kHz with 44.1 kHz material. The same review found a measured 18 dB noise-floor reduction when switching a dithered low-level test from 16-bit to 24-bit data. Those are measured changes under specific test conditions, not proof that you'll hear either difference. The finished device matters more than its chip label."
+            "In Stereophile's Peachtree iDac bench test, the NOS filter gave a response about 1 dB down at 20 kHz with 44.1 kHz data. The same review found an approximately 18 dB lower noise floor when a dithered 1 kHz test at −90 dBFS changed from 16-bit to 24-bit data. Those are specific measured differences, not evidence that either is audible. The finished device matters more than its chip label."
           ],
           "sources": [
             "mar",
@@ -1526,9 +1520,9 @@
         },
         {
           "id": "dac",
-          "title": "Topping DM7 8-channel D/A processor Measurements",
-          "url": "https://stereophile.com/content/topping-dm7-8-channel-da-processor-measurements",
-          "note": "Filter response and noise/resolution measurements at stated settings; no listening verdict."
+          "title": "Stereophile: Peachtree iDac D/A converter Measurements",
+          "url": "https://stereophile.com/content/peachtree-idac-da-converter-measurements",
+          "note": "Figures 1–6: filter response at −12 dBFS into 100 kΩ and dithered −90 dBFS resolution tests; measured changes, not listening evidence."
         }
       ],
       "links": [
@@ -1698,9 +1692,9 @@
       "sources": [
         {
           "id": "dac",
-          "title": "Topping DM7 8-channel D/A processor Measurements",
-          "url": "https://stereophile.com/content/topping-dm7-8-channel-da-processor-measurements",
-          "note": "Example converter measurements, including resolution and filter behaviour; not format discrimination."
+          "title": "Stereophile: Peachtree iDac D/A converter Measurements",
+          "url": "https://stereophile.com/content/peachtree-idac-da-converter-measurements",
+          "note": "Figures 1–6: filter response at −12 dBFS into 100 kΩ and dithered −90 dBFS resolution tests; measured changes, not listening evidence."
         },
         {
           "id": "mey",
@@ -2180,7 +2174,6 @@
           ],
           "sources": [
             "pref",
-            "dist",
             "nonlin"
           ]
         },
@@ -2205,12 +2198,6 @@
           "title": "A Statistical Model that Predicts Listeners’ Preference Ratings of Around-Ear and On-Ear Headphones",
           "url": "https://aes.org/publications/elibrary/elibrary-page/?id=19436",
           "note": "Virtual headphone preference model; group ratings and fit, not individual prediction accuracy or all physical headphone variables."
-        },
-        {
-          "id": "dist",
-          "title": "Auditory Perception of Nonlinear Distortion",
-          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=12465",
-          "note": "Simulated nonlinear distortion study; correlations depend on stimuli and selection, no general THD threshold."
         },
         {
           "id": "nonlin",
