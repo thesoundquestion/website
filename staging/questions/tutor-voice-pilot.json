@@ -174,25 +174,25 @@
       "lesson": "speaker-frequency-response",
       "key": "hear",
       "before": "A broad bass lift can put more weight behind kick drums. A broad rise higher up can make vocals feel closer. The room and where you sit can change both effects, and listeners can prefer different balances.",
-      "after": "A bass lift may give a kick drum more weight; a higher-frequency rise may bring vocals forward. The room, your seat and your preference all matter."
+      "after": "A bass lift may give a kick drum more weight; a higher-frequency rise may bring vocals forward. If a brighter speaker seems more detailed, it may be drawing attention to sounds already in the recording. The room, your seat and your preference all matter."
     },
     {
       "lesson": "bass-extension",
       "key": "hear",
       "before": "Deeper reach can put more weight behind a low synth or organ note. A hump higher up can make certain bass notes thump while others fade. If a bass note changes a lot when you move around the room, the room may be contributing.",
-      "after": "A low synth or organ note may gain weight with deeper extension. A bass hump can emphasize some notes while others fade. If the bass changes when you move around, investigate the room."
+      "after": "A deeper low synth or organ note may have more weight. A bass hump can emphasize some notes while others fade. If the bass sounds loose or disappears at your seat, try another position before deciding the woofer or amp is responsible."
     },
     {
       "lesson": "speaker-sensitivity",
       "key": "hear",
       "before": "Higher sensitivity can help when you sit farther away or want loud drum hits from a lower-power amp. At matched listening levels, tonal balance and distortion are separate questions. If the speaker compresses at high levels, peaks may stop getting much louder as power rises.",
-      "after": "Higher sensitivity can reduce the power needed for loud peaks or a distant seat. At matched levels, response and distortion are separate questions. Compression may stop peaks growing as much as the power increase suggests."
+      "after": "A more sensitive speaker may sound livelier at the same knob setting because it plays louder. Match levels to compare tonal balance and distortion. Higher sensitivity can reduce the power needed for peaks or a distant seat; compression can limit further output."
     },
     {
       "lesson": "speaker-impedance",
       "key": "hear",
       "before": "At modest levels a demanding speaker may play cleanly. On loud peaks, an amplifier that cannot supply enough current may sound rough, overheat or go into protection. The ohm number by itself does not tell you how the bass will sound.",
-      "after": "A demanding speaker may play cleanly at modest levels. On peaks, an amp may run out of current, distort, overheat or enter protection. The nominal ohm rating doesn't predict bass quality."
+      "after": "A difficult load may sound fine quietly but still ask more current of the amp on peaks, leading to distortion, heat or protection. Working at low volume doesn't establish safe high-output operation. Check supported loads; nominal ohms don't predict bass quality."
     },
     {
       "lesson": "amplifier-power",
@@ -204,25 +204,25 @@
       "lesson": "amplifier-distortion",
       "key": "hear",
       "before": "If added sound gets strong enough, a loud passage may sound rough or strained. The percentage alone cannot tell you how noticeable it is. Which extra tones are present, their level and the music all matter.",
-      "after": "Added distortion may make a passage sound rough if it's strong enough. THD alone doesn't tell us whether we'll hear it. The harmonic mixture, level and music matter."
+      "after": "You might enjoy a sound described as warm, but a THD figure alone doesn't identify its cause or whether you'll hear it. Added harmonics may colour the sound, or sound rough if strong enough. The mixture, level and music matter."
     },
     {
       "lesson": "headphone-output-impedance",
       "key": "hear",
       "before": "If the jack reduces some notes more than others, the tonal balance can shift. In the lesson’s steady-load example every note loses the same share, so you get less level at the same setting and the same balance.",
-      "after": "If the jack reduces every frequency equally, that's a level change. If it reduces bass more than treble, the tonal balance changes. Our steady-load example shows the first case."
+      "after": "A different jack may sound louder without changing tonal balance. If it reduces some frequencies more than others, the balance changes; output impedance may explain that. Match levels before comparing and check fit, too."
     },
     {
       "lesson": "playback-sources",
       "key": "hear",
       "before": "Differences can come from record surface noise, cartridge response and tracking, DAC noise/distortion, output levels, operating-system processing or different masters. A source category by itself does not guarantee a distinctive sound. Level-match and compare the same mastering.",
-      "after": "Surface noise, cartridge response, tracking, DAC noise and distortion, output level, software processing and different masters can all change the sound. Match levels and mastering before attributing it to the source type."
+      "after": "Vinyl and digital can sound different, but liking one doesn't establish why. Surface noise, cartridge response, tracking, conversion, output level, software processing and mastering can all change the result. Match levels and use the same master where possible."
     },
     {
       "lesson": "dac-specifications",
       "key": "hear",
       "before": "Noise from a DAC or another part of the system can come through as hiss. Whether you hear it depends on gain, the speakers or headphones, background noise and listening level. A higher SNR alone leaves soundstage and musical dynamics to other tests.",
-      "after": "A DAC or another stage may contribute hiss. Whether you hear it depends on gain, headphone or speaker sensitivity, listening level and background noise. SNR alone doesn't establish better imaging or dynamics."
+      "after": "A quieter background can be a genuine improvement if the existing noise is audible. Higher sensitivity headphones may reveal noise that isn't apparent through speakers in a room. Compare at matched levels; SNR alone doesn't establish better imaging or dynamics."
     },
     {
       "lesson": "bit-depth",
@@ -234,7 +234,61 @@
       "lesson": "mastering-dynamic-range",
       "key": "hear",
       "before": "At a matched listening level, follow the snare’s first crack, how the ring fades, and the bass beneath it. A denser master can bring the backing closer to the accents. EQ can make the same balance of instruments feel warmer or brighter.",
-      "after": "Match levels and follow the snare's attack and decay, then the bass beneath it. A denser master can bring the backing closer to the accents. EQ may change the tonal balance."
+      "after": "A louder master may seem more exciting. Match levels and follow the snare attack and decay and bass beneath it. Compression can change the contrast between backing and accents; EQ can also change the balance. You may prefer either result."
+    },
+    {
+      "lesson": "amplifier-power",
+      "key": "buy",
+      "before": "Start with speaker sensitivity, distance, listening level and the lowest loads the amp must handle. Compare power into similar loads at the same distortion limit. An amp with less power can be a good match if it has enough clean reserve for your listening.",
+      "after": "Start with sensitivity, distance, listening level and the loads the amp must handle. Compare ratings into similar loads under the same test conditions. A larger amp may help if yours runs out of clean output; if it handles the load and peaks cleanly without audible noise, extra watts alone aren't an upgrade."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "key": "hear",
+      "before": "Well-designed amps of different classes can sound similar at matched levels with suitable speakers. If you hear a difference, look at response, distortion, noise and how each amp behaves into that load.",
+      "after": "If a vintage amp and a Class D amp sound different, the difference may be real. Class alone doesn't identify why. Match levels with suitable speakers and compare response, noise, distortion and load behaviour; well-designed amps of different classes can sound similar."
+    },
+    {
+      "lesson": "headphone-sensitivity",
+      "key": "buy",
+      "before": "Find the sensitivity unit, the impedance and the jack’s clean output into a similar load. Consider the volume and peak room you actually need. If the only amp rating is into a very different load, look for a closer test.",
+      "after": "High impedance alone doesn't tell you whether you need an amp. Read sensitivity and its units, impedance and clean output into a similar load together. If the jack is quiet and handles your music's peaks at a safe level, more power may not help."
+    },
+    {
+      "lesson": "source-levels",
+      "key": "hear",
+      "before": "An overloaded input can make loud passages sound rough. If the volume control sits after the overloaded stage, turning the amp down may make that distortion quieter while leaving it in the signal.",
+      "after": "If loud passages sound rough even after turning the amp down, an earlier input may be overloading. A volume control after that stage can reduce the level without removing the distortion. Check the source level and input's clean limit."
+    },
+    {
+      "lesson": "sample-rate",
+      "key": "hear",
+      "before": "A higher rate can help with some recording and processing work. For music already properly captured and played within the audible band, compare the same master at matched levels before attributing a sound difference to sample rate.",
+      "after": "A higher rate can be useful in recording and processing. If a high-resolution release sounds better, check the master and playback path before attributing that to sample rate. A controlled comparison holds those and the level consistent."
+    },
+    {
+      "lesson": "lossy-lossless",
+      "key": "hear",
+      "before": "A demanding lossy encode can change cymbal texture, soften an attack or add a swirly sound on some passages. Try a level-matched comparison from the same master. A different mix or master can easily account for an apparent format difference.",
+      "after": "You might hear swirly cymbals or a softened attack in some lossy encodes, or no difference at all. Compare an encode made from the same master at matched levels. A null result applies to those files and conditions, not every encoder or listener."
+    },
+    {
+      "lesson": "speaker-dispersion",
+      "key": "hear",
+      "before": "The fictional speaker loses more treble as you move to the side. Vocals or cymbals can seem darker in that seat. Stereo image and spaciousness also depend on room reflections, speaker placement and the recording.",
+      "after": "Turning a speaker toward or away from you may change the treble, as moving to the side does in our fictional example. Room reflections, placement and recording also affect imaging. No one toe angle is best for every room and speaker."
+    },
+    {
+      "lesson": "microphone-types",
+      "key": "hear",
+      "before": "Two microphone designs can sound different, but placement and the room also change the result. Move a microphone closer to your voice and you will often pick up more direct voice relative to the room. A dynamic mic does not automatically ignore background noise.",
+      "after": "A dynamic mic doesn't automatically ignore background noise. Moving a mic closer often increases direct voice relative to the room; pickup pattern and placement matter as well as its design. Compare at similar voice levels."
+    },
+    {
+      "lesson": "recording-resolution",
+      "key": "hear",
+      "before": "An overloaded take can sound rough because the tops of its biggest waves flatten. Turning down the clipped recording makes that shape quieter.",
+      "after": "A clipped recording may sound rough because the input or recording stage has run out of room. Turning down a recorded clipped waveform doesn't restore its peaks. A floating-point file cannot recover an overloaded analogue input."
     }
   ]
 }
