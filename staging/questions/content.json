@@ -1,0 +1,971 @@
+{
+  "version": 1,
+  "articles": [
+    {
+      "slug": "avr-vs-stereo-amplifier",
+      "category": "Amplification",
+      "title": "Do I need a stereo amplifier if I already have a receiver?",
+      "summary": "Two speakers, a seven-channel receiver and the question of whether a dedicated amp would change the sound.",
+      "aliases": [
+        "AVR",
+        "AV receiver",
+        "integrated amplifier",
+        "two channel stereo",
+        "power amp",
+        "home theatre"
+      ],
+      "answer": [
+        "Say you've got an AV receiver hooked up to two speakers, and music is pretty much all you use it for. Would replacing it with a stereo amp make a difference?",
+        "Maybe. The number of speakers the amp can run doesn't tell us which will sound better in your system. We need to look at how much work the amp is doing and what happens to the signal along the way."
+      ],
+      "sections": [
+        {
+          "title": "How much of that power are you actually using?",
+          "paragraphs": [
+            "An AV receiver has several amplifier channels that may share a power supply and cooling resources. Ask all of them for a lot of power at once and there may be less available for each one.",
+            "In a bench test of the Denon AVR-X3400H, continuous output into 8-ohm test loads reached 123 watts per channel with two channels driven and 72.7 watts with seven, at the same 0.1% distortion endpoint. That's a difference in available output at the test limit, not a loss of power you automatically experience when playing music.",
+            "If you're only using two channels and the amp already has enough clean output for your speakers, a higher wattage rating alone doesn't establish a sound-quality improvement. If the amp struggles with loud peaks, extra clean output may help."
+          ],
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "title": "Is it the amplifier or the way you're using it?",
+          "paragraphs": [
+            "A receiver may adjust the bass, send some of it to a subwoofer, correct for the room or change the balance at lower listening levels. Some stereo amps do these things too.",
+            "Changing the amp and losing those settings changes more than the amplification. Check what the modes actually do on your model. You might prefer the old setup."
+          ],
+          "sources": [
+            "aud",
+            "crossovers"
+          ]
+        },
+        {
+          "title": "Before you replace it",
+          "paragraphs": [
+            "Check whether your receiver has enough clean output for your speakers and listening distance. Compare at the same listening level, with the same recording, speakers and position. Check input settings and processing, and keep both amps within their safe operating limits.",
+            "A simpler system, different connections or more usable power are perfectly good reasons to look at another amp. You don't need to buy a stereo amplifier simply because you listen in stereo."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "bench",
+          "title": "Sound & Vision: Denon AVR-X3400H test bench",
+          "url": "https://www.soundandvision.com/node/118043",
+          "note": "Continuous 8-ohm output; channel count and distortion endpoints. Not a controlled listening comparison."
+        },
+        {
+          "id": "aud",
+          "title": "Denon AVR-X3800H: Audyssey settings",
+          "url": "https://manuals.denon.com/avrx3800H/na/en/GFNFSYphwaueoj.php",
+          "note": "Model-specific processing settings and listening-mode restrictions."
+        },
+        {
+          "id": "crossovers",
+          "title": "Denon AVR-X3800H: Crossovers",
+          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
+          "note": "Model-specific bass routing."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand amplifier power",
+          "href": "/decoder/amplifier-power/"
+        },
+        {
+          "label": "Understand amplifier distortion",
+          "href": "/decoder/amplifier-distortion/"
+        },
+        {
+          "label": "Check your system's headroom",
+          "href": "/system-check/"
+        }
+      ]
+    },
+    {
+      "slug": "cd-player-sound-quality",
+      "category": "Digital & Sources",
+      "title": "Will a better CD player change the sound?",
+      "summary": "Separate disc reading, digital transport, conversion and the analogue output before deciding to upgrade.",
+      "aliases": [
+        "CD transport",
+        "compact disc",
+        "DAC",
+        "external DAC",
+        "optical",
+        "coaxial",
+        "RCA",
+        "digital player"
+      ],
+      "answer": [
+        "If two CD players read the same disc, shouldn't they sound the same? It depends a little on which part of the player you're using.",
+        "A CD player with red and white analogue outputs is doing two jobs. It's reading the disc and turning that digital information into an electrical signal your amp can use. If you connect its digital output to an external DAC, you're giving the second job to another piece of equipment."
+      ],
+      "sections": [
+        {
+          "title": "Where could the difference come from?",
+          "paragraphs": [
+            "A player may have trouble reading a scratched disc or an old CD-R. You might hear a glitch, dropout or skip. That's a different problem from the sound of the music when the data has been read correctly.",
+            "If both players deliver the same digital samples to the same DAC at the same settings, there's no additional musical information in one set of identical samples. Interface timing and how the receiving equipment handles it are separate questions. Measuring a timing difference at the digital interface doesn't establish an audible change at the speakers.",
+            "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response."
+          ],
+          "sources": [
+            "marantz",
+            "rega",
+            "transport"
+          ]
+        },
+        {
+          "title": "A little louder isn't necessarily better",
+          "paragraphs": [
+            "Separate bench tests measured maximum 1 kHz outputs of 2.35 volts from a Marantz CD5004 and 2.175 volts from a Rega Apollo. That's a difference of about 0.67 dB before accounting for the receiving input's load. If you switch from one to the other without matching their levels, you're not starting with an equal comparison. The measurements don't tell us which one sounds better."
+          ],
+          "sources": [
+            "marantz",
+            "rega"
+          ]
+        },
+        {
+          "title": "Do you need another DAC?",
+          "paragraphs": [
+            "If your player works well, its analogue output is quiet and you like the way your system sounds, you may already have everything you need. An external DAC could be useful for different connections, controls or a specific problem you can identify.",
+            "Try the same disc at matched listening levels. Check whether your amplifier uses different settings for the two inputs before attributing a difference to the player."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "marantz",
+          "title": "Stereophile: Marantz CD5004 measurements",
+          "url": "https://www.stereophile.com/content/marantz-cd5004-cd-player-marantz-cd5004-cd-player-measurements",
+          "note": "Output voltage, impedance, error-test results and response. Independent bench measurement."
+        },
+        {
+          "id": "rega",
+          "title": "Stereophile: Rega Apollo measurements",
+          "url": "https://stereophile.com/content/rega-apollo-cd-player-measurements",
+          "note": "Separate bench test; maximum output level, gap tests and CD-R playback."
+        },
+        {
+          "id": "transport",
+          "title": "Stereophile: Theta Data Basic transport measurements",
+          "url": "https://www.stereophile.com/content/theta-data-basic-cd-transport-measurements",
+          "note": "Digital interface measurements, not a listening result."
+        }
+      ],
+      "links": [
+        {
+          "label": "Follow the playback signal path",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Understand DAC specifications",
+          "href": "/decoder/dac-specifications/"
+        },
+        {
+          "label": "Understand source levels",
+          "href": "/decoder/source-levels/"
+        },
+        {
+          "label": "Explore a digital listening system",
+          "href": "/system-builder/digital/"
+        }
+      ]
+    },
+    {
+      "slug": "subwoofer-main-speakers",
+      "category": "Speakers & Room",
+      "title": "Does adding a subwoofer take work away from my speakers?",
+      "summary": "A sub can fill out the bottom end, but relieving the mains depends on what reaches them.",
+      "aliases": [
+        "sub",
+        "subwoofer crossover",
+        "high pass",
+        "high-pass filter",
+        "low pass",
+        "bass management",
+        "full range",
+        "speaker level",
+        "LFE"
+      ],
+      "answer": [
+        "You add a subwoofer, the bottom end fills out, and now your speakers don't have to work as hard. That's the idea, anyway. It depends on how the system is set up.",
+        "If the main speakers are still receiving the same bass signal as before, adding a sub doesn't automatically relieve them of that work. You may have more bass in the room, but the mains are still trying to play their original signal."
+      ],
+      "sections": [
+        {
+          "title": "Two ways of doing it",
+          "paragraphs": [
+            "Imagine a bass guitar playing a low note. With a sub added to full-range speakers, both may be playing some of that note. A low-pass filter keeps the sub from playing much above its chosen bass range. It doesn't, by itself, remove bass from the main speakers.",
+            "Now imagine your receiver or crossover also reduces the deep bass going to the mains. That's a high-pass filter. The main woofers may not have to move as far, and the main amplifier may need to deliver less power in that range. That can help if bass demand was limiting the system."
+          ],
+          "sources": [
+            "crossovers"
+          ]
+        },
+        {
+          "title": "What happens around the crossover?",
+          "paragraphs": [
+            "The sub and mains overlap as they hand the bass over. Their locations, levels and timing affect how the sound combines at your chair. At some frequencies, adding a sub can even make the bass quieter. Placement, timing and crossover adjustments may help."
+          ],
+          "sources": [
+            "phase"
+          ]
+        },
+        {
+          "title": "Check what your equipment actually does",
+          "paragraphs": [
+            "Look for a setting or output that really reduces bass going to the mains, not just a subwoofer level or low-pass knob. On some receivers a crossover redirects bass from selected channels. Other equipment leaves the mains full range.",
+            "Check both equipment manuals and turn the equipment off before changing connections. Don't connect speaker outputs directly to ordinary line inputs, and don't assume negative speaker terminals can be tied together. Use a compatible connection.",
+            "Use the Subwoofer Connection Checker to see what your setup supports. Then listen at your normal level and adjust the placement before deciding you need a different sub."
+          ],
+          "sources": [
+            "crossovers",
+            "wiring"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "crossovers",
+          "title": "Denon AVR-X3800H: Crossovers",
+          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
+          "note": "Example of a system that can redirect bass; the setting and destination depend on configuration."
+        },
+        {
+          "id": "phase",
+          "title": "Genelec: subwoofer test tone and phase adjustment",
+          "url": "https://support.genelec.com/hc/en-us/articles/360013408939-How-does-the-subwoofer-test-tone-work",
+          "note": "Placement and phase adjustment around the crossover; model-specific method."
+        },
+        {
+          "id": "wiring",
+          "title": "SVS: connecting to standard and differential amplifier outputs",
+          "url": "https://www.svsound.com/blogs/svs/how-to-add-a-subwoofer-to-a-vintage-or-differential-amplifier-without-rca-output",
+          "note": "Product-specific adapter instructions illustrate the importance of amplifier output topology; check your own manuals."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand bass extension",
+          "href": "/decoder/bass-extension/"
+        },
+        {
+          "label": "Learn about subwoofers and crossovers",
+          "href": "/decoder/speaker-drivers/#subwoofers"
+        },
+        {
+          "label": "Check your subwoofer connection",
+          "href": "/system-check/subwoofer/"
+        }
+      ]
+    },
+    {
+      "slug": "amplifier-speaker-matching",
+      "category": "Amplification",
+      "title": "Will this amplifier work with my speakers?",
+      "summary": "Look past the ohm number on the box and find out what the amp actually has to deliver.",
+      "aliases": [
+        "speaker impedance",
+        "4 ohm 8 ohm",
+        "amp matching",
+        "speaker synergy",
+        "current",
+        "sensitivity",
+        "speaker compatibility"
+      ],
+      "answer": [
+        "You've found a pair of speakers you like, but the amplifier says 8 ohms and the speakers say 4. Is that going to be a problem?",
+        "Possibly. Start by checking whether the amplifier is designed to handle that speaker load. Then figure out whether it can provide enough clean output for how far away you sit and how loud you listen. Those are two different questions."
+      ],
+      "sections": [
+        {
+          "title": "What do those ohm numbers tell us?",
+          "paragraphs": [
+            "A speaker doesn't present the same electrical load at every frequency. The number on the back is a nominal rating. Some notes can ask considerably more current of the amplifier than others.",
+            "For an ideal test resistance at the same voltage, a 4-ohm load draws twice the current of an 8-ohm load. A real speaker also has frequency-dependent electrical phase, so even its minimum impedance doesn't tell the whole story. Don't assume that every amplifier is safe with every 4-ohm speaker."
+          ],
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "title": "What about amplifier and speaker synergy?",
+          "paragraphs": [
+            "Sometimes the pairing really can change the tonal balance. An amplifier with enough output impedance relative to the speaker can deliver a slightly different voltage as the speaker's impedance changes with frequency.",
+            "Separate bench tests of the NAD C 3050 LE and Triode Lab 2A3 EVO show why it's worth looking at the individual amplifier and load. Their responses into simulated loudspeaker loads differ in the amount of variation. That doesn't make one topology universally better or tell us which sound you'll prefer."
+          ],
+          "sources": [
+            "nad",
+            "tube"
+          ]
+        },
+        {
+          "title": "Before you buy or connect anything",
+          "paragraphs": [
+            "Read the amplifier's load limits and the speaker's impedance and sensitivity information. Allow enough clean output for the louder parts of your music. If either device's compatibility is unclear, check with the manufacturer rather than guessing.",
+            "Use System Check to estimate demand, not as a guarantee of thermal stability or reactive-load behaviour. Don't wire extra speakers in parallel or change impedance selector settings contrary to the manual."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "bench",
+          "title": "Sound & Vision: Denon AVR-X3400H test bench",
+          "url": "https://www.soundandvision.com/node/118043",
+          "note": "Independent continuous-output measurements into stated resistive loads; not listening evidence."
+        },
+        {
+          "id": "nad",
+          "title": "Stereophile: NAD C 3050 LE measurements",
+          "url": "https://stereophile.com/content/nad-c-3050-le-bluos-streaming-integrated-amplifier-measurements",
+          "note": "Output impedance and simulated loudspeaker response, plus power sweeps."
+        },
+        {
+          "id": "tube",
+          "title": "Stereophile: Triode Lab 2A3 EVO measurements",
+          "url": "https://www.stereophile.com/content/triode-lab-2a3-evo-integrated-amplifier-measurements",
+          "note": "Simulated speaker load response on different output taps; different amplifier designs are not a controlled class comparison."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand speaker impedance",
+          "href": "/decoder/speaker-impedance/"
+        },
+        {
+          "label": "Understand speaker sensitivity",
+          "href": "/decoder/speaker-sensitivity/"
+        },
+        {
+          "label": "Understand amplifier power",
+          "href": "/decoder/amplifier-power/"
+        },
+        {
+          "label": "Check your system",
+          "href": "/system-check/"
+        }
+      ]
+    },
+    {
+      "slug": "phono-preamp",
+      "category": "Vinyl & Analog",
+      "title": "Do I need a separate phono preamp?",
+      "summary": "Find out what the phono stage does and whether the one you already have suits your cartridge.",
+      "aliases": [
+        "phono stage",
+        "turntable preamp",
+        "RIAA",
+        "MM MC",
+        "moving magnet",
+        "moving coil",
+        "cartridge loading",
+        "capacitance",
+        "phono gain"
+      ],
+      "answer": [
+        "If your turntable is playing through the phono input on your amp, you've already got a phono preamp in the chain. It doesn't have to be a separate box.",
+        "A separate one might be useful if the built-in stage doesn't suit your cartridge, has a noise or overload problem, or doesn't give you the connections or adjustments you need."
+      ],
+      "sections": [
+        {
+          "title": "What makes a phono stage different?",
+          "paragraphs": [
+            "The signal from a typical cartridge is much smaller than the signal from a CD player. Records also have a special frequency balance applied when they're cut. The phono stage provides the gain and the complementary playback equalization, called RIAA.",
+            "Some turntables have a built-in phono stage. If yours has a line output, use an ordinary line input. A raw cartridge output needs a suitable phono input or external stage. Don't apply the phono stage twice. Check the switch and the manual before connecting."
+          ],
+          "sources": [
+            "ortofon",
+            "phono"
+          ]
+        },
+        {
+          "title": "When can changing it make a difference?",
+          "paragraphs": [
+            "The stage has to suit the cartridge's type and signal level. Gain that's too low can leave you turning the volume way up; too much may overload the stage or a downstream input on loud passages. Noise and available overload margin matter too.",
+            "Loading can change the response of a moving-magnet cartridge. For example, Ortofon specifies 47 kilohms and 150–300 picofarads of load capacitance for its 2M Red. That's the total relevant capacitance, including the wiring, not just the number on the preamp. Other cartridges can have different requirements."
+          ],
+          "sources": [
+            "ortofon",
+            "loading",
+            "phono"
+          ]
+        },
+        {
+          "title": "Start with what you already have",
+          "paragraphs": [
+            "Find out which cartridge you're using, whether it's moving magnet or moving coil, and what the maker recommends. Compare that with the phono stage and its settings.",
+            "If the existing input matches, sounds quiet and works comfortably at normal levels, a separate box isn't automatically an upgrade. Check the setup and cartridge before buying a new stage to fix a sound you haven't diagnosed."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "ortofon",
+          "title": "Ortofon: 2M Red specifications",
+          "url": "https://ortofon.com/products/2m-red",
+          "note": "Nominal output, recommended loading and tracking force for this cartridge only."
+        },
+        {
+          "id": "loading",
+          "title": "Hagerman Technology: Cartridge loading",
+          "url": "https://www.hagtech.com/loading.html",
+          "note": "Simplified electrical model with cartridge inductance, resistance and total capacitance; not a complete mechanical response."
+        },
+        {
+          "id": "phono",
+          "title": "Hi-Fi News: Pro-Ject Phono Box S3 B lab report",
+          "url": "https://www.hifinews.com/content/pro-ject-x2-bphono-box-s3-b-turntablephono-preamp-lab-report",
+          "note": "Model-specific gain and overload measurements; not a preference test."
+        }
+      ],
+      "links": [
+        {
+          "label": "Follow the phono signal path",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Understand input and output levels",
+          "href": "/decoder/source-levels/"
+        },
+        {
+          "label": "Explore your vinyl system",
+          "href": "/system-builder/vinyl/"
+        }
+      ]
+    },
+    {
+      "slug": "room-correction",
+      "category": "Speakers & Room",
+      "title": "Why does my system sound different after room correction?",
+      "summary": "Correction changes the sound arriving at your chair. Whether you prefer it depends on what changed.",
+      "aliases": [
+        "Audyssey",
+        "Dirac",
+        "room EQ",
+        "room correction sounds worse",
+        "target curve",
+        "bass only",
+        "full range correction",
+        "calibration"
+      ],
+      "answer": [
+        "You run your receiver's room calibration, put on a favourite album and find that the sound is different. Maybe the bass is better behaved, but the guitars don't sound quite the way you remember.",
+        "Room correction can help, but the fact that it's called correction doesn't mean every adjustment will suit your room, equipment or preference. Look at what the system changed before deciding whether to leave it on."
+      ],
+      "sections": [
+        {
+          "title": "What did the calibration actually change?",
+          "paragraphs": [
+            "Your speakers and room together determine the balance of sound at your seat. A calibration system measures that balance and may adjust level, timing and frequency response toward a chosen target.",
+            "The Denon AVR-X3800H, for example, offers different Audyssey curves, including one that changes the high-frequency target and one that bypasses correction on the front pair. Other volume-dependent settings can also affect the comparison. Read your own model's manual rather than assuming every calibration works the same way."
+          ],
+          "sources": [
+            "aud"
+          ]
+        },
+        {
+          "title": "Can it make things worse?",
+          "paragraphs": [
+            "In a 2009 controlled listening experiment using one room and speaker/subwoofer system, eight trained listeners compared several correction products against an uncorrected reference. The author's account reports that three correction options were preferred to the uncorrected sound, one received a similar rating, and one was rated worse.",
+            "That doesn't tell us which modern system is best, or whether you should correct above a particular frequency. It does show why the measured result and the chosen correction matter more than the name of the feature."
+          ],
+          "sources": [
+            "room"
+          ]
+        },
+        {
+          "title": "Try to separate the changes",
+          "paragraphs": [
+            "Save your current calibration if your equipment allows it. At a normal, matched listening level, try a familiar recording with correction on and off, and keep other features as consistent as possible. If your system supports it, compare bass-only and full-range correction separately.",
+            "If a deep bass dip changes when you move your chair or speakers, the room may be cancelling part of the sound. Simply adding more electrical output at that frequency may accomplish little while costing headroom. Try placement first, and use actual measurements if you have them."
+          ],
+          "sources": [
+            "place"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "aud",
+          "title": "Denon AVR-X3800H: Audyssey settings",
+          "url": "https://manuals.denon.com/avrx3800H/na/en/GFNFSYphwaueoj.php",
+          "note": "Model-specific target curves, input-specific settings and level-dependent processing."
+        },
+        {
+          "id": "room",
+          "title": "Sean Olive: subjective and objective evaluation of room correction products",
+          "url": "https://seanolive.blogspot.com/2009/11/subjective-and-objective-evaluation-of.html",
+          "note": "Author's account of a controlled 2009 experiment, eight trained listeners, one system and room; not a current product ranking."
+        },
+        {
+          "id": "place",
+          "title": "Genelec: backwall cancellation",
+          "url": "https://support.genelec.com/hc/en-us/articles/360013434539-I-am-not-getting-enough-bass-do-I-have-a-backwall-cancellation",
+          "note": "Destructive interference between a speaker and reflection; simplified geometry and placement examples."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand speaker response",
+          "href": "/decoder/speaker-frequency-response/"
+        },
+        {
+          "label": "Understand dispersion and reflections",
+          "href": "/decoder/speaker-dispersion/"
+        },
+        {
+          "label": "Explore measured experiments",
+          "href": "/library/behind-the-experiments/"
+        }
+      ]
+    },
+    {
+      "slug": "vinyl-distortion",
+      "category": "Vinyl & Analog",
+      "title": "Why does my record sound distorted near the end of a side?",
+      "summary": "As the stylus moves inward, groove geometry changes. Setup, wear and the recording itself can also matter.",
+      "aliases": [
+        "inner groove distortion",
+        "IGD",
+        "sibilance",
+        "end of record",
+        "vinyl mistracking",
+        "stylus alignment",
+        "tracking force",
+        "record distortion"
+      ],
+      "answer": [
+        "You've got a record that sounds pretty good until the last song on the side, when the cymbals or vocals start sounding rough. That's often described as inner-groove distortion.",
+        "The inside grooves do present a different tracing challenge, but that doesn't mean every bit of distortion you hear near the label has the same cause."
+      ],
+      "sections": [
+        {
+          "title": "The record isn't passing the stylus at the same speed",
+          "paragraphs": [
+            "The turntable maintains the same number of revolutions per minute as the stylus moves inward. A groove nearer the label travels a shorter distance in each revolution, so it passes the stylus more slowly.",
+            "The physical wiggles in the groove that represent a high frequency are then closer together. The stylus has its own shape, which isn't identical to the cutter that made the groove. That can make tracing the recording more demanding toward the centre of the record."
+          ],
+          "sources": [
+            "tracing"
+          ]
+        },
+        {
+          "title": "It might also be your setup",
+          "paragraphs": [
+            "A stylus that isn't tracing the groove accurately is not necessarily losing contact with it. Mistracking, incorrect alignment, an unsuitable tracking force, damage, a worn stylus and distortion already in the recording are separate possibilities.",
+            "Check the cartridge manufacturer's recommended tracking-force range and alignment procedure. For example, the 2M Red has its own specified range and preferred force. Don't use those values for another cartridge, and don't keep increasing force beyond the maker's range to hide distortion."
+          ],
+          "sources": [
+            "ortofon",
+            "tracing"
+          ]
+        },
+        {
+          "title": "What can you check before buying a cartridge?",
+          "paragraphs": [
+            "Notice whether the problem occurs on many records or only one, whether it's worse near the end, and whether one channel is affected more than the other. Inspect the record and stylus using the manufacturer's safe cleaning and setup instructions.",
+            "If possible, compare the same passage on another correctly set-up turntable. That won't necessarily isolate the cause, but it can help narrow down whether you're dealing with the record or your playback setup. Avoid repeatedly playing a record when you suspect severe mistracking or stylus damage."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "tracing",
+          "title": "AES: Tracing Distortion on Vinyl LPs",
+          "url": "https://www.aes.org/e-lib/download.cfm?ID=22236",
+          "note": "Technical treatment of tracing geometry; does not diagnose a specific record or turntable."
+        },
+        {
+          "id": "ortofon",
+          "title": "Ortofon: 2M Red specifications",
+          "url": "https://ortofon.com/products/2m-red",
+          "note": "Nominal output, recommended loading and tracking force for this cartridge only."
+        }
+      ],
+      "links": [
+        {
+          "label": "Follow the vinyl playback chain",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Explore cartridge and phono compatibility",
+          "href": "/system-builder/vinyl/"
+        }
+      ]
+    },
+    {
+      "slug": "headphone-amplifier",
+      "category": "Headphones",
+      "title": "Do my headphones need a separate amplifier?",
+      "summary": "Find out whether your current headphone output runs out of clean level, adds noise or changes the response.",
+      "aliases": [
+        "headphone amp",
+        "headphone DAC amp",
+        "hard to drive",
+        "headphone power",
+        "high impedance headphones",
+        "headphone sensitivity",
+        "balanced output"
+      ],
+      "answer": [
+        "Your phone, computer or audio interface already has some way of driving wired headphones if it has a headphone output. The question isn't whether headphones need amplification. It's whether the one you're using is suitable.",
+        "If your headphones play comfortably at the level you want, without audible noise or signs that the output is struggling, a more powerful headphone amp doesn't automatically improve the sound."
+      ],
+      "sections": [
+        {
+          "title": "Why do some headphones need more drive?",
+          "paragraphs": [
+            "Some headphones make a lot of sound from a small electrical signal. Others need more voltage or current to produce the same sound. That's where sensitivity and impedance come in. Compare the sensitivity units carefully; a rating per volt isn't the same as one per milliwatt.",
+            "An amplifier's maximum output can also depend on the headphones connected and the selected gain. For example, a ZEN CAN bench test reports different maximum power at the same 32-ohm load depending on gain. The biggest number on the box does not describe every operating condition."
+          ],
+          "sources": [
+            "ifi",
+            "akg"
+          ]
+        },
+        {
+          "title": "Can an amp change the tonal balance?",
+          "paragraphs": [
+            "A headphone jack with relatively high output impedance can interact with the headphone's varying impedance and change its response. The amount depends on both devices, not on headphone impedance alone.",
+            "Before blaming the amp for weak bass, re-seat the headphones. A gap around a pad, glasses or an ear tip that isn't sealing can change what you hear, even when nothing electronic has changed."
+          ],
+          "sources": [
+            "akg",
+            "pads"
+          ]
+        },
+        {
+          "title": "Check the limitation first",
+          "paragraphs": [
+            "Do you need a different connector, a quieter background or more usable clean level? Check the headphones' sensitivity and impedance and the output's measured capability into a relevant load.",
+            "If an output is already meeting those needs, more maximum power may not provide a benefit. Don't test maximum loudness on your ears, and don't use extra amplifier power to push listening levels beyond what's comfortable and safe."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "ifi",
+          "title": "Hi-Fi News: iFi ZEN CAN headphone amplifier lab report",
+          "url": "https://www.hifinews.com/content/ifi-audio-zen-can-headphone-amp-lab-report",
+          "note": "Measured output under load, gain settings and noise; not a universal drive requirement."
+        },
+        {
+          "id": "akg",
+          "title": "Hi-Fi News: AKG K371 headphone lab report",
+          "url": "https://www.hifinews.com/content/akg-k371-headphones-lab-report",
+          "note": "Model-specific voltage sensitivity, load and source-impedance interaction."
+        },
+        {
+          "id": "pads",
+          "title": "RTINGS: frequency response consistency test method",
+          "url": "https://www.rtings.com/headphones/tests/sound-quality/frequency-response-consistency",
+          "note": "Repeated fit and seal checks; bass response can vary with position and glasses."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand headphone sensitivity and impedance",
+          "href": "/decoder/headphone-sensitivity/"
+        },
+        {
+          "label": "Understand headphone output impedance",
+          "href": "/decoder/headphone-output-impedance/"
+        },
+        {
+          "label": "Understand headphone fit",
+          "href": "/decoder/headphone-frequency-response/"
+        },
+        {
+          "label": "Compare your gear",
+          "href": "/system-check/compare/"
+        }
+      ]
+    },
+    {
+      "slug": "upgrade-first",
+      "category": "Practical Setup",
+      "title": "What part of my system should I upgrade first?",
+      "summary": "Start with the thing you're trying to change, then find out what's actually responsible for it.",
+      "aliases": [
+        "first upgrade",
+        "speaker or amp",
+        "DAC upgrade",
+        "system bottleneck",
+        "buy better gear",
+        "improve sound",
+        "budget"
+      ],
+      "answer": [
+        "It's tempting to work your way through the system replacing one thing at a time. But before you do, what are you trying to change? More bass? Cleaner loud passages? A quieter background? A sound you enjoy a little more?",
+        "Those don't all point to the same component. You may get more out of what you already own by figuring out where the problem begins."
+      ],
+      "sections": [
+        {
+          "title": "Start with the sound you're hearing",
+          "paragraphs": [
+            "If bass is weak at your chair but stronger elsewhere in the room, try moving the speakers or the listening position before assuming you need a bigger amp or sub. Reflections can create a dip in one place even when the speaker is producing the note.",
+            "If a correction setting changed the sound, compare it at a matched level with other settings fixed. Room correction can help or change the presentation in ways you may not prefer."
+          ],
+          "sources": [
+            "place",
+            "room"
+          ]
+        },
+        {
+          "title": "Then check whether something is running out of room",
+          "paragraphs": [
+            "If the system sounds fine at moderate levels but struggles with loud peaks, check amplifier headroom and speaker demand. If the issue is limited to one input, look at that source, its level and the signal path before replacing the whole amp.",
+            "If the speakers are quiet enough and the DAC is already reproducing a clean signal, a higher noise or distortion specification on a new DAC isn't by itself an audible upgrade. The best change depends on the limitation you're trying to solve."
+          ],
+          "sources": [
+            "bench",
+            "marantz"
+          ]
+        },
+        {
+          "title": "Make the change that fits your goal",
+          "paragraphs": [
+            "Sometimes the change you want is a preference, not a fault. You may like a different speaker balance, a simpler way to play records or an amp with a connection you've been missing. Those are legitimate reasons to change equipment.",
+            "Try one reversible change at a time where possible. Keep the same recording and listening level when comparing. Spend money on the thing that actually helps you enjoy the system, not just the next box on the list."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "place",
+          "title": "Genelec: backwall cancellation",
+          "url": "https://support.genelec.com/hc/en-us/articles/360013434539-I-am-not-getting-enough-bass-do-I-have-a-backwall-cancellation",
+          "note": "Destructive interference between a speaker and reflection; simplified geometry and placement examples."
+        },
+        {
+          "id": "room",
+          "title": "Sean Olive: subjective and objective evaluation of room correction products",
+          "url": "https://seanolive.blogspot.com/2009/11/subjective-and-objective-evaluation-of.html",
+          "note": "Author's account of a controlled 2009 experiment, eight trained listeners, one system and room; not a current product ranking."
+        },
+        {
+          "id": "bench",
+          "title": "Sound & Vision: Denon AVR-X3400H test bench",
+          "url": "https://www.soundandvision.com/node/118043",
+          "note": "Independent continuous-output measurements into stated resistive loads; not listening evidence."
+        },
+        {
+          "id": "marantz",
+          "title": "Stereophile: Marantz CD5004 measurements",
+          "url": "https://www.stereophile.com/content/marantz-cd5004-cd-player-marantz-cd5004-cd-player-measurements",
+          "note": "Measured output voltage and impedance."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand speaker response",
+          "href": "/decoder/speaker-frequency-response/"
+        },
+        {
+          "label": "Understand clean power",
+          "href": "/decoder/amplifier-power/"
+        },
+        {
+          "label": "Understand DAC specifications",
+          "href": "/decoder/dac-specifications/"
+        },
+        {
+          "label": "Find a system that suits you",
+          "href": "/tools/find-my-setup/"
+        },
+        {
+          "label": "Explore the Builder",
+          "href": "/system-builder/"
+        }
+      ]
+    },
+    {
+      "slug": "volume-knob-power",
+      "category": "Amplification",
+      "title": "Does halfway on the volume knob mean half power?",
+      "summary": "The knob changes signal level. Actual amplifier output depends on the source, gain and load.",
+      "aliases": [
+        "volume dial",
+        "half volume",
+        "half wattage",
+        "amplifier gain",
+        "attenuation",
+        "input sensitivity",
+        "volume at 12 o'clock",
+        "power meter"
+      ],
+      "answer": [
+        "You've got a 100-watt amp and the volume knob is at twelve o'clock. Does that mean you're using 50 watts? No. The volume knob isn't a power meter.",
+        "It changes the level of the signal going through the amp. What comes out depends on the recording, the source's output, the amp's gain, how the control behaves and the speaker load."
+      ],
+      "sections": [
+        {
+          "title": "Imagine switching from one source to another",
+          "paragraphs": [
+            "Suppose one CD player produces a larger electrical signal than another. At the same volume setting the amplifier may produce a larger output from the first player. If you switch inputs and turn the knob back a little to match the sound level, the knob has moved without telling you anything about the maximum wattage of the amplifier.",
+            "Real CD players can have different maximum output voltages. Separate measurements of the Marantz CD5004 and Rega Apollo give us an example. The different levels need to be accounted for when comparing."
+          ],
+          "sources": [
+            "marantz",
+            "rega"
+          ]
+        },
+        {
+          "title": "A little voltage goes a long way",
+          "paragraphs": [
+            "Into the same ideal 8-ohm resistance, doubling the amplifier's output voltage quadruples its electrical power. For example, 10 volts RMS is 12.5 watts and 20 volts RMS is 50 watts. Neither example establishes where the volume knob sits.",
+            "Real volume controls are designed in different ways and some use gain changes rather than simple attenuation. Musical peaks also come and go. A quiet passage can use far less power than the next drum hit."
+          ],
+          "sources": [
+            "gain"
+          ]
+        },
+        {
+          "title": "How do you know if you're using too much?",
+          "paragraphs": [
+            "Look at the available clean output and the demand from your speakers, not a fixed clock position on the knob. An amplifier can approach its limit well before the control reaches the end if the input signal is high enough.",
+            "Set your equipment according to the manuals, keep the listening level safe and start at low volume when changing inputs or gain settings. Don't deliberately turn it to maximum to find out what happens."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "marantz",
+          "title": "Stereophile: Marantz CD5004 measurements",
+          "url": "https://www.stereophile.com/content/marantz-cd5004-cd-player-marantz-cd5004-cd-player-measurements",
+          "note": "Measured output voltage and impedance."
+        },
+        {
+          "id": "rega",
+          "title": "Stereophile: Rega Apollo measurements",
+          "url": "https://stereophile.com/content/rega-apollo-cd-player-measurements",
+          "note": "Separate source measurement; not a controlled listening comparison."
+        },
+        {
+          "id": "gain",
+          "title": "Benchmark Media Systems: Volume control technologies",
+          "url": "https://benchmarkmedia.com/blogs/application_notes/13095789-volume-control-technologies",
+          "note": "Manufacturer engineering discussion of attenuation and gain structure; not a product recommendation."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand source levels",
+          "href": "/decoder/source-levels/"
+        },
+        {
+          "label": "Understand amplifier power and headroom",
+          "href": "/decoder/amplifier-power/"
+        },
+        {
+          "label": "Estimate your system's output needs",
+          "href": "/system-check/"
+        }
+      ]
+    },
+    {
+      "slug": "pure-direct",
+      "category": "Amplification",
+      "title": "What does Pure Direct actually change?",
+      "summary": "A more direct signal path may change processing and routing, not necessarily improve what you hear.",
+      "aliases": [
+        "pure direct mode",
+        "source direct",
+        "straight stereo",
+        "DSP bypass",
+        "tone controls",
+        "room correction bypass",
+        "subwoofer disabled"
+      ],
+      "answer": [
+        "You press Pure Direct and the sound changes. Maybe the bass drops away, or the vocals move forward. Is that the amplifier sounding better with less stuff in the signal path?",
+        "It might be a difference in what the receiver is doing to the signal. Pure Direct isn't one universal circuit or set of settings, so the first thing to check is what that mode actually changes on your model."
+      ],
+      "sections": [
+        {
+          "title": "What's being turned off?",
+          "paragraphs": [
+            "Depending on the model and input, a direct mode may change tone controls, room correction, level-dependent adjustments or other processing. It may also turn off parts of the display or video circuitry. These features aren't necessarily the same across products.",
+            "For example, the AVR-X3800H manual lists limitations on adjustment of Audyssey processing in Direct and Pure Direct, and Pure Direct has additional operating restrictions. That is evidence about this receiver's controls, not a complete map of every internal conversion stage."
+          ],
+          "sources": [
+            "aud",
+            "pure"
+          ]
+        },
+        {
+          "title": "What happens to the bass?",
+          "paragraphs": [
+            "Some setups use processing to send deep bass away from the main speakers and toward a sub. If the routing changes in a direct mode, the bass response and the work the main speakers have to do may change as well.",
+            "Check the manual and the actual speaker/subwoofer output for the mode you're comparing. Don't assume Pure Direct always disables the sub or always leaves bass management intact."
+          ],
+          "sources": [
+            "crossovers",
+            "pure"
+          ]
+        },
+        {
+          "title": "Is there a reason to use it?",
+          "paragraphs": [
+            "If you want fewer adjustments or prefer the result, a direct mode may suit you. If room correction and bass management improve the system at your seat, you may prefer the other mode. Those are different configured systems, even if the same amplifier channels drive the speakers.",
+            "Compare a familiar recording at matched listening levels, checking which adjustments and outputs are active. A difference in that comparison doesn't automatically tell us which electronic stage caused it."
+          ],
+          "sources": [
+            "bench"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "aud",
+          "title": "Denon AVR-X3800H: Audyssey settings",
+          "url": "https://manuals.denon.com/avrx3800H/na/en/GFNFSYphwaueoj.php",
+          "note": "Model-specific target curves, input-specific settings and level-dependent processing."
+        },
+        {
+          "id": "pure",
+          "title": "Denon AVR-X3800H: Pure Direct playback",
+          "url": "https://manuals.denon.com/avrx3800h/na/en/GFNFSYuttunruh.php",
+          "note": "Model-specific operating restrictions; not a complete circuit diagram."
+        },
+        {
+          "id": "crossovers",
+          "title": "Denon AVR-X3800H: Crossovers",
+          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
+          "note": "Configuration-specific bass routing."
+        },
+        {
+          "id": "bench",
+          "title": "Sound & Vision: Denon AVR-X3400H test bench",
+          "url": "https://www.soundandvision.com/node/118043",
+          "note": "Independent continuous-output measurements into stated resistive loads; not listening evidence."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand amplifier signal paths",
+          "href": "/decoder/amplifier-power/#signal-paths"
+        },
+        {
+          "label": "Follow the playback chain",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Understand frequency response",
+          "href": "/decoder/speaker-frequency-response/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+name: Questions isolated preview checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'staging/questions/**'
+      - 'scripts/*questions-preview*.mjs'
+      - 'tests/questions-preview*'
+      - '.github/workflows/questions-preview-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'review/the-questions-consolidated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate candidate schema and production isolation
+        run: node --test tests/questions-preview.test.mjs
+      - name: Build unchanged production-shaped package
+        run: node scripts/build-public-site.mjs
+      - name: Create separate development preview
+        run: node scripts/build-questions-preview.mjs
+      - name: Confirm preview did not enter production output
+        run: test ! -e site-dist/questions
+      - name: Install existing browser test runner
+        run: npm install --no-save --no-package-lock playwright@1.56.0
+      - name: Check desktop, mobile and no-script navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory staging/questions-preview-output >/tmp/tsq-questions-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          sleep 1
+          node tests/questions-preview-browser.smoke.mjs
