@@ -8,6 +8,7 @@ on:
       - 'scripts/questions-release-candidate.mjs'
       - 'scripts/questions-site-build.mjs'
       - 'scripts/questions-publication-readiness.mjs'
+      - 'scripts/questions-publication-admission.mjs'
       - 'scripts/build-public-site.mjs'
       - 'tests/questions-preview*'
       - '.github/workflows/questions-preview-checks.yml'
@@ -34,7 +35,7 @@ jobs:
         run: node scripts/questions-publication-readiness.mjs
       - name: Create separate development preview
         run: node scripts/build-questions-preview.mjs
-      - name: Confirm canonical package and both copies are pending release admission
+      - name: Confirm local package and both copies cannot be deployed
         run: |
           test -e site-dist/.questions-release-candidate-only
           test -e site-dist/questions/index.html
@@ -47,6 +48,9 @@ jobs:
           test ! -e site-dist/staging
           test ! -e site-dist/research
           if CF_PAGES=1 node scripts/build-public-site.mjs; then exit 1; fi
+          if test "$(node -p "JSON.parse(require('node:fs').readFileSync('staging/questions/release-admission.json','utf8')).status")" = pending; then
+            if TSQ_PUBLISH_RELEASE=1 node scripts/build-public-site.mjs; then exit 1; fi
+          fi
       - name: Compare generated tool decisions before and after editorial overlay
         run: node tests/questions-preview-dynamic.smoke.mjs
       - name: Install existing browser test runner

@@ -9,15 +9,11 @@ import {applyDynamicVoicePreview} from './questions-preview-dynamic-voice.mjs';
 import {applyTutorVoicePreview} from './questions-preview-tutor-voice.mjs';
 import {sealReleaseCandidate} from './questions-release-candidate.mjs';
 import {injectAnalytics} from './analytics-build.mjs';
+import {assertQuestionsCandidateBuild,assertProductionAdmission} from './questions-publication-admission.mjs';
+import {finalizeQuestionsPublication} from './questions-publication-readiness.mjs';
+export {assertQuestionsCandidateBuild};
 const read=(root,name)=>JSON.parse(readFileSync(path.join(root,'staging','questions',name),'utf8'));
-export function assertQuestionsCandidateBuild(root,env){
-  const state=read(root,'release-admission.json');
-  if(state.version!==1||state.status!=='pending')throw new Error('Questions admission requires a separately reviewed publication implementation');
-  if(env.CF_PAGES||env.TSQ_PUBLISH_RELEASE)throw new Error('Questions release not admitted: do not publish this candidate');
-  return state;
-}
-export function generateQuestionsCandidate(root,output,analytics){
-  assertQuestionsCandidateBuild(root,{});
+function generateQuestionsPackage(root,output,analytics){
   if(path.basename(output)!=='site-dist'||existsSync(path.join(output,'questions')))throw new Error('Expected clean standard build output');
   const assets=path.join(root,'staging','questions'),doc=validateCatalogue(read(root,'content.json'));
   for(const name of ['lesson-trim-pilot.json','site-voice-pilot.json','dynamic-voice-pilot.json','tutor-voice-pilot.json']){
@@ -37,4 +33,14 @@ export function generateQuestionsCandidate(root,output,analytics){
   for(const name of ['questions-preview.css','questions-preview.mjs','questions-integration.css'])cpSync(path.join(assets,name),path.join(output,'assets',name));
   const integration=integratePreview(output,doc,read(root,'lesson-links.json'));
   return {...sealReleaseCandidate(output,doc),integration};
+}
+
+export function generateQuestionsCandidate(root,output,analytics){
+  assertQuestionsCandidateBuild(root,{});
+  return generateQuestionsPackage(root,output,analytics);
+}
+export function generateQuestionsApprovedRelease(root,output,analytics,env){
+  assertProductionAdmission(root,env);
+  const candidate=generateQuestionsPackage(root,output,analytics);
+  return finalizeQuestionsPublication(root,output,candidate,env);
 }

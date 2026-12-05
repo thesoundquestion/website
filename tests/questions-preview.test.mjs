@@ -70,7 +70,7 @@ test('canonical package generates candidate Questions through an explicit pendin
   const build=read('scripts/build-public-site.mjs');
   assert.match(build,/generateQuestionsCandidate\(root,output,analytics\)/);
   assert.doesNotMatch(build.match(/const routes = new Set\(\[[\s\S]*?\]\);/)?.[0]||'missing',/['"]staging['"]/);
-  assert.equal(JSON.parse(read('staging/questions/release-admission.json')).status,'pending');
+  assert.ok(['pending','approved'].includes(JSON.parse(read('staging/questions/release-admission.json')).status));
   assert.match(build,/assertQuestionsCandidateBuild/);
   assert.doesNotMatch(read('sitemap.xml'),/\/questions\//);
   assert.ok(!existsSync(path.join(root,'questions','index.html')));

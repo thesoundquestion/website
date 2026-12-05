@@ -1,10 +1,10 @@
-// Read-only publication transition preflight. Never writes a release package.
-// The actual production build remains blocked by questions-site-build.mjs.
-import {readFileSync,readdirSync,lstatSync,existsSync} from 'node:fs';
+// Shared publication transition plan. The CLI is read-only; production output
+// requires the separately recorded exact-tree owner admission.
+import {readFileSync,readdirSync,lstatSync,existsSync,writeFileSync,unlinkSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {assertQuestionsCandidateBuild} from './questions-site-build.mjs';
+import {assertQuestionsCandidateBuild,assertProductionAdmission} from './questions-publication-admission.mjs';
 import {validateCatalogue} from './questions-preview-model.mjs';
 import {extendSitemap} from './questions-release-candidate.mjs';
 
@@ -19,7 +19,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 // Validate the precise future transition in memory; never materialize it on disk.
 // For existing pages preserve the pre-candidate directive, including permanent
 // noindex. Only the new Questions renderer owns its temporary preview banner.
-export function reviewPublicationPage(candidate,{source=null,question=false}={}){
+function publicationPage(candidate,{source=null,question=false}={}){
  const tags=robotTags(candidate);
  check(tags.length===1&&tags[0]===candidateRobots,'Expected one temporary robots directive');
  check(count(candidate,'</head>')===1,'Expected one HTML head');
@@ -32,17 +32,14 @@ export function reviewPublicationPage(candidate,{source=null,question=false}={})
  check(JSON.stringify(robotTags(proposed))===JSON.stringify(original),'Robots policy changed');
  check(!proposed.includes('class="q-preview-note"'),'Preview note still present');
  check(question?count(candidate,previewNote)===1:true,'Question note missing');
- return {sha256:sha(proposed),originalDirective:original[0]||null,retainsNoindex:original.some(t=>/\bnoindex\b/i.test(t)),removesPreviewBanner:question};
+ return {html:proposed,sha256:sha(proposed),originalDirective:original[0]||null,retainsNoindex:original.some(t=>/\bnoindex\b/i.test(t)),removesPreviewBanner:question};
 }
 
-export function inspectPublicationTransition(root,output=path.join(root,'site-dist')){
- const state=assertQuestionsCandidateBuild(root,{});
- check(state.status==='pending','Only pending candidates may be inspected');
- for(const env of [{CF_PAGES:'1'},{TSQ_PUBLISH_RELEASE:'1'}]){
-  let refused=false;
-  try{assertQuestionsCandidateBuild(root,env);}catch(e){refused=/not admitted/.test(e.message);}
-  check(refused,'Publication guard did not refuse environment');
- }
+export function reviewPublicationPage(candidate,options){
+ const {html,...metadata}=publicationPage(candidate,options);
+ return metadata;
+}
+function planPublicationTransition(root,output){
  check(path.resolve(output)===path.resolve(root,'site-dist')&&!lstatSync(output).isSymbolicLink(),'Exact isolated candidate required');
  for(const marker of ['.questions-preview-only','.questions-release-candidate-only'])
   check(lstatSync(path.join(output,marker)).isFile()&&!lstatSync(path.join(output,marker)).isSymbolicLink(),'Candidate marker missing');
@@ -69,7 +66,7 @@ export function inspectPublicationTransition(root,output=path.join(root,'site-di
    if(question)seen.add(relative);
    else check(existsSync(path.join(root,relative)),'Existing HTML missing canonical source '+relative);
    const candidate=read(output,relative);
-   const page=reviewPublicationPage(candidate,{source:question?null:read(root,relative),question});
+   const page=publicationPage(candidate,{source:question?null:read(root,relative),question});
    if(question)check(candidate.includes('rel="canonical" href="https://thesoundquestion.com/'+relative.slice(0,-'index.html'.length)+'"'),'Wrong canonical '+relative);
    pages.push({path:relative,...page});
   }
@@ -81,11 +78,29 @@ export function inspectPublicationTransition(root,output=path.join(root,'site-di
   const route='/'+p.replace(/index\.html$/,'');
   check(!read(output,'sitemap.xml').includes('<loc>https://thesoundquestion.com'+route+'</loc>'),'Noindex route included in sitemap '+p);
  }
- return {status:'pending',deployable:false,readOnly:true,files,html:pages.length,questionRoutes:seen.size,
+ return {pages,productionRobots,summary:{files,html:pages.length,questionRoutes:seen.size,
   removedPreviewBanners:pages.filter(p=>p.removesPreviewBanner).length,retainedNoindex,
   restoredExplicitIndex:pages.filter(p=>p.originalDirective&&!p.retainsNoindex).length,
   existingWithoutRobots:pages.filter(p=>!p.removesPreviewBanner&&!p.originalDirective).length,
-  robotsPolicySha256:sha(productionRobots),transitionDigest:sha(JSON.stringify(pages.sort((a,b)=>a.path.localeCompare(b.path))))};
+  robotsPolicySha256:sha(productionRobots),transitionDigest:sha(JSON.stringify(pages.sort((a,b)=>a.path.localeCompare(b.path)).map(({html,...metadata})=>metadata)))}};
+}
+export function inspectPublicationTransition(root,output=path.join(root,'site-dist')){
+ const state=assertQuestionsCandidateBuild(root,{});
+ return {status:state.status,deployable:false,readOnly:true,...planPublicationTransition(root,output).summary};
+}
+// Validate the entire transition before changing any output. Existing preview
+// restrictions are preserved; the approval is rechecked before finalization.
+export function finalizeQuestionsPublication(root,output,candidate,env){
+ const admission=assertProductionAdmission(root,env);
+ const {pages,productionRobots,summary}=planPublicationTransition(root,output);
+ check(candidate.nonDeployable===true&&candidate.questionRoutes===summary.questionRoutes&&candidate.htmlCount===summary.html&&candidate.files===summary.files,'Candidate package receipt mismatch');
+ for(const p of pages)writeFileSync(path.join(output,p.path),p.html,'utf8');
+ for(const p of pages)check(sha(read(output,p.path))===p.sha256,'Publication page verification failed '+p.path);
+ writeFileSync(path.join(output,'robots.txt'),productionRobots,'utf8');
+ check(read(output,'robots.txt')===productionRobots,'Publication robots mismatch');
+ unlinkSync(path.join(output,'.questions-preview-only'));
+ unlinkSync(path.join(output,'.questions-release-candidate-only'));
+ return {...candidate,files:summary.files-2,nonDeployable:false,approvedTreeDigest:admission.approvedTreeDigest,publicationTransition:summary};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
