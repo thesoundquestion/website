@@ -1,6 +1,7 @@
 import {loadEquipmentCatalog} from '../../equipment/catalog-client.mjs';
 import {digitalOptions,digitalPlan,digitalCosts,digitalPorts,ports} from './engine.mjs';
 import {poweredEvidenceFor} from '../powered-output-evidence.mjs';
+import {compareCatalogHandoff} from '../compare-handoff.mjs';
 const $=id=>document.getElementById(id);
 const roles={headphones:'Headphones',hpOutput:'Device with headphone output',sub:'Subwoofer',source:'Music player / streamer / CD player',dac:'Separate DAC (only if needed)',controller:'Separate volume controller (only if needed)',amp:'Speaker amplifier',speaker:'Speakers'};
 const key='tsq-digital-builder-v1';
@@ -92,7 +93,9 @@ function render(){
  const warnings=$('digital-warnings');warnings.replaceChildren();for(const x of [...plan.blocked,...plan.missing.map(x=>'Still needed: '+x),...plan.warnings])warnings.append(node('p',x));
  const evidence=$('digital-evidence');evidence.replaceChildren();
  for(const part of plan.parts){const r=catalog.records.find(x=>x.id===part.id);if(!r)continue;
-  const line=node('p'),a=node('a','Compare '+r.model);a.href='/system-check/compare/?type='+encodeURIComponent(r.categories[0])+'&left='+encodeURIComponent(r.id);line.append(a);
+  const line=node('p'),href=compareCatalogHandoff(r);
+  if(href){const a=node('a','Compare '+r.model);a.href=href;line.append(a);}
+  else line.append(document.createTextNode(r.model+' · exact comparison unavailable for this record'));
   const url=r.evidence?.find(x=>x.url?.startsWith('https://'))?.url;if(url){const s=node('a','Source documentation');s.href=url;line.append(' · ',s);}evidence.append(line);
  }
  const links=$('digital-links');links.replaceChildren();
@@ -118,10 +121,16 @@ function render(){
 }
 async function init(){
  try{catalog=await loadEquipmentCatalog();load();const params=new URLSearchParams(location.search);
- if(params.get('use')==='tv')q.listeningUse='tv';
+ if(['tv','portable','pa'].includes(params.get('use')))q.listeningUse=params.get('use');
+ if(params.get('listen')==='headphones')q.topology='headphones';
  $('listening-use').value=q.listeningUse;
  if(params.has('player')&&['computer','streamer','cd','phone'].includes(params.get('player'))){q.player=params.get('player');if(!q.speaker&&!q.amp&&['powered','receiver','passive'].includes(params.get('listen')))q.topology=params.get('listen')==='powered'?'powered':'passive';}
  $('digital-guide').textContent=q.player?'From your guide: '+({computer:'computer',phone:'phone or tablet',cd:'CD player',streamer:'network streamer'}[q.player])+'. Choose its exact model or enter it as unlisted. Existing selected equipment is kept.':'';
+ // Guide intent is a one-time input, not a permanent override on reload.
+ if(['use','player','listen'].some(k=>params.has(k))){
+  const url=new URL(location.href);for(const k of ['use','player','listen'])url.searchParams.delete(k);
+  history.replaceState(null,'',url);save();
+ }
  if(params.get('applySeat')==='1'){
   const incoming=Object.fromEntries(['distance','average','gap'].map(k=>[k,params.get(k)??'']));
   if(validSeat(incoming))Object.assign(q,incoming,{level:'custom'});
