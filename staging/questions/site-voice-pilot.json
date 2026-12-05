@@ -6,15 +6,15 @@
       "path": "index.html",
       "id": "home-opening",
       "before": "You don't need to know a thing about audio equipment to love music. But why does one recording move you, why do two speakers sound different, and when is more expensive gear actually worth it? Follow the sound from the moment it's made to the moment you hear it, and discover what shapes the experience along the way.",
-      "after": "Ever put on a song you know pretty well and think, what is it about this recording that sounds so good? Or listen to the same song somewhere else and wonder why it sounds so different? That's what we're here to explore. We'll follow the music from the microphone to your ears, and figure out what all that stuff in between is actually doing. You don't need to know a thing about audio gear to get started.",
-      "preserve": "Shared listening experience, novice invitation, full signal-chain premise; no invented personal anecdote."
+      "after": "Why does a favourite recording sound so good on one system and so different on another? We'll follow the music from the performance to your ears and figure out what the gear, the recording and the room are actually doing. You don't need to know a thing about audio to get started.",
+      "preserve": "Shared listening experience, novice invitation, full signal-chain premise; no invented personal anecdote. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/index.html",
       "id": "lessons-opening",
       "before": "For those about to rock, or simply trying to understand a favourite recording, these are clear, everyday explanations for newcomers and experienced listeners alike. Read a quick recap, explore a practical example, or dig into measurements, sources and what they can actually prove. No course or previous knowledge required.",
-      "after": "Say you're looking at a pair of speakers and the specs list a whole pile of numbers. Knowing what those numbers mean is one thing. Knowing what they might mean when you sit down and listen to music is something else. That's what these lessons are for. Start with the basics, jump to something you're curious about, or get into the measurements if you want to go a little deeper.",
-      "preserve": "Newcomer and refresher entry, optional depth, practical meaning of specifications; retain all course links."
+      "after": "Knowing what the numbers on a spec sheet mean is one thing. Knowing what they might mean when you listen to music is something else. Start with the basics, jump to a topic you're curious about, or dig into the measurements.",
+      "preserve": "Newcomer and refresher entry, optional depth, practical meaning of specifications; retain all course links. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/index.html",
@@ -41,29 +41,29 @@
       "path": "tools/index.html",
       "id": "tools-opening",
       "before": "Specifications matter most when they help answer a real question. A bigger number that doesn't solve your problem isn't an upgrade. Choose the tool that fits what you're trying to learn. They're free to use, and you don't need an account.",
-      "after": "Let's say you've got an amp and a pair of speakers, and you're wondering whether they work well together. Or maybe you're putting a system together from scratch. These tools help you make sense of the specs and figure out what you actually need. You might find you've already got it. They're free to use, and you don't need an account.",
-      "preserve": "Practical selection, no-purchase outcome, free use and no account requirement."
+      "after": "Work out what you need for your system, whether you're starting from scratch or trying to make sense of the gear you've got. You might find you've already got everything you need. The tools are free, with no account required.",
+      "preserve": "Practical selection, no-purchase outcome, free use and no account requirement. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "library/index.html",
       "id": "library-opening",
       "before": "Find the free handbook, the technical and listening glossaries, curated music notes, hands-on MP3 and blind listening tests, and explanations behind the experiments. For the best of both worlds, each reference connects the explanations with practical lessons or listening examples.",
-      "after": "Ever come across an audio term or a spec and wonder what the heck it means? Or want to know a little more about how we put an experiment together? This is where you can find the free handbook, glossaries, music notes and listening comparisons, along with the explanations and references behind them. There's no need to read it all at once. Come back when something makes you curious.",
-      "preserve": "All existing reference types retained; explicit MP3 and blind test labels remain on corresponding cards."
+      "after": "Come back here when you run into an unfamiliar term, need a reference or want to know how we put an experiment together. You'll find our free handbook, glossaries, music notes and listening comparisons.",
+      "preserve": "All existing reference types retained; explicit MP3 and blind test labels remain on corresponding cards. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "about/index.html",
       "id": "about-opening",
       "before": "Music passes through performances, recording choices, formats, electronics, speakers and rooms before you experience it. We explore what happens along the way, why it matters, and how to understand the science without getting buried in technical language.",
-      "after": "Think about everything that happens between somebody playing a note and you hearing it in your living room. The recording, the mix, the format, the amp, the speakers and the room can all have a part in what you hear. We're interested in figuring out what each of those things does, what difference it might make, and what that means for people like you and me who just enjoy listening to music.",
-      "preserve": "End-to-end signal chain and beginner-friendly mission; no new biographical claims."
+      "after": "A lot happens between somebody playing a note and you hearing it. The recording, mix, format, amp, speakers and room can all shape the sound. We're here to understand what each one does and what it means for those of us who enjoy listening to music.",
+      "preserve": "End-to-end signal chain and beginner-friendly mission; no new biographical claims. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/sound-basics/index.html",
       "id": "voice-sound-basics-lead",
       "before": "Before speaker graphs, amplifier specifications or file formats, start with the bare necessities: frequency describes pitch, decibels describe level, and distortion describes changes or additions to the signal. These three ideas help make sense of nearly every audio claim you'll meet.",
-      "after": "Before we get into speakers, amps and all the numbers that come with them, let's look at three things we can hear in a piece of music. How high or low is the note? How loud is it? Has anything changed about the signal along the way? That's where frequency, decibels and distortion come in. Once you understand those, a whole lot of audio specs start to make sense.",
-      "preserve": "Retain all three foundational concepts; pitch, level and changes/additions defined in body."
+      "after": "How high or low is the note? How loud is it? Has the signal changed along the way? Frequency, decibels and distortion help us answer those questions. Once you understand those three things, a whole lot of audio specs start to make sense.",
+      "preserve": "Retain all three foundational concepts; pitch, level and changes/additions defined in body. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/sound-basics/index.html",
@@ -90,8 +90,8 @@
       "path": "decoder/speaker-frequency-response/index.html",
       "id": "voice-speaker-frequency-response-lead",
       "before": "If the same recording sounds brighter on a different pair of speakers, the sunshine hasn't changed. The balance of frequencies reaching your ears has. Some speakers push vocals forward, others add bass weight, and a response graph helps explain why.",
-      "after": "Put on the same recording through two different pairs of speakers. Maybe the vocals come forward on one, or there's a little more weight to the bass on the other. The sunshine hasn't changed, but the balance of sound reaching your ears may have. A frequency-response graph is one way we can start to figure out what's going on.",
-      "preserve": "Preserve sunshine reference and qualify response as one explanatory measurement."
+      "after": "The same recording might have more prominent vocals through one pair of speakers and more bass through another. The sunshine hasn't changed, but the balance of sound reaching your ears may have. A frequency-response graph helps explain why.",
+      "preserve": "Preserve sunshine reference and qualify response as one explanatory measurement. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/speaker-frequency-response/index.html",
@@ -118,8 +118,8 @@
       "path": "decoder/bass-extension/index.html",
       "id": "voice-bass-extension-lead",
       "before": "Two pairs of speakers can both give a kick drum a solid thump, but only one might play the very lowest notes clearly. Bass extension describes how far down a speaker can reach before its output fades. The graph shows what a single low-frequency number on the box leaves out.",
-      "after": "Ever listen to a pair of smaller speakers and think, geez, there's quite a bit of bass coming out of those? A kick drum might have a good thump, even if the deepest notes in the recording are barely there. How far down the speaker can play before its output starts to fade is what we mean by bass extension. Let's look at what that low number on the box is actually telling us.",
-      "preserve": "Retain distinction between bass weight and extension, no implied model result."
+      "after": "A small speaker can give a kick drum a good thump without reproducing the deepest notes very strongly. Bass extension describes how far down the speaker plays before its output fades. That low number on the box is only part of the story.",
+      "preserve": "Retain distinction between bass weight and extension, no implied model result. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/bass-extension/index.html",
@@ -139,8 +139,8 @@
       "path": "decoder/speaker-sensitivity/index.html",
       "id": "voice-speaker-sensitivity-lead",
       "before": "Give two speakers the same test signal and one may play noticeably louder. Speaker sensitivity helps describe that difference. We'll explain the numbers and the test conditions so you can compare them fairly before choosing an amplifier.",
-      "after": "Say you've got two pairs of speakers hooked up to the same amp. At the same electrical input, one pair might be noticeably louder. Part of what we're looking at there is speaker sensitivity. It helps us figure out how much output we get from the signal we put in, provided we're comparing the numbers under the same conditions.",
-      "preserve": "Retain same-input condition and sensitivity purpose."
+      "after": "At the same electrical input, one speaker might play noticeably louder than another. That's what sensitivity helps us understand: how much sound we get for the signal we put in. Compare the numbers under the same test conditions.",
+      "preserve": "Retain same-input condition and sensitivity purpose. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/speaker-sensitivity/index.html",
@@ -160,8 +160,8 @@
       "path": "decoder/speaker-impedance/index.html",
       "id": "voice-speaker-impedance-lead",
       "before": "An “8-ohm speaker” does not stay at exactly 8 ohms for every note. Its electrical load changes with frequency. At the same voltage, lower impedance asks the amplifier for more current. We'll show what those numbers mean before you try matching equipment.",
-      "after": "You've got a speaker that says 8 ohms on the back. Does the amp see 8 ohms the whole time you're playing music? Not necessarily. The electrical load changes depending on the frequency, and at the same voltage a lower impedance draws more current. That's worth understanding before we start matching speakers and amps.",
-      "preserve": "Preserve nominal rating, frequency dependence and fixed-voltage current."
+      "after": "The 8 ohms on the back of your speaker isn't a fixed value. The electrical load changes with frequency, and at the same voltage a lower impedance draws more current. That's important when you're matching speakers and amps.",
+      "preserve": "Preserve nominal rating, frequency dependence and fixed-voltage current. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/speaker-impedance/index.html",
@@ -181,8 +181,8 @@
       "path": "decoder/speaker-drivers/index.html",
       "id": "voice-speaker-drivers-lead",
       "before": "A woofer handles lower notes, while a tweeter handles higher ones. A crossover directs different parts of the music to the right drivers. Their materials matter, but how the whole speaker is designed and tuned matters just as much.",
-      "after": "Look at a typical two-way speaker. You've got a larger driver for the lower notes and a little one for the highs. Something has to split the music up between them. That's the crossover. The materials those drivers are made of are worth looking at, but so is what the designer does with the whole lot of them.",
-      "preserve": "Retain woofer/tweeter roles via body and crossover function."
+      "after": "A woofer handles the lower notes and a tweeter handles the highs. The crossover splits the music between them. The materials those drivers are made of matter, but so does what the designer does with the whole speaker.",
+      "preserve": "Retain woofer/tweeter roles via body and crossover function. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/speaker-drivers/index.html",
@@ -202,8 +202,8 @@
       "path": "decoder/speaker-dispersion/index.html",
       "id": "voice-speaker-dispersion-lead",
       "before": "Move from side to side on the couch and a speaker may sound different, even though nobody touched the volume control. Its dispersion describes how sound spreads away from straight ahead, and that affects more than just the person in the centre seat.",
-      "after": "Sit down in your usual spot, then move a little to the side of the couch. Maybe the cymbals don't sound quite the same anymore, even though the volume hasn't changed. How sound spreads out from the speaker is what we're looking at here. We call that dispersion, and it affects more than just the person sitting in the middle.",
-      "preserve": "Retain dispersion concept and no guaranteed change."
+      "after": "Move a little to the side of the couch and the cymbals might sound different, even though nobody touched the volume. How sound spreads out from the speaker is called dispersion. It affects more than just the person sitting in the middle.",
+      "preserve": "Retain dispersion concept and no guaranteed change. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/speaker-dispersion/index.html",
@@ -223,8 +223,8 @@
       "path": "decoder/speaker-types/index.html",
       "id": "voice-speaker-types-lead",
       "before": "Some loudspeakers are built to fill a concert space; others are designed to sound clear a few feet from a desk or across a living room. They're all speakers, but the distance, output level and audience they're designed for determine which features matter most.",
-      "after": "A speaker at a concert and a little speaker beside your computer are both doing pretty much the same basic job. But we're asking very different things of them. How far away are you? How loud does it have to play? Are you listening on your own or trying to get the sound out to a whole room of people? Those are the things that help us decide which features matter.",
-      "preserve": "Retain distance/output/audience distinction."
+      "after": "A concert speaker and the little one beside your computer have the same basic job, but we're asking very different things of them. Listening distance, output level and the people we're trying to reach help determine which features matter.",
+      "preserve": "Retain distance/output/audience distinction. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/speaker-types/index.html",
@@ -244,8 +244,8 @@
       "path": "decoder/amplifier-power/index.html",
       "id": "voice-amplifier-power-lead",
       "before": "An amplifier's watt rating does not directly tell you how loud your music will play. You need to know what speaker load it was tested with and under what conditions. We'll decode an example power rating before looking at how much room the amplifier has for loud musical peaks.",
-      "after": "You see one amp rated for 80 watts and another rated for 100. What does that actually mean when you're listening to music? We need to know how those numbers were measured and what load the amp was driving. Then we can start to figure out how much room you've got left for the big drum hits and loud passages in the recording.",
-      "preserve": "Retain example, load/test conditions and peak headroom; no wattage verdict."
+      "after": "An 80-watt amp and a 100-watt amp aren't necessarily going to sound different. We need to know how those ratings were measured, what load the amp was driving and how much clean output your speakers need for the peaks in the music.",
+      "preserve": "Retain example, load/test conditions and peak headroom; no wattage verdict. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/amplifier-power/index.html",
@@ -265,8 +265,8 @@
       "path": "decoder/amplifier-distortion/index.html",
       "id": "voice-amplifier-distortion-lead",
       "before": "An amplifier should reproduce the signal you feed it, but real circuits can change the sound or add something that was not in the recording. That's distortion. We'll explain what a percentage on a spec sheet means and why the output level, speaker load and test frequency matter.",
-      "after": "The signal goes into the amp, and ideally we get a bigger version of that same signal out. But what if a little something changes along the way, or the circuit adds frequencies that weren't there to begin with? That's distortion. Let's have a look at what that percentage on the spec sheet tells us, including how hard the amp was working when they measured it.",
-      "preserve": "Retain linear amplification, distortion, conditions; following section specifies load, frequency and output."
+      "after": "Ideally the amp gives us a bigger version of the signal we put in. If the circuit changes its shape or adds frequencies that weren't there, that's distortion. The percentage on the spec sheet needs context: output level, load and test frequency all matter.",
+      "preserve": "Retain linear amplification, distortion, conditions; following section specifies load, frequency and output. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/amplifier-distortion/index.html",
@@ -286,8 +286,8 @@
       "path": "decoder/amplifier-classes/index.html",
       "id": "voice-amplifier-classes-lead",
       "before": "Class A, AB, D and G/H are all ways of building an amplifier, but members of this family handle power and heat differently. The class tells you something about the circuitry; it doesn't, by itself, tell you whether the music will sound better.",
-      "after": "You might hear somebody say they prefer Class A to Class D. Before we get into how any of these amps sound, what do those letters actually mean? Class A, AB, D and G/H tell us something about how the amp operates, including how it handles power and heat. They aren't grades of sound quality.",
-      "preserve": "Retain listed classes, operation and heat, no topology hierarchy."
+      "after": "Class A, AB, D and G/H aren't grades of sound quality. They describe different ways an amp operates and handles power and heat. Understanding the design helps us work out what might actually affect the sound.",
+      "preserve": "Retain listed classes, operation and heat, no topology hierarchy. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/amplifier-classes/index.html",
@@ -307,8 +307,8 @@
       "path": "decoder/headphone-types/index.html",
       "id": "voice-headphone-types-lead",
       "before": "Headphones can sit over your ears, rest on them or fit inside them. Open-back designs also let more sound travel in and out, while closed-back cups and well-fitting tips help keep the outside world farther away. The fit and enclosure both affect what you hear.",
-      "after": "A pair of headphones that works beautifully when you're sitting in a quiet room might not be what you want on the bus. Some go over your ears, some sit on them, and some fit inside them. Open backs let more sound in and out, while closed cups and well-fitting tips can help keep the outside noise down. Those little differences in design and fit can change what you hear.",
-      "preserve": "Retain fit types, isolation and enclosure behavior."
+      "after": "A pair of headphones that works beautifully in a quiet room might not be what you want on the bus. Over-ear, on-ear and in-ear designs fit differently. Open backs let sound in and out, while closed cups and well-fitting tips help reduce outside noise.",
+      "preserve": "Retain fit types, isolation and enclosure behavior. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/headphone-types/index.html",
@@ -328,8 +328,8 @@
       "path": "decoder/headphone-frequency-response/index.html",
       "id": "voice-headphone-frequency-response-lead",
       "before": "A loose ear pad or a poor seal can let the bass down, even when the headphones and recording haven't changed. A frequency-range label shows the endpoints, but the response curve and how the headphones fit tell you much more about the balance you'll hear.",
-      "after": "Ever move your headphones around a little and notice the bottom end come back? Nothing in the recording changed. Neither did the amp. A loose pad or a poor seal can change the sound reaching your ears. That's one reason a couple of frequency numbers on the box won't tell you nearly as much as the response curve and the way the headphones actually fit.",
-      "preserve": "Retain seal and endpoint/response distinction."
+      "after": "Move your headphones a little and you might get some of the bass back. Nothing in the recording changed. A loose pad or poor seal can affect the sound reaching your ears, and a pair of frequency endpoints on the box won't tell you much about that.",
+      "preserve": "Retain seal and endpoint/response distinction. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/headphone-frequency-response/index.html",
@@ -349,8 +349,8 @@
       "path": "decoder/headphone-sensitivity/index.html",
       "id": "voice-headphone-sensitivity-lead",
       "before": "Turning up the volume only works if the headphone output can supply enough voltage and current for the headphones connected to it. Sensitivity and impedance help estimate what it takes to play at a given level, including the peaks that can come with the music.",
-      "after": "One pair of headphones plays comfortably from your computer, and another needs quite a bit more from the headphone jack. What's going on? We can use sensitivity and impedance to estimate how much voltage and current the headphones need at a given sound level, including the louder bits of the music. Turning up the volume isn't going to create output the jack can't supply.",
-      "preserve": "Keep voltage/current, peak demand and source limit; no unsafe advice."
+      "after": "Some headphones play comfortably from a computer jack; others ask quite a bit more of it. Sensitivity and impedance help estimate the voltage and current needed for a given sound level, including musical peaks. Turning the volume up can't create output the jack can't supply.",
+      "preserve": "Keep voltage/current, peak demand and source limit; no unsafe advice. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/headphone-sensitivity/index.html",
@@ -370,8 +370,8 @@
       "path": "decoder/headphone-output-impedance/index.html",
       "id": "voice-headphone-output-impedance-lead",
       "before": "The song is the same, and so are the headphones, but two different headphone jacks can change the tonal balance. A source's output impedance interacts with some headphone loads, sometimes making bass or treble louder or quieter even after you match volume.",
-      "after": "It's the same song and the same headphones, but you plug them into another jack and the bass seems a little stronger. Is that just a difference in volume? Possibly, but there's another thing worth looking at. The output impedance of the jack can interact with the headphones' electrical load and change the balance of frequencies, even after we match levels.",
-      "preserve": "Keep conditional load interaction and level matching."
+      "after": "Same song, same headphones, different jack. Even after matching levels, the tonal balance may change if the jack's output impedance interacts with the headphones' electrical load.",
+      "preserve": "Keep conditional load interaction and level matching. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/headphone-output-impedance/index.html",
@@ -391,8 +391,8 @@
       "path": "decoder/playback-sources/index.html",
       "id": "voice-playback-sources-lead",
       "before": "Your playback system is a chain: a source supplies the music, a converter or phono stage makes the signal usable, and an amplifier drives the speakers. Every link has a job, and following them in order makes it easier to spot what really changes the sound.",
-      "after": "Say you've got a CD player, a turntable and a computer, and you want to play music from all three through the same amp. What has to happen to the signal before it gets to the speakers? Each piece of gear in the chain has a job. Follow the signal from the source, through whatever conversion or phono stage it needs, to the amplifier, and we can start to narrow down where something might change.",
-      "preserve": "Keep chain roles and different source routes."
+      "after": "A CD player, turntable and computer can all play music through the same amp, but they take different routes to get there. Follow the signal through the source, any conversion or phono stage it needs, and the amplifier to see where the sound might change.",
+      "preserve": "Keep chain roles and different source routes. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/playback-sources/index.html",
@@ -412,8 +412,8 @@
       "path": "decoder/source-levels/index.html",
       "id": "voice-source-levels-lead",
       "before": "A source delivering 2 volts might look too powerful for an amplifier marked 200 millivolts, but higher voltage doesn't automatically mean overload. Input sensitivity says how much signal is needed for a particular output, not necessarily the maximum clean input it can handle.",
-      "after": "Let's say the CD player puts out 2 volts and the amp lists an input sensitivity of 200 millivolts. Is that too much signal for the amp? Those two numbers don't answer that question on their own. Input sensitivity tells us how much input it takes to reach a specified output. That's not necessarily the most signal it can take before something starts to distort.",
-      "preserve": "Keep 2 V/200 mV contrast, rated sensitivity vs overload."
+      "after": "A CD player rated at 2 volts and an amp with 200 millivolts of input sensitivity might look like a mismatch. Input sensitivity tells us how much signal reaches a specified output, not necessarily the maximum clean input the amp can handle.",
+      "preserve": "Keep 2 V/200 mV contrast, rated sensitivity vs overload. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/source-levels/index.html",
@@ -433,8 +433,8 @@
       "path": "decoder/dac-specifications/index.html",
       "id": "voice-dac-specifications-lead",
       "before": "Music stored as digital numbers must come back out as an analogue electrical signal before a conventional amplifier can use it. That's the DAC's job. We'll look at what its noise, output-level and distortion specifications do, and don't, tell you about the sound.",
-      "after": "Your music is sitting there as a bunch of digital numbers. At some point those numbers have to become an analogue electrical signal for a conventional amp to work with. That's what a DAC does. Now, when we look at the noise, output level and distortion specs for one of these things, what can we actually learn about the sound?",
-      "preserve": "Retain conversion role, conventional amp and three specification types."
+      "after": "Your digital music is stored as numbers. A conventional analogue amp needs an electrical audio signal, and the DAC does that conversion. Let's see what its noise, output level and distortion specs actually tell us.",
+      "preserve": "Retain conversion role, conventional amp and three specification types. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/dac-specifications/index.html",
@@ -454,8 +454,8 @@
       "path": "decoder/audio-interfaces-mixers/index.html",
       "id": "voice-audio-interfaces-mixers-lead",
       "before": "A microphone starts with sound in the air; a preamp raises its signal, an interface can record it on a computer, and a mixer can combine multiple sources. Mastering comes later in production, so first we'll untangle what the mics, channels and mixer controls actually do.",
-      "after": "Suppose you want to record a vocal and a guitar. The microphone starts with sound in the air, a preamp brings that small electrical signal up, and an interface can get it into your computer. A mixer can bring several signals together. Before we get anywhere near mastering a song, let's work out what all those channels and controls are actually doing.",
-      "preserve": "Retain microphone, gain, interface, mixer and production order."
+      "after": "A mic turns sound into an electrical signal, a preamp brings that level up, and an interface can get it into your computer. A mixer brings several signals together. Before we get into mastering a song, it helps to understand those channels and controls.",
+      "preserve": "Retain microphone, gain, interface, mixer and production order. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/audio-interfaces-mixers/index.html",
@@ -475,8 +475,8 @@
       "path": "decoder/sample-rate/index.html",
       "id": "voice-sample-rate-lead",
       "before": "Digital recording measures a sound wave at evenly spaced instants, time after time. The sample rate tells you how many measurements are taken each second and sets the highest frequency that can be represented correctly. It isn't a promise that a higher number will sound better.",
-      "after": "Time after time, we're taking a measurement of the sound signal and saving it as a number. How often are we doing that? That's the sample rate. It helps determine the highest frequency we can represent correctly, given suitable filtering. It doesn't tell us, on its own, how good the recording is going to sound.",
-      "preserve": "Keep musical reference, regular samples, band limit and filtering."
+      "after": "Time after time, we're measuring the sound signal and saving a number. The sample rate is how often we do that. With proper filtering, it determines the frequency range we can represent, not how good the recording is going to sound.",
+      "preserve": "Keep musical reference, regular samples, band limit and filtering. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/sample-rate/index.html",
@@ -496,8 +496,8 @@
       "path": "decoder/bit-depth/index.html",
       "id": "voice-bit-depth-lead",
       "before": "Each digital audio sample needs a number to describe the wave's amplitude at that instant. Bit depth determines how finely that number can be represented, which matters for quantization noise and available dynamic range, not for adding more notes or instruments.",
-      "after": "Last lesson we looked at how often we're measuring the signal. Now let's look at the numbers we're saving. How finely can we describe the height of the wave at each of those instants? That's what bit depth determines. It matters for things like quantization noise and dynamic range, not for putting more instruments into the recording.",
-      "preserve": "Retain per-sample amplitude, quantization noise and dynamic range."
+      "after": "Sample rate tells us how often we measure the signal. Bit depth tells us how finely we can describe its height at each instant. That matters for quantization noise and dynamic range, not for adding instruments to the recording.",
+      "preserve": "Retain per-sample amplitude, quantization noise and dynamic range. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/bit-depth/index.html",
@@ -517,8 +517,8 @@
       "path": "decoder/lossy-lossless/index.html",
       "id": "voice-lossy-lossless-lead",
       "before": "Inside the codec's black box, audio can be stored without losing the original samples or compressed by discarding information judged less noticeable. FLAC, MP3 and AAC take different approaches, but whether their differences are audible depends on the recording, the encoding and how you compare them.",
-      "after": "Take a song off a CD and save it as a FLAC, then make an MP3 from the same file. One preserves the original samples when it's decoded. The other makes the file smaller by discarding or approximating some information based on how we hear. AAC is another lossy format. What we're interested in is what you can actually hear, and that depends on the recording, how it's encoded and how we do the comparison.",
-      "preserve": "Keep lossless reconstruction, lossy mechanism, AAC and listening conditions."
+      "after": "FLAC preserves the original samples when decoded. MP3 and AAC make the file smaller by discarding or approximating information based on how we hear. Whether you notice the difference depends on the recording, encoding and how you compare them.",
+      "preserve": "Keep lossless reconstruction, lossy mechanism, AAC and listening conditions. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/lossy-lossless/index.html",
@@ -538,8 +538,8 @@
       "path": "decoder/recording-sources/index.html",
       "id": "voice-recording-sources-lead",
       "before": "Every recording has to start somewhere. That might be a microphone in a room, a guitar plugged directly into an interface, a keyboard synthesizer or a computer-made instrument. The choices made at this first stage shape what the mixer and listener will receive later.",
-      "after": "We've spent quite a bit of time looking at what happens on the listening end of the chain. Now let's go back to where the song starts. Maybe it's a voice going into a microphone, a guitar plugged into an interface, a keyboard synth or an instrument made in software. The choices we're making here are already shaping the sound that somebody will mix and eventually listen to.",
-      "preserve": "Keep all four source routes and production-to-listener continuity."
+      "after": "Before we hear a song through our speakers, somebody has to create or capture the sound. That could mean a microphone, a guitar plugged into an interface, a keyboard synth or a software instrument. Those choices already shape the music the mixer receives.",
+      "preserve": "Keep all four source routes and production-to-listener continuity. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/recording-sources/index.html",
@@ -559,8 +559,8 @@
       "path": "decoder/microphone-types/index.html",
       "id": "voice-microphone-types-lead",
       "before": "Before you drop a microphone into a recording setup, consider what it needs to capture. Dynamic, condenser, ribbon and other designs respond differently to sound and suit different situations. The right choice depends on the voice, instrument, room and job, not just a famous model name.",
-      "after": "Maybe you're recording a vocal in a spare room, or trying to capture a guitar amp that's turned up pretty loud. Would you want the same mic for both? Dynamic, condenser and ribbon mics work in different ways, and what suits the job depends on what you're recording and where. A familiar name on the mic doesn't settle that for us.",
-      "preserve": "Keep type list, source, room and use-case factors."
+      "after": "Recording a vocal in a spare room and recording a loud guitar amp are different jobs. Dynamic, condenser and ribbon mics work differently, and the best fit depends on the source and room, not just the name on the mic.",
+      "preserve": "Keep type list, source, room and use-case factors. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/microphone-types/index.html",
@@ -580,8 +580,8 @@
       "path": "decoder/recording-resolution/index.html",
       "id": "voice-recording-resolution-lead",
       "before": "A louder-than-expected note can push a recording input past its clean limit and cause clipping. Sensible gain leaves room for those peaks, while bit depth and other recording settings affect noise and what can be adjusted later. More resolution cannot repair an already clipped input.",
-      "after": "Say you're recording somebody singing, and halfway through the take they hit a note quite a bit louder than the one you set the level with. If the input runs out of room, it can clip that note. Leaving a little room in the gain setting helps. Bit depth and the other recording settings matter too, but a bigger resolution number won't bring back a peak that was already clipped at the input.",
-      "preserve": "Keep gain, clipping, peaks, resolution and irreversibility."
+      "after": "A singer hits a note much louder than the one you set the gain with. If the input runs out of room, it can clip. Leave some headroom for those peaks. Bit depth and other settings affect noise and what we can adjust later, but more resolution won't bring back a clipped peak.",
+      "preserve": "Keep gain, clipping, peaks, resolution and irreversibility. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/recording-resolution/index.html",
@@ -601,8 +601,8 @@
       "path": "decoder/mixing-soundstage/index.html",
       "id": "voice-mixing-soundstage-lead",
       "before": "A voice seems to float between the speakers while a guitar sits to one side and the drums appear farther back. Much of that apparent space is created in the mix through level, panning, timing and ambience. Your speakers and room then determine how clearly those spatial cues reach you.",
-      "after": "You're sitting in front of two speakers, but somehow the singer seems to be right in the middle, the guitar's off to one side and the drums are a little farther back. Where did all that space come from? Quite a bit of it was put there in the mix, using things like level, panning, timing and ambience. The speakers and room have a part in how those cues get to your ears, too.",
-      "preserve": "Preserve spatial cues, four mechanisms and playback contribution."
+      "after": "Two speakers, yet the singer seems to be in the middle, the guitar off to one side and the drums farther back. Much of that space is created in the mix through level, panning, timing and ambience. The speakers and room help determine how those cues reach you.",
+      "preserve": "Preserve spatial cues, four mechanisms and playback contribution. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/mixing-soundstage/index.html",
@@ -622,8 +622,8 @@
       "path": "decoder/mastering-dynamic-range/index.html",
       "id": "voice-mastering-dynamic-range-lead",
       "before": "Two masters of the same performance can compete for your attention, and the louder one may seem to win at first. Match their playback levels, though, and differences in dynamics, tone and impact become easier to judge. Learn what mastering changes and why a louder edition isn't automatically the better one.",
-      "after": "Ever put on a different release of an album you know really well and think, geez, that sounds a little better? Before we decide what changed, let's get the two versions playing at a comparable level. One might simply have been made louder. Once we do that, we can listen to what happened to the drum hits, the tone and the quieter bits of the song. That's where some of the mastering choices start to become apparent.",
-      "preserve": "Keep level matching, mastering and dynamics distinction, no assumption of preference."
+      "after": "A different release of a favourite album might sound better simply because it's louder. Match the playback levels and listen to the drum hits, the tone and the quieter passages. That's where the mastering choices become easier to judge.",
+      "preserve": "Keep level matching, mastering and dynamics distinction, no assumption of preference. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
       "path": "decoder/mastering-dynamic-range/index.html",
