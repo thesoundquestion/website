@@ -869,6 +869,41 @@
       "before": "Can't find your amplifier, speakers, headphones, DAC or other audio equipment in our tools? Tell us the <strong>brand and exact model</strong>. We'll use your suggestion as a starting point for researching its specifications.",
       "after": "If we're missing a piece of gear you use, send us the <strong>brand and exact model</strong>. That gives us somewhere to start researching its specs.",
       "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "system-builder/index.html",
+      "id": "reader-builder-lead",
+      "before": "Tell us what you need. See the best match, how each option sounds, and why it fits.",
+      "after": "Tell us what you want to achieve. Compare documented options, what each may offer and which checks still matter for your setup. You may already own the gear you need.",
+      "preserve": "Correct unsupported promise to predict sound and rank a universal best; retain goal-based options and evidence checks."
+    },
+    {
+      "path": "lab/mastering/index.html",
+      "id": "reader-mastering-level",
+      "before": "The dynamic, moderate and brickwalled masters differ by more than <strong>12 LU overall</strong> in their original output levels. Louder recordings can seem more impressive even when the dynamics processing makes them less enjoyable.",
+      "after": "The dynamic, moderate and brickwalled masters differ by more than <strong>12 LU overall</strong> in their original output levels. You may genuinely prefer a louder, denser version. Matching levels helps separate the processing you prefer from the effect of extra volume.",
+      "preserve": "Preserve measured loudness difference; do not presume a listener will prefer a more dynamic master."
+    },
+    {
+      "path": "lab/mastering/index.html",
+      "id": "reader-mastering-expression",
+      "before": "A more noticeable instrument does not necessarily retain more of its original expression.",
+      "after": "A more noticeable instrument may be easier to follow, even if its contrast between softer and louder notes has been reduced.",
+      "preserve": "Explain the potential benefit and trade-off without dictating preference."
+    },
+    {
+      "path": "labs/abx/index.html",
+      "id": "reader-abx-scores",
+      "before": "A high score isn't a certificate of hearing ability. A low score isn't a failure. Speakers, headphones, background noise, familiarity, volume and the particular music all matter.",
+      "after": "A score describes your answers in this comparison. If you heard a difference before the identities were hidden but now struggle to identify it, the cause remains uncertain. Speakers, headphones, background noise, familiarity, volume and the particular music all matter.",
+      "preserve": "Distinguish discrimination under test conditions from ability and unblinded observations; retain all consent and privacy wording."
+    },
+    {
+      "path": "system-builder/creating/index.html",
+      "id": "reader-creating-mixer",
+      "before": "A mixer that sends one combined recording to the computer won't let you separate them afterward.",
+      "after": "If a finished stereo recording is all you need, a combined mixer output may be enough. If you want to edit those voices independently afterward, check for separate USB recording channels.",
+      "preserve": "Preserve recording-channel limitation while recognizing legitimate stereo capture use."
     }
   ]
 }
