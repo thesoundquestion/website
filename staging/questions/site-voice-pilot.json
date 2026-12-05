@@ -239,6 +239,174 @@
       "before": "A <strong>studio monitor</strong> is a loudspeaker used to listen critically while editing, recording or mixing. A common goal is a predictable tonal balance, so the person working on the recording isn't misled by large changes added by the speaker.",
       "after": "When you're mixing a song you want to know what's in the recording, rather than spending the whole time correcting for something the speaker is doing. A <strong>studio monitor</strong> is a loudspeaker used for that kind of critical listening while recording, editing or mixing. A predictable tonal balance is one of the usual goals.",
       "preserve": "Preserve definition and typical goal, no guaranteed neutrality."
+    },
+    {
+      "path": "decoder/amplifier-power/index.html",
+      "id": "voice-amplifier-power-lead",
+      "before": "An amplifier's watt rating does not directly tell you how loud your music will play. You need to know what speaker load it was tested with and under what conditions. We'll decode an example power rating before looking at how much room the amplifier has for loud musical peaks.",
+      "after": "You see one amp rated for 80 watts and another rated for 100. What does that actually mean when you're listening to music? We need to know how those numbers were measured and what load the amp was driving. Then we can start to figure out how much room you've got left for the big drum hits and loud passages in the recording.",
+      "preserve": "Retain example, load/test conditions and peak headroom; no wattage verdict."
+    },
+    {
+      "path": "decoder/amplifier-power/index.html",
+      "id": "voice-amplifier-power-rating",
+      "before": "These three numbers describe the <strong>amplifier's power test</strong>. They do not tell you how loud it will sound in your room.",
+      "after": "We're looking at three pieces of information about the <strong>amplifier's power test</strong>. None of them tells us, on its own, how loud the music is going to be at your chair.",
+      "preserve": "Retain test vs listening level distinction."
+    },
+    {
+      "path": "decoder/amplifier-power/index.html",
+      "id": "voice-amplifier-power-missing",
+      "before": "<strong>The important part:</strong> Missing test details don't mean the amplifier is bad. They mean we can't fairly compare that wattage claim with another one yet.",
+      "after": "<strong>Don't write off the amp just yet.</strong> Missing test details aren't proof of poor performance. They just mean we haven't got enough information to make a fair comparison.",
+      "preserve": "Retain incomplete evidence caveat."
+    },
+    {
+      "path": "decoder/amplifier-distortion/index.html",
+      "id": "voice-amplifier-distortion-lead",
+      "before": "An amplifier should reproduce the signal you feed it, but real circuits can change the sound or add something that was not in the recording. That's distortion. We'll explain what a percentage on a spec sheet means and why the output level, speaker load and test frequency matter.",
+      "after": "The signal goes into the amp, and ideally we get a bigger version of that same signal out. But what if a little something changes along the way, or the circuit adds frequencies that weren't there to begin with? That's distortion. Let's have a look at what that percentage on the spec sheet tells us, including how hard the amp was working when they measured it.",
+      "preserve": "Retain linear amplification, distortion, conditions; following section specifies load, frequency and output."
+    },
+    {
+      "path": "decoder/amplifier-distortion/index.html",
+      "id": "voice-amplifier-distortion-ratings",
+      "before": "These are common ways manufacturers express measurements. The graphs show exactly what each fictional statement can tell you, and just as importantly, what it cannot.",
+      "after": "Here are three ways you might see distortion listed on a spec sheet. We've made these examples up to show you which information is actually there, and which bits we'd still need before comparing two amps.",
+      "preserve": "Keep synthetic label and missing context."
+    },
+    {
+      "path": "decoder/amplifier-distortion/index.html",
+      "id": "voice-amplifier-distortion-graph",
+      "before": "Follow the examples in order: first, low and flat distortion; next, an earlier rise with increasing output; finally, two different mixtures of added harmonics even when the overall distortion figure is identical. Moving right means more output power, and upward means more distortion.",
+      "after": "Work your way through these examples. The first stays fairly low and flat, the next starts adding more distortion as we ask for more power, and the last compares two different mixtures of harmonics with the same overall distortion figure. Moving right means we're asking for more output power; moving up means more distortion.",
+      "preserve": "Preserve axes, examples and identical overall distortion."
+    },
+    {
+      "path": "decoder/amplifier-classes/index.html",
+      "id": "voice-amplifier-classes-lead",
+      "before": "Class A, AB, D and G/H are all ways of building an amplifier, but members of this family handle power and heat differently. The class tells you something about the circuitry; it doesn't, by itself, tell you whether the music will sound better.",
+      "after": "You might hear somebody say they prefer Class A to Class D. Before we get into how any of these amps sound, what do those letters actually mean? Class A, AB, D and G/H tell us something about how the amp operates, including how it handles power and heat. They aren't grades of sound quality.",
+      "preserve": "Retain listed classes, operation and heat, no topology hierarchy."
+    },
+    {
+      "path": "decoder/amplifier-classes/index.html",
+      "id": "voice-amplifier-classes-mosfet",
+      "before": "<strong>Class AB</strong> describes the operating method: complementary output devices share the audio signal with some overlap. <strong>MOSFET</strong> describes the kind of transistor used. Both terms can describe one amplifier, because operating class and transistor type are independent design choices.",
+      "after": "There are two different things going on in this description. <strong>Class AB</strong> tells us how the output devices operate: complementary devices share the signal with a little overlap. <strong>MOSFET</strong> tells us what kind of transistor is used. You can have both in the same amp because those are separate design choices.",
+      "preserve": "Preserve precise operating method and device distinction."
+    },
+    {
+      "path": "decoder/amplifier-classes/index.html",
+      "id": "voice-amplifier-classes-transistors",
+      "before": "Inside an amplifier, <strong>transistors</strong> are tiny electronic controls that manage the electricity sent to your speakers. Think of them as very fast, precise switches or adjustable taps. Class A and AB control how much current passes; Class D switches fully on and off extremely quickly. Choose a class below to see how that works. The same example audio wave appears underneath each picture so you can compare what changes inside the amplifier. These simplified diagrams are not measurements.",
+      "after": "Inside the amp are <strong>transistors</strong>, little electronic devices that control the electricity going to the speakers. Think of them as taps that can be adjusted or switches that work incredibly fast. With Class A and AB we control how much current passes through the devices; in Class D we're switching them on and off very quickly. Try the different classes below. We've kept the same example audio wave under each picture so you can see what's changing inside the amp. These are simplified illustrations, not measurements.",
+      "preserve": "Preserve device mechanism, wave consistency and synthetic diagrams."
+    },
+    {
+      "path": "decoder/headphone-types/index.html",
+      "id": "voice-headphone-types-lead",
+      "before": "Headphones can sit over your ears, rest on them or fit inside them. Open-back designs also let more sound travel in and out, while closed-back cups and well-fitting tips help keep the outside world farther away. The fit and enclosure both affect what you hear.",
+      "after": "A pair of headphones that works beautifully when you're sitting in a quiet room might not be what you want on the bus. Some go over your ears, some sit on them, and some fit inside them. Open backs let more sound in and out, while closed cups and well-fitting tips can help keep the outside noise down. Those little differences in design and fit can change what you hear.",
+      "preserve": "Retain fit types, isolation and enclosure behavior."
+    },
+    {
+      "path": "decoder/headphone-types/index.html",
+      "id": "voice-headphone-types-open",
+      "before": "Some listeners enjoy the sense of space in a quiet room. Tuning, the recording and your ear shape also influence that impression.",
+      "after": "You might enjoy the sense of space you get from a particular pair of open backs. But the way they're tuned, the recording you're listening to and even the shape of your ears can all have something to do with that.",
+      "preserve": "Preserve conditional preference and multiple factors."
+    },
+    {
+      "path": "decoder/headphone-types/index.html",
+      "id": "voice-headphone-types-pads",
+      "before": "Pad fit and internal damping affect the response. Glasses, hair or worn pads can leave a gap that reduces bass on some models.",
+      "after": "Don't overlook the pads. The way they fit and the damping inside the cup affect the sound. On some headphones, something as simple as your glasses, a bit of hair or a worn pad can leave enough of a gap to reduce the bass.",
+      "preserve": "Keep fit, damping and conditional seal effect."
+    },
+    {
+      "path": "decoder/headphone-frequency-response/index.html",
+      "id": "voice-headphone-frequency-response-lead",
+      "before": "A loose ear pad or a poor seal can let the bass down, even when the headphones and recording haven't changed. A frequency-range label shows the endpoints, but the response curve and how the headphones fit tell you much more about the balance you'll hear.",
+      "after": "Ever move your headphones around a little and notice the bottom end come back? Nothing in the recording changed. Neither did the amp. A loose pad or a poor seal can change the sound reaching your ears. That's one reason a couple of frequency numbers on the box won't tell you nearly as much as the response curve and the way the headphones actually fit.",
+      "preserve": "Retain seal and endpoint/response distinction."
+    },
+    {
+      "path": "decoder/headphone-frequency-response/index.html",
+      "id": "voice-headphone-frequency-response-endpoints",
+      "before": "<strong>20 Hz</strong> marks the bass endpoint. <strong>20 kHz</strong> marks the upper treble endpoint. Both example curves cover the marked span, yet example B has 4 dB more output at 50 Hz in this level-matched comparison.",
+      "after": "The <strong>20 Hz</strong> is down at the bass end of that stated range and <strong>20 kHz</strong> is up at the treble end. Both of our example curves cover it. But look at 50 Hz: B has 4 dB more output in this level-matched comparison. The two endpoints don't show that difference.",
+      "preserve": "Keep all numeric values and level matching."
+    },
+    {
+      "path": "decoder/headphone-frequency-response/index.html",
+      "id": "voice-headphone-frequency-response-tuning",
+      "before": "Some people like the extra weight under drums and bass guitar. A consistent lift that follows the headphone across placements can reflect its tuning.",
+      "after": "Maybe you like that extra bit of weight under the drums and bass guitar. If the lift is still there when we reseat the headphone, it may be part of its tuning rather than a change in the way it fits.",
+      "preserve": "Preserve preference, repeated seating and conditional inference."
+    },
+    {
+      "path": "decoder/headphone-sensitivity/index.html",
+      "id": "voice-headphone-sensitivity-lead",
+      "before": "Turning up the volume only works if the headphone output can supply enough voltage and current for the headphones connected to it. Sensitivity and impedance help estimate what it takes to play at a given level, including the peaks that can come with the music.",
+      "after": "One pair of headphones plays comfortably from your computer, and another needs quite a bit more from the headphone jack. What's going on? We can use sensitivity and impedance to estimate how much voltage and current the headphones need at a given sound level, including the louder bits of the music. Turning up the volume isn't going to create output the jack can't supply.",
+      "preserve": "Keep voltage/current, peak demand and source limit; no unsafe advice."
+    },
+    {
+      "path": "decoder/headphone-sensitivity/index.html",
+      "id": "voice-headphone-sensitivity-rms",
+      "before": "<strong>300 Ω</strong> is the headphone’s stated impedance. The gold dot shows that applying <strong>1 V RMS</strong> produces <strong>102 dB SPL</strong> in the example test. RMS is the effective voltage of the test signal. SPL means sound pressure level.",
+      "after": "The headphone in this example is rated at <strong>300 Ω</strong>. Put <strong>1 V RMS</strong> into it and the gold dot gives us a test level of <strong>102 dB SPL</strong>. RMS is the effective voltage of the test signal, and SPL is sound pressure level. That's a test reference, not a level you need to listen at.",
+      "preserve": "Retain impedance, voltage, SPL, definitions and safe-test qualification."
+    },
+    {
+      "path": "decoder/headphone-sensitivity/index.html",
+      "id": "voice-headphone-sensitivity-bars",
+      "before": "Choose a headphone and imagine playing the same test note equally loudly through each model. The bars show how much electrical push (voltage) and flow (current) the headphone jack must supply. A high-ohm model may need more voltage, while a low-ohm, less-sensitive model may ask for more current. Read the two rows separately.",
+      "after": "Pick a headphone below. We're aiming for the same measured test level with each example, and looking at what the jack has to supply to get there. One row shows voltage, the electrical push, and the other shows current, the electrical flow. A high-impedance headphone may ask for more voltage, while a less-sensitive low-impedance one may need more current. Compare the rows separately.",
+      "preserve": "Keep test method and distinct voltage/current, conditional examples."
+    },
+    {
+      "path": "decoder/headphone-output-impedance/index.html",
+      "id": "voice-headphone-output-impedance-lead",
+      "before": "The song is the same, and so are the headphones, but two different headphone jacks can change the tonal balance. A source's output impedance interacts with some headphone loads, sometimes making bass or treble louder or quieter even after you match volume.",
+      "after": "It's the same song and the same headphones, but you plug them into another jack and the bass seems a little stronger. Is that just a difference in volume? Possibly, but there's another thing worth looking at. The output impedance of the jack can interact with the headphones' electrical load and change the balance of frequencies, even after we match levels.",
+      "preserve": "Keep conditional load interaction and level matching."
+    },
+    {
+      "path": "decoder/headphone-output-impedance/index.html",
+      "id": "voice-headphone-output-impedance-voltage",
+      "before": "At the <strong>1 kHz</strong> test note, the jack in this example acts as if it has <strong>10 Ω</strong> of resistance inside it. With nothing plugged in, the jack reads <strong>1.00 V RMS</strong>.",
+      "after": "For this example, at our <strong>1 kHz</strong> test note the jack behaves as though there's <strong>10 Ω</strong> of resistance in series with its output. Before we plug in a load, we've got <strong>1.00 V RMS</strong> at the jack.",
+      "preserve": "Retain simplified series resistance model, frequency and open voltage."
+    },
+    {
+      "path": "decoder/headphone-output-impedance/index.html",
+      "id": "voice-headphone-output-impedance-bass",
+      "before": "On the same headphones, the 10 Ω jack sends about 0.83 V to the bass note and 0.62 V to the midrange note. If you turn up the volume until the midrange matches the other jack, the bass can sound stronger.",
+      "after": "Now try that same headphone with the 10 Ω jack. About 0.83 V reaches it for the bass note, but only 0.62 V for the midrange note. Match the midrange level with the other jack and the bass can still be stronger. We haven't simply turned the whole song up.",
+      "preserve": "Keep exact calculated voltages and comparison condition."
+    },
+    {
+      "path": "decoder/playback-sources/index.html",
+      "id": "voice-playback-sources-lead",
+      "before": "Your playback system is a chain: a source supplies the music, a converter or phono stage makes the signal usable, and an amplifier drives the speakers. Every link has a job, and following them in order makes it easier to spot what really changes the sound.",
+      "after": "Say you've got a CD player, a turntable and a computer, and you want to play music from all three through the same amp. What has to happen to the signal before it gets to the speakers? Each piece of gear in the chain has a job. Follow the signal from the source, through whatever conversion or phono stage it needs, to the amplifier, and we can start to narrow down where something might change.",
+      "preserve": "Keep chain roles and different source routes."
+    },
+    {
+      "path": "decoder/playback-sources/index.html",
+      "id": "voice-playback-sources-summary",
+      "before": "<strong>The useful question is not “Which format sounds best?” It's “What happens to the signal at each step, and where could something change?”</strong>",
+      "after": "<strong>Before we decide which source sounds better, let's figure out what each piece of gear is actually doing to the signal.</strong>",
+      "preserve": "Keep causal framing; no format verdict."
+    },
+    {
+      "path": "decoder/playback-sources/index.html",
+      "id": "voice-playback-sources-routes",
+      "before": "Select a source. Follow each stage from where the recording lives to the amplifier. Labels describe the signal <em>at that point</em>, not a universal ranking of sound quality.",
+      "after": "Pick one of the sources below and follow it from where the recording lives to the amp. Watch how the kind of signal changes along the way. The labels describe what we've got <em>at that point</em> in the chain, not which route is supposed to sound better.",
+      "preserve": "Retain source interaction instructions and signal-label meaning."
     }
   ]
 }
