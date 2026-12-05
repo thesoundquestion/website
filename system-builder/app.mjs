@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.setAttribute('aria-label','Your choices from Find My Setup');
     addText(panel,'h2',guideHandoff.title);
     addText(panel,'p',guideHandoff.summary);
-    addText(panel,'p','We brought over a few choices from your guide. Review or change them here. Choose your actual equipment so we can check how it connects.');
+    addText(panel,'p','Your choices from the guide are here. Review them and choose the exact gear so we can check the connections.');
     const detail=el('details','sb-more');
     addText(detail,'summary','What still needs checking');
     list(detail,guideHandoff.checks);
@@ -862,7 +862,7 @@ document.addEventListener('DOMContentLoaded', () => {
           button.addEventListener('click',()=>{form.elements.namedItem('subName').value=s.name;refreshRecommendations(false);});box.append(button);
           link(box,subwooferCheckerLink({sourceModel:outputDevice,subModel:s.name,mainBassMode:mode}),'Connection instructions for '+s.name);
         }
-        addText(box,'p','Use the controls above only if you want to check another subwoofer or a different connection.');
+        addText(box,'p','Use the controls above to try another sub or connection.');
         body.append(box);return;
       }
     }
@@ -891,13 +891,13 @@ document.addEventListener('DOMContentLoaded', () => {
       addText(box,'p','Shopping tip: look for a powered subwoofer with a compatible RCA line input and documented controls. The Edifier T5 is one example of an RCA-input subwoofer, not a fit guarantee.');
       link(box,'https://www.edifier.com/int/ca/p/subwoofers/t5','Edifier T5 input information');
     }
-    addText(box,'p','A subwoofer purchase may also need a longer signal cable, speaker wire or a converter, a nearby power outlet, room for placement and time to adjust volume and crossover. Those extras are not included in a generic subwoofer price.','sb-sub-cost');
-    addText(box,'p','You do not need to know amplifier power or speaker impedance to check the basic subwoofer connection. How much bass you get depends on the equipment, settings and room.','sb-help');
+    addText(box,'p','Allow for cables or a converter, a power outlet, space and time to adjust level and crossover. A generic sub price does not include those extras.','sb-sub-cost');
+    addText(box,'p','For basic sub connection checks, amp power and speaker impedance are not required. More bass at your seat depends on the actual gear, settings and room; a new sub may not fix a cancellation.','sb-help');
     body.append(box);
     const note=el('details','sb-audit');
     addText(note,'summary','What is high-pass filtering, and why does it matter?');
     addText(note,'p','A low-pass filter limits the high frequencies going to the sub. A high-pass filter limits low frequencies going to the main speakers. Some receivers or powered speaker systems do both; a normal RCA sub output alone does not prove the main speakers are filtered.');
-    addText(note,'p','When bass is deliberately reduced in the main speakers, they may have less low-frequency work to do. That benefit depends on the actual crossover and settings. Do not credit it if the wiring is unknown.');
+    addText(note,'p','The crossover knob on a sub may affect only the sub. The mains need their own high-pass to reduce bass demand. Check actual crossover routing and settings rather than assuming it from the connection.');
     body.append(note);
   }
 
@@ -910,7 +910,7 @@ document.addEventListener('DOMContentLoaded', () => {
       addText(bridge,'p','The examples below address speaker, amplifier and listening choices using your reviewed Builder inputs. They do not automatically prove the source chain or guarantee a complete purchase.');
       list(bridge,guideHandoff.checks);
       if(guideHandoff.intent==='vinyl')
-        addText(bridge,'p','The displayed price does not include your record player, cartridge or phono preamp. Include any of these you still need when planning your budget.','sb-brief-note');
+        addText(bridge,'p','The price excludes your turntable, cartridge and phono preamp. Include any you still need in the budget.','sb-brief-note');
       body.append(bridge);
     }
     if(String(data.get('buildIntent'))==='subwoofer'){
@@ -960,7 +960,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (anyOwned)
       addText(shop,'p','Your entered equipment is the starting point, even when a different system is selected. Items that do not belong in this listening path are still acknowledged and kept for separate use.','sb-brief-note');
     if(Object.values(own).some(x=>x.userSupplied))
-      addText(shop,'p','These suggestions use specifications entered by you. The model revision and figures have not been independently checked, so equipment matches remain provisional.','sb-brief-note');
+      addText(shop,'p','These matches use your entered specs. We have not independently checked the model revision or figures, so the matches remain provisional.','sb-brief-note');
     const noSource=Object.values(own).filter(x=>x.userSupplied&&x.record?.sourceStatus==='missing');
     if(noSource.length)
       addText(shop,'p','No source URL provided for '+noSource.map(x=>x.name).join(', ')+'. The Builder can still suggest options using your entered specifications; confirm compatibility before connecting equipment.','sb-brief-note');
@@ -1608,7 +1608,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (sound.url) link(details,sound.url,'Read the source');
       }
       if (!item.editorialGoalFocus)
-        addText(details,'p','An alternative approach for comparison, not a verified performance match to your main priority.');
+        addText(details,'p','Another approach to compare, not a verified match to your main listening priority.');
       if (item.secondaryFocus.length)
         addText(details,'p','Also connects to: '+item.secondaryFocus.map(x=>GOALS[x]?.label||x).join(', ')+'. Not a measurement-based match.');
       if (item.ownedAmpName) addText(details,'p','Amplifier already owned: '+item.ownedAmpName+' (no additional purchase price included). Speaker suitability remains conditional.','sb-card-reference');
@@ -1721,12 +1721,12 @@ document.addEventListener('DOMContentLoaded', () => {
           'sb-upgrade-comparison-preview sb-comparison-overview',matchesRow);
       if(request.character !== 'faithful')
         addText(shop,'p','Owner listening impressions describe individual products, not guaranteed results in every system.','sb-brief-note');
-      addText(shop,'p','Check current prices and stock for all the parts you need. Include delivery and taxes when comparing with your budget.','sb-brief-note');
+      addText(shop,'p','Check current prices and stock, including delivery and taxes, against your budget.','sb-brief-note');
     } else {
       if(speakerFocus){
         addText(shop,'h4','We cannot confirm a speaker match yet');
         addText(shop,'p','Keep your amplifier for now. We have not found a speaker pairing we can verify for your choices. That does not mean the amplifier is unsuitable.','sb-report-note');
-        addText(shop,'p','Check the amplifier manual for the speaker loads it supports, then select the exact speakers you are considering. If you already have speakers, enter their model in System Check. Do not buy a replacement simply because our information is incomplete.');
+        addText(shop,'p','Check the amp manual for supported loads, then choose the exact speakers. Enter speakers you own in System Check. Missing information alone is not a reason to replace them.');
         link(shop,'/system-check/','Check an amplifier and speaker pair');
       }else{
         const missing=explainEmptyExampleShortlist(request,shortlist);

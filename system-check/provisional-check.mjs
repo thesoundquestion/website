@@ -12,7 +12,7 @@ if(panel&&form&&result&&scenario){
   panel.hidden=false;
   document.body.classList.add('sc-provisional-mode');
   const intro=document.querySelector('.sc > .lead');
-  if(intro)intro.textContent='A clearly labelled estimate for an amplifier whose published output rating is not a validated continuous-power measurement. Explore the assumptions instead of accepting an unqualified number.';
+  if(intro)intro.textContent='This amp has a published output rating but no validated continuous-power measurement here. It may work well for you; the estimate alone cannot establish that. Check its assumptions.';
   const get=name=>form.elements.namedItem(name);
   const num=(key,min,max,fallback)=>{
     const n=Number(query.get(key));
@@ -68,15 +68,15 @@ if(panel&&form&&result&&scenario){
       add(result,'p','Against your '+fmt(peakDb)+' dB musical peak: '+
         signed(x.peakMarginDb)+' indicative margin.',
         'sc-provisional-margin');
-      add(result,'p','This does not prove the output is clean or sustainable, and it is not a prediction of your actual room SPL. Real speaker impedance, bass, clipping and the supply can reduce the usable margin.',
+      add(result,'p','A good listening experience and this estimate can coexist. It does not measure clean or sustained output or room SPL. Speaker impedance, bass demand, clipping and supply limits can affect usable margin.',
         'sc-provisional-explain');
     }else{
       add(result,'p',x.status==='invalid'?
         'Enter a valid listening distance and target levels.':
-        'A source-backed speaker sensitivity is unavailable, so this estimate cannot be calculated.',
+        'We need a source-backed speaker sensitivity to calculate the estimate.',
         'sc-provisional-error');
     }
-    if(catalogFailure)add(result,'p','The speaker catalogue did not load, so no sensitivity was inferred.','sc-provisional-error');
+    if(catalogFailure)add(result,'p','The speaker catalogue did not load. We have not guessed a sensitivity.','sc-provisional-error');
     add(result,'p',scenario.notes,'sc-provisional-caveat');
     const refs=add(result,'div','','sc-provisional-sources');
     for(const source of scenario.sources){

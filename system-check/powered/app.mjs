@@ -97,20 +97,20 @@ function render(){
   if(!peakRaw||!referenceRaw||!Number.isFinite(peak)||peak<40||peak>160||
       !Number.isFinite(reference)||reference<0.1||reference>100||
       (continuous!==null&&(!Number.isFinite(continuous)||continuous<40||continuous>peak))){
-    $('powered-verdict').textContent='Enter the published maximum loudness (peak SPL) and the distance it was measured at. The continuous loudness rating is optional.';
-    nextSteps(['Find the speaker manual and copy its maximum sound level and measurement distance. Leave the sustained rating blank if it is not stated. Do not guess.']);return;
+    $('powered-verdict').textContent='Enter the published peak SPL (maximum loudness) and its test distance. Continuous SPL is optional.';
+    nextSteps(['Copy the maximum sound level and test distance from the manual. Leave the sustained rating blank if it is not stated. Do not guess.']);return;
   }
   original={model:'Unlisted powered speaker',maxPeakDb:peak,
    maxContinuousDb:continuous,referenceMeters:reference,evidenceType:'user_reported',
    units:1,conditions:'Values entered by the listener, not independently checked.',source:null};
  }
- if(!original){$('powered-verdict').textContent='This model has no saved loudness rating here. Choose the exact model or enter its published ratings.';nextSteps(['Choose your exact model, or look up its published maximum sound level and test distance. Missing information is not a reason to replace your speakers.']);return;}
+ if(!original){$('powered-verdict').textContent='We do not have a loudness rating for this model. Choose the exact model or enter its published ratings.';nextSteps(['Choose your exact model, or look up its published maximum sound level and test distance. Missing information is not a reason to replace your speakers.']);return;}
  if(!Number.isFinite(original.referenceMeters)||original.referenceMeters<=0){
    $('powered-verdict').textContent='We have a published loudness rating for '+original.model+
      ', but we do not know how far away it was measured. That means we cannot reliably estimate loudness at your seat.';
    $('powered-technical').hidden=false;
    $('powered-technical-text').textContent=original.conditions;
-   $('powered-numbers').textContent='We cannot tell from this rating whether the speaker will play clearly at your chosen distance and volume. That does not mean it cannot.';
+   $('powered-numbers').textContent='This rating cannot establish clean output at your chosen distance and level. It does not mean the speaker falls short.';
    $('powered-source').hidden=!original.source;
    if(original.source)$('powered-source').href=original.source;
    nextSteps(['Check the manufacturer’s manual for the distance used to measure the maximum sound level. Try your existing speakers at a comfortable volume before deciding to replace them.']);return;
@@ -120,10 +120,10 @@ function render(){
  if(!result){$('powered-verdict').textContent='Please enter a valid listening distance.';nextSteps(['Measure from the speakers to where you sit, in feet, and enter that distance.']);return;}
  $('powered-verdict').textContent=result.text;
  const below=result.estimatedPeakDb<result.targetPeakDb||(result.estimatedContinuousDb!==null&&result.estimatedContinuousDb<result.targetAverageDb);
- if(below){const options=['Try a lower listening level or sit closer to the speakers. Change those choices above to check the estimate again.','If you cannot change either, compare speakers with documented higher output. Do not turn up the volume to force a speaker beyond its limits.'];nextSteps(options);}
- else if(result.status==='estimated_suitable')nextSteps(['Keep these speakers on your list. Listen at a comfortable level; the calculation does not guarantee clean bass or low distortion.']);
- else if(result.status==='estimated_limited_reserve')nextSteps(['Try a lower listening level or shorter distance if louder parts sound strained. Do not assume you need new speakers.']);
- else nextSteps(['Check the missing manufacturer ratings or test conditions. A brief maximum loudness rating does not establish how clearly the speaker can play for longer periods.']);
+ if(below){const options=['If the target is higher than your actual listening level, lower it or try your real seating distance and run the estimate again.','If neither is an option, compare speakers with documented higher output. Do not push the speaker beyond its limits.'];nextSteps(options);}
+ else if(result.status==='estimated_suitable')nextSteps(['These may be worth keeping on your list, including speakers you already own. Listen at a comfortable level; the estimate does not guarantee clean bass or low distortion.']);
+ else if(result.status==='estimated_limited_reserve')nextSteps(['If peaks sound strained, try a lower level or shorter distance before replacing the speakers. If the problem persists, investigate the source and settings too.']);
+ else nextSteps(['Check the missing ratings or test conditions. A brief maximum SPL does not establish sustained clean output.']);
  $('powered-technical').hidden=false;
  $('powered-technical-text').textContent=result.detail;
  $('powered-numbers').textContent='Estimated short-term maximum at your seat: '+result.estimatedPeakDb+

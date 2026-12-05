@@ -29,25 +29,25 @@ export function explainEmptyExampleShortlist(request={},shortlist={}){
   const currency=['CAD','USD','GBP','EUR','AUD'].includes(request.currency)?request.currency:'local currency';
 
   if(request.power==='battery' && arch&&['passive_separates','consumer_powered_pair','active_studio'].includes(arch)){
-    reason.push('Battery-only operation is required, but this type of home stereo normally depends on mains electricity.');
-    actions.push('Choose a documented battery-powered PA option or permit mains power if your location has a suitable outlet.');
+    reason.push('You need battery power, but this type of home stereo normally needs a wall outlet.');
+    actions.push('Try a documented battery-powered PA system, or allow mains power if a suitable outlet is available.');
   }
   if(wanted && (/No documented direct .* input/.test(rejected)||connection==='hdmi')){
     reason.push('None of the shortlisted '+(architectureLabels[arch]||'systems')+
       ' has a documented direct '+wanted+' input for the source you selected.');
-    actions.push('Check which other outputs your music source actually provides, then select one of those inputs.');
+    actions.push('Check the other outputs on your player, then choose a matching input.');
     if(connection==='hdmi')
       actions.push('An HDMI audio extractor or compatible receiver is a separate purchase and requires its own format, volume-control, connection and price checks.');
   }
   if(budget!==null && request.budgetStrict!==false &&
       /budget|over the limit|above the limit|exceeds/i.test(rejected)){
-    reason.push('No complete setup has been verified within your '+currency+' '+budget+' spending limit. Unpriced parts are not assumed free.');
+    reason.push('We have not verified a complete setup within your '+currency+' '+budget+' budget. Parts without prices are not assumed free.');
     actions.push('Increase the budget, consider a different system type, or compare a separately verified used listing.');
   }
   if(!reason.length)
-    reason.push('We do not have a verified, ready-to-connect example satisfying all these selections in the current catalog. That does not prove suitable equipment does not exist.');
+    reason.push('Nothing in our current catalogue is verified to meet all these requirements. A suitable setup may still exist.');
   if(!actions.length)
-    actions.push('Change one requirement at a time, or search for the exact equipment specifications before attempting a different connection.');
+    actions.push('If you already own suitable gear, keep it in the plan. Check the missing specs or change one requirement at a time to see what limits the options.');
   return {
     title:'No verified complete-system match yet',
     reason:reason.slice(0,2),

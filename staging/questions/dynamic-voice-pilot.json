@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "Preview-only presentation-string candidates; no logic or data changes",
+  "status": "Canonicalized in tracked runtime source on draft release branch; exact before/after retained for reversible parity checks.",
   "patches": [
     {
       "path": "system-builder/beginner-output.mjs",
@@ -770,5 +770,6 @@
       "after": "Here is a possible setup.",
       "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
     }
-  ]
+  ],
+  "canonical": true
 }

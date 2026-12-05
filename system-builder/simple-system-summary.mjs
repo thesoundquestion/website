@@ -31,14 +31,14 @@ export function explainSimpleSystem(item={},request={},isFirst=false){
   const fitsRoom=Array.isArray(item.places)&&item.places.includes(request.useCase);
   const place=fitsRoom?'your '+room+(distance?' at around '+request.distanceFt+' ft':''):'a different listening setup';
   const context=isFirst
-    ?(fitsGoal?'This is our first example for '+focus+' in '+place+'. '
-      :'This is a system option worth exploring for '+place+'. ')
-    :(fitsGoal?'Another option to explore for '+focus+' in '+place+'. '
+    ?(fitsGoal?'Our first example for '+focus+' in '+place+'. '
+      :'An option worth exploring for '+place+'. ')
+    :(fitsGoal?'Another option for '+focus+' in '+place+'. '
       :'A different way to build a system for '+place+'. ');
   const reason=String(item.why||'').trim();
-  const why=context+(reason||'It is a system idea, not an exact performance match.');
+  const why=context+(reason||'A starting point, not a confirmed performance match.');
   const connection={
-    passive_separates:'Connect the music source to the amplifier, then connect the amplifier to the passive speakers with speaker wire.',
+    passive_separates:'Source to amp, then speaker wire from the amp to the passive speakers.',
     consumer_powered_pair:'Connect a compatible music source to the powered pair. The speakers already have an amplifier built in.',
     active_studio:'Connect a suitable stereo source and volume control to both powered monitors. Check how both speakers receive power.',
     headphone_first:'Connect to a suitable headphone output on your music player. A separate headphone amplifier is not automatically required.',
@@ -49,10 +49,10 @@ export function explainSimpleSystem(item={},request={},isFirst=false){
     :item.ownershipBlocker||item.loadCaution||item.sourceCaution||'';
   const fitNotes=[];
   if(!fitsRoom)fitNotes.push('This example is not documented for your selected '+room+' use.');
-  if(!fitsGoal)fitNotes.push('We do not have enough information to say how well this system meets your '+focus+' priority.');
+  if(!fitsGoal)fitNotes.push('We cannot yet tell how well this meets your '+focus+' priority.');
   const priceNote=request.budget!==null&&Number.isFinite(request.budget)&&
     !Number.isFinite(item.subtotal)
-    ?'We do not have a confirmed total price in your region, so we cannot say whether this fits your budget.'
+    ?'The local total is unconfirmed, so we cannot establish budget fit.'
     :null;
   return {
     title:friendlySystemName(item),why,connection,

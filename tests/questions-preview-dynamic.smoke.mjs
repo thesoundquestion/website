@@ -1,9 +1,25 @@
 // Run after generating the isolated package. Compare the original and preview
 // presentation models for identical structured decisions under the same inputs.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,cpSync,rmSync,mkdtempSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {recoverDynamicBaseline} from '../scripts/questions-preview-dynamic-voice.mjs';
 const root=new URL('../',import.meta.url),preview=new URL('staging/questions-preview-output/',root);
-const pairs=async p=>[await import(new URL(p,root)),await import(new URL(p,preview))];
+const oldPlan=JSON.parse(readFileSync(new URL('staging/questions/dynamic-voice-pilot.json',root),'utf8'));
+assert.equal(oldPlan.canonical,true);
+const baselineDir=mkdtempSync(path.join(tmpdir(),'tsq-voice-baseline-'));
+const baseline=pathToFileURL(baselineDir+'/');
+try{
+cpSync(preview,baseline,{recursive:true});
+for(const name of new Set(oldPlan.patches.map(x=>x.path))){
+  const canonical=readFileSync(new URL(name,root),'utf8');
+  const packaged=readFileSync(new URL(name,preview),'utf8');
+  assert.equal(packaged,canonical,name+' package differs from canonical');
+  writeFileSync(new URL(name,baseline),recoverDynamicBaseline(canonical,oldPlan.patches.filter(x=>x.path===name)));
+}
+const pairs=async p=>[await import(new URL(p,baseline)),await import(new URL(p,preview))];
 const strip=(x,keys)=>Object.fromEntries(Object.entries(x).filter(([k])=>!keys.includes(k)));
 let cases=0;
 function compare(a,b,keys){assert.deepEqual(strip(a,keys),strip(b,keys));cases++;}
@@ -67,13 +83,5 @@ for(const item of EXAMPLES){
   compare(hOld.recommendationHeadroom(item,req,catalog),hNew.recommendationHeadroom(item,req,catalog),['summary','detail','basis']);
  }
 }
-const oldPlan=JSON.parse(readFileSync(new URL('staging/questions/dynamic-voice-pilot.json',root),'utf8'));
-for(const path of new Set(oldPlan.patches.map(x=>x.path))){
- const original=readFileSync(new URL(path,root),'utf8');
- const packaged=readFileSync(new URL(path,preview),'utf8');
- assert.notEqual(original,packaged,path);
- let recovered=packaged;
- for(const patch of oldPlan.patches.filter(x=>x.path===path).reverse())recovered=recovered.replace(patch.after,patch.before);
- assert.equal(recovered,original,path+' changed outside approved literals');
-}
-console.log('PASS: '+cases+' original/preview output comparisons; all dynamic files reversible; changed copy exercised');
+console.log('PASS: '+cases+' baseline/canonical output comparisons; all dynamic files reversible; changed copy exercised');
+}finally{rmSync(baselineDir,{recursive:true,force:true});}

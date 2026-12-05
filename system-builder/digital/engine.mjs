@@ -86,7 +86,7 @@ function headphones(c,q){
    const receiver=q.dac?dac:output;
    if(!digitalPorts(receiver,'inputs').includes(q.output))z.missing.push(digitalSignal(q.output)?'Confirm a matching digital input with conversion or choose a compatible DAC':'Confirm a matching analogue line input and adapter if needed');
    if(q.output!=='bluetooth')supply(z,ports[q.output]+' lead');
-   else z.warnings.push('Verify Bluetooth pairing, actual reception support and playback delay. No signal cable is needed for wireless audio.');
+   else z.warnings.push('Check Bluetooth reception, pairing and playback delay. No signal cable is needed.');
    if(q.dac){
     supply(z,'Stereo line lead from converter to headphone device');
     if(!digitalPorts(dac,'outputs').includes('rca')||!digitalPorts(output,'inputs').includes('rca'))z.missing.push('Confirm the converter line output and headphone amplifier line input');
@@ -126,7 +126,7 @@ function withSub(c,q,z){
  if(r.status==='incompatible')z.blocked.push(r.text);
  else if(!r.compatible)z.missing.push('Confirm matching output and input levels. Never connect speaker terminals to a line input.');
  if(r.wiring)z.warnings.push(r.wiring);
- if(!r.highPassVerified&&q.bassMode!=='full')z.warnings.push('Do not assume the subwoofer relieves the main speakers of deep bass. Check the actual filter settings.');
+ if(!r.highPassVerified&&q.bassMode!=='full')z.warnings.push('Check the actual filters. The crossover on the sub may leave the bass sent to the mains unchanged.');
  z.warnings.push(r.text,r.mains||'Confirm whether the main speakers still receive full bass.', 'Keep the main signal path. Confirm that bass volume follows your listening volume.');
  supply(z,r.cable||'Subwoofer connection lead (confirm type before purchase)');
  supply(z,'Subwoofer power or required amplification (check package)');
@@ -160,7 +160,7 @@ function speakerPlan(c,q){
  const outs=digitalPorts(source,'outputs');
  if(source&&signal&&!outs.includes(signal)){const message='The selected output is not documented for '+source.model+'. Confirm its actual audio output before connecting.';warnings.push(message);missing.push('Verified music player output');}
  if(signal==='arc'){warnings.push('Connect the TV socket specifically labelled ARC or eARC to an audio receiver supporting audio return. Ordinary HDMI inputs do not establish ARC. Start with stereo PCM and verify TV audio settings, control and format support.');}
- if(signal==='network'){missing.push('Actual audio output from the network player');warnings.push('Wi-Fi or Ethernet brings music to a streamer; choose its actual audio output to the next component.');signal='';}
+ if(signal==='network'){missing.push('Actual audio output from the network player');warnings.push('Wi-Fi or Ethernet brings music to the streamer. Choose the audio output that connects it to the next device.');signal='';}
  const receiving=lookup(q.topology==='powered'?'speaker':'amp');
  const amp=lookup('amp'), dest=amp?vinylDestination(c,amp.id):null;
  const mono=dest?.monoblock===true;
@@ -194,7 +194,7 @@ function speakerPlan(c,q){
  if(q.controller){
   const controller=selected('controller','volume controller');
   if(q.controller===q.source||q.controller===q.dac&&q.dac!=='manual')blocked.push('The same selected device cannot be counted twice. Use its built-in volume function instead.');
-  if(controller&&signal&&!digitalPorts(controller,'inputs').includes(signal))warnings.push('Confirm that the controller accepts the selected signal. Its matching input is not documented.');
+  if(controller&&signal&&!digitalPorts(controller,'inputs').includes(signal))warnings.push('We have no documented matching input on the controller. Confirm it accepts this signal.');
   if(controller&&!digitalPorts(controller,'outputs').includes('rca'))warnings.push('Confirm a variable RCA line output on the controller.');
   if(signal)cable(ports[signal]+' cable');
   signal='rca';
@@ -204,14 +204,14 @@ function speakerPlan(c,q){
  if(externalPoweredControl&&!selectedControl)missing.push('Variable volume controller');
  if(externalPoweredControl&&selectedControl&&mode==='fixed')blocked.push('Do not use fixed or bypass output when the separate controller is your only volume adjustment.');
  if(externalPoweredControl&&selectedControl&&!mode)missing.push('Confirm variable volume output');
- if(q.topology==='powered'&&receiving&&poweredDest?.volume!==true&&q.poweredVolume==='speaker')warnings.push('Check the speaker manual for usable listening-volume adjustment, not just an input sensitivity trim.');
+ if(q.topology==='powered'&&receiving&&poweredDest?.volume!==true&&q.poweredVolume==='speaker')warnings.push('Check the manual for a usable volume control, not just an input sensitivity trim.');
  const volume=selectedControl?'Volume is controlled by the selected '+selectedControl+'. Use adjustable output, not fixed/bypass, when feeding a power amplifier. Start at low volume.':
   powerOnly?'A power amplifier needs a separate adjustable line-level volume control.':
   dest&&!dest.conditional&&dest.volume?'Adjust volume on the selected amplifier.':
   q.topology==='powered'&&receiving&&vinylDestination(c,receiving.id)?.volume?'Adjust volume on the powered speaker system.':'Confirm where volume is controlled before playback.';
  if(powerOnly&&!selectedControl){missing.push('Variable volume controller');chain.push('Required: volume controller');}
  if(powerOnly&&selectedControl){if(mode==='fixed')blocked.push('Fixed or bypass output into a power amplifier is not a safe volume-control path. Select variable output or use a separate controller.');else if(mode!=='variable')missing.push('Confirm variable volume output');}
- if(powerOnly&&selectedControl&&mode==='variable')warnings.push('Verify the selected device is actually in adjustable preamp mode and turn its volume down before enabling the power amplifier.');
+ if(powerOnly&&selectedControl&&mode==='variable')warnings.push('Confirm adjustable preamp mode and turn the volume down before enabling the power amp.');
  if(q.topology==='powered'){
   if(q.amp)blocked.push('Do not connect a separate speaker amplifier to powered speakers. Change the system type or clear the amplifier.');
  }else selected('amp','speaker amplifier',mono?2:1);
@@ -233,15 +233,15 @@ function speakerPlan(c,q){
   if(end.blocked)blocked.push('The published speaker load conflicts with the selected amplifier. Do not connect this combination.');
   if(end.speaker&&end.amp)warnings.push(...end.details);
  }else if(sp){
-  if(single){warnings.push('Use the selected single powered cabinet; confirm whether it accepts both channels and how the stereo recording is mixed. Never short left and right outputs together.');}
+  if(single){warnings.push('Check whether the single powered cabinet accepts both channels and how it mixes stereo. Never short left and right outputs together.');}
   else if(boxedPair){warnings.push('Use the documented stereo input and connect the companion speaker as the manufacturer describes; do not attach an external speaker amplifier.');}
-  else{warnings.push('For two individually powered monitors, route left and right line-level channels separately. Confirm the matching input connectors, channel assignment and power for each cabinet. Do not use speaker-level outputs.');}
+  else{warnings.push('Send left and right line-level signals separately to the powered monitors. Check connectors, channel assignment and power for each cabinet. Do not use speaker-level outputs.');}
  }
  if(!q.controller&&!powerOnly&&(!dest||dest.conditional)&&!(q.topology==='powered'&&receiving&&vinylDestination(c,receiving.id)?.volume))warnings.push('Confirm usable volume adjustment on the selected equipment.');
  if(portable){
   cable('Charging / power supply (confirm package contents)');
   if(sp?.facts?.batteryPowered?.value!==true)missing.push('Confirm actual battery operation, charging and runtime for the selected portable speaker; a Bluetooth input does not establish battery power.');
-  warnings.push('Check operating time at your listening level and outdoor rating. Do not assume mains-powered speakers work away from an outlet.');
+  warnings.push('Check battery run time at your listening level and the outdoor rating. Do not assume mains-powered speakers work away from an outlet.');
  }else {cable('Power leads / required power supplies (confirm package contents)');}
  if(pa){warnings.push('Check audience coverage, placement, safe mounting, clean output and venue power. Cabinet count alone does not establish usable loudness.');if(q.topology==='powered')cable('Rated PA speaker mounting (if needed)',single?1:2);}
  if(special&&q.topology==='powered'&&!q.speakerUnits)missing.push('Choose one cabinet, two separate cabinets or a boxed pair.');

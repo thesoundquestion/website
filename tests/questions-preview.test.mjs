@@ -121,15 +121,17 @@ test('site-wide voice calibration patches preserve exact anchors, links, scripts
 });
 
 test('dynamic voice replacements only change reversible literal prose',async()=>{
-  const {applyDynamicCopy}=await import('../scripts/questions-preview-dynamic-voice.mjs');
+  const {applyDynamicCopy,recoverDynamicBaseline}=await import('../scripts/questions-preview-dynamic-voice.mjs');
   const plan=JSON.parse(read('staging/questions/dynamic-voice-pilot.json'));
+  assert.equal(plan.canonical,true);
   const pages=new Map();
-  for(const p of plan.patches){
-    const original=pages.get(p.path)||read(p.path);
-    const next=applyDynamicCopy(original,p);
-    assert.notEqual(next,original);
-    assert.equal(next.replace(p.after,p.before),original);
-    pages.set(p.path,next);
+  for(const file of new Set(plan.patches.map(p=>p.path))){
+    const canonical=read(file),patches=plan.patches.filter(p=>p.path===file);
+    let original=recoverDynamicBaseline(canonical,patches);
+    assert.notEqual(original,canonical);
+    for(const p of patches)original=applyDynamicCopy(original,p);
+    assert.equal(original,canonical);
+    pages.set(file,canonical);
   }
   assert.equal(pages.size,new Set(plan.patches.map(p=>p.path)).size);
   assert.ok(pages.size>=9);

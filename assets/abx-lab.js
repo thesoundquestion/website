@@ -105,7 +105,7 @@ return res.json();
 function setMode(value,preferred){mode=value;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));updateChoices(preferred);reset();recordSelection()}
 modes.forEach(([id,label])=>{const b=el('button',{type:'button','data-mode':id},label);b.onclick=()=>setMode(id);tabs.append(b)});
 function render(){
-const spec=testId?tests[testId]:null;meta.textContent=spec?spec.note:'No comparisons at this level in this lab. Choose Training or visit another Listening Lab.';
+const spec=testId?tests[testId]:null;meta.textContent=spec?spec.note:'No comparisons at this level. Try Training or another Listening Lab.';
 configureLessonLink();
 const scored=mode!=='training';
 const total=scored?(mode==='advanced'?20:10):10;
@@ -234,10 +234,10 @@ async function startPractice(){
     return;
   }
   session={practice:true,total:mode==='advanced'?20:10};
-  scoreboard.textContent='Practice ready. Play A, B and X, then choose your answer.';
+  scoreboard.textContent='Ready. Listen to A, B and X, then identify X.';
   newPracticeTrial();
  }catch{
-  if(myVersion===version){live=null;session=null;prepareFailed=true;scoreboard.textContent='Could not prepare the practice recordings. Check your connection and try again.'}
+  if(myVersion===version){live=null;session=null;prepareFailed=true;scoreboard.textContent='The practice recordings could not load. Check your connection and try again.'}
  }finally{
   stagedBuffer?.dispose();
   if(myVersion===version){pending=false;render()}
@@ -268,7 +268,7 @@ try {
  session={id:data.sessionId,controlKey:data.controlKey,token:data.roundToken,total:data.total};
  live=await prepareScoredTrial(data.urls,{initial:true});
  if(myVersion!==version)return;
- scoreboard.textContent='Listening game underway. You can replay A, B and X freely; results appear after the final answer.';
+ scoreboard.textContent='Replay A, B and X as often as you like. Results appear after the last answer.';
 }catch{
  if(myVersion===version){session=null;live=null;prepareFailed=true;scoreboard.textContent='This challenge could not start. Check your connection or use Training.'}
 }finally{if(myVersion===version){pending=false;render()}}
@@ -318,7 +318,7 @@ async function play(slot){
   else if(wasSelected)audio.pause();
   if(myTurn!==playGeneration)return;
   Object.entries(playButtons).forEach(([key,b])=>b.setAttribute('aria-pressed',String(key===slot)));
- }catch{if(myTurn===playGeneration)scoreboard.textContent='Playback failed or was blocked. Press the same listening button again.'}
+ }catch{if(myTurn===playGeneration)scoreboard.textContent='Playback failed or was blocked. Try the same button again.'}
 }
 for(const [slot,btn] of Object.entries(playButtons))btn.onclick=()=>play(slot);
 async function applyServerProgress(data){
@@ -376,7 +376,7 @@ async function submit(guess){
    if(!resumed.complete)scoreboard.textContent='Connection recovered; round status synchronized.';
   }catch{
    locked=false;
-   scoreboard.textContent='Connection interrupted. The current trial is preserved; retry your answer when connected.';
+   scoreboard.textContent='Connection interrupted. Your current trial is saved; retry your answer when connected.';
   }
  }finally{pending=false;render()}
 }

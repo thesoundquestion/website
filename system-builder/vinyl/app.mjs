@@ -258,7 +258,7 @@ function render(){describe();memory?.save();const chosen=selection();
  label.append(select);box.append(label,node('p','These options have documented signal connections for this proposed setup. They are not ranked by price or sound. Check cartridge loading, actual model configuration and local price before buying.'));
  }else if(proposed){
  $('verdict').textContent='Your proposed vinyl setup';
- $('message').textContent='Here is a documented way to put your selected equipment together, using the standard cartridge. This is a proposed setup, not a check of an unknown installed cartridge.';
+ $('message').textContent='This documented route assumes the standard cartridge. It does not verify an unknown cartridge already installed on your turntable.';
  box.append(node('p','Standard cartridge: '+plan.cartridge+'. '+(plan.assumedCartridge?'If this is a used record player or the cartridge has been changed, confirm which one is fitted before connecting.':'No replacement cartridge is needed for the standard configuration.')));
  const d=VINYL_DESTINATIONS.find(x=>x.id===q.destinationId);
  box.append(node('p',q.stageId!=='none'?'Separate phono preamp to use: '+item(q.stageId).model+'.':q.input==='phono_mm'?'No separate phono preamp required: '+d.model+' already has one built in.':'No separate phono preamp required: the record player has one built in.'));
@@ -305,7 +305,7 @@ if(previous){
  $('vinyl-budget').value=previous.budget||'';
  for(const x of document.querySelectorAll('[data-owned]'))x.checked=previous.owned?.includes(x.dataset.owned)&&!!selection()[x.dataset.owned];
 }
-describe();$('check').disabled=false;if($('deck').value)render();$('status').textContent=guideSystem==='powered'?'You chose powered speakers. Confirm the exact receiving model and input.':['receiver','passive'].includes(guideSystem)?'You chose a receiver or passive speaker system. Confirm the exact amplifier and input.':'Select your equipment and check the signal path.';}catch{$('status').textContent='Equipment catalogue unavailable. No connection verdict can be shown.';}}
+describe();$('check').disabled=false;if($('deck').value)render();$('status').textContent=guideSystem==='powered'?'You chose powered speakers. Confirm the exact receiving model and input.':['receiver','passive'].includes(guideSystem)?'You chose a receiver or passive speaker system. Confirm the exact amplifier and input.':'Choose your gear and follow the signal path.';}catch{$('status').textContent='The catalogue did not load. We cannot check the connections.';}}
 $('vinyl-form').addEventListener('submit',e=>{e.preventDefault();if(catalog){render();$('verdict').focus();}});for(const id of fields)$(id).addEventListener('change',()=>{if(catalog){if(id==='deck'||id==='cartridge')$('buy-replacement').checked=false;if(id==='cartridge'){const ownedCart=document.querySelector('[data-owned="cartId"]');if(ownedCart)ownedCart.checked=false;}const key=Object.keys(selectedFields).find(k=>selectedFields[k]===id);const owned=document.querySelector('[data-owned="'+key+'"]');if(owned)owned.checked=false;describe();render();}});for(const el of document.querySelectorAll('#vinyl-deck-used,#vinyl-package,#volume-choice,#volume-kind,#vinyl-region,#vinyl-budget,[data-owned]'))el.addEventListener('change',()=>{if(el.id==='volume-choice')document.querySelector('[data-owned="volumeControlId"]').checked=false;if(el.id==='vinyl-region')$('vinyl-budget').value='';if(catalog&&$('deck').value)render();else memory?.save();});
 $('vinyl-form').addEventListener('input',event=>{
  const id=event.target.id;

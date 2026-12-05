@@ -35,7 +35,7 @@ export function recommendationHeadroom(item={},request={},catalog=null){
           rounded(continuous)+' dB continuous':' · sustained output unknown')
       :estimate.practical
         ?estimate.practical.summary+' Listening estimate. No verified dB margin.'
-        :'Numeric headroom not verified: no comparable maximum acoustic SPL rating';
+        :'Headroom unverified: no comparable maximum SPL rating';
     return {
       kind:'powered',status:estimate.status,summary,source:estimate.source,
       reviewSource:estimate.practical?.reviewUrl||null,
@@ -89,8 +89,8 @@ export function recommendationHeadroom(item={},request={},catalog=null){
         }
       }
       return {kind:'passive',status:'unverified',
-        summary:'Headroom not numerically verified from saved ratings',
-        detail:'A matching continuous amplifier rating and a referenced speaker sensitivity are required. No other-load wattage or speaker sensitivity is guessed.',
+        summary:'Not enough saved evidence to verify headroom',
+        detail:'We need a continuous amp rating at this load and a speaker sensitivity with its reference. We do not guess either value.',
         link:url,linkText:'Open prefilled System Check',target};
     }
     const wattsAtReference=values.basis==='voltage'?2.83**2/values.load:1;
@@ -109,7 +109,7 @@ export function recommendationHeadroom(item={},request={},catalog=null){
     };
   }
   return {kind:'other',status:'unverified',target,
-    summary:'No applicable speaker-headroom estimate for this system type',
-    detail:'No suitable acoustic output reference recorded for this configuration.',
+    summary:'No speaker-headroom estimate for this setup',
+    detail:'No suitable acoustic output reference is recorded for this setup.',
     link:'/system-check/',linkText:'Explore System Check'};
 }

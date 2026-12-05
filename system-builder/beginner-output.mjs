@@ -8,16 +8,16 @@ import {explainSetupWorkflow} from './setup-workflow.mjs';
 
 const architectures=Object.freeze({
   passive_separates:{
-    path:'The music player plugs into an amplifier, which powers the two speakers. These speakers need a separate amplifier because they do not have one built in.',
-    check:'Before connecting, check the amplifier manual to see which speakers it can handle. Check the actual input sockets and whether it can play cleanly at the volume you want.'
+    path:'The player connects to the amp, which powers both passive speakers. They need that separate amplifier.',
+    check:'Check the amp manual for supported speaker loads, the inputs you need and clean output at your listening level.'
   },
   consumer_powered_pair:{
-    path:'Your music player connects straight to the powered speakers. Their amplifier is already built in, so you do not need to buy a separate amplifier to power them.',
-    check:'Check that the price includes both speakers, that they accept your music player’s connection and that you can adjust the volume. Never connect the speaker outputs of another amplifier to their ordinary audio input.'
+    path:'Connect a compatible player to the powered speakers. The amp is built in, so you do not need another one.',
+    check:'Check the pair price, player connection and volume control. Never connect another amp’s speaker outputs to their ordinary audio inputs.'
   },
   active_studio:{
     path:'Your music player connects to two powered studio speakers. Each speaker has its own amplifier; you do not need a separate speaker amplifier.',
-    check:'Make sure you are buying TWO speakers. Some studio monitors are sold one at a time. Check that you have the right audio connections, a way to control volume and power for each speaker. Never connect an external amplifier’s speaker output to these speakers’ audio inputs.'
+    check:'Some monitors are sold individually. Check the price for two, the signal connections, volume control and power for each. Never connect amp speaker outputs to their audio inputs.'
   },
   headphone_first:{
     path:'Your phone, computer or music player needs a suitable headphone output. Choose headphones that fit comfortably and suit where you listen.',
@@ -64,8 +64,8 @@ export function explainBeginnerOption(item,request={}){
   const goal=plainGoals[request?.goal]||'your selected listening needs';
   const noDirectGoal=item?.editorialGoalFocus===false;
   const goalExplanation=curated?'':noDirectGoal
-    ?'This is another system type to compare. We do not have proof that it best fits your main listening goal.'
-    :'We included this option because it is listed as a possible fit for '+goal+'. That is a starting point, not a listening test or a promise of sound quality.';
+    ?'This system type may suit your needs too. We have not verified that it meets your main listening goal better than the other options.'
+    :'This example is a possible fit for '+goal+'. It is a starting point, not a listening test or sound-quality guarantee.';
   // Describe the actual evidence instead of implying every pair hides a problem.
   const reason=documentedAmp?text(item.amplifierReason):
     item?.upgradeComparedTo&&item?.speakerRationale?text(item.speakerRationale):
@@ -78,7 +78,7 @@ export function explainBeginnerOption(item,request={}){
     item?.architecture==='consumer_powered_pair'?
       'These speakers already contain amplification. This is a simpler setup with fewer separate boxes, as long as your player can connect to them.':
     item?.architecture==='passive_separates'?
-      'This example includes a separate amplifier and passive speakers. That is a complete starting layout for stereo playback, but the exact models still need checking.':
+      'A separate amp and passive speakers give us a stereo layout. We still need to check the exact models.':
     item?.architecture==='headphone_first'?
       'This is a headphone-based listening option. Check comfort, the source connection and volume before buying extra equipment.':
       'This equipment type could suit what you want to do, but we still need to check the actual devices.';
@@ -94,9 +94,9 @@ export function explainBeginnerOption(item,request={}){
     item?.sourceBatteryCaution?'This system requires mains power.':'',
     item?.bassSetup?'If you add a subwoofer, check how to connect it and include the extra cost.':''
   ]):unique([
-    item?.ownershipBlocker?'The equipment you selected may not fit this setup. Check the warning in the detailed notes before connecting anything.':'',
+    item?.ownershipBlocker?'Check the warning in the detailed notes before connecting. Your selected gear may not suit this setup.':'',
     pairing?.demandingMinimum?
-      'These speakers may be harder for your amplifier to drive than the main rating suggests. Get the exact model manuals or manufacturer advice before connecting.':'',
+      'These speakers may play quietly on some amps and still present a demanding load on peaks. Check the exact load limits in both manuals or ask the manufacturers before connecting.':'',
     pairing?.manufacturerNominalGuidance&&!pairing.demandingMinimum?
       'Next, make sure the system can play at the level you want in your room. The speaker rating alone does not tell us how loud it will get.':
       pairing?.plainNext,
@@ -105,13 +105,13 @@ export function explainBeginnerOption(item,request={}){
     item?.sourceCaution?
       'Your music player may not plug straight into this setup. Check the audio output on the player and the input on the amplifier or speakers.':'',
     externalInput?
-      'A different plug does not always fix a connection problem. You might need a device that converts the signal.':'',
+      'A different plug may not be enough. You may need to convert the signal.':'',
     item?.pathwayCaution?
       'Some of your existing equipment may not fit the system type you selected. Check the detailed explanation before buying.':'',
     item?.sourceBatteryCaution?
       'Check whether this setup can run on batteries if you need to use it away from a power outlet.':'',
     item?.levelCaution||item?.placementCaution?
-      'Check that the system can play clearly at your normal listening distance and volume. A watt rating alone cannot tell us that.':'',
+      'Check clean output at your seat and usual level. Watts alone do not tell us that.':'',
     item?.sceneCaution?
       'Check whether this equipment fits the room or outdoor space where you will use it.':'',
     pairing?.manufacturerNominalGuidance&&!pairing.demandingMinimum?'':architecture.check,
@@ -131,9 +131,9 @@ export function explainBeginnerOption(item,request={}){
   }else if(fit?.amp&&fit?.speaker){
     matchingEvidence=fit.amp.exact&&Number.isFinite(fit.amp.watts)&&Number.isFinite(fit.amp.ohms)
       ?'The amplifier is rated at '+fit.amp.watts+' W/channel into '+fit.amp.ohms+' Ω in a published test. In everyday terms, that tells us how much electrical power it supplied under those test conditions. It does not prove how loudly these speakers will play in your room or whether they are a safe load.'
-      :'We have not found an amplifier power rating measured with the same electrical load these speakers are listed for. That does not make the system bad, but we need more information before calling it a good match.';
+      :'We have not found a power rating at this speaker load. That is missing evidence, not proof that your amp is inadequate. Check supported loads and clean output before relying on the pairing.';
   }else if(item?.architecture==='passive_separates'){
-    matchingEvidence='These speakers need an amplifier. This setup includes one, but we have not confirmed that this particular amplifier can safely drive them. Check the manuals before connecting.';
+    matchingEvidence='The setup includes an amp, but we have not confirmed it can safely drive these speakers. Check the manuals before connecting.';
   }else if(item?.architecture==='consumer_powered_pair'||item?.architecture==='active_studio'){
     matchingEvidence='The speakers have their own amplifier, so there is no separate speaker amplifier to match. We still need to check the music player’s connection, volume control and whether the price includes both speakers.';
   }else if(item?.architecture==='headphone_first'&&item?.headphoneAmpPlan?.components?.length){
@@ -145,7 +145,7 @@ export function explainBeginnerOption(item,request={}){
   }else if(item?.architecture==='headphone_first'&&item?.headphoneAmpPlan?.choice==='yes'){
     matchingEvidence='You asked for extra equipment, but we have not found a complete setup that we can confirm connects to your player. Check the connections before buying.';
   }else if(item?.architecture==='headphone_first'){
-    matchingEvidence='No separate amplifier is assumed. Check whether the source has a suitable headphone output and whether it can play these headphones cleanly and quietly at the listening level you use.';
+    matchingEvidence='Check for a suitable headphone output. It needs to drive these headphones cleanly and quietly at your usual level.';
   }else{
     matchingEvidence='This type of system could work for the activity you chose. We still need to check the actual connections and whether the pieces meet your needs.';
   }
@@ -153,11 +153,11 @@ export function explainBeginnerOption(item,request={}){
   const roles=parts.map(p=>(Number.isInteger(p.count)&&p.count>1?p.count+' × ':'')+
     p.name+(text(p.role)?' — '+p.role:''));
   const missing=unique([
-    !reuse&&!Number.isFinite(item?.subtotal)?'We do not have a current total price for everything in this setup in your region.':'',
+    !reuse&&!Number.isFinite(item?.subtotal)?'The current total price in your region is unknown.':'',
     item?.architecture==='active_studio'?'Check whether the price is for one speaker or two, and include any cables or volume control you need.':'',
     request?.subMode&&request.subMode!=='no_sub'&&!item?.bassSetup?'Any required subwoofer, crossover and connections must be budgeted separately.':'',
     item?.connectionStatus==='adapter_needed'?'A suitable converter/adapter and any required power/control hardware must be priced separately.':'',
-    item?.headphoneAmpPlan?.components?.length?'Added amplifier/DAC electronics have no verified current regional price in this total. The displayed headphone subtotal excludes them.':'',
+    item?.headphoneAmpPlan?.components?.length?'The headphone subtotal excludes the added amp/DAC. We have not verified its current local price.':'',
     text(item?.tradeoff)
   ]);
   const technicalEvidence=curated?
