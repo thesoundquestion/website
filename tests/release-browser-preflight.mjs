@@ -405,12 +405,18 @@ try {
    assert.equal(await page.locator('.sb-headphone-electronics-card').count(),0);
    assert.match(await page.locator('.sb-headphone-amp-result').innerText(),/No separate headphone amplifier requested/);
    await page.locator('#sb-headphone-amp-choice').selectOption('unsure');
-   await page.locator('#sb-headphone-dac-choice').selectOption('unsure');
-   await page.locator('#sb-actions button[type="submit"]').click();
-   assert.equal(await page.locator('.sb-headphone-electronics-card').count(),0);
-   assert.match(await page.locator('.sb-headphone-amp-result').innerText(),/help you decide/);
+    await page.locator('#sb-headphone-dac-choice').selectOption('unsure');
+    await page.locator('#sb-actions button[type="submit"]').click();
+    assert.match(await page.locator('.sb-headphone-electronics-card').first().innerText(),/FiiO K11/);
+    assert.doesNotMatch(await page.locator('.sb-headphone-card-electronics').first().innerText(),/Schiit Modi\+|JDS Labs Atom Amp 2/);
+    // Help-me-decide must not add hardware to an unverified existing receiver output.
+    await page.locator('#sb-headphone-source').selectOption('receiver_headphones');
+    await page.locator('#sb-actions button[type="submit"]').click();
+    assert.equal(await page.locator('.sb-headphone-electronics-card').count(),0);
+    assert.match(await page.locator('.sb-headphone-amp-result').innerText(),/dedicated headphone amplifier or DAC may offer no practical improvement/);
+    await page.locator('#sb-headphone-source').selectOption('computer_usb');
 
-   // Selecting a combined product explicitly turns the amplifier back on;
+    // Selecting a combined product explicitly turns the amplifier back on;
    // switching to speaker building disables the irrelevant questions.
    await page.locator('#sb-headphone-dac-choice').selectOption('combo');
    assert.equal(await page.locator('#sb-headphone-amp-choice').inputValue(),'yes');
