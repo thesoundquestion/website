@@ -433,8 +433,8 @@
         {
           "title": "Can it make things worse?",
           "paragraphs": [
-            "In a 2009 experiment, eight trained listeners rated five correction products and a hidden uncorrected reference, using one room and speaker/subwoofer system. Differences in preference and tonal balance broadly tracked the spatially averaged response.",
-            "A flatter graph doesn't necessarily mean you'll prefer the result. The study doesn't establish which modern system is best or how high in frequency you should correct; the target and the actual result in your room matter."
+            "In a 2009 experiment, eight trained listeners compared five room-correction configurations with a hidden uncorrected reference, at matched levels in one room. Three were preferred to no correction, one rated similarly and one rated worse. Measurements averaged around the listening seat helped explain those preferences.",
+            "The preferred responses in that study sloped gently downward toward the treble rather than being flat in the room. The result doesn't rank today's products or establish a universal correction range. Your target and the actual result matter."
           ],
           "sources": [
             "room"
@@ -544,7 +544,7 @@
         {
           "id": "tracing",
           "title": "AES: Tracing Distortion on Vinyl LPs",
-          "url": "https://www.aes.org/e-lib/download.cfm?ID=22236",
+          "url": "https://aes.org/publications/elibrary-page/?id=22236",
           "note": "Technical treatment of tracing geometry; does not diagnose a specific record or turntable."
         },
         {
@@ -591,7 +591,7 @@
           "title": "Why do some headphones need more drive?",
           "paragraphs": [
             "A high impedance rating doesn't automatically mean a headphone is hard to drive. How much sound it makes from an electrical signal (sensitivity) matters too, as do the voltage and current available. A sensitivity rating per volt isn't the same as one per milliwatt.",
-            "In one iFi ZEN CAN bench test, maximum output into 32 ohms was about 1.58 W below 1% distortion, falling to 0.425 W in its 0 dB gain mode. Gain affects available output and noise. That isn't a level you need to listen at."
+            "In one iFi ZEN CAN bench test, maximum output into 32 ohms was 1.58 W below 1% THD, compared with 0.425 W at 0 dB gain. The lower gain setting also had a better measured signal-to-noise ratio at the same reference output. More gain isn't automatically better, and these are test limits, not listening targets."
           ],
           "sources": [
             "ifi",
@@ -787,7 +787,7 @@
           "title": "The music may have changed before you pressed play",
           "paragraphs": [
             "A lossless stream can still sound different from your CD. A remaster can change the balance of instruments and the difference between quiet and loud passages; the same album title or artwork doesn't guarantee the same master.",
-            "Spotify's loudness normalization changes playback gain, with headroom constraints and limiting in its Loud setting. Turning a track down by a fixed amount preserves its internal dynamics; compression or limiting may change them. Check the settings as well as the edition."
+            "Spotify documents loudness normalization for compressed and lossless playback on supported devices. Normal mode targets −14 LUFS, subject to available headroom when raising quieter tracks; Loud mode can apply limiting. A fixed gain change preserves internal dynamics, but limiting may change them. Check settings and edition."
           ],
           "sources": [
             "level"
@@ -830,13 +830,13 @@
         {
           "id": "phono",
           "title": "Alva Duo manual",
-          "url": "https://manuals.cambridgeaudio.com/sites/default/files/manuals/alva_duo_a4_en.pdf#page=11",
+          "url": "https://www.cambridgeaudio.com/row/en/node/19427/printable/print",
           "note": "Example phono stage gain and equalization specifications."
         },
         {
           "id": "groove",
           "title": "Tracing Distortion on Vinyl LPs",
-          "url": "https://www.aes.org/e-lib/download.cfm?ID=22236#page=1",
+          "url": "https://aes.org/publications/elibrary-page/?id=22236",
           "note": "Tracing geometry is one mechanism, not a verdict on vinyl."
         }
       ],
@@ -892,7 +892,7 @@
         {
           "title": "What does the research show?",
           "paragraphs": [
-            "Welti and Devantier (2006) compared configurations using measured room responses. In one room, the best unoptimized pair reduced seat-to-seat bass variation compared with one sub. In another room it made variation worse; further optimization improved that result.",
+            "Welti and Devantier (2006) compared configurations using measured room responses. The best pair without further optimization reduced seat-to-seat variation in one room, but increased it in another. Optimizing that second room's pair reduced the variation below its single-sub reference, with about 2.6 dB less mean output.",
             "The study measures bass consistency, not which setup everyone likes best. The configuration with the smoothest spread across seats may also sacrifice some output."
           ],
           "sources": [
@@ -902,7 +902,7 @@
         {
           "title": "Start with the sub you have",
           "paragraphs": [
-            "Try different practical positions for the existing sub and check more than one seat. If you can measure, save separate sweeps for each candidate location. When you add another, compare the combined response at similar overall levels and adjust timing and gain using the equipment's available controls.",
+            "Try practical positions for the existing sub and check more than one seat. If measuring separate sub responses for alignment, use a common timing reference. Adjust delay and gain if supported, then measure the combined result across the seats. Compare at similar overall levels.",
             "If you're happy with the bass at one seat, more even coverage may not be your priority. Decide whether you want consistency elsewhere or the existing sub is running out of clean output. More power alone may do little for a deep cancellation."
           ],
           "sources": []
@@ -1228,7 +1228,7 @@
           "title": "A few guesses aren't the whole story",
           "paragraphs": [
             "In a fair ABX test with 16 independent choices, random guessing averages eight correct. Getting at least 12 has a probability of about 3.8% under that guessing model, provided the comparison and trial count were fixed in advance.",
-            "That's an illustration of chance, not a universal pass mark. A small test can miss a real but subtle effect. Repeating tests until one gives the answer you want also changes how you interpret the result. Decide the number of trials first."
+            "That's an illustration of chance, not a universal pass mark or the probability you imagined the difference. A small test can miss a subtle effect. Repeating tests until one succeeds changes the interpretation. Decide the trial count first."
           ],
           "sources": [
             "abx"
@@ -1310,7 +1310,7 @@
           "title": "The room also affects how long sound hangs around",
           "paragraphs": [
             "An absorptive panel can reduce reflected energy within the frequencies it is designed to absorb. How much depends on its material, depth, placement and the room. Thin foam is not a general solution to deep bass problems.",
-            "One room study compared the same twelve foam absorbers in different arrangements and found different decay and early-to-late energy results. The arrangement mattered as well as the amount of material. That's not a universal treatment recipe or preference result."
+            "A 2026 room study compared twelve arrangements of the same twelve foam absorbers (6 m² in total). Decay time and the balance of early and late sound varied with placement and source. The amount of material alone didn't establish the result; this was one room, not a universal recipe or preference test."
           ],
           "sources": [
             "abs",
@@ -1939,7 +1939,7 @@
           "title": "What should you listen for?",
           "paragraphs": [
             "Some encoding artifacts are easier to notice around sharp attacks, cymbal textures or complicated passages. Rather than expecting an entire recording to sound obviously worse, try a short section where you think you hear something different.",
-            "A public AAC listening test from 2011 compared several codec configurations around 96 kbps using multiple excerpts. Results varied with material and encoder. That's not a lossless-versus-MP3 test or evidence about today's streaming services.",
+            "A 2011 public AAC listening test compared five codec configurations around 96 kbps across 20 excerpts. Participants graded quality rather than identifying an unknown lossless file. Results varied with material and encoder; this doesn't establish what you'll hear on today's streaming services.",
             "A 320 kb/s MP3 uses roughly 23% of the raw data rate of stereo 16-bit, 44.1 kHz PCM. That's a data-rate comparison, not a percentage of quality. An encode may be perceptually transparent under particular listening conditions; failing to distinguish it in a small test doesn't prove universal transparency."
           ],
           "sources": [
@@ -2166,7 +2166,7 @@
           "title": "What can a measurement explain?",
           "paragraphs": [
             "Frequency response shows the balance of frequencies under stated conditions. Distortion measurements show unwanted components added to the signal, while output tests describe what an amplifier can deliver. These are useful when investigating a specific listening difference.",
-            "Loudspeaker research has found that combinations of measurements from several angles can help explain group preferences. The response at one angle or one seat is not a complete description of the speaker in a room."
+            "Toole's 1986 loudspeaker study related multi-angle response measurements to fidelity ratings from 28 selected consistent listeners using conventional forward-facing speakers in mono. Those findings help explain group ratings, not your personal preference or every speaker in every room."
           ],
           "sources": [
             "speaker"
@@ -2175,12 +2175,13 @@
         {
           "title": "Predicting preference is not the same as measuring accuracy",
           "paragraphs": [
-            "A 2018 headphone preference study used virtual reproductions played through one headphone. Its statistical model related response to group ratings from 130 listeners. That supports group-level prediction under those conditions, not individual prediction accuracy or a test of every physical headphone difference.",
-            "Distortion studies also use different signals and tasks. A single THD number doesn't capture the spectrum, masking or listening conditions. Even when a difference is audible, it needn't be unpleasant."
+            "A 2018 study used one headphone to reproduce the response of 31 models for 130 Harman employees. Its statistical model related response to group preference ratings. It didn't reproduce physical fit, leakage or nonlinear distortion, and group prediction isn't a guarantee of your preference.",
+            "Distortion studies use different signals and tasks. THD tracked detection well in a 2026 headphone study, while a music-based distortion measure tracked similarity ratings better. Neither task establishes preference. A single THD number doesn't capture the spectrum or masking."
           ],
           "sources": [
             "pref",
-            "dist"
+            "dist",
+            "nonlin"
           ]
         },
         {
@@ -2210,6 +2211,12 @@
           "title": "Auditory Perception of Nonlinear Distortion",
           "url": "https://aes.org/publications/elibrary/elibrary-page/?id=12465",
           "note": "Simulated nonlinear distortion study; correlations depend on stimuli and selection, no general THD threshold."
+        },
+        {
+          "id": "nonlin",
+          "title": "Olive and Lelièvre: The Perception and Measurement of Nonlinear Distortion in Headphones (2026)",
+          "url": "https://www.aes.org/publications/elibrary-page/23209.pdf",
+          "note": "AES 10263; recorded headphone distortion, adaptive identification and similarity tasks, not preference or safe listening-level guidance."
         }
       ],
       "links": [
