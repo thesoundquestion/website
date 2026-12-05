@@ -9,7 +9,10 @@ try{
   for(const width of [320,390,768,1365]){
     const page=await browser.newPage({viewport:{width,height:900}});
     const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-    await page.goto(url+'/questions/');
+    await page.goto(url+'/');
+    assert.ok(await page.locator('.home-quick-links a[href="/questions/"]').isVisible());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'homepage overflow '+width);
+    await page.locator('.home-quick-links a[href="/questions/"]').click();
     await page.locator('[data-controls]').waitFor({state:'visible'});
     assert.equal(await page.locator('[data-question]:visible').count(),total);
     await page.locator('#q-search').fill('do i need a stereo amplifier if i already have a receiver');
@@ -48,6 +51,12 @@ try{
     assert.ok(await audit.locator(target).isVisible(),a.slug+' source not revealed');
     assert.ok(await audit.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),a.slug+' overflow');
   }
+  await audit.goto(url+'/decoder/amplifier-power/');
+  const aside=audit.locator('.q-lesson-links');
+  assert.ok(await aside.isVisible());
+  assert.equal(await aside.locator('a').count(),3);
+  await aside.locator('a[href="/questions/avr-vs-stereo-amplifier/"]').click();
+  assert.match(await audit.locator('h1').innerText(),/receiver/i);
   assert.deepEqual(errors,[]);
   await audit.close();
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});

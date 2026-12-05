@@ -1,0 +1,12 @@
+/* Copied-preview only: keep existing production styling untouched. */
+.home-simple .home-quick-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-simple .home-quick-links a[href="/questions/"]{--home-accent:#f2c789;background:linear-gradient(135deg,#3b3029,#242b39 62%,#101e2f)}
+.home-simple .home-quick-links a[href="/labs/"]{--home-accent:#9bd6c6;background:linear-gradient(135deg,#173b41 0%,#102d35 55%,#0c1e2e 100%)}
+.home-simple .home-quick-links a[href="/tools/"]{--home-accent:#aebaff;background:linear-gradient(135deg,#26364f 0%,#182a41 55%,#0d1b2d 100%)}
+.q-lesson-links{box-sizing:border-box;border-block:1px solid var(--line);padding:1.15rem 0;margin:2rem auto}
+.q-lesson-links h2{font-size:1.2rem;margin:0 0 .65rem;color:var(--text)}
+.q-lesson-links ul{margin:0;padding-left:1.25rem;display:grid;gap:.4rem}
+.q-lesson-links a{color:var(--blue);text-underline-offset:3px}
+.q-lesson-links a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:1050px){.home-simple .home-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.home-simple .home-quick-links{grid-template-columns:1fr}}

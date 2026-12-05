@@ -29,7 +29,11 @@ jobs:
       - name: Create separate development preview
         run: node scripts/build-questions-preview.mjs
       - name: Confirm preview did not enter production output
-        run: test ! -e site-dist/questions
+        run: |
+          test ! -e site-dist/questions
+          test ! -e site-dist/assets/questions-integration.css
+          ! grep -q 'href="/questions/"' site-dist/index.html
+          grep -q 'href="/questions/"' staging/questions-preview-output/index.html
       - name: Install existing browser test runner
         run: npm install --no-save --no-package-lock playwright@1.56.0
       - name: Check desktop, mobile and no-script navigation

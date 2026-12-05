@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "lessons": {
+    "sound-basics": [
+      "blind-listening",
+      "measurements-vs-listening"
+    ],
+    "speaker-frequency-response": [
+      "speaker-placement",
+      "room-correction",
+      "measurements-vs-listening"
+    ],
+    "bass-extension": [
+      "multiple-subwoofers",
+      "sealed-vs-ported-sub",
+      "subwoofer-main-speakers"
+    ],
+    "speaker-sensitivity": [
+      "amplifier-power",
+      "amplifier-speaker-matching"
+    ],
+    "speaker-impedance": [
+      "amplifier-speaker-matching",
+      "amplifier-power",
+      "amplifier-class-sound"
+    ],
+    "speaker-drivers": [
+      "sealed-vs-ported-sub",
+      "subwoofer-main-speakers",
+      "subwoofer-without-sub-output"
+    ],
+    "speaker-dispersion": [
+      "speaker-placement",
+      "room-treatment-vs-correction",
+      "room-correction"
+    ],
+    "speaker-types": [
+      "upgrade-first",
+      "speaker-placement"
+    ],
+    "amplifier-power": [
+      "amplifier-power",
+      "avr-vs-stereo-amplifier",
+      "volume-knob-power"
+    ],
+    "amplifier-distortion": [
+      "amplifier-power",
+      "amplifier-class-sound",
+      "measurements-vs-listening"
+    ],
+    "amplifier-classes": [
+      "amplifier-class-sound",
+      "amplifier-speaker-matching"
+    ],
+    "headphone-types": [
+      "headphone-amplifier"
+    ],
+    "headphone-frequency-response": [
+      "headphone-amplifier",
+      "measurements-vs-listening"
+    ],
+    "headphone-sensitivity": [
+      "headphone-amplifier",
+      "volume-knob-power"
+    ],
+    "headphone-output-impedance": [
+      "headphone-amplifier",
+      "external-dac"
+    ],
+    "playback-sources": [
+      "cd-player-sound-quality",
+      "phono-preamp",
+      "mastering-vs-format"
+    ],
+    "source-levels": [
+      "volume-knob-power",
+      "speaker-hum",
+      "external-dac"
+    ],
+    "dac-specifications": [
+      "external-dac",
+      "cd-player-sound-quality",
+      "speaker-hum"
+    ],
+    "sample-rate": [
+      "hi-res-audibility",
+      "mastering-vs-format"
+    ],
+    "bit-depth": [
+      "hi-res-audibility",
+      "blind-listening"
+    ],
+    "lossy-lossless": [
+      "lossless-audibility",
+      "blind-listening"
+    ],
+    "mixing-soundstage": [
+      "measurements-vs-listening",
+      "mastering-vs-format"
+    ],
+    "mastering-dynamic-range": [
+      "mastering-vs-format",
+      "hi-res-audibility",
+      "lossless-audibility"
+    ]
+  }
+}

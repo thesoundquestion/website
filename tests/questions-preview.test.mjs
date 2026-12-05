@@ -71,3 +71,21 @@ test('normal static production build remains isolated from candidate content',()
   assert.ok(!existsSync(path.join(root,'questions','index.html')));
   assert.doesNotMatch(read('index.html'),/href="\/questions\//);
 });
+
+test('preview overlay adds homepage entry and lesson links without removing original content',async()=>{
+  const {integrateHtml}=await import('../scripts/questions-preview-integration.mjs');
+  const links=JSON.parse(read('staging/questions/lesson-links.json'));
+  const home=integrateHtml(read('index.html'),'index.html',doc,links);
+  assert.equal(home.counts.home,1);
+  assert.match(home.html,/href="\/questions\/"><strong>The Questions/);
+  for(const [slug,ids] of Object.entries(links.lessons)){
+    const original=read('decoder/'+slug+'/index.html');
+    const result=integrateHtml(original,'decoder/'+slug+'/index.html',doc,links);
+    assert.equal(result.counts.nav,2);
+    assert.equal(result.counts.lesson,1);
+    for(const id of ids)assert.ok(result.html.includes('href="/questions/'+id+'/"'));
+    const navMarker='<!-- LESSON_NAV_BEGIN -->';
+    assert.equal(result.html.split(navMarker).length,original.split(navMarker).length);
+    for(const id of original.matchAll(/\bid="([^"]+)"/g))assert.ok(result.html.includes('id="'+id[1]+'"'));
+  }
+});
