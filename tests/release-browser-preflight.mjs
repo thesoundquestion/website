@@ -233,7 +233,13 @@ try {
   assert.match(podcastExplanation,/M-Track Duo/);
   assert.match(podcastExplanation,/headphone output/);
   assert.doesNotMatch(podcastExplanation,/model not selected|extra software routing|multiple USB microphones on Windows/);
-  assert.ok(await page.locator('#sb-purpose-result-body .sb-build-workflow-sources a').count()>=2);
+  assert.ok(await page.locator('#sb-purpose-result-body .sb-build-workflow-sources a[href*="m-audio.com"]').isVisible());
+  for(const role of ['mic_1','mic_2','capture']){
+    const source=page.locator('[data-role="'+role+'"] a').filter({hasText:'Model specifications / source'});
+    assert.equal(await source.count(),1,role+' exact model documentation');
+    assert.match(await source.getAttribute('href'),/^https:\/\//);
+    assert.ok(await source.isVisible());
+  }
   await checkNoErrors(page,errors,device.name+' podcast monitoring instructions');
   outcomes.push(device.name+' two-mic podcast: XLR capture, separate tracks and monitoring explanation');
 
