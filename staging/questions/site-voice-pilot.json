@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "Owner-directed site-wide editorial overhaul, initial entry-route calibration. Preview only; not approval.",
+  "status": "Canonicalized in tracked HTML on draft release branch; exact before/after retained for reversible parity checks. Verified static voice and lesson trim operations commute across all overlapping lessons.",
   "patches": [
     {
       "path": "index.html",
@@ -905,5 +905,6 @@
       "after": "If a finished stereo recording is all you need, a combined mixer output may be enough. If you want to edit those voices independently afterward, check for separate USB recording channels.",
       "preserve": "Preserve recording-channel limitation while recognizing legitimate stereo capture use."
     }
-  ]
+  ],
+  "canonical": true
 }

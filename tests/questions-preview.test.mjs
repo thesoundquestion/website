@@ -107,14 +107,17 @@ test('trim pilot uses exact source text and preserves anchors, existing links an
 
 test('site-wide voice calibration patches preserve exact anchors, links, scripts and markup outside selected prose',async()=>{
   const {applyTrim}=await import('../scripts/questions-preview-trim.mjs');
+  const {recoverVoiceBaseline}=await import('../scripts/questions-preview-voice.mjs');
   const plan=JSON.parse(read('staging/questions/site-voice-pilot.json'));
+  assert.equal(plan.canonical,true);
   const pages=new Map();
-  for(const patch of plan.patches){
-    const original=pages.get(patch.path)||read(patch.path);
-    const next=applyTrim(original,patch);
-    assert.notEqual(next,original);
-    assert.equal(next.replace(patch.after,patch.before),original);
-    pages.set(patch.path,next);
+  for(const file of new Set(plan.patches.map(p=>p.path))){
+    const canonical=read(file),patches=plan.patches.filter(p=>p.path===file);
+    let original=recoverVoiceBaseline(canonical,patches);
+    assert.notEqual(original,canonical);
+    for(const p of patches)original=applyTrim(original,p);
+    assert.equal(original,canonical);
+    pages.set(file,canonical);
   }
   assert.equal(pages.size,new Set(plan.patches.map(p=>p.path)).size);
   assert.ok(pages.size>=58);
@@ -172,10 +175,15 @@ test('combined lesson editorial overlay preserves original graphics, media, inte
   const destinations=html=>new Set([...html.matchAll(/\bhref="([^"]+)"/g)].map(m=>m[1]));
   for(const lesson of lessons){
     const file='decoder/'+lesson+'/index.html';
-    const original=read(file);
+    const {recoverVoiceBaseline}=await import('../scripts/questions-preview-voice.mjs');
+    const canonical=read(file),voicePatches=voice.filter(p=>p.path===file),trimPatches=trims.filter(p=>p.lesson===lesson);
+    const original=recoverVoiceBaseline(canonical,voicePatches);
     let next=original;
-    for(const p of trims.filter(p=>p.lesson===lesson))next=applyTrim(next,p);
-    for(const p of voice.filter(p=>p.path===file))next=applyTrim(next,p);
+    for(const p of trimPatches)next=applyTrim(next,p);
+    for(const p of voicePatches)next=applyTrim(next,p);
+    let reordered=canonical;
+    for(const p of trimPatches)reordered=applyTrim(reordered,p);
+    assert.equal(reordered,next,lesson+' canonical/overlay ordering parity');
     assert.deepEqual(blocks(next),blocks(original),lesson+' graphics/media/script parity');
     assert.deepEqual(controls(next),controls(original),lesson+' input/media/control parity');
     const integrated=integrateHtml(next,file,doc,links).html;
