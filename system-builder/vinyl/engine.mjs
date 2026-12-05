@@ -127,7 +127,8 @@ export function vinylGuideHref(answers={}){
 export function vinylCompareHref(catalog,id,category){
  if(id?.startsWith('manual/')||!lookup(catalog,id,category)||!['turntable','phono_preamp','cartridge','speaker','amp'].includes(category))return null;
  const other=catalog.records.find(r=>!r.manual&&r.id!==id&&r.categories.includes(category));
- return '/system-check/compare/?type='+encodeURIComponent(category)+'&left='+encodeURIComponent(id)+(other?'&right='+encodeURIComponent(other.id):'');
+ const kind=['speaker','amp'].includes(category)?'catalog_'+category:category;
+ return '/system-check/compare/?type='+encodeURIComponent(kind)+'&left='+encodeURIComponent(id)+(other?'&right='+encodeURIComponent(other.id):'');
 }
 
 /** Find source-backed fixes, not inferred compatibility. Never change the record player
