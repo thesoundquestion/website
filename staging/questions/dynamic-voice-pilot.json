@@ -727,6 +727,48 @@
       "before": "We cannot yet establish a complete connection for these models. Keep your equipment and check the source instructions before buying or connecting.",
       "after": "We cannot yet confirm the full signal path. Keep your gear and check the source instructions before buying or connecting.",
       "scope": "User-facing prose only; preserve exact model evidence, statuses, blockers, control flow and calculations."
+    },
+    {
+      "path": "assets/lesson-tutor/assistant.js",
+      "before": "AI help is unavailable right now. You can still use all the prepared answers and lesson examples.",
+      "after": "AI help is unavailable. The prepared answers and lesson examples still work.",
+      "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
+    },
+    {
+      "path": "assets/lesson-tutor/assistant.js",
+      "before": "Try a question about this lesson, its examples or a closely related audio topic.",
+      "after": "Ask about this lesson, its examples or a related audio topic.",
+      "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
+    },
+    {
+      "path": "assets/lesson-tutor/assistant.js",
+      "before": "The prepared answers could not load. Reopen this panel to try again.",
+      "after": "The prepared answers could not load. Reopen the panel to retry.",
+      "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
+    },
+    {
+      "path": "assets/lesson-tutor/assistant.js",
+      "before": "That wording did not match a prepared answer. These related questions may help:",
+      "after": "No prepared answer matched. Try one of these related questions:",
+      "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
+    },
+    {
+      "path": "assets/lesson-tutor/assistant.js",
+      "before": "An AI answer is still loading. You can use the prepared answers in the meantime.",
+      "after": "The AI answer is still loading. Prepared answers are available.",
+      "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
+    },
+    {
+      "path": "tools/find-my-setup/app.mjs",
+      "before": "Could not build that path. Please review your choices.",
+      "after": "We could not build that setup. Check your choices.",
+      "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
+    },
+    {
+      "path": "tools/find-my-setup/app.mjs",
+      "before": "Your suggested path is below.",
+      "after": "Here is a possible setup.",
+      "scope": "Presentation only; preserve matching, quotas, consent, routing and safety."
     }
   ]
 }

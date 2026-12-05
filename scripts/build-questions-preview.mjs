@@ -7,6 +7,7 @@ import {integratePreview} from './questions-preview-integration.mjs';
 import {applyTrimPreview} from './questions-preview-trim.mjs';
 import {applyVoicePreview} from './questions-preview-voice.mjs';
 import {applyDynamicVoicePreview} from './questions-preview-dynamic-voice.mjs';
+import {applyTutorVoicePreview} from './questions-preview-tutor-voice.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const original = path.join(root,'site-dist');
 const output = path.join(root,'staging','questions-preview-output');
@@ -42,6 +43,8 @@ const voice=applyVoicePreview(output,JSON.parse(readFileSync(path.join(assets,'s
 console.log('Preview-only editorial voice pilot:',JSON.stringify(voice));
 const dynamicVoice=applyDynamicVoicePreview(output,JSON.parse(readFileSync(path.join(assets,'dynamic-voice-pilot.json'),'utf8')));
 console.log('Preview-only dynamic voice:',JSON.stringify(dynamicVoice));
+const tutorVoice=applyTutorVoicePreview(output,JSON.parse(readFileSync(path.join(assets,'tutor-voice-pilot.json'),'utf8')));
+console.log('Preview-only prepared tutor voice:',JSON.stringify(tutorVoice));
 const integration=integratePreview(output,doc,JSON.parse(readFileSync(path.join(assets,'lesson-links.json'),'utf8')));
 console.log('Preview-only navigation and lesson links:',JSON.stringify(integration));
 console.log('Questions preview: '+doc.articles.length+' candidate articles, '+output+' (not production output)');

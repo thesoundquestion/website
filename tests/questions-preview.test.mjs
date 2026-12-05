@@ -135,3 +135,15 @@ test('dynamic voice replacements only change reversible literal prose',async()=>
   assert.ok(pages.size>=9);
   assert.throws(()=>applyDynamicCopy('const status=ready;', {path:'example',before:'ready',after:'waiting'}));
 });
+
+test('prepared tutor voice preserves all routing, answer keys, examples, links and identifiers',async()=>{
+ const {applyTutorCopy}=await import('../scripts/questions-preview-tutor-voice.mjs');
+ const bank=JSON.parse(read('assets/lesson-tutor/approved-answers.json'));
+ const plan=JSON.parse(read('staging/questions/tutor-voice-pilot.json'));
+ const updated=applyTutorCopy(bank,plan);
+ assert.equal(new Set(plan.patches.map(p=>p.lesson)).size,27);
+ assert.equal(plan.patches.filter(p=>p.key==='simple').length,27);
+ for(const p of plan.patches){assert.equal(updated[p.lesson].answers[p.key].text,p.after);updated[p.lesson].answers[p.key].text=p.before;}
+ assert.deepEqual(updated,bank);
+ assert.throws(()=>applyTutorCopy(bank,{version:1,patches:[{lesson:'sound-basics',key:'simple',before:'not original',after:'changed'}]}));
+});
