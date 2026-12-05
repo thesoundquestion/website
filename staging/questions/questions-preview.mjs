@@ -25,4 +25,18 @@ export function init(root) {
   controls.hidden = false;
   update();
 }
-if (typeof document !== 'undefined') init(document);
+export function initEvidence(root) {
+  const details=root.querySelector('.q-evidence');
+  if(!details) return;
+  const reveal=()=>{
+    if(/^#source-\d+$/.test(root.location.hash)) {
+      details.open=true;
+      root.getElementById(root.location.hash.slice(1))?.scrollIntoView();
+    }
+  };
+  if(!/^#source-\d+$/.test(root.location.hash)) details.open=false;
+  root.querySelectorAll('.q-citations a').forEach(a=>a.addEventListener('click',()=>{details.open=true;}));
+  root.defaultView.addEventListener('hashchange',reveal);
+  reveal();
+}
+if (typeof document !== 'undefined') {init(document);initEvidence(document);}

@@ -24,6 +24,8 @@ test('schema rejects duplicate routes, unknown fields, unlinked sources and unsa
     d=>d.articles[0].sources[0].url='javascript:alert(1)',
     d=>d.articles[0].links[0].href='/../secret/',
     d=>d.articles[0].sections.forEach(s=>s.sources=[]),
+    d=>d.articles[0].related=[d.articles[0].slug],
+    d=>d.articles[0].related=['unknown-question'],
     d=>d.articles[0].answer=[]
   ]){const d=structuredClone(doc);mutate(d);assert.throws(()=>validateCatalogue(d));}
 });
@@ -41,7 +43,8 @@ test('article has visible answer, source anchors, evidence and working return pa
   for(const a of doc.articles){
     const h=renderQuestion(doc,a.slug);
     assert.match(h,/class="q-answer"/);
-    assert.match(h,/class="q-evidence"/);
+    assert.match(h,/class="q-evidence" open/);
+    for(const id of a.related) assert.ok(h.includes('href="/questions/'+id+'/"'));
     assert.match(h,/href="\/questions\/">Explore more questions/);
     assert.match(h,/name="robots" content="noindex,nofollow"/);
     for(let i=1;i<=a.sources.length;i++){assert.ok(h.includes('id="source-'+i+'"'));assert.ok(h.includes('href="#source-'+i+'"'));}

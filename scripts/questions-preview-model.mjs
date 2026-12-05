@@ -13,7 +13,7 @@ export function validateCatalogue(doc) {
   assert(keys(doc,['version','articles']) && doc.version === 1 && Array.isArray(doc.articles) && doc.articles.length > 0, 'Invalid catalogue');
   const slugs = new Set();
   for (const a of doc.articles) {
-    assert(keys(a,['slug','category','title','summary','aliases','answer','sections','sources','links']), 'Unexpected article fields');
+    assert(keys(a,['slug','category','title','summary','aliases','answer','sections','sources','links','related']), 'Unexpected article fields');
     assert(plain(a.slug) && slugPattern.test(a.slug) && !slugs.has(a.slug), 'Invalid or duplicate slug');
     slugs.add(a.slug);
     assert(categories.includes(a.category) && plain(a.title) && plain(a.summary) && texts(a.aliases) && texts(a.answer), 'Incomplete article '+a.slug);
@@ -32,6 +32,9 @@ export function validateCatalogue(doc) {
     assert(used.size === ids.size, 'Unlinked evidence source '+a.slug);
     assert(Array.isArray(a.links) && a.links.length > 0 && a.links.every(l=>keys(l,['label','href']) && plain(l.label) && typeof l.href === 'string' && localPattern.test(l.href)), 'Invalid related link '+a.slug);
     assert(new Set(a.links.map(l=>l.href)).size === a.links.length, 'Duplicate related link '+a.slug);
+  }
+  for(const a of doc.articles) {
+    assert(Array.isArray(a.related) && a.related.length>0 && a.related.length<=3 && new Set(a.related).size===a.related.length && a.related.every(id=>id!==a.slug && slugs.has(id)), 'Invalid related questions '+a.slug);
   }
   return doc;
 }
@@ -58,5 +61,6 @@ export function renderQuestion(doc,slug) {
   const body = a.sections.map(s=>'<section><h2>'+e(s.title)+'</h2>'+p(s.paragraphs)+citations(s.sources)+'</section>').join('\n');
   const sources = a.sources.map((s,i)=>'<li id="source-'+(i+1)+'"><a href="'+e(s.url)+'" rel="noopener noreferrer">'+e(s.title)+'</a><p>'+e(s.note)+'</p></li>').join('\n');
   const links = a.links.map(l=>'<li><a href="'+e(l.href)+'">'+e(l.label)+'</a></li>').join('\n');
-  return page(a.title,a.summary,'<article class="container q-article"><p class="q-breadcrumb"><a href="/questions/">The Questions</a> / '+e(a.category)+'</p><h1>'+e(a.title)+'</h1><div class="q-answer">'+p(a.answer)+'</div>'+body+'<section class="q-related"><h2>Explore the principle</h2><ul>'+links+'</ul></section><details class="q-evidence"><summary>Evidence and further reading</summary><ol>'+sources+'</ol></details><nav class="page-endnav" aria-label="End-of-page navigation"><a class="page-endnav-primary" href="/questions/">Explore more questions →</a><a href="#">↑ Back to top</a></nav></article>');
+  const related = a.related.map(id=>{const target=doc.articles.find(x=>x.slug===id);return '<li><a href="'+route(id)+'">'+e(target.title)+'</a></li>';}).join('\n');
+  return page(a.title,a.summary,'<article class="container q-article"><p class="q-breadcrumb"><a href="/questions/">The Questions</a> / '+e(a.category)+'</p><h1>'+e(a.title)+'</h1><div class="q-answer">'+p(a.answer)+'</div>'+body+'<section class="q-related"><h2>Explore the principle</h2><ul>'+links+'</ul></section><section class="q-related" aria-labelledby="q-related-title"><h2 id="q-related-title">Related questions</h2><ul>'+related+'</ul></section><details class="q-evidence" open><summary>Evidence and further reading</summary><ol>'+sources+'</ol></details><nav class="page-endnav" aria-label="End-of-page navigation"><a class="page-endnav-primary" href="/questions/">Explore more questions →</a><a href="#">↑ Back to top</a></nav></article>',true);
 }

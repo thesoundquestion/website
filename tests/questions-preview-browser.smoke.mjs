@@ -25,8 +25,9 @@ try{
     await page.locator('[data-question]:visible h2 a').click();
     await page.locator('h1').waitFor();
     assert.match(await page.locator('h1').innerText(),/subwoofer/i);
-    await page.locator('.q-evidence summary').click();
+    await page.locator('.q-citations a').first().click();
     assert.ok(await page.locator('#source-1').isVisible());
+    assert.match(page.url(),/#source-\d+$/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
     await page.locator('.page-endnav-primary').click();
     assert.match(page.url(),/\/questions\/$/);
@@ -34,6 +35,21 @@ try{
     assert.deepEqual(errors,[]);
     await page.close();
   }
+  const audit=await browser.newPage({viewport:{width:390,height:900}});
+  const errors=[]; audit.on('pageerror',e=>errors.push(String(e)));
+  for(const a of catalogue.articles){
+    const response=await audit.goto(url+'/questions/'+a.slug+'/');
+    assert.equal(response.status(),200,a.slug);
+    assert.equal(await audit.locator('h1').innerText(),a.title);
+    assert.ok(await audit.locator('.q-answer').isVisible(),a.slug);
+    assert.equal(await audit.locator('.q-related').last().locator('li').count(),a.related.length);
+    await audit.locator('.q-citations a').first().click();
+    const target=new URL(audit.url()).hash;
+    assert.ok(await audit.locator(target).isVisible(),a.slug+' source not revealed');
+    assert.ok(await audit.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),a.slug+' overflow');
+  }
+  assert.deepEqual(errors,[]);
+  await audit.close();
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
   const page=await context.newPage();
   await page.goto(url+'/questions/');
@@ -41,6 +57,9 @@ try{
   assert.equal(await page.locator('[data-controls]').isVisible(),false);
   await page.locator('[data-question] h2 a').first().click();
   assert.ok(await page.locator('.q-answer').isVisible());
+  assert.ok(await page.locator('#source-1').isVisible());
+  await page.locator('.q-citations a').first().click();
+  assert.match(page.url(),/#source-\d+$/);
   await context.close();
   console.log('PASS: four viewport widths, search, combined filter, reset, article, evidence, return and no-JS fallback');
 }finally{await browser.close();}
