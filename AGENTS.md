@@ -1,5 +1,11 @@
 # Website authoring
 
+## Builder execution and acceptance
+
+Use the live private recovery manifest, the product acceptance contract and its ledger. Apply the same complete-chain checks to every Listening, Vinyl and Creating path, including each recording goal. Test every essential role, integrated alternatives, exact and unlisted choices, real ports and direction, physical quantities versus selling units, ownership, regional cost gaps, practical suitability and explicit reversible transfers. Exercise blank, incomplete, incompatible and revised setups on desktop and mobile. Preserve unrelated choices. Record the tested commit, browser journey and CI evidence before passing a row. General regressions alone cannot qualify a workflow.
+
+Reserve bridge IDs before dispatch. Verify inner exit codes. Keep failed candidates and unrelated work intact. On Windows inspect both index and working tree before and after generation. Only restore deployment/lesson-tutor/approved-answers.generated.js when HEAD, index and working bytes agree after CRLF normalization and no mode changed. Stop on any other unexpected difference. Recheck remote HEAD and ancestry before a guarded push. Save the exact result and next action in BUILDER_RECOVERY.json.
+
 Use feet (`ft`) for reader-facing physical distances and room dimensions, and feet per second (`ft/s`) for speeds. Apply this to lessons, worked examples, graph and figure labels, captions, alt text, tutor answers, and downloadable guides. Use inches for small hardware dimensions when appropriate. Keep established audio and electrical units such as Hz, dB, ms, V, W, and Ω.
 
 Convert source distances and round at display time. Preserve the original measurement conditions, including the standard speaker sensitivity test distance of approximately 3.28 ft. Internal calculations may use the source units.
@@ -7,6 +13,16 @@ Convert source distances and round at display time. Preserve the original measur
 For comparative graphs with multiple visible traces, label each SVG trace with `data-trace="Series name"` so the shared lesson script provides a keyboard-accessible dim control. Give paths that should dim together the same name, and keep axes, captions and reference annotations readable.
 
 When a technical passage relies on a concept covered elsewhere in the Decoder, link the relevant phrase to the most specific verified section. Put the link where readers first need the explanation. Use a small worked example or visual when the distinction is easier to see than to read.
+
+## Editorial evidence and independent judgment
+
+Help listeners form their own opinions. Start with one question, a familiar listening example where useful, and a practical takeaway. Explain what someone can try with what they own. Keep technical details, conditions and sources available. Treat fidelity, audibility, preference, compatibility, safety and value as separate questions.
+
+Give competing explanations weight according to the evidence. Respect different preferences. Distinguish observations, reported impressions, hypotheses, demonstrations and measurements. Say what remains uncertain and what would change a conclusion. A result applies within its test conditions. Correct errors openly.
+
+For detection claims document the source and master, level matching, controlled variables, randomization or blinding, repeated trials and limitations. Label simulations and disclose processing. Where practical let people listen before revealing the change. Record what changed, what stayed fixed, possible confounds, rights and provenance. Explain why a demonstration is unsuitable when omitted. Community discussions can motivate a question. Verify technical claims independently.
+
+At review, record the question, relevance, competing interpretations, evidence, beginner takeaway, optional detail, practical next step and outstanding checks. Preserve qualifications in excerpts, titles, graphics and captions. All existing admission, certification, pricing, safety and release gates apply.
 
 ## Permanent brand principle — the music is the point (owner-confirmed 2026-11-19)
 
@@ -58,6 +74,16 @@ For YouTube long-form scripts, Shorts, voiceover cue cards, captions, titles and
 
 **Process:** After a draft has passed beginner-first/technical review, optionally add context-fitting references, read the final copy aloud, and privately track source inspiration, location, rights check, revision and draft/published status in the editorial handoff. The cross-media conventions and initial site inventory are in [docs/MUSICAL_EASTER_EGGS_EDITORIAL_GUIDE_2026_11_19.md](docs/MUSICAL_EASTER_EGGS_EDITORIAL_GUIDE_2026_11_19.md). This is an editorial style convention, not permission to deploy, publish or reuse protected media.
 
+## Permanent beginner-first tool and implementation standard — owner confirmed 2026-12-02
+
+Before any new or changed Builder, System Check, comparison, equipment entry, recommendation, warning, interactive feature or other customer-facing website implementation, **read and apply [docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md](docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md)** alongside the existing brand and lesson rules. This is mandatory at task intake, implementation and release review, not optional polishing.
+
+- Default outputs must say what the result means for the listener, why it matters and what to do next. Use ordinary language, explain unavoidable technical terms at first use, and retain detailed engineering and sources in optional technical views.
+- Suitability, music enjoyment, existing equipment and budget come first. Do not turn missing data into a negative verdict, imply a purchase is necessary without evidence, rank sound by price or watts, or present an estimate as measured performance.
+- Preserve every real safety restriction and distinguish confirmed facts, conditional manufacturer claims, estimates, preferences and unknowns.
+- For every affected implementation, record the editorial review in the existing PR or implementation handoff: affected screens/output states, representative wording, safety/uncertainty checks, price/reuse checks where relevant, and desktop/mobile regression results or explicit blockers. Review dynamic results as well as static labels. A passing numerical test is not an editorial approval.
+- These requirements apply equally to future tools, calculators, new features, and revisions; they supplement, never replace, the equipment-entry evidence gate and existing deployment approval process.
+
 ## Permanent model-entry evidence gate — do this at ingestion, not at release
 
 Whenever adding or changing equipment specifications, model identities, audio connections, listening evidence, subwoofer routing, headroom parameters, regional prices, or curated complete-system examples, **first** read [docs/EQUIPMENT_ENTRY_VALIDATION_HANDOFF.md](docs/EQUIPMENT_ENTRY_VALIDATION_HANDOFF.md). This is a standing obligation for all future assistants and collaborators, not a one-time release audit.
@@ -99,3 +125,25 @@ This supersedes any older documentation suggesting automatic GitHub-to-Cloudflar
 - Continue to use GitHub commits and GitHub Actions regression checks for ordinary website development. The Pages Git integration must remain set to no automatic builds; do not consume Cloudflare builds or deployments, including previews, without explicit owner approval for that exact deployment.
 - Before account-level Cloudflare changes, inspect affected resources, minimize requested authorization scopes, and request explicit approval for writes to DNS, domains, deployment configuration, billing, or other live infrastructure.
 - Full setup and connection status: `deployment/cloudflare-agent-setup.md`.
+
+## Mandatory Builder product acceptance (owner feedback 2026-12-03)
+
+Before any Builder implementation or release work, read `docs/BUILDER_PRODUCT_ACCEPTANCE.md` and the active `research/builder-product-acceptance.json`. This is a separate gate from catalogue certification, mathematical regression coverage and screenshot inspection. Do not claim release readiness from those checks alone.
+
+Every advertised architecture must be walked from a blank form through a complete signal chain, including each essential component, known versus unknown and owned versus missing states, explicit model selection, meaningful compatibility/limitations, retained selections, next action and partial/complete costs. A catalogue record, comparison-only listing or generic conditional warning is not functional integration. Record the actual end-to-end scenario and executable browser test; unknown measurements must not prevent qualified practical advice. Never substitute another model or invent a rating.
+
+On resuming work, reconcile the current PR head and all open acceptance items before adding features. Fix confirmed core-component blockers first; do not reset the checklist or mark an item passed on code inspection alone. Preserve open failures in handoffs, report exact test execution and commit, and run the independent product acceptance gate in CI. A failed product gate blocks declaring the Builder release-ready, even with green catalogue certification. No Cloudflare build or deployment without explicit owner approval.
+
+### Universal Builder parity — applies to Listening, Vinyl, Creating and every specialist workflow
+
+A Builder is a component-chain configurator, not a recommendation list. Before implementing or changing any supported goal, inventory all required, conditional and optional component roles and the inputs/outputs between them. Every required role must be explicitly selectable, changeable, retainable, and accounted for in compatibility and cost. Integrated devices can satisfy multiple roles; do not omit the role or add redundant hardware. Never hide a required role in an incidental warning or a conditional results panel. Apply the same workflow contract to ALL Builders, including each of the seven Creating goals, not just the current reported defect. Unknown evidence is a limitation of the judgement, not a reason to omit the component. Follow the expanded acceptance ledger; no claim of completion until actual complete-chain browser journeys pass.
+
+**Before requesting owner manual testing:** verify exact candidate SHA, run catalogue-wide real-model workflow tests and actual desktop/mobile form submissions, and resolve unexpected empty results, dropped components and incomplete role coverage first. Owner testing is final acceptance, not defect discovery. Do not declare readiness on earlier green builds; record failures and exact-head CI evidence. Extend real-model coverage to every Builder workflow before closing its product acceptance row.
+
+## Builder execution efficiency and interruption protection
+
+Use TSQBridge for manual engineering batches; no new scheduled automation or Desktop Commander without owner authorization. Group three to five related acceptance goals when feasible. Preflight exact remote head, clean isolated worktree, generated tutor bank byte check, Node and existing browser dependencies before implementation. Use repository LF attributes; never weaken byte checks. Match CI unit selection (`node --test tests/*.test.mjs tests/lesson-tutor/*.test.mjs`, expanding globs explicitly on Windows). Persist each tested candidate, evidence, failures and next executable action. Recover known environmental errors with bounded retries only after verifying exact content; never discard unrelated changes. Reuse validated runtime trees and test evidence when only checkout normalization changes. Verify inner exit status and remote head before claiming completion. Prefer reusable reviewed batch tooling and intermediate durable checkpoints over repeated script creation. No acceptance without dedicated actual user journey evidence; no merge or deployment.
+
+### Mandatory Git author preflight
+
+For TSQBridge engineering implementation batches, reuse `D:\\Music\\Automation\\tsq_engineering_git.py` from private bridge `runtime/tsq_engineering_git.py` for exact-head, review-ref, clean-worktree and explicit author/committer preflight before changing files, and for commits with the exact staged-path allowlist. Qualify the helper before first reliance. The established project identity is supplied per command; never depend on or alter global Git identity. Verify candidate parent, worktree and remote lease. Do not regenerate or discard unrelated work after an interruption.

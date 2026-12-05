@@ -1,5 +1,10 @@
 # System Builder v1.0 preview | practical owner-evidence fallback preview branch
 
+## Required standard for every implementation and revision
+
+Read [the permanent beginner-first Builder output standard](../docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md) and [AGENTS.md](../AGENTS.md) before changing any Builder logic or presentation. Review default results, dynamic warnings, missing-data states, owned-gear reuse, costs and optional technical details. Record examples and verification in the implementation handoff; preserve all engineering and safety gates.
+
+
 This is a static, zero-backend, browser-only preview for **Recording to Room → System Builder**. The Cloudflare **feature-branch preview is live** at https://feature-system-builder-previ.thesoundquestion.pages.dev/system-builder/ but the production `main` branch is unchanged. The original System Check, Compare My Gear, gear catalog and validated calculations are not modified.
 
 ## Current price policy

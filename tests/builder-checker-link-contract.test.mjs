@@ -45,7 +45,7 @@ test('passive equipment gets context-preserving System Check; active systems do 
  const path=checkerHandoffLink(gear,{distanceFt:6,level:'high'});
  const q=new URL(path,'https://thesoundquestion.pages.dev').searchParams;
  for(const [key,value] of Object.entries({
-  speaker:'Example speakers',amp:'Example amp',distance:'6',peak:'105',average:'85',
+  speaker:'Example speakers',amp:'Example amp',distance:'6',peak:'95',average:'85',
   builderSensitivity:'87',builderLoad:'8',builderAmpWatts:'60'
  }))assert.equal(q.get(key),value);
  for(const architecture of ['consumer_powered_pair','active_studio','party_pa','headphone_first'])

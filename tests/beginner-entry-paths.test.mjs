@@ -153,15 +153,17 @@ test('improve route passes a listening priority and owned gear category, not a d
   assert.match(p.checks.join(' '),/cannot identify the cause/);
 });
 
-test('guide and Builder reference the same explicit handoff contract without storage',async()=>{
+test('guide and Builder reference the same explicit handoff contract with tab-only Builder recovery',async()=>{
   const source=await readFile(new URL('../tools/find-my-setup/app.mjs',import.meta.url),'utf8');
   const builder=await readFile(new URL('../system-builder/app.mjs',import.meta.url),'utf8');
   assert.match(source,/guideBuilderHref\(plan.goalId,answers\)/);
   assert.match(builder,/guideBuilderContext\(window.location.search\)/);
   assert.match(builder,/guideHandoff.prefill/);
-  assert.match(builder,/phono-preamp prices are NOT included/);
-  for(const script of [source,builder])
-    assert.doesNotMatch(script,/\b(?:localStorage|sessionStorage|XMLHttpRequest|sendBeacon)\b/);
+  assert.match(builder,/displayed price does not include your record player, cartridge or phono preamp/);
+  assert.doesNotMatch(source,/\b(?:localStorage|sessionStorage|XMLHttpRequest|sendBeacon)\b/);
+  assert.doesNotMatch(builder,/\b(?:localStorage|XMLHttpRequest|sendBeacon)\b/);
+  assert.match(builder,/sessionStorage\.setItem\(storageKey/);
+  assert.match(builder,/sessionStorage\.removeItem\(storageKey/);
 });
 
 test('listening level dropdown explains 80, 85 and 110 dB without treating a peak as an average',async()=>{
@@ -198,9 +200,9 @@ test('beginner system results explain why, roles, uncertain pairing and first ri
   assert.match(x.technicalEvidence,/small listening room/);
   assert.match(x.rolePath,/amplifier.*two speakers/);
   assert.equal(x.roles.length,2);
-  assert.match(x.matchingEvidence,/have not established that these exact models are an electrical match/);
+  assert.match(x.matchingEvidence,/have not confirmed that this particular amplifier can safely drive them/);
   assert.match(x.firstChecks.join(' '),/speaker|amplifier|impedance/i);
-  assert.ok(x.costAndTradeoffs.some(x=>/complete, current regional price/i.test(x)));
+  assert.ok(x.costAndTradeoffs.some(x=>/current total price for everything in this setup in your region/i.test(x)));
   assert.ok(!/guaranteed compatible|perfect sound|100% match/i.test(JSON.stringify(x)));
 });
 
@@ -231,7 +233,7 @@ test('powered and studio paths prevent costly or unsafe beginner assumptions',()
   },{});
   assert.match(monitors.checks.join(' '),/buying TWO speakers/);
   assert.ok(monitors.roles[0].startsWith('2 ×'));
-  assert.ok(monitors.costAndTradeoffs.some(x=>/per cabinet/i.test(x)));
+  assert.ok(monitors.costAndTradeoffs.some(x=>/one speaker or two/i.test(x)));
 });
 
 test('exact-load power figure is qualified, never treated as real-speaker safety',()=>{
@@ -670,7 +672,7 @@ test('a source-backed amp card does not repeat empty warnings',()=>{
     amplifierFit:{amp:{exact:true,watts:85,ohms:8},speaker:{watts:90}},
     parts:[],extra:[],levelCaution:false};
   const view=explainBeginnerOption(option,{goal:'dynamic',level:'high'});
-  assert.equal(view.status,'Published nominal-load match');
+  assert.equal(view.status,'Amplifier rating matches the listed speaker impedance');
   assert.deepEqual(view.firstChecks,[]);
   assert.equal(view.priority,'supported');
 });

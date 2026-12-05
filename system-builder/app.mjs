@@ -5,6 +5,7 @@ import {catalogueGearMatches,unlistedSpecAssessment} from './unlisted-gear.mjs';
 import {parseSpeakerSpecText} from './spec-paste.mjs?v=passive-inference-20261120';
 import {parseUnlistedSpecText} from './other-gear-spec-paste.mjs?v=sub-20261120';
 import {headphoneDriveRequirement} from './headphone-drive.mjs';
+import {ownedHeadphoneEvidence} from './owned-headphone-evidence.mjs';
 import {headphoneAmplifierPlan,applyHeadphoneAmpChoice} from './headphone-amp-choice.mjs';
 import {compareAlternative,compareElectronic} from './alternative-comparisons.mjs';
 import {soundImpressionFor} from './tonal-impressions.mjs';
@@ -13,6 +14,7 @@ import {builderIntent,builderFieldRequirement,handoffBuilderIntent,validateBuild
 import {isPoweredSpeakerModel,isPoweredSpeakerRecord,availableSpeakersForIntent,POWERED_AMP_MESSAGE} from './speaker-route.mjs';
 import {loadEquipmentCatalog} from '../equipment/catalog-client.mjs';
 import {sharedGearAsLegacyView} from './shared-gear-adapter.mjs';
+import {exactOwnedPath} from './exact-owned-path.mjs';
 import {loadRegionalPriceTiers} from '../equipment/price-tier-client.mjs';
 import {preferVerifiedPriceTier,pricingPreferenceCoverage,validPricePreference} from '../equipment/price-preference.mjs';
 import {listeningCatalogOptions,listeningStudioCandidates,describeStudioMonitor} from '../equipment/builder-catalog-options.mjs';
@@ -27,8 +29,8 @@ import {explainEmptyExampleShortlist} from './empty-shortlist-guidance.mjs';
 import {recommendationHeadroom} from './recommendation-headroom.mjs';
 import {acousticEvidenceForPair} from './acoustic-evidence.mjs';
 import {checkerHandoffLink} from './checker-handoff.mjs';
-import {exactRecommendedCompareHandoff} from './compare-handoff.mjs';
-import {evaluateSubwooferConnection,subwooferCheckerLink} from '../system-check/subwoofer/engine.mjs';
+import {compareCatalogHandoff,exactRecommendedCompareHandoff} from './compare-handoff.mjs';
+import {SUB_INPUT_MODELS,SUB_OUTPUT_MODELS,resolveSubOutputDevice,evaluateSubwooferConnection,subwooferCheckerLink} from '../system-check/subwoofer/engine.mjs';
 import {poweredEvidenceFor} from './powered-output-evidence.mjs';
 import {removeUnsafeRecommendations} from './recommendation-safety-gate.mjs';
 import {BUILDER_ONLY_SPEAKERS, builderOnlySpeakerFor} from './supplemental-speakers.mjs';
@@ -41,13 +43,9 @@ import {subwooferConnections,knownSubExamplePlan} from './subwoofer-connection.m
 
 // These are illustrative, unweighted seat-level inputs, NOT a measured
 // translation of the Builder's broad listening categories or a safety target.
-const BUILDER_HEADROOM_PROFILES=Object.freeze({
-  quiet:{average:65,gap:15,label:'Quiet / background'},
-  moderate:{average:80,gap:15,label:'Comfortable / normal'},
-  high:{average:85,gap:20,label:'Occasionally loud'}
-});
-function headroomHandoff(item,distanceFt,level,useCase='living_room'){
-  const profile=BUILDER_HEADROOM_PROFILES[level]||BUILDER_HEADROOM_PROFILES.moderate;
+import {listeningTarget} from './listening-target.mjs';
+function headroomHandoff(item,distanceFt,level,useCase='living_room',request={level}){
+  const profile=listeningTarget(request);
   const params=new URLSearchParams({
     embedded:'1',autocheck:'1',speaker:item.speakerModel,amp:item.amplifierModel,
     distanceFt:String(distanceFt),average:String(profile.average),
@@ -75,7 +73,7 @@ function poweredCheckerLinkFor(item,request) {
   const published=poweredEvidenceFor(item);
   if(!published)return null;
   const params=new URLSearchParams({
-    model:published.model,level:request.level||'moderate',
+    model:published.model,level:request.level||'moderate',average:String(listeningTarget(request).average),gap:String(listeningTarget(request).gap),
     count:String(published.units>=2?2:1)
   });
   const distance=Number(request.distanceFt);
@@ -293,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.setAttribute('aria-label','Your choices from Find My Setup');
     addText(panel,'h2',guideHandoff.title);
     addText(panel,'p',guideHandoff.summary);
-    addText(panel,'p','We carried over a few category choices from your guide. Review or change any Builder inputs. No equipment model has been guessed, and a source-to-speaker connection is not certified.');
+    addText(panel,'p','We brought over a few choices from your guide. Review or change them here. Choose your actual equipment so we can check how it connects.');
     const detail=el('details','sb-more');
     addText(detail,'summary','What still needs checking');
     list(detail,guideHandoff.checks);
@@ -786,7 +784,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   async function attachSharedInventory(){
     try{
-      sharedCatalog=await loadEquipmentCatalog({url:'/equipment/catalog.generated.json?v=psb-alpha-20261120'});
+      sharedCatalog=await loadEquipmentCatalog({url:'/equipment/catalog.generated.json?v=builder-inventory-20261203'});
       try{priceSnapshot=await loadRegionalPriceTiers()}catch{priceSnapshot=null}
       reorderListeningPriceChoices();
       if(inventory)showCatalogAlert('');
@@ -826,10 +824,13 @@ document.addEventListener('DOMContentLoaded', () => {
   function dedicatedSubReport(data){
     const amp=chosenGear(data,'amp');
     const speakers=chosenGear(data,'speaker');
+    const source=chosenGear(data,'source');
     const model=String(data.get('subName')||'').trim();
+    const outputChoice=resolveSubOutputDevice({amp:amp.name,source:source.name,speaker:speakers.name,choice:String(data.get('subOutputDevice')||'auto')});
+    const outputDevice=outputChoice.name;
     const subOwned=String(data.get('subOwned')||'no');
     const plan=subwooferConnections({
-      ampName:amp.name,subName:model,
+      ampName:outputDevice,subName:model,
       ampOutput:String(data.get('subAmpOutput')||'unknown'),
       subInput:String(data.get('subInput')||'unknown'),
       highPass:String(data.get('subHighPass')||'unknown'),
@@ -837,10 +838,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const box=el('section','sb-sub-intent-report');
     addText(box,'h3','Your subwoofer connection plan');
+    if(outputChoice.ambiguous||outputChoice.missing){
+      addText(box,'p',outputChoice.ambiguous?'More than one selected device could feed the subwoofer. Choose which one sends the signal before connecting.':'Choose the device that sends the subwoofer signal. If you do not own it yet, use the connection guide below as a provisional example.','sb-help');
+    }else if(outputDevice)addText(box,'p','Subwoofer signal source: '+outputDevice+'.');
     const owned=[amp.name?speakers.name?amp.name+' and '+speakers.name:amp.name:speakers.name];
     if(owned[0])addText(box,'p','Building around: '+owned[0]+(model?' · Subwoofer: '+model:''));
     if(!amp.name&&!speakers.name)
       addText(box,'p','You can explore the wiring without entering a model. We will need your equipment’s exact connections before calling a particular hookup ready.');
+    // A shopper need not know the subwoofer's input before choosing a model.
+    // Only propose exact, documented line-level paths; never assume safe
+    // speaker-level wiring, acoustic performance, or a verified total price.
+    if(!model&&subOwned==='no'&&!outputChoice.ambiguous&&outputDevice&&String(data.get('subAmpOutput')||'unknown')==='unknown'&&String(data.get('subInput')||'unknown')==='unknown'){
+      const mode=String(data.get('subHighPass'))==='none'?'full':'default';
+      const proposals=Object.values(SUB_INPUT_MODELS).map(s=>({s,route:evaluateSubwooferConnection({sourceModel:outputDevice,subModel:s.name,mainBassMode:mode})})).filter(x=>x.route.compatible).slice(0,3);
+      if(proposals.length){
+        const primary=proposals[0];
+        addText(box,'h4','Your proposed subwoofer setup');
+        addText(box,'p','Keep '+outputDevice+' and your main speakers. '+primary.s.name+' is one documented connection option, not a sound-quality or price ranking.');
+        addText(box,'p',primary.route.wiring);addText(box,'p',primary.route.mains);
+        addText(box,'p','You need the powered subwoofer, '+primary.route.cable+', and a power outlet. Local price and room coverage still need checking.');
+        for(const {s,route} of proposals){
+          const button=el('button','button button-secondary','Plan with '+s.name);button.type='button';
+          button.addEventListener('click',()=>{form.elements.namedItem('subName').value=s.name;refreshRecommendations(false);});box.append(button);
+          link(box,subwooferCheckerLink({sourceModel:outputDevice,subModel:s.name,mainBassMode:mode}),'Connection instructions for '+s.name);
+        }
+        addText(box,'p','Use the controls above only if you want to check another subwoofer or a different connection.');
+        body.append(box);return;
+      }
+    }
     const kind=plan.direct?'A connection route to check':'Further information or hardware needed';
     addText(box,'p',kind,'sb-sub-connection-kind');
     renderSetupWorkflow(box,{
@@ -852,6 +877,13 @@ document.addEventListener('DOMContentLoaded', () => {
       equipment:'Wiring: '+plan.cable
     });
     renderSubwooferWiring(box,plan,{heading:'Connection details for this setup'});
+    const savedOutput=Object.values(SUB_OUTPUT_MODELS).find(r=>r.name.toLowerCase()===outputDevice.toLowerCase());
+    const savedSub=Object.values(SUB_INPUT_MODELS).find(r=>r.name.toLowerCase()===model.toLowerCase());
+    if(!outputChoice.ambiguous&&!outputChoice.missing&&savedOutput&&savedSub&&plan.verifiedModelPath){
+      const mode=String(data.get('subHighPass'))==='none'?'full':'default';
+      link(box,subwooferCheckerLink({sourceModel:savedOutput.name,subModel:savedSub.name,mainBassMode:mode}),'Check this exact subwoofer connection');
+    }
+    if(savedOutput?.name==='WiiM Ultra')addText(box,'p','The WiiM Ultra does not power passive speakers; keep the downstream amplifier or powered speakers in your main signal path.','sb-help');
     if(!model&&!['speaker_high','both'].includes(plan.input)&&plan.output==='speaker_only'){
       addText(box,'p','Shopping tip: a powered subwoofer with compatible high-level inputs may be easier to add to an amplifier that only has speaker terminals. Otherwise include the cost of a manufacturer-approved converter.');
     }
@@ -860,7 +892,7 @@ document.addEventListener('DOMContentLoaded', () => {
       link(box,'https://www.edifier.com/int/ca/p/subwoofers/t5','Edifier T5 input information');
     }
     addText(box,'p','A subwoofer purchase may also need a longer signal cable, speaker wire or a converter, a nearby power outlet, room for placement and time to adjust volume and crossover. Those extras are not included in a generic subwoofer price.','sb-sub-cost');
-    addText(box,'p','No amplifier watts or speaker impedance rating is needed to identify the basic subwoofer signal path. This connection plan does not promise how much bass the system will produce.','sb-help');
+    addText(box,'p','You do not need to know amplifier power or speaker impedance to check the basic subwoofer connection. How much bass you get depends on the equipment, settings and room.','sb-help');
     body.append(box);
     const note=el('details','sb-audit');
     addText(note,'summary','What is high-pass filtering, and why does it matter?');
@@ -878,7 +910,7 @@ document.addEventListener('DOMContentLoaded', () => {
       addText(bridge,'p','The examples below address speaker, amplifier and listening choices using your reviewed Builder inputs. They do not automatically prove the source chain or guarantee a complete purchase.');
       list(bridge,guideHandoff.checks);
       if(guideHandoff.intent==='vinyl')
-        addText(bridge,'p','Important: turntable, cartridge and phono-preamp prices are NOT included in the Builder’s displayed system subtotals. An eligible amplifier/speaker suggestion alone is not a complete vinyl system cost.','sb-brief-note');
+        addText(bridge,'p','The displayed price does not include your record player, cartridge or phono preamp. Include any of these you still need when planning your budget.','sb-brief-note');
       body.append(bridge);
     }
     if(String(data.get('buildIntent'))==='subwoofer'){
@@ -955,6 +987,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const preference=validPricePreference(String(data.get('pricePreference')||'any'));
     const budget = budgetText ? Number(budgetText) : null;
     const request = {
+      ...readTarget(),
       architecture:arch, useCase, goal:primary, level:String(data.get('level')), subMode:bassMode,
       buildIntent:String(data.get('buildIntent')||''),
       distanceFt, power:powered, connection:String(data.get('connection')),
@@ -970,6 +1003,53 @@ document.addEventListener('DOMContentLoaded', () => {
       headphoneDacChoice:String(data.get('headphoneDacChoice')||''),
       headphoneSource:String(data.get('headphoneSource')||'unknown')
     };
+    // Keep exact input/load evidence visible even when a new device lacks a
+    // certified continuous-power preset. No purchase recommendation is implied.
+    const exactRecord=kind=>availableShared(kind).find(r=>r.model===own[kind].name||r.aliases?.includes(own[kind].name));
+    const exactPath=exactOwnedPath({source:exactRecord('source'),amp:exactRecord('amp'),speaker:exactRecord('speaker'),connection:request.connection});
+    if(exactPath&&(exactPath.messages.length||exactPath.limits.length)){
+      const block=el('section','sb-exact-owned-path');
+      addText(block,'h3','Your exact equipment connections');
+      if(exactPath.proposedRoute){
+        const chosen=exactPath.proposedRoute;
+        addText(block,'p','Proposed connection: '+chosen.source+' → '+chosen.sink+' using '+chosen.label+'. No separate converter is needed for this documented signal path. '+(chosen.passive?'Check the speaker load and amplifier before connecting the speakers.':'Check the actual sockets and volume control.'),'sb-help');
+        const f=form.elements.namedItem('connection');
+        if([...f.options].some(o=>o.value===chosen.kind)){const button=el('button','button button-secondary','Use '+chosen.label+' connection');button.type='button';button.addEventListener('click',()=>{advanced.open=true;f.value=chosen.kind;refreshRecommendations(false);});block.append(button);}
+      }
+      for(const line of exactPath.messages)addText(block,'p',line);
+      for(const line of exactPath.limits)addText(block,'p',line,'sb-help');
+      for(const rating of exactPath.ratings)addText(block,'p',rating.wattsPerChannel+' W/channel at '+rating.loadOhms+' Ω · '+(rating.channelsDriven?rating.channelsDriven+' channel(s) driven · ':'')+rating.testConditions,'sb-facts');
+      for(const ref of exactPath.references)link(block,ref.url,ref.model+' specifications');
+      for(const kind of ['source','amp','speaker']){
+        const record=exactRecord(kind),href=compareCatalogHandoff(record);
+        if(href)link(block,href,'Compare '+record.model+' with another model');
+      }
+      shop.append(block);
+    }
+    const headphoneEvidence=ownedHeadphoneEvidence(sharedCatalog,{headphone:exactRecord('headphone'),source:exactRecord('source')});
+    if(headphoneEvidence){
+      const h=headphoneEvidence,block=el('section','sb-exact-owned-path sb-owned-headphone-evidence');
+      addText(block,'h3','Your headphone connection and drive requirements');
+      addText(block,'p',h.headphone.model+(h.source?' + '+h.source.model:''));
+      addText(block,'p',h.message);
+      if(h.demand?.status==='estimated_requirement')
+        addText(block,'p','Illustrative 95 dB SPL demand: '+h.demand.voltsRms.toFixed(3)+' V RMS · '+h.demand.milliwatts.toFixed(2)+' mW · '+h.demand.milliampsRms.toFixed(1)+' mA at nominal impedance.');
+      else addText(block,'p','No numerical drive estimate: we do not have confirmed information about how much electrical signal these headphones need. That does not mean you need another amplifier.');
+      if(h.chain){
+        for(const row of h.chain.powerRatingsAtNominalLoad)addText(block,'p','Published output: '+row.milliwattsPerChannel+' mW/channel at '+row.loadOhms+' Ω · '+row.testConditions);
+        for(const check of h.chain.checks)addText(block,'p',check.summary,'sb-help');
+      }
+      addText(block,'p',h.note,'sb-help');
+      if(h.chain){
+        const q=new URLSearchParams({headphoneId:h.headphone.id,headphoneOutputId:h.source.id});
+        link(block,'/system-check/?'+q+'#headphone-output','Check this headphone output');
+      }
+      for(const record of [h.headphone,h.source].filter(Boolean)){
+        const href=compareCatalogHandoff(record);if(href)link(block,href,'Compare '+record.model+' with another model');
+        const url=record.evidence?.find(e=>/^https:\/\//.test(e.url))?.url;if(url)link(block,url,record.model+' specifications');
+      }
+      shop.append(block);
+    }
     const partyPassiveRoute=(primary==='party'||useCase==='party') &&
       arch==='passive_separates' && powered!=='battery';
     const ownership = anyOwned ? ownershipPlan({own,request,inventory,catalog:sharedCatalog}) : null;
@@ -1074,7 +1154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const headroom=recommendationHeadroom(item,request,sharedCatalog);
         if(headroom.kind!=='other'){
           const line=el('div','sb-simple-checker');
-          addText(line,'strong','Headroom at '+headroom.target.distanceFt+' ft',
+          addText(line,'strong','Can it play clearly at '+headroom.target.distanceFt+' ft?',
             'sb-simple-headroom-title');
           addText(line,'span',headroom.summary,'sb-simple-headroom');
           const checkHref=sourceBackedPassiveCheck(item,request,inventory)||
@@ -1087,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(comparison)
           link(card,comparison.href,'Compare documented '+comparison.record.model+' specifications');
         const technical=el('details','sb-simple-details');
-        addText(technical,'summary','Connection details, headroom basis and sources');
+        addText(technical,'summary','Technical details, loudness estimates and sources');
         if(headroom.basis)addText(technical,'p',headroom.basis);
         if(headroom.detail)addText(technical,'p',headroom.detail);
         if(headroom.source)link(technical,headroom.source,
@@ -1272,7 +1352,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(!detailOnly&&item.poweredHeadroomModel){
         const h=recommendationHeadroom(item,request,sharedCatalog);
         const output=el('div','sb-powered-headroom');
-        addText(output,'strong','Headroom at '+h.target.distanceFt+' ft');
+        addText(output,'strong','Can it play clearly at '+h.target.distanceFt+' ft?');
         addText(output,'p',h.summary);
         const exactPoweredLink=poweredCheckerLinkFor(item,request);
         link(output,exactPoweredLink||h.link,
@@ -1368,11 +1448,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if(speaker?.url)link(specs,speaker.url,'Speaker specification source');
         card.append(specs);
       }
-      if(headroomModels.amplifierModel&&headroomModels.speakerModel){
+      const checkerPresets=Boolean(headroomModels.amplifierModel&&headroomModels.speakerModel&&(inventory?.amp||[]).some(r=>r.model===headroomModels.amplifierModel)&&(inventory?.speaker||[]).some(r=>r.model===headroomModels.speakerModel));
+      if(checkerPresets&&item.architecture==='passive_separates'){
         // Only a short, real calculation verdict belongs in the first view.
         // The original System Check calculation remains unmodified below.
         const inline=el('details','sb-inline-system-check');
-        const {profile,params}=headroomHandoff(headroomModels,distanceFt,request.level,request.useCase);
+        const {profile,params}=headroomHandoff(headroomModels,distanceFt,request.level,request.useCase,request);
         const summary=el('summary','sb-headroom-summary');
         addText(summary,'strong','Headroom for these exact models');
         const verdict=addText(summary,'span','Checking the saved ratings…','sb-headroom-verdict');
@@ -1421,19 +1502,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if(Number.isFinite(distanceFt)&&distanceFt>=0.5&&distanceFt<=300)
           checkParams.set('distanceFt',String(distanceFt));
         if(checkAmp&&checkSpeaker){
-          const checkProfile=BUILDER_HEADROOM_PROFILES[request.level]||BUILDER_HEADROOM_PROFILES.moderate;
+          const checkProfile=listeningTarget(request);
           checkParams.set('autocheck','1');
           checkParams.set('average',String(checkProfile.average));
           checkParams.set('gap',String(checkProfile.gap));
           checkParams.set('preferRoom',['outdoors','party'].includes(request.useCase)?'0':'1');
         }
-        if(!item.poweredHeadroomModel){
+        if(!item.poweredHeadroomModel&&item.architecture==='passive_separates'&&checkerPresets){
           const checkAction=el('div','sb-checker-action');
           const checkHref=sourceBackedPassiveCheck(item,request,inventory)||
             '/system-check/'+(checkParams.size?'?'+checkParams.toString():'');
           link(checkAction,checkHref,
             checkAmp||checkSpeaker?'Open System Check with this gear':'Open System Check');
           card.append(checkAction);
+        }else if(item.architecture==='passive_separates'&&!checkerPresets){
+          const verifiedLink=sourceBackedPassiveCheck(item,request,inventory);
+          if(verifiedLink&&new URL(verifiedLink,location.href).searchParams.has('builderAmpWatts'))link(card,verifiedLink,'Open System Check with verified input values');
+          else addText(card,'p','No exact saved continuous-power checker result for this pairing. Use the source specifications before calculating headroom.','sb-card-minor');
         }
       }
       const proof=el('details','sb-beginner-proof');
@@ -1591,7 +1676,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const headroom=recommendationHeadroom(item,request,sharedCatalog);
         if(headroom.kind!=='other'){
           const hrow=el('div','sb-alt-headroom');
-          addText(hrow,'strong','Headroom at '+headroom.target.distanceFt+' ft');
+          addText(hrow,'strong','Can it play clearly at '+headroom.target.distanceFt+' ft?');
           addText(hrow,'span',headroom.summary);
           if(headroom.link)
             link(hrow,headroom.link,
@@ -1639,7 +1724,10 @@ document.addEventListener('DOMContentLoaded', () => {
       addText(shop,'p','Check current prices and stock for all the parts you need. Include delivery and taxes when comparing with your budget.','sb-brief-note');
     } else {
       if(speakerFocus){
-        addText(shop,'p','No evidence-backed pairing is available for these inputs in our current catalogue. We need additional models or comparable measurements before making a recommendation.','sb-report-note');
+        addText(shop,'h4','We cannot confirm a speaker match yet');
+        addText(shop,'p','Keep your amplifier for now. We have not found a speaker pairing we can verify for your choices. That does not mean the amplifier is unsuitable.','sb-report-note');
+        addText(shop,'p','Check the amplifier manual for the speaker loads it supports, then select the exact speakers you are considering. If you already have speakers, enter their model in System Check. Do not buy a replacement simply because our information is incomplete.');
+        link(shop,'/system-check/','Check an amplifier and speaker pair');
       }else{
         const missing=explainEmptyExampleShortlist(request,shortlist);
         addText(shop,'h4',missing.title,'sb-report-note');
@@ -1853,6 +1941,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }else {
           addText(ownedSection,'p','Saved preset, not an endorsement. ' + (x.record.note || 'No additional note recorded.'),'sb-help');
           link(ownedSection,x.record.url,'Preset specification source');
+          const exact=availableShared(kind).find(record=>record.model===x.name||record.aliases?.includes(x.name));
+          const compareHref=compareCatalogHandoff(exact);
+          if(compareHref)link(ownedSection,compareHref,'Compare '+x.name+' with another model');
           if (x.record.details?.reference && x.record.details.reference !== x.record.url)
             link(ownedSection,x.record.details.reference,'Supplemental specification source');
         }
@@ -1952,22 +2043,28 @@ document.addEventListener('DOMContentLoaded', () => {
     else experiments.push('Confirm L/R polarity, placement symmetry and room/setup constraints before attributing congestion or imaging issues to a component.');
     if (data.get('keepWorking') && anyOwned) experiments.unshift('Run your present setup through System Check first. If it already meets your level, connectivity and tonal needs, no upgrade may be necessary.');
     list(first,experiments);
-    const referrals = addText(first,'p','Cross-check rather than inventing numbers: ');
-    link(referrals,'/system-check/','System Check for verified headroom');
+    const referrals = addText(first,'p','Check the setup in more detail. ');
+    const currentCheck=checkerHandoffLink({architecture:'passive_separates',speakerModel:own.speaker.record?.model,amplifierModel:own.amp.record?.model},request);
+    const poweredModel=own.speaker.record&&isPoweredSpeakerRecord(own.speaker.record)?own.speaker.record.model:null;
+    const profileTarget=listeningTarget(request);
+    const poweredQuery=new URLSearchParams({powered:'1',model:poweredModel||'',distanceFt:String(distanceFt),average:String(profileTarget.average),gap:String(profileTarget.gap)});
+    link(referrals,poweredModel?'/system-check/?'+poweredQuery:currentCheck,'System Check with your selected equipment and listening goal');
     link(referrals,'/system-check/compare/','Compare My Gear source notes');
     const limitation = section('Evidence limits');
     addText(limitation,'p','This Builder does not have a rights-cleared, method-compatible, catalogue-wide acoustic measurement dataset, only limited source-verified category-specific regional price samples, and no calibrated preference-to-product scoring. Manufacturer specs, independent review links and original measurements are different evidence tiers. No data is scraped or copied from third-party review graphs.');
     link(limitation,'https://www.erinsaudiocorner.com/measurement-data-policy/','Independent measurement-data usage policy');
   }
 
-  form.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    if (!form.reportValidity()) return;
+  let hasRun=false, revision=0;
+  async function refreshRecommendations(manual){
+    const run=++revision;
+    if (!(manual?form.reportValidity():form.checkValidity())) {if(hasRun){result.hidden=true;setFeedback('Complete the highlighted or required choices, then check again.');}return;}
     const raw=new FormData(form);
     const check=validateBuilderIntent(intentSelect.value,raw);
     if(!check.ok){
       setFeedback(check.message);
-      intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
+      result.hidden=true;
+      if(manual)intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
       return;
     }
     const selected=scopedBuilderInputs(raw,intentSelect.value,advanced.open);
@@ -1977,21 +2074,155 @@ document.addEventListener('DOMContentLoaded', () => {
         shared:sharedCatalog?.records?.filter(x=>x.categories?.includes('speaker'))||[],pairs:POWERED_SUB_PAIRS});
       if(knownPowered||isPoweredSpeakerRecord(speaker.record)){
         setFeedback(POWERED_AMP_MESSAGE);
-        intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
+        result.hidden=true;
+        if(manual)intentFeedback.scrollIntoView({behavior:'auto',block:'nearest'});
         return;
       }
     }
     // If the visitor clicks quickly, wait for the verified equipment registry
     // before deciding what is the strongest candidate. A missing registry may
     // keep the older preset suggestions, but never silently claim full evidence.
+    result.hidden=true;
     setFeedback('Checking available verified equipment specifications…');
     await catalogReady;
+    if(run!==revision)return;
     setFeedback('');
-    report(selected);
+    try{report(selected);}catch(error){console.error(error);result.hidden=true;setFeedback('We could not update this setup. Check the selected equipment and required choices, then try again.');return;}
     result.hidden = false;
+    hasRun=true;saveSetup();
+    if(!manual)return;
     // Start with the explanation and any overall system guidance, not the
     // first product. This container is already keyboard-focusable (tabindex -1).
     result.focus({preventScroll:true});
     result.scrollIntoView({behavior:'instant',block:'start'});
+  }
+  form.addEventListener('submit',ev=>{ev.preventDefault();refreshRecommendations(true);});
+  form.addEventListener('change',()=>{if(hasRun)refreshRecommendations(false);});
+  form.addEventListener('input',ev=>{if(hasRun&&ev.target.matches('input:not([type=checkbox]):not([type=radio])')){revision++;result.hidden=true;setFeedback('Your choices changed. Finish editing and leave the field to update your recommendations.');}});
+  // Save only this tab's original choices, not the recommended purchase.
+  const storageKey='tsq-listening-builder-v1';
+  const control=name=>form.elements.namedItem(name);
+  const averageBox=control('customAverage'),gapBox=control('customGap');
+  function readTarget(){
+    const level=control('level').value,preset=listeningTarget({level});
+    averageBox.placeholder=String(preset.average);gapBox.placeholder=String(preset.gap);
+    const averageDb=averageBox.value===''?preset.average:Number(averageBox.value);
+    const gap=gapBox.value===''?preset.gap:Number(gapBox.value);
+    gapBox.setCustomValidity(averageDb+gap>135?'Choose a combined peak of 135 dB or less.':'');
+    if(!averageBox.value&&!gapBox.value)return {};
+    return {averageDb,peakDb:averageDb+gap};
+  }
+  readTarget();
+  form.addEventListener('input',readTarget,true);
+  form.addEventListener('change',readTarget,true);
+  control('level').addEventListener('change',ev=>{
+    if(ev.isTrusted){averageBox.value='';gapBox.value='';readTarget();}
   });
+  const saveSetup=()=>{
+    try{
+      const controls=[...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(x=>!['password','file','submit','button'].includes(x.type)).map(x=>({name:x.name,value:x.value,checked:['checkbox','radio'].includes(x.type)?x.checked:null}));
+      sessionStorage.setItem(storageKey,JSON.stringify({controls,advanced:advanced.open,hasRun}));
+    }catch{}
+  };
+  form.addEventListener('change',saveSetup);
+  form.addEventListener('input',saveSetup);
+  window.addEventListener('pagehide',()=>{if(intentSelect.value)saveSetup()});
+  document.addEventListener('click',e=>{
+    const anchor=e.target.closest?.('a[href]');
+    if(!anchor)return;
+    const url=new URL(anchor.href,location.href);
+    if(url.origin===location.origin&&url.pathname.startsWith('/system-check/')){
+      saveSetup();url.searchParams.set('from','builder');anchor.href=url.href;
+    }
+  });
+  form.addEventListener('reset',()=>{hasRun=false;revision++;queueMicrotask(readTarget);try{sessionStorage.removeItem(storageKey)}catch{}});
+  if(!guideHandoff){
+    catalogReady.then(()=>{
+      let saved;try{saved=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch{}
+      const q=new URLSearchParams(location.search);
+      if(!saved||!Array.isArray(saved.controls)){
+        if(!(q.get('apply')==='1'&&q.get('adoptGear')==='1')&&!['headphone','subwoofer'].includes(q.get('adopt')))return;
+        saved={controls:[],advanced:false,hasRun:false};
+      }
+      const intent=saved.controls.find(x=>x.name==='buildIntent')?.value;
+      if(intent&&[...intentSelect.options].some(o=>o.value===intent)){intentSelect.value=intent;setBuilderIntent({preserveGuide:true});}
+      for(const row of saved.controls){
+        if(typeof row.name!=='string'||typeof row.value!=='string')continue;
+        for(const x of [...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(x=>x.name===row.name)){
+          if(['checkbox','radio'].includes(x.type)){if(x.value===row.value)x.checked=Boolean(row.checked);}
+          else if(x.tagName!=='SELECT'||[...x.options].some(o=>o.value===row.value))x.value=row.value;
+        }
+      }
+      advanced.open=Boolean(saved.advanced);subOwnershipChosen=true;syncGoals();syncHeadphoneInputs();syncSub();updateFieldRequirements();
+      for(const kind of ['speaker','amp','source','headphone'])refreshGearSearch(kind);
+      const setModel=(kind,name,extra)=>{
+        const preset=control(kind),other=control(kind+'Other');
+        const previous=preset.value||other.value;
+        if(previous!==name){
+          for(const field of extra){const input=control(field);if(input)input.value='';}
+        }
+        const exact=[...preset.options].find(o=>o.value===name);
+        preset.value=exact?name:'';
+        other.value=exact?'':name;
+        refreshGearSearch(kind);
+      };
+      if(q.get('adopt')==='headphone'){
+        const head=availableShared('headphone').find(r=>r.id===q.get('headphoneId'));
+        const out=availableShared('source').find(r=>r.id===q.get('headphoneOutputId'));
+        if(head&&out){
+          intentSelect.value='improve_existing';setBuilderIntent({preserveGuide:true});
+          setModel('headphone',head.model,['headphoneSpecUrl','headphoneLoad','headphoneSensitivity','headphoneBasis']);
+          setModel('source',out.model,['sourceSpecUrl','sourceOutput']);
+          updateFieldRequirements();
+          history.replaceState(null,'',location.pathname+'?resume=1');
+        }
+      }
+      if(q.get('adopt')==='subwoofer'){
+        const source=q.get('subSource'),sub=q.get('subModel');
+        // Exact registry roles, not an inference from product name or connector.
+        const roles={'WiiM Amp':'amp','WiiM Amp Pro':'amp','WiiM Amp Ultra':'amp','Denon AVR-S650H':'amp','WiiM Ultra':'source','Kanto ORA':'speaker','Kanto ORA4':'speaker','Edifier R1280DBs':'speaker'};
+        const role=Object.hasOwn(roles,source)?roles[source]:null;
+        if(role&&Object.hasOwn(SUB_OUTPUT_MODELS,source)&&Object.hasOwn(SUB_INPUT_MODELS,sub)){
+          intentSelect.value='subwoofer';setBuilderIntent({preserveGuide:true});
+          const extras={amp:['ampSpecUrl','ampMinLoad','ampRatedWatts','ampRatedLoad'],source:['sourceSpecUrl','sourceOutput'],speaker:['speakerSpecUrl','speakerLoad','speakerMinimum','speakerSensitivity','speakerBasis','speakerSensitivityEnvironment','speakerAnechoic','speakerRecommendedAmpMin','speakerRecommendedAmpMax','speakerMaxInput']};
+          setModel(role,source,extras[role]);
+          if(role==='speaker')control('speakerPowerType').value='powered';
+          control('subOutputDevice').value=role;
+          control('subName').value=sub;
+          control('subOwned').value='yes';subOwnershipChosen=true;
+          control('subAmpOutput').value=SUB_OUTPUT_MODELS[source].connector==='rca'?'sub_rca':'unknown';
+          control('subInput').value=SUB_INPUT_MODELS[sub].speakerLevelAlso?'both':'rca_line';
+          const checked=evaluateSubwooferConnection({sourceModel:source,subModel:sub,mainBassMode:q.get('bassMode')==='full'?'full':'default'});
+          control('subHighPass').value=checked.highPassVerified?'documented':q.get('bassMode')==='full'&&['configurable','receiver_speaker_small'].includes(SUB_OUTPUT_MODELS[source].bass)?'none':'unknown';
+          syncSub();updateFieldRequirements();
+          history.replaceState(null,'',location.pathname+'?resume=1');
+        }
+      }
+      if(q.get('apply')==='1'){
+        const d=Number(q.get('distance')),avg=Number(q.get('average')),gap=Number(q.get('gap'));
+        if(d>=.5&&d<=300&&avg>=40&&avg<=115&&q.has('gap')&&gap>=0&&gap<=45&&avg+gap<=135){
+          control('distanceFt').value=d;averageBox.value=avg;gapBox.value=gap;
+          reference.open=true;
+          if(q.get('adoptGear')==='1'){
+            const powerType=q.get('speakerPowerType');
+            const speaker=String(q.get('speaker')||'').trim().slice(0,120);
+            const amp=String(q.get('amp')||'').trim().slice(0,120);
+            if(speaker&&(powerType==='powered'||(powerType==='passive'&&amp))){
+              intentSelect.value='improve_existing';
+              setBuilderIntent({preserveGuide:true});
+              setModel('speaker',speaker,['speakerSpecUrl','speakerLoad','speakerMinimum','speakerSensitivity','speakerBasis','speakerSensitivityEnvironment','speakerAnechoic','speakerRecommendedAmpMin','speakerRecommendedAmpMax','speakerMaxInput']);
+              setModel('amp',powerType==='powered'?'':amp,['ampSpecUrl','ampMinLoad','ampRatedWatts','ampRatedLoad']);
+              control('speakerPowerType').value=powerType;
+              architecture.value=powerType==='powered'?'consumer_powered_pair':'passive_separates';
+              reference.open=true;
+              updateFieldRequirements();
+            }
+          }
+          history.replaceState(null,'',location.pathname+'?resume=1');
+        }
+      }
+      readTarget();saveSetup();
+      if(saved.hasRun)refreshRecommendations(false);
+    });
+  }
 });

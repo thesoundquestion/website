@@ -8,11 +8,7 @@ import {scenarioForPair,estimateOutputScenario,scenarioSystemCheckUrl} from '../
  */
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const rounded=v=>Math.round(v);
-const targetFor=level=>({
-  quiet:{averageDb:65,peakDb:80},
-  moderate:{averageDb:80,peakDb:95},
-  high:{averageDb:85,peakDb:105}
-})[level]||{averageDb:80,peakDb:95};
+import {listeningTarget} from './listening-target.mjs';
 const rawProfile=(entry,kind)=>{
   const profiles=(entry?.profiles||[]).filter(p=>p.category===kind);
   return profiles.find(p=>p.from==='system-check/gear.js')||
@@ -23,7 +19,7 @@ const findRecord=(catalog,model,kind)=>
   catalog?.records?.find(r=>r.model===model&&r.categories?.includes(kind))||null;
 export function recommendationHeadroom(item={},request={},catalog=null){
   const distanceFt=finite(request.distanceFt)&&request.distanceFt>0?request.distanceFt:8;
-  const {averageDb,peakDb}=targetFor(request.level);
+  const {averageDb,peakDb}=listeningTarget(request);
   const target={distanceFt,averageDb,peakDb};
   const model=item.poweredHeadroomModel;
   if(model){
@@ -38,7 +34,7 @@ export function recommendationHeadroom(item={},request={},catalog=null){
         (continuous!==null?' · '+(continuous>=0?'+':'')+
           rounded(continuous)+' dB continuous':' · sustained output unknown')
       :estimate.practical
-        ?estimate.practical.summary+' No verified dB margin.'
+        ?estimate.practical.summary+' Listening estimate. No verified dB margin.'
         :'Numeric headroom not verified: no comparable maximum acoustic SPL rating';
     return {
       kind:'powered',status:estimate.status,summary,source:estimate.source,
@@ -50,7 +46,7 @@ export function recommendationHeadroom(item={},request={},catalog=null){
       linkText:'Check powered-speaker output',
       basis:isKnown?'Projected from manufacturer acoustic SPL limit(s) to '+distanceFt+
         ' ft (single speaker, simplified free-field distance loss; no stereo or room gain).':
-        'Practical guidance is not a numerical headroom calculation. Amplifier watts alone cannot establish maximum acoustic output.'
+        'Planning judgement from the model’s intended use and available review evidence, not a measured SPL limit. No verified dB margin.'
     };
   }
   if(item.architecture==='passive_separates'){

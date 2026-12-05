@@ -230,7 +230,8 @@ test('speaker catalogue carries power-source provenance and preserves unknown vi
   const start=gear.indexOf('  "speaker": [');
   const end=gear.indexOf('  "amp": [',start);
   const speakers=JSON.parse(gear.slice(start+'  "speaker": '.length,end).trim().replace(/,\s*$/,''));
-  assert.equal(speakers.length,59);
+  const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
+  assert.equal(speakers.length,master.legacyGear.speaker.length);
   const sourced=speakers.filter(x=>x.values.speakerPowerSource);
   assert.ok(sourced.length>=30);
   const exact=n=>speakers.find(x=>x.model===n).values;

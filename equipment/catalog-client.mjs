@@ -14,7 +14,8 @@ export async function loadEquipmentCatalog({
   if(typeof fetcher!=='function')throw new Error('A fetch implementation is required');
   if(url==='/equipment/catalog.generated.json'&&pending)return pending;
   const load=async()=>{
-    const response=await fetcher(url,{cache:'force-cache'});
+    // Revalidate catalogue responses across releases; retain only the in-page promise.
+    const response=await fetcher(url,{cache:'no-cache'});
     if(!response.ok)throw new Error('Equipment catalog HTTP '+response.status);
     const catalog=await response.json();
     if(catalog.schemaVersion!==EQUIPMENT_SCHEMA_VERSION||!Array.isArray(catalog.records))

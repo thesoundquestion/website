@@ -1,5 +1,10 @@
 # Equipment record certification and legacy risk audit
 
+## Mandatory output interpretation review
+
+Read [the beginner-first Builder output standard](../../docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md) when reviewing records and their consuming tools. Record-level certification does not guarantee a complete system match. Verify that default explanations are practical, conditional claims are not upgraded into certainty, and genuine safety warnings remain clear; record findings alongside the existing review and regression evidence.
+
+
 **2026-11-21 baseline:** 197 unique IDs in `equipment/catalog.generated.json` on commit `fe50810f62fd47f8c8a0cf05e540e769e0780090`. Prior references to 173 are stale. The 130 classic presets, 53 research profiles and 17 Builder-only profiles are **profile counts**, not distinct model totals, because sources overlap.
 
 ## Prior verification is not erased by this registry

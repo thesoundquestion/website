@@ -11,8 +11,19 @@ const categories={
   mixer_recorder:['Advertised mixer channels','USB recording mode','Documented outputs and connections'],
   microphone:['Microphone capsule / type','Pickup pattern','Documented microphone outputs'],
   headphone_amplifier:['Published output ratings','Documented source inputs','Documented headphone and line outputs'],
-  computer_sound_card:['Recording ADC','Documented sound-card inputs','Documented sound-card outputs']
+  computer_sound_card:['Recording ADC','Documented sound-card inputs','Documented sound-card outputs'],
+  powered_studio_monitor:['Speaker type','Built-in amplification','Documented speaker inputs'],
+  powered_pa_speaker:['Speaker type','Built-in amplification','Documented speaker inputs'],
+  catalog_headphone:['Nominal impedance','Published sensitivity','Sensitivity reference'],
+  catalog_amp:['Speaker output ratings'],
+  catalog_speaker:['Speaker type','Documented speaker inputs'],
+  catalog_source:['Analogue line output voltage','Line output impedance'],
+  turntable:['Drive','Built-in phono stage','Factory cartridge'],
+  phono_preamp:['Supported cartridge types','Input resistance'],
+  cartridge:['Cartridge type','Nominal output','Tracking force range'],
+  subwoofer:['Woofer diameter','Inputs','Verified main-speaker high-pass']
 };
+const legacyCategories=['amp','speaker','source','headphone'];
 const expectedPitch="You don't need to know a thing about audio equipment to love music.";
 const devices=[
  {name:'desktop',options:{viewport:{width:1365,height:900}}},
@@ -69,7 +80,9 @@ try {
 
   await visit(page,'/system-check/compare/?type=audio_interface');
   await page.waitForFunction(()=>!document.querySelector('#gc-expanded-results')?.hidden,{timeout:20000});
-  assert.equal(await page.locator('#compare-tool [data-kind]').count(),12);
+  const categoryButtons=page.locator('#compare-tool [data-kind]');
+  assert.deepEqual(await categoryButtons.evaluateAll(buttons=>buttons.map(button=>button.dataset.kind).sort()),
+    [...legacyCategories,...Object.keys(categories)].sort());
   assert.ok(await page.locator('#gc-expanded').isVisible());
   assert.ok(await page.locator('#gc-legacy').isHidden());
   for(const [kind,labels] of Object.entries(categories)){
@@ -81,25 +94,28 @@ try {
    for(const label of labels)
      assert.ok(heads.some(text=>text.includes(label)),device.name+' '+kind+' missing '+label);
    const cells=await page.locator('#gc-expanded-rows td').allInnerTexts();
-   assert.ok(cells.length>10,device.name+' '+kind+' comparison rows absent');
+   assert.ok(cells.length>=labels.length*2,device.name+' '+kind+' comparison rows absent');
    assert.ok(cells.some(text=>text!=='Not verified'),device.name+' '+kind+' every field unknown');
-   assert.ok(await page.locator('#gc-expanded-sources section').count()===2);
+   assert.equal(await page.locator('#gc-expanded-sources section').count(),kind==='computer_sound_card'?1:2);
    assert.ok(await page.locator('#gc-expanded-table-scroll, .gc-expanded-table-scroll').count()>=1);
+   if(kind==='computer_sound_card')assert.match(await page.locator('#gc-expanded-status').innerText(),/Only one documented model/);
+   await checkNoErrors(page,errors,device.name+' Compare '+kind);
   }
-  const lone=await page.locator('#gc-expanded-status').innerText();
-  assert.match(lone,/Only one documented model/);
-  // Smoke the newly integrated exact-model categories, which have
-  // different documented field counts from recording interfaces.
-  for(const kind of ['powered_studio_monitor','powered_pa_speaker','catalog_headphone']){
+  for(const kind of legacyCategories){
     await page.locator('[data-kind="'+kind+'"]').click();
-    await page.waitForFunction(type=>
-      document.querySelector('[data-kind="'+type+'"]')?.getAttribute('aria-pressed')==='true' &&
-      !document.querySelector('#gc-expanded-results')?.hidden,kind,{timeout:15000});
-    assert.ok((await page.locator('#gc-expanded-rows th').allInnerTexts()).length>=3,
-      device.name+' '+kind+' lacks labeled fields');
-    assert.ok((await page.locator('#gc-expanded-rows td').allInnerTexts()).length>0,
-      device.name+' '+kind+' has no rendered comparison');
+    assert.ok(await page.locator('#gc-legacy').isVisible());
+    assert.ok(await page.locator('#gc-expanded').isHidden());
+    const presets=page.locator('#gc-legacy [data-preset]');
+    await presets.nth(0).selectOption({index:1});
+    await presets.nth(1).selectOption({index:2});
+    assert.ok(await page.locator('#comparison').isVisible());
+    assert.ok(await page.locator('#comparison-rows td').count()>0);
+    await checkNoErrors(page,errors,device.name+' classic Compare '+kind);
   }
+  await visit(page,'/system-check/compare/?type=catalog_amp&left=research%2Famp%2Funlisted-revision');
+  await page.waitForFunction(()=>document.querySelector('#gc-expanded-status')?.textContent.includes('unavailable'));
+  assert.equal(await page.locator('#gc-expanded-left').inputValue(),'');
+  assert.ok(await page.locator('#gc-expanded-results').isHidden());
   await page.locator('[data-kind="amp"]').click();
   assert.ok(await page.locator('#gc-legacy').isVisible());
   assert.ok(await page.locator('#gc-expanded').isHidden());
@@ -116,21 +132,25 @@ try {
   assert.match(signalStyle.image,/header-waveform\.svg/);
   assert.equal(signalStyle.events,'none');
   await checkNoErrors(page,errors,device.name+' Compare My Gear');
-  outcomes.push(device.name+' twelve gear types with source-backed connections and preserved amplifier comparison');
+  outcomes.push(device.name+' all nineteen comparison choices, including classic comparisons and the single-model sound-card category');
 
   // Standalone Builder checkers must work in the *packaged browser*, not
   // only inside isolated Node module tests. Keep unknown evidence unknown.
   await visit(page,'/system-check/powered/?model=JBL%20305P%20MkII&distance=6&level=high&count=2');
   assert.equal(await page.locator('#powered-model').inputValue(),'JBL 305P MkII');
-  assert.match(await page.locator('#powered-verdict').innerText(),/reference measurement distance has not been verified/);
-  assert.match(await page.locator('#powered-numbers').textContent(),/No verified distance-based SPL margin/);
+  assert.match(await page.locator('#powered-verdict').innerText(),/do not know how far away it was measured/);
+  assert.match(await page.locator('#powered-numbers').textContent(),/cannot tell from this rating/);
   assert.ok(await page.locator('#powered-technical').isVisible());
   await checkNoErrors(page,errors,device.name+' powered speaker unknown test distance');
   await visit(page,'/system-check/powered/?model=Kali%20Audio%20LP-6%20V2&distance=6&level=high&count=2');
   assert.equal(await page.locator('#powered-model').inputValue(),'Kali Audio LP-6 V2');
   assert.match(await page.locator('#powered-technical-text').textContent(),/No source-qualified continuous SPL/);
-  assert.match(await page.locator('#powered-numbers').textContent(),/No model-specific continuous SPL is available/);
+  assert.match(await page.locator('#powered-numbers').textContent(),/do not have a continuous loudness rating/);
   await checkNoErrors(page,errors,device.name+' peak-only powered speaker loudness');
+  await visit(page,'/system-check/powered/?model=QSC%20K12.2%20II&distance=6&level=high');
+  assert.equal(await page.locator('#powered-model').inputValue(),'');
+  assert.match(await page.locator('#powered-verdict').innerText(),/no saved loudness rating/);
+  assert.ok(await page.locator('#powered-technical').isHidden());
   outcomes.push(device.name+' powered JBL unknown-distance and Kali peak-only evidence protections');
 
   await visit(page,'/system-check/subwoofer/?source=WiiM%20Amp&sub=Edifier%20T5');
@@ -148,6 +168,27 @@ try {
   assert.doesNotMatch(await page.locator('#sub-wiring').innerText(),/T5 cutoff|T5 Signal In/);
   await checkNoErrors(page,errors,device.name+' exact and unknown subwoofer routes');
   outcomes.push(device.name+' subwoofer exact RCA route, full-range option and unknown-model safety');
+  await visit(page,'/system-check/subwoofer/?source=WiiM%20Amp%20Ultra&sub=RSL%20Speedwoofer%2010S%20MKII&mode=full');
+  assert.equal(await page.locator('#sub-source').inputValue(),'WiiM Amp Ultra');
+  assert.equal(await page.locator('#sub-model').inputValue(),'RSL Speedwoofer 10S MKII');
+  assert.match(await page.locator('#sub-verdict').innerText(),/Connection confirmed/);
+  assert.match(await page.locator('#sub-mains').innerText(),/full-range/);
+  await visit(page,'/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&stage=research%2Fphono_preamp%2Ffluance-pa10&destination=research%2Fspeaker%2Fedifier-mr3-studio&input=line&cartridge=factory');
+  await page.locator('#check').click();
+  assert.match(await page.locator('#verdict').innerText(),/Documented signal path/);
+  const vinylCompare=page.locator('#compare-links a').first();
+  await vinylCompare.click();
+  await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
+  assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Fluance RT82/);
+  for(const stage of ['ifi-zen-air-phono','u-turn-pluto-2']){
+   const q=new URLSearchParams({deck:'research/turntable/fluance-rt82',mode:'phono',stage:'research/phono_preamp/'+stage,
+     destination:'research/speaker/edifier-mr3-studio',input:'line',cartridge:'factory'});
+   await visit(page,'/system-builder/vinyl/?'+q);
+   await page.locator('#check').click();
+   assert.match(await page.locator('#verdict').innerText(),/Check these details first/);
+  }
+  await checkNoErrors(page,errors,device.name+' expanded subwoofer and vinyl Compare handoff');
+  outcomes.push(device.name+' WiiM Amp Ultra/RSL route and actual vinyl-to-main-Compare click');
 
   await visit(page,'/system-builder/creating/');
   await page.waitForFunction(()=>document.querySelector('#sb-purpose-status')?.textContent.includes('Ready to suggest'),null,{timeout:20000});
@@ -520,7 +561,7 @@ try {
     device.name+' principal complete-system match needs model-specific sound');
   assert.ok(await firstSimple.locator('.sb-simple-why').isVisible());
   assert.ok(await firstSimple.locator('.sb-simple-connection').isVisible());
-  assert.match(await firstSimple.locator('.sb-simple-checker').innerText(),/Headroom at/);
+  assert.match(await firstSimple.locator('.sb-simple-checker').innerText(),/Can it play clearly at \d+ ft\?/);
   assert.ok(await firstSimple.locator('.sb-simple-checker a[href*="/system-check/"]').count()===1);
   const firstTechnical=firstSimple.locator('.sb-simple-details');
   assert.equal(await firstTechnical.evaluate(node=>node.open),false);

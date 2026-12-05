@@ -18,10 +18,15 @@ test('the generated catalogue is current with all three existing data sources',(
   assert.match(msg,/Catalogue and legacy views current/);
   assert.equal(registry.schemaVersion,'1.0.0');
   assert.equal(registry.status,'draft_not_published');
-  assert.equal(registry.summary.legacyProfiles,130);
-  assert.equal(registry.summary.researchProfiles,53);
-  assert.equal(registry.summary.builderSupplementProfiles,17);
-  assert.equal(registry.summary.totalModels,197);
+  // Historical identities are frozen separately; current counts derive from the canonical input.
+  const master=JSON.parse(get('equipment/source-master.json'));
+  const baseline=JSON.parse(get('equipment/entry-gate-baseline.json'));
+  assert.equal(registry.summary.legacyProfiles,Object.values(master.legacyGear).reduce((n,a)=>n+a.length,0));
+  assert.equal(registry.summary.researchProfiles,master.researchCatalog.records.length);
+  assert.equal(registry.summary.builderSupplementProfiles,Object.values(master.builderOnly).reduce((n,a)=>n+a.length,0));
+  assert.equal(registry.summary.totalModels,registry.records.length);
+  assert.equal(Object.keys(baseline.recordFingerprints).length,197);
+  assert.ok(Object.keys(baseline.recordFingerprints).every(id=>registry.records.some(r=>r.id===id)));
   assert.equal(new Set(registry.records.map(r=>r.id)).size,registry.records.length);
   assert.ok(registry.records.every(r=>r.profiles.length>=1&&r.evidence.length>=1));
   assert.ok(registry.records.every(r=>r.evidence.every(e=>e.url.startsWith('https://'))));

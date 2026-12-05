@@ -48,7 +48,7 @@ test('all creating goal routes have a visible selector and a real engine mode',(
   assert.doesNotMatch(creatingApp,/\boldForm\b|\boldResults\b|controls\.output|controls\.speaker/);
   assert.match(creatingApp,/\.\.\/\.\.\/equipment\/catalog-client\.mjs/);
   assert.match(creatingApp,/\.\/build-recommendations\.mjs/);
-  assert.match(creatingApp,/buildCreatingSystem\(catalog/);
+  assert.match(creatingApp,/buildCreatingProposal\(catalog/);
   assert.match(creatingApp,/\.\/build-recommendations\.mjs/);
   assert.match(creating,/Build my creating setup/);
 });
@@ -77,13 +77,13 @@ test('Creating Builder checks published recording capacity and does not invent i
     assert.equal(result.mode,mode);
     assert.ok(result.checks.some(x=>x.status==='known_limit'),mode+' should show capacity limit');
     assert.ok(result.lessons.includes('/decoder/audio-interfaces-mixers/'));
-    assert.match(result.disclaimer,/not a compatibility/);
+    assert.match(result.disclaimer,/does not guarantee that everything will work together/);
   }
   const pa=model('speaker','QSC K12.2'),mixer=model('mixer_recorder','Yamaha MG10XU');
   assert.ok(pa&&mixer);
   const live=buildGoalChain(catalog,{mode:'live',microphoneId:mic.id,captureId:mixer.id,paSpeakerId:pa.id,microphoneCount:2});
   assert.ok(live.stages.some(s=>s.name.includes('PA')));
-  assert.ok(live.checks.some(c=>c.text.includes('NOT verified')));
+  assert.ok(live.checks.some(c=>c.text.includes('Check the connection, whether it can cover your space and how to set it up safely')));
   assert.match(live.disclaimer,/wiring/);
 });
 

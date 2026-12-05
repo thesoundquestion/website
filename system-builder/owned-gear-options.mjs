@@ -11,6 +11,8 @@ import {poweredSubPairFor} from './stereo-subwoofer-examples.mjs';
 import {isPoweredSpeakerRecord,POWERED_AMP_MESSAGE} from './speaker-route.mjs';
 import {sourceSignalMatch} from './source-signal-match.mjs';
 import {compareBudgetReferences, retailPriceReference} from './price-references.mjs';
+import {listeningTarget} from './listening-target.mjs';
+import {sharedGearAsLegacyView} from './shared-gear-adapter.mjs';
 
 const kinds=['speaker','amp','source','headphone'];
 const has=x=>Boolean(x?.name);
@@ -176,8 +178,19 @@ export function explainAmplifierChoice({idea,record,speaker,request={}}) {
 }
 
 /** Speaker ownership requires shopping for an amp, not replacing the speakers. */
-export function shortlistAmpsForOwnedSpeakers({own={},request={},inventory={}}={}) {
-  const speaker=own.speaker||{};
+export function shortlistAmpsForOwnedSpeakers({own={},request={},inventory={},catalog=null}={}) {
+  let speaker=own.speaker||{};
+  const canonical=catalog?.records?.find(r=>r.model===speaker.name&&r.categories.includes('speaker'));
+  const specs=canonical?.profiles?.find(p=>p.category==='speaker'&&p.specifications)?.specifications;
+  // Published exact-model nominal impedance supports conditional shopping guidance,
+  // not promotion to the certified calculator or automatic System Check.
+  const provisional=!Number.isFinite(speaker.record?.values?.load)&&specs?.calculationScope==='comparison_only'&&specs.powered===false&&Number.isFinite(specs.speakerNominalImpedanceOhms)&&specs.speakerNominalImpedanceOhms>0;
+  if(provisional)speaker={...speaker,record:{...speaker.record,values:{...speaker.record?.values,load:specs.speakerNominalImpedanceOhms,minimum:specs.speakerMinimumImpedanceOhms,recommendedAmpMinW:specs.recommendedAmplifierPowerWatts?.[0],recommendedAmpMaxW:specs.recommendedAmplifierPowerWatts?.[1]}}};
+  const target=listeningTarget(request),distance=Number(request.distanceFt);
+  const reference=specs?.speakerSensitivityBasis==='2.83_V_at_1_m'?2.83**2/specs.speakerNominalImpedanceOhms:specs?.speakerSensitivityBasis==='1_W_at_1_m'?1:null;
+  const requiredPeak=provisional&&reference&&Number.isFinite(specs.speakerSensitivityDb)&&Number.isFinite(distance)&&distance>0?reference*10**((target.peakDb-specs.speakerSensitivityDb+20*Math.log10(distance*0.3048))/10):null;
+  const planningNote=provisional?'Manufacturer specifies '+specs.speakerNominalImpedanceOhms+' Ω nominal'+(Number.isFinite(specs.speakerMinimumImpedanceOhms)?', '+specs.speakerMinimumImpedanceOhms+' Ω minimum':'')+'. '+(requiredPeak!==null?'At '+distance+' ft, an illustrative one-speaker free-field estimate needs about '+Math.ceil(requiredPeak)+' W at the nominal load for '+target.peakDb+' dB peaks. Room gain, impedance variation and compression are not included. ':'')+(specs.speakerKind==='passive_center'?'This is a centre-channel speaker, normally used with an AV receiver or a compatible separately driven centre channel; it is not a stereo pair. ':''):'';
+
   if(isPoweredSpeakerRecord(speaker.record)||poweredSubPairFor(speaker.name))
     return {selected:[],excluded:[{title:speaker.name,reason:POWERED_AMP_MESSAGE}],mode:'powered_speaker_not_passive'};
   const nominal=speaker.record?.values?.load;
@@ -185,7 +198,7 @@ export function shortlistAmpsForOwnedSpeakers({own={},request={},inventory={}}={
   const selected=[],conditional=[],excluded=[];
   for(const idea of amps) {
     const record=(inventory.amp||[]).find(x=>x.model===idea.model)||
-      builderOnlyAmpFor(idea.model);
+      builderOnlyAmpFor(idea.model)||sharedGearAsLegacyView(catalog?.records?.find(r=>r.model===idea.model&&r.categories.includes('amp')),'amp');
     if(!record)continue;
     const screen=ampSpeakerScreening({name:idea.model,record});
     // Never recommend a new amplifier against an unknown nominal speaker load.
@@ -237,7 +250,7 @@ export function shortlistAmpsForOwnedSpeakers({own={},request={},inventory={}}={
         ' Ω for '+speaker.name+'. '+(fit.amp.displayWatts!==null?
         'The published '+fit.amp.displayWatts+' W / '+fit.amp.displayOhms+
         ' Ω test must not be converted into a power estimate at '+nominal+' Ω. ':'');
-    const message=ratingSummary+
+    const message=planningNote+ratingSummary+
       (manualPairing?manualPairing.statement:
         'Check the manufacturer’s supported nominal speaker impedance.')+
       (exactPower&&fit.documentedBurst!==null?' Its separate '+fit.documentedBurst+
@@ -246,7 +259,7 @@ export function shortlistAmpsForOwnedSpeakers({own={},request={},inventory={}}={
       {name:idea.model,count:1,role:'Only new amplifier candidate, subject to verification',url:record.url}];
     if(has(own.source)){used.push('source');parts.push(part(own.source,'Already owned source, connection check required'));}
     (fit.amp.exact&&(!sourcePath||sourcePath.direct||sourcePath.status==='unknown')?selected:conditional).push(attach({...common,id:'owned-speaker-amp-'+idea.model.toLowerCase().replace(/[^a-z0-9]+/g,'-'),
-      title:speaker.name+' + '+idea.model,kind:'Keep your speakers · add an amplifier',
+      title:speaker.name+' + '+idea.model,kind:provisional?'Conditional amplifier candidate · published speaker specifications':'Keep your speakers · add an amplifier',
       architecture:'passive_separates',soundTarget:speaker.name,why:message,
       amplifierModel:idea.model,speakerModel:speaker.name,manualPairing,
       amplifierReason:message,amplifierEvidence:[
@@ -257,17 +270,17 @@ export function shortlistAmpsForOwnedSpeakers({own={},request={},inventory={}}={
         'The listening-level headroom result depends on the chosen dB SPL target and distance.'
       ],amplifierSource:rationale.source,
       amplifierFit:fit,amplifierFitRank:fit.sortValue+(sourcePath?.direct?2:0),compactAmp:idea.compact===true,
-      matchEvidence:exactPower?'exact_load_rating':'nominal_load_only',
+      matchEvidence:provisional?'published_speaker_planning_only':exactPower?'exact_load_rating':'nominal_load_only',
       sourceConnectionStatus:sourcePath?.status||'not_selected',
       tradeoff:'Compare current local cost and actual available inputs; different wattage is not proof of different sound quality.',
-      loadCaution:exactPower?null:
+      loadCaution:exactPower||provisional&&manualPairing?.supported?null:
         'No comparable amplifier power test at '+nominal+' Ω. This is a conditional impedance and connection candidate, not a proven headroom match.',
       parts,...prices,
       pricingStatus:prices.subtotal===null?'regional_price_missing':'partial_subtotal',
       priceEvidence:idea.model==='Fosi Audio BT20A Pro'?
         'corroborated_ordinary_CAD_asking_32V_PSU_variant_check':null,
       sceneCaution:false,levelCaution:false,
-      extra:sourcePath?[sourcePath.note]:[]},
+      extra:[...(sourcePath?[sourcePath.note]:[]),...(provisional?[planningNote,'Confirm actual amplifier load permission, channel configuration and clean output. This is a planning lead, not a certified pairing.']:[])]},
       own,used,message));
   }
   selected.sort((a,b)=>b.amplifierFitRank-a.amplifierFitRank ||
@@ -412,7 +425,7 @@ export function ownershipPlan({own={},request={},inventory={},catalog=null}={}){
     const excluded=first.ownershipBlocker?
       [{title:first.title,reason:first.ownershipBlocker}]:[];
     if(first.ownershipBlocker){
-      const partial=shortlistAmpsForOwnedSpeakers({own,request,inventory});
+      const partial=shortlistAmpsForOwnedSpeakers({own,request,inventory,catalog});
       if(partial.selected.length)selected.push(partial.selected[0]);
     }
     if(request.buildIntent==='improve_existing'){
@@ -429,7 +442,7 @@ export function ownershipPlan({own={},request={},inventory={},catalog=null}={}){
       'improve_existing_pair':'keep_both'};
   }
   else if(!event&&(arch==='open'||arch==='passive_separates')&&has(own.speaker)&&!has(own.amp))
-    plan=shortlistAmpsForOwnedSpeakers({own,request,inventory});
+    plan=shortlistAmpsForOwnedSpeakers({own,request,inventory,catalog});
   else if(!event&&(arch==='open'||arch==='passive_separates')&&has(own.amp)&&!has(own.speaker))
     plan=keepAmp(own,request,inventory);
   else if(has(own.source)&&!has(own.speaker)&&!has(own.amp)&&!has(own.headphone))
@@ -442,7 +455,7 @@ export function ownershipPlan({own={},request={},inventory={},catalog=null}={}){
       {selected:[item],excluded:[],mode:'keep_separate_pair'};
   }
   else if(has(own.speaker)){
-    const alt=shortlistAmpsForOwnedSpeakers({own,request,inventory});
+    const alt=shortlistAmpsForOwnedSpeakers({own,request,inventory,catalog});
     for(const item of alt.selected)
       item.pathwayCaution='This preserves your passive speakers in a separate stereo route, not the requested '+arch+' / '+request.power+' route.';
     plan={...alt,mode:'keep_separate_speaker'};

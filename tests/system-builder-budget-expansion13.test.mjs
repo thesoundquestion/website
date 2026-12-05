@@ -24,7 +24,9 @@ test('new inventory supplements original 130 without duplicate model identities'
   assert.equal(BUILDER_ONLY_SPEAKERS.length,9);
   assert.equal(BUILDER_ONLY_HEADPHONES.length,4);
   assert.equal(BUILDER_ONLY_AMPS.length,4);
-  assert.equal(Object.values(inventory).reduce((n,v)=>n+v.length,0),130);
+  const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
+  assert.equal(Object.values(inventory).flat().length,Object.values(master.legacyGear).flat().length);
+  for(const [kind,records] of Object.entries(master.legacyGear))assert.deepEqual(Array.from(inventory[kind],r=>r.model),records.map(r=>r.model));
   const all=[...BUILDER_ONLY_SPEAKERS,...BUILDER_ONLY_HEADPHONES,...BUILDER_ONLY_AMPS];
   assert.equal(new Set(all.map(x=>x.model)).size,all.length);
   assert.ok(all.every(x=>!inventory[x.type].some(y=>y.model===x.model)));

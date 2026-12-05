@@ -1,0 +1,51 @@
+{
+  "source": "Existing Episode 4 production artwork",
+  "reveals": [
+    {
+      "file": "reveal-a.webp",
+      "sha256": "907f073dbb030a600ce3b26e75777742e7667c7938d31524c95880a59fa01332",
+      "source": "EP4_A_reveal.png",
+      "source_sha256": "89c12274d98043f2a8248b45305732e30db400c5b2805ed9d4bbe7ebf64e85aa",
+      "kind": "original episode artwork including estimated plot"
+    },
+    {
+      "file": "reveal-b.webp",
+      "sha256": "3cf9a0c64fb1f0faee1da636c7ccca106b6b8e1ae3adb7b7d1c6be45d20e00e3",
+      "source": "EP4_B_reveal.png",
+      "source_sha256": "826ac8a225a964f5bbe90215bdf71a1b67fd5db1767c40680fb0c06afd4400b2",
+      "kind": "original episode artwork including estimated plot"
+    },
+    {
+      "file": "reveal-c.webp",
+      "sha256": "157830d0e63f2c816d6974f31de6c5f0b6409d6575f06aacd09fc2f1c05acabe",
+      "source": "EP4_C_reveal.png",
+      "source_sha256": "61a1b82fdd5e29e347d2733e0e0a11ade86d4cda6bc89ba93ad9b7b70e14d9e0",
+      "kind": "original episode artwork including estimated plot"
+    },
+    {
+      "file": "reveal-d.webp",
+      "sha256": "e74eadf11cbc8726ce7e2bed26a0f9d0cdc659956079008c12d5301889ebf251",
+      "source": "EP4_D_reveal.png",
+      "source_sha256": "adff798d6301b894733c7414a9a92b89274b1f8b82231c63e80adc2d7cc9394c",
+      "kind": "original episode artwork including estimated plot"
+    }
+  ],
+  "background": {
+    "kind": "pixel-identical region of all four original blind cards",
+    "source": "EP4_A/B/C/D_blind.png",
+    "source_sha256": [
+      "b175b10cffed4f3e7c33dcb5adc9d6f53c29a7590f1787a950efef69efd86dff",
+      "1d6ffba845e1a113be3eaa929d7eca43de32dd03b05acb6d53a52ca5bc23185c",
+      "0252972032af7f05116549a55c6267c25a4b100a03b15420cf402eab8ccd94a1",
+      "594b904d59da34673d7dd928f252f04864d7172aacf694b56c2df28302b8375c"
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      556
+    ],
+    "silk_candidates": [],
+    "sha256": "87df62ab776c387b0e47034558daf71655af8a6caa179704cc30eaf563e7cdd0"
+  }
+}

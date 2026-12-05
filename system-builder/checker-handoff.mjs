@@ -1,4 +1,5 @@
 /** Verified passive-system handoff; URL values stay user-editable in System Check. */
+import {listeningTarget} from './listening-target.mjs';
 export function checkerHandoffLink(item={},request={}) {
   if(item.architecture!=='passive_separates')return null;
   const params=new URLSearchParams();
@@ -7,11 +8,7 @@ export function checkerHandoffLink(item={},request={}) {
     params.set('distance',String(distance));
     params.set('distanceFt',String(distance));
   }
-  const profile=({
-    quiet:[65,80],moderate:[80,95],high:[85,105]
-  })[request.level]||[80,95];
-  const avg=Number.isFinite(Number(request.averageDb))&&request.averageDb!=null?Number(request.averageDb):profile[0];
-  const peak=Number.isFinite(Number(request.peakDb))&&request.peakDb!=null?Number(request.peakDb):profile[1];
+  const {averageDb:avg,peakDb:peak}=listeningTarget(request);
   if(avg>=20&&peak>=avg&&peak<=135&&peak-avg<=50){
     params.set('average',String(avg));
     params.set('peak',String(peak));

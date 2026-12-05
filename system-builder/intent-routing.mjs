@@ -41,8 +41,8 @@ export const BUILDER_INTENTS=Object.freeze({
   },
   subwoofer:{
     label:'Add a subwoofer to my system',
-    description:'Start with the amplifier or speakers you have, then tell us what connections are available. We will show the wiring, any extra hardware and whether the main speakers lose bass.',
-    fields:['amp','ampOther','speaker','speakerOther','subOwned','subName','subAmpOutput','subInput','subHighPass','region','budget'],
+    description:'Start with the amplifier or speakers you have. Leave connection details unknown if you are not sure. We will propose documented subwoofer options and show how to connect them.',
+    fields:['amp','ampOther','speaker','speakerOther','source','sourceOther','subOwned','subName','subOutputDevice','subAmpOutput','subInput','subHighPass','region','budget'],
     architecture:null,
     requiredOwn:null,
     resultTitle:'How a subwoofer would connect to your system',
@@ -141,7 +141,7 @@ export function scopedBuilderInputs(formData,id,advancedOpen=false){
     const keep=id==='amp_for_speakers'?['speaker']:
       id==='speakers_for_amp'?['amp']:
       id==='improve_existing'?['speaker','amp','source','headphone']:
-      id==='subwoofer'?['speaker','amp']:
+      id==='subwoofer'?['speaker','amp','source']:
       id==='complete_system'?[]:
       id==='headphones'?[]:[];
     for(const type of ['speaker','amp','source','headphone']){

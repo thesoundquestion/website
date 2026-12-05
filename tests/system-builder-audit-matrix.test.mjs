@@ -13,7 +13,7 @@ const base={architecture:'open',useCase:'bedroom',goal:'all_rounder',region:'CA'
  currency:'CAD',level:'quiet',power:'mains',connection:'analog',
  budget:null,budgetStrict:true,used:true,referenceDate:'2026-11-21',
  distanceFt:6,subMode:'no_sub'};
-test('all 197 catalog records have unique identities and sensible load/sensitivity provenance',()=>{
+test('all current catalog records preserve the 197 baseline identities and have unique identities and sensible load/sensitivity provenance',()=>{
  const seen=new Set();
  for(const r of catalog.records){
   assert.ok(r.id&&r.model&&r.categories?.length,JSON.stringify(r));
@@ -29,7 +29,10 @@ test('all 197 catalog records have unique identities and sensible load/sensitivi
     assert.ok(Number.isFinite(v.load)&&v.load>0&&v.load<(p.category==='headphone'?1500:40),r.model);
   }
  }
- assert.equal(catalog.records.length,197,'update audit coverage when catalog is rebuilt');
+ const baseline=JSON.parse(readFileSync(new URL("../equipment/entry-gate-baseline.json",import.meta.url),"utf8"));
+ assert.equal(Object.keys(baseline.recordFingerprints).length,197);
+ assert.ok(Object.keys(baseline.recordFingerprints).every(id=>catalog.records.some(r=>r.id===id)));
+ assert.equal(catalog.records.length,catalog.summary.totalModels);
 });
 test('all budget powered speakers can show a linked output assessment without inventing max SPL',()=>{
  for(const x of BUDGET_EXAMPLES.filter(x=>x.architecture==='consumer_powered_pair')){

@@ -16,10 +16,10 @@ const section = id => {
   return html.slice(start,next>=0?next:undefined);
 };
 
-test('the four experiment breakdowns and supporting method/source sections remain available',()=>{
+test('the five experiment breakdowns and supporting method/source sections remain available',()=>{
   const ids=[...html.matchAll(/<section class="section section-border" id="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(ids,['mixing','mastering','formats','abx','method','evidence']);
-  for(const id of ['mixing','mastering','formats','abx','method','evidence']){
+  assert.deepEqual(ids,['mixing','mastering','formats','abx','speakers','method','evidence']);
+  for(const id of ['mixing','mastering','formats','abx','speakers','method','evidence']){
     assert.match(html,new RegExp('href="#'+id+'"'),'On-page evidence navigation: '+id);
   }
   for(const token of ['−42.77 dB','−14.61 dB','−9.68 dB','−20 LUFS','FULL DYNAMIC','MODERATE MASTER','BRICKWALLED']){
@@ -114,4 +114,31 @@ test('ABX release matrix matches the actual browser and scored allowlist, withou
  }
  assert.doesNotMatch(table,/On this draft preview|after its separate release checks/);
  assert.match(abx,/PRACTICE_ONLY = location\.origin !== 'https:\/\/thesoundquestion\.com'/);
+});
+
+ test('speaker lab keeps playback first and moves the measured detail to a spoiler-protected evidence section',()=>{
+ const lab=load('labs/four-speaker-test/index.html');
+ const detail=section('speakers');
+ assert.match(lab,/href="\/library\/behind-the-experiments\/#speakers"/);
+ assert.match(lab,/<summary>Reveal the four speakers<\/summary>/);
+ assert.doesNotMatch(lab,/data-trace=|Measurement and normalization detail/);
+ assert.match(detail,/href="\/labs\/four-speaker-test\/"/);
+ assert.match(detail,/<details class="lab-source-details" id="speaker-results">/);
+ const traces=[...detail.matchAll(/<path data-trace="([^"]+)" d="([^"]+)"/g)];
+ assert.equal(traces.length,8);
+ for(const trace of traces)assert.equal((trace[2].match(/[ML]/g)||[]).length,107);
+ for(const term of ['original recorded levels','2–4 kHz','not equalization','not calibrated sound-pressure','listening impressions'])assert.ok(detail.toLowerCase().includes(term.toLowerCase()),term);
+ });
+
+test('speaker music attribution is visible on the experiment, evidence page and Labs contributor overview',()=>{
+ const lab=load('labs/four-speaker-test/index.html'),detail=section('speakers'),hub=load('labs/index.html');
+ for(const page of [lab,detail,hub]){
+   assert.match(page,/Night Owl/);assert.match(page,/Broke For Free/);
+   assert.match(page,/https:\/\/freemusicarchive\.org\/music\/Broke_For_Free\/Directionless_EP\//);
+   assert.match(page,/https:\/\/creativecommons\.org\/licenses\/by\/3\.0\//);
+   assert.match(page,/re-recorded/);
+ }
+ assert.ok(lab.indexOf('id="speaker-music-credits"')<lab.indexOf('id="speaker-identities"'));
+ assert.ok(detail.indexOf('id="speaker-music-credits"')<detail.indexOf('id="speaker-results"'));
+ assert.match(hub,/href="\/library\/behind-the-experiments\/#speaker-music-credits"/);
 });

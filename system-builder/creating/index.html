@@ -26,6 +26,8 @@
 <p class="lead">Tell us what you want to make. We’ll suggest the pieces of a complete recording or live-sound setup, show example equipment from our shared catalogue, and explain what you can reuse, what to look for and why.</p>
 <div class="sb-hero-meta"><span>Vocal and song recording</span><span>Podcasts · Streams · Band rehearsal</span><span>Live sound and PA</span></div>
 </header>
+<aside class="sb-bridge" aria-label="Builder beta and feedback"><strong>Public beta:</strong> Our Builders have been tested extensively, but we are still improving them. Please double-check equipment specifications and connections before buying or connecting gear. We welcome your testing notes, corrections and suggestions at <a href="mailto:contact@thesoundquestion.com?subject=Builder%20beta%20feedback">contact@thesoundquestion.com</a>.</aside>
+
 <p class="sb-bridge"><strong>Building a music or home-theatre playback system?</strong> Use the <a href="/system-builder/">Listening Builder</a> for speakers, amplifiers, headphones and your room. <a href="/tools/find-my-setup/">Choose a path instead →</a></p>
 <section class="sb-purpose" aria-labelledby="sb-purpose-heading">
  <p class="section-kicker">CHOOSE YOUR AUDIO PROJECT</p>
@@ -48,11 +50,11 @@
   <form id="sb-purpose-form">
     <div class="sb-beginner-questions">
       <label class="sb-field sb-capture sb-count" for="sb-purpose-count">How many microphones will you use at the same time?
-        <input type="number" id="sb-purpose-count" min="1" max="32" step="1" value="1">
+        <input type="number" id="sb-purpose-count" min="0" max="32" step="1" value="1">
         <span class="sb-field-explain">For example, one for a singer, two for an interview, or several to record a drum kit. A person or instrument plugged directly into an interface may need an extra input instead.</span>
       </label>
       <label class="sb-field sb-mic-route" for="sb-mic-route">How will the microphone connect?
-        <select id="sb-mic-route">
+        <select id="sb-mic-route"><option value="auto" selected>Not sure — choose the connection for me</option>
           <option value="xlr">XLR microphone through an interface or mixer</option>
           <option value="usb">USB microphone directly into a computer (one microphone)</option>
           <option value="camera_trs">On-camera microphone via a compatible 3.5 mm TRS mic input</option>
@@ -79,8 +81,8 @@
     </div>
     <p class="sb-help" id="sb-price-evidence" role="status">The pricing preference only influences models with verified recent local retail evidence. It never replaces a necessary feature or proves sound quality.</p>
     <details class="sb-own-equipment">
-      <summary>I already own some equipment (optional)</summary>
-      <p>Choose only the things you already own. Leave everything else blank and we'll suggest examples. If a model is missing from our catalogue, type its exact name; we'll include it but won't invent specifications.</p>
+      <summary>Equipment I own or plan to buy (optional)</summary>
+      <p>Choose exact equipment you already own or plan to buy, or leave a role unresolved. Blank choices show examples. Unlisted equipment needs verification.</p>
       <div class="sb-grid">
         <label class="sb-field sb-capture" for="sb-purpose-microphone">My microphone<select id="sb-purpose-microphone"></select>
           <input id="sb-purpose-microphone-other" maxlength="110" placeholder="Or enter my exact model">
@@ -99,6 +101,31 @@
         </label>
       </div>
     </details>
+    <details id="sb-direct-sources"><summary>Add instruments or line-level sources</summary>
+<p>These sources need their own simultaneous input channels. A stereo keyboard or electronic drum module needs two line inputs; a passive guitar needs a suitable high-impedance input or DI.</p>
+<label class="sb-field">Number of direct sources <input id="sb-direct-count" type="number" min="0" max="8" step="1" value="0"></label>
+<div id="sb-direct-list" class="sb-grid"></div></details>
+<fieldset class="sb-panel sb-live" hidden><legend>Audience speakers and stage monitoring</legend>
+<div class="sb-grid"><label class="sb-field">PA speaker type<select id="sb-live-topology"><option value="powered">Powered speakers (amplifier built in)</option><option value="passive">Passive speakers with separate power amplifier</option></select></label>
+<label class="sb-field">Audience speaker cabinets<input id="sb-live-cabinets" type="number" min="1" max="16" step="1" value="2"></label>
+<label class="sb-field">Powered stage monitors<input id="sb-live-monitors" type="number" min="0" max="16" step="1" value="0"></label>
+<label class="sb-field">Instruments needing a direct box (DI)<input id="sb-live-di" type="number" min="0" max="8" step="1" value="0"></label></div>
+<p class="sb-field-explain">A DI adapts an instrument signal to a suitable mixer input. Choose the exact passive speakers, power amplifier, monitors and accessories below if needed. Verify amplifier load and venue coverage separately.</p></fieldset>
+<label class="sb-field sb-recording-detail">Recording or streaming destination <select id="sb-recording-host"><option value="computer">Computer and recording software</option><option value="recorder">Standalone recorder (verify actual inputs and recording media)</option><option value="camera">Camera / phone (verify actual input and recording app)</option><option value="unknown">Not chosen yet</option></select><input id="sb-recording-host-name" maxlength="110" placeholder="Exact computer, recorder, camera or phone model (optional)"></label>
+<label class="sb-inline sb-recording-detail"><input id="sb-recording-host-owned" type="checkbox"> Keep this exact recording destination (confirm its quantity in purchase accounting)</label>
+<label class="sb-field sb-recording-detail">Recording or streaming program <input id="sb-software-name" maxlength="110" placeholder="Exact program (optional)"></label>
+<label class="sb-inline sb-recording-detail"><input id="sb-software-owned" type="checkbox"> Already available to use</label>
+<fieldset class="sb-panel sb-remote-audio" id="sb-remote-audio" hidden><legend>Other sound in the recording or stream</legend>
+<div class="sb-grid"><label class="sb-field">Computer or game sound<select id="sb-desktop-audio"><option value="none">Not needed</option><option value="software">Capture the app in the recording program</option><option value="loopback">Use a recording device's loopback (computer playback sent back to recording)</option></select></label>
+<label class="sb-field">Remote guest or voice chat<select id="sb-remote-guest"><option value="none">Not needed</option><option value="remote">Include a remote guest and let them hear me</option></select></label></div>
+<p class="sb-field-explain">These are separate from the microphone inputs. Check the actual apps and routes so you do not record a source twice or send a guest their own voice back.</p></fieldset>
+<fieldset class="sb-panel sb-recording-detail" id="sb-monitor-plan"><legend>How will you hear the recording?</legend>
+<div class="sb-grid"><label class="sb-field">Monitoring path<select id="sb-monitor-path"><option value="direct">Directly through the recording device</option><option value="software">Through the recording program</option><option value="host">Through the computer, camera or recorder output</option><option value="none">No live headphone monitoring</option></select></label>
+<label class="sb-field">People listening at once<input id="sb-monitor-listeners" type="number" min="0" max="32" step="1" value="1"></label>
+<label class="sb-field">What should they hear?<select id="sb-monitor-mix"><option value="shared">Same mix for everyone</option><option value="independent">Separate mixes for each person</option></select></label></div>
+<p class="sb-field-explain">Direct monitoring can reduce the delay between playing and hearing yourself. Separate mixes need independently routed outputs, not just more headphone sockets.</p></fieldset>
+<details id="sb-connection-parts"><summary>Choose cables and accessories</summary><p>Select the actual accessory and whether to keep it or buy it. Enter physical owned quantities and local package quotes in the results. Old role-only quotes and quantities must be confirmed again for the exact model. Power requirements are checked separately.</p><div id="sb-connection-parts-list" class="sb-grid"></div></details>
+<details id="sb-source-slots" hidden><summary>Choose the individual microphone models and positions</summary><p>Choose each microphone separately. The first slot can reuse the microphone above. Leave unknown positions unresolved; the example is not a purchase instruction.</p><div id="sb-source-slot-list" class="sb-grid"></div></details>
     <div class="sb-actions"><button class="button button-primary" type="submit">Build my creating setup</button></div>
     <p class="sb-help">No account, live price feed or paid AI is needed. The Builder suggests real example models and explains the missing pieces; <a href="/system-check/compare/">Compare My Gear</a> shows source-backed microphone, interface and mixer specifications, including documented inputs, outputs and track limits.</p>
   </form>

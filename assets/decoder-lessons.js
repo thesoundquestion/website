@@ -65,7 +65,7 @@ function mountTraceControls(chart) {
  refresh();
 }
 
-for (const chart of document.querySelectorAll('svg:has([data-trace])')) mountTraceControls(chart);
+for (const chart of document.querySelectorAll('svg:has([data-trace]):not([data-lesson-external-legend])')) mountTraceControls(chart);
 
 document.querySelectorAll('[data-lesson-plot]').forEach(section => {
  const buttons = [...section.querySelectorAll('button[data-select-case]')];

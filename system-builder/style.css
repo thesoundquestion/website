@@ -469,3 +469,7 @@
 .sb-results .sb-comparison-preview-card h5{font-size:.93rem;margin:0 0 .3rem}
 .sb-results .sb-comparison-preview-card p{font-size:.84rem;line-height:1.48;margin:.23rem 0}
 .sb-results .sb-alternative-details{margin:.5rem 0 0;padding:.4rem 0 0}
+
+/* Exact owned-equipment results must not inherit the hidden legacy preview. */
+.sb .sb-results .sb-exact-owned-path{display:block;min-width:0;border:1px solid #36576d;border-radius:9px;padding:.75rem;margin:.65rem 0;background:#10243a;overflow-wrap:anywhere}
+.sb .sb-exact-owned-path .sb-source-link{display:inline-block;margin:.22rem .65rem .22rem 0;font-size:.82rem}

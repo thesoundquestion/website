@@ -1,5 +1,10 @@
 # The Sound Question — Website
 
+## Permanent beginner-first implementation requirement
+
+All new and revised customer-facing tools, Builder results, comparisons and equipment additions must follow [the beginner-first output standard](docs/BEGINNER_FIRST_BUILDER_OUTPUT_STANDARD.md) and [AGENTS.md](AGENTS.md). This includes reviewing dynamic results and uncertainty messages, not only page copy.
+
+
 Public website for **The Sound Question** at https://thesoundquestion.com/.
 
 ## Setup

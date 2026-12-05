@@ -14,8 +14,8 @@ function loadAdapter() {
 }
 test('read-only adapter consumes the actual 130 live records, no duplicates', () => {
   const x=loadAdapter();
-  assert.deepEqual(Object.fromEntries(Object.entries(x).map(([k,v])=>[k,v.length])),
-    {speaker:59,amp:42,source:19,headphone:10});
+  const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
+  assert.deepEqual(Object.fromEntries(Object.entries(x).map(([k,v])=>[k,v.length])),Object.fromEntries(Object.entries(master.legacyGear).map(([k,v])=>[k,v.length])));
   for (const arr of Object.values(x)) {
     assert.equal(new Set(arr.map(x=>x.model)).size,arr.length);
     assert.equal(Object.isFrozen(arr),true);
@@ -47,7 +47,10 @@ test('new compatibility inspection never says a nominal-load match proves safe',
 });
 test('no new research-only products are silently imported into preset catalog', () => {
   const x=loadAdapter();
-  assert.equal(x.speaker.length+x.amp.length+x.source.length+x.headphone.length,130);
+  const master=JSON.parse(readFileSync(new URL("../equipment/source-master.json",import.meta.url),"utf8"));
+  for(const [kind,records] of Object.entries(master.legacyGear))assert.deepEqual(Array.from(x[kind],r=>r.model),records.map(r=>r.model));
+  const researchOnly=master.researchCatalog.records.filter(r=>!r.existingPresetRef);
+  for(const record of researchOnly)assert.ok(!Object.values(x).flat().some(r=>r.model===record.model),'Unexpected research-only preset: '+record.model);
   assert.equal(x.subwoofer,undefined);
   assert.equal(x.party_pa,undefined);
 });

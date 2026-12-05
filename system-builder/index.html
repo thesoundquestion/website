@@ -10,13 +10,13 @@
   <meta property="og:url" content="https://thesoundquestion.com/system-builder/">
 <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/system-builder/style.css?v=recognition-context-20261120">
+<link rel="stylesheet" href="/system-builder/style.css?v=community-integration-20261201">
 <link rel="stylesheet" href="/tools/recommend-gear/style.css">
 <link rel="stylesheet" href="/system-builder/compact-preview.css?v=powered-acoustic-headroom-20261121">
-<script defer src="/equipment/legacy-presets.generated.js?v=registry-v1"></script>
+<script defer src="/equipment/legacy-presets.generated.js?v=builder-inventory-20261203"></script>
 <script defer src="/equipment/compare-details.generated.js?v=registry-v1"></script>
 <script defer src="/system-builder/catalog-adapter.js"></script>
-<script type="module" src="/system-builder/app.mjs?v=powered-practical-output-20261121"></script>
+<script type="module" src="/system-builder/app.mjs?v=builder-inventory-20261203"></script>
 
 <title>Listening Builder | The Sound Question</title>
 </head>
@@ -34,10 +34,15 @@
 <p class="sb-preview-build">Sound-first preview · provisional amplifier headroom · 21 Nov 2026</p>
 
 </header>
+<aside class="sb-bridge" aria-label="Builder beta and feedback"><strong>Public beta:</strong> Our Builders have been tested extensively, but we are still improving them. Please double-check equipment specifications and connections before buying or connecting gear. We welcome your testing notes, corrections and suggestions at <a href="mailto:contact@thesoundquestion.com?subject=Builder%20beta%20feedback">contact@thesoundquestion.com</a>.</aside>
+
+<p class="sb-bridge"><strong>Starting with digital music?</strong> <a href="/system-builder/digital/">Build a speaker, subwoofer or headphone setup.</a></p>
+<p class="sb-bridge"><strong>Starting with records?</strong> <a href="/system-builder/vinyl/">Check your turntable, phono stage and speaker connections.</a></p>
 <p class="sb-bridge"><strong>Need to record or perform instead?</strong> Go to the <a href="/system-builder/creating/">Creating Builder</a> for microphones, interfaces, mixers, recording, streaming and PA systems. <a href="/tools/find-my-setup/">Not sure which builder?</a></p>
 <aside class="tsq-recommend-link" aria-label="Recommend missing equipment"><p><strong>Don't see your model?</strong> Help us grow the verified presets for everyone using these tools.</p><a href="/tools/recommend-gear/">Recommend your gear →</a></aside>
 
 <noscript><p class="sb-noscript">JavaScript is required to generate a pathway report. You can still use the <a href="/system-check/">System Check</a> for amplifier headroom and read the <a href="/decoder/">Decoder lessons</a> for the engineering behind the choices.</p></noscript>
+<p class="sb-help">This tab remembers your setup while you compare equipment. Start again clears it.</p>
 <form id="sb-form" class="sb-form">
 <section class="sb-panel sb-intent-panel" aria-labelledby="sb-intent-heading">
 <div class="sb-step"><span>01</span><div><h2 id="sb-intent-heading">What are you looking for?</h2><p>Choose one thing you want help with. We will ask about the equipment you <em>already have</em>, not the equipment you're trying to buy.</p></div></div>
@@ -56,23 +61,21 @@
 <p class="sb-catalog-alert" id="sb-catalog-alert" role="status" hidden></p>
 <div id="sb-quick-setup" class="sb-quick-setup sb-grid" hidden></div>
 <div id="sb-headphone-amp-setup" class="sb-headphone-amp-setup" hidden>
-<h3>Would you also like a headphone amplifier?</h3>
-<p class="sb-help">A separate amplifier is optional. We can include one, keep the simplest headphone setup, or help you decide based on the device you listen from.</p>
+<h3>What will you plug your headphones into?</h3>
+<p class="sb-help">Choose the device that plays your music. We can work out whether you need another box. Leave both optional electronics choices as Not sure unless you already know what you want.</p>
 <div class="sb-grid">
-<label class="sb-field">Include a headphone amplifier?
+<label class="sb-field">Optional: include a separate headphone amplifier?
 <select name="headphoneAmpChoice" id="sb-headphone-amp-choice">
-<option value="">Choose one</option>
+<option value="unsure" selected>Not sure, help me decide</option>
 <option value="yes">Yes, include an amplifier in my setup</option>
 <option value="no">No, use my existing headphone output</option>
-<option value="unsure">Not sure, help me decide</option>
 </select></label>
-<label class="sb-field">Would you also like a DAC?
+<label class="sb-field">Optional: Would you also like a DAC?
 <select name="headphoneDacChoice" id="sb-headphone-dac-choice">
-<option value="">Choose whether you need a DAC</option>
+<option value="unsure" selected>Not sure, help me decide</option>
 <option value="none">No additional DAC</option>
 <option value="separate">Yes, a separate standalone DAC</option>
 <option value="combo">Yes, one combined DAC + headphone amplifier</option>
-<option value="unsure">Not sure, help me decide</option>
 </select></label>
 <label class="sb-field">What will play your music?
 <select name="headphoneSource" id="sb-headphone-source">
@@ -91,8 +94,8 @@
 <p id="sb-intent-feedback" class="sb-intent-feedback" role="status" aria-live="polite" hidden></p>
 <div id="sb-source-help" class="sb-source-help" hidden>
  <p>For sources, the first question is what you already have and which input it needs. Use the dedicated connection guides instead of a speaker shopping list.</p>
- <p><a class="button button-primary" href="/tools/find-my-setup/?goal=vinyl">Connect a turntable</a>
- <a class="button button-secondary" href="/tools/find-my-setup/?goal=digital">Connect a computer, CD player or streamer</a>
+ <p><a class="button button-primary" href="/system-builder/vinyl/">Connect a turntable</a>
+ <a class="button button-secondary" href="/system-builder/digital/">Connect a computer, CD player or streamer</a>
  <a href="/decoder/playback-sources/">Understand playback connections</a></p>
 </div>
 </section>
@@ -156,14 +159,17 @@
 <label class="sb-field">Where will you listen?
 <select name="useCase"><option value="living_room">Living room / shared room</option><option value="desk">Desk / nearfield</option><option value="bedroom">Bedroom / small room</option><option value="outdoors">Backyard / outdoors</option><option value="party">Gathering / event / party</option></select></label>
 <label class="sb-field">Distance to listening position (ft)
-<input type="number" name="distanceFt" min="0.5" max="300" step="0.5" value="8">
+<input type="number" name="distanceFt" min="0.5" max="300" step="any" value="8">
 <span class="sb-distance-hint" data-distance-hint>Suggested: 8 ft for living room. Edit for your actual seat.</span></label>
 <label class="sb-field">Usual listening level
 <select name="level"><option value="quiet">Quiet / background</option><option value="moderate" selected>Comfortable / normal</option><option value="high">Occasionally loud, clean peaks important</option></select>
 <span class="sb-distance-hint" data-level-hint>Suggested: comfortable/normal.</span></label>
 
 <details class="sb-listening-reference" aria-labelledby="sb-listening-reference-title">
-  <summary id="sb-listening-reference-title">What do these listening levels feel like?</summary>
+  <summary id="sb-listening-reference-title">Adjust the listening level or see examples</summary>
+  <p>Leave both boxes empty to use your listening preference. These are planning examples, not exposure advice. Compressed music often has smaller peaks above the average. A dynamic recording may need more room for a drum hit or a loud chorus.</p>
+  <label>Average at your seat (dB)<input name="customAverage" type="number" min="40" max="115" step="any"></label>
+  <label>Brief peaks above average (dB)<input name="customGap" type="number" min="0" max="45" step="any"></label>
   <p class="sb-help">These are listening preferences, not measured volume settings or pass/fail thresholds. Comfortable music at the seat may average roughly 65–75 dB SPL for some people; louder listening can be substantially higher. Brief musical peaks can greatly exceed the average, and room, music and distance change the result. Loudness and exposure time both matter for hearing safety.</p>
   <p class="sb-help"><strong>Think of the music at your listening chair, not the volume knob position.</strong> These approximate references describe <em>average</em> sound level (dBA), not a precise setting for every stereo or recording:</p>
   <ul class="sb-listening-examples">
@@ -343,8 +349,10 @@ Main speakers: no high-pass mentioned"></textarea>
 <ul id="sb-sub-spec-observations" class="sb-spec-review-list" aria-label="Subwoofer connection details requiring review" hidden></ul>
 <div class="sb-grid">
 <label class="sb-field">Subwoofer model
-<input name="subName" maxlength="120" placeholder="e.g. Edifier T5, or leave blank"></label>
-<label class="sb-field">What signal can your amplifier or speakers send?
+<input name="subName" maxlength="120" list="sb-sub-models" placeholder="e.g. Edifier T5, or leave blank"><datalist id="sb-sub-models"><option value="Edifier T5"><option value="RSL Speedwoofer 10S MKII"></datalist></label>
+<label class="sb-field">Which device will feed the subwoofer?
+<select name="subOutputDevice"><option value="auto">Not sure / find a documented output</option><option value="amp">My amplifier or receiver</option><option value="source">My source or preamplifier</option><option value="speaker">My powered speakers</option></select></label>
+<label class="sb-field">What signal can that device send?
 <select name="subAmpOutput">
 <option value="unknown">Not sure yet</option>
 <option value="sub_rca">Sub Out / LFE Out (one RCA)</option>

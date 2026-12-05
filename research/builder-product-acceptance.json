@@ -1,0 +1,263 @@
+{
+  "version": 2,
+  "release": "PR51",
+  "items": [
+    {
+      "id": "vinyl-complete-chain",
+      "status": "passed",
+      "finding": "Qualified the complete Vinyl scenario at f34d4c0, not universal physical or electrical certification. Three viewport widths passed from a blank form and through a bare Technics SL-1200MK7 / Denon DL-103 / Alva Duo / Yamaha A-S301 / PSB Alpha P5 journey. The same journey exercises MM and MI substitutions, integrated MM/MC inputs, explicit incompatible modes, selected controller and fixed-output rejection, regional prices and quantities, manual names, exact return, reload and reset. Standard Rega and Fluance paths, missing receiver/stage/speaker choices and factory variants remain explicit; no silent purchase. Community smoke independently verified exact Compare handoffs, owned-cost exclusion and WiiM downstream selection. Physical fit, unknown local prices and unverified specifications remain conditional; no claim of exhaustive pairwise compatibility. Catalogue unchanged.",
+      "scenario": "Bare deck and replacement cartridge; choose MM, MI and low-output MC; correct preamp type and loading guidance, explicit missing stages, preserve cartridge choice and separate cost; factory package not double counted.",
+      "evidence": {
+        "browserTest": "tests/vinyl-builder-browser.smoke.mjs",
+        "scenario": "Blank standard package and bare Technics full chain; independent MM/MI/MC checks, required pickers, package vs replacement, controller, accessory/quote ownership, regional isolation, manual roundtrip and reset; 1365/390/320 px. Supplementary tests/community-browser-smoke.mjs exact Compare, pricing and owned exclusion at desktop/mobile.",
+        "validatedCommit": "f34d4c004e79bc35d46b3f457975539dc4ca4993",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47326175878",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47326175984",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-vinyl-e2d3a3a-dec04-novice-run.json"
+        ]
+      }
+    },
+    {
+      "id": "digital-complete-chain",
+      "status": "passed",
+      "scenario": "Blank-form digital source through DAC or integrated conversion, volume control, amplifier and passive speakers; alternatives and owned components.",
+      "finding": "Qualified the scoped passive digital journey from blank form: unlisted computer / USB / explicit Topping E30 II / Yamaha A-S301 / PSB Alpha P5; switch to two Fosi V3 Mono amplifiers, require an explicit WiiM Ultra controller, reject fixed output and require variable output; retain unrelated choices, distinguish pair versus cabinet purchase units and partial ownership, keep regional quotes separate, reset and reload. Alternative Marantz CD5004 optical to integrated Yamaha conversion requires no separate DAC. Exact selected amplifier and speaker are passed to System Check and restored on return. Guide handoff preserves computer/powered intent without selecting equipment. This is a workflow qualification, not universal compatibility certification or powered-speaker acceptance; unsupported ports, load/headroom and unknown costs remain conditional. Cross-tool and purchase completeness have independent remaining rows.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Blank form USB and optical passive chains, missing DAC/controller, fixed-output rejection, variable confirmation, per-package prices, partial ownership, regional quote isolation, reload/reset, actual exact-model Check return and guide handoff; 1365/390/320 px.",
+        "validatedCommit": "e97b09b2a12c8d2e46319ccdc2b8fbc0d368e49c",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47349878853",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47349878555",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-digital-ffb8af4-acceptance-run.json"
+        ]
+      }
+    },
+    {
+      "id": "powered-complete-chain",
+      "status": "passed",
+      "scenario": "Source to powered pair, actual input and volume control, no unnecessary amplifier, practical seat-level suitability and return handoff.",
+      "finding": "Scoped powered workflow qualified: Edifier MR3 boxed pair and Kali LP-6 V2 individual monitors, no external speaker amplifier, explicit volume location, matching input or missing conversion, distinct channel lead quantities, unknown acoustic evidence conditional, editable seat distance/average/peak gap roundtrip retaining source, model, ownership and quote. Browser at 1365/390/320 and exact CI technical jobs passed. Not universal acoustic or electrical certification.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "MR3 and Kali powered chains, input mismatch, quantity and ownership, custom seat targets and exact return/reload/reset at three widths",
+        "validatedCommit": "1a874317cff3fe302b5dcb394a96a57709b2a7fe",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47363153684",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47363153789",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-seat-d66f-e-run.json"
+        ]
+      }
+    },
+    {
+      "id": "headphone-complete-chain",
+      "status": "passed",
+      "scenario": "Source to headphone output and headphones; distinguish optional DAC/amp, usable output evidence and connector limits, preserve selections.",
+      "finding": "Scoped direct and external headphone paths validated: complete exact-model selectors, Marantz CD5004 direct, HD650 / Atom Amp 2, optical via DacMagic 100 separate converter, integrated DacMagic 200M, duplicate device blocked, manual amplifier uncertainty, connector and output checks, ownership and exact checker return. No universal headphone electrical certification.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Direct, separate DAC and amplifier, integrated DAC/output, duplicate and manual alternatives, exact model/ownership return and reset at 1365/390/320",
+        "validatedCommit": "3bf9637a644b675ec966b2f05f6bdb7953d666a1",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47377064127",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47377059312",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-hp-sub-efficiency-1-recover-run.json"
+        ]
+      }
+    },
+    {
+      "id": "subwoofer-complete-chain",
+      "status": "passed",
+      "scenario": "Owned or planned sub, correct upstream device and level/connector, documented crossover versus unknown, retain downstream chain.",
+      "finding": "Scoped passive and powered bass branches validated: WiiM Amp Ultra / RSL Speedwoofer 10S MKII, full-range mains, wrong upstream, Kanto ORA4 documented 80 Hz crossover, manual subwoofer reported speaker-level mismatch rejected, reported matching line-level remains conditional, connector entry, reload and ownership/return. No unsupported filter or wiring certification.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Passive and powered mains, exact sub connection/return, documented crossover, manual signal mismatch and conditional line route, reload/ownership/reset at 1365/390/320",
+        "validatedCommit": "3bf9637a644b675ec966b2f05f6bdb7953d666a1",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47377064127",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47377059312",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-hp-sub-efficiency-1-recover-run.json"
+        ]
+      }
+    },
+    {
+      "id": "existing-system-upgrade",
+      "status": "passed",
+      "scenario": "Start with existing amp/speakers or powered system, evaluate actual goal, keep/reuse as valid result, compare alternatives and return without unintended substitution. Compare complete owned amplifier menu against canonical inventory; verify Yamaha R-S700 remains selectable across price preference and reload. Test comparison-only published nominal-load speaker matching, including KEF R6 Meta, with useful conditional candidates instead of empty output.",
+      "finding": "Scoped existing-system upgrade workflow verified on draft. Exact R-S700 selectable and submits; KEF R6 Meta yields conditional choices without empty result; retained exact equipment and input-dependent ratings. Owner's old deployed preview is not updated.",
+      "evidence": {
+        "browserTest": "tests/community-browser-smoke.mjs",
+        "scenario": "Owned WiiM Vibelink analogue/optical comparison, exact powered and passive adoption, full Yamaha R-S700 inventory/reorder/reload/actual submission and KEF R6 Meta conditional matches on desktop/mobile",
+        "validatedCommit": "2b2345fd8f5f2c89cec00513b5e7613c4e4e0527",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47383897710",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47383897731",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-builder-upgrade-cost-roundtrip-1-run.json",
+          "tests/digital-builder-browser.smoke.mjs",
+          "tests/vinyl-builder-browser.smoke.mjs",
+          "tests/builder-real-model-acceptance.browser.mjs"
+        ]
+      }
+    },
+    {
+      "id": "purchase-completeness",
+      "status": "passed",
+      "scenario": "Complete required parts, explicit missing selections, owned exclusions and unknown accessory/local prices; do not claim budget fit from incomplete subtotal.",
+      "finding": "Scoped listening purchase completeness verified; incomplete subtotal never asserts budget fit, explicit zero distinguished from null/blank/invalid, owned items excluded, region-specific quote and reload preserved. Creating costs remain a separate open row.",
+      "evidence": {
+        "browserTest": "tests/digital-builder-browser.smoke.mjs",
+        "scenario": "Digital and vinyl missing DAC/controller/phono roles, explicit quantities, owned exclusions, local quote and budget checks, currency isolation, missing accessory and invalid price regression",
+        "validatedCommit": "2b2345fd8f5f2c89cec00513b5e7613c4e4e0527",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47383897710",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47383897731",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-builder-upgrade-cost-roundtrip-1-run.json",
+          "tests/digital-builder-browser.smoke.mjs",
+          "tests/vinyl-builder-browser.smoke.mjs",
+          "tests/builder-real-model-acceptance.browser.mjs"
+        ]
+      }
+    },
+    {
+      "id": "cross-tool-roundtrip",
+      "status": "passed",
+      "scenario": "Desktop/mobile Builder to Check and back, exact gear and targets, level-only versus explicit adoption, reload and reset.",
+      "finding": "Scoped existing listening and specialist tool handoffs passed desktop/mobile with exact model and target retention, explicit adoption vs level-only edits, no unwanted substitution. Creating and guide parity remain independently open.",
+      "evidence": {
+        "browserTest": "tests/community-browser-smoke.mjs",
+        "scenario": "Exact passive, powered, headphone and subwoofer transfers; level-only versus explicit gear adoption; digital and vinyl return/reload/reset; retained prices and ownership",
+        "validatedCommit": "2b2345fd8f5f2c89cec00513b5e7613c4e4e0527",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47383897710",
+        "additionalEvidence": [
+          "https://github.com/thesoundquestion/website/actions/runs/47383897731",
+          "https://github.com/thesoundquestion/-tsq-private-bridge/blob/main/bridge/results/ROGLaptop/rog-builder-upgrade-cost-roundtrip-1-run.json",
+          "tests/digital-builder-browser.smoke.mjs",
+          "tests/vinyl-builder-browser.smoke.mjs",
+          "tests/builder-real-model-acceptance.browser.mjs"
+        ]
+      }
+    },
+    {
+      "id": "listening-pa-tv",
+      "status": "passed",
+      "scenario": "TV/HDMI, computer, portable/battery and party/PA playback: exact source/input/output, conversion, amplification and speakers, power supply and practical output; distinguish supported paths and unsupported ones.",
+      "finding": "Fresh TV guide and exact source entry; HDMI ARC/eARC versus optical and ordinary HDMI, exact WiiM Amp Pro, PSB Alpha P5 and Kanto REN, unsuitable documented input evidence retained rather than substituted, owned amplifier quantity retained, computer to single QSC K12.2 PA, Electro-Voice Bluetooth without signal cable, actual speaker quantity and price, manual portable battery/charging and reception uncertainty, no invented battery certification, reload retains changed use and equipment. 1365/390/320 px; LISTENING_USE_ACCEPTANCE_OK all three widths. Scoped functional acceptance, not universal physical/electrical compatibility or guarantee of actual speaker output. All technical candidate checks passed.",
+      "evidence": {
+        "browserTest": "tests/listening-use-acceptance.browser.mjs",
+        "scenario": "Fresh TV guide and exact source entry; HDMI ARC/eARC versus optical and ordinary HDMI, exact WiiM Amp Pro, PSB Alpha P5 and Kanto REN, unsuitable documented input evidence retained rather than substituted, owned amplifier quantity retained, computer to single QSC K12.2 PA, Electro-Voice Bluetooth without signal cable, actual speaker quantity and price, manual portable battery/charging and reception uncertainty, no invented battery certification, reload retains changed use and equipment. 1365/390/320 px; LISTENING_USE_ACCEPTANCE_OK all three widths.",
+        "validatedCommit": "5c9d306a8864684c70105d129fe32cad07d04966",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47451419660"
+      }
+    },
+    {
+      "id": "creating-vocal",
+      "status": "passed",
+      "scenario": "Vocal source, exact mic, cable, phantom/gain or USB, capture device, computer/recorder, monitoring and accessories.",
+      "finding": "Qualified a blank-to-selected vocal recording journey at 941bbb9, not universal physical compatibility. Exact AT2020 XLR, M-Track Duo, MDR-7506, named laptop/software, cable and stand ownership and package quotes; selected-parts subtotal and incomplete compatible-system total; exact Compare and return preserves model and quote; unlisted mic remains explicit; recorder path preserves signal wiring without assuming computer USB; phantom/power guidance, USB direct route and incompatible explicit XLR choice retained. Gain and test-take guidance verified. Actual recorder support, adapters, gain settings, power and connection checks remain conditional. Browser runs at 1365/390/320 passed. No new catalogue admission.",
+      "evidence": {
+        "browserTest": "tests/builder-next-steps-browser.smoke.mjs",
+        "scenario": "Blank vocal XLR setup with selected mic/interface/headphone, host and software, owned cables and quoted stand; exact model Compare/back, unlisted selection, recorder and USB changes, incompatible XLR selection, phantom and power checks, no horizontal overflow or page errors at 1365/390/320.",
+        "validatedCommit": "941bbb9c648eb0dabdf4b92857a95e36d4713c2e",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47437999187"
+      }
+    },
+    {
+      "id": "creating-songwriter",
+      "status": "passed",
+      "scenario": "Multiple microphones AND instrument/line/Hi-Z sources, independent input types and simultaneous channels, capture, monitoring, software and accessories.",
+      "finding": "Fresh-form two independently selected microphones plus named high-impedance bass and mono line keyboard, four distinct simultaneous channels, UMC404HD, retained owned sources, laptop and Audacity, monitoring headphones, cable/stand selections, physical ownership and stand quote, exact Compare/back, explicit missing slot, retained insufficient Duo and explicit return to UMC404HD, combined and separate track routing. Passed at 1365/390/320 px on the candidate. Scoped product journey, not certification of every model or physical connection. The same run's Podcast quantity assertion failed; Streaming was not reached. Those rows remain open. No catalogue change.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form two independently selected microphones plus named high-impedance bass and mono line keyboard, four distinct simultaneous channels, UMC404HD, retained owned sources, laptop and Audacity, monitoring headphones, cable/stand selections, physical ownership and stand quote, exact Compare/back, explicit missing slot, retained insufficient Duo and explicit return to UMC404HD, combined and separate track routing. Browser logs: CREATING_GOAL_ACCEPTANCE_OK songwriter at all three widths.",
+        "validatedCommit": "8609fcb47344b3842df14f357687b17f6f5467c5",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47443441624"
+      }
+    },
+    {
+      "id": "creating-drums",
+      "status": "passed",
+      "scenario": "Separate microphone models for individual kit positions, each connector and phantom requirement, input count, independent tracks, capture and monitoring; electronic drum alternatives.",
+      "finding": "Fresh-form separate SM57 snare and AT2020 overhead, distinct physical input assignments and independent tracks, retained Duo, named laptop and software, headphones and cables, stand quantity and local quote, exact Compare/back, missing first slot and retained other model, phantom power, electronic stereo drum module with left/right inputs and no microphone cables. Passed at 1365/390/320 px on the candidate. Scoped product journey, not certification of every model or physical connection. The same run's Podcast quantity assertion failed; Streaming was not reached. Those rows remain open. No catalogue change.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form separate SM57 snare and AT2020 overhead, distinct physical input assignments and independent tracks, retained Duo, named laptop and software, headphones and cables, stand quantity and local quote, exact Compare/back, missing first slot and retained other model, phantom power, electronic stereo drum module with left/right inputs and no microphone cables. Browser logs: CREATING_GOAL_ACCEPTANCE_OK drums at all three widths.",
+        "validatedCommit": "8609fcb47344b3842df14f357687b17f6f5467c5",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47443441624"
+      }
+    },
+    {
+      "id": "creating-band",
+      "status": "passed",
+      "scenario": "Mixed microphone/instrument/line sources and per-source input assignment, simultaneous capture, independent tracks, monitoring, recorder and accessories.",
+      "finding": "Fresh-form separate singer and guitar-amp mics, named high-impedance bass and mono line keys, four distinct physical inputs and independent tracks on UMC404HD; monitoring, laptop/software, accessory choice, ownership, quoted stands, Compare/back, missing slot and retained other selections, insufficient Duo explicitly retained before selecting UMC404HD, combined mix routing. Passed at 1365/390/320 px on the candidate. Scoped product journey, not certification of every model or physical connection. The same run's Podcast quantity assertion failed; Streaming was not reached. Those rows remain open. No catalogue change.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form separate singer and guitar-amp mics, named high-impedance bass and mono line keys, four distinct physical inputs and independent tracks on UMC404HD; monitoring, laptop/software, accessory choice, ownership, quoted stands, Compare/back, missing slot and retained other selections, insufficient Duo explicitly retained before selecting UMC404HD, combined mix routing. Browser logs: CREATING_GOAL_ACCEPTANCE_OK band at all three widths.",
+        "validatedCommit": "8609fcb47344b3842df14f357687b17f6f5467c5",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47443441624"
+      }
+    },
+    {
+      "id": "creating-podcast",
+      "status": "passed",
+      "scenario": "Individual host/guest microphones, inputs, separate or combined tracks, return/monitor mix and headphone distribution, recording host and accessories.",
+      "finding": "Fresh-form two distinct host and guest microphones, retained M-Track Duo, exact headphone model, laptop and recording program, owned cables and quoted stands, separate physical inputs and tracks, Compare/back and missing individual source without substitution, owned quantity immediately after listener count edit, shared headphone distribution, Direct Mono/Stereo, combined recording, remote guest return and independent monitor mix checks. Passed at 1365/390/320 px, with all technical candidate checks green. Scoped workflow qualification, not universal compatibility or certification of unknown adapter, app or actual independent mix.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form two distinct host and guest microphones, retained M-Track Duo, exact headphone model, laptop and recording program, owned cables and quoted stands, separate physical inputs and tracks, Compare/back and missing individual source without substitution, owned quantity immediately after listener count edit, shared headphone distribution, Direct Mono/Stereo, combined recording, remote guest return and independent monitor mix checks. Logs: CREATING_GOAL_ACCEPTANCE_OK podcast at all three widths.",
+        "validatedCommit": "c7a7f3a9f2463e025142d0ece79383ef08a98581",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47445588062"
+      }
+    },
+    {
+      "id": "creating-stream",
+      "status": "passed",
+      "scenario": "USB/XLR/camera/phone path, exact compatible device or adapter, game/app/guest audio and return routing, recording/streaming host, monitoring.",
+      "finding": "Fresh-form exact Wave:3 MK.2 USB, software game/app capture and remote guest return without invented purchases, explicit change to SM58 XLR and retained M-Track Duo, camera VideoMicro II TRS and phone smartLav+ TRRS input/adapter guidance, incompatible host and desktop-audio route, retained inactive interface, reload and source/routing persistence. Passed at 1365/390/320 px, with all technical candidate checks green. Scoped workflow qualification, not universal compatibility or certification of unknown adapter, app or actual independent mix.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form exact Wave:3 MK.2 USB, software game/app capture and remote guest return without invented purchases, explicit change to SM58 XLR and retained M-Track Duo, camera VideoMicro II TRS and phone smartLav+ TRRS input/adapter guidance, incompatible host and desktop-audio route, retained inactive interface, reload and source/routing persistence. Logs: CREATING_GOAL_ACCEPTANCE_OK stream at all three widths.",
+        "validatedCommit": "c7a7f3a9f2463e025142d0ece79383ef08a98581",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47445588062"
+      }
+    },
+    {
+      "id": "creating-live",
+      "status": "passed",
+      "scenario": "Microphones/instruments, DI/preamp when needed, mixer, output routing, powered PA or power amp plus passive PA, speaker load, monitors/aux sends, cables and power.",
+      "finding": "Fresh-form two exact microphones and named bass DI and keyboard line source, documented four distinct mixer mono input assignments on Yamaha MG10XU; QSC K12.2 powered PA, conditional actual auxiliary send (headphone output not treated as line feed), selected stage monitor, power and mounting, line and speaker cable distinction, separate manual passive cabinets and amplifier with unresolved load checks, ownership and local package quotes, inactive path preserved and excluded from costs, reload and restore both routes. Passed at 1365/390/320; scoped functional qualification, not certification of manual gear, venue coverage or physical compatibility. The independent TV/portable reload test failed; listening acceptance remains open.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form two exact microphones and named bass DI and keyboard line source, documented four distinct mixer mono input assignments on Yamaha MG10XU; QSC K12.2 powered PA, conditional actual auxiliary send (headphone output not treated as line feed), selected stage monitor, power and mounting, line and speaker cable distinction, separate manual passive cabinets and amplifier with unresolved load checks, ownership and local package quotes, inactive path preserved and excluded from costs, reload and restore both routes. Passed at 1365/390/320; scoped functional qualification, not certification of manual gear, venue coverage or physical compatibility. Logs: CREATING_GOAL_ACCEPTANCE_OK live at all three widths.",
+        "validatedCommit": "c0e933ab3f5b379a110438440b429a2f9a515c17",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47449230769"
+      }
+    },
+    {
+      "id": "creating-cost-ownership",
+      "status": "passed",
+      "scenario": "Each essential Creating component can be selected, changed, compared, retained, marked owned or missing; account for per-role quantities, accessory costs and uncertain local prices.",
+      "finding": "Fresh-form retained capture device, headphones, recording host, software and cables; explicit planned mic and stand, owned quantity and package quote, 125 CAD subtotal, exact Compare/back, model replacement without quote inheritance, missing choice excluded, regional quote isolation with ownership retained, original model/quote restored and reload; compatible-system total remains unestablished. Supplementary passing recording journeys exercise individual microphone slots, shared distribution, direct sources and no purchase of built-in roles. Scoped purchase-accounting workflow; live topology qualification remains independent. Ownership passed at 1365/390/320 in a run with a separate Live monitor-output assertion failure. Live remains open.",
+      "evidence": {
+        "browserTest": "tests/creating-goal-acceptance.browser.mjs",
+        "scenario": "Fresh-form retained capture device, headphones, recording host, software and cables; explicit planned mic and stand, owned quantity and package quote, 125 CAD subtotal, exact Compare/back, model replacement without quote inheritance, missing choice excluded, regional quote isolation with ownership retained, original model/quote restored and reload; compatible-system total remains unestablished. Supplementary passing recording journeys exercise individual microphone slots, shared distribution, direct sources and no purchase of built-in roles. Scoped purchase-accounting workflow; live topology qualification remains independent. CREATING_GOAL_ACCEPTANCE_OK ownership at all three widths.",
+        "validatedCommit": "9b81ccc11b894bed8ea1533acc4c0ad7b169cd44",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47447459696"
+      }
+    },
+    {
+      "id": "guide-and-specialist-parity",
+      "status": "passed",
+      "scenario": "Every advertised guide/goal links to the relevant complete Builder workflow; specialist tools and Compare reuse exact IDs and do not substitute or drop core components.",
+      "finding": "All fifteen advertised guide goals traversed from fresh forms at 1365/390/320 px, fourteen equipment goals link to relevant Builder, educational-only learn goal retains lesson links. Headphone complete chain, exact catalogue Compare/back for HD650, Yamaha A-S301 and QSC K12.2, original source and downstream gear preserved; selected guide intent for vocal USB, songwriter Hi-Z, electronic drums, band combined tracks, remote guests, game audio and live monitors; no invented exact models. GUIDE_GOAL_OK for all 45 goal/width combinations and GUIDE_SPECIALIST_PARITY_OK three widths. Existing independent digital, vinyl, Creating and specialist return suites also pass. Scoped functional acceptance, not universal physical/electrical compatibility or guarantee of actual speaker output. All technical candidate checks passed.",
+      "evidence": {
+        "browserTest": "tests/guide-specialist-parity.browser.mjs",
+        "scenario": "All fifteen advertised guide goals traversed from fresh forms at 1365/390/320 px, fourteen equipment goals link to relevant Builder, educational-only learn goal retains lesson links. Headphone complete chain, exact catalogue Compare/back for HD650, Yamaha A-S301 and QSC K12.2, original source and downstream gear preserved; selected guide intent for vocal USB, songwriter Hi-Z, electronic drums, band combined tracks, remote guests, game audio and live monitors; no invented exact models. GUIDE_GOAL_OK for all 45 goal/width combinations and GUIDE_SPECIALIST_PARITY_OK three widths. Existing independent digital, vinyl, Creating and specialist return suites also pass.",
+        "validatedCommit": "5c9d306a8864684c70105d129fe32cad07d04966",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47451419660"
+      }
+    }
+  ]
+}

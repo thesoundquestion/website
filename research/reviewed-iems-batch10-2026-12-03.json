@@ -1,0 +1,117 @@
+[
+  {
+    "category": "headphone",
+    "intakeCategory": "iem",
+    "id": "truthear-zero-blue",
+    "model": "Truthear ZERO (Blue)",
+    "headphoneKind": "in-ear monitor",
+    "nominalImpedanceOhms": 10,
+    "sensitivityDb": 117.5,
+    "sensitivityBasis": "dB_SPL_per_V",
+    "sensitivityConditions": "1 kHz; impedance ±15% at 1 kHz",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://truthear.com/products/zero",
+        "claims": "Original ZERO (not BLUE2): dual 10/7.8 mm dynamic drivers, 10 Ω ±15% and 117.5 dB/V RMS at 1 kHz; 0.78 mm two-pin cable. THD ≤1% at 1 kHz, SPL not stated. Free-field range 20–39500 Hz, IEC61094."
+      }
+    ],
+    "note": "Do not confuse original ZERO with BLUE2 or RED; low nominal impedance alone does not establish amplifier compatibility. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+  },
+  {
+    "category": "headphone",
+    "intakeCategory": "iem",
+    "id": "truthear-zero-red",
+    "model": "Truthear ZERO:RED",
+    "headphoneKind": "in-ear monitor",
+    "nominalImpedanceOhms": 17.5,
+    "sensitivityDb": 117.5,
+    "sensitivityBasis": "dB_SPL_per_V",
+    "sensitivityConditions": "1 kHz; impedance ±15% at 1 kHz",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://truthear.com/products/zero-red",
+        "claims": "Dual dynamic drivers 10/7.8 mm; 17.5 Ω ±15% and 117.5 dB/V RMS at 1 kHz; 0.78 mm two-pin; supplied 10 Ω adapter; effective range 20–20000 Hz IEC60318-4 at −3 dB."
+      }
+    ],
+    "note": "The supplied 10-ohm adapter changes the load and frequency balance; do not use the bare-earphone rating for the adapter setup. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+  },
+  {
+    "category": "headphone",
+    "intakeCategory": "iem",
+    "id": "truthear-hexa",
+    "model": "Truthear HEXA",
+    "headphoneKind": "in-ear monitor",
+    "nominalImpedanceOhms": 20.5,
+    "sensitivityDb": 120,
+    "sensitivityBasis": "dB_SPL_per_V",
+    "sensitivityConditions": "1 kHz; impedance ±15% at 1 kHz",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://truthear.com/products/hexa",
+        "claims": "One dynamic plus three balanced armature drivers; 20.5 Ω ±15%, 120 dB/V RMS at 1 kHz; THD ≤1% at 1 kHz/94 dB; effective range 20–20000 Hz IEC60318-4 at −3 dB; 0.78 mm two-pin."
+      }
+    ],
+    "note": "Fit and ear tips affect response. Voltage sensitivity is not directly comparable with power sensitivity. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+  },
+  {
+    "category": "headphone",
+    "intakeCategory": "iem",
+    "id": "moondrop-aria",
+    "model": "Moondrop Aria",
+    "headphoneKind": "in-ear monitor",
+    "nominalImpedanceOhms": 32,
+    "sensitivityDb": 122,
+    "sensitivityBasis": "dB_SPL_per_V",
+    "sensitivityConditions": "1 kHz; impedance ±15% at 1 kHz",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://moondroplab.com/en-products/aria",
+        "claims": "Original ARIA, 10 mm dynamic driver, 0.78 mm connector; 32 Ω ±15%, 122 dB/V RMS at 1 kHz; published effective range 20–20000 Hz with tolerance unspecified."
+      }
+    ],
+    "note": "Original Aria only, not Aria 2 or Snow Edition. Compare sensitivity using the same reference. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+  },
+  {
+    "category": "headphone",
+    "intakeCategory": "iem",
+    "id": "letshuoer-s12",
+    "model": "LETSHUOER S12",
+    "headphoneKind": "in-ear monitor",
+    "nominalImpedanceOhms": 16,
+    "sensitivityDb": 102,
+    "sensitivityBasis": "dB_SPL_per_mW",
+    "sensitivityConditions": "Manufacturer lists dB/mW; test frequency and impedance tolerance not stated",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://letshuoer.net/products/s12-hifi-earphones-planar-iems",
+        "claims": "14.8 mm planar driver; 16 Ω, 102 dB/mW; 20–30000 Hz with tolerance unstated; cable choices 3.5 mm single-ended or 4.4 mm balanced."
+      }
+    ],
+    "note": "Check the supplied plug variant. Never adapt a balanced amplifier output to a common-ground plug without explicit manufacturer approval. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+  },
+  {
+    "category": "headphone",
+    "intakeCategory": "iem",
+    "id": "letshuoer-s12-pro",
+    "model": "LETSHUOER S12 Pro",
+    "headphoneKind": "in-ear monitor",
+    "nominalImpedanceOhms": 16,
+    "sensitivityDb": null,
+    "sensitivityBasis": null,
+    "sensitivityConditions": "Sensitivity reference not supplied in reviewed manufacturer text",
+    "manufacturerSensitivityStatement": "102 dB; reference not stated in reviewed manufacturer listing",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://letshuoer.net/blogs/news/letshuoer-prime-big-deal-days",
+        "claims": "Manufacturer S12 PRO listing: 14.8 mm planar driver, 16 Ω ±1 Ω, 102 dB sensitivity without reference; interchangeable 2.5/3.5/4.4 mm plugs, 0.78 mm dual pin."
+      }
+    ],
+    "note": "Do not infer the sensitivity reference from S12. Confirm plug configuration before connecting. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
+  }
+]

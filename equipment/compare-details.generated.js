@@ -574,6 +574,20 @@ const compareGearDetails = {
       "reviewedOn": "2026-11-11",
       "detailNote": "The reviewed Polk ES60 product sheet does not clearly identify the number of independent acoustic frequency bands; four drivers alone do not establish 2-way, 2.5-way or 3-way topology."
     },
+    "PSB Image B5": {
+      "configuration": "Passive 2-way / 2 drivers",
+      "drivers": "5.25″ clay/ceramic-reinforced polypropylene woofer; 1″ titanium dome tweeter",
+      "enclosure": "Bass reflex",
+      "frequencyResponse": "50 Hz–23 kHz",
+      "responseBasis": "Manufacturer anechoic, on axis ±3 dB",
+      "responseExtra": "70 Hz–20 kHz on-axis ±1.5 dB; 70 Hz–10 kHz at 30° ±1.5 dB; −10 dB cutoff 50 Hz",
+      "crossover": "1.8 kHz, LR4",
+      "reference": "https://content-psbspeakers-com.s3.amazonaws.com/uploads/2021/03/121003090414-PSB-Image-Specs_English_Sep17.pdf",
+      "secondReference": "https://www.crutchfield.com/p_760IMGB5B/PSB-Image-B5-Black-Ash.html",
+      "reviewStatus": "manufacturer-checked",
+      "reviewedOn": "2026-12-01",
+      "detailNote": "Original PSB Image series specification, not Alpha P5. Manufacturer 8 Ω nominal and 4 Ω minimum supersede conflicting retailer nominal figure; 87 dB anechoic and 89 dB listening room are distinct. Program power is not continuous handling."
+    },
     "Q Acoustics 3020i": {
       "configuration": "2-way",
       "drivers": "5″ bass/midrange; 0.9″ decoupled tweeter",

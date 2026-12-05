@@ -28,17 +28,29 @@ export const POWERED_ACOUSTIC_RECORDS=Object.freeze({
   source:'https://ca.yamaha.com/en/audio/portable-pa/products/speakers/dzr/specs.html'
  })
 });
+// These descriptions are the exact model labels used by curated system cards.
+const modelLabels = new Map([
+ ['jbl 305p mkii active monitor','JBL 305P MkII'],
+ ['jbl 305p mkii powered studio monitor','JBL 305P MkII'],
+ ['kali lp-6 v2','Kali Audio LP-6 V2'],
+ ['kali audio lp-6 v2 (2nd wave)','Kali Audio LP-6 V2'],
+ ['kali audio lp-6 v2 (2nd wave) monitor','Kali Audio LP-6 V2'],
+ ['yamaha dzr15 (non-dante)','Yamaha DZR15']
+]);
+for (const name of Object.keys(POWERED_ACOUSTIC_RECORDS)) modelLabels.set(name.toLowerCase(),name);
+const exactModel = label => modelLabels.get(String(label??'').trim().toLowerCase());
+
 export function poweredEvidenceFor(item={}) {
- const names=[item.model,item.title,...(item.parts||[]).map(x=>x.name)].filter(Boolean);
- const matches=Object.values(POWERED_ACOUSTIC_RECORDS).filter(e=>
-   names.some(name=>String(name).toLowerCase().includes(e.model.toLowerCase())&&
-     !/\b(?:mkiii|mk\s*iii|third generation|3rd wave)\b/i.test(String(name))));
- if(matches.length!==1)return null;
- const r=matches[0];
- const quantity=(item.parts||[]).filter(x=>String(x.name).toLowerCase().includes(r.model.toLowerCase()))
+ const parts=item.parts||[];
+ const matches=new Set([item.model,item.poweredHeadroomModel,item.title,...parts.map(x=>x.name)].map(exactModel).filter(Boolean));
+ if(matches.size!==1)return null;
+ const [name]=matches;
+ const r=POWERED_ACOUSTIC_RECORDS[name];
+ const quantity=parts.filter(x=>exactModel(x.name)===name)
    .reduce((n,x)=>n+(Number(x.count)||0),0);
  return {...r,units:quantity||r.units};
 }
+import {listeningTarget} from './listening-target.mjs';
 export function poweredListeningAssessment(evidence,request={}) {
  const distanceFt=Number(request.distanceFt),level=request.level||'moderate';
  if(!evidence||!Number.isFinite(distanceFt)||distanceFt<=0||
@@ -49,8 +61,7 @@ export function poweredListeningAssessment(evidence,request={}) {
  const continuous=Number.isFinite(evidence.maxContinuousDb)
    ?evidence.maxContinuousDb+gain-loss:null;
  const peak=evidence.maxPeakDb+gain-loss;
- const targetPeak=level==='high'?95:level==='quiet'?80:90;
- const targetAverage=targetPeak-15;
+ const {peakDb:targetPeak,averageDb:targetAverage}=listeningTarget(request);
  const margin=continuous===null?peak-targetPeak:
    Math.min(continuous-targetAverage,peak-targetPeak);
  if(evidence.evidenceType==='user_reported')return {

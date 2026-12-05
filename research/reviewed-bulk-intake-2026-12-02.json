@@ -1,0 +1,445 @@
+[
+  {
+    "category": "turntable",
+    "id": "pro-ject-debut-carbon-evo",
+    "model": "Pro-Ject Debut Carbon EVO",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.project-audio.com/wp-content/uploads/2020/08/DebutCarbonEvo-EN.pdf#page=1",
+        "claims": "2020 EU product sheet, visually checked: belt drive, electronic speed change, 78 RPM round belt, Ortofon 2M Red in this sheet, wow/flutter ±0.17% at 33 and ±0.15% at 45, S/N 68 dB unspecified method; 218.5 mm effective arm length, 18.5 mm overhang."
+      }
+    ],
+    "driveType": "belt",
+    "speedsRpm": [
+      33.3333333333,
+      45,
+      78
+    ],
+    "includedCartridge": "Ortofon 2M Red (EU product sheet)",
+    "wowFlutterStatement": "±0.17% at 33 RPM; ±0.15% at 45 RPM (method unspecified)",
+    "signalToNoiseStatement": "68 dB; method unspecified",
+    "tonearmEffectiveLengthMm": 218.5,
+    "overhangMm": 18.5,
+    "note": "Confirm regional factory cartridge and output configuration; 78 RPM uses the supplied round belt."
+  },
+  {
+    "category": "turntable",
+    "id": "technics-sl-1600",
+    "model": "Technics SL-1600",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manualzz.com/doc/48902433/technics-sl-1600-turntable-operating-instructions",
+        "claims": "Original SL-1600 operating instructions: direct drive automatic deck with MEMO-REPEAT; not MK2."
+      }
+    ],
+    "driveType": "direct",
+    "operation": "automatic with repeat"
+  },
+  {
+    "category": "turntable",
+    "id": "dual-1019",
+    "model": "Dual 1019",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualslib.com/manual/3458027/Dual-1019.html",
+        "claims": "Original 1019 owner's manual describes idler-wheel mechanism and four speeds, automatic and manual operation."
+      }
+    ],
+    "driveType": "idler wheel",
+    "operation": "automatic or manual",
+    "speedsRpm": [
+      16.6666666667,
+      33.3333333333,
+      45,
+      78
+    ]
+  },
+  {
+    "category": "turntable",
+    "id": "insignia-ns-btst21",
+    "model": "Insignia NS-BTST21",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualslib.com/manual/2245837/Insignia-Ns-Btst21.html",
+        "claims": "User manual: 33⅓/45 RPM, ATN3600L replacement stylus, RCA output with PHONO/LINE selector; Bluetooth playback. Volume knob does not control RCA speaker volume."
+      }
+    ],
+    "speedsRpm": [
+      33.3333333333,
+      45
+    ],
+    "builtInPhonoStage": true,
+    "outputModes": [
+      "phono",
+      "line"
+    ],
+    "physicalOutputTypes": [
+      "rca_phono",
+      "rca_line"
+    ],
+    "replacementStylus": "ATN3600L",
+    "note": "Check installed cartridge and output switch. The RCA connection does not use the deck's volume knob."
+  },
+  {
+    "category": "turntable",
+    "id": "marantz-6270q",
+    "model": "Marantz 6270Q",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualslib.com/manual/4263655/Marantz-6270q.html?page=5",
+        "claims": "Service manual mechanical operation: selectable auto mode lifts arm and stops turntable at end; manual mode documented."
+      }
+    ],
+    "operation": "manual or automatic lift and stop"
+  },
+  {
+    "category": "turntable",
+    "id": "technics-sl-1200mk2",
+    "model": "Technics SL-1200MK2",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manuals.plus/m/0683e293d138cd7263f466b235c36aab5a4d57dca21568d9dcde425e9d7ddcc8",
+        "claims": "Original operating instructions: manual quartz direct-drive deck, 33⅓/45 RPM, 0.025% WRMS (JIS C5521), 230 mm effective tonearm length."
+      }
+    ],
+    "driveType": "quartz direct",
+    "operation": "manual",
+    "speedsRpm": [
+      33.3333333333,
+      45
+    ],
+    "wowFlutterStatement": "0.025% WRMS (JIS C5521)",
+    "tonearmEffectiveLengthMm": 230,
+    "note": "Confirm the installed cartridge. Do not transfer MK7 specifications to this model."
+  },
+  {
+    "category": "turntable",
+    "id": "technics-sl-1500c",
+    "model": "Technics SL-1500C",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.technics.com/ca/products/premium-class/sl-1500c.html",
+        "claims": "Canadian product page: coreless direct drive, built-in phono equalizer, included cartridge and auto lifter; regional cartridge designation not stated on Canadian page."
+      }
+    ],
+    "driveType": "coreless direct",
+    "operation": "manual with auto lift",
+    "builtInPhonoStage": true,
+    "note": "Australian specifications list an Ortofon 2M Red; verify the cartridge in the actual regional package before routing."
+  },
+  {
+    "category": "turntable",
+    "id": "denon-dp-23f",
+    "model": "Denon DP-23F",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualslib.com/manual/4079388/Denon-Dp-23f-Series.html",
+        "claims": "European DP-23F series service manual identifies fully automatic direct-drive turntable."
+      }
+    ],
+    "driveType": "direct",
+    "operation": "fully automatic"
+  },
+  {
+    "category": "turntable",
+    "id": "pioneer-pl-115d",
+    "model": "Pioneer PL-115D",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://manualzz.com/doc/23551769/pioneer-pl-115d-owners-manual",
+        "claims": "Original operating instructions: belt drive and automatic tonearm return, including manual activation of return."
+      }
+    ],
+    "driveType": "belt",
+    "operation": "automatic return"
+  },
+  {
+    "category": "turntable",
+    "id": "sansui-fr-d3",
+    "model": "Sansui FR-D3",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualslib.com/manual/4267193/Sansui-Fr-D3.html",
+        "claims": "FR-D3 service manual identifies automatic-return direct-drive turntable and SC-50 cartridge in documentation; installed cartridge not established."
+      }
+    ],
+    "driveType": "direct",
+    "operation": "automatic return"
+  },
+  {
+    "category": "turntable",
+    "id": "u-turn-orbit-plus",
+    "model": "U-Turn Orbit Plus",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://uturnaudio.com/products/orbit-plus-turntable",
+        "claims": "Current Orbit Plus product page specifies acrylic platter, Ortofon OM5E and optional built-in phono preamp."
+      }
+    ],
+    "includedCartridge": "Ortofon OM5E (current configuration)",
+    "builtInPhonoStage": null,
+    "note": "Built-in preamp is optional. Check purchased version and installed cartridge before selecting PHONO or LINE."
+  },
+  {
+    "category": "audio_interface",
+    "id": "motu-m2",
+    "model": "MOTU M2",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+        "claims": "MOTU M-series user guide: M2 two mic/line/instrument combo inputs; per-input 48 V, 60 dB mic gain and direct monitoring; M2 has two analog recording channels."
+      }
+    ],
+    "micPreampCount": 2,
+    "simultaneousAnalogInputs": 2,
+    "computerRecordingInputs": 2,
+    "hasPhantom48v": true,
+    "directMonitor": true,
+    "preampGainRangeDb": 60,
+    "physicalInputTypes": [
+      "two_xlr_trs_mic_line_instrument_combo_inputs"
+    ],
+    "inputRoutingConstraints": [
+      "Combo inputs are two shared channels, not six separate channels."
+    ],
+    "scope": "recording_capacity"
+  },
+  {
+    "category": "audio_interface",
+    "id": "motu-m4",
+    "model": "MOTU M4",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://device.report/m/f60edd0ae6fd7a85a8b3b473831c72708b6a8b127f21bd61ae28079040f6f30d",
+        "claims": "MOTU M-series guide: M4 two combo inputs with 48 V and two rear line inputs, separate monitoring for 3–4; 60 dB mic gain."
+      }
+    ],
+    "micPreampCount": 2,
+    "simultaneousAnalogInputs": 4,
+    "computerRecordingInputs": 4,
+    "hasPhantom48v": true,
+    "directMonitor": true,
+    "preampGainRangeDb": 60,
+    "physicalInputTypes": [
+      "two_xlr_trs_mic_line_instrument_combo_inputs",
+      "two_rear_line_inputs"
+    ],
+    "inputRoutingConstraints": [
+      "Four analogue inputs, but only two microphone preamps."
+    ],
+    "scope": "recording_capacity"
+  },
+  {
+    "category": "audio_interface",
+    "id": "audient-id14-mkii",
+    "model": "Audient iD14 MKII",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://docs.audient.com/id14/overview/",
+        "claims": "Two preamps; 10-in/6-out advertised hardware count; optical expansion, JFET input, four line outputs and dual headphone sockets."
+      },
+      {
+        "type": "manufacturer",
+        "url": "https://docs.audient.com/id14/specifications/",
+        "claims": "58 dB mic gain; digital channel count depends on sample rate. Loopback channels excluded from advertised 10-in hardware count."
+      }
+    ],
+    "micPreampCount": 2,
+    "simultaneousAnalogInputs": 2,
+    "computerRecordingInputs": 10,
+    "computerPlaybackOutputs": 6,
+    "physicalInputTypes": [
+      "two_xlr_mic_line_inputs",
+      "one_jfet_instrument_input",
+      "optical_digital_input"
+    ],
+    "inputRoutingConstraints": [
+      "Instrument input shares an analogue channel; maximum 10 hardware inputs needs optical expansion at the supported rate. Loopback is separate."
+    ],
+    "scope": "recording_capacity",
+    "preampGainRangeDb": 58
+  },
+  {
+    "category": "audio_interface",
+    "id": "arturia-minifuse-4",
+    "model": "Arturia MiniFuse 4",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.arturia.com/store/minifuse-4",
+        "claims": "Two combo mic/instrument/line inputs with 48 V, two additional line inputs, four balanced outputs, two stereo headphone outputs, direct monitoring and stereo loopback."
+      }
+    ],
+    "micPreampCount": 2,
+    "simultaneousAnalogInputs": 4,
+    "computerRecordingInputs": 4,
+    "computerPlaybackOutputs": 4,
+    "hasPhantom48v": true,
+    "directMonitor": true,
+    "loopback": true,
+    "physicalInputTypes": [
+      "two_xlr_combo_mic_instrument_line_inputs",
+      "two_additional_line_inputs"
+    ],
+    "physicalOutputTypes": [
+      "four_balanced_trs_line_outputs",
+      "two_stereo_headphone_outputs"
+    ],
+    "inputRoutingConstraints": [
+      "Loopback is virtual, not an additional physical input."
+    ],
+    "scope": "recording_capacity"
+  },
+  {
+    "category": "audio_interface",
+    "id": "audient-id24",
+    "model": "Audient iD24",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://docs.audient.com/id24/overview/",
+        "claims": "Two mic preamps, JFET input, optical I/O and four line outputs."
+      },
+      {
+        "type": "manufacturer",
+        "url": "https://docs.audient.com/id24/technical-specifications-dimensions/",
+        "claims": "USB 2.0, 10 input and 14 output maximum, 8-channel ADAT at 44.1/48 kHz, 4 at 88.2/96 kHz."
+      }
+    ],
+    "micPreampCount": 2,
+    "simultaneousAnalogInputs": 2,
+    "computerRecordingInputs": 10,
+    "computerPlaybackOutputs": 14,
+    "physicalInputTypes": [
+      "two_xlr_mic_line_inputs",
+      "one_jfet_instrument_input",
+      "optical_digital_input"
+    ],
+    "inputRoutingConstraints": [
+      "10/14 host channels at 44.1/48 kHz full ADAT; 4 optical channels at 88.2/96 kHz. Insert and instrument connectors do not add independent analogue channels."
+    ],
+    "scope": "recording_capacity"
+  },
+  {
+    "category": "audio_interface",
+    "id": "focusrite-scarlett-4i4-4",
+    "model": "Focusrite Scarlett 4i4 (4th Gen)",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425695890-Scarlett-4i4-4th-Gen-Specifications",
+        "claims": "69 dB gain; 24-bit and 44.1–192 kHz; fixed and variable line input specifications."
+      },
+      {
+        "type": "manufacturer",
+        "url": "https://userguides.focusrite.com/hc/en-gb/articles/18676425481362-Scarlett-4i4-4th-Gen-hardware-features",
+        "claims": "Physical mic, shared instrument/line inputs, phantom power, rear line inputs and outputs; 4th Gen."
+      }
+    ],
+    "micPreampCount": 2,
+    "simultaneousAnalogInputs": 4,
+    "computerRecordingInputs": 4,
+    "hasPhantom48v": true,
+    "maxBitDepth": 24,
+    "maxRateKhz": 192,
+    "preampGainRangeDb": 69,
+    "physicalInputTypes": [
+      "two_mic_xlr_inputs",
+      "two_switchable_line_instrument_inputs_shared_with_mic_channels",
+      "two_fixed_line_inputs"
+    ],
+    "inputRoutingConstraints": [
+      "Two mic preamps plus two additional line channels. Loopback is not a physical microphone input."
+    ],
+    "scope": "recording_capacity"
+  },
+  {
+    "category": "audio_interface",
+    "id": "behringer-um2",
+    "model": "Behringer U-PHORIA UM2",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.behringer.com/en/products/0805-AAL",
+        "claims": "Manufacturer product page: 2x2 USB interface, one XENYX mic preamp with switchable 48 V and separate instrument input; up to 48 kHz."
+      }
+    ],
+    "micPreampCount": 1,
+    "simultaneousAnalogInputs": 2,
+    "computerRecordingInputs": 2,
+    "computerPlaybackOutputs": 2,
+    "hasPhantom48v": true,
+    "maxRateKhz": 48,
+    "physicalInputTypes": [
+      "one_xlr_trs_mic_line_combo_input",
+      "one_instrument_input"
+    ],
+    "inputRoutingConstraints": [
+      "One microphone preamp, not two; instrument input cannot count as second microphone preamp."
+    ],
+    "scope": "recording_capacity"
+  },
+  {
+    "category": "audio_interface",
+    "id": "motu-1248",
+    "model": "MOTU 1248",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://www.manualshelf.com/manual/motu/9300/user-manual-english/page-27.html",
+        "claims": "Manufacturer 1248/8M/16A user guide p. 27: 4 XLR microphone preamps, 2 Hi-Z instrument inputs, 16 ADAT channels at 44.1/48 kHz; hybrid Thunderbolt/USB2 and AVB."
+      }
+    ],
+    "micPreampCount": 4,
+    "physicalInputTypes": [
+      "four_xlr_microphone_inputs",
+      "two_hi_z_instrument_inputs",
+      "adat_optical_input"
+    ],
+    "inputRoutingConstraints": [
+      "Optical channel count is rate-dependent; confirm host mode and channel mapping before assuming track count."
+    ],
+    "scope": "recording_capacity"
+  },
+  {
+    "category": "audio_interface",
+    "id": "ssl-2-mki",
+    "model": "SSL 2 (MK I)",
+    "evidence": [
+      {
+        "type": "manufacturer",
+        "url": "https://support.solidstatelogic.com/hc/en-gb/articles/21551651147677-SSL-2-2-MKII-Audio-Performance-Specifications-Compared-to-MKI",
+        "claims": "MK I mic gain 62 dB, EIN -130.5 dBu A-weighted 150 Ω; MK II values separate."
+      },
+      {
+        "type": "manufacturer",
+        "url": "https://support.solidstatelogic.com/hc/en-gb/articles/4416629685009-SSL-2-2-MK-I-General-FAQ",
+        "claims": "First-generation channel 1 and 2 mic/line inputs and monitoring."
+      }
+    ],
+    "micPreampCount": 2,
+    "simultaneousAnalogInputs": 2,
+    "preampGainRangeDb": 62,
+    "preampEinDbu": -130.5,
+    "preampEinConditions": "A-weighted, 150 Ω termination",
+    "physicalInputTypes": [
+      "two_xlr_trs_mic_line_combo_inputs"
+    ],
+    "scope": "recording_capacity",
+    "intakeModel": "SSL 2"
+  }
+]

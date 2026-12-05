@@ -2,6 +2,26 @@ name: Equipment certification gate
 on:
   pull_request:
     paths:
+      - 'AGENTS.md'
+      - 'docs/BUILDER_PRODUCT_ACCEPTANCE.md'
+      - 'research/builder-product-acceptance.json'
+      - 'scripts/check-builder-product-acceptance.mjs'
+      - 'system-builder/**'
+      - 'system-check/**'
+      - 'tools/find-my-setup/**'
+      - 'tests/community-*.mjs'
+      - 'tests/vinyl-builder.test.mjs'
+      - 'tests/digital-builder*'
+      - 'tests/builder-real-model-acceptance*'
+      - 'tests/builder-next-steps-browser.smoke.mjs'
+      - 'tests/creating-*.test.mjs'
+      - 'tests/creating-goal-acceptance.browser.mjs'
+      - 'tests/listening-use-acceptance.browser.mjs'
+      - 'tests/guide-specialist-parity.browser.mjs'
+      - 'tests/goal-first-guide.test.mjs'
+      - 'tests/creating-builder-split.test.mjs'
+      - 'tests/builder-checker-link-contract.test.mjs'
+      - 'scripts/build-public-site.mjs'
       - 'equipment/source-master.json'
       - 'equipment/catalog.generated.json'
       - 'equipment/certification/**'
@@ -9,6 +29,9 @@ on:
       - 'scripts/build-equipment-catalog.mjs'
       - '.github/workflows/equipment-certification.yml'
   workflow_dispatch:
+concurrency:
+  group: equipment-certification-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -20,5 +43,208 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/build-equipment-catalog.mjs --check
+      - name: Run source-only regressions before release admission
+        run: node --test tests/equipment-catalog-master.test.mjs tests/equipment-catalog-unified.test.mjs tests/equipment-spec-evidence.test.mjs tests/equipment-certification-release.test.mjs tests/equipment-historical-evidence.test.mjs tests/community-integration.test.mjs tests/community-equipment-expansion.test.mjs tests/vinyl-builder.test.mjs
+      - name: Mandatory release certification (never bypassed)
+        if: always()
+        run: node scripts/audit-equipment-certification.mjs --check
+
+  draft-browser-smoke:
+    # Source-only local checks for the stacked draft, NOT a release package.
+    # The mandatory certification job and packaged release preflight remain unchanged.
+    if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.0
+      - name: Check actual draft pages on desktop and mobile, without building or publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory . >/tmp/tsq-draft-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill $server_pid || true' EXIT
+          sleep 1
+          timeout 180s node tests/community-browser-smoke.mjs
+          timeout 90s node tests/four-speaker-browser.smoke.mjs
+          timeout 90s node tests/vinyl-builder-browser.smoke.mjs
+          timeout 90s node tests/digital-builder-browser.smoke.mjs
+          for width in 1365 390 320; do
+            TSQ_TEST_WIDTH="$width" timeout 180s node tests/builder-next-steps-browser.smoke.mjs
+          done
+
+  accepted-creating-goals:
+    # Independent recheck of the evidence-qualified Creating workflows.
+    # Unaccepted goals remain required by the product acceptance ledger and full QA.
+    if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.0
+      - name: Recheck accepted Creating journeys on exact release draft
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory . >/tmp/tsq-creating-acceptance.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          sleep 1
+          for width in 1365 390 320; do
+            TSQ_TEST_WIDTH="$width" TSQ_TEST_GOALS=songwriter,drums,band,podcast,stream,live,ownership timeout 180s node tests/creating-goal-acceptance.browser.mjs
+          done
+
+  draft-full-unit:
+    # No production admission override, package, upload or deployment.
+    if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run all source-only site tests and existing release matrix
+        run: node --test tests/*.test.mjs tests/lesson-tutor/*.test.mjs
+
+  exact-release-packaged-browser:
+    # Validate the exact PR head as a production-shaped static package; no upload or deployment.
+    if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Use existing browser harness
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.0
+          google-chrome --version
+          node --version
+          git rev-parse 'HEAD^{tree}'
+      - run: node scripts/build-public-site.mjs
+      - name: Run packaged Builder browser and individual-goal acceptance suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory site-dist >/tmp/tsq-candidate-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          sleep 1
+          export TSQ_PREVIEW_URL=http://127.0.0.1:8766
+          failed=0
+          for suite in digital-builder-browser.smoke vinyl-builder-browser.smoke community-browser-smoke builder-real-model-acceptance.browser builder-next-steps-browser.smoke four-speaker-browser.smoke; do
+            echo "RUN $suite"
+            if [ "$suite" = builder-next-steps-browser.smoke ]; then
+              for width in 1365 390 320; do
+                if TSQ_TEST_WIDTH="$width" timeout 180s node "tests/$suite.mjs"; then
+                  echo "PASS $suite $width"
+                else
+                  echo "FAIL $suite $width"
+                  failed=1
+                fi
+              done
+            elif timeout 180s node "tests/$suite.mjs"; then
+              echo "PASS $suite"
+            else
+              echo "FAIL $suite"
+              failed=1
+            fi
+          done
+          for width in 1365 390 320; do
+            if TSQ_TEST_WIDTH="$width" timeout 180s node tests/creating-goal-acceptance.browser.mjs; then
+              echo "PASS creating-goal-acceptance $width"
+            else
+              echo "FAIL creating-goal-acceptance $width"
+              failed=1
+            fi
+          done
+          for width in 1365 390 320; do
+            if TSQ_TEST_WIDTH="$width" timeout 180s node tests/listening-use-acceptance.browser.mjs; then
+              echo "PASS listening-use-acceptance $width"
+            else
+              echo "FAIL listening-use-acceptance $width"
+              failed=1
+            fi
+          done
+          for width in 1365 390 320; do
+            if TSQ_TEST_WIDTH="$width" timeout 180s node tests/guide-specialist-parity.browser.mjs; then
+              echo "PASS guide-specialist-parity $width"
+            else
+              echo "FAIL guide-specialist-parity $width"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+  exact-release-unit-and-package:
+    # Keep existing source-only release checks and independently verify the production-shaped package.
+    if: github.event_name == 'pull_request' && github.head_ref == 'review/community-equipment-expansion-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Record exact candidate and runtime
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          node --version
+      - run: node scripts/build-tutor-bank-module.mjs --check
+      - run: node scripts/build-equipment-catalog.mjs --check
       - run: node scripts/audit-equipment-certification.mjs --check
-      - run: node --test tests/equipment-catalog-master.test.mjs tests/equipment-catalog-unified.test.mjs tests/equipment-spec-evidence.test.mjs tests/equipment-certification-release.test.mjs tests/equipment-historical-evidence.test.mjs
+      - run: node --test tests/*.test.mjs tests/lesson-tutor/*.test.mjs
+      - run: node scripts/build-public-site.mjs
+      - name: Verify public route restrictions
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const x=JSON.parse(fs.readFileSync('site-dist/_routes.json','utf8')); if(x.include.length!==1||x.include[0]!=='/api/lesson-tutor'||x.exclude.length!==0)process.exit(1);"
+
+  builder-product-acceptance:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require full novice workflow acceptance evidence
+        run: node scripts/check-builder-product-acceptance.mjs
+
+  real-model-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/builder-real-model-acceptance.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.56.0
+      - name: Verify actual visitor submissions before owner review
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory . >/tmp/tsq-real-model.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          timeout 180s node tests/builder-real-model-acceptance.browser.mjs

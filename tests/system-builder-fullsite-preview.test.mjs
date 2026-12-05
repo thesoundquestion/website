@@ -37,7 +37,7 @@ test('Windows launcher uses a branch-verified dedicated port rather than stale s
  assert.match(ps1,/127\.0\.0\.1/);
  assert.match(ps1,/system-builder\//);
  assert.match(page,/sb-preview-build/);
- assert.match(page,/app\.mjs\?v=powered-practical-output-20261121/);
+ assert.match(page,/app\.mjs\?v=[a-z0-9-]+-20\d{6}/);
 });
 
 test('saved pairing facts are shown only inside a compact disclosure',()=>{

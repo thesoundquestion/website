@@ -12,7 +12,8 @@ const baseline=json('equipment/certification/legacy-baseline.json');
 const report=json('equipment/certification/risk-register.generated.json');
 
 test('legacy audit baseline captures every one of the initial 197 unique devices',()=>{
- assert.equal(new Set(catalog.records.map(x=>x.id)).size,197);
+ assert.equal(new Set(catalog.records.map(x=>x.id)).size,catalog.records.length);
+ assert.ok(Object.keys(baseline.records).every(id=>catalog.records.some(r=>r.id===id)));
  assert.equal(Object.keys(baseline.records).length,197);
  assert.equal(report.counts.total,catalog.records.length);
  assert.equal(report.counts.grandfathered+report.counts.certified+report.counts.reviewRequired,catalog.records.length);

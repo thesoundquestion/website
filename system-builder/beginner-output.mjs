@@ -33,8 +33,8 @@ const first=(...a)=>a.map(text).find(Boolean)||'';
 const unique=a=>[...new Set(a.map(text).filter(Boolean))];
 export function explainBeginnerOption(item,request={}){
   const architecture=architectures[item?.architecture]||{
-    path:'Confirm every part of the source-to-listener signal path.',
-    check:'Confirm the actual connection, control, electrical requirements and full system cost.'
+    path:'Check how your music gets from the player to your speakers or headphones.',
+    check:'Check the plugs, volume control, power requirements and total cost.'
   };
   const reuse=['owned-complete','owned-headphones','owned-other-route','owned-powered-pair'].includes(item?.id);
   const pairing=item?.pairingEvidence||null;
@@ -50,7 +50,7 @@ export function explainBeginnerOption(item,request={}){
   const documentedAmp=Boolean(item?.amplifierModel&&item?.amplifierFit?.amp?.exact);
   const status=blocked?'Check this pairing before connecting':reuse?'Keep your gear if it meets your needs':
     externalInput?'You may need another connection':
-    documentedAmp?'Published nominal-load match':
+    documentedAmp?'Amplifier rating matches the listed speaker impedance':
     curated?curated.label:pairing?pairing.label:'A possible setup, with details to check';
   const rawReason=first(item?.headphoneRationale,item?.amplifierReason,item?.speakerRationale,
     item?.ownershipMessage,item?.why,
@@ -70,7 +70,7 @@ export function explainBeginnerOption(item,request={}){
   const reason=documentedAmp?text(item.amplifierReason):
     item?.upgradeComparedTo&&item?.speakerRationale?text(item.speakerRationale):
     item?.compareAgainst?text(item.why):
-    curated?(text(item?.why)||'A documented passive stereo system with compatible published speaker-load specifications.'):pairing?pairing.plainWhy:
+    curated?(text(item?.why)||'A stereo system whose published amplifier and speaker specifications support this match.'):pairing?pairing.plainWhy:
     reuse?(text(item?.why)||'We started with equipment you already own. Compare its actual performance with your listening target before buying anything.'):
     item?.ownedAmpName?'This option lets you keep your '+item.ownedAmpName+
       ' and look at speakers without buying another amplifier. We still need to check the exact match.':
@@ -90,9 +90,9 @@ export function explainBeginnerOption(item,request={}){
     curated.setup,
     item?.sourceCaution?'This source requires an input or converter not included with the basic pair. Confirm the selected source connection.':'',
     externalInput?'A compatible audio converter may be needed for the selected source.':'',
-    item?.levelCaution||item?.placementCaution?'For the requested high level or longer distance, clean output at the listening seat has not been established.':'',
+    item?.levelCaution||item?.placementCaution?'We cannot yet tell if this system will play clearly at your chosen volume and distance.':'',
     item?.sourceBatteryCaution?'This system requires mains power.':'',
-    item?.bassSetup?'For a subwoofer, confirm its signal route and include the extra hardware cost.':''
+    item?.bassSetup?'If you add a subwoofer, check how to connect it and include the extra cost.':''
   ]):unique([
     item?.ownershipBlocker?'The equipment you selected may not fit this setup. Check the warning in the detailed notes before connecting anything.':'',
     pairing?.demandingMinimum?
@@ -120,9 +120,9 @@ export function explainBeginnerOption(item,request={}){
   const fit=item?.amplifierFit;
   let matchingEvidence='';
   if(documentedAmp){
-    matchingEvidence='Published continuous output: '+item.amplifierFit.amp.watts+
+    matchingEvidence='Published continuous power: '+item.amplifierFit.amp.watts+
       ' W/channel at '+item.amplifierFit.amp.ohms+' Ω. '+
-      (item.manualPairing?.statement||'The manufacturer lists output at this exact nominal load.');
+      (item.manualPairing?.statement||'The manufacturer gives a power rating at the speaker’s listed impedance. That is one part of checking the match.');
   }else if(curated){
     matchingEvidence=curated.proof;
   }else if(pairing){
@@ -133,17 +133,17 @@ export function explainBeginnerOption(item,request={}){
       ?'The amplifier is rated at '+fit.amp.watts+' W/channel into '+fit.amp.ohms+' Ω in a published test. In everyday terms, that tells us how much electrical power it supplied under those test conditions. It does not prove how loudly these speakers will play in your room or whether they are a safe load.'
       :'We have not found an amplifier power rating measured with the same electrical load these speakers are listed for. That does not make the system bad, but we need more information before calling it a good match.';
   }else if(item?.architecture==='passive_separates'){
-    matchingEvidence='The amplifier supplies the power the speakers need, so the types of equipment make sense together. But we have not established that these exact models are an electrical match. Check the amplifier manual and speaker load details first.';
+    matchingEvidence='These speakers need an amplifier. This setup includes one, but we have not confirmed that this particular amplifier can safely drive them. Check the manuals before connecting.';
   }else if(item?.architecture==='consumer_powered_pair'||item?.architecture==='active_studio'){
     matchingEvidence='The speakers have their own amplifier, so there is no separate speaker amplifier to match. We still need to check the music player’s connection, volume control and whether the price includes both speakers.';
   }else if(item?.architecture==='headphone_first'&&item?.headphoneAmpPlan?.components?.length){
     const devices=item.headphoneAmpPlan.components;
     matchingEvidence=devices.map(x=>x.model+' ('+x.label+')').join(' + ')+
-      ' has manufacturer-linked connection documentation for this source route. This establishes example signal-flow roles, not a verified headphone voltage/current, noise, listening level or full purchase price.'+
+      ': the manufacturer documents the connections for this setup. We still need to check how well it drives your headphones and the total cost.'+
       (devices.length===1&&devices[0].type==='dac'
         ?' A standalone DAC does not drive headphones: an existing suitable headphone amplifier is required.':'');
   }else if(item?.architecture==='headphone_first'&&item?.headphoneAmpPlan?.choice==='yes'){
-    matchingEvidence='Additional electronics were requested, but no complete source-compatible amplifier/DAC chain was established. No device compatibility has been invented.';
+    matchingEvidence='You asked for extra equipment, but we have not found a complete setup that we can confirm connects to your player. Check the connections before buying.';
   }else if(item?.architecture==='headphone_first'){
     matchingEvidence='No separate amplifier is assumed. Check whether the source has a suitable headphone output and whether it can play these headphones cleanly and quietly at the listening level you use.';
   }else{
@@ -153,8 +153,8 @@ export function explainBeginnerOption(item,request={}){
   const roles=parts.map(p=>(Number.isInteger(p.count)&&p.count>1?p.count+' × ':'')+
     p.name+(text(p.role)?' — '+p.role:''));
   const missing=unique([
-    !reuse&&!Number.isFinite(item?.subtotal)?'A complete, current regional price has not been established for this option.':'',
-    item?.architecture==='active_studio'?'Verify whether monitor prices are per cabinet and include both plus needed control/cables.':'',
+    !reuse&&!Number.isFinite(item?.subtotal)?'We do not have a current total price for everything in this setup in your region.':'',
+    item?.architecture==='active_studio'?'Check whether the price is for one speaker or two, and include any cables or volume control you need.':'',
     request?.subMode&&request.subMode!=='no_sub'&&!item?.bassSetup?'Any required subwoofer, crossover and connections must be budgeted separately.':'',
     item?.connectionStatus==='adapter_needed'?'A suitable converter/adapter and any required power/control hardware must be priced separately.':'',
     item?.headphoneAmpPlan?.components?.length?'Added amplifier/DAC electronics have no verified current regional price in this total. The displayed headphone subtotal excludes them.':'',

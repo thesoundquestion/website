@@ -37,21 +37,21 @@ export function assessRecordingChain(catalog,{
   const preamps=fact(capture,'micPreampCount');
   if(isNumber(preamps)) {
     checks.push(record('microphone_preamps',preamps>=required?'documented_capacity':'known_limit',
-      'Published microphone preamp count: '+preamps+'; requested microphones: '+required+'.',
-      'This is only a microphone-preamp count, not USB channel count or proof that every socket is simultaneously usable.'));
+      'Published microphone inputs with preamps: '+preamps+'; requested microphones: '+required+'.',
+      'This tells us how many microphone preamps are listed, not how many separate tracks you can record at once.'));
   } else checks.push(record('microphone_preamps','unverified',
-    'Microphone preamp count not verified for this exact device.',
-    'Do not infer preamps from the number of mixer strips or quarter-inch jacks.'));
+    'We have not confirmed how many microphone inputs this device can support.',
+    'Not every mixer channel or input socket can accept a microphone directly.'));
   const requirePhantom=microphones.filter(m=>fact(m,'requires48v')===true);
   const phantomUnknown=microphones.filter(m=>fact(m,'requires48v')===null);
   const hasPhantom=fact(capture,'hasPhantom48v');
   if(requirePhantom.length){
     const status=hasPhantom===true?'documented_capacity':hasPhantom===false?'known_limit':'unverified';
     checks.push(record('phantom_48v',status,
-      requirePhantom.length+' selected microphone(s) state a 48 V phantom power requirement.',
-      hasPhantom===true?'The device advertises a 48 V phantom supply. Verify group switching and each microphone’s wiring before enabling it.':
+      requirePhantom.length+' selected microphone(s) need 48 V phantom power (power supplied through the microphone cable).',
+      hasPhantom===true?'The device lists 48 V phantom power. Verify group switching (which sockets receive power) and each microphone’s cable before turning it on.':
         hasPhantom===false?'The selected recorder has no documented 48 V supply in the current verified facts; use a properly specified solution.':
-          'No confirmed device-specific 48 V supply fact is available.'));
+          'We have not confirmed whether this device supplies the power these microphones need.'));
   } else checks.push(record('phantom_48v',phantomUnknown.length?'unverified':'not_required',
     phantomUnknown.length?'Phantom requirements are unknown for some selected microphones.':
       'None of the selected microphone profiles states a 48 V requirement.',
@@ -59,21 +59,21 @@ export function assessRecordingChain(catalog,{
   const xlrOutputs=microphones.every(m=>m.connections?.outputs?.some(p=>p.type==='xlr_3pin'));
   const xlrInput=capture.connections?.inputs?.some(p=>p.type.toLowerCase().includes('xlr'));
   checks.push(record('physical_connection',xlrOutputs&&xlrInput?'connector_type_documented':'unverified',
-    xlrOutputs&&xlrInput?'XLR microphone output and XLR capture input types are documented.':
-      'A complete matching microphone-to-recorder signal route has not been verified.',
-    'Plug shape alone does not validate wiring, gain, phantom switching, signal role or safe operation.'));
+    xlrOutputs&&xlrInput?'The microphone and recording device have documented XLR connections.':
+      'We have not confirmed the complete connection from microphone to recorder.',
+    'Matching plugs alone do not guarantee a working connection. Check the cable, input settings and microphone power requirements.'));
   const usbInputs=fact(capture,'computerRecordingInputs');
   if(isNumber(usbInputs)){
     const enough=independentTracks?usbInputs>=required:usbInputs>=1;
     checks.push(record('computer_capture_channels',enough?'documented_capacity':'known_limit',
-      'Published computer capture channels: '+usbInputs+'; requested microphones: '+required+
+      'Published recording channels to the computer: '+usbInputs+'; requested microphones: '+required+
       (independentTracks?' (separate tracks requested).':' (a shared mix is acceptable).'),
       independentTracks?
-        'USB input count alone does not establish independent microphone routing; verify whether channels are a shared stereo mix.':
+        'Check whether each microphone reaches the computer on its own track or whether they are combined into one stereo mix.':
         'One or two computer channels may capture a mixed group of microphones. Verify the actual summing/routing mode; separate editing is not assumed.'));
   }else checks.push(record('computer_capture_channels','unverified',
-    'Computer capture channel count has not been verified.',
-    'Analogue mixer channels are not interchangeable with USB recording channels.'));
+    'We have not confirmed how many separate audio channels the device sends to the computer.',
+    'A mixer may accept more inputs than it can send to the computer as separate tracks.'));
 
   if(independentTracks&&required>1){
     const mode=fact(capture,'usbRecordingMode');
@@ -83,10 +83,10 @@ export function assessRecordingChain(catalog,{
         'Two USB capture channels can mean left and right of one stereo mix, not two independently editable microphones.'));
     else if(mode==='multitrack')
       checks.push(record('isolated_tracks','unverified',
-        'Multitrack computer capture is documented, but microphone-to-track routing needs confirmation.',
+        'The device supports multitrack recording, but check whether each microphone can be recorded on its own track.',
         'Confirm the exact mode, sampling rate, channel assignment and driver configuration.'));
     else checks.push(record('isolated_tracks','unverified',
-      'Separate microphone track routing is not independently confirmed.',
+      'We have not confirmed that each microphone can be recorded on its own track.',
       'Even when multiple computer inputs exist, verify the per-input USB routing before relying on independent tracks.'));
   }
   const hardLimit=checks.some(x=>x.status==='known_limit');
@@ -97,6 +97,6 @@ export function assessRecordingChain(catalog,{
     microphones:microphones.map(m=>({id:m.id,model:m.model})),
     requirements:{microphoneCount:required,independentTracks},
     checks,
-    disclaimer:'This is a capacity and evidence audit, not a guarantee of safe wiring, suitable gain, independent routing, latency or sound quality.'
+    disclaimer:'This checks the published recording capabilities. It is not a guarantee that every connection will work or that the setup will sound a certain way. Check the actual inputs, settings and recording software.'
   };
 }

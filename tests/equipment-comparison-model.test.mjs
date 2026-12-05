@@ -36,6 +36,22 @@ test('headphone sensitivity basis mismatches get a warning',()=>{
   assert.match(row.caution,/same confirmed reference/);
   assert.equal(c.rows.find(x=>x.key==='nominalImpedanceOhms').left.display,'32 Ω');
   assert.equal(c.rows.find(x=>x.key==='nominalImpedanceOhms').right.display,'300 Ω');
+  assert.equal(c.rows.find(x=>x.key==='sensitivityBasis').left.display,'dB SPL per milliwatt');
+  assert.equal(c.rows.find(x=>x.key==='sensitivityBasis').right.display,'dB SPL per volt');
+});
+
+test('comparison reads the measurement basis from comparison-only profiles',()=>{
+  const record=(id,category,specifications)=>({
+    id,model:id,categories:[category],facts:{},profiles:[{category,specifications}]
+  });
+  const a=record('A','headphone',{sensitivityDb:92,sensitivityBasis:'dB_SPL_per_mW'});
+  const b=record('B','headphone',{sensitivityDb:97,sensitivityBasis:'dB_SPL_per_mW'});
+  assert.equal(buildEquipmentComparison(a,b).rows.find(x=>x.key==='sensitivityDb').directlyComparable,true);
+
+  const speaker=record('C','speaker',{speakerSensitivityDb:89,speakerSensitivityBasis:'2.83_V_at_1_m_assumed_distance'});
+  const rating=buildEquipmentComparison(speaker,speaker).rows.find(x=>x.key==='speakerSensitivityDb');
+  assert.equal(rating.directlyComparable,false);
+  assert.match(rating.caution,/same distance/);
 });
 test('wrong category and unrelated gear do not imply equivalence',()=>{
   const amp=by('Yamaha A-720'),mic=by('FIFINE K669D');

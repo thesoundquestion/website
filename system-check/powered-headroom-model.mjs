@@ -55,8 +55,8 @@ export const POWERED_OUTPUT_EVIDENCE=Object.freeze({
     model:'Edifier R1700BTs',unit:'powered stereo pair',
     source:'https://ca.edifier.com/products/r1700bts',
     caveat:'Published electrical amplifier power and cabinet size do not establish a clean maximum SPL at the requested listening position.',
-    practical:{quiet:"Quiet music should be feasible, with bass depending on placement.",normal:"Ordinary room listening may work; bass-heavy material can expose limits.",loud:"High-level playback cannot be confirmed clean from amplifier wattage.",
-      far:"The independent reviewer describes weaker bass authority in larger listening spaces.",evidence:"An independent R1700BTs review covers desktop and larger-room use. Its sound descriptions do not quantify a clean maximum SPL.",reviewUrl:'https://www.ecoustics.com/reviews/edifier-r1700bts/'}
+    practical:{quiet:"A good fit for background music at this distance. Keep the pair if voices sound clear at your usual volume.",normal:"Likely to work for everyday music here. A loud kick drum or a deep bass line may lose punch first. Try a familiar chorus before buying anything.",loud:"Expect this compact pair to struggle with deep bass or loud musical peaks at that target. If drums flatten or voices turn harsh, turn down or sit closer. For sustained loud listening, look for speakers tested at higher output.",
+      far:"As you move farther away, allow less room for loud peaks. The reviewer heard weaker bass in larger spaces. Try moving closer before changing speakers.",evidence:"An independent R1700BTs review covers desktop and larger-room use. Its sound descriptions do not quantify a clean maximum SPL.",reviewUrl:'https://www.ecoustics.com/reviews/edifier-r1700bts/'}
   },
   'Edifier MR3':{
     model:'Edifier MR3',unit:'powered stereo pair',
@@ -120,9 +120,13 @@ export function poweredPracticalGuidance(model,{distanceFt=6,averageDb=65,peakDb
   const close=distanceFt<=6;
   const quiet=averageDb<=70&&peakDb<=85;
   const normal=averageDb<=80&&peakDb<=95;
-  const message=!close?guidance.far:quiet?guidance.quiet:
-    normal?guidance.normal:guidance.loud;
-  return {status:'indicative',summary:message,
+  const nearby=quiet?guidance.quiet:normal?guidance.normal:guidance.loud;
+  // Qualitative planning judgement, not a measured output threshold.
+  const suitability=close?(quiet?'likely_suitable':normal?'plausible':'limited'):
+    quiet?'conditional':normal?'limited':'poor_fit';
+  const labels={likely_suitable:'Likely suitable for this listening goal.',plausible:'Probably suitable for everyday listening, with some limitations.',limited:'Likely limited for this listening goal.',conditional:'May work for quiet listening; verify at your seat.',poor_fit:'Unlikely to be a good fit for this distance and loudness.'};
+  const message=labels[suitability]+' '+(close?nearby:guidance.far+' '+nearby);
+  return {status:'indicative',suitability,summary:message,
     evidence:guidance.evidence,reviewUrl:guidance.reviewUrl};
 }
 

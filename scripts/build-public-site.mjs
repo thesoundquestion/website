@@ -48,6 +48,7 @@ const equipmentRuntime = new Set([
   // Phase 2 is review-only, but its isolated draft preview needs this module.
   'equipment/comparison-model.mjs',
   'equipment/recording-chain-check.mjs',
+  'equipment/headphone-use-reviews.mjs',
   'equipment/headphone-chain-check.mjs'
 ]);
 // Release only the exactly approved 59-page illustrated handbook.
@@ -64,6 +65,15 @@ const approvedMedia = new Map([
   ['assets/audio/formats/light-320.mp3','7c7d8ed8ff588af53537a37580af8212209ed3b15ea456e0739a31e7cd36b445'],
   ['assets/audio/formats/diva-128.mp3','b37ad76293aec0020da3697f0051fa03ef70dc30b727b6b8ec625b0295256f9d'],
   ['assets/audio/formats/diva-320.mp3','b1d87b86ac97d63cfff783d1a0fc15a756fa0485a4b1b48dd572e0483766a1c2'],
+]);
+
+// Release only the exact lossless clips verified for Experiment 05.
+const speakerMedia = new Map([
+  ['assets/speaker-comparison/episode-sequence.flac','bfcdfe6f6d0b4ce9a77c7e595338d2ab8d65569f1393e053cb3130230fb7cf7b'],
+  ['assets/speaker-comparison/speaker-a.flac','bf07c4743e2a137dbdbea8338185c6c395d6c9859bdb43a57479493c9c9e332b'],
+  ['assets/speaker-comparison/speaker-b.flac','d5109ee591e3ef70d704939ced0a02e41d7ef43913fbc4d54fc4d55ad9643c9c'],
+  ['assets/speaker-comparison/speaker-c.flac','d38b6b44c5e8d8b2c31dd2e670dfe4730a1a731a7c928fc6d8f29560c2dcf4e6'],
+  ['assets/speaker-comparison/speaker-d.flac','9b92209dc6d1121c3b0caa94a2c7f368221041d449d53392d0c60cd001f8869f'],
 ]);
 
 const git = process.env.TSQ_GIT_EXECUTABLE || 'git';
@@ -84,8 +94,9 @@ for (const entry of tracked) {
   if (!inPublicRoute && !topLevel) continue;
   if (parts[0] === 'equipment' && !equipmentRuntime.has(entry)) continue;
   if (entry === retiredHandbook) continue; // Preserve in Git history, but do not serve the retired three-page edition.
-  if (mediaExt.has(ext) && !approvedMedia.has(entry)) throw new Error('Publication of unapproved audio/video blocked: ' + entry);
-  if (!topLevel && !runtimeExt.has(ext) && !approvedMedia.has(entry)) continue;
+  const mediaHash = approvedMedia.get(entry) ?? speakerMedia.get(entry);
+  if (mediaExt.has(ext) && !mediaHash) throw new Error('Publication of unapproved audio/video blocked: ' + entry);
+  if (!topLevel && !runtimeExt.has(ext) && !mediaHash) continue;
   if (parts.some(p => p.startsWith('.'))) continue;
   const from = path.join(root, ...parts);
   if (!existsSync(from)) throw new Error('Tracked runtime file absent: ' + entry);
@@ -100,10 +111,11 @@ for (const entry of tracked) {
     const digest = createHash('sha256').update(readFileSync(from)).digest('hex');
     if (digest !== illustratedHandbookExpectedSha256) throw new Error('Wrong illustrated handbook SHA-256; refusing unapproved PDF');
   }
-  if (approvedMedia.has(entry)) {
-    if (statSync(from).size > 2 * 1024 * 1024) throw new Error('MP3 unexpectedly large: ' + entry);
+  if (mediaHash) {
+    const maxMediaBytes = (speakerMedia.has(entry) ? 12 : 2) * 1024 * 1024;
+    if (statSync(from).size > maxMediaBytes) throw new Error('Approved media unexpectedly large: ' + entry);
     const digest = createHash('sha256').update(readFileSync(from)).digest('hex');
-    if (digest !== approvedMedia.get(entry)) throw new Error('Approved MP3 hash changed: ' + entry);
+    if (digest !== mediaHash) throw new Error('Approved media hash changed: ' + entry);
   }
 
   files.push({ entry, from });
@@ -152,6 +164,8 @@ const required = [
  'tools/chain-check-preview/preview.mjs',
  'tools/chain-check-preview/style.css', illustratedHandbook,
  'labs/abx/index.html', 'assets/abx-lab.js', 'assets/abx-lab.css',
+ 'labs/four-speaker-test/index.html', 'labs/four-speaker-test/player.css', 'labs/four-speaker-test/player.js',
+ 'assets/speaker-comparison/manifest.json', ...speakerMedia.keys(),
  'assets/lab-readiness.js', 'assets/lab-readiness.css',
  'assets/format-comparison-engine.js',
  'assets/community-board.js', 'assets/community-board.css',

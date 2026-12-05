@@ -50,6 +50,13 @@
         <button class="sc-button" type="button" data-kind="powered_studio_monitor" aria-pressed="false">Powered studio monitors</button>
         <button class="sc-button" type="button" data-kind="powered_pa_speaker" aria-pressed="false">Powered PA speakers</button>
         <button class="sc-button" type="button" data-kind="catalog_headphone" aria-pressed="false">Catalogued headphones</button>
+        <button class="sc-button" type="button" data-kind="catalog_amp" aria-pressed="false">Catalogued amplifiers</button>
+        <button class="sc-button" type="button" data-kind="catalog_speaker" aria-pressed="false">Catalogued speakers</button>
+        <button class="sc-button" type="button" data-kind="catalog_source" aria-pressed="false">Catalogued playback sources</button>
+        <button class="sc-button" type="button" data-kind="turntable" aria-pressed="false">Turntables</button>
+        <button class="sc-button" type="button" data-kind="phono_preamp" aria-pressed="false">Phono preamplifiers</button>
+        <button class="sc-button" type="button" data-kind="cartridge" aria-pressed="false">Cartridges</button>
+        <button class="sc-button" type="button" data-kind="subwoofer" aria-pressed="false">Subwoofers</button>
       </div>
       <div id="gc-legacy">
       <div class="gc-pickers">
@@ -106,6 +113,8 @@
         <div id="gc-expanded-results" hidden>
           <h2>Specifications side by side</h2>
           <p id="gc-expanded-warning" class="gc-compare-explainer"></p>
+          <section id="gc-expanded-observations-block" hidden><h3>Documented differences</h3><ul id="gc-expanded-observations"></ul></section>
+          <p class="gc-scroll-hint">Scroll the table sideways to see both models.</p>
           <div class="gc-expanded-table-scroll" tabindex="0" role="region" aria-label="Equipment specifications and documented connections">
             <table class="gc-table">
               <caption>Manufacturer and research-backed facts. “Not verified” does not mean a feature is absent.</caption>
@@ -113,7 +122,6 @@
               <tbody id="gc-expanded-rows"></tbody>
             </table>
           </div>
-          <section id="gc-expanded-observations-block" hidden><h3>Documented differences</h3><ul id="gc-expanded-observations"></ul></section>
           <section><h3>Manufacturer and source references</h3><p>Each source may verify only certain specifications; a manufacturer claim is not an independent measurement.</p><div class="gc-expanded-sources" id="gc-expanded-sources"></div></section>
           <section><h3>How to interpret this comparison</h3><ul id="gc-expanded-notes"></ul></section>
         </div>
