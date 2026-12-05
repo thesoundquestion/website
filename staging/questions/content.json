@@ -222,7 +222,7 @@
           "title": "What makes a phono stage different?",
           "paragraphs": [
             "The signal from a typical cartridge is much smaller than the signal from a CD player. Records also have a special frequency balance applied when they're cut. The phono stage provides the gain and the complementary playback equalization, called RIAA.",
-            "Some turntables have a built-in phono stage. If yours has a line output, use an ordinary line input. A raw cartridge output needs a suitable phono input or external stage. Don't apply the phono stage twice. Check the switch and the manual before connecting."
+            "If your turntable is set to LINE output, use an ordinary line input. Raw PHONO output needs a suitable phono stage. Don't apply that stage twice; check the switch and manual."
           ],
           "sources": [
             "ortofon",
@@ -425,7 +425,7 @@
         {
           "title": "Can it make things worse?",
           "paragraphs": [
-            "In a 2009 controlled listening experiment using one room and speaker/subwoofer system, eight trained listeners compared several correction products against an uncorrected reference. The author's account reports that three correction options were preferred to the uncorrected sound, one received a similar rating, and one was rated worse.",
+            "In a 2009 experiment, eight trained listeners rated five correction products and a hidden uncorrected reference, using one room and speaker/subwoofer system. Differences in preference and tonal balance broadly tracked the spatially averaged response.",
             "That doesn't tell us which modern system is best, or whether you should correct above a particular frequency. It does show why the measured result and the chosen correction matter more than the name of the feature."
           ],
           "sources": [
@@ -505,7 +505,7 @@
         {
           "title": "The record isn't passing the stylus at the same speed",
           "paragraphs": [
-            "The turntable maintains the same number of revolutions per minute as the stylus moves inward. A groove nearer the label travels a shorter distance in each revolution, so it passes the stylus more slowly.",
+            "At a given turntable speed, the groove nearer the label travels a shorter distance per revolution. At half the radius, it passes the stylus at half the speed.",
             "The physical wiggles in the groove that represent a high frequency are then closer together. The stylus has its own shape, which isn't identical to the cutter that made the groove. That can make tracing the recording more demanding toward the centre of the record."
           ],
           "sources": [
@@ -516,7 +516,7 @@
           "title": "It might also be your setup",
           "paragraphs": [
             "A stylus that isn't tracing the groove accurately is not necessarily losing contact with it. Mistracking, incorrect alignment, an unsuitable tracking force, damage, a worn stylus and distortion already in the recording are separate possibilities.",
-            "Check the cartridge manufacturer's recommended tracking-force range and alignment procedure. For example, the 2M Red has its own specified range and preferred force. Don't use those values for another cartridge, and don't keep increasing force beyond the maker's range to hide distortion."
+            "Check the cartridge manufacturer's tracking-force range and alignment procedure. Don't increase the force beyond that range to hide distortion."
           ],
           "sources": [
             "ortofon",
@@ -583,7 +583,7 @@
           "title": "Why do some headphones need more drive?",
           "paragraphs": [
             "Some headphones make a lot of sound from a small electrical signal. Others need more voltage or current to produce the same sound. That's where sensitivity and impedance come in. Compare the sensitivity units carefully; a rating per volt isn't the same as one per milliwatt.",
-            "An amplifier's maximum output can also depend on the headphones connected and the selected gain. For example, a ZEN CAN bench test reports different maximum power at the same 32-ohm load depending on gain. The biggest number on the box does not describe every operating condition."
+            "In one iFi ZEN CAN bench test, maximum output into 32 ohms was about 1.58 W below 1% distortion, falling to 0.425 W in its 0 dB gain mode. Gain affects available output and noise. That isn't a level you need to listen at."
           ],
           "sources": [
             "ifi",
@@ -687,7 +687,7 @@
           "title": "Then check whether something is running out of room",
           "paragraphs": [
             "If the system sounds fine at moderate levels but struggles with loud peaks, check amplifier headroom and speaker demand. If the issue is limited to one input, look at that source, its level and the signal path before replacing the whole amp.",
-            "If the speakers are quiet enough and the DAC is already reproducing a clean signal, a better noise or distortion measurement on a new DAC isn't by itself an audible upgrade. The best change depends on the limitation you're trying to solve."
+            "If your current source is already quiet and clean enough that you hear no problem, a better noise or distortion number on a new DAC isn't by itself an audible upgrade. Find the limitation before spending."
           ],
           "sources": [
             "bench",
@@ -779,7 +779,7 @@
           "title": "The music may have changed before you pressed play",
           "paragraphs": [
             "A remaster can alter the balance of instruments and the difference between quiet and loud passages. Even two releases carrying the same album title may not contain the same master.",
-            "Playback level matters too. Spotify documents loudness normalization that adjusts playback gain, with peak constraints and limiting in its Loud setting. Turning a track down by a fixed amount is different from reducing its musical peaks with a compressor. Check the settings as well as the edition."
+            "Spotify's loudness normalization changes playback gain, with headroom constraints and limiting in its Loud setting. Turning a track down by a fixed amount preserves its internal dynamics; compression or limiting may change them. Check the settings as well as the edition."
           ],
           "sources": [
             "level"
@@ -884,7 +884,7 @@
         {
           "title": "What does the research show?",
           "paragraphs": [
-            "Welti and Devantier's 2006 study compared subwoofer configurations using measured room responses. In one room, a well-placed pair reduced the variation between seats compared with one sub. In another, even the best available pair without further optimization increased that variation. Adjusting the configuration improved the latter result.",
+            "Welti and Devantier (2006) compared configurations using measured room responses. In one room, the best unoptimized pair reduced seat-to-seat bass variation compared with one sub. In another room it made variation worse; further optimization improved that result.",
             "The study measures bass consistency, not which setup everyone likes best. The configuration with the smoothest spread across seats may also sacrifice some output."
           ],
           "sources": [
@@ -951,7 +951,7 @@
         "LFE"
       ],
       "answer": [
-        "Not unless the setup actually reduces the bass sent to your main speakers. If they still receive the same full-range signal, they're still doing the same work even if a sub fills out the bottom end."
+        "Only if the setup reduces the bass sent to your main speakers. If they still receive the same full-range signal at the same level, adding a sub doesn't automatically reduce their workload."
       ],
       "sections": [
         {
@@ -976,7 +976,7 @@
         {
           "title": "Check what your equipment actually does",
           "paragraphs": [
-            "Look for a setting or output that really reduces bass going to the mains, not just a subwoofer level or low-pass knob. On some receivers a crossover redirects bass from selected channels. Other equipment leaves the mains full range.",
+            "Look for a high-pass on the main speakers, not just a low-pass or level knob on the sub. Some receivers redirect bass from selected channels to a sub or other speakers, depending on the configuration.",
             "Check both equipment manuals and turn the equipment off before changing connections. Don't connect speaker outputs directly to ordinary line inputs, and don't assume negative speaker terminals can be tied together. Use a compatible connection.",
             "Use the Subwoofer Connection Checker to see what your setup supports. Then listen at your normal level and adjust the placement before deciding you need a different sub."
           ],
@@ -1049,7 +1049,7 @@
           "title": "Imagine switching from one source to another",
           "paragraphs": [
             "Suppose one CD player produces a larger electrical signal than another. At the same volume setting the amplifier may produce a larger output from the first player. If you switch inputs and turn the knob back a little to match the sound level, the knob has moved without telling you anything about the maximum wattage of the amplifier.",
-            "Real CD players can have different maximum output voltages. Separate measurements of the Marantz CD5004 and Rega Apollo give us an example. The different levels need to be accounted for when comparing."
+            "The Marantz CD5004 and Rega Apollo bench tests reported different maximum analogue output voltages. Match the loaded playback levels before comparing them."
           ],
           "sources": [
             "marantz",
@@ -1059,7 +1059,7 @@
         {
           "title": "A little voltage goes a long way",
           "paragraphs": [
-            "Into the same ideal 8-ohm resistance, doubling the amplifier's output voltage quadruples its electrical power. For example, 10 volts RMS is 12.5 watts and 20 volts RMS is 50 watts. Neither example establishes where the volume knob sits.",
+            "Into the same ideal 8-ohm resistance, 10 V RMS is 12.5 W and 20 V RMS is 50 W. Doubling voltage quadruples power. That tells us nothing about the knob position.",
             "Real volume controls are designed in different ways and some use gain changes rather than simple attenuation. Musical peaks also come and go. A quiet passage can use far less power than the next drum hit."
           ],
           "sources": [
@@ -1219,7 +1219,7 @@
         {
           "title": "A few guesses aren't the whole story",
           "paragraphs": [
-            "Imagine a fair ABX test with 16 independent trials. Someone guessing would get eight correct on average, but not necessarily exactly eight. Getting 12 or more correct has a probability of about 3.8% under that guessing model, if the trial count and comparison were chosen in advance.",
+            "In a fair ABX test with 16 independent choices, random guessing averages eight correct. Getting at least 12 has a probability of about 3.8% under that guessing model, provided the comparison and trial count were fixed in advance.",
             "That's an illustration of chance, not a universal pass mark. A small test can miss a real but subtle effect. Repeating tests until one gives the answer you want also changes how you interpret the result. Decide the number of trials first."
           ],
           "sources": [
@@ -1302,7 +1302,7 @@
           "title": "The room also affects how long sound hangs around",
           "paragraphs": [
             "An absorptive panel can reduce reflected energy within the frequencies it is designed to absorb. How much depends on its material, depth, placement and the room. Thin foam is not a general solution to deep bass problems.",
-            "A measurement study using the same absorbers in different arrangements found different decay and early-to-late energy results. That was one room and one set of materials, not a universal recipe or preference result."
+            "One room study compared the same twelve foam absorbers in different arrangements and found different decay and early-to-late energy results. The arrangement mattered as well as the amount of material. That's not a universal treatment recipe or preference result."
           ],
           "sources": [
             "abs",
@@ -1851,7 +1851,7 @@
           "title": "Why moving a speaker can change bass",
           "paragraphs": [
             "Sound reflects off the walls, floor and ceiling. A reflected note can arrive out of step with the direct sound and partly cancel it. Moving the speaker or your chair can change that relationship.",
-            "For a simplified example with a rigid wall behind a speaker, an acoustic centre about 3.3 ft from that wall can produce a first cancellation around 86 Hz for a distant listener in line with the speaker. The actual room, angle and other boundaries change the result. It's an example, not a recommended placement."
+            "In a simplified example, a speaker's acoustic centre 1 m (about 3.3 ft) from a rigid rear wall can create a first cancellation near 86 Hz for a distant listener in line with it. Other boundaries, angles and room geometry change the result. This isn't a recommended placement."
           ],
           "sources": [
             "place"
@@ -1933,8 +1933,8 @@
           "title": "What should you listen for?",
           "paragraphs": [
             "Some encoding artifacts are easier to notice around sharp attacks, cymbal textures or complicated passages. Rather than expecting an entire recording to sound obviously worse, try a short section where you think you hear something different.",
-            "A public AAC listening test in 2011 used multiple excerpts and codec configurations around 96 kbps. Its results varied across material and encoders. That isn't a lossless-versus-MP3 ABX experiment or evidence about today's streaming services; it illustrates why a codec name alone isn't enough.",
-            "A 320 kb/s MP3 has roughly 23% of the raw data rate of stereo 16-bit, 44.1 kHz PCM. That is a comparison of data rates, not a percentage of audible quality lost. A lossy copy that you cannot reliably identify against its matched reference under controlled conditions is often described as perceptually transparent."
+            "A public AAC listening test from 2011 compared several codec configurations around 96 kbps using multiple excerpts. Results varied with material and encoder. That's not a lossless-versus-MP3 test or evidence about today's streaming services.",
+            "A 320 kb/s MP3 uses roughly 23% of the raw data rate of stereo 16-bit, 44.1 kHz PCM. That's a data-rate comparison, not a percentage of quality. An encode may be perceptually transparent under particular listening conditions; failing to distinguish it in a small test doesn't prove universal transparency."
           ],
           "sources": [
             "code"
@@ -2024,8 +2024,8 @@
         {
           "title": "What does an actual comparison show?",
           "paragraphs": [
-            "One independent test of a Monolith 13 subwoofer compared its supported sealed and ported configurations and different DSP modes. The measured response changed with the port configuration and settings. This illustrates how one device's alignment can change its performance.",
-            "It doesn't demonstrate that listeners prefer one cabinet type for music. It also doesn't establish the behaviour of every other subwoofer."
+            "An independent test of the Monolith 13 compared its supported sealed and ported configurations with different DSP settings. The measured response changed with both the ports and the settings. That's one design, not a rule for all subs.",
+            "The measurements don't tell us which cabinet type a listener would prefer."
           ],
           "sources": [
             "woof"
@@ -2096,7 +2096,7 @@
           "title": "Speaker outputs aren't all wired the same way",
           "paragraphs": [
             "Some amplifiers have driven or differential speaker outputs, including terminals that might look like ordinary negative or ground connections. Joining them together or connecting them to chassis ground can cause damage.",
-            "SVS provides separate instructions for compatible differential-amplifier connections using its own adapter. That is not a universal wiring diagram. Follow the instructions for your particular amp, sub and any interface; if they don't establish compatibility, ask the manufacturer."
+            "SVS documents a particular adapter and differential-output connection. That's not a universal wiring diagram. Follow the instructions for the exact amp, sub and interface; ask the manufacturers if compatibility is unclear."
           ],
           "sources": [
             "conn"
@@ -2169,8 +2169,8 @@
         {
           "title": "Predicting preference is not the same as measuring accuracy",
           "paragraphs": [
-            "A headphone preference study used virtual reproductions of headphones and developed a statistical model relating response to listener ratings. That is evidence that some measured features can help predict group preferences under the test conditions, not a guarantee for every individual or a test of every possible headphone difference.",
-            "Even if a difference is audible, one person may enjoy it and another may not. A measurement of distortion, for instance, doesn't on its own tell us what the added components sound like in a given piece of music."
+            "A 2018 headphone preference study used virtual reproductions played through one headphone. Its statistical model related response to group ratings from 130 listeners. That supports group-level prediction under those conditions, not individual prediction accuracy or a test of every physical headphone difference.",
+            "Distortion studies also use different signals and tasks. A single THD number doesn't capture the spectrum, masking or listening conditions. Even when a difference is audible, it needn't be unpleasant."
           ],
           "sources": [
             "pref",
