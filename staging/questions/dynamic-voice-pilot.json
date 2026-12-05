@@ -95,7 +95,7 @@
     {
       "path": "system-builder/beginner-output.mjs",
       "before": "No separate amplifier is assumed. Check whether the source has a suitable headphone output and whether it can play these headphones cleanly and quietly at the listening level you use.",
-      "after": "Start with the headphone output you have. Check that it can drive these headphones cleanly and without audible noise at your usual level.",
+      "after": "Check for a suitable headphone output. It needs to drive these headphones cleanly and quietly at your usual level.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -563,7 +563,7 @@
     {
       "path": "system-check/calculator.js",
       "before": "The entered ratings do not establish both required power comparisons.",
-      "after": "The entered ratings do not establish both average and peak power requirements.",
+      "after": "We cannot compare both average and peak demands with the entered ratings.",
       "scope": "User-facing prose only; preserve exact model evidence, statuses, blockers, control flow and calculations."
     },
     {
