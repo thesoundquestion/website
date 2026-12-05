@@ -102,7 +102,7 @@ test('trim pilot uses exact source text and preserves anchors, existing links an
     for(const id of patch.related)assert.ok(doc.articles.some(a=>a.slug===id));
     pages.set(patch.lesson,next);
   }
-  assert.equal(pages.size,8);
+  assert.equal(pages.size,13);
 });
 
 test('site-wide voice calibration patches preserve exact anchors, links, scripts and markup outside selected prose',async()=>{

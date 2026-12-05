@@ -266,6 +266,137 @@
         "measurements-vs-listening"
       ],
       "preserve": "Retain model-specific preference and link to interaction explanation."
+    },
+    {
+      "lesson": "speaker-impedance",
+      "id": "IMP-recap",
+      "before": "Look at the ohm value for the note you’re playing. By <a href=\"/decoder/ohms-law/#same-voltage\">Ohm’s law</a>, fewer ohms draw more current at the same voltage. Compare <a href=\"/decoder/amplifier-power/#compare\">how two amps handle a 4 Ω load</a> to see why their 8 Ω wattage ratings only tell part of the story. A real speaker’s electrical phase also affects how much power it receives.",
+      "after": "By <a href=\"/decoder/ohms-law/#same-voltage\">Ohm’s law</a>, an impedance dip draws more current at the same voltage. Electrical phase also matters for a real speaker. Compare <a href=\"/decoder/amplifier-power/#compare\">how two amps handle a 4 Ω load</a>.",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Keep both existing links, fixed-voltage relationship and phase."
+    },
+    {
+      "lesson": "speaker-impedance",
+      "id": "IMP-claims",
+      "before": "“Eight-ohm speakers are easy to drive” and “four-ohm speakers have more powerful bass” are common shortcuts. A nominal label alone doesn't establish either conclusion.",
+      "after": "An 8 Ω label doesn't guarantee an easy load, and 4 Ω doesn't guarantee better bass. <a href=\"/questions/amplifier-speaker-matching/\">Check the actual pairing</a>.",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Preserve nominal-label caveat and move practical discussion."
+    },
+    {
+      "lesson": "speaker-sensitivity",
+      "id": "SENS-recap",
+      "before": "Sensitivity is a rough indication of how much sound a speaker makes from a fixed test signal, at a defined distance. Picture two speaker cabinets playing the same guitar riff at the same measured amplifier input and listening distance. One may play louder; that alone doesn't tell you which sounds more natural or enjoyable.",
+      "after": "Sensitivity describes sound output for a stated input and distance. A louder speaker under those conditions isn't necessarily the one you'll prefer.",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Keep reference input/distance and preference distinction. Earlier example and graphs remain."
+    },
+    {
+      "lesson": "speaker-sensitivity",
+      "id": "SENS-volume",
+      "before": "An amp's volume dial does not have a universal meaning between systems. The actual sound also depends on the source level, amplifier gain, distance and the room.",
+      "after": "Knob position isn't a universal measure of output. Source level, gain, distance and the room matter. <a href=\"/questions/volume-knob-power/\">Why halfway isn't half power</a>.",
+      "related": [
+        "volume-knob-power"
+      ],
+      "preserve": "Keep all relevant variables and link to detailed answer."
+    },
+    {
+      "lesson": "speaker-sensitivity",
+      "id": "SENS-evidence",
+      "before": "Sensitivity predicts output level at a defined test point. It says little about how cleanly a speaker plays very loudly. When one manufacturer uses 2.83 volts and another uses one watt, an apparently direct comparison can be unfair without checking impedance.",
+      "after": "Sensitivity isn't maximum clean output. A 2.83 V rating and a 1 W rating aren't directly comparable without knowing impedance.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Retain rating distinction, maximum-output caveat and existing numeric derivation."
+    },
+    {
+      "lesson": "bass-extension",
+      "id": "BASS-recap",
+      "before": "An entry such as <strong>45 Hz at −6 dB</strong> doesn't mean “bass down to 45 Hz and nothing below.” It means that at this particular low note, the speaker's measured level is 6 dB below its chosen reference. Look at the rest of the bass curve to see how rapidly the lower notes fade.",
+      "after": "<strong>45 Hz at −6 dB</strong> isn't a cutoff. It's a measured point 6 dB below the reference. Follow the rest of the curve to see how the lower notes fade.",
+      "related": [
+        "sealed-vs-ported-sub"
+      ],
+      "preserve": "Keep precise definition and rolloff."
+    },
+    {
+      "lesson": "bass-extension",
+      "id": "BASS-claims",
+      "before": "“Tight bass,” “fast bass,” “one-note bass,” and “authoritative bass” are common descriptions. The terms can describe real differences, but they do not uniquely identify a woofer material or amplifier damping factor.",
+      "after": "Tight, fast or one-note bass describes an impression, not a diagnosis of the driver material or amplifier damping factor. <a href=\"/questions/sealed-vs-ported-sub/\">Cabinet type alone doesn't settle it, either</a>.",
+      "related": [
+        "sealed-vs-ported-sub"
+      ],
+      "preserve": "Preserve listening term limitations; article discusses alignment and response."
+    },
+    {
+      "lesson": "bass-extension",
+      "id": "BASS-evidence",
+      "before": "A well-measured low-frequency curve can show where bass loses strength. Whether the bass sounds boomy or powerful in your room also depends heavily on placement, room modes, distortion and how loud the system is pushed. A −6 dB point is not the lowest note the speaker can make.",
+      "after": "The curve shows where bass fades. Placement, room modes, distortion and playback level affect how it sounds at your seat. <a href=\"/questions/speaker-placement/\">Try placement before replacing the speaker</a>.",
+      "related": [
+        "speaker-placement"
+      ],
+      "preserve": "Keep conditions; preceding paragraph defines −6 dB."
+    },
+    {
+      "lesson": "speaker-dispersion",
+      "id": "DISP-plane",
+      "before": "A published <strong>horizontal</strong> plot tells you what happens when you move left or right. A <strong>vertical</strong> plot describes moving above or below the speaker's reference axis, such as standing up from the sofa or sitting lower than the tweeter.",
+      "after": "A <strong>horizontal</strong> plot shows changes left and right. A <strong>vertical</strong> plot shows changes above and below the reference axis, such as when you stand up from the sofa.",
+      "related": [
+        "speaker-placement"
+      ],
+      "preserve": "Retain planes and axis; all standardized angle definitions and data remain."
+    },
+    {
+      "lesson": "speaker-dispersion",
+      "id": "DISP-placement",
+      "before": "When reviewing speaker measurements, look for <strong>both directions</strong>, especially if your speakers sit high, low, on a shelf, or cover people at different seated and standing heights.",
+      "after": "Check <strong>both directions</strong> if the speakers sit above or below ear height, or serve listeners at different heights. <a href=\"/questions/speaker-placement/\">Explore placement</a>.",
+      "related": [
+        "speaker-placement"
+      ],
+      "preserve": "Retain both directions and listening heights."
+    },
+    {
+      "lesson": "amplifier-distortion",
+      "id": "DIST-claims",
+      "before": "“Second harmonic is warm and musical; third harmonic is harsh.” That familiar explanation contains a useful starting idea, but it isn't a universal rule. Both added tones are musically related to the original note, and audibility depends on more than the order.",
+      "after": "Second harmonic isn't automatically warm, and third isn't automatically harsh. Both are related to the original note; their levels and listening conditions matter.",
+      "related": [
+        "amplifier-class-sound"
+      ],
+      "preserve": "Keep harmonic relationship and reject fixed sonic character."
+    },
+    {
+      "lesson": "amplifier-distortion",
+      "id": "DIST-explain",
+      "before": "A second harmonic of a 200 Hz note appears at 400 Hz; a third appears at 600 Hz. Their measured levels and combinations matter. The sum called THD loses information about which harmonics dominate, how the distortion changes with frequency and power, and what happens with several musical notes playing together. Tube or transistor labels do not supply that missing evidence.",
+      "after": "For a 200 Hz note, H2 is 400 Hz and H3 is 600 Hz. THD combines harmonic levels into one number; it doesn't show the mixture, changes with frequency and power, or how the amp handles several notes together. A tube or transistor label can't fill in those details.",
+      "related": [
+        "amplifier-class-sound",
+        "measurements-vs-listening"
+      ],
+      "preserve": "Preserve numeric examples, harmonic mixture, stimulus dependency and device-label caveat."
+    },
+    {
+      "lesson": "amplifier-distortion",
+      "id": "DIST-practical",
+      "before": "Pay for the difference that solves a problem in your system: less audible hiss, clean peaks on a demanding speaker, or the inputs and routing you need. See <a href=\"/decoder/amplifier-power/#signal-paths\">how integrated amps, receivers and separates route the signal</a>.",
+      "after": "Look for less audible hiss, clean peaks or useful connections, as needed. See <a href=\"/decoder/amplifier-power/#signal-paths\">amplifier signal paths</a> and <a href=\"/questions/upgrade-first/\">what to upgrade first</a>.",
+      "related": [
+        "upgrade-first"
+      ],
+      "preserve": "Keep practical priorities and existing anchor link."
     }
   ]
 }
