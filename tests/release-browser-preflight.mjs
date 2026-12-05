@@ -196,6 +196,35 @@ try {
   await checkNoErrors(page,errors,device.name+' expanded subwoofer and vinyl Compare handoff');
   outcomes.push(device.name+' WiiM Amp Ultra/RSL route and actual vinyl-to-main-Compare click');
 
+  // Reproduce the previously failing canonical speaker comparison from its actual
+  // Vinyl Builder source page; preserve exact model IDs and the shared category.
+  const amphion='research/speaker/amphion-one15';
+  const fluance='builder/speaker/fluance-sx6-elite-sx6-bk';
+  const passiveVinyl=new URLSearchParams({deck:'research/turntable/fluance-rt82',cartridge:'factory',
+    mode:'phono',stage:'research/phono_preamp/fluance-pa10',destination:'legacy/amp/yamaha-r-s700',input:'line'});
+  await visit(page,'/system-builder/vinyl/?'+passiveVinyl);
+  await page.locator('#check').waitFor({state:'visible'});
+  await page.locator('#speaker').selectOption(amphion);
+  await page.locator('#check').click();
+  assert.equal(await page.locator('#speaker').inputValue(),amphion);
+  const amphionCompare=page.locator('#compare-links a').filter({hasText:'Amphion One15'});
+  assert.equal(await amphionCompare.count(),1);
+  await page.locator('#result details').filter({has:amphionCompare}).locator('summary').click();
+  assert.ok(await amphionCompare.isVisible());
+  const amphionLink=new URL(await amphionCompare.getAttribute('href'),BASE);
+  assert.equal(amphionLink.searchParams.get('type'),'catalog_speaker');
+  assert.equal(amphionLink.searchParams.get('left'),amphion);
+  assert.equal(amphionLink.searchParams.get('right'),fluance);
+  await amphionCompare.click();
+  await page.waitForFunction(id=>document.querySelector('#gc-expanded-left')?.value===id&&
+    !document.querySelector('#gc-expanded-results')?.hidden,amphion,{timeout:20000});
+  assert.equal(await page.locator('#gc-expanded-right').inputValue(),fluance);
+  assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Amphion One15/);
+  assert.match(await page.locator('#gc-expanded-right-title').innerText(),/Fluance SX6/);
+  await checkNoErrors(page,errors,device.name+' exact Amphion to Fluance comparison');
+  outcomes.push(device.name+' Amphion/Fluance actual Vinyl-to-Compare round trip');
+
+
   await visit(page,'/system-builder/creating/');
   await page.waitForFunction(()=>document.querySelector('#sb-purpose-status')?.textContent.includes('Choose what you want to make'),null,{timeout:20000});
   await page.locator('#sb-purpose-form button[type="submit"]').click();
