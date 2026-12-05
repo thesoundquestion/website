@@ -6,7 +6,7 @@ const read=name=>readFileSync(new URL('../decoder/'+name+'/index.html',import.me
 test('Lesson 2 clarifies subjective frequency balance and covers Yamaha and Cerwin-Vega speakers',()=>{
   const h=read('speaker-frequency-response');
   assert.match(h,/Here Comes the Sun, <span class="gradient-text">or is it the speakers\?<\/span>/);
-  assert.match(h,/the sunshine hasn't changed/);
+  assert.match(h,/The sunshine hasn't changed, but the balance of sound reaching your ears may have/);
   assert.match(h,/more prominent vocals through one pair of speakers and more bass through another/);
   assert.match(h,/<strong>Yamaha speakers/);
   assert.match(h,/<strong>Cerwin-Vega/);
