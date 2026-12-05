@@ -1,0 +1,55 @@
+// Run after generating the isolated package. Compare the original and preview
+// presentation models for identical structured decisions under the same inputs.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const root=new URL('../',import.meta.url),preview=new URL('staging/questions-preview-output/',root);
+const pairs=async p=>[await import(new URL(p,root)),await import(new URL(p,preview))];
+const strip=(x,keys)=>Object.fromEntries(Object.entries(x).filter(([k])=>!keys.includes(k)));
+let cases=0;
+function compare(a,b,keys){assert.deepEqual(strip(a,keys),strip(b,keys));cases++;}
+const [original,changed]=await pairs('system-builder/beginner-output.mjs');
+const [simpleOld,simpleNew]=await pairs('system-builder/simple-system-summary.mjs');
+const [flowOld,flowNew]=await pairs('system-builder/setup-workflow.mjs');
+const [emptyOld,emptyNew]=await pairs('system-builder/empty-shortlist-guidance.mjs');
+const [poweredOld,poweredNew]=await pairs('system-builder/powered-output-evidence.mjs');
+const {EXAMPLES}=await import(new URL('system-builder/recommendations.mjs',root));
+let changedCopy=0;
+for(const item of [...EXAMPLES,{architecture:'passive_separates',parts:[],ownershipBlocker:'Known conflict'},{architecture:'passive_separates',parts:[],connectionStatus:'adapter_needed'}]){
+ for(const request of [{},{goal:'bass',useCase:'living_room',budget:500,subMode:'plan_sub',connection:'optical',distanceFt:8},{goal:'natural',useCase:'desk',budget:1000,connection:'analog'}]){
+  const a=original.explainBeginnerOption(item,request),b=changed.explainBeginnerOption(item,request);
+  compare(a,b,['reason','goalExplanation','rolePath','matchingEvidence','checks','firstChecks','remainingChecks','costAndTradeoffs','setupWorkflow']);
+  assert.equal(a.checks.length,b.checks.length);assert.equal(a.firstChecks.length,b.firstChecks.length);
+  assert.equal(a.remainingChecks.length,b.remainingChecks.length);
+  assert.equal(a.costAndTradeoffs.length,b.costAndTradeoffs.length);
+  assert.deepEqual(b.firstChecks,b.checks.slice(0,2));assert.deepEqual(b.remainingChecks,b.checks.slice(2));
+  if(a.matchingEvidence!==b.matchingEvidence||a.rolePath!==b.rolePath||a.goalExplanation!==b.goalExplanation)changedCopy++;
+  const c=simpleOld.explainSimpleSystem(item,request,true),d=simpleNew.explainSimpleSystem(item,request,true);
+  compare(c,d,['why','connection','fitCaution','priceCaution']);
+  const e=flowOld.explainSetupWorkflow(item,request),f=flowNew.explainSetupWorkflow(item,request);
+  compare(e,f,['steps','equipment']);assert.equal(e.steps.length,f.steps.length);
+ }
+}
+assert.ok(changedCopy>0,'expected revised copy to be exercised');
+for(const q of [{},{budget:500,currency:'CAD',connection:'hdmi'},{power:'battery',architecture:'passive_separates'}]){
+ const x=emptyOld.explainEmptyExampleShortlist(q,{excluded:[{reason:'budget'}]}),y=emptyNew.explainEmptyExampleShortlist(q,{excluded:[{reason:'budget'}]});
+ compare(x,y,['reason','actions']);assert.equal(x.reason.length,y.reason.length);assert.equal(x.actions.length,y.actions.length);
+}
+assert.deepEqual(poweredOld.POWERED_ACOUSTIC_RECORDS,poweredNew.POWERED_ACOUSTIC_RECORDS);
+for(const record of Object.values(poweredOld.POWERED_ACOUSTIC_RECORDS)){
+ for(const distanceFt of [3,10,50]){
+  for(const [averageDb,peakDb] of [[65,80],[80,95],[105,120]]){
+   const x=poweredOld.poweredListeningAssessment(record,{distanceFt,averageDb,peakDb}),y=poweredNew.poweredListeningAssessment(record,{distanceFt,averageDb,peakDb});
+   if(x===null){assert.equal(y,null);cases++;}else compare(x,y,['text']);
+  }
+ }
+}
+const oldPlan=JSON.parse(readFileSync(new URL('staging/questions/dynamic-voice-pilot.json',root),'utf8'));
+for(const path of new Set(oldPlan.patches.map(x=>x.path))){
+ const original=readFileSync(new URL(path,root),'utf8');
+ const packaged=readFileSync(new URL(path,preview),'utf8');
+ assert.notEqual(original,packaged,path);
+ let recovered=packaged;
+ for(const patch of oldPlan.patches.filter(x=>x.path===path).reverse())recovered=recovered.replace(patch.after,patch.before);
+ assert.equal(recovered,original,path+' changed outside approved literals');
+}
+console.log('PASS: '+cases+' original/preview output comparisons; all dynamic files reversible; changed copy exercised');

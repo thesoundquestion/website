@@ -58,6 +58,17 @@ try{
   await aside.locator('a[href="/questions/avr-vs-stereo-amplifier/"]').click();
   assert.match(await audit.locator('h1').innerText(),/receiver/i);
   assert.deepEqual(errors,[]);
+  await audit.goto(url+'/system-check/powered/?model=JBL%20305P%20MkII&distance=8');
+  await audit.locator('#powered-numbers').waitFor({state:'visible'});
+  assert.match(await audit.locator('#powered-numbers').innerText(),/cannot establish clean output/);
+  await audit.goto(url+'/system-check/subwoofer/?source=WiiM%20Amp&sub=Edifier%20T5');
+  await audit.locator('#sub-message').waitFor({state:'visible'});
+  assert.match(await audit.locator('#sub-verdict').innerText(),/Connection confirmed/);
+  assert.match(await audit.locator('#sub-next').innerText(),/start with the sub volume low/);
+  await audit.goto(url+'/system-builder/digital/');
+  await audit.locator('#digital-status').waitFor({state:'visible'});
+  await audit.waitForFunction(()=>document.getElementById('digital-status').textContent==='Choose the gear you want to use.');
+  assert.deepEqual(errors,[]);
   await audit.close();
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
   const page=await context.newPage();

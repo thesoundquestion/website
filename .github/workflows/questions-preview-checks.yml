@@ -34,6 +34,8 @@ jobs:
           test ! -e site-dist/assets/questions-integration.css
           ! grep -q 'href="/questions/"' site-dist/index.html
           grep -q 'href="/questions/"' staging/questions-preview-output/index.html
+      - name: Compare generated tool decisions before and after editorial overlay
+        run: node tests/questions-preview-dynamic.smoke.mjs
       - name: Install existing browser test runner
         run: npm install --no-save --no-package-lock playwright@1.56.0
       - name: Check desktop, mobile and no-script navigation
