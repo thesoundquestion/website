@@ -123,6 +123,27 @@ try {
     }
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
     assert.deepEqual(errors,[]);
+    assert.equal((await page.goto(base+'/decoder/speaker-frequency-response/')).status(),200);
+    const lesson=page.locator('#episode-four-measured-response');
+    await lesson.locator('[data-speaker-trace="Edifier MR3"]').waitFor();
+    assert.equal(await lesson.locator('svg[data-lesson-external-legend] [data-trace]').count(),4);
+    assert.equal(await lesson.locator('.dl-trace-controls').count(),0);
+    const lessonTrace=lesson.locator('[data-trace="Edifier MR3"]');
+    const lessonComp=await lessonTrace.getAttribute('d');
+    await lesson.getByRole('button',{name:'Raw measurements',exact:true}).click();
+    assert.equal(await lessonTrace.getAttribute('d'),await lessonTrace.getAttribute('data-raw-d'));
+    assert.notEqual(await lessonTrace.getAttribute('d'),lessonComp);
+    const lessonButton=lesson.locator('[data-speaker-trace="Edifier MR3"]');
+    await lessonButton.focus();
+    await page.keyboard.press('Space');
+    assert.equal(await lessonButton.getAttribute('aria-pressed'),'false');
+    assert.equal(await lessonTrace.evaluate(node=>getComputedStyle(node).visibility),'hidden');
+    await lesson.getByRole('button',{name:'Show all',exact:true}).click();
+    assert.equal(await lessonTrace.evaluate(node=>getComputedStyle(node).visibility),'visible');
+    await lesson.getByRole('button',{name:'Compensated (experimental)',exact:true}).click();
+    assert.equal(await lessonTrace.getAttribute('d'),lessonComp);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    assert.deepEqual(errors,[]);
     await context.close();
     console.log('FOUR_SPEAKER_BROWSER_OK '+name+' 4 synchronized tracks, 3 modes, original 60 s master, keyboard, reveal and plots');
   }

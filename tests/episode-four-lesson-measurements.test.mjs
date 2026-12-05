@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+test('frequency-response lesson uses the exact four measured reference-band curves, not invented data', () => {
+ const lesson=read('decoder/speaker-frequency-response/index.html');
+ const evidence=read('library/behind-the-experiments/index.html');
+ const source=evidence.match(/<svg[^>]*aria-labelledby="matched-title matched-desc"[^>]*>[\s\S]*?<\/svg>/)[0];
+ const actual=lesson.match(/<svg data-lesson-external-legend[^>]*>[\s\S]*?<\/svg>/)[0];
+ assert.equal(actual.replace(' data-lesson-external-legend',''),source);
+ const measured=lesson.slice(lesson.indexOf('id="episode-four-measured-response"'),lesson.indexOf('Optional simplified illustration'));
+ assert.equal((measured.match(/data-speaker-trace=/g)||[]).length,4);
+ assert.equal((measured.match(/data-show-all/g)||[]).length,1);
+ assert.match(measured,/data-graph-view="raw"/);
+ assert.match(measured,/107 bands/);
+ assert.match(measured,/not calibrated sound-pressure or anechoic measurements/);
+ assert.match(lesson,/Optional controlled illustration: how a room might alter/);
+ assert.match(lesson,/We cannot switch the real room off/);
+ assert.match(read('assets/decoder-lessons.js'),/:not\(\[data-lesson-external-legend\]\)/);
+});
