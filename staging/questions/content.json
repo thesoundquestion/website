@@ -86,185 +86,6 @@
       ]
     },
     {
-      "slug": "cd-player-sound-quality",
-      "category": "Digital & Sources",
-      "title": "Will a better CD player change the sound?",
-      "summary": "Separate disc reading, digital transport, conversion and the analogue output before deciding to upgrade.",
-      "aliases": [
-        "CD transport",
-        "compact disc",
-        "DAC",
-        "external DAC",
-        "optical",
-        "coaxial",
-        "RCA",
-        "digital player"
-      ],
-      "answer": [
-        "If two CD players read the same disc, shouldn't they sound the same? It depends a little on which part of the player you're using.",
-        "A CD player with red and white analogue outputs is doing two jobs. It's reading the disc and turning that digital information into an electrical signal your amp can use. If you connect its digital output to an external DAC, you're giving the second job to another piece of equipment."
-      ],
-      "sections": [
-        {
-          "title": "Where could the difference come from?",
-          "paragraphs": [
-            "A player may have trouble reading a scratched disc or an old CD-R. You might hear a glitch, dropout or skip. That's a different problem from the sound of the music when the data has been read correctly.",
-            "If both players deliver the same digital samples to the same DAC at the same settings, there's no additional musical information in one set of identical samples. Interface timing and how the receiving equipment handles it are separate questions. Measuring a timing difference at the digital interface doesn't establish an audible change at the speakers.",
-            "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response."
-          ],
-          "sources": [
-            "marantz",
-            "rega",
-            "transport"
-          ]
-        },
-        {
-          "title": "A little louder isn't necessarily better",
-          "paragraphs": [
-            "Separate bench tests measured maximum 1 kHz outputs of 2.35 volts from a Marantz CD5004 and 2.175 volts from a Rega Apollo. That's a difference of about 0.67 dB before accounting for the receiving input's load. If you switch from one to the other without matching their levels, you're not starting with an equal comparison. The measurements don't tell us which one sounds better."
-          ],
-          "sources": [
-            "marantz",
-            "rega"
-          ]
-        },
-        {
-          "title": "Do you need another DAC?",
-          "paragraphs": [
-            "If your player works well, its analogue output is quiet and you like the way your system sounds, you may already have everything you need. An external DAC could be useful for different connections, controls or a specific problem you can identify.",
-            "Try the same disc at matched listening levels. Check whether your amplifier uses different settings for the two inputs before attributing a difference to the player."
-          ],
-          "sources": []
-        }
-      ],
-      "sources": [
-        {
-          "id": "marantz",
-          "title": "Stereophile: Marantz CD5004 measurements",
-          "url": "https://www.stereophile.com/content/marantz-cd5004-cd-player-marantz-cd5004-cd-player-measurements",
-          "note": "Output voltage, impedance, error-test results and response. Independent bench measurement."
-        },
-        {
-          "id": "rega",
-          "title": "Stereophile: Rega Apollo measurements",
-          "url": "https://stereophile.com/content/rega-apollo-cd-player-measurements",
-          "note": "Separate bench test; maximum output level, gap tests and CD-R playback."
-        },
-        {
-          "id": "transport",
-          "title": "Stereophile: Theta Data Basic transport measurements",
-          "url": "https://www.stereophile.com/content/theta-data-basic-cd-transport-measurements",
-          "note": "Digital interface measurements, not a listening result."
-        }
-      ],
-      "links": [
-        {
-          "label": "Follow the playback signal path",
-          "href": "/decoder/playback-sources/"
-        },
-        {
-          "label": "Understand DAC specifications",
-          "href": "/decoder/dac-specifications/"
-        },
-        {
-          "label": "Understand source levels",
-          "href": "/decoder/source-levels/"
-        },
-        {
-          "label": "Explore a digital listening system",
-          "href": "/system-builder/digital/"
-        }
-      ]
-    },
-    {
-      "slug": "subwoofer-main-speakers",
-      "category": "Speakers & Room",
-      "title": "Does adding a subwoofer take work away from my speakers?",
-      "summary": "A sub can fill out the bottom end, but relieving the mains depends on what reaches them.",
-      "aliases": [
-        "sub",
-        "subwoofer crossover",
-        "high pass",
-        "high-pass filter",
-        "low pass",
-        "bass management",
-        "full range",
-        "speaker level",
-        "LFE"
-      ],
-      "answer": [
-        "You add a subwoofer, the bottom end fills out, and now your speakers don't have to work as hard. That's the idea, anyway. It depends on how the system is set up.",
-        "If the main speakers are still receiving the same bass signal as before, adding a sub doesn't automatically relieve them of that work. You may have more bass in the room, but the mains are still trying to play their original signal."
-      ],
-      "sections": [
-        {
-          "title": "Two ways of doing it",
-          "paragraphs": [
-            "Imagine a bass guitar playing a low note. With a sub added to full-range speakers, both may be playing some of that note. A low-pass filter keeps the sub from playing much above its chosen bass range. It doesn't, by itself, remove bass from the main speakers.",
-            "Now imagine your receiver or crossover also reduces the deep bass going to the mains. That's a high-pass filter. The main woofers may not have to move as far, and the main amplifier may need to deliver less power in that range. That can help if bass demand was limiting the system."
-          ],
-          "sources": [
-            "crossovers"
-          ]
-        },
-        {
-          "title": "What happens around the crossover?",
-          "paragraphs": [
-            "The sub and mains overlap as they hand the bass over. Their locations, levels and timing affect how the sound combines at your chair. At some frequencies, adding a sub can even make the bass quieter. Placement, timing and crossover adjustments may help."
-          ],
-          "sources": [
-            "phase"
-          ]
-        },
-        {
-          "title": "Check what your equipment actually does",
-          "paragraphs": [
-            "Look for a setting or output that really reduces bass going to the mains, not just a subwoofer level or low-pass knob. On some receivers a crossover redirects bass from selected channels. Other equipment leaves the mains full range.",
-            "Check both equipment manuals and turn the equipment off before changing connections. Don't connect speaker outputs directly to ordinary line inputs, and don't assume negative speaker terminals can be tied together. Use a compatible connection.",
-            "Use the Subwoofer Connection Checker to see what your setup supports. Then listen at your normal level and adjust the placement before deciding you need a different sub."
-          ],
-          "sources": [
-            "crossovers",
-            "wiring"
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "crossovers",
-          "title": "Denon AVR-X3800H: Crossovers",
-          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
-          "note": "Example of a system that can redirect bass; the setting and destination depend on configuration."
-        },
-        {
-          "id": "phase",
-          "title": "Genelec: subwoofer test tone and phase adjustment",
-          "url": "https://support.genelec.com/hc/en-us/articles/360013408939-How-does-the-subwoofer-test-tone-work",
-          "note": "Placement and phase adjustment around the crossover; model-specific method."
-        },
-        {
-          "id": "wiring",
-          "title": "SVS: connecting to standard and differential amplifier outputs",
-          "url": "https://www.svsound.com/blogs/svs/how-to-add-a-subwoofer-to-a-vintage-or-differential-amplifier-without-rca-output",
-          "note": "Product-specific adapter instructions illustrate the importance of amplifier output topology; check your own manuals."
-        }
-      ],
-      "links": [
-        {
-          "label": "Understand bass extension",
-          "href": "/decoder/bass-extension/"
-        },
-        {
-          "label": "Learn about subwoofers and crossovers",
-          "href": "/decoder/speaker-drivers/#subwoofers"
-        },
-        {
-          "label": "Check your subwoofer connection",
-          "href": "/system-check/subwoofer/"
-        }
-      ]
-    },
-    {
       "slug": "amplifier-speaker-matching",
       "category": "Amplification",
       "title": "Will this amplifier work with my speakers?",
@@ -437,6 +258,97 @@
         {
           "label": "Explore your vinyl system",
           "href": "/system-builder/vinyl/"
+        }
+      ]
+    },
+    {
+      "slug": "cd-player-sound-quality",
+      "category": "Digital & Sources",
+      "title": "Will a better CD player change the sound?",
+      "summary": "Separate disc reading, digital transport, conversion and the analogue output before deciding to upgrade.",
+      "aliases": [
+        "CD transport",
+        "compact disc",
+        "DAC",
+        "external DAC",
+        "optical",
+        "coaxial",
+        "RCA",
+        "digital player"
+      ],
+      "answer": [
+        "If two CD players read the same disc, shouldn't they sound the same? It depends a little on which part of the player you're using.",
+        "A CD player with red and white analogue outputs is doing two jobs. It's reading the disc and turning that digital information into an electrical signal your amp can use. If you connect its digital output to an external DAC, you're giving the second job to another piece of equipment."
+      ],
+      "sections": [
+        {
+          "title": "Where could the difference come from?",
+          "paragraphs": [
+            "A player may have trouble reading a scratched disc or an old CD-R. You might hear a glitch, dropout or skip. That's a different problem from the sound of the music when the data has been read correctly.",
+            "If both players deliver the same digital samples to the same DAC at the same settings, there's no additional musical information in one set of identical samples. Interface timing and how the receiving equipment handles it are separate questions. Measuring a timing difference at the digital interface doesn't establish an audible change at the speakers.",
+            "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response."
+          ],
+          "sources": [
+            "marantz",
+            "rega",
+            "transport"
+          ]
+        },
+        {
+          "title": "A little louder isn't necessarily better",
+          "paragraphs": [
+            "Separate bench tests measured maximum 1 kHz outputs of 2.35 volts from a Marantz CD5004 and 2.175 volts from a Rega Apollo. That's a difference of about 0.67 dB before accounting for the receiving input's load. If you switch from one to the other without matching their levels, you're not starting with an equal comparison. The measurements don't tell us which one sounds better."
+          ],
+          "sources": [
+            "marantz",
+            "rega"
+          ]
+        },
+        {
+          "title": "Do you need another DAC?",
+          "paragraphs": [
+            "If your player works well, its analogue output is quiet and you like the way your system sounds, you may already have everything you need. An external DAC could be useful for different connections, controls or a specific problem you can identify.",
+            "Try the same disc at matched listening levels. Check whether your amplifier uses different settings for the two inputs before attributing a difference to the player."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "marantz",
+          "title": "Stereophile: Marantz CD5004 measurements",
+          "url": "https://www.stereophile.com/content/marantz-cd5004-cd-player-marantz-cd5004-cd-player-measurements",
+          "note": "Output voltage, impedance, error-test results and response. Independent bench measurement."
+        },
+        {
+          "id": "rega",
+          "title": "Stereophile: Rega Apollo measurements",
+          "url": "https://stereophile.com/content/rega-apollo-cd-player-measurements",
+          "note": "Separate bench test; maximum output level, gap tests and CD-R playback."
+        },
+        {
+          "id": "transport",
+          "title": "Stereophile: Theta Data Basic transport measurements",
+          "url": "https://www.stereophile.com/content/theta-data-basic-cd-transport-measurements",
+          "note": "Digital interface measurements, not a listening result."
+        }
+      ],
+      "links": [
+        {
+          "label": "Follow the playback signal path",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Understand DAC specifications",
+          "href": "/decoder/dac-specifications/"
+        },
+        {
+          "label": "Understand source levels",
+          "href": "/decoder/source-levels/"
+        },
+        {
+          "label": "Explore a digital listening system",
+          "href": "/system-builder/digital/"
         }
       ]
     },
@@ -724,7 +636,7 @@
           "title": "Then check whether something is running out of room",
           "paragraphs": [
             "If the system sounds fine at moderate levels but struggles with loud peaks, check amplifier headroom and speaker demand. If the issue is limited to one input, look at that source, its level and the signal path before replacing the whole amp.",
-            "If the speakers are quiet enough and the DAC is already reproducing a clean signal, a higher noise or distortion specification on a new DAC isn't by itself an audible upgrade. The best change depends on the limitation you're trying to solve."
+            "If the speakers are quiet enough and the DAC is already reproducing a clean signal, a better noise or distortion measurement on a new DAC isn't by itself an audible upgrade. The best change depends on the limitation you're trying to solve."
           ],
           "sources": [
             "bench",
@@ -786,6 +698,263 @@
         {
           "label": "Explore the Builder",
           "href": "/system-builder/"
+        }
+      ]
+    },
+    {
+      "slug": "mastering-vs-format",
+      "category": "Digital & Sources",
+      "title": "Is it the recording, the format or my equipment?",
+      "summary": "When two releases sound different, check which recording and mastering you are actually hearing.",
+      "aliases": [
+        "vinyl vs CD",
+        "remaster",
+        "streaming sound quality",
+        "different master",
+        "loudness normalization",
+        "dynamic range",
+        "recording quality"
+      ],
+      "answer": [
+        "Put on a favourite album on vinyl, CD and streaming, and you might notice differences before you've changed a single piece of equipment. But are you comparing the same version of the music?",
+        "The format is one part of the chain. The recording, mix, master, playback level and equipment can all contribute. A format comparison doesn't tell us which of those changed unless we control them."
+      ],
+      "sections": [
+        {
+          "title": "The music may have changed before you pressed play",
+          "paragraphs": [
+            "A remaster can alter the balance of instruments and the difference between quiet and loud passages. Even two releases carrying the same album title may not contain the same master.",
+            "Playback level matters too. Spotify documents loudness normalization that adjusts playback gain, with peak constraints and limiting in its Loud setting. Turning a track down by a fixed amount is different from reducing its musical peaks with a compressor. Check the settings as well as the edition."
+          ],
+          "sources": [
+            "level"
+          ]
+        },
+        {
+          "title": "What if you prefer the record?",
+          "paragraphs": [
+            "A record adds its own playback chain: the stylus and groove, cartridge, loading and phono stage. These may change the sound, and the record may also have been made from a different master. Enjoying the result doesn't establish which of those factors you prefer.",
+            "For instance, a moving-magnet cartridge has specified electrical loading, and the phono stage has to reproduce the playback equalization. They are real variables rather than an inevitable 'vinyl warmth' setting."
+          ],
+          "sources": [
+            "vinyl",
+            "phono",
+            "groove"
+          ]
+        },
+        {
+          "title": "Try a comparison that tells you something",
+          "paragraphs": [
+            "Find the same edition where possible, check the playback settings and match the listening level. Listen to the same passage. If you can't verify that the master is the same, describe it as a comparison of releases and playback systems, not proof that one format is better.",
+            "Our mastering demonstration lets you hear what changes to the same underlying material can do. That is a useful starting point before buying equipment to fix something in the recording."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "level",
+          "title": "Loudness normalization on Spotify - Spotify",
+          "url": "https://support.spotify.com/nl-en/artists/article/loudness-normalization/",
+          "note": "Service-specific normalization and headroom; settings and client behaviour matter."
+        },
+        {
+          "id": "vinyl",
+          "title": "2M Red – Ortofon",
+          "url": "https://ortofon.com/products/2m-red",
+          "note": "Model-specific cartridge loading and output."
+        },
+        {
+          "id": "phono",
+          "title": "Alva Duo manual",
+          "url": "https://manuals.cambridgeaudio.com/sites/default/files/manuals/alva_duo_a4_en.pdf#page=11",
+          "note": "Example phono stage gain and equalization specifications."
+        },
+        {
+          "id": "groove",
+          "title": "Tracing Distortion on Vinyl LPs",
+          "url": "https://www.aes.org/e-lib/download.cfm?ID=22236#page=1",
+          "note": "Tracing geometry is one mechanism, not a verdict on vinyl."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand mastering and remastering",
+          "href": "/decoder/mastering-dynamic-range/"
+        },
+        {
+          "label": "Follow the playback chain",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Hear different mastering choices",
+          "href": "/lab/mastering/"
+        }
+      ]
+    },
+    {
+      "slug": "multiple-subwoofers",
+      "category": "Speakers & Room",
+      "title": "Will a second subwoofer fix my bass?",
+      "summary": "A second sub can help distribute bass more evenly, but placement and setup determine the result.",
+      "aliases": [
+        "dual subs",
+        "two subwoofers",
+        "bass null",
+        "room modes",
+        "subwoofer placement",
+        "bass uniformity",
+        "multiple subs"
+      ],
+      "answer": [
+        "If one chair has plenty of bass and the next one sounds thin, another subwoofer might help. But if you simply put a second box wherever it fits and turn it on, you may make some of those differences worse.",
+        "There are two separate goals here: more available bass output, and more consistent bass around the room. They don't necessarily call for the same placement."
+      ],
+      "sections": [
+        {
+          "title": "Why the bass changes when you move",
+          "paragraphs": [
+            "Low notes reach you directly and after reflecting around the room. At some places those paths reinforce one another; at others they partially cancel. A different subwoofer location creates a different pattern.",
+            "When two subs play together, their levels and timing matter. A second source can help fill a weak region, but it can also create another cancellation. It isn't a guaranteed fix."
+          ],
+          "sources": [
+            "multi",
+            "align"
+          ]
+        },
+        {
+          "title": "What does the research show?",
+          "paragraphs": [
+            "Welti and Devantier's 2006 study compared subwoofer configurations using measured room responses. In one room, a well-placed pair reduced the variation between seats compared with one sub. In another, even the best available pair without further optimization increased that variation. Adjusting the configuration improved the latter result.",
+            "The study measures bass consistency, not which setup everyone likes best. The configuration with the smoothest spread across seats may also sacrifice some output."
+          ],
+          "sources": [
+            "multi"
+          ]
+        },
+        {
+          "title": "Start with the sub you have",
+          "paragraphs": [
+            "Try different practical positions for the existing sub and check more than one seat. If you can measure, save separate sweeps for each candidate location. When you add another, compare the combined response at similar overall levels and adjust timing and gain using the equipment's available controls.",
+            "Don't turn a deep cancellation into a contest of how much power you can throw at it. Decide first whether you're trying to improve coverage or whether the existing sub is genuinely running out of clean output."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "multi",
+          "title": "Low-Frequency Optimization Using Multiple Subwoofers",
+          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=13680",
+          "note": "Section 6.5 and Table 4: room-dependent spatial variance and output trade-offs, not preference scores."
+        },
+        {
+          "id": "align",
+          "title": "All SPL Graph",
+          "url": "https://mail.roomeqwizard.com/help/help_en-GB/html/graph_allspl.html",
+          "note": "Alignment tool illustrates combining measured responses with timing and level changes."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand low-frequency extension",
+          "href": "/decoder/bass-extension/"
+        },
+        {
+          "label": "Understand speaker enclosures and subwoofers",
+          "href": "/decoder/speaker-drivers/"
+        },
+        {
+          "label": "Check subwoofer connections",
+          "href": "/system-check/subwoofer/"
+        }
+      ]
+    },
+    {
+      "slug": "subwoofer-main-speakers",
+      "category": "Speakers & Room",
+      "title": "Does adding a subwoofer take work away from my speakers?",
+      "summary": "A sub can fill out the bottom end, but relieving the mains depends on what reaches them.",
+      "aliases": [
+        "sub",
+        "subwoofer crossover",
+        "high pass",
+        "high-pass filter",
+        "low pass",
+        "bass management",
+        "full range",
+        "speaker level",
+        "LFE"
+      ],
+      "answer": [
+        "You add a subwoofer, the bottom end fills out, and now your speakers don't have to work as hard. That's the idea, anyway. It depends on how the system is set up.",
+        "If the main speakers are still receiving the same bass signal as before, adding a sub doesn't automatically relieve them of that work. You may have more bass in the room, but the mains are still trying to play their original signal."
+      ],
+      "sections": [
+        {
+          "title": "Two ways of doing it",
+          "paragraphs": [
+            "Imagine a bass guitar playing a low note. With a sub added to full-range speakers, both may be playing some of that note. A low-pass filter keeps the sub from playing much above its chosen bass range. It doesn't, by itself, remove bass from the main speakers.",
+            "Now imagine your receiver or crossover also reduces the deep bass going to the mains. That's a high-pass filter. The main woofers may not have to move as far, and the main amplifier may need to deliver less power in that range. That can help if bass demand was limiting the system."
+          ],
+          "sources": [
+            "crossovers"
+          ]
+        },
+        {
+          "title": "What happens around the crossover?",
+          "paragraphs": [
+            "The sub and mains overlap as they hand the bass over. Their locations, levels and timing affect how the sound combines at your chair. At some frequencies, adding a sub can even make the bass quieter. Placement, timing and crossover adjustments may help."
+          ],
+          "sources": [
+            "phase"
+          ]
+        },
+        {
+          "title": "Check what your equipment actually does",
+          "paragraphs": [
+            "Look for a setting or output that really reduces bass going to the mains, not just a subwoofer level or low-pass knob. On some receivers a crossover redirects bass from selected channels. Other equipment leaves the mains full range.",
+            "Check both equipment manuals and turn the equipment off before changing connections. Don't connect speaker outputs directly to ordinary line inputs, and don't assume negative speaker terminals can be tied together. Use a compatible connection.",
+            "Use the Subwoofer Connection Checker to see what your setup supports. Then listen at your normal level and adjust the placement before deciding you need a different sub."
+          ],
+          "sources": [
+            "crossovers",
+            "wiring"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "crossovers",
+          "title": "Denon AVR-X3800H: Crossovers",
+          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
+          "note": "Example of a system that can redirect bass; the setting and destination depend on configuration."
+        },
+        {
+          "id": "phase",
+          "title": "Genelec: subwoofer test tone and phase adjustment",
+          "url": "https://support.genelec.com/hc/en-us/articles/360013408939-How-does-the-subwoofer-test-tone-work",
+          "note": "Placement and phase adjustment around the crossover; model-specific method."
+        },
+        {
+          "id": "wiring",
+          "title": "SVS: connecting to standard and differential amplifier outputs",
+          "url": "https://www.svsound.com/blogs/svs/how-to-add-a-subwoofer-to-a-vintage-or-differential-amplifier-without-rca-output",
+          "note": "Product-specific adapter instructions illustrate the importance of amplifier output topology; check your own manuals."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand bass extension",
+          "href": "/decoder/bass-extension/"
+        },
+        {
+          "label": "Learn about subwoofers and crossovers",
+          "href": "/decoder/speaker-drivers/#subwoofers"
+        },
+        {
+          "label": "Check your subwoofer connection",
+          "href": "/system-check/subwoofer/"
         }
       ]
     },
@@ -871,6 +1040,409 @@
         {
           "label": "Estimate your system's output needs",
           "href": "/system-check/"
+        }
+      ]
+    },
+    {
+      "slug": "speaker-hum",
+      "category": "Practical Setup",
+      "title": "Why am I hearing hum through my speakers?",
+      "summary": "Narrow down whether the noise follows an input, a connection or the equipment itself, without compromising electrical safety.",
+      "aliases": [
+        "ground loop",
+        "60 Hz hum",
+        "buzz",
+        "RCA noise",
+        "speaker buzzing",
+        "electrical interference",
+        "grounding",
+        "hiss"
+      ],
+      "answer": [
+        "There's a low hum coming through the speakers even though nothing is playing. Before replacing the amp or buying another cable, find out whether the noise is coming through the speakers at all. A vibrating transformer in the equipment can make a mechanical hum of its own.",
+        "If it's coming from the speakers, the noise could be entering through a source or connection, or it could originate inside the amp. Those are different problems."
+      ],
+      "sections": [
+        {
+          "title": "Why connected equipment can introduce noise",
+          "paragraphs": [
+            "When several devices are joined by audio cables, their grounding arrangements can allow unwanted currents to affect the audio signal. This is one possible cause of hum. It doesn't mean every hum is a ground loop.",
+            "Properly implemented balanced audio connections can reject some interference. A different connector alone does not guarantee that the problem is solved."
+          ],
+          "sources": [
+            "hum"
+          ]
+        },
+        {
+          "title": "Narrow it down safely",
+          "paragraphs": [
+            "At a low listening level, pause playback and note whether the noise changes with the volume control or input selection. Turn the equipment off and follow its manuals before disconnecting external audio cables. If the amplifier supports operation with only its speakers attached, test it that way at normal settings, then reconnect one source at a time with power off.",
+            "A noise that returns with one source gives you somewhere to investigate. A noise that persists with no source connected may need a technician. These checks narrow down possibilities; they don't diagnose an internal electrical fault."
+          ],
+          "sources": [
+            "hum"
+          ]
+        },
+        {
+          "title": "Do not remove the safety ground",
+          "paragraphs": [
+            "Never remove a ground pin, defeat protective earthing, open mains-powered equipment or improvise a grounding connection to eliminate hum. If you notice a shock, damaged wiring, burning smell or overheating, stop using the equipment and have it inspected by a qualified technician.",
+            "If a particular interconnection is responsible, use a manufacturer-approved connection or appropriate professionally specified isolation solution. Fix the noise without creating a much more serious problem."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "hum",
+          "title": "Sound System Interconnection",
+          "url": "https://www.ranecommercial.com/legacy/pdf/ranenotes/Sound_System_Interconnection.pdf#page=2",
+          "note": "RaneNote 110: signal and chassis grounding, interconnection noise and retaining factory safety grounding. Do not reproduce its specialized wiring modifications as general consumer advice."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand source and input levels",
+          "href": "/decoder/source-levels/"
+        },
+        {
+          "label": "Understand noise specifications",
+          "href": "/decoder/dac-specifications/"
+        }
+      ]
+    },
+    {
+      "slug": "blind-listening",
+      "category": "Listening & Perception",
+      "title": "What does a failed blind listening test tell me?",
+      "summary": "Not identifying a difference reliably is useful information, but it isn't proof that a difference can never be heard.",
+      "aliases": [
+        "ABX",
+        "double blind",
+        "blind test failure",
+        "chance",
+        "level matching",
+        "placebo",
+        "expectation bias",
+        "audibility"
+      ],
+      "answer": [
+        "You've listened to two pieces of gear and thought they sounded different. Then you try a blind comparison and can't reliably tell them apart. What does that mean?",
+        "It means you haven't demonstrated that you can identify the difference under those test conditions. It doesn't mean you're a bad listener, or that every possible difference between the devices has been ruled out."
+      ],
+      "sections": [
+        {
+          "title": "What are we actually testing?",
+          "paragraphs": [
+            "In an ABX test you have two references, A and B, and an unknown X that is one of them. Your job is to identify X. Hiding the identity and matching the levels helps separate the sound from other clues.",
+            "A test about identifying differences isn't a test about which sound you enjoy. You can detect something and have no preference, or prefer one option once you know what it is for reasons unrelated to the audio signal."
+          ],
+          "sources": [
+            "abx",
+            "test"
+          ]
+        },
+        {
+          "title": "A few guesses aren't the whole story",
+          "paragraphs": [
+            "Imagine a fair ABX test with 16 independent trials. Someone guessing would get eight correct on average, but not necessarily exactly eight. Getting 12 or more correct has a probability of about 3.8% under that guessing model, if the trial count and comparison were chosen in advance.",
+            "That's an illustration of chance, not a universal pass mark. A small test can miss a real but subtle effect. Repeating tests until one gives the answer you want also changes how you interpret the result. Decide the number of trials first."
+          ],
+          "sources": [
+            "abx"
+          ]
+        },
+        {
+          "title": "Give yourself a useful comparison",
+          "paragraphs": [
+            "Use a familiar passage, allow practice, keep levels and other settings matched, and remove visual or switching clues. Start with a difference that's easy to hear so you know what the test is asking you to do.",
+            "If you don't identify a difference reliably, report the conditions and result rather than turning it into a verdict about every listener and every system. Our Listening Lab is a way to explore the method, not an exam you need to pass."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "abx",
+          "title": "Ten Years of A/B/X Testing",
+          "url": "https://dastereo.ru/uploads/short-url/pplAUMZ8yrx4Jz3ORly8jwJdwbH.pdf#page=2",
+          "note": "Historical A/B/X methods and practical test observations; not a universal audibility threshold."
+        },
+        {
+          "id": "test",
+          "title": "RECOMMENDATION ITU-R BS.1116-3 – Methods for the subjective assessment of small impairments in audio systems",
+          "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1116-3-201502-I%21%21PDF-E.pdf#page=7",
+          "note": "ITU small-impairment test guidance, a different task from ABX; useful for understanding controls and references."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand sound and distortion",
+          "href": "/decoder/sound-basics/"
+        },
+        {
+          "label": "Try an ABX comparison",
+          "href": "/labs/abx/"
+        },
+        {
+          "label": "Read about the experiments",
+          "href": "/library/behind-the-experiments/#abx"
+        }
+      ]
+    },
+    {
+      "slug": "room-treatment-vs-correction",
+      "category": "Speakers & Room",
+      "title": "Can room correction replace acoustic treatment?",
+      "summary": "Adjusting the signal and changing the room address different parts of the problem.",
+      "aliases": [
+        "acoustic treatment",
+        "room EQ",
+        "bass traps",
+        "reflection panels",
+        "reverberation",
+        "absorption",
+        "DSP vs treatment"
+      ],
+      "answer": [
+        "Room correction changes the signal going to the speakers. Acoustic treatment changes what happens to sound after it leaves them. Both can help with the balance at your chair, but they aren't interchangeable.",
+        "Before covering the walls in panels or asking your receiver to correct everything, work out whether the problem is a frequency imbalance, a reflection, excessive decay or a difference between listening positions."
+      ],
+      "sections": [
+        {
+          "title": "Why a filter can't always fix a reflection",
+          "paragraphs": [
+            "Imagine a bass note arriving directly and again after reflecting off the wall behind the speaker. If the two partly cancel at your chair, boosting the note electronically increases both paths. You may use more amplifier and speaker headroom without filling that dip effectively.",
+            "Moving the speaker or listening position changes the path lengths. Suitable treatment may reduce reflected energy. A filter can still be useful for reducing a peak or adjusting the overall balance."
+          ],
+          "sources": [
+            "place",
+            "treat"
+          ]
+        },
+        {
+          "title": "The room also affects how long sound hangs around",
+          "paragraphs": [
+            "An absorptive panel can reduce reflected energy within the frequencies it is designed to absorb. How much depends on its material, depth, placement and the room. Thin foam is not a general solution to deep bass problems.",
+            "A measurement study using the same absorbers in different arrangements found different decay and early-to-late energy results. That was one room and one set of materials, not a universal recipe or preference result."
+          ],
+          "sources": [
+            "abs",
+            "treat"
+          ]
+        },
+        {
+          "title": "Use the two tools for the jobs they can do",
+          "paragraphs": [
+            "Start with placement and listen at more than one seat. If you're measuring, look at both frequency response and decay rather than trying to make one line perfectly flat. Consider treatment suitable for the problem and only then decide what electronic correction is useful.",
+            "There is no requirement to turn a living room into a recording studio. Make the changes that suit the room, the people using it and the music you enjoy."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "place",
+          "title": "I am not getting enough bass, do I have a backwall cancellation? – Genelec Support",
+          "url": "https://support.genelec.com/hc/en-us/articles/360013434539-I-am-not-getting-enough-bass-do-I-have-a-backwall-cancellation",
+          "note": "Reflection cancellation and placement guidance."
+        },
+        {
+          "id": "treat",
+          "title": "How to Improve Room Acoustics",
+          "url": "https://www.genelec.com/improving-room-acoustics",
+          "note": "Room treatment and absorption guidance; frequency and depth matter."
+        },
+        {
+          "id": "abs",
+          "title": "Effect of Absorber Placement and Sound Source Type on Room-Acoustic Parameters in a Small Listening Room - PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763796/",
+          "note": "One-room absorber placement study; decay and clarity metrics are not preference ratings."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand direct and reflected sound",
+          "href": "/decoder/speaker-dispersion/"
+        },
+        {
+          "label": "Understand frequency response",
+          "href": "/decoder/speaker-frequency-response/"
+        }
+      ]
+    },
+    {
+      "slug": "amplifier-power",
+      "category": "Amplification",
+      "title": "How much amplifier power do I actually need?",
+      "summary": "Work backwards from the speakers, your listening distance and the loudest musical peaks, not the largest watt number.",
+      "aliases": [
+        "how many watts",
+        "amp wattage",
+        "headroom",
+        "underpowered amplifier",
+        "overpowered amplifier",
+        "clipping",
+        "speaker damage",
+        "power requirements"
+      ],
+      "answer": [
+        "A 100-watt amp isn't automatically better than a 50-watt amp. If both can comfortably deliver the output your speakers need for your music, the larger number alone doesn't buy you better sound.",
+        "Start with how loud the speakers need to play, how efficiently they turn electrical input into sound, how far away you sit and how demanding their electrical load is."
+      ],
+      "sections": [
+        {
+          "title": "How much does doubling the power buy you?",
+          "paragraphs": [
+            "If the same speaker stays linear and everything else stays the same, doubling available power gives roughly 3 dB more maximum sound level. Four times the power gives roughly 6 dB. Neither is a promise that the music sounds twice as loud or more detailed.",
+            "Music also has peaks. A quiet section may use little power, followed by a drum hit that asks for substantially more. The useful reserve above ordinary output is called headroom."
+          ],
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "title": "Can too little power damage a speaker?",
+          "paragraphs": [
+            "A small amplifier doesn't damage a speaker merely by being small. If you drive it past its clean limits, however, the output can clip, changing the waveform and energy delivered to the speaker. Sustained overload can be harmful.",
+            "A larger amp can damage speakers too, by exceeding their thermal or mechanical limits. A wattage ratio alone can't guarantee safety. Turn it down if the system is struggling; don't deliberately overload equipment to see where the limit is."
+          ],
+          "sources": [
+            "clip"
+          ]
+        },
+        {
+          "title": "Work out the demand rather than guessing",
+          "paragraphs": [
+            "Use the speaker's sensitivity and impedance information, your distance and a reasonable estimate of musical peaks. Compare amplifier ratings with the same test conditions, including the load and distortion limit. The Denon receiver bench results are one example of why channel count also matters.",
+            "System Check can help estimate the electrical demand. It isn't a guarantee of safe output into every real speaker or a recommendation to listen at very high levels. Check both manufacturers' guidance and leave a useful margin."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "bench",
+          "title": "Denon AVR-X3400H A/V Receiver Review Test Bench",
+          "url": "https://www.soundandvision.com/node/118043",
+          "note": "Continuous bench output at different channel counts; 3 dB doubling is a derived power-ratio example."
+        },
+        {
+          "id": "clip",
+          "title": "Danger, Low Power",
+          "url": "https://jblpro.com/en/site_elements/danger-low-power#page=6",
+          "note": "JBL technical discussion of overload, changed spectrum and speaker heating. No universal amplifier-to-speaker power ratio."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand power and headroom",
+          "href": "/decoder/amplifier-power/"
+        },
+        {
+          "label": "Understand sensitivity",
+          "href": "/decoder/speaker-sensitivity/"
+        },
+        {
+          "label": "Understand impedance",
+          "href": "/decoder/speaker-impedance/"
+        },
+        {
+          "label": "Understand distortion and clipping",
+          "href": "/decoder/amplifier-distortion/"
+        },
+        {
+          "label": "Estimate your system's needs",
+          "href": "/system-check/"
+        }
+      ]
+    },
+    {
+      "slug": "external-dac",
+      "category": "Digital & Sources",
+      "title": "Will an external DAC improve my sound?",
+      "summary": "Find out what the converter you already own is doing before adding another one.",
+      "aliases": [
+        "DAC upgrade",
+        "better DAC",
+        "external digital analogue converter",
+        "DAC chip",
+        "SINAD",
+        "DAC sound",
+        "USB DAC"
+      ],
+      "answer": [
+        "If you're already listening to digital music through an analogue amplifier or wired headphones, there is a digital-to-analogue converter somewhere in that path. You may not see a separate box, but the job is being done.",
+        "An external DAC can be useful. Whether it improves what you hear depends on what the current device is doing, and whether the replacement actually solves a limitation."
+      ],
+      "sections": [
+        {
+          "title": "What might really change?",
+          "paragraphs": [
+            "A different converter and analogue output stage may have a different signal level, noise, distortion or frequency response. Filter settings can change response near the top of the audio band, and a receiving input can load different outputs differently.",
+            "Separate measurements of a Marantz CD5004, Rega Apollo and Topping DM7 illustrate that output levels, impedances and processing differ across designs. They do not establish which device a listener will prefer. Check the actual product rather than assuming the DAC chip determines the sound."
+          ],
+          "sources": [
+            "mar",
+            "reg",
+            "dac"
+          ]
+        },
+        {
+          "title": "Does a better number mean a better listening experience?",
+          "paragraphs": [
+            "If you can hear background hiss from your current source, reducing that noise might help. If the source is already quiet enough in your system, a further reduction might change a measurement without changing what you hear.",
+            "The same distinction applies to distortion and supported digital formats. A device that accepts more bits doesn't necessarily reproduce them all as useful analogue resolution. Compare test conditions and the actual output, not just the biggest number."
+          ],
+          "sources": [
+            "dac"
+          ]
+        },
+        {
+          "title": "What would you like the new box to do?",
+          "paragraphs": [
+            "Maybe you need optical input, a volume control, a compatible output or a solution to a verified noise problem. Those are practical reasons to change the DAC. If you're simply curious about the sound, compare the same recording, settings and loaded output levels before deciding.",
+            "If everything already works the way you want, there's nothing wrong with leaving it alone. An upgrade isn't a compulsory stage in putting a system together."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "mar",
+          "title": "Marantz CD5004 measurements",
+          "url": "https://www.stereophile.com/content/marantz-cd5004-cd-player-marantz-cd5004-cd-player-measurements",
+          "note": "Maximum analogue output and output impedance."
+        },
+        {
+          "id": "reg",
+          "title": "Rega Apollo CD player Measurements",
+          "url": "https://stereophile.com/content/rega-apollo-cd-player-measurements",
+          "note": "Separate analogue output measurements; compare at matched levels."
+        },
+        {
+          "id": "dac",
+          "title": "Topping DM7 8-channel D/A processor Measurements",
+          "url": "https://stereophile.com/content/topping-dm7-8-channel-da-processor-measurements",
+          "note": "Filter response and noise/resolution measurements at stated settings; no listening verdict."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand DAC specifications",
+          "href": "/decoder/dac-specifications/"
+        },
+        {
+          "label": "Understand source levels",
+          "href": "/decoder/source-levels/"
+        },
+        {
+          "label": "Explore playback sources",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Compare equipment",
+          "href": "/system-check/compare/"
         }
       ]
     },
@@ -964,6 +1536,564 @@
         {
           "label": "Understand frequency response",
           "href": "/decoder/speaker-frequency-response/"
+        }
+      ]
+    },
+    {
+      "slug": "hi-res-audibility",
+      "category": "Digital & Sources",
+      "title": "Can you hear the difference between CD and high-resolution audio?",
+      "summary": "Separate the audio format from the master, playback chain and the conditions of the listening test.",
+      "aliases": [
+        "hi res",
+        "high res",
+        "24 bit",
+        "16 bit",
+        "96 kHz",
+        "192 kHz",
+        "CD quality",
+        "high resolution audibility",
+        "SACD"
+      ],
+      "answer": [
+        "If you switch from a CD-quality stream to a high-resolution version of an album and it sounds better, you've had a listening experience worth investigating. But was it the extra sample rate or bit depth, or something else that changed?",
+        "Controlled research doesn't support a guarantee of an audible improvement. Some studies find little or no reliable discrimination under their conditions, while a broader review found a small overall ability to distinguish high-resolution paths."
+      ],
+      "sections": [
+        {
+          "title": "What does high resolution change?",
+          "paragraphs": [
+            "CD audio uses 44,100 samples per second per channel and 16-bit sample values. Higher sample rates can represent a wider frequency range; higher bit depths can allow lower quantization noise under appropriate conditions. Neither automatically changes the musical dynamics or adds detail to a recording that didn't contain it.",
+            "Different filters, conversion stages or masters can also change the output, so a comparison of two commercial releases is not necessarily a test of resolution alone."
+          ],
+          "sources": [
+            "dac"
+          ]
+        },
+        {
+          "title": "What have listeners actually demonstrated?",
+          "paragraphs": [
+            "Meyer and Moran's 2007 study inserted a CD-standard conversion loop into high-resolution playback. At normal test levels the reported aggregate identification performance was near chance. That describes their equipment, stimuli and listeners, not every possible comparison.",
+            "Reiss's 2016 meta-analysis of 18 experiments reported a small overall discrimination effect, with stronger results in studies involving extensive training. It includes the Meyer and Moran study, so these aren't two independent votes. The studies differed in methods and playback paths, and the pooled result doesn't establish that higher resolution always sounds better."
+          ],
+          "sources": [
+            "mey",
+            "hi"
+          ]
+        },
+        {
+          "title": "Try to compare the resolution itself",
+          "paragraphs": [
+            "Use the same master and a carefully prepared lower-resolution version with appropriate filtering and dither. Keep the playback path and level consistent, then try a blind comparison if you're interested in identifying a difference.",
+            "If the high-resolution release is the version you enjoy, play it. Just don't confuse choosing a preferred master with demonstrating that its sample rate or bit depth caused the preference."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "dac",
+          "title": "Topping DM7 8-channel D/A processor Measurements",
+          "url": "https://stereophile.com/content/topping-dm7-8-channel-da-processor-measurements",
+          "note": "Example converter measurements, including resolution and filter behaviour; not format discrimination."
+        },
+        {
+          "id": "mey",
+          "title": "Audibility of a CD-Standard A/D/A Loop Inserted into High-Resolution Audio Playback",
+          "url": "https://drewdaniels.com/audible.pdf#page=1",
+          "note": "2007 conversion-loop study; near-chance aggregate at normal test levels."
+        },
+        {
+          "id": "hi",
+          "title": "A Meta-Analysis of High Resolution Audio Perceptual Evaluation",
+          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=18296",
+          "note": "2016 meta-analysis, 18 experiments; overlapping evidence, heterogeneous methods and training effects."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand sample rates",
+          "href": "/decoder/sample-rate/"
+        },
+        {
+          "label": "Understand bit depth",
+          "href": "/decoder/bit-depth/"
+        },
+        {
+          "label": "Understand mastering",
+          "href": "/decoder/mastering-dynamic-range/"
+        },
+        {
+          "label": "Try blind listening",
+          "href": "/labs/abx/"
+        }
+      ]
+    },
+    {
+      "slug": "amplifier-class-sound",
+      "category": "Amplification",
+      "title": "Do Class A, AB and D amplifiers sound different?",
+      "summary": "The class tells you how an amplifier operates, not a fixed sound signature.",
+      "aliases": [
+        "class A warmth",
+        "class AB",
+        "class D harshness",
+        "amp topology",
+        "tube sound",
+        "MOSFET",
+        "switching amplifier",
+        "amplifier character"
+      ],
+      "answer": [
+        "Someone tells you Class A sounds warmer and Class D sounds colder. Are they describing something they heard, or something every amplifier of that class will do?",
+        "Amplifiers of different classes can sound different, but the class letter alone doesn't establish the difference. It describes how the circuitry operates. What reaches your speakers depends on the whole design and how it's being used."
+      ],
+      "sections": [
+        {
+          "title": "The differences that come with the design",
+          "paragraphs": [
+            "Class A devices conduct throughout the signal cycle, Class AB devices share it with some overlap, and Class D uses switching. These approaches have different efficiency and heat trade-offs. Class D also has filtering and load behaviour to consider.",
+            "Those design choices create different engineering challenges. They don't require every implementation to have a particular frequency response or distortion spectrum."
+          ],
+          "sources": [
+            "stereo",
+            "amp2"
+          ]
+        },
+        {
+          "title": "Why two amps might actually sound different",
+          "paragraphs": [
+            "A particular amp may add more noise or distortion, run out of clean output sooner, or interact with the speaker's changing electrical load. The latter can alter tonal balance. Independent measurements of a Triode Lab 2A3 EVO and NAD C 3050 LE show different amounts of response variation into a simulated speaker load.",
+            "These are different complete amplifiers, not a controlled test where only the class changed. A measurable difference also doesn't automatically tell us whether you'll hear it or prefer it."
+          ],
+          "sources": [
+            "amp3",
+            "stereo"
+          ]
+        },
+        {
+          "title": "Choose the amp, not the letter",
+          "paragraphs": [
+            "Compare the power and load capability you need, the noise and distortion at relevant levels, the features and the heat or ventilation requirements. If you like a particular presentation, that's a valid reason to enjoy it.",
+            "For a sound comparison, match levels and keep the same speakers, recording and settings, within safe operating limits. If you can hear a difference, investigate the actual design rather than assigning it to the class automatically."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "stereo",
+          "title": "NAD C 3050 LE BluOS streaming integrated amplifier Measurements",
+          "url": "https://stereophile.com/content/nad-c-3050-le-bluos-streaming-integrated-amplifier-measurements",
+          "note": "Integrated amplifier power, response and distortion measurements."
+        },
+        {
+          "id": "amp2",
+          "title": "Lyngdorf Audio MXA-8400 8-channel power amplifier Measurements",
+          "url": "https://www.stereophile.com/content/lyngdorf-audio-mxa-8400-8-channel-power-amplifier-measurements",
+          "note": "Multichannel amplifier output impedance and noise measurements under stated conditions."
+        },
+        {
+          "id": "amp3",
+          "title": "Triode Lab 2A3 EVO integrated amplifier Measurements",
+          "url": "https://www.stereophile.com/content/triode-lab-2a3-evo-integrated-amplifier-measurements",
+          "note": "Load-dependent response on two output taps of one tube amplifier; not a class-wide verdict."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand amplifier classes",
+          "href": "/decoder/amplifier-classes/"
+        },
+        {
+          "label": "Understand distortion",
+          "href": "/decoder/amplifier-distortion/"
+        },
+        {
+          "label": "Compare equipment",
+          "href": "/system-check/compare/"
+        }
+      ]
+    },
+    {
+      "slug": "speaker-placement",
+      "category": "Speakers & Room",
+      "title": "Can moving my speakers make more difference than upgrading them?",
+      "summary": "Try changing where the sound reaches you before assuming that the speaker itself is the problem.",
+      "aliases": [
+        "speaker positioning",
+        "toe in",
+        "distance from wall",
+        "bass cancellation",
+        "stereo imaging",
+        "room placement",
+        "speaker upgrade"
+      ],
+      "answer": [
+        "You've got a pair of speakers you like, but they sound a little thin or the centre image seems to wander. Before replacing them, try moving them. A speaker's sound at your chair includes the room and the angle you're listening from.",
+        "Placement can produce a meaningful change without changing the equipment. It isn't guaranteed to solve every problem, but it's a useful place to start."
+      ],
+      "sections": [
+        {
+          "title": "Why moving a speaker can change bass",
+          "paragraphs": [
+            "Sound reflects off the walls, floor and ceiling. A reflected note can arrive out of step with the direct sound and partly cancel it. Moving the speaker or your chair can change that relationship.",
+            "For a simplified example with a rigid wall behind a speaker, an acoustic centre about 3.3 ft from that wall can produce a first cancellation around 86 Hz for a distant listener in line with the speaker. The actual room, angle and other boundaries change the result. It's an example, not a recommended placement."
+          ],
+          "sources": [
+            "place"
+          ]
+        },
+        {
+          "title": "What about turning the speakers?",
+          "paragraphs": [
+            "Speakers don't send every frequency equally in every direction. Turning them toward or away from your chair changes the angle you hear directly and the sound sent toward nearby walls. Different speakers can respond differently.",
+            "Loudspeaker research has found that measurements taken at several angles can help explain listener preferences. A single on-axis line doesn't tell us everything about the sound in a room."
+          ],
+          "sources": [
+            "speaker"
+          ]
+        },
+        {
+          "title": "Try one change at a time",
+          "paragraphs": [
+            "Use a recording you know, keep the level consistent and mark the original position so you can return to it. Try small changes in distance from the wall, then angle, then listening position. Don't change all three at once if you're trying to learn which one helped.",
+            "Keep the speakers secure and leave any required ventilation or clearance. There isn't one ideal angle or distance for every speaker. If you find a position that works in your room, that's useful even if it isn't the textbook setup."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "place",
+          "title": "I am not getting enough bass, do I have a backwall cancellation? – Genelec Support",
+          "url": "https://support.genelec.com/hc/en-us/articles/360013434539-I-am-not-getting-enough-bass-do-I-have-a-backwall-cancellation",
+          "note": "Rear-wall cancellation and idealized placement geometry; displayed distance converted to feet."
+        },
+        {
+          "id": "speaker",
+          "title": "Loudspeaker Measurements and Their Relationship to Listener Preferences: Part 2",
+          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=5270",
+          "note": "Multi-angle loudspeaker response and preference research; restricted to study conditions."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand dispersion and reflections",
+          "href": "/decoder/speaker-dispersion/"
+        },
+        {
+          "label": "Understand frequency response",
+          "href": "/decoder/speaker-frequency-response/"
+        },
+        {
+          "label": "Understand bass extension",
+          "href": "/decoder/bass-extension/"
+        }
+      ]
+    },
+    {
+      "slug": "lossless-audibility",
+      "category": "Digital & Sources",
+      "title": "Can you hear the difference between lossless music and MP3?",
+      "summary": "The answer depends on the encoder, recording, bitrate, listener and comparison method.",
+      "aliases": [
+        "FLAC vs MP3",
+        "lossless streaming",
+        "320 kbps",
+        "AAC",
+        "compression artifacts",
+        "codec",
+        "Spotify quality",
+        "lossy audio"
+      ],
+      "answer": [
+        "A lossless file keeps the original digital samples intact when decoded. An MP3 is designed to use less data by removing or approximating information based on how we hear sound. They aren't identical by design.",
+        "Whether you can hear a difference is another question. It depends on the encoding settings, the music and your listening conditions. A good lossy encode may be difficult to distinguish, but that isn't a guarantee for every track or listener."
+      ],
+      "sections": [
+        {
+          "title": "What should you listen for?",
+          "paragraphs": [
+            "Some encoding artifacts are easier to notice around sharp attacks, cymbal textures or complicated passages. Rather than expecting an entire recording to sound obviously worse, try a short section where you think you hear something different.",
+            "A public AAC listening test in 2011 used multiple excerpts and codec configurations around 96 kbps. Its results varied across material and encoders. That isn't a lossless-versus-MP3 ABX experiment or evidence about today's streaming services; it illustrates why a codec name alone isn't enough."
+          ],
+          "sources": [
+            "code"
+          ]
+        },
+        {
+          "title": "Make sure it is actually the same recording",
+          "paragraphs": [
+            "Two services or editions may use different masters, normalization or playback settings. If you're comparing those at different levels, you may be hearing something unrelated to the codec.",
+            "Use a known lossless source and an encode made from it, without additional processing. Match playback levels and use a blind comparison if you want to know whether you can identify the difference."
+          ],
+          "sources": [
+            "level"
+          ]
+        },
+        {
+          "title": "Why keep lossless if you can't hear the difference?",
+          "paragraphs": [
+            "Lossless is useful for preserving the original digital samples, archiving and making future encodes without another lossy generation. A smaller file may suit portable listening or limited data better. Both choices can make sense.",
+            "Our format demonstration lets you compare specific prepared examples. The outcome applies to those files, your system and your listening conditions. It isn't a test of whether you're a real music lover."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "code",
+          "title": "Results of the public AAC listening test @ 96 kbps (July 2011)",
+          "url": "https://listening-tests.hydrogenaudio.org/igorc/aac-96-a/results.html",
+          "note": "Historical public AAC listening results; not current MP3 or streaming-service audibility evidence."
+        },
+        {
+          "id": "level",
+          "title": "Loudness normalization on Spotify - Spotify",
+          "url": "https://support.spotify.com/nl-en/artists/article/loudness-normalization/",
+          "note": "Example service playback normalization can change levels independently of codec."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand lossless and lossy formats",
+          "href": "/decoder/lossy-lossless/"
+        },
+        {
+          "label": "Hear the format comparison",
+          "href": "/labs/formats/"
+        },
+        {
+          "label": "Try ABX",
+          "href": "/labs/abx/"
+        }
+      ]
+    },
+    {
+      "slug": "sealed-vs-ported-sub",
+      "category": "Speakers & Room",
+      "title": "Are sealed subwoofers better for music?",
+      "summary": "Compare the way the subwoofer performs in its useful range instead of assigning a personality to the cabinet.",
+      "aliases": [
+        "sealed sub",
+        "ported sub",
+        "bass reflex",
+        "fast bass",
+        "tight bass",
+        "boomy bass",
+        "music vs home theatre"
+      ],
+      "answer": [
+        "You'll often hear that a sealed sub is better for music and a ported sub is better for movies. But the cabinet type doesn't tell us whether the bass will sound tight or boomy at your chair.",
+        "The enclosure changes how the driver and air work together. What matters in practice is the resulting response, clean output, behaviour near its limits and how the sub blends with the rest of the system."
+      ],
+      "sections": [
+        {
+          "title": "What does the port do?",
+          "paragraphs": [
+            "A sealed box uses the trapped air as part of the driver's suspension. A ported enclosure uses a tuned air passage that contributes output around its tuning region. That can increase usable output or extension over part of the range, depending on the design.",
+            "The trade-offs depend on the complete alignment, including the driver, enclosure, filters and amplifier. A ported design can also have limitations below tuning or port noise at high output."
+          ],
+          "sources": [
+            "woof"
+          ]
+        },
+        {
+          "title": "What does an actual comparison show?",
+          "paragraphs": [
+            "One independent test of a Monolith 13 subwoofer compared its supported sealed and ported configurations and different DSP modes. The measured response changed with the port configuration and settings. This illustrates how one device's alignment can change its performance.",
+            "It doesn't demonstrate that listeners prefer one cabinet type for music. It also doesn't establish the behaviour of every other subwoofer."
+          ],
+          "sources": [
+            "woof"
+          ]
+        },
+        {
+          "title": "Choose for the room and the job",
+          "paragraphs": [
+            "Consider how low you want the system to play, the clean output you need, the space available and how it integrates with your speakers. A well-integrated ported sub may sound more controlled than a poorly placed sealed one, and the reverse can also happen.",
+            "Look at relevant measurements, try placement and crossover adjustments, and compare at similar levels. Don't change a cabinet configuration unless the manufacturer explicitly supports it."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "woof",
+          "title": "Monoprice Monolith 13in THX Certified Ultra 2000-Watt Powered Subwoofer",
+          "url": "https://www.erinsaudiocorner.com/subwoofer_testing/monolith_13_thx_ultra/",
+          "note": "One subwoofer measured in supported sealed/ported and DSP modes; no controlled preference finding."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand enclosures and crossovers",
+          "href": "/decoder/speaker-drivers/"
+        },
+        {
+          "label": "Understand bass extension",
+          "href": "/decoder/bass-extension/"
+        }
+      ]
+    },
+    {
+      "slug": "subwoofer-without-sub-output",
+      "category": "Practical Setup",
+      "title": "Can I add a subwoofer without a sub output?",
+      "summary": "A dedicated sub jack isn't the only possible connection, but the correct solution depends on both devices.",
+      "aliases": [
+        "no sub out",
+        "high level input",
+        "speaker level subwoofer",
+        "RCA adapter",
+        "vintage amplifier subwoofer",
+        "pre out",
+        "line out",
+        "bridged amplifier"
+      ],
+      "answer": [
+        "You've got an older stereo amp with no subwoofer jack. Does that mean you can't add a powered sub? Not necessarily.",
+        "Some amps have a suitable volume-controlled pre-out, and some subs accept a compatible speaker-level signal. The important part is finding a connection that both manufacturers support, not just finding a cable with plugs that fit."
+      ],
+      "sections": [
+        {
+          "title": "Which signal does the sub need?",
+          "paragraphs": [
+            "A normal line-level sub input expects a relatively small signal. A speaker output is designed to deliver power to a speaker and must not be connected straight to that input. A sub with a purpose-built high-level input or a specified compatible adapter is a different arrangement.",
+            "A fixed-level recording output generally doesn't follow the amplifier's volume control. A suitable variable pre-out may do so, but check the manual. Don't assume every socket labelled OUT works the same way."
+          ],
+          "sources": [
+            "conn"
+          ]
+        },
+        {
+          "title": "Speaker outputs aren't all wired the same way",
+          "paragraphs": [
+            "Some amplifiers have driven or differential speaker outputs, including terminals that might look like ordinary negative or ground connections. Joining them together or connecting them to chassis ground can cause damage.",
+            "SVS provides separate instructions for compatible differential-amplifier connections using its own adapter. That is not a universal wiring diagram. Follow the instructions for your particular amp, sub and any interface; if they don't establish compatibility, ask the manufacturer."
+          ],
+          "sources": [
+            "conn"
+          ]
+        },
+        {
+          "title": "Will connecting it relieve the main speakers?",
+          "paragraphs": [
+            "Not necessarily. A connection can supply the sub with a signal while the main speakers continue receiving full-range audio. Reducing bass demand on the mains requires an actual high-pass arrangement in the relevant signal path.",
+            "Use the Subwoofer Connection Checker to identify suitable connection types and then confirm them against both manuals. Turn everything off before changing cables, and start at a low level when powering up."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "conn",
+          "title": "How to Connect a Subwoofer to a Vintage or Differential Amplifier",
+          "url": "https://www.svsound.com/blogs/svs/how-to-add-a-subwoofer-to-a-vintage-or-differential-amplifier-without-rca-output",
+          "note": "Manufacturer-specific adapter and differential-output guidance. Preserve protective grounding; no generic wiring instructions."
+        }
+      ],
+      "links": [
+        {
+          "label": "Check your subwoofer connection",
+          "href": "/system-check/subwoofer/"
+        },
+        {
+          "label": "Follow the playback signal path",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Understand subwoofers and crossovers",
+          "href": "/decoder/speaker-drivers/"
+        }
+      ]
+    },
+    {
+      "slug": "measurements-vs-listening",
+      "category": "Listening & Perception",
+      "title": "Can measurements tell me which equipment I'll prefer?",
+      "summary": "Measurements can help explain what changes, but accuracy, detection and preference are different questions.",
+      "aliases": [
+        "objective vs subjective",
+        "measurements predict sound",
+        "speaker preference",
+        "audiophile measurements",
+        "frequency response",
+        "SINAD",
+        "listening preference"
+      ],
+      "answer": [
+        "If one speaker has a smoother frequency response than another, does that tell us which one you'll enjoy more? Measurements can tell us a great deal about how equipment reproduces sound. They can even help predict preferences across groups of listeners.",
+        "But your own preference depends on more than one line on a graph. We need to separate what changed, whether you can hear it and whether you like it."
+      ],
+      "sections": [
+        {
+          "title": "What can a measurement explain?",
+          "paragraphs": [
+            "Frequency response shows the balance of frequencies under stated conditions. Distortion measurements show unwanted components added to the signal, while output tests describe what an amplifier can deliver. These are useful when investigating a specific listening difference.",
+            "Loudspeaker research has found that combinations of measurements from several angles can help explain group preferences. The response at one angle or one seat is not a complete description of the speaker in a room."
+          ],
+          "sources": [
+            "speaker"
+          ]
+        },
+        {
+          "title": "Predicting preference is not the same as measuring accuracy",
+          "paragraphs": [
+            "A headphone preference study used virtual reproductions of headphones and developed a statistical model relating response to listener ratings. That is evidence that some measured features can help predict group preferences under the test conditions, not a guarantee for every individual or a test of every possible headphone difference.",
+            "Even if a difference is audible, one person may enjoy it and another may not. A measurement of distortion, for instance, doesn't on its own tell us what the added components sound like in a given piece of music."
+          ],
+          "sources": [
+            "pref",
+            "dist"
+          ]
+        },
+        {
+          "title": "Use both kinds of information",
+          "paragraphs": [
+            "If you're looking at a graph, ask which measurement it is, how it was made and whether it relates to the listening experience you're trying to change. If you hear a difference, ask whether the level, recording, placement or settings changed as well.",
+            "Use the measurements to investigate the cause and your listening to decide what you enjoy. The Listening Lab gives you a way to explore some controlled examples rather than asking you to choose a side."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "speaker",
+          "title": "Loudspeaker Measurements and Their Relationship to Listener Preferences: Part 2",
+          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=5270",
+          "note": "Multi-angle loudspeaker response and preference; study-specific conditions."
+        },
+        {
+          "id": "pref",
+          "title": "A Statistical Model that Predicts Listeners’ Preference Ratings of Around-Ear and On-Ear Headphones",
+          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=19436",
+          "note": "Virtual headphone preference model; group ratings and fit, not individual prediction accuracy or all physical headphone variables."
+        },
+        {
+          "id": "dist",
+          "title": "Auditory Perception of Nonlinear Distortion",
+          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=12465",
+          "note": "Simulated nonlinear distortion study; correlations depend on stimuli and selection, no general THD threshold."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand speaker frequency response",
+          "href": "/decoder/speaker-frequency-response/"
+        },
+        {
+          "label": "Understand amplifier distortion",
+          "href": "/decoder/amplifier-distortion/"
+        },
+        {
+          "label": "Understand mixing and soundstage",
+          "href": "/decoder/mixing-soundstage/"
+        },
+        {
+          "label": "Explore the speaker listening test",
+          "href": "/labs/four-speaker-test/"
         }
       ]
     }
