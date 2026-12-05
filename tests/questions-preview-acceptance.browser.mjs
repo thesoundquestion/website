@@ -52,12 +52,15 @@ try{
     assert.ok(await p.locator('.q-answer').isVisible(),route);
     assert.equal(await p.locator('.q-evidence li').count(),a.sources.length);
     const citation=p.locator('.q-citations a').first();
+    await p.evaluate(()=>{window.__tsqSourceHashSeen=false;window.addEventListener('hashchange',()=>{window.__tsqSourceHashSeen=true;},{once:true});});
     await citation.focus();await p.keyboard.press('Enter');
+    await p.waitForFunction(()=>window.__tsqSourceHashSeen===true);
     const hash=new URL(p.url()).hash;
     assert.match(hash,/^#source-\d+$/);
     assert.equal(await p.evaluate(()=>document.activeElement.id),hash.slice(1),route+' citation focus');
     assert.ok(await p.locator(hash).isVisible(),route);
     await p.locator('.q-evidence summary').focus();await p.keyboard.press('Space');
+    await p.waitForFunction(()=>document.querySelector('.q-evidence').open===false);
     assert.equal(await p.locator('.q-evidence').evaluate(e=>e.open),false,route);
     await p.reload();
     assert.ok(await p.locator(hash).isVisible(),route+' direct source link');
