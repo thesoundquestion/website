@@ -207,7 +207,7 @@
  <text x="380" y="293" fill="#b7d2e5" font-size="15" text-anchor="middle">Pitch (kHz) · marker heights are illustrative</text>
  </svg>
 <p class="rr-line-key"><span data-rr-legend="original"><span class="rr-line rr-line--cyan"></span> Original 10 kHz tone</span><span data-rr-legend="result"><span class="rr-line rr-line--gold"></span> Added 30 kHz tone inside the effect, before filtering</span></p>
-<p>Some audio effects temporarily do their calculations at a higher sample rate. For example, a project at 48 kHz can let an effect work at 96 kHz, filter out unwanted very-high-frequency results, and return to 48 kHz. This is called <em>oversampling</em>. It can help the effect avoid creating false lower-pitched tones, without changing the whole project's file format.</p></article><div data-plot-status class="dl-plot-status" role="status" hidden></div></div>
+<p>An effect in a 48 kHz project can do its calculations at 96 kHz, filter unwanted high-frequency content and return to 48 kHz. That's <em>oversampling</em>. It can reduce aliasing, the false lower-frequency tones, without changing the whole project's format.</p></article><div data-plot-status class="dl-plot-status" role="status" hidden></div></div>
 <p class="rr-fine">The markers show where the tones would land. Whether you could hear a stray tone in a real mix depends on its pitch and level. A higher project rate also uses more storage and processing power.</p>
 <details class="dl-advanced">
 <summary><span>Why a sound designer might record at 96 kHz</span></summary>

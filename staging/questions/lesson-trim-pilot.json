@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "Preview candidate; not approved for production. Original tracked lessons untouched.",
+  "status": "All 75 lesson consolidation edits are canonical on the draft release branch; retain this receipt for reversible parity and original anchor, media and control checks.",
   "patches": [
     {
       "lesson": "amplifier-power",
@@ -761,5 +761,6 @@
       ],
       "preserve": "Verified current Spotify artist documentation on 2026-12-05; retain reference targets and device/album/limiter caveats, add explicit format independence."
     }
-  ]
+  ],
+  "canonical": true
 }

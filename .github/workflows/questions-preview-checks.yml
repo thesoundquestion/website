@@ -1,4 +1,4 @@
-name: Questions isolated preview checks
+name: Questions canonical candidate checks
 on:
   pull_request:
     branches: [main]
@@ -6,6 +6,8 @@ on:
       - 'staging/questions/**'
       - 'scripts/*questions-preview*.mjs'
       - 'scripts/questions-release-candidate.mjs'
+      - 'scripts/questions-site-build.mjs'
+      - 'scripts/build-public-site.mjs'
       - 'tests/questions-preview*'
       - '.github/workflows/questions-preview-checks.yml'
   workflow_dispatch:
@@ -25,23 +27,23 @@ jobs:
           node-version: '22'
       - name: Validate candidate schema and production isolation
         run: node --test tests/questions-preview.test.mjs tests/questions-preview-release.test.mjs
-      - name: Build unchanged production-shaped package
+      - name: Build canonical production-shaped candidate
         run: node scripts/build-public-site.mjs
       - name: Create separate development preview
         run: node scripts/build-questions-preview.mjs
-      - name: Confirm preview did not enter production output
+      - name: Confirm canonical package and both copies are pending release admission
         run: |
-          test ! -e site-dist/questions
-          test ! -e site-dist/assets/questions-integration.css
-          ! grep -q 'href="/questions/"' site-dist/index.html
-          grep -q 'href="/questions/"' staging/questions-preview-output/index.html
-      - name: Build and seal separate production-shaped release candidate
-        run: |
+          test -e site-dist/.questions-release-candidate-only
+          test -e site-dist/questions/index.html
+          grep -q 'href="/questions/"' site-dist/index.html
+          grep -q '/questions/' site-dist/sitemap.xml
+          grep -q 'Disallow: /' site-dist/robots.txt
+          diff -qr site-dist staging/questions-preview-output
           node scripts/build-questions-preview.mjs --release-candidate
-          test -e staging/questions-release-candidate/.questions-release-candidate-only
-          test ! -e site-dist/questions
-          ! grep -q '/questions/' site-dist/sitemap.xml
-          grep -q 'Disallow: /' staging/questions-release-candidate/robots.txt
+          diff -qr site-dist staging/questions-release-candidate
+          test ! -e site-dist/staging
+          test ! -e site-dist/research
+          if CF_PAGES=1 node scripts/build-public-site.mjs; then exit 1; fi
       - name: Compare generated tool decisions before and after editorial overlay
         run: node tests/questions-preview-dynamic.smoke.mjs
       - name: Install existing browser test runner

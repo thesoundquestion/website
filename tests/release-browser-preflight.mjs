@@ -24,7 +24,7 @@ const categories={
   subwoofer:['Woofer diameter','Inputs','Verified main-speaker high-pass']
 };
 const legacyCategories=['amp','speaker','source','headphone'];
-const expectedPitch="You don't need to know a thing about audio equipment to love music.";
+const expectedPitch="A favourite recording can sound quite different on another system.";
 const devices=[
  {name:'desktop',options:{viewport:{width:1365,height:900}}},
  {name:'mobile',options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}
@@ -63,7 +63,8 @@ try {
   assert.ok((await lead.innerText()).startsWith(expectedPitch));
   const font=parseFloat(await lead.evaluate(el=>getComputedStyle(el).fontSize));
   assert.ok(font>=14.4&&font<=17.5,device.name+' hero introduction larger than planned: '+font);
-  assert.equal(await page.locator('.home-quick-links a').count(),3);
+  assert.equal(await page.locator('.home-quick-links a').count(),4);
+  assert.ok(await page.locator('.home-quick-links a[href="/questions/"]').isVisible());
   assert.equal(await page.locator('.home-goal-grid .home-goal-card').count(),6);
   await checkNoErrors(page,errors,device.name+' homepage');
   outcomes.push(device.name+' compact homepage text and hierarchy');

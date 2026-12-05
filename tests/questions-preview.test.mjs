@@ -64,12 +64,14 @@ test('search aliases, accents, multiple terms, category and empty queries',()=>{
   assert.equal(matches('subwoofer high-pass filter','Speakers & Room','high pass',''),true);
   assert.equal(matches('subwoofer','Speakers & Room','',''),true);
 });
-test('normal static production build remains isolated from candidate content',()=>{
+test('canonical package generates candidate Questions through an explicit pending-admission gate, not raw staging files',()=>{
   const build=read('scripts/build-public-site.mjs');
-  assert.doesNotMatch(build.match(/const routes = new Set\(\[[\s\S]*?\]\);/)?.[0]||'missing',/['"]questions['"]/);
+  assert.match(build,/generateQuestionsCandidate\(root,output,analytics\)/);
+  assert.doesNotMatch(build.match(/const routes = new Set\(\[[\s\S]*?\]\);/)?.[0]||'missing',/['"]staging['"]/);
+  assert.equal(JSON.parse(read('staging/questions/release-admission.json')).status,'pending');
+  assert.match(build,/assertQuestionsCandidateBuild/);
   assert.doesNotMatch(read('sitemap.xml'),/\/questions\//);
   assert.ok(!existsSync(path.join(root,'questions','index.html')));
-  assert.doesNotMatch(read('index.html'),/href="\/questions\//);
 });
 
 test('preview overlay adds homepage entry and lesson links without removing original content',async()=>{
@@ -91,18 +93,21 @@ test('preview overlay adds homepage entry and lesson links without removing orig
 });
 
 test('trim pilot uses exact source text and preserves anchors, existing links and scripts',async()=>{
-  const {applyTrim}=await import('../scripts/questions-preview-trim.mjs');
+  const {applyTrim,recoverTrimBaseline}=await import('../scripts/questions-preview-trim.mjs');
   const plan=JSON.parse(read('staging/questions/lesson-trim-pilot.json'));
-  const pages=new Map();
-  for(const patch of plan.patches){
-    const original=pages.get(patch.lesson)||read('decoder/'+patch.lesson+'/index.html');
-    const next=applyTrim(original,patch);
-    assert.notEqual(next,original);
-    assert.throws(()=>applyTrim(next,patch));
-    for(const id of patch.related)assert.ok(doc.articles.some(a=>a.slug===id));
-    pages.set(patch.lesson,next);
+  assert.equal(plan.canonical,true);
+  const lessons=new Set(plan.patches.map(p=>p.lesson));
+  for(const lesson of lessons){
+    const canonical=read('decoder/'+lesson+'/index.html'),patches=plan.patches.filter(p=>p.lesson===lesson);
+    let original=recoverTrimBaseline(canonical,patches);
+    assert.notEqual(original,canonical);
+    for(const p of patches){
+      original=applyTrim(original,p);
+      for(const id of p.related)assert.ok(doc.articles.some(a=>a.slug===id));
+    }
+    assert.equal(original,canonical);
   }
-  assert.equal(pages.size,27);
+  assert.equal(lessons.size,27);
 });
 
 test('site-wide voice calibration patches preserve exact anchors, links, scripts and markup outside selected prose',async()=>{
@@ -177,13 +182,13 @@ test('combined lesson editorial overlay preserves original graphics, media, inte
     const file='decoder/'+lesson+'/index.html';
     const {recoverVoiceBaseline}=await import('../scripts/questions-preview-voice.mjs');
     const canonical=read(file),voicePatches=voice.filter(p=>p.path===file),trimPatches=trims.filter(p=>p.lesson===lesson);
-    const original=recoverVoiceBaseline(canonical,voicePatches);
+    const {recoverTrimBaseline}=await import('../scripts/questions-preview-trim.mjs');
+    const voiceOnly=recoverTrimBaseline(canonical,trimPatches);
+    const original=recoverVoiceBaseline(voiceOnly,voicePatches);
     let next=original;
     for(const p of trimPatches)next=applyTrim(next,p);
     for(const p of voicePatches)next=applyTrim(next,p);
-    let reordered=canonical;
-    for(const p of trimPatches)reordered=applyTrim(reordered,p);
-    assert.equal(reordered,next,lesson+' canonical/overlay ordering parity');
+    assert.equal(canonical,next,lesson+' canonical/overlay ordering parity');
     assert.deepEqual(blocks(next),blocks(original),lesson+' graphics/media/script parity');
     assert.deepEqual(controls(next),controls(original),lesson+' input/media/control parity');
     const integrated=integrateHtml(next,file,doc,links).html;

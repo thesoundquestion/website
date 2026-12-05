@@ -29,7 +29,7 @@ export function extendSitemap(xml,routes){
   return xml.replace('</urlset>',routes.map(r=>'  <url><loc>'+origin+r+'</loc></url>').join('\n')+'\n</urlset>');
 }
 export function sealReleaseCandidate(root,doc){
-  check(path.basename(root)==='questions-release-candidate'&&existsSync(path.join(root,'.questions-preview-only'))&&!lstatSync(root).isSymbolicLink(),'Isolated release candidate marker required');
+  check(['questions-release-candidate','site-dist'].includes(path.basename(root))&&existsSync(path.join(root,'.questions-preview-only'))&&!lstatSync(root).isSymbolicLink(),'Isolated release candidate marker required');
   const pages=[{route:'/questions/',title:'The Questions',description:'Common audio questions explained, with practical examples and supporting evidence.'},...doc.articles.map(a=>({route:'/questions/'+a.slug+'/',title:a.title,description:a.summary}))];
   for(const {route,title,description} of pages){
     const f=path.join(root,route.slice(1),'index.html');
