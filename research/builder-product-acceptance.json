@@ -141,8 +141,15 @@
     },
     {
       "id": "listening-pa-tv",
-      "status": "unverified",
-      "scenario": "TV/HDMI, computer, portable/battery and party/PA playback: exact source/input/output, conversion, amplification and speakers, power supply and practical output; distinguish supported paths and unsupported ones."
+      "status": "passed",
+      "scenario": "TV/HDMI, computer, portable/battery and party/PA playback: exact source/input/output, conversion, amplification and speakers, power supply and practical output; distinguish supported paths and unsupported ones.",
+      "finding": "Fresh TV guide and exact source entry; HDMI ARC/eARC versus optical and ordinary HDMI, exact WiiM Amp Pro, PSB Alpha P5 and Kanto REN, unsuitable documented input evidence retained rather than substituted, owned amplifier quantity retained, computer to single QSC K12.2 PA, Electro-Voice Bluetooth without signal cable, actual speaker quantity and price, manual portable battery/charging and reception uncertainty, no invented battery certification, reload retains changed use and equipment. 1365/390/320 px; LISTENING_USE_ACCEPTANCE_OK all three widths. Scoped functional acceptance, not universal physical/electrical compatibility or guarantee of actual speaker output. All technical candidate checks passed.",
+      "evidence": {
+        "browserTest": "tests/listening-use-acceptance.browser.mjs",
+        "scenario": "Fresh TV guide and exact source entry; HDMI ARC/eARC versus optical and ordinary HDMI, exact WiiM Amp Pro, PSB Alpha P5 and Kanto REN, unsuitable documented input evidence retained rather than substituted, owned amplifier quantity retained, computer to single QSC K12.2 PA, Electro-Voice Bluetooth without signal cable, actual speaker quantity and price, manual portable battery/charging and reception uncertainty, no invented battery certification, reload retains changed use and equipment. 1365/390/320 px; LISTENING_USE_ACCEPTANCE_OK all three widths.",
+        "validatedCommit": "5c9d306a8864684c70105d129fe32cad07d04966",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47451419660"
+      }
     },
     {
       "id": "creating-vocal",
@@ -242,8 +249,15 @@
     },
     {
       "id": "guide-and-specialist-parity",
-      "status": "unverified",
-      "scenario": "Every advertised guide/goal links to the relevant complete Builder workflow; specialist tools and Compare reuse exact IDs and do not substitute or drop core components."
+      "status": "passed",
+      "scenario": "Every advertised guide/goal links to the relevant complete Builder workflow; specialist tools and Compare reuse exact IDs and do not substitute or drop core components.",
+      "finding": "All fifteen advertised guide goals traversed from fresh forms at 1365/390/320 px, fourteen equipment goals link to relevant Builder, educational-only learn goal retains lesson links. Headphone complete chain, exact catalogue Compare/back for HD650, Yamaha A-S301 and QSC K12.2, original source and downstream gear preserved; selected guide intent for vocal USB, songwriter Hi-Z, electronic drums, band combined tracks, remote guests, game audio and live monitors; no invented exact models. GUIDE_GOAL_OK for all 45 goal/width combinations and GUIDE_SPECIALIST_PARITY_OK three widths. Existing independent digital, vinyl, Creating and specialist return suites also pass. Scoped functional acceptance, not universal physical/electrical compatibility or guarantee of actual speaker output. All technical candidate checks passed.",
+      "evidence": {
+        "browserTest": "tests/guide-specialist-parity.browser.mjs",
+        "scenario": "All fifteen advertised guide goals traversed from fresh forms at 1365/390/320 px, fourteen equipment goals link to relevant Builder, educational-only learn goal retains lesson links. Headphone complete chain, exact catalogue Compare/back for HD650, Yamaha A-S301 and QSC K12.2, original source and downstream gear preserved; selected guide intent for vocal USB, songwriter Hi-Z, electronic drums, band combined tracks, remote guests, game audio and live monitors; no invented exact models. GUIDE_GOAL_OK for all 45 goal/width combinations and GUIDE_SPECIALIST_PARITY_OK three widths. Existing independent digital, vinyl, Creating and specialist return suites also pass.",
+        "validatedCommit": "5c9d306a8864684c70105d129fe32cad07d04966",
+        "workflowRun": "https://github.com/thesoundquestion/website/actions/runs/47451419660"
+      }
     }
   ]
 }

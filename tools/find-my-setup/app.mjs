@@ -117,17 +117,25 @@ function render(plan,answers={},manual=true){
   const first=plan.learn[0];
   if(first)row.append(makeLink(first.href,'Start with this explanation →','button button-primary'));
   row.append(makeLink('/system-check/','Check amplifier and speaker headroom if relevant →','goal-secondary-link'));
+ } else if(plan.goalId==='tv'){
+  const row=add(result,'section','goal-builder-handoff');
+  add(row,'h3','','Build your television audio path');
+  add(row,'p','','Choose the actual TV model and its audio output, then the receiving device. HDMI ARC, optical and analogue are different connections; no model or compatibility is assumed.');
+  row.append(makeLink('/system-builder/digital/?use=tv','Build my TV setup →','button button-primary'));
  } else if(plan.next==='builder'){
   const row=add(result,'section','goal-builder-handoff');
   add(row,'h3','','Ready to explore a listening setup?');
   add(row,'p','','System Builder handles supported home listening paths. These guide answers are not silently entered into it; review your actual gear and choices there.');
   row.append(makeLink(guideBuilderHref(plan.goalId,answers),'Continue to Listening Builder with my choices →','button button-primary'));
   row.append(makeLink('/system-check/','Or check amp and speaker headroom →','goal-secondary-link'));
- } else if(plan.goalId==='tv'||plan.goalId==='headphones'){
+ } else if(plan.goalId==='headphones'){
   const row=add(result,'section','goal-builder-handoff');
   add(row,'h3','','Explore a listening system');
   add(row,'p','','The Listening Builder covers speakers, amplifiers, room choices and headphones. Your guide answers are not silently applied; choose the actual equipment and requirements there.');
-  row.append(makeLink(guideBuilderHref(plan.goalId,answers),'Continue to Listening Builder →','button button-primary'));
+  const headphoneSetup=new URLSearchParams({listen:'headphones'});
+  if(['phone','computer'].includes(answers.source))headphoneSetup.set('player',answers.source);
+  row.append(makeLink('/system-builder/digital/?'+headphoneSetup,'Build my headphone setup →','button button-primary'));
+  row.append(makeLink(guideBuilderHref(plan.goalId,answers),'Continue to Listening Builder →','goal-secondary-link'));
   if(plan.goalId==='headphones')row.append(makeLink('/system-check/compare/?type=headphone_amplifier','Compare headphone amplifier output ratings →','goal-secondary-link'));
  } else if(['vocal','songwriter','drums','band','stream','podcast','live'].includes(plan.goalId)){
   const row=add(result,'section','goal-builder-handoff');
@@ -139,6 +147,17 @@ function render(plan,answers={},manual=true){
   if(plan.goalId==='stream'&&['one','two'].includes(answers.people))setup.set('count',answers.people==='one'?'1':'2');
   if(plan.goalId==='drums'&&answers.kit==='acoustic'&&answers.control==='stereo')setup.set('count','2');
   if(plan.goalId==='live'&&answers.show==='speech')setup.set('count','1');
+  if(plan.goalId==='live'&&answers.monitor==='yes')setup.set('monitors','1');
+  if(plan.goalId==='podcast'&&answers.guests==='remote'){setup.set('count','1');setup.set('remote','1');}
+  if(plan.goalId==='stream'&&answers.people==='remote'){setup.set('count','1');setup.set('remote','1');}
+  if(plan.goalId==='stream'&&answers.kind==='game')setup.set('desktop','software');
+  if(plan.goalId==='songwriter'&&['separate','blended'].includes(answers.method)){
+    setup.set('tracks',answers.method==='separate'?'1':'0');
+    if(answers.instrument==='electric'){setup.set('count','1');setup.set('direct','hiz');}
+  }
+  if(plan.goalId==='songwriter'&&answers.method==='overdub')setup.set('count','1');
+  if(plan.goalId==='drums'&&answers.kit==='electronic'){setup.set('count','0');setup.set('direct','stereo');}
+  if(plan.goalId==='band'&&['live','rehearsal'].includes(answers.method))setup.set('tracks',answers.method==='live'?'1':'0');
   row.append(makeLink('/system-builder/creating/?goal='+encodeURIComponent(plan.goalId)+(setup.size?'&'+setup.toString():''),'Continue to Creating Builder →','button button-primary'));
  }
  const end=add(result,'p','goal-result-foot','Equipment types are educational starting points, not verified compatibility or product recommendations. We do not calculate prices or send your choices to a server.');

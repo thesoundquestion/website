@@ -414,4 +414,15 @@ if(memory.saved?.extra?.costBook)costBook=memory.saved.extra.costBook;
 memory.restore(['sb-purpose-select','sb-price-region','sb-price-preference']);
 const requested=new URLSearchParams(location.search).get('goal');
 if(requested&&CREATING_GOALS[requested])mode.value=requested;
-showMode().then(()=>{const q=new URLSearchParams(location.search);const n=Number(q.get('count'));if(q.has('count')&&Number.isInteger(n)&&n>=1&&n<=32)countInput.value=String(n);if(['auto','usb','xlr','camera_trs','phone_trrs'].includes(q.get('route')))route.value=q.get('route');if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';memory.restore();syncSlots();syncDirect();if((requested||memory.saved?.extra?.hasRun)&&catalog)refreshPlan(false);});
+showMode().then(()=>{
+ const q=new URLSearchParams(location.search),n=Number(q.get('count'));
+ if(q.has('count')&&Number.isInteger(n)&&n>=0&&n<=32&&(n>0||['hiz','line','stereo'].includes(q.get('direct'))))countInput.value=String(n);
+ if(['auto','usb','xlr','camera_trs','phone_trrs'].includes(q.get('route')))route.value=q.get('route');
+ if(['1','0'].includes(q.get('tracks')))tracks.checked=q.get('tracks')==='1';
+ if(['hiz','line','stereo'].includes(q.get('direct'))){directCount.value='1';$('sb-direct-type-0').value=q.get('direct');$('sb-direct-sources').open=true;}
+ if(['podcast','stream'].includes(mode.value)&&q.get('remote')==='1')$('sb-remote-guest').value='remote';
+ if(mode.value==='stream'&&q.get('desktop')==='software')$('sb-desktop-audio').value='software';
+ if(mode.value==='live'&&q.get('monitors')==='1')$('sb-live-monitors').value='1';
+ memory.restore();syncSlots();syncDirect();
+ if((requested||memory.saved?.extra?.hasRun)&&catalog)refreshPlan(false);
+});
