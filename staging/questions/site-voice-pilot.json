@@ -6,8 +6,8 @@
       "path": "index.html",
       "id": "home-opening",
       "before": "You don't need to know a thing about audio equipment to love music. But why does one recording move you, why do two speakers sound different, and when is more expensive gear actually worth it? Follow the sound from the moment it's made to the moment you hear it, and discover what shapes the experience along the way.",
-      "after": "Why does a favourite recording sound so good on one system and so different on another? We'll follow the music from the performance to your ears and figure out what the gear, the recording and the room are actually doing. You don't need to know a thing about audio to get started.",
-      "preserve": "Shared listening experience, novice invitation, full signal-chain premise; no invented personal anecdote. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+      "after": "A favourite recording can sound quite different on another system. We'll follow the music from the performance to your ears and explore what the recording, gear and room each contribute. Whether you're new to audio or have listened for years, the aim is to help you make sense of what you hear and form your own opinions.",
+      "preserve": "Shared listening experience, novice invitation, full signal-chain premise; no invented personal anecdote. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "decoder/index.html",
@@ -20,22 +20,22 @@
       "path": "decoder/index.html",
       "id": "lessons-evidence",
       "before": "We distinguish established principles from published specifications, illustrative examples, measurements and personal listening impressions. Technical detail is available when you want it, not required to get the main answer.",
-      "after": "We'll look at what the specs tell us, what we can measure, and what we might actually hear. Those aren't necessarily the same thing. And whether you prefer the sound is a separate question. We'll keep the technical detail there for when you want it.",
-      "preserve": "Distinguish spec, measurement, audibility and preference; preserve explicit illustration labels and methodological notes in individual lessons."
+      "after": "We'll look at what specs describe, what measurements can establish and what we might hear. If your experience seems at odds with a number, we'll look at the conditions rather than dismiss either. Which sound you prefer is a separate question. Technical detail is there when you want it.",
+      "preserve": "Distinguish spec, measurement, audibility and preference; preserve explicit illustration labels and methodological notes in individual lessons. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "labs/index.html",
       "id": "labs-opening",
       "before": "Whether your playlist leans toward Dancing Queen or heavy guitar riffs, understanding audio is one thing. Hearing the result is another. Our listening labs use real musical performances, deliberate production choices and carefully explained comparisons to explore what changes the sound.",
-      "after": "We can talk about what changes the sound all day, but what does that actually sound like? Whether it's Dancing Queen or a big guitar riff, try listening to the examples here. We've used real performances and deliberate changes to the audio so you can hear the difference for yourself and explore what might be causing it.",
-      "preserve": "Musical reference, real performances, deliberately changed audio, comparison purpose. No statement that everyone can discriminate."
+      "after": "Try real performances and deliberately changed recordings to explore what makes a difference to the sound. You may hear something you didn't expect, or find less difference than you anticipated. Neither outcome is a verdict on your hearing. We'll explain what changed and what each comparison can tell us.",
+      "preserve": "Musical reference, real performances, deliberately changed audio, comparison purpose. No statement that everyone can discriminate. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "labs/index.html",
       "id": "labs-abx",
       "before": "The ABX Lab brings blind-listening games together in one place: Training, Challenge and Advanced. They are for curiosity, enjoyment and community discussion, not a scientific test of your hearing.",
-      "after": "Curious whether you can tell two versions apart without knowing which is which? Try the ABX Lab. You can start with Training or try the Challenge and Advanced games. It's a way to have a little fun and learn about listening comparisons, not a scientific test of your hearing.",
-      "preserve": "All three modes and nonclinical, nonscientific qualification; no cues about identities."
+      "after": "Try identifying two versions without knowing which is which. Start with Training or try Challenge and Advanced. ABX is a way to investigate whether you can distinguish these examples under these conditions, not a scientific assessment of your hearing or a preference test.",
+      "preserve": "All three modes and nonclinical, nonscientific qualification; no cues about identities. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "tools/index.html",
@@ -48,8 +48,8 @@
       "path": "library/index.html",
       "id": "library-opening",
       "before": "Find the free handbook, the technical and listening glossaries, curated music notes, hands-on MP3 and blind listening tests, and explanations behind the experiments. For the best of both worlds, each reference connects the explanations with practical lessons or listening examples.",
-      "after": "Come back here when you run into an unfamiliar term, need a reference or want to know how we put an experiment together. You'll find our free handbook, glossaries, music notes and listening comparisons.",
-      "preserve": "All existing reference types retained; explicit MP3 and blind test labels remain on corresponding cards. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+      "after": "Come back here when an unfamiliar term, a specification or a listening experience raises a question. Our free handbook, glossaries, music notes and experiment methods help you explore the evidence behind an explanation without needing to agree with our preferences.",
+      "preserve": "All existing reference types retained; explicit MP3 and blind test labels remain on corresponding cards. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "about/index.html",
@@ -643,15 +643,15 @@
       "path": "journey/index.html",
       "id": "voice-journey-intro",
       "before": "A song isn't just a file or a pair of speakers. It starts with people and sounds, gets shaped into a recording, travels through a playback system, and finally reaches you. Here's the whole story in everyday language.",
-      "after": "By the time a song reaches your ears, quite a bit has happened to it. Somebody played or created the sound, somebody put a recording together, and now we're playing it back through our gear in our room. Follow the music through each of those steps and see what could be making a difference along the way.",
-      "preserve": "Retain end-to-end chain, people/electronic creation and listening context."
+      "after": "By the time a song reaches your ears, a performance or sound has been captured or created, a recording put together and the result played through your gear. If a song sounds different from what you remember, several of those stages could explain it. Follow each one to see what changes.",
+      "preserve": "Retain end-to-end chain, people/electronic creation and listening context. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "journey/index.html",
       "id": "voice-journey-performance",
       "before": "The way a drummer hits a cymbal, how a singer shapes a phrase, or where a guitarist picks a string all affect the sound. Two musicians playing the same notes can make a song feel completely different. A performance can leave you all shook up before anyone even checks a speaker specification.",
-      "after": "Listen to the way a drummer hits a cymbal, the way a singer phrases a line or where a guitarist picks the string. Two people can play the very same notes and give you quite a different feeling. You could be all shook up before we've even talked about the gear.",
-      "preserve": "Keep musical reference, performance variables and distinction from equipment."
+      "after": "Listen to the way a drummer hits a cymbal, a singer phrases a line or a guitarist picks the string. Two musicians can play the same notes and give you quite a different feeling, before we've even talked about the gear.",
+      "preserve": "Keep musical reference, performance variables and distinction from equipment. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "connect/index.html",
@@ -685,8 +685,8 @@
       "path": "system-builder/digital/index.html",
       "id": "voice-digital-dac",
       "before": "A DAC changes digital audio into an analogue signal. If the player or amplifier already does that, you may not need another box.",
-      "after": "Somewhere in a digital setup the numbers have to become an analogue signal. That's the DAC's job. If your player or amp is already doing that, you may not need a separate one.",
-      "preserve": "Retain conversion function and optional separate DAC."
+      "after": "A DAC turns digital samples into an analogue signal. Your player or amp may already do that. A separate DAC can be useful for connections or a specific performance limitation, but you don't need another one simply because the source is digital.",
+      "preserve": "Retain conversion function and optional separate DAC. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "system-builder/digital/index.html",
@@ -699,8 +699,8 @@
       "path": "system-builder/vinyl/index.html",
       "id": "voice-vinyl-intro",
       "before": "Choose the record player and where you want the music to play. We will tell you which parts can work together, what is missing and how to fix the connection. This checks connections, not whether your whole system will sound good.",
-      "after": "Let's start with the turntable and where you want to hear the music. We'll work through what can connect to what, whether you're missing anything and which connection to use. This is a check of the connections, not a verdict on how good the whole system will sound.",
-      "preserve": "Preserve compatibility scope and no sound quality guarantee."
+      "after": "Start with the turntable and where you want to hear the music. We'll check which pieces of gear can connect, what you may be missing and which route to use. An external phono stage isn't compulsory if you already have a suitable one. A connection check isn't a verdict on how the system will sound.",
+      "preserve": "Preserve compatibility scope and no sound quality guarantee. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "system-builder/vinyl/index.html",
@@ -727,22 +727,22 @@
       "path": "system-check/index.html",
       "id": "voice-system-check-intro",
       "before": "Can your amp handle the loudest hits at your seat? Be careful what you wish for when turning it up: the final countdown to a big chorus can demand more output than the average verse suggests. That doesn't mean you need a bigger amplifier if yours already handles the peaks cleanly. Find out what your speakers ask for and what an upgrade would buy you.",
-      "after": "The music is playing comfortably, then the drums come in and the whole thing gets a little louder. Does your amp have enough clean output for that big chorus? We'll look at what your speakers ask for at your listening distance, and what extra power could give you. If your amp already handles those peaks comfortably, a bigger one isn't necessarily going to help.",
-      "preserve": "Retain peak demand, distance, clean output and no-upgrade outcome; original pun intentionally not forced here."
+      "after": "If loud drum hits sound strained, your amp may be running out of clean output, but speakers and their load matter too. We'll estimate what your speakers ask for at your listening distance. A bigger amp may help if clean power is the limit; the estimate isn't a diagnosis of the sound you heard.",
+      "preserve": "Retain peak demand, distance, clean output and no-upgrade outcome; original pun intentionally not forced here. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "system-check/index.html",
       "id": "voice-system-check-provisional",
       "before": "A known amplifier and speaker can have useful published and independently discussed output evidence even when there is no fully validated continuous-power test. This is a provisional estimate, not a guaranteed clean level.",
-      "after": "Sometimes we've got some useful published information or independent output evidence for a particular amp and speaker, but not a fully validated continuous-power test. We can still give you an illustrative estimate using that evidence. It isn't a guaranteed clean output level.",
-      "preserve": "Retain evidence status and explicit provisional uncertainty."
+      "after": "Some amps have useful published or independently measured output information without a validated continuous-power test. We can estimate from that evidence without assuming the amp is inadequate. Check the conditions; the estimate isn't a guaranteed clean output level.",
+      "preserve": "Retain evidence status and explicit provisional uncertainty. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "system-check/subwoofer/index.html",
       "id": "voice-subwoofer-intro",
       "before": "Find out whether your amplifier or powered speakers have an appropriate connection to your subwoofer, which cable to use, and whether the main speakers will have their bass reduced.",
-      "after": "Got a sub you'd like to add to your system? We'll check which connection is suitable for your amp or powered speakers and the sub, and which cable that requires. We'll also check whether that setup actually takes some of the low end away from your main speakers or simply adds bass alongside them.",
-      "preserve": "Retain wiring, cable and main high-pass distinction."
+      "after": "Adding a sub may give you more bass without reducing the work your main speakers do. We'll check the connection and cable your gear supports, then whether its actual filtering takes some bass away from the mains or simply adds bass alongside them.",
+      "preserve": "Retain wiring, cable and main high-pass distinction. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "system-check/subwoofer/index.html",
@@ -804,22 +804,22 @@
       "path": "labs/formats/index.html",
       "id": "voice-format-lab",
       "before": "No technical knowledge needed. Your phone, computer or headphones are enough to try it. Headphones can make small differences easier to notice.",
-      "after": "Try it on whatever you normally listen through. Headphones may make some smaller differences easier to pick out. You don't need to know anything about codecs.",
-      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+      "after": "Try it on your usual system. Headphones may make some smaller differences easier to hear. If you can't tell the versions apart, that's useful information about these recordings and your listening conditions, not a verdict on every MP3 or your ability to hear.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "labs/four-speaker-test/index.html",
       "id": "voice-speaker-lab",
       "before": "Four speakers play the same minute of music. Switch between the recordings and see if matching their levels changes which one you prefer.",
-      "after": "We've recorded the same minute of music through four speakers. Listen at matched levels first, then see whether your preference changes when you hear the original levels.",
-      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+      "after": "We've recorded the same minute of music through four speakers. Start at matched levels, then try the smaller 2–4 kHz reference band, and restore original recorded levels last. A change in preference can help you explore the role of level without invalidating what you liked.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "library/behind-the-experiments/index.html",
       "id": "voice-methods",
       "before": "The listening pages let you hear a difference. This is where we explain what changed, what we measured, how blind comparisons work, and what we can reasonably conclude. The goal isn't to crown a winner. It's to make the cause of an audible change easier to understand.",
-      "after": "If you notice a difference in one of our listening tests, what's actually changed? Here are the methods, measurements and limitations behind the examples, including how the blind comparisons work. We're interested in what the results tell us, not in declaring a winner.",
-      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+      "after": "What changed in a listening test, and what else could explain what you heard? Here are the methods, measurements and limitations behind our examples and blind comparisons. Use them to decide what each result establishes, rather than to declare a winner.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "library/make-audio-make-sense/index.html",
@@ -832,15 +832,15 @@
       "path": "system-check/compare/index.html",
       "id": "voice-compare",
       "before": "Put a model you already own next to one you're considering. Compare the relevant specifications for twelve equipment types, from amplifier power and speaker sensitivity to microphone pickup patterns, recording channels and actual input/output connections. Missing or unverified information stays clearly marked, not guessed.",
-      "after": "Put the gear you've got next to something you're considering. We cover twelve equipment types, from amps and speakers to microphones and recording gear, with the specs and connections that matter for each. Missing or unverified information stays marked, rather than guessed.",
-      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+      "after": "Compare the gear you own with something you're considering. Across twelve equipment types, we'll show the relevant specs, test conditions and connections. A better number may solve a real limitation, or make no practical difference to your use. Missing or unverified information stays marked.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "system-check/powered/index.html",
       "id": "voice-powered",
       "before": "See what published acoustic output ratings suggest about your listening distance. This checks loudness evidence, not internal amplifier watts.",
-      "after": "How much sound can your powered speakers deliver where you sit? We'll estimate that using published acoustic output ratings, rather than the wattage of the amps inside them.",
-      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+      "after": "How much sound can your powered speakers deliver at your seat? We'll estimate from acoustic output ratings, not the wattage of the amps inside. A peak rating alone can't establish sustained clean output, and missing evidence doesn't mean the speakers are inadequate.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "tools/chain-check-preview/index.html",
@@ -860,8 +860,8 @@
       "path": "tools/find-my-setup/index.html",
       "id": "voice-find",
       "before": "Building your first stereo? Unsure whether your amplifier works with your speakers? Starting with vinyl or digital music? You shouldn't have to walk 500 miles through gear reviews to find a sensible starting point. Choose your question and get a practical path, with everyday explanations and clear notes about what still needs checking.",
-      "after": "Start with what you want to do: put a stereo together, check the gear you have, play records or listen to digital music. We'll help you find a useful starting point without walking 500 miles through gear reviews, and explain what still needs checking.",
-      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+      "after": "Start with what you want to do: put a stereo together, check the gear you have, play records or listen to digital music. We'll help you find a starting point and explain what still needs checking, including whether your existing gear might already do the job.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {
       "path": "tools/recommend-gear/index.html",
