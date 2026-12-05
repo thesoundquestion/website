@@ -750,6 +750,125 @@
       "before": "Use specifications from both manuals. These entries can identify an unsuitable connection, but they cannot certify arbitrary hardware as electrically safe.",
       "after": "Use the specs from both equipment manuals. We can help flag a connection that isn't suitable, but these entries can't certify arbitrary hardware as electrically safe. If the manuals don't establish compatibility, check with the manufacturers before connecting it.",
       "preserve": "Preserve safety limit, add manufacturer check."
+    },
+    {
+      "path": "decoder/audiophile-glossary/index.html",
+      "id": "voice-glossary",
+      "before": "Reviewers say music is <em>holographic</em>, <em>punchy</em>, <em>muddy</em>, or <em>effortless</em>. These words describe impressions, not measurements. Here’s what people usually mean, the sounds to listen for, and how recordings and equipment could be involved.",
+      "after": "When someone describes a system as <em>holographic</em>, <em>punchy</em>, <em>muddy</em> or <em>effortless</em>, what are they hearing? These are descriptions of sound, not measurements. We'll look at what people generally mean and what might be creating that impression.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "decoder/ohms-law/index.html",
+      "id": "voice-ohm",
+      "before": "The <strong>load</strong> is the electrical thing an amplifier is driving. In this teaching example, imagine connecting one simple 8-ohm resistor and then a 4-ohm resistor, asking the amplifier to keep the same 8 volts across each. These resistors stand in for the speaker's electrical demand; real speakers are more complicated.",
+      "after": "The <strong>load</strong> is what the amp is driving. For this example we'll use an 8-ohm resistor, then a 4-ohm resistor, with the same 8 volts across each. A real speaker is a more complicated load, but the resistors make the relationship easy to see.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "decoder/quick-reference/index.html",
+      "id": "voice-quick",
+      "before": "This is one stop along the sound journey. Find out what the numbers on amplifier and speaker listings mean for music, what might matter when buying, and which differences are simply a matter of taste. Start with everyday explanations, then go deeper when you're curious.",
+      "after": "Looking up a spec on an amp or speaker? Here's what the number means, what it might tell you about your system, and what it doesn't. The full lessons are there if you want to dig deeper.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "decoder/technical-glossary/index.html",
+      "id": "voice-technical",
+      "before": "Watts, ohms, gain, harmonics, bit depth. You see these words on equipment and in reviews. Here's what they mean, with ordinary examples first and deeper explanations one click away.",
+      "after": "Watts, ohms, gain, harmonics, bit depth. Here's what those terms mean in everyday language, with examples and links to the fuller explanations.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "lab/index.html",
+      "id": "voice-mix-lab",
+      "before": "Same musicians, same notes, same 30 seconds. Hear how changing a mix can make a band feel crowded, comfortable or larger than the space between your speakers.",
+      "after": "The musicians, notes and 30 seconds of music haven't changed. Only the mix has. Listen to how the space between and around the instruments changes from one version to the next.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "lab/mastering/index.html",
+      "id": "voice-mastering-lab",
+      "before": "We built one stereo mix from 33 separate recorded parts (called stems), then mastered that exact recording three ways. Hear how processing changes the music's loud-and-quiet contrasts, from a more natural version to an extreme example of the “loudness war,” where making music consistently loud can cost it some punch and expression.",
+      "after": "We took 33 recorded parts (stems), put them together in one stereo mix, and mastered that same mix three ways. Listen to the quieter passages and the big hits as we make the recording progressively louder and denser. The extreme version illustrates the “loudness war.”",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "labs/abx/index.html",
+      "id": "voice-abx-intro",
+      "before": "You hear reference A, reference B, and a mystery X. Listen as many times as you like, then guess whether X is A or B. No account, no expensive equipment, no golden-ear credentials required.",
+      "after": "Listen to A and B, then try X. Is X the same as A or B? Take as much time as you need and replay them as often as you like. No account or special gear required.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "labs/formats/index.html",
+      "id": "voice-format-lab",
+      "before": "No technical knowledge needed. Your phone, computer or headphones are enough to try it. Headphones can make small differences easier to notice.",
+      "after": "Try it on whatever you normally listen through. Headphones may make some smaller differences easier to pick out. You don't need to know anything about codecs.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "labs/four-speaker-test/index.html",
+      "id": "voice-speaker-lab",
+      "before": "Four speakers play the same minute of music. Switch between the recordings and see if matching their levels changes which one you prefer.",
+      "after": "We've recorded the same minute of music through four speakers. Listen at matched levels first, then see whether your preference changes when you hear the original levels.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "library/behind-the-experiments/index.html",
+      "id": "voice-methods",
+      "before": "The listening pages let you hear a difference. This is where we explain what changed, what we measured, how blind comparisons work, and what we can reasonably conclude. The goal isn't to crown a winner. It's to make the cause of an audible change easier to understand.",
+      "after": "If you notice a difference in one of our listening tests, what's actually changed? Here are the methods, measurements and limitations behind the examples, including how the blind comparisons work. We're interested in what the results tell us, not in declaring a winner.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "library/make-audio-make-sense/index.html",
+      "id": "voice-handbook",
+      "before": "Understand the terms you encounter from recording to listening, and learn what an audio specification can tell you.",
+      "after": "Keep this handy when you run into an unfamiliar audio term or spec. It follows the music from recording to playback and explains what those numbers mean.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "system-check/compare/index.html",
+      "id": "voice-compare",
+      "before": "Put a model you already own next to one you're considering. Compare the relevant specifications for twelve equipment types, from amplifier power and speaker sensitivity to microphone pickup patterns, recording channels and actual input/output connections. Missing or unverified information stays clearly marked, not guessed.",
+      "after": "Put the gear you've got next to something you're considering. We cover twelve equipment types, from amps and speakers to microphones and recording gear, with the specs and connections that matter for each. Missing or unverified information stays marked, rather than guessed.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "system-check/powered/index.html",
+      "id": "voice-powered",
+      "before": "See what published acoustic output ratings suggest about your listening distance. This checks loudness evidence, not internal amplifier watts.",
+      "after": "How much sound can your powered speakers deliver where you sit? We'll estimate that using published acoustic output ratings, rather than the wattage of the amps inside them.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "tools/chain-check-preview/index.html",
+      "id": "voice-chain-preview",
+      "before": "Start with the equipment you want to use. We'll distinguish documented capacity, known limits and information that still needs checking. We do not certify safe wiring or predict sound quality.",
+      "after": "Pick the gear you want to use together. We'll show what its documentation tells us, where the limits are and what we still need to check. This isn't a safety certification or a prediction of sound quality.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "tools/equipment-comparison-preview/index.html",
+      "id": "voice-comparison-preview",
+      "before": "Choose two products of the same type. We'll show the documented differences, missing information and what the figures actually mean. This is a specification comparison, not a sound-quality ranking or a compatibility guarantee.",
+      "after": "Compare two pieces of the same kind of gear. We'll explain the documented differences and point out any missing information. The specs alone won't tell us which one you'll prefer, and this isn't a compatibility guarantee.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "tools/find-my-setup/index.html",
+      "id": "voice-find",
+      "before": "Building your first stereo? Unsure whether your amplifier works with your speakers? Starting with vinyl or digital music? You shouldn't have to walk 500 miles through gear reviews to find a sensible starting point. Choose your question and get a practical path, with everyday explanations and clear notes about what still needs checking.",
+      "after": "Start with what you want to do: put a stereo together, check the gear you have, play records or listen to digital music. We'll help you find a useful starting point without walking 500 miles through gear reviews, and explain what still needs checking.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "tools/recommend-gear/index.html",
+      "id": "voice-recommend",
+      "before": "Can't find your amplifier, speakers, headphones, DAC or other audio equipment in our tools? Tell us the <strong>brand and exact model</strong>. We'll use your suggestion as a starting point for researching its specifications.",
+      "after": "If we're missing a piece of gear you use, send us the <strong>brand and exact model</strong>. That gives us somewhere to start researching its specs.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
     }
   ]
 }
