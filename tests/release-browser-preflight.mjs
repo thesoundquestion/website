@@ -210,13 +210,29 @@ try {
   await page.locator('#sb-purpose-tracks').check();
   await page.locator('#sb-purpose-form button[type="submit"]').click();
   await page.waitForFunction(()=>!document.querySelector('#sb-purpose-result')?.hidden,null,{timeout:15000});
+  const incompletePodcast=await page.locator('#sb-purpose-result-body .sb-build-workflow').innerText();
+  assert.match(incompletePodcast,/Select or verify every individual source before treating this as a complete recording path/);
+  assert.match(incompletePodcast,/Microphone [12] — model not selected/);
+  const owned=page.locator('.sb-own-equipment');
+  if(!await owned.evaluate(el=>el.open))await owned.locator('summary').click();
+  await page.locator('#sb-purpose-input').selectOption('research/audio_interface/maudio-mtrack-duo');
+  await page.locator('#sb-role-state-capture').selectOption('retained');
+  const micSlots=page.locator('#sb-source-slots');
+  if(!await micSlots.evaluate(el=>el.open))await micSlots.locator('summary').click();
+  for(const [i,label,model] of [[1,'Host','research/microphone/shure-sm58'],[2,'Guest','research/microphone/shure-sm57']]){
+    await page.locator('#sb-slot-position-'+i).fill(label);
+    await page.locator('#sb-slot-model-'+i).selectOption(model);
+  }
+  await page.locator('#sb-purpose-form button[type="submit"]').click();
   const podcastExplanation=await page.locator('#sb-purpose-result-body .sb-build-workflow').innerText();
   assert.match(podcastExplanation,/How will this setup work\?/);
-  assert.match(podcastExplanation,/by XLR cable/);
-  assert.match(podcastExplanation,/this setup uses their XLR outputs/);
+  assert.match(podcastExplanation,/Host — Shure SM58 → physical input [12]/);
+  assert.match(podcastExplanation,/Guest — Shure SM57 → physical input [12]/);
+  assert.equal(new Set([...podcastExplanation.matchAll(/physical input (\d+)/g)].map(m=>m[1])).size,2);
+  assert.match(podcastExplanation,/each named source reaches its own recording track/);
   assert.match(podcastExplanation,/M-Track Duo/);
   assert.match(podcastExplanation,/headphone output/);
-  assert.doesNotMatch(podcastExplanation,/extra software routing|multiple USB microphones on Windows/);
+  assert.doesNotMatch(podcastExplanation,/model not selected|extra software routing|multiple USB microphones on Windows/);
   assert.ok(await page.locator('#sb-purpose-result-body .sb-build-workflow-sources a').count()>=2);
   await checkNoErrors(page,errors,device.name+' podcast monitoring instructions');
   outcomes.push(device.name+' two-mic podcast: XLR capture, separate tracks and monitoring explanation');
