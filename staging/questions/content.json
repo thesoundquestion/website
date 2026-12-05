@@ -126,7 +126,7 @@
           "title": "What do those ohm numbers tell us?",
           "paragraphs": [
             "A speaker doesn't present the same electrical load at every frequency. That number is a nominal (approximate) impedance rating, not a constant resistance. Some notes can ask considerably more current of the amplifier than others.",
-            "For an ideal test resistance at the same voltage, a 4-ohm load draws twice the current of an 8-ohm load. A real speaker also has frequency-dependent electrical phase, so even its minimum impedance doesn't tell the whole story. Don't assume that every amplifier is safe with every 4-ohm speaker."
+            "For an ideal test resistance at the same voltage, a 4-ohm load draws twice the current of an 8-ohm load. In a real speaker, the timing relationship between voltage and current (electrical phase) also changes with frequency. Even its minimum impedance doesn't tell the whole story. Don't assume that every amplifier is safe with every 4-ohm speaker."
           ],
           "sources": [
             "bench"
@@ -314,7 +314,7 @@
         {
           "title": "Where could the difference come from?",
           "paragraphs": [
-            "A scratched disc or old CD-R may cause glitches or dropouts. Error correction or concealment can also keep a problem inaudible: the Marantz CD5004 test detected interpolated errors before audible glitches appeared. Smooth playback doesn't necessarily establish identical recovered samples.",
+            "A scratched disc or old CD-R may cause glitches or dropouts. Error correction can recover data; concealment can approximate missing samples. The Marantz CD5004 test detected interpolated samples before audible glitches appeared. Smooth playback doesn't necessarily establish identical recovered samples.",
             "If two players deliver identical digital samples, the musical information is the same. Timing errors (jitter) and how the receiving DAC handles them are separate questions. A measured interface timing difference doesn't establish that you'll hear a difference through the same DAC.",
             "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response.",
             "A Peachtree iDac bench test found different timing-related artefacts at its analogue output with a 16-bit, 44.1 kHz jitter-test signal over optical and USB. Both the interface and source changed, so the test doesn't isolate the cable or establish audibility."
@@ -886,7 +886,7 @@
         {
           "title": "What does the research show?",
           "paragraphs": [
-            "Welti and Devantier (2006) compared configurations using measured room responses. The best pair without further optimization reduced seat-to-seat variation in one room, but increased it in another. Optimizing that second room's pair reduced the variation below its single-sub reference, with about 2.6 dB less mean output.",
+            "Welti and Devantier (2006) compared configurations using measured room responses. The best pair without further optimization reduced seat-to-seat variation in one room, but increased it in another. Optimizing that second room's pair reduced the variation below its single-sub reference, with about 2.6 dB less average output across the tested seats.",
             "The study measures bass consistency, not which setup everyone likes best. The configuration with the smoothest spread across seats may also sacrifice some output."
           ],
           "sources": [
@@ -899,7 +899,9 @@
             "Try practical positions for the existing sub and check more than one seat. If measuring separate sub responses for alignment, use the same timing reference for every sweep so you can compare when the sound arrives. Adjust delay and gain if supported, then measure the combined result across the seats. Compare at similar overall levels.",
             "If you're happy with the bass at one seat, more even coverage may not be your priority. Decide whether you want consistency elsewhere or the existing sub is running out of clean output. More power alone may do little for a deep cancellation."
           ],
-          "sources": []
+          "sources": [
+            "align"
+          ]
         }
       ],
       "sources": [
@@ -1477,7 +1479,7 @@
           "title": "What might really change?",
           "paragraphs": [
             "A different converter and analogue output stage may have a different signal level, noise, distortion or frequency response. Filter settings can change response near the top of the audio band, and a receiving input can load different outputs differently.",
-            "In Stereophile's Peachtree iDac bench test, the filter labelled NOS gave a response about 1 dB down at 20 kHz with 44.1 kHz data. The same review found an approximately 18 dB lower noise floor when a very quiet 1 kHz test signal (−90 dBFS), with dither applied, changed from 16-bit to 24-bit data. Those are specific measured differences, not evidence that either is audible. The finished device matters more than its chip label."
+            "In Stereophile's Peachtree iDac bench test, the filter labelled NOS gave a response about 1 dB down at 20 kHz with 44.1 kHz data. The same review found an approximately 18 dB lower noise floor with a very quiet dithered 1 kHz test signal (−90 dB relative to digital full scale) when changing from 16-bit to 24-bit data. Those are specific measured differences, not evidence that either is audible. The finished device matters more than its chip label."
           ],
           "sources": [
             "mar",
@@ -1663,7 +1665,7 @@
           "paragraphs": [
             "CD audio uses 44,100 samples per second per channel and 16-bit sample values. Higher sample rates can represent a wider frequency range; higher bit depths can allow less noise from rounding sample values under appropriate conditions. Neither automatically changes the musical dynamics or adds detail to a recording that didn't contain it.",
             "Different filters, conversion stages or masters can also change the output, so a comparison of two commercial releases is not necessarily a test of resolution alone.",
-            "Proper reconstruction of a band-limited digital signal isn't a matter of drawing a line between the samples. A larger sample-rate number alone doesn't establish more open imaging or better separation. A 24-bit recording can give you more useful low-level precision and room for peaks during production; a released 24-bit version can't restore a musical peak removed in mastering."
+            "Proper reconstruction of a band-limited digital signal isn't a matter of drawing a line between the samples. A larger sample-rate number alone doesn't establish more open imaging or better separation. Recording at 24 bits lets you leave more room below the clipping ceiling without losing as much low-level precision. It doesn't raise that ceiling or restore a peak removed in mastering."
           ],
           "sources": [
             "dac"
@@ -2197,7 +2199,7 @@
           "id": "pref",
           "title": "A Statistical Model that Predicts Listeners’ Preference Ratings of Around-Ear and On-Ear Headphones",
           "url": "https://aes.org/publications/elibrary/elibrary-page/?id=19436",
-          "note": "Virtual headphone preference model; group ratings and fit, not individual prediction accuracy or all physical headphone variables."
+          "note": "Virtual headphone preference model; group ratings under controlled playback, not individual prediction accuracy or physical fit and leakage comparisons."
         },
         {
           "id": "nonlin",
