@@ -1,0 +1,804 @@
+{
+  "baseline_commit": "a6531132e2a0dc0eba66b34bf93465ca063a59a8",
+  "html_pages": 88,
+  "equipment_records": 533,
+  "internal_occurrences": 3846,
+  "internal_resolved": 3846,
+  "internal_issues": [],
+  "external_occurrences": 2298,
+  "external_unique": 1186,
+  "http_counts": {
+    "200": 893,
+    "403": 142,
+    "404": 22,
+    "429": 115,
+    "network_error": 14
+  },
+  "blocked_domains": {
+    "www.stereophile.com": 12,
+    "aes.org": 9,
+    "cerwinvega.com": 3,
+    "support.genelec.com": 4,
+    "ortofon.com": 3,
+    "www.analog.com": 7,
+    "audiokarma.org": 2,
+    "3d3a.princeton.edu": 3,
+    "userguides.focusrite.com": 6,
+    "support.focusrite.com": 6,
+    "support.sounddevices.com": 1,
+    "pinkfloydarchives.com": 1,
+    "professionalsupport.dolby.com": 2,
+    "service.shure.com": 1,
+    "www.soundandvision.com": 3,
+    "www.analogplanet.com": 1,
+    "store.stevenwilsonhq.com": 1,
+    "tech.ebu.ch": 2,
+    "www.metallica.com": 2,
+    "support.beyerdynamic.com": 1,
+    "stereophile.com": 4,
+    "support.allen-heath.com": 1,
+    "www.sweetwater.com": 3,
+    "www.aes.org": 1,
+    "listening-tests.hydrogenaudio.org": 1,
+    "www.cambridgeaudio.com": 3,
+    "ca.edifier.com": 12,
+    "w.elac.com": 1,
+    "online.elac.com": 1,
+    "1www.elac.com": 1,
+    "digital.elac.com": 1,
+    "ca.kef.com": 4,
+    "international.kef.com": 2,
+    "au.kef.com": 1,
+    "www.hifiengine.com": 2,
+    "www.jbl.com": 4,
+    "www.wharfedale.co.uk": 11,
+    "www.qacoustics.com": 1,
+    "www.manualowl.com": 2,
+    "nadelectronics.com": 4,
+    "manuals.cambridgeaudio.com": 4,
+    "support.sennheiser-hearing.com": 7,
+    "www.qacoustics.co.uk": 5,
+    "ca.sennheiser-hearing.com": 3,
+    "ca.trianglehifi.com": 2,
+    "www.psbspeakers.com": 3,
+    "www.crutchfield.ca": 4,
+    "koss.com": 2,
+    "fosiaudio.com": 5,
+    "www.crutchfield.com": 5,
+    "global.akg.com": 2,
+    "www.jaben.com": 1,
+    "www.aiyima.com": 2,
+    "manualzz.com": 10,
+    "doukaudio.com": 1,
+    "www.manualzz.com": 1,
+    "www.onkyo.ca": 1,
+    "support.arturia.com": 1,
+    "device.report": 3,
+    "www.presonus.com": 2,
+    "support.solidstatelogic.com": 2,
+    "manuals.plus": 4,
+    "support.audeze.com": 1,
+    "mezeaudio.com": 2,
+    "letshuoer.net": 1,
+    "tangzu.net": 1,
+    "products.electrovoice.com": 1,
+    "help.rode.com": 1,
+    "www.maono.com": 1,
+    "ifi-audio.com": 1,
+    "uturnaudio.com": 2,
+    "fifinemicrophone.com": 3,
+    "www.notice-facile.com": 4,
+    "manuzoid.com": 2,
+    "argonaudio.com": 1,
+    "manualzilla.com": 2,
+    "kantoaudio.com": 4,
+    "us.kef.com": 1,
+    "assets.pioneerhomeusa.com": 1,
+    "www.jamo.com": 6,
+    "cdn-docs.av-iq.com": 1,
+    "rslspeakers.com": 2,
+    "rel.net": 2,
+    "us.technics.com": 1,
+    "www.bestbuy.ca": 2,
+    "unityaudio.ca": 1,
+    "www.monoprice.com": 1,
+    "us.edifier.com": 1,
+    "www.sitemaps.org": 1,
+    "electromarket.co.uk": 1,
+    "audioshop.on.ca": 3,
+    "soundboks.ca": 1,
+    "www.klipsch.ca": 1,
+    "www.soundroom.ca": 1,
+    "gibbyselectronicsupermarket.ca": 4,
+    "vinylsound.ca": 1,
+    "unifyav.ca": 1,
+    "www.quantumav.co.uk": 1,
+    "www.stoneaudio.co.uk": 1,
+    "tsq-abx.thesoundquestion.workers.dev": 2,
+    "edifier-online.ca": 1,
+    "audio-technica.com.hk": 1,
+    "www.svsound.com": 3,
+    "www.bestbuy.com": 2
+  },
+  "findings": [
+    {
+      "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+      "status": 404,
+      "final": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf",
+      "title": "Filen har flyttats - HiFiGöteborg",
+      "type": "text/html; charset=UTF-8",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "system-check/gear.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "system-check/gear.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "system-check/gear.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "system-check/gear.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/legacy-presets.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/legacy-presets.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/legacy-presets.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/legacy-presets.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/compare-details.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/compare-details.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/compare-details.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/compare-details.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::90::profiles::0::details::reference",
+          "label": "Cerwin-Vega D-3",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::90::evidence::0::url",
+          "label": "Cerwin-Vega D-3",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::90::evidence::1::url",
+          "label": "Cerwin-Vega D-3",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::91::profiles::0::details::reference",
+          "label": "Cerwin-Vega D-5",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::91::evidence::0::url",
+          "label": "Cerwin-Vega D-5",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::91::evidence::1::url",
+          "label": "Cerwin-Vega D-5",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::92::profiles::0::details::reference",
+          "label": "Cerwin-Vega D-7",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::92::evidence::0::url",
+          "label": "Cerwin-Vega D-7",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::92::evidence::1::url",
+          "label": "Cerwin-Vega D-7",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::93::profiles::0::details::reference",
+          "label": "Cerwin-Vega D-9",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::93::evidence::0::url",
+          "label": "Cerwin-Vega D-9",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::93::evidence::1::url",
+          "label": "Cerwin-Vega D-9",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "system-check/compare/specs.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "system-check/compare/specs.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "system-check/compare/specs.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        },
+        {
+          "location": "system-check/compare/specs.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf",
+      "status": 200,
+      "final": "https://colatv-2.info",
+      "title": "Cola TV - Trực Tiếp Bóng đá World Cup 2026 - Xem TTBD HD",
+      "type": "text/html",
+      "signals": [
+        "redirect_to_home"
+      ],
+      "redirects": [
+        301,
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/compare-details.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::132::profiles::0::details::reference",
+          "label": "Pioneer HPM-100",
+          "kind": "json",
+          "url": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::132::evidence::0::url",
+          "label": "Pioneer HPM-100",
+          "kind": "json",
+          "url": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf"
+        },
+        {
+          "location": "system-check/compare/specs.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.eposaudio.com/globalassets/__pim/products/h6-series/h6pro---closed---green/3e6ae19a-9a78-4fee-a8bc-ae04ab3eb042_37374_fact-sheet-h6pro-closed_en_original.pdf",
+      "status": 404,
+      "final": "https://www.eposaudio.com/globalassets/__pim/products/h6-series/h6pro---closed---green/3e6ae19a-9a78-4fee-a8bc-ae04ab3eb042_37374_fact-sheet-h6pro-closed_en_original.pdf",
+      "title": "",
+      "type": "text/html; charset=utf-8",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::271::evidence::0::url",
+          "label": "EPOS H6PRO Closed",
+          "kind": "json",
+          "url": "https://www.eposaudio.com/globalassets/__pim/products/h6-series/h6pro---closed---green/3e6ae19a-9a78-4fee-a8bc-ae04ab3eb042_37374_fact-sheet-h6pro-closed_en_original.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf",
+      "status": 404,
+      "final": "https://kr.yamaha.com/ko/files/download/other_assets/9/335629/AX-592_e.pdf",
+      "title": "404 Not Found",
+      "type": "text/html; charset=iso-8859-1",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::206::evidence::0::url",
+          "label": "Yamaha AX-592",
+          "kind": "json",
+          "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22"
+        }
+      ]
+    },
+    {
+      "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf",
+      "status": 404,
+      "final": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf",
+      "title": "",
+      "type": "text/plain;charset=UTF-8",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::318::evidence::0::url",
+          "label": "Sennheiser MD 441-U",
+          "kind": "json",
+          "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hifiman.com/products/detail/315",
+      "status": 404,
+      "final": "https://hifiman.com/products/detail/315",
+      "title": "HIFIMAN Official Website",
+      "type": "text/html; charset=utf-8",
+      "signals": [],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::276::evidence::0::url",
+          "label": "HIFIMAN Edition XS",
+          "kind": "json",
+          "url": "https://www.hifiman.com/products/detail/315"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kantoaudio.com/wp-content/uploads/YU_Fr_Manual_2021-09-22-linear.pdf",
+      "status": 404,
+      "final": "https://kantoaudio.com/wp-content/uploads/YU_Fr_Manual_2021-09-22-linear.pdf",
+      "title": "404 Not Found\n – Kanto Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::439::evidence::0::url",
+          "label": "Kanto YU",
+          "kind": "json",
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YU_Fr_Manual_2021-09-22-linear.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "url": "https://tsq-lab-audio.thesoundquestion.workers.dev",
+      "status": 404,
+      "final": "https://tsq-lab-audio.thesoundquestion.workers.dev/",
+      "title": "",
+      "type": "text/plain;charset=UTF-8",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "assets/mixing-lab.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://tsq-lab-audio.thesoundquestion.workers.dev"
+        },
+        {
+          "location": "assets/abx-lab.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://tsq-lab-audio.thesoundquestion.workers.dev"
+        }
+      ]
+    },
+    {
+      "url": "https://us.i.posthog.com",
+      "status": 404,
+      "final": "https://us.i.posthog.com/",
+      "title": "",
+      "type": "text/plain",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "assets/tsq-analytics.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://us.i.posthog.com"
+        }
+      ]
+    },
+    {
+      "url": "https://www.newforesttech.services/product-page/q-acoustics-3010i",
+      "status": 404,
+      "final": "https://www.newforesttech.services/product-page/q-acoustics-3010i",
+      "title": "",
+      "type": "text/html",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "system-builder/international-price-context.mjs::literal",
+          "label": "",
+          "kind": ".mjs",
+          "url": "https://www.newforesttech.services/product-page/q-acoustics-3010i"
+        }
+      ]
+    },
+    {
+      "url": "https://au.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf",
+      "status": 404,
+      "final": "https://au.yamaha.com/en/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf",
+      "title": "404 Not Found",
+      "type": "text/html; charset=iso-8859-1",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "system-builder/vinyl/phono-match.mjs::literal",
+          "label": "",
+          "kind": ".mjs",
+          "url": "https://au.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "url": "https://fr.yamaha.com/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf",
+      "status": 404,
+      "final": "https://fr.yamaha.com/fr/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf",
+      "title": "404 Not Found",
+      "type": "text/html; charset=iso-8859-1",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "system-builder/amplifier-fit.mjs::literal",
+          "label": "",
+          "kind": ".mjs",
+          "url": "https://fr.yamaha.com/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf"
+        },
+        {
+          "location": "system-builder/amplifier-fit.mjs::literal",
+          "label": "",
+          "kind": ".mjs",
+          "url": "https://fr.yamaha.com/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://hifigoteborg.se/pdf/Pioneer_1976-77.pdf",
+      "status": 404,
+      "final": "https://hifigoteborg.se/pdf/Pioneer_1976-77.pdf",
+      "title": "Filen har flyttats - HiFiGöteborg",
+      "type": "text/html; charset=UTF-8",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "system-check/gear.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Pioneer_1976-77.pdf"
+        },
+        {
+          "location": "equipment/legacy-presets.generated.js::literal",
+          "label": "",
+          "kind": ".js",
+          "url": "https://hifigoteborg.se/pdf/Pioneer_1976-77.pdf"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::37::evidence::0::url",
+          "label": "Pioneer SX-950",
+          "kind": "json",
+          "url": "https://hifigoteborg.se/pdf/Pioneer_1976-77.pdf"
+        }
+      ]
+    },
+    {
+      "url": "https://www.izotope.com/en/content/download/77686/file/Mixing_Guide_2016.pdf?version=1",
+      "status": 404,
+      "final": "https://izotope.com/en/content/download/77686/file/Mixing_Guide_2016.pdf?version=1",
+      "title": "404 Not Found\n – iZotope - BorisFX",
+      "type": "text/html; charset=utf-8",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "decoder/mixing-soundstage/index.html",
+          "label": "iZotope · Introduction to mixing concepts",
+          "kind": "a:href",
+          "url": "https://www.izotope.com/en/content/download/77686/file/Mixing_Guide_2016.pdf?version=1"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf",
+      "status": 404,
+      "final": "https://kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf",
+      "title": "404 Not Found\n – Kanto Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::440::evidence::0::url",
+          "label": "Kanto YU Passive 4",
+          "kind": "json",
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3"
+        },
+        {
+          "location": "equipment/catalog.generated.json::records::441::evidence::0::url",
+          "label": "Kanto YU Passive 5",
+          "kind": "json",
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "url": "https://www.newforesttech.services/product-page/q-acoustics-3020i",
+      "status": 404,
+      "final": "https://www.newforesttech.services/product-page/q-acoustics-3020i",
+      "title": "",
+      "type": "text/html",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "system-builder/international-price-context.mjs::literal",
+          "label": "",
+          "kind": ".mjs",
+          "url": "https://www.newforesttech.services/product-page/q-acoustics-3020i"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hifiman.com/products/detail/310",
+      "status": 404,
+      "final": "https://hifiman.com/products/detail/310",
+      "title": "HIFIMAN Official Website",
+      "type": "text/html; charset=utf-8",
+      "signals": [],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::277::evidence::1::url",
+          "label": "HIFIMAN HE400se",
+          "kind": "json",
+          "url": "https://www.hifiman.com/products/detail/310"
+        }
+      ]
+    },
+    {
+      "url": "https://fosiaudio.com/de/pages/user-instruction-bt20a",
+      "status": 404,
+      "final": "https://fosiaudio.com/de/pages/user-instruction-bt20a",
+      "title": "404 Nicht gefunden – Fosi Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::167::evidence::0::url",
+          "label": "Fosi Audio BT20A",
+          "kind": "json",
+          "url": "https://fosiaudio.com/de/pages/user-instruction-bt20a"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kantoaudio.com/wp-content/uploads/YU2SS_EngManual_2021-09-22-linear.pdf",
+      "status": 404,
+      "final": "https://kantoaudio.com/wp-content/uploads/YU2SS_EngManual_2021-09-22-linear.pdf",
+      "title": "404 Not Found\n – Kanto Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::442::evidence::0::url",
+          "label": "Kanto YU2",
+          "kind": "json",
+          "url": "https://www.kantoaudio.com/wp-content/uploads/YU2SS_EngManual_2021-09-22-linear.pdf#page=9"
+        }
+      ]
+    },
+    {
+      "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+      "status": 404,
+      "final": "https://fosiaudio.com/pages/user-instruction-v3mono",
+      "title": "404 Not Found – Fosi Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::169::evidence::0::url",
+          "label": "Fosi Audio V3 Mono",
+          "kind": "json",
+          "url": "https://fosiaudio.com/pages/user-instruction-v3mono"
+        }
+      ]
+    },
+    {
+      "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html",
+      "status": 200,
+      "final": "https://usa.yamaha.com/?search=RX-A670",
+      "title": "Yamaha Music - United States",
+      "type": "text/html;charset=UTF-8",
+      "signals": [
+        "redirect_to_home"
+      ],
+      "redirects": [
+        301,
+        301
+      ],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::210::evidence::0::url",
+          "label": "Yamaha RX-A670",
+          "kind": "json",
+          "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html"
+        }
+      ]
+    },
+    {
+      "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+      "status": 404,
+      "final": "https://fosiaudio.com/pages/user-instruction-ZA3",
+      "title": "404 Not Found – Fosi Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::170::evidence::0::url",
+          "label": "Fosi Audio ZA3",
+          "kind": "json",
+          "url": "https://fosiaudio.com/pages/user-instruction-ZA3"
+        }
+      ]
+    },
+    {
+      "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+      "status": 404,
+      "final": "https://fosiaudio.com/es/pages/user-instruction-p3",
+      "title": "404 No encontrado – Fosi Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "equipment/catalog.generated.json::records::354::evidence::0::url",
+          "label": "Fosi Audio P3",
+          "kind": "json",
+          "url": "https://fosiaudio.com/es/pages/user-instruction-p3"
+        }
+      ]
+    },
+    {
+      "url": "https://fosiaudio.com/pages/user-instruction-bt20a-pro",
+      "status": 404,
+      "final": "https://fosiaudio.com/pages/user-instruction-bt20a-pro",
+      "title": "404 Not Found – Fosi Audio",
+      "type": "text/html; charset=utf-8",
+      "signals": [
+        "error_or_challenge_title"
+      ],
+      "redirects": [],
+      "locations": [
+        {
+          "location": "system-builder/curated-pairing-evidence.mjs::literal",
+          "label": "",
+          "kind": ".mjs",
+          "url": "https://fosiaudio.com/pages/user-instruction-bt20a-pro"
+        }
+      ]
+    }
+  ],
+  "status": "initial inventory and HTTP pass complete; semantic verification and repair incomplete",
+  "scope": "Packaged PR #54 candidate HTML href/src/poster/action, JSON absolute URL values, quoted absolute runtime script/style URLs. Dynamic constructed destinations, rendered states, PDF embedded links and complete page/section/claim identity checks remain outstanding.",
+  "repair": {
+    "url": "https://www.izotope.com/en/content/download/77686/file/Mixing_Guide_2016.pdf?version=1",
+    "replacement": "https://downloads.izotope.com/guides/iZotope-Mixing-Guide-Principles-Tips-Techniques.pdf#page=8",
+    "commit": "04238ca4d707ed903cd6505f916a2d3718974cf0",
+    "note": "Official 2014 edition, section 3 inspected; HTTP 200 application/pdf; source label remains appropriate."
+  },
+  "notes": [
+    "403/429/network errors are inconclusive, not dead links. The lab worker and PostHog root URLs are service bases, not reader destinations; test real endpoints separately.",
+    "Prioritize unrelated cross-domain redirects and home/search fallback, then confirmed 404s. Never point a spec citation to a generic homepage. Exact model/region/revision/claim and PDF page must be checked before changes.",
+    "Do not modify generated equipment projections by hand; follow canonical source, attestation, certification and test gates. No deployment authorized."
+  ]
+}
