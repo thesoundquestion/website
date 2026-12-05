@@ -139,7 +139,7 @@ try {
   await visit(page,'/system-check/powered/?model=JBL%20305P%20MkII&distance=6&level=high&count=2');
   assert.equal(await page.locator('#powered-model').inputValue(),'JBL 305P MkII');
   assert.match(await page.locator('#powered-verdict').innerText(),/do not know how far away it was measured/);
-  assert.match(await page.locator('#powered-numbers').textContent(),/cannot tell from this rating/);
+  assert.match(await page.locator('#powered-numbers').textContent(),/rating cannot establish clean output at your chosen distance and level\. It does not mean the speaker falls short/);
   assert.ok(await page.locator('#powered-technical').isVisible());
   await checkNoErrors(page,errors,device.name+' powered speaker unknown test distance');
   await visit(page,'/system-check/powered/?model=Kali%20Audio%20LP-6%20V2&distance=6&level=high&count=2');
