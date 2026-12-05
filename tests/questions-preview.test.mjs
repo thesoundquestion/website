@@ -35,6 +35,8 @@ test('index renders ordinary links and all candidates without JS; controls are p
   assert.match(h,/data-controls hidden/);
   assert.match(h,/role="status"/);
   assert.match(h,/label for="q-search"/);
+  assert.match(h,/label for="q-topic"/);
+  assert.match(h,/<main id="main" tabindex="-1"/);
   for(const a of doc.articles) assert.ok(h.includes('href="/questions/'+a.slug+'/"'));
   assert.equal((h.match(/data-question data-category/g)||[]).length,doc.articles.length);
   assert.doesNotMatch(h,/fetch\(|community\.jsonl|RECOVERY_STATE|reddit\.com/i);

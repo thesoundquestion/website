@@ -35,7 +35,11 @@ export function initEvidence(root) {
     }
   };
   if(!/^#source-\d+$/.test(root.location.hash)) details.open=false;
-  root.querySelectorAll('.q-citations a').forEach(a=>a.addEventListener('click',()=>{details.open=true;}));
+  root.querySelectorAll('.q-citations a').forEach(a=>a.addEventListener('click',()=>{
+    details.open=true;
+    const target=root.getElementById(a.hash.slice(1));
+    if(target)target.focus({preventScroll:true});
+  }));
   root.defaultView.addEventListener('hashchange',reveal);
   reveal();
 }

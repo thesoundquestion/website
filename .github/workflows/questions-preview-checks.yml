@@ -57,3 +57,4 @@ jobs:
           trap 'kill "$server_pid" || true' EXIT
           sleep 1
           node tests/questions-preview-browser.smoke.mjs
+          node tests/questions-preview-acceptance.browser.mjs

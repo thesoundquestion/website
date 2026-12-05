@@ -34,3 +34,6 @@
 .q-evidence li p{margin:.4rem 0 .8rem;font-size:.93rem}
 .q-article .page-endnav{margin-top:2rem}
 @media(max-width:680px){.q-controls{grid-template-columns:1fr}.q-controls button{justify-self:start}.q-intro{padding-top:1.8rem}.q-card{padding:1rem}}
+
+.q-main:focus-visible,.q-evidence li:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.q-evidence li{scroll-margin-block-start:1rem}
