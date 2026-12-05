@@ -43,17 +43,15 @@ export const INTERNATIONAL_PAIR_PRICE_OBSERVATIONS=Object.freeze({
   }),
   GB:Object.freeze({
     'Q Acoustics 3010i':{
-      notes:'The maker and New Forest Technology Services list the original compact 3010i pair at £169. Availability and finish can vary; do not infer universal stock or substitute the newer 3010c.',
+      notes:'The maker lists the original compact 3010i pair. A second ordinary-price source is no longer verified, so the local purchase total is unknown. Check stock, finish and current price; this is not the newer 3010c.',
       regular:[
-        {amount:169,merchant:'Q Acoustics UK direct',url:'https://www.qacoustics.co.uk/products/q-acoustics-3010i',unit:'pair'},
-        {amount:169,merchant:'New Forest Technology Services',url:'https://www.newforesttech.services/product-page/q-acoustics-3010i',unit:'pair'}
+        {amount:169,merchant:'Q Acoustics UK direct',url:'https://www.qacoustics.co.uk/products/q-acoustics-3010i',unit:'pair'}
       ]
     },
     'Q Acoustics 3020i':{
-      notes:'Q Acoustics direct and independent New Forest Tech Services both list the 3020i pair at £199; Peter Tyson separately advertises £199 as a special (its higher compare-at figure is not treated as market value). Exact original 3020i, not 3020c.',
+      notes:'The maker lists the original 3020i pair; the second ordinary-price source is no longer verified. Peter Tyson’s special is not a normal-price reference (its higher compare-at figure is not treated as market value). Check stock and total locally; this is not the newer 3020c.',
       regular:[
-        {amount:199,merchant:'Q Acoustics UK direct',url:'https://www.qacoustics.co.uk/products/q-acoustics-3020i',unit:'pair'},
-        {amount:199,merchant:'New Forest Tech Services',url:'https://www.newforesttech.services/product-page/q-acoustics-3020i',unit:'pair'}
+        {amount:199,merchant:'Q Acoustics UK direct',url:'https://www.qacoustics.co.uk/products/q-acoustics-3020i',unit:'pair'}
       ],
       promotionExamples:[
         {amount:199,merchant:'Peter Tyson (special listing)',url:'https://petertyson.co.uk/q-acoustics-q-3020i-bookshelf-speakers-english-walnut',unit:'pair',note:'retailer calls £199 a special; not counted as independent normal price'}

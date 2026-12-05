@@ -24,13 +24,16 @@ test('international price observations have independently linked regular PAIR of
   for(const [region,models] of Object.entries(INTERNATIONAL_PAIR_PRICE_OBSERVATIONS)){
     for(const [model,obs] of Object.entries(models)){
       assert.ok(SPEAKER_IDEAS.some(x=>x.model===model));
-      assert.ok(obs.regular.length>=2);
+      assert.ok(obs.regular.length>=1);
       assert.ok(obs.regular.every(x=>x.unit==='pair'&&x.amount>0&&x.url.startsWith('https://')));
       const distinct=new Set(obs.regular.map(x=>new URL(x.url).hostname.replace(/^www\./,'')));
-      assert.ok(distinct.size>=2);
       const price=corroboratedInternationalPairPriceFor(model,region,region==='GB'?'GBP':'USD');
-      assert.ok(price&&price.sourceCount>=2);
-      assert.ok(price.kind.includes('not_transaction_median'));
+      if(region==='GB'&&['Q Acoustics 3010i','Q Acoustics 3020i'].includes(model)){
+        assert.equal(distinct.size,1);assert.equal(price,null);
+      }else{
+        assert.ok(distinct.size>=2);assert.ok(price&&price.sourceCount>=2);
+        assert.ok(price.kind.includes('not_transaction_median'));
+      }
     }
   }
 });
@@ -64,45 +67,50 @@ test('US budget 280 includes the ordinary XT20 pair plus the more compact XT15',
   assert.ok(r.selected.some(x=>x.title==='Polk Monitor XT15'&&x.subtotal===179));
 });
 
-test('original UK Wharfedale 12.1 and Q 3020i have separately sourced sterling references',()=>{
-  assert.equal(corroboratedInternationalPairPriceFor('Q Acoustics 3020i','GB','GBP').amount,199);
+test('original UK Wharfedale retains corroboration; Q 3020i has only a maker lead',()=>{
+  assert.equal(corroboratedInternationalPairPriceFor('Q Acoustics 3020i','GB','GBP'),null);
   assert.equal(corroboratedInternationalPairPriceFor('Wharfedale Diamond 12.1','GB','GBP').amount,249);
   assert.ok(catalog.speaker.some(x=>x.model==='Wharfedale Diamond 12.1'));
   assert.ok(!catalog.speaker.some(x=>x.model==='Wharfedale Diamond 12.1i'));
   assert.equal(corroboratedInternationalPairPriceFor('Wharfedale Diamond 12.1i','GB','GBP'),null);
 });
 
-test('UK compact pair keeps its sterling reference in a suitable desk setup',()=>{
+test('UK compact pair never gets a fabricated budget total from a single manufacturer lead',()=>{
+  const ctx=internationalPriceContextFor('Q Acoustics 3010i','GB','GBP');
+  assert.equal(ctx.regular.length,1);
+  assert.equal(corroboratedInternationalPairPriceFor('Q Acoustics 3010i','GB','GBP'),null);
   const r=results({region:'GB',currency:'GBP',budget:169,useCase:'desk'});
-  assert.equal(r.selected[0].title,'Q Acoustics 3010i');
-  assert.equal(r.selected[0].subtotal,169);
-  assert.equal(r.selected[0].sceneCaution,false);
-  assert.ok(r.selected[0].marketContext.regular.length>=2);
-  assert.ok(r.selected[0].parts.every(x=>!/Yamaha A-720/.test(x.name)));
+  for(const item of r.selected.filter(x=>x.title==='Q Acoustics 3010i')){
+    assert.equal(item.subtotal,null);assert.equal(item.pricingStatus,'regional_price_missing');
+    assert.equal(item.marketContext.regular.length,1);
+  }
+  assert.ok(r.selected.length>0);
 });
 
 test('Q Acoustics 3010i is a separate Builder-only model with 6-ohm nominal and 4-ohm minimum',()=>{
   const ctx=internationalPriceContextFor('Q Acoustics 3010i','GB','GBP');
-  assert.equal(corroboratedInternationalPairPriceFor('Q Acoustics 3010i','GB','GBP').amount,169);
-  assert.equal(ctx.regular.length,2);
+  assert.equal(corroboratedInternationalPairPriceFor('Q Acoustics 3010i','GB','GBP'),null);
+  assert.equal(ctx.regular.length,1);
   assert.equal(internationalPriceContextFor('Q Acoustics 3010c','GB','GBP'),null);
   const profile=soundProfileFor({title:'Q Acoustics 3010i'});
   assert.match(profile.type,/owner/i);
   assert.match(profile.ownerCaution,/3010c/);
 });
 
-test('a UK reference of 199 breaks a tie without ruling out the Wharfedale',()=>{
+test('UK budget does not make an uncorroborated 3020i price actionable',()=>{
   const r=results({region:'GB',currency:'GBP',budget:199});
-  assert.equal(r.selected[0].title,'Q Acoustics 3020i');
-  assert.equal(r.selected[0].subtotal,199);
-  assert.equal(r.selected[0].pricingCurrency,'GBP');
+  assert.ok(r.selected.length>0);
+  for(const item of r.selected.filter(x=>x.title==='Q Acoustics 3020i')){
+    assert.equal(item.subtotal,null);assert.equal(item.pricingCurrency,'GBP');
+    assert.equal(item.pricingStatus,'regional_price_missing');
+  }
   assert.ok(!r.excluded.some(x=>x.title==='Wharfedale Diamond 12.1'));
 });
 
 test('UK budget 249 makes the original Wharfedale 12.1 a named new-pair option',()=>{
   const r=results({region:'GB',currency:'GBP',budget:249,goal:'natural'});
   assert.ok(r.selected.some(x=>x.title==='Wharfedale Diamond 12.1'&&x.subtotal===249));
-  assert.ok(r.selected.some(x=>x.title==='Q Acoustics 3020i'&&x.subtotal===199));
+  assert.ok(!r.selected.some(x=>x.title==='Q Acoustics 3020i'&&x.subtotal!==null));
 });
 
 test('UK 3020i shop special does not silently turn higher compare-at amount into baseline',()=>{
@@ -154,4 +162,13 @@ test('app formats actual selected currency, is a single complete module and stay
   assert.equal((app.match(/form\.addEventListener\('submit'/g)||[]).length,1);
   assert.equal((app.match(/const renderCard = \(item,alternativeComparison=null,detailOnly=false\) =>/g)||[]).length,1);
   assert.doesNotMatch(app,/\n\+Math\.round\(item\.usedExampleRange/);
+});
+
+test('retired UK vendor is absent from reader-facing observations and special offers cannot corroborate the maker',()=>{
+  assert.doesNotMatch(JSON.stringify(INTERNATIONAL_PAIR_PRICE_OBSERVATIONS),/newforesttech\.services/i);
+  for(const model of ['Q Acoustics 3010i','Q Acoustics 3020i']){
+    const c=internationalPriceContextFor(model,'GB','GBP');
+    assert.equal(c.regular.length,1);assert.match(c.regular[0].url,/qacoustics\.co\.uk\/products\//);
+    assert.equal(corroboratedInternationalPairPriceFor(model,'GB','GBP'),null);
+  }
 });
