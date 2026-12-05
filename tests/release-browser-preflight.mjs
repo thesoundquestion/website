@@ -605,22 +605,39 @@ try {
 
   // An impossible input requirement must produce specific, actionable
   // explanation rather than a fake adapter-dependent recommendation.
-  await visit(page,'/system-builder/');
-  await page.locator('#sb-build-intent').selectOption('complete_system');
-  await page.locator('[name="architecture"]').selectOption('consumer_powered_pair');
-  await page.locator('.sb-advanced-form > summary').click();
-  await page.locator('[name="connection"]').selectOption('hdmi');
-  await page.locator('#sb-form button[type="submit"]').click();
-  await page.waitForFunction(()=>!document.querySelector('#sb-results')?.hidden,null,{timeout:20000});
-  const noMatch=page.locator('#sb-results .sb-simple-empty');
-  assert.equal(await noMatch.count(),1,device.name+' cannot show a fake direct-HDMI powered system');
-  assert.match(await noMatch.innerText(),/No verified complete-system match yet/);
-  assert.match(await noMatch.innerText(),/direct HDMI input/);
-  assert.match(await noMatch.innerText(),/other outputs/);
-  assert.match(await noMatch.innerText(),/separate purchase/);
-  assert.equal(await page.locator('#sb-results .sb-simple-primary').count(),0);
-  await checkNoErrors(page,errors,device.name+' actionable no-match guidance');
-  outcomes.push(device.name+' incompatible HDMI system produces explicit safe alternatives');
+  // This is a new-system scenario, not a resumption of the earlier saved
+  // subwoofer or owned-equipment setup. Use a fresh tab and explicit inputs.
+  const hdmiPage=await context.newPage();
+  const hdmiErrors=[];
+  hdmiPage.on('pageerror',e=>hdmiErrors.push(e.message));
+  try{
+    await visit(hdmiPage,'/system-builder/');
+    await hdmiPage.locator('#sb-build-intent').selectOption('complete_system');
+    await hdmiPage.locator('[name="architecture"]').selectOption('consumer_powered_pair');
+    await hdmiPage.locator('[name="useCase"]').selectOption('desk');
+    const advanced=hdmiPage.locator('.sb-advanced-form');
+    if(!await advanced.evaluate(el=>el.open))await advanced.locator('summary').click();
+    await hdmiPage.locator('[name="connection"]').selectOption('hdmi');
+    await hdmiPage.locator('[name="subMode"]').selectOption('no_sub');
+    const input=await hdmiPage.locator('#sb-form').evaluate(form=>Object.fromEntries(new FormData(form)));
+    assert.equal(input.buildIntent,'complete_system');
+    assert.equal(input.architecture,'consumer_powered_pair');
+    assert.equal(input.connection,'hdmi');
+    assert.equal(input.subMode,'no_sub');
+    for(const field of ['speaker','speakerOther','amp','ampOther','source','sourceOther','headphone','headphoneOther'])
+      assert.ok(!input[field],device.name+' fresh setup unexpectedly contains '+field);
+    await hdmiPage.locator('#sb-form button[type="submit"]').click();
+    await hdmiPage.waitForFunction(()=>!document.querySelector('#sb-results')?.hidden,null,{timeout:20000});
+    const noMatch=hdmiPage.locator('#sb-results .sb-simple-empty');
+    assert.equal(await noMatch.count(),1,device.name+' cannot show a fake direct-HDMI powered system: '+(await hdmiPage.locator('#sb-results').innerText()).slice(0,1600));
+    assert.match(await noMatch.innerText(),/No verified complete-system match yet/);
+    assert.match(await noMatch.innerText(),/direct HDMI input/);
+    assert.match(await noMatch.innerText(),/other outputs/);
+    assert.match(await noMatch.innerText(),/separate purchase/);
+    assert.equal(await hdmiPage.locator('#sb-results .sb-simple-primary').count(),0);
+    await checkNoErrors(hdmiPage,hdmiErrors,device.name+' actionable no-match guidance');
+    outcomes.push(device.name+' incompatible HDMI system produces explicit safe alternatives');
+  }finally{await hdmiPage.close();}
 
   // Regression: the real owned A-720 + Titan v3 route used to return ONLY a
   // "keep your gear" card and omit System Check, despite a high/dynamic target.
