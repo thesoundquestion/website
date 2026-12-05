@@ -116,5 +116,6 @@ test('site-wide voice calibration patches preserve exact anchors, links, scripts
     assert.equal(next.replace(patch.after,patch.before),original);
     pages.set(patch.path,next);
   }
-  assert.equal(pages.size,6);
+  assert.equal(pages.size,new Set(plan.patches.map(p=>p.path)).size);
+  assert.ok(pages.size>=14);
 });

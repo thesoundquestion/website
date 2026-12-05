@@ -57,6 +57,188 @@
       "before": "Music passes through performances, recording choices, formats, electronics, speakers and rooms before you experience it. We explore what happens along the way, why it matters, and how to understand the science without getting buried in technical language.",
       "after": "Think about everything that happens between somebody playing a note and you hearing it in your living room. The recording, the mix, the format, the amp, the speakers and the room can all have a part in what you hear. We're interested in figuring out what each of those things does, what difference it might make, and what that means for people like you and me who just enjoy listening to music.",
       "preserve": "End-to-end signal chain and beginner-friendly mission; no new biographical claims."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-lead",
+      "before": "Before speaker graphs, amplifier specifications or file formats, start with the bare necessities: frequency describes pitch, decibels describe level, and distortion describes changes or additions to the signal. These three ideas help make sense of nearly every audio claim you'll meet.",
+      "after": "Before we get into speakers, amps and all the numbers that come with them, let's look at three things we can hear in a piece of music. How high or low is the note? How loud is it? Has anything changed about the signal along the way? That's where frequency, decibels and distortion come in. Once you understand those, a whole lot of audio specs start to make sense.",
+      "preserve": "Retain all three foundational concepts; pitch, level and changes/additions defined in body."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-fundamental",
+      "before": "A real note is usually more than one frequency. A guitar string has a lowest repeating rate, called its <strong>fundamental</strong>, plus higher frequencies called <strong>harmonics</strong>. Those layers help a guitar and a piano playing the same note sound different.",
+      "after": "Think about a guitar and a piano playing the same note. We can tell which is which pretty easily. A guitar string has a lowest repeating rate, called its <strong>fundamental</strong>, along with higher frequencies called <strong>harmonics</strong>. Those extra frequencies are part of what gives each instrument its own sound.",
+      "preserve": "Keep fundamental/harmonics definitions and distinguish timbre contributors."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-overlap",
+      "before": "The beat goes on, but it doesn't sit in one tidy frequency box. A kick drum is not confined to one bass number: its deep thump may live low down while the beater's click reaches much higher. Guitar and voice can compete in the mids. This overlap is why one instrument can <strong>mask</strong> another, making it harder to follow.",
+      "after": "The beat goes on, but listen to a kick drum for a minute. You've got the thump down low, and quite a bit higher up you may hear the click of the beater. That's the same instrument making sound in different parts of the frequency range. A guitar and a voice can occupy some of the same mids, too. When one makes the other harder to hear, we call that <strong>masking</strong>.",
+      "preserve": "Preserve musical reference, instrument overlap and masking."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-decibel",
+      "before": "<strong>dB</strong> stands for <strong>decibel</strong>. It describes a difference or level compared with a stated reference. On a speaker's frequency-response graph, <strong>0 dB is our comparison line</strong>, not silence.",
+      "after": "When we say something is 3 dB louder, we're comparing it with another level. <strong>dB</strong> stands for <strong>decibel</strong>, and the reference is important. On a speaker's frequency-response graph, <strong>0 dB is our comparison line</strong>. It doesn't mean the speaker has stopped making sound.",
+      "preserve": "Retain relative reference and non-silence distinction."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-lead",
+      "before": "If the same recording sounds brighter on a different pair of speakers, the sunshine hasn't changed. The balance of frequencies reaching your ears has. Some speakers push vocals forward, others add bass weight, and a response graph helps explain why.",
+      "after": "Put on the same recording through two different pairs of speakers. Maybe the vocals come forward on one, or there's a little more weight to the bass on the other. The sunshine hasn't changed, but the balance of sound reaching your ears may have. A frequency-response graph is one way we can start to figure out what's going on.",
+      "preserve": "Preserve sunshine reference and qualify response as one explanatory measurement."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-spec",
+      "before": "Read <strong>55 Hz–20 kHz (±3 dB)</strong> as a claim about a range of notes, from low bass toward the highest treble. Across that range, the manufacturer says the output stays no more than 3 decibels (dB) above or below its reference level under the stated test conditions. The shaded band shows that allowance. It does <strong>not</strong> promise that every note is equally strong, and the missing measurement details limit what we can conclude.",
+      "after": "So what does <strong>55 Hz–20 kHz (±3 dB)</strong> actually tell us? The manufacturer is saying that, under the stated test conditions, the output over that range stays within 3 decibels (dB) either side of its reference level. That's the shaded area on the graph. The line could move up and down quite a bit within that area, though. It does <strong>not</strong> tell us that every note comes through equally strongly, and we still need to know how the measurement was made.",
+      "preserve": "Retain all numerical values, tolerance and measurement limitations."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-curves",
+      "before": "Move from left to right: deep bass, voices and guitars, then high notes. A higher line means those notes are stronger relative to other notes. The straight centre line is a reference, not a commandment. These are our own Episode 4 speaker measurements, not invented response shapes.",
+      "after": "Start on the left with the low end, work your way through the voices and guitars, then up into the treble. Where a line is higher, that part of the sound comes through more strongly relative to the reference. The centre line gives us something to compare with, not something you have to prefer. These are our own Episode 4 speaker measurements, not invented response shapes.",
+      "preserve": "Keep actual measurement identity, relative response and preference distinction."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-band",
+      "before": "Each line is moved up or down to align the average energy from 2 to 4 kHz (the shaded band). This makes tonal differences easier to see without confusing them with overall level. It is not equalization or a full loudness match.",
+      "after": "We've moved each whole line up or down until its average energy from 2 to 4 kHz lines up with the others (the shaded band). That gives us a common area to compare the rest of the sound against. We're not changing the shape of the curves with EQ, and this isn't a full loudness match.",
+      "preserve": "Preserve matching band and methodology exactly; no change to graph data."
+    },
+    {
+      "path": "decoder/bass-extension/index.html",
+      "id": "voice-bass-extension-lead",
+      "before": "Two pairs of speakers can both give a kick drum a solid thump, but only one might play the very lowest notes clearly. Bass extension describes how far down a speaker can reach before its output fades. The graph shows what a single low-frequency number on the box leaves out.",
+      "after": "Ever listen to a pair of smaller speakers and think, geez, there's quite a bit of bass coming out of those? A kick drum might have a good thump, even if the deepest notes in the recording are barely there. How far down the speaker can play before its output starts to fade is what we mean by bass extension. Let's look at what that low number on the box is actually telling us.",
+      "preserve": "Retain distinction between bass weight and extension, no implied model result."
+    },
+    {
+      "path": "decoder/bass-extension/index.html",
+      "id": "voice-bass-extension-spec",
+      "before": "This figure tells you how far one low note has faded compared with the speaker's reference level. At 45 Hz, it is 6 decibels (dB) lower. Think of turning down <em>just that bass note</em>, while other notes stay stronger. The orange dot is the stated point; the blue falling line is only one possible way the bass could fade.",
+      "after": "At 45 Hz the manufacturer is telling us the output is 6 decibels (dB) below its reference level. Think of turning down <em>just that bass note</em> rather than the whole song. That's our orange dot. The blue line is one way the speaker might get there, but the spec doesn't tell us what the rest of that line actually looks like.",
+      "preserve": "Keep example 45 Hz/-6 dB, graph encodings and hypothetical nature."
+    },
+    {
+      "path": "decoder/bass-extension/index.html",
+      "id": "voice-bass-extension-limited",
+      "before": "This speaker starts losing strength sooner. It isn't necessarily bad. A compact speaker with limited deep-bass output may still have exceptionally clean and engaging midrange.",
+      "after": "This one starts to lose some of the low end a little sooner. Is that necessarily a bad thing? Not if it does the rest of the job well. A small speaker might not get down into the deepest notes and still sound lovely through the mids.",
+      "preserve": "Keep example tradeoff without preference mandate."
+    },
+    {
+      "path": "decoder/speaker-sensitivity/index.html",
+      "id": "voice-speaker-sensitivity-lead",
+      "before": "Give two speakers the same test signal and one may play noticeably louder. Speaker sensitivity helps describe that difference. We'll explain the numbers and the test conditions so you can compare them fairly before choosing an amplifier.",
+      "after": "Say you've got two pairs of speakers hooked up to the same amp. At the same electrical input, one pair might be noticeably louder. Part of what we're looking at there is speaker sensitivity. It helps us figure out how much output we get from the signal we put in, provided we're comparing the numbers under the same conditions.",
+      "preserve": "Retain same-input condition and sensitivity purpose."
+    },
+    {
+      "path": "decoder/speaker-sensitivity/index.html",
+      "id": "voice-speaker-sensitivity-rating",
+      "before": "In the specified test setup, 2.83 volts applied to the speaker produces a stated sound-pressure level of 87 decibels measured at 3.28 ft. That is an output rating under a defined input and distance, not a frequency-response graph.",
+      "after": "For this particular spec, put 2.83 volts into the speaker and measure 3.28 ft away. The stated result is a sound-pressure level of 87 decibels. That tells us how much output we get under those conditions. It doesn't tell us which notes are stronger or weaker, like a frequency-response graph would.",
+      "preserve": "Retain voltage, distance and SPL claim and distinction."
+    },
+    {
+      "path": "decoder/speaker-sensitivity/index.html",
+      "id": "voice-speaker-sensitivity-lower",
+      "before": "This speaker produces less sound from the same electrical power. You may need to turn the amplifier up further to reach the same level.",
+      "after": "This one needs more electrical power to give us the same measured sound level. That's not a problem by itself, provided the amplifier and speaker can comfortably handle what we're asking them to do.",
+      "preserve": "Keep power not knob position, safe operating qualification."
+    },
+    {
+      "path": "decoder/speaker-impedance/index.html",
+      "id": "voice-speaker-impedance-lead",
+      "before": "An “8-ohm speaker” does not stay at exactly 8 ohms for every note. Its electrical load changes with frequency. At the same voltage, lower impedance asks the amplifier for more current. We'll show what those numbers mean before you try matching equipment.",
+      "after": "You've got a speaker that says 8 ohms on the back. Does the amp see 8 ohms the whole time you're playing music? Not necessarily. The electrical load changes depending on the frequency, and at the same voltage a lower impedance draws more current. That's worth understanding before we start matching speakers and amps.",
+      "preserve": "Preserve nominal rating, frequency dependence and fixed-voltage current."
+    },
+    {
+      "path": "decoder/speaker-impedance/index.html",
+      "id": "voice-speaker-impedance-definition",
+      "before": "Impedance is the opposition a speaker presents to the changing electrical signal from an amplifier. Think of it as how demanding the speaker is to drive at a particular note. The number on the box, such as 8 Ω, is a rough label, not a value that stays fixed. The voice coil, crossover and moving parts make that load change with frequency.",
+      "after": "How much current does the amp need to supply to play this particular note at a given voltage? The speaker presents opposition to that changing electrical signal, which we call impedance. The voice coil, crossover and moving parts all play a role. That's why the 8 Ω on the box is a nominal rating rather than a value that stays put throughout the song.",
+      "preserve": "Retain formal impedance concept and all physical contributors."
+    },
+    {
+      "path": "decoder/speaker-impedance/index.html",
+      "id": "voice-speaker-impedance-listening",
+      "before": "An amplifier may sound clean with a demanding loudspeaker at modest levels, then approach clipping, protection or excess heating when a loud passage requires more current. The show must go on, but its protection circuit may disagree when the load becomes unsafe. That is a system interaction, not proof that low impedance inherently sounds worse.",
+      "after": "At a comfortable listening level that amp may be doing a perfectly good job with the speaker. Then the big chorus comes in and it needs to deliver quite a bit more current. If it runs into clipping, excess heat or its protection limits, the show must go on but the amp might disagree. That's an interaction between this amp, this load and the level we're using, not proof that a lower-impedance speaker sounds worse.",
+      "preserve": "Keep clipping, thermal and protection limits; existing musical reference."
+    },
+    {
+      "path": "decoder/speaker-drivers/index.html",
+      "id": "voice-speaker-drivers-lead",
+      "before": "A woofer handles lower notes, while a tweeter handles higher ones. A crossover directs different parts of the music to the right drivers. Their materials matter, but how the whole speaker is designed and tuned matters just as much.",
+      "after": "Look at a typical two-way speaker. You've got a larger driver for the lower notes and a little one for the highs. Something has to split the music up between them. That's the crossover. The materials those drivers are made of are worth looking at, but so is what the designer does with the whole lot of them.",
+      "preserve": "Retain woofer/tweeter roles via body and crossover function."
+    },
+    {
+      "path": "decoder/speaker-drivers/index.html",
+      "id": "voice-speaker-drivers-approaches",
+      "before": "Compare four familiar approaches. Soft and metal describe dome materials; AMT describes a different diaphragm mechanism; horn loading describes how a driver couples sound to the air. None of these labels alone guarantees sound quality.",
+      "after": "We're not comparing four materials here. Soft and metal domes describe what the dome is made of. An AMT moves air with a different diaphragm mechanism, and a horn is a way of coupling the driver to the air. So before we decide which one we like, let's look at what each design is doing.",
+      "preserve": "Keep taxonomy distinctions and avoid automatic quality hierarchy."
+    },
+    {
+      "path": "decoder/speaker-drivers/index.html",
+      "id": "voice-speaker-drivers-soft",
+      "before": "A soft tweeter dome can naturally reduce some unwanted vibrations (called damping). That does not mean the speaker will sound “warm.” The finished sound still depends on the dome's shape, its driving system, the surrounding guide for sound, and the crossover.",
+      "after": "A soft dome can help damp some unwanted vibrations. Damping is just reducing that vibration. Does that mean the tweeter will sound warm? Not necessarily. The dome shape, the way it's driven, the guide around it and the crossover all contribute to what comes out of the speaker.",
+      "preserve": "Retain damping, geometry, driving system, guide and crossover."
+    },
+    {
+      "path": "decoder/speaker-dispersion/index.html",
+      "id": "voice-speaker-dispersion-lead",
+      "before": "Move from side to side on the couch and a speaker may sound different, even though nobody touched the volume control. Its dispersion describes how sound spreads away from straight ahead, and that affects more than just the person in the centre seat.",
+      "after": "Sit down in your usual spot, then move a little to the side of the couch. Maybe the cymbals don't sound quite the same anymore, even though the volume hasn't changed. How sound spreads out from the speaker is what we're looking at here. We call that dispersion, and it affects more than just the person sitting in the middle.",
+      "preserve": "Retain dispersion concept and no guaranteed change."
+    },
+    {
+      "path": "decoder/speaker-dispersion/index.html",
+      "id": "voice-speaker-dispersion-angle",
+      "before": "Imagine measuring one speaker at the same distance in two directions while feeding it the same test signal. Straight in front is called <strong>0°</strong>. Move the measurement microphone <strong>30° sideways</strong>, and in this made-up example the <strong>8 kHz</strong> sound pressure level drops by <strong>6 dB</strong>.",
+      "after": "Let's put a microphone directly in front of the speaker, which we'll call <strong>0°</strong>. Now move it <strong>30° sideways</strong> without changing the distance or the signal going to the speaker. In this made-up example, the <strong>8 kHz</strong> sound pressure level is <strong>6 dB</strong> lower. We're comparing the same speaker and frequency from two different angles.",
+      "preserve": "Preserve exact measurement geometry, rate, level and invented status."
+    },
+    {
+      "path": "decoder/speaker-dispersion/index.html",
+      "id": "voice-speaker-dispersion-reference",
+      "before": "This graph compares every direction with the sound directly in front of the speaker, so its 0° line is always labelled 0 dB. That is the <em>starting reference</em>, not proof that the speaker plays every pitch equally loudly.",
+      "after": "We've used the sound straight in front of the speaker as our reference at each frequency. That's why the 0° line stays at 0 dB. It's our <em>starting reference</em>, not a measurement telling us the speaker itself has a perfectly flat response.",
+      "preserve": "Retain normalized per-frequency reference."
+    },
+    {
+      "path": "decoder/speaker-types/index.html",
+      "id": "voice-speaker-types-lead",
+      "before": "Some loudspeakers are built to fill a concert space; others are designed to sound clear a few feet from a desk or across a living room. They're all speakers, but the distance, output level and audience they're designed for determine which features matter most.",
+      "after": "A speaker at a concert and a little speaker beside your computer are both doing pretty much the same basic job. But we're asking very different things of them. How far away are you? How loud does it have to play? Are you listening on your own or trying to get the sound out to a whole room of people? Those are the things that help us decide which features matter.",
+      "preserve": "Retain distance/output/audience distinction."
+    },
+    {
+      "path": "decoder/speaker-types/index.html",
+      "id": "voice-speaker-types-categories",
+      "before": "The names are confusing because they describe different things. Think of four separate questions about any speaker.",
+      "after": "Part of the confusion is that those names aren't necessarily describing the same thing. We can ask four separate questions about the very same speaker.",
+      "preserve": "Keep taxonomy framework."
+    },
+    {
+      "path": "decoder/speaker-types/index.html",
+      "id": "voice-speaker-types-monitor",
+      "before": "A <strong>studio monitor</strong> is a loudspeaker used to listen critically while editing, recording or mixing. A common goal is a predictable tonal balance, so the person working on the recording isn't misled by large changes added by the speaker.",
+      "after": "When you're mixing a song you want to know what's in the recording, rather than spending the whole time correcting for something the speaker is doing. A <strong>studio monitor</strong> is a loudspeaker used for that kind of critical listening while recording, editing or mixing. A predictable tonal balance is one of the usual goals.",
+      "preserve": "Preserve definition and typical goal, no guaranteed neutrality."
     }
   ]
 }
