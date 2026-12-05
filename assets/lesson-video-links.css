@@ -1,0 +1,13 @@
+.tsq-lesson-videos{display:grid;gap:.6rem;margin:1rem 0 1.25rem;max-width:850px}
+.tsq-lesson-video{display:grid;grid-template-columns:minmax(112px,168px) minmax(0,1fr);align-items:center;gap:.85rem;padding:.75rem;border:1px solid #36576d;border-radius:.75rem;background:#102236;color:#e1edf5}
+.tsq-lesson-video-thumb{position:relative;display:block;align-self:start;border-radius:.45rem;overflow:hidden;line-height:0}
+.tsq-lesson-video-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.tsq-lesson-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:2.35rem;height:2.35rem;border-radius:50%;background:#091522e6;color:#fff;font-size:1rem;border:1px solid #c4e0f2;line-height:1}
+.tsq-lesson-video-copy{min-width:0}
+.tsq-lesson-video-copy .tsq-video-kicker{font-size:.7rem;letter-spacing:.08em;font-weight:700;color:#a6cfdf;margin:0 0 .2rem}
+.tsq-lesson-video-title{display:block;font-size:1rem;line-height:1.35}
+.tsq-lesson-video-copy p{font-size:.88rem;line-height:1.45;margin:.25rem 0}
+.tsq-lesson-video-actions{display:flex;flex-wrap:wrap;gap:.25rem .8rem}
+.tsq-lesson-video-actions a{display:inline-flex;align-items:center;min-height:44px;color:#a6e7ff;text-decoration:underline;text-underline-offset:.15em;font-size:.88rem;font-weight:650}
+.tsq-lesson-video a:focus-visible{outline:3px solid #9ce9f2;outline-offset:3px}
+@media(max-width:480px){.tsq-lesson-video{grid-template-columns:minmax(95px,112px) minmax(0,1fr);gap:.6rem;padding:.6rem}.tsq-lesson-video-title{font-size:.9rem}.tsq-lesson-video-actions{gap:0 .6rem}.tsq-lesson-video-copy p{font-size:.82rem}.tsq-lesson-video-play{width:1.9rem;height:1.9rem}}

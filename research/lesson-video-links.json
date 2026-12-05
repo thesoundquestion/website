@@ -1,0 +1,108 @@
+{
+  "source": "Official published YouTube thumbnails, retrieved from i.ytimg.com, resized without cropping to 480×270, WebP quality 76. Published transcript timestamps (approximate caption starts).",
+  "episodes": [
+    {
+      "ep": 1,
+      "id": "qDj_hrahKY0",
+      "title": "Making Audio Make Sense | The Sound Question",
+      "duration": 971,
+      "bytes": 26800,
+      "sha256": "7c97db1907751db645ad4986afdd03bd3e97aefcb6dfb8bc337fc8415a6530e8",
+      "thumbnail": "/assets/episode-thumbnails/episode-1.webp",
+      "source": "https://i.ytimg.com/vi/qDj_hrahKY0/maxresdefault.jpg"
+    },
+    {
+      "ep": 2,
+      "id": "oTBRGEuTIM4",
+      "title": "Before You Upgrade Your Hi-Fi, Try This",
+      "duration": 1617,
+      "bytes": 28852,
+      "sha256": "2d5867bf6aa68cf4ab33ebf6b557e17a7022f0dccd15d451ce58e31bd474fce6",
+      "thumbnail": "/assets/episode-thumbnails/episode-2.webp",
+      "source": "https://i.ytimg.com/vi/oTBRGEuTIM4/maxresdefault.jpg"
+    },
+    {
+      "ep": 3,
+      "id": "VIFmp2jt7Xc",
+      "title": "Why Some Recordings Sound Better Than Others",
+      "duration": 1561,
+      "bytes": 25152,
+      "sha256": "e56fb260fdb480c358c581872b983c0af1e6a758e7470ab2078da1ccf762a7fd",
+      "thumbnail": "/assets/episode-thumbnails/episode-3.webp",
+      "source": "https://i.ytimg.com/vi/VIFmp2jt7Xc/maxresdefault.jpg"
+    },
+    {
+      "ep": 4,
+      "id": "Upj9HAdvTaw",
+      "title": "Can You REALLY Hear the Difference Between Speakers?",
+      "duration": 1124,
+      "bytes": 8354,
+      "sha256": "59cb2f7f56f44c369ca9660b6587f19cc5edfc518a9d461b6b78732da51e4e49",
+      "thumbnail": "/assets/episode-thumbnails/episode-4.webp",
+      "source": "https://i.ytimg.com/vi/Upj9HAdvTaw/maxresdefault.jpg"
+    }
+  ],
+  "lessons": {
+    "sound-basics": [
+      [
+        1,
+        181,
+        "An introduction to our lessons and the ideas behind the equipment specifications."
+      ]
+    ],
+    "speaker-frequency-response": [
+      [
+        4,
+        433,
+        "How we compared four speakers, matched the graphs in a reference band and interpreted their tonal differences."
+      ]
+    ],
+    "bass-extension": [
+      [
+        2,
+        471,
+        "Why bass can change as you move around a room, even when the speakers stay the same."
+      ]
+    ],
+    "speaker-dispersion": [
+      [
+        2,
+        666,
+        "How listening on or off axis changes what you hear, with a real speaker-placement example."
+      ]
+    ],
+    "lossy-lossless": [
+      [
+        1,
+        570,
+        "An introduction to our MP3 versus lossless comparison and blind A/B/X listening test."
+      ]
+    ],
+    "recording-sources": [
+      [
+        3,
+        118,
+        "How microphone choices, placement and recording decisions shape the sound before mixing."
+      ]
+    ],
+    "mixing-soundstage": [
+      [
+        2,
+        163,
+        "How two speakers create the impression of instruments in different places."
+      ],
+      [
+        3,
+        850,
+        "How overlapping frequencies and mixing choices affect instrument separation."
+      ]
+    ],
+    "mastering-dynamic-range": [
+      [
+        3,
+        1173,
+        "Why preserving peaks and quieter moments matters, and how loudness normalization changes playback comparisons."
+      ]
+    ]
+  }
+}

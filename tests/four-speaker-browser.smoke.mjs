@@ -144,6 +144,25 @@ try {
     assert.equal(await lessonTrace.getAttribute('d'),lessonComp);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
     assert.deepEqual(errors,[]);
+    // Check every introductory card against the verified published timestamp on both viewports.
+    const lessonVideos={"sound-basics":[["qDj_hrahKY0",181]],"speaker-frequency-response":[["Upj9HAdvTaw",433]],"bass-extension":[["oTBRGEuTIM4",471]],"speaker-dispersion":[["oTBRGEuTIM4",666]],"lossy-lossless":[["qDj_hrahKY0",570]],"recording-sources":[["VIFmp2jt7Xc",118]],"mixing-soundstage":[["oTBRGEuTIM4",163],["VIFmp2jt7Xc",850]],"mastering-dynamic-range":[["VIFmp2jt7Xc",1173]]};
+    for(const [slug,expected] of Object.entries(lessonVideos)){
+      assert.equal((await page.goto(base+'/decoder/'+slug+'/')).status(),200);
+      const cards=page.locator('.tsq-lesson-video');
+      assert.equal(await cards.count(),expected.length);
+      for(let i=0;i<expected.length;i++){
+        const [id,start]=expected[i];const card=cards.nth(i);
+        await card.locator('img').evaluate(img=>img.decode());
+        assert.equal(await card.locator('img').evaluate(img=>img.naturalWidth),480);
+        assert.equal(await card.locator('img').evaluate(img=>img.naturalHeight),270);
+        assert.equal(await card.locator('.tsq-lesson-video-thumb').getAttribute('href'),'https://www.youtube.com/watch?v='+id+'&t='+start+'s');
+        assert.equal(await card.getByRole('link',{name:/Watch discussion/}).getAttribute('href'),'https://www.youtube.com/watch?v='+id+'&t='+start+'s');
+        assert.equal(await card.getByRole('link',{name:/Full episode/}).getAttribute('href'),'https://www.youtube.com/watch?v='+id);
+        assert.ok(await card.isVisible());
+      }
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,slug);
+      assert.deepEqual(errors,[]);
+    }
     await context.close();
     console.log('FOUR_SPEAKER_BROWSER_OK '+name+' 4 synchronized tracks, 3 modes, original 60 s master, keyboard, reveal and plots');
   }
