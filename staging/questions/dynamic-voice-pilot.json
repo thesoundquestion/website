@@ -35,7 +35,7 @@
     {
       "path": "system-builder/beginner-output.mjs",
       "before": "This is another system type to compare. We do not have proof that it best fits your main listening goal.",
-      "after": "Another system type worth comparing, but we have not established that it best suits your listening goal.",
+      "after": "This system type may suit your needs too. We have not verified that it meets your main listening goal better than the other options.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -65,7 +65,7 @@
     {
       "path": "system-builder/beginner-output.mjs",
       "before": "These speakers may be harder for your amplifier to drive than the main rating suggests. Get the exact model manuals or manufacturer advice before connecting.",
-      "after": "These speakers may be a harder load than their main rating suggests. Check both exact manuals or ask the manufacturers before connecting.",
+      "after": "These speakers may play quietly on some amps and still present a demanding load on peaks. Check the exact load limits in both manuals or ask the manufacturers before connecting.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -83,7 +83,7 @@
     {
       "path": "system-builder/beginner-output.mjs",
       "before": "We have not found an amplifier power rating measured with the same electrical load these speakers are listed for. That does not make the system bad, but we need more information before calling it a good match.",
-      "after": "We have not found a power rating at the listed speaker load. The match may work, but we need more information before confirming it.",
+      "after": "We have not found a power rating at this speaker load. That is missing evidence, not proof that your amp is inadequate. Check supported loads and clean output before relying on the pairing.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -149,7 +149,7 @@
     {
       "path": "system-builder/empty-shortlist-guidance.mjs",
       "before": "Change one requirement at a time, or search for the exact equipment specifications before attempting a different connection.",
-      "after": "Change one requirement at a time, or check the exact specifications before trying another connection.",
+      "after": "If you already own suitable gear, keep it in the plan. Check the missing specs or change one requirement at a time to see what limits the options.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -197,13 +197,13 @@
     {
       "path": "system-check/provisional-check.mjs",
       "before": "A clearly labelled estimate for an amplifier whose published output rating is not a validated continuous-power measurement. Explore the assumptions instead of accepting an unqualified number.",
-      "after": "This amp has a published output rating, but not a validated continuous-power measurement. Explore what the estimate assumes before relying on it.",
+      "after": "This amp has a published output rating but no validated continuous-power measurement here. It may work well for you; the estimate alone cannot establish that. Check its assumptions.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
       "path": "system-check/provisional-check.mjs",
       "before": "This does not prove the output is clean or sustainable, and it is not a prediction of your actual room SPL. Real speaker impedance, bass, clipping and the supply can reduce the usable margin.",
-      "after": "This is an estimate, not proof of clean or sustained output or a prediction of room SPL. Speaker impedance, bass demand, clipping and the supply can reduce the usable margin.",
+      "after": "A good listening experience and this estimate can coexist. It does not measure clean or sustained output or room SPL. Speaker impedance, bass demand, clipping and supply limits can affect usable margin.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -245,7 +245,7 @@
     {
       "path": "system-check/powered/app.mjs",
       "before": "Try a lower listening level or sit closer to the speakers. Change those choices above to check the estimate again.",
-      "after": "Try a lower level or shorter distance, then run the estimate again.",
+      "after": "If the target is higher than your actual listening level, lower it or try your real seating distance and run the estimate again.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -257,13 +257,13 @@
     {
       "path": "system-check/powered/app.mjs",
       "before": "Keep these speakers on your list. Listen at a comfortable level; the calculation does not guarantee clean bass or low distortion.",
-      "after": "These are worth keeping on your list. Listen at a comfortable level; this estimate does not guarantee clean bass or low distortion.",
+      "after": "These may be worth keeping on your list, including speakers you already own. Listen at a comfortable level; the estimate does not guarantee clean bass or low distortion.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
       "path": "system-check/powered/app.mjs",
       "before": "Try a lower listening level or shorter distance if louder parts sound strained. Do not assume you need new speakers.",
-      "after": "If peaks sound strained, try a lower level or shorter distance before replacing the speakers.",
+      "after": "If peaks sound strained, try a lower level or shorter distance before replacing the speakers. If the problem persists, investigate the source and settings too.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -293,7 +293,7 @@
     {
       "path": "system-check/subwoofer/app.mjs",
       "before": "If you are shopping for a subwoofer, these models have a documented connection to your selected device. This is not a sound or price ranking.",
-      "after": "These subs have a documented connection to your selected device. They are not ranked by sound or price.",
+      "after": "These subs have a documented connection to your device. That does not make them sound better than a compatible sub you already own, and they are not ranked by sound or price.",
       "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
     },
     {
@@ -389,13 +389,13 @@
     {
       "path": "system-builder/app.mjs",
       "before": "You do not need to know amplifier power or speaker impedance to check the basic subwoofer connection. How much bass you get depends on the equipment, settings and room.",
-      "after": "Basic sub connections do not require amp power or speaker impedance. How much bass you get depends on the gear, settings and room.",
+      "after": "For basic sub connection checks, amp power and speaker impedance are not required. More bass at your seat depends on the actual gear, settings and room; a new sub may not fix a cancellation.",
       "scope": "User-facing prose only; all statuses, conditions, evidence, warnings, calculations and control flow unchanged."
     },
     {
       "path": "system-builder/app.mjs",
       "before": "When bass is deliberately reduced in the main speakers, they may have less low-frequency work to do. That benefit depends on the actual crossover and settings. Do not credit it if the wiring is unknown.",
-      "after": "A high-pass may take some bass work away from the main speakers. That depends on the actual crossover and settings; do not assume it with unknown wiring.",
+      "after": "The crossover knob on a sub may affect only the sub. The mains need their own high-pass to reduce bass demand. Check actual crossover routing and settings rather than assuming it from the connection.",
       "scope": "User-facing prose only; all statuses, conditions, evidence, warnings, calculations and control flow unchanged."
     },
     {
@@ -557,7 +557,7 @@
     {
       "path": "system-check/calculator.js",
       "before": "The requested musical peak exceeds the continuous rating, and no comparable short-burst rating establishes the needed capacity. An average-level pass does not verify musical peaks.",
-      "after": "The musical peak exceeds the continuous rating. We have no comparable burst rating that establishes enough output. Meeting the average level does not verify the peaks.",
+      "after": "The estimated peak exceeds the continuous rating. Your amp may deliver more on brief hits, but we lack a comparable burst rating to establish that. Meeting the average level does not verify the peaks.",
       "scope": "User-facing prose only; preserve exact model evidence, statuses, blockers, control flow and calculations."
     },
     {
@@ -581,7 +581,7 @@
     {
       "path": "system-check/calculator.js",
       "before": "Both demands fit the corresponding entered amplifier ratings at this speaker load. This compares rated watts, not measured distortion or real-room maximum sound level.",
-      "after": "Both demands fit the entered ratings at this load. That compares watts, not measured distortion or maximum sound level in your room.",
+      "after": "Both demands fit the entered ratings at this load. If the setup sounds strained anyway, watts alone cannot diagnose why. We have not measured distortion or maximum sound level in your room.",
       "scope": "User-facing prose only; preserve exact model evidence, statuses, blockers, control flow and calculations."
     },
     {
@@ -635,7 +635,7 @@
     {
       "path": "system-builder/digital/engine.mjs",
       "before": "Do not assume the subwoofer relieves the main speakers of deep bass. Check the actual filter settings.",
-      "after": "Check the actual filters. Adding a sub does not necessarily reduce bass sent to the mains.",
+      "after": "Check the actual filters. The crossover on the sub may leave the bass sent to the mains unchanged.",
       "scope": "User-facing prose only; preserve exact model evidence, statuses, blockers, control flow and calculations."
     },
     {
@@ -725,7 +725,7 @@
     {
       "path": "system-builder/vinyl/engine.mjs",
       "before": "We cannot yet establish a complete connection for these models. Keep your equipment and check the source instructions before buying or connecting.",
-      "after": "We cannot yet confirm the full signal path. Keep your gear and check the source instructions before buying or connecting.",
+      "after": "We cannot yet confirm the full signal path. That does not mean you need a new phono stage or amp. Keep your gear and check the exact source instructions before buying or connecting.",
       "scope": "User-facing prose only; preserve exact model evidence, statuses, blockers, control flow and calculations."
     },
     {
