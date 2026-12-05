@@ -290,5 +290,7 @@
       "before": "An overloaded take can sound rough because the tops of its biggest waves flatten. Turning down the clipped recording makes that shape quieter.",
       "after": "A clipped recording may sound rough because the input or recording stage has run out of room. Turning down a recorded clipped waveform doesn't restore its peaks. A floating-point file cannot recover an overloaded analogue input."
     }
-  ]
+  ],
+  "status": "Canonicalized on draft release branch; patch list retained as exact before/after receipt. Preview verifies the canonical bank rather than reapplying edits.",
+  "canonical": true
 }

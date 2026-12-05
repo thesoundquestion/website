@@ -140,11 +140,19 @@ test('prepared tutor voice preserves all routing, answer keys, examples, links a
  const {applyTutorCopy}=await import('../scripts/questions-preview-tutor-voice.mjs');
  const bank=JSON.parse(read('assets/lesson-tutor/approved-answers.json'));
  const plan=JSON.parse(read('staging/questions/tutor-voice-pilot.json'));
- const updated=applyTutorCopy(bank,plan);
+ assert.equal(plan.canonical,true);
+ assert.deepEqual(applyTutorCopy(bank,plan),bank);
  assert.equal(new Set(plan.patches.map(p=>p.lesson)).size,27);
  assert.equal(plan.patches.filter(p=>p.key==='simple').length,27);
- for(const p of plan.patches){assert.equal(updated[p.lesson].answers[p.key].text,p.after);updated[p.lesson].answers[p.key].text=p.before;}
- assert.deepEqual(updated,bank);
+ const baseline=structuredClone(bank);
+ for(const p of plan.patches){assert.equal(bank[p.lesson].answers[p.key].text,p.after);baseline[p.lesson].answers[p.key].text=p.before;}
+ assert.deepEqual(applyTutorCopy(baseline,{...plan,canonical:false}),bank);
+ assert.throws(()=>applyTutorCopy(baseline,plan));
+ assert.throws(()=>applyTutorCopy(bank,{...plan,canonical:false}));
+ const mixed=structuredClone(bank),first=plan.patches[0];
+ mixed[first.lesson].answers[first.key].text=first.before;
+ assert.throws(()=>applyTutorCopy(mixed,plan));
+ assert.equal(read('deployment/lesson-tutor/approved-answers.generated.js'),'// AUTO-GENERATED from assets/lesson-tutor/approved-answers.json.\n// Shared approved teaching text; update the JSON source and regenerate this file together.\n// Plain JavaScript avoids Wrangler Pages\' older JSON import-attributes parser.\nexport default '+JSON.stringify(bank,null,2)+';\n');
  assert.throws(()=>applyTutorCopy(bank,{version:1,patches:[{lesson:'sound-basics',key:'simple',before:'not original',after:'changed'}]}));
 });
 

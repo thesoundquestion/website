@@ -34,7 +34,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Frequency describes how low or high a sound is. Decibels describe its measured strength compared with a reference. Distortion changes the waveform; nonlinear distortion can add tones not present in the source.",
+        "text": "Frequency tells us how high or low a note is. Decibels describe a measured level relative to a reference. Distortion changes the signal; nonlinear distortion can add frequencies that were not there before.",
         "section": "frequency"
       },
       "spec": {
@@ -42,7 +42,7 @@ export default {
         "section": "response"
       },
       "hear": {
-        "text": "More bass output may add weight. A midrange rise can bring vocals and guitars forward. A distortion component may add roughness, though audibility depends on type and level. Listening and measurement answer different questions.",
+        "text": "More bass may add weight, and a midrange rise may bring vocals and guitars forward. Distortion may sound rough depending on its type and level. A measured change is not automatically an audible one.",
         "section": "music"
       },
       "buy": {
@@ -115,7 +115,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "A frequency response shows which notes a speaker makes stronger or quieter. Read the graph left to right, from bass to treble. A broad rise can give a speaker its own tonal balance. A sharp peak or dip can make just a few notes stick out or fade.",
+        "text": "Read the graph from bass to treble. Where the line rises, those frequencies are stronger relative to the reference. Broad changes can alter tonal balance; a sharp peak or dip may emphasize or weaken a few notes.",
         "section": "understand"
       },
       "spec": {
@@ -123,7 +123,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "A broad bass lift can put more weight behind kick drums. A broad rise higher up can make vocals feel closer. The room and where you sit can change both effects, and listeners can prefer different balances.",
+        "text": "A bass lift may give a kick drum more weight; a higher-frequency rise may bring vocals forward. If a brighter speaker seems more detailed, it may be drawing attention to sounds already in the recording. The room, your seat and your preference all matter.",
         "section": "listening"
       },
       "buy": {
@@ -262,7 +262,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Bass extension is how far down a speaker can play before the deepest notes start fading. A speaker can sound bassy because one part of the bass is loud, even when it runs out of steam on deeper notes.",
+        "text": "Bass extension is how far down the speaker plays before its output fades. A kick drum can have a good thump even when the deepest notes in the music are weak.",
         "section": "understand"
       },
       "spec": {
@@ -270,7 +270,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "Deeper reach can put more weight behind a low synth or organ note. A hump higher up can make certain bass notes thump while others fade. If a bass note changes a lot when you move around the room, the room may be contributing.",
+        "text": "A deeper low synth or organ note may have more weight. A bass hump can emphasize some notes while others fade. If the bass sounds loose or disappears at your seat, try another position before deciding the woofer or amp is responsible.",
         "section": "listening"
       },
       "buy": {
@@ -355,7 +355,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Sensitivity tells you how loudly a speaker plays for a set electrical input at a set distance. A more sensitive speaker can reach the same loudness with less power when the test conditions match.",
+        "text": "Sensitivity tells us the sound level for a stated electrical input and distance. Compare at the same power and distance: a more sensitive speaker needs less power for the same sound level, within its linear range.",
         "section": "understand"
       },
       "spec": {
@@ -363,7 +363,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "Higher sensitivity can help when you sit farther away or want loud drum hits from a lower-power amp. At matched listening levels, tonal balance and distortion are separate questions. If the speaker compresses at high levels, peaks may stop getting much louder as power rises.",
+        "text": "A more sensitive speaker may sound livelier at the same knob setting because it plays louder. Match levels to compare tonal balance and distortion. Higher sensitivity can reduce the power needed for peaks or a distant seat; compression can limit further output.",
         "section": "listening"
       },
       "buy": {
@@ -451,7 +451,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Impedance is how much a speaker opposes the electrical current from the amp. It changes with the notes being played. When the amp holds the same voltage, a lower ohm value means it has to supply more current.",
+        "text": "Impedance is the opposition a speaker presents to the changing electrical signal. It varies with frequency. At the same voltage, lower impedance means the amp must supply more current.",
         "section": "understand"
       },
       "spec": {
@@ -459,7 +459,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "At modest levels a demanding speaker may play cleanly. On loud peaks, an amplifier that cannot supply enough current may sound rough, overheat or go into protection. The ohm number by itself does not tell you how the bass will sound.",
+        "text": "A difficult load may sound fine quietly but still ask more current of the amp on peaks, leading to distortion, heat or protection. Working at low volume doesn't establish safe high-output operation. Check supported loads; nominal ohms don't predict bass quality.",
         "section": "listening"
       },
       "buy": {
@@ -547,7 +547,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "A woofer handles lower notes, a tweeter handles higher notes, and a crossover shares the music between them. How the parts work together matters as much as what each one is made from.",
+        "text": "The woofer handles lower frequencies and the tweeter handles higher ones. The crossover divides the signal between them. Their materials matter, but so does the way the whole speaker is designed.",
         "section": "understand"
       },
       "spec": {
@@ -653,7 +653,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "An amp needs enough clean output for your usual listening level and the brief peaks above it. Headroom is the extra output available for those peaks. Speakers that need more current can make the amp work harder even if its headline watt rating looks generous.",
+        "text": "Headroom is the extra clean output available for musical peaks. Your amp needs enough for both your usual level and those peaks. A demanding speaker load may need more current than the headline wattage suggests.",
         "section": "understand"
       },
       "spec": {
@@ -661,11 +661,11 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "When peaks exceed an amp’s clean range, loud drum hits can sound rough or flattened. Even below hard clipping, some amps add more distortion near their limit. Check the distortion-versus-power curve at the levels your speakers actually demand.",
+        "text": "A loud drum hit can sound rough or flattened when the amp runs out of clean output. Distortion may rise before hard clipping. Check the power sweep around the levels you actually need.",
         "section": "listening"
       },
       "buy": {
-        "text": "Start with speaker sensitivity, distance, listening level and the lowest loads the amp must handle. Compare power into similar loads at the same distortion limit. An amp with less power can be a good match if it has enough clean reserve for your listening.",
+        "text": "Start with sensitivity, distance, listening level and the loads the amp must handle. Compare ratings into similar loads under the same test conditions. A larger amp may help if yours runs out of clean output; if it handles the load and peaks cleanly without audible noise, extra watts alone aren't an upgrade.",
         "section": "buying"
       },
       "related": {
@@ -793,7 +793,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Distortion is a change an amplifier adds to the original signal. With a single test tone, one kind of distortion shows up as extra tones related to that note. Total harmonic distortion, or THD, rolls those extra tones into one figure.",
+        "text": "An ideal amp gives us a larger version of the input signal. Nonlinear distortion can add harmonics to a test tone. Total harmonic distortion (THD) combines their levels into one figure.",
         "section": "understand"
       },
       "spec": {
@@ -801,7 +801,7 @@ export default {
         "section": "ratings"
       },
       "hear": {
-        "text": "If added sound gets strong enough, a loud passage may sound rough or strained. The percentage alone cannot tell you how noticeable it is. Which extra tones are present, their level and the music all matter.",
+        "text": "You might enjoy a sound described as warm, but a THD figure alone doesn't identify its cause or whether you'll hear it. Added harmonics may colour the sound, or sound rough if strong enough. The mixture, level and music matter.",
         "section": "listening"
       },
       "buy": {
@@ -880,7 +880,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Amplifier class describes how the output parts do their work. Class A keeps them working throughout the signal, Class AB shares the signal with an overlap, and Class D uses fast switching. Each approach can make a well-performing amp.",
+        "text": "Class describes how the output devices operate. Class A conducts throughout the signal cycle, AB shares it with some overlap, and D switches rapidly. All three can be used in well-performing amps.",
         "section": "understand"
       },
       "spec": {
@@ -888,7 +888,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "Well-designed amps of different classes can sound similar at matched levels with suitable speakers. If you hear a difference, look at response, distortion, noise and how each amp behaves into that load.",
+        "text": "If a vintage amp and a Class D amp sound different, the difference may be real. Class alone doesn't identify why. Match levels with suitable speakers and compare response, noise, distortion and load behaviour; well-designed amps of different classes can sound similar.",
         "section": "listening"
       },
       "buy": {
@@ -981,7 +981,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Over-ear cups sit around your ears, on-ear pads rest on them, earbuds sit at the entrance, and in-ear monitors (IEMs) typically seal in the canal. Open or closed back describes the rear of a headphone cup. Fit and cup design affect how much sound gets in or out.",
+        "text": "Over-ear cups surround the ear, on-ear pads rest on it, earbuds sit at the entrance and IEMs usually seal inside the canal. Open or closed backs describe the cup. Fit and cup design affect isolation and leakage.",
         "section": "understand"
       },
       "spec": {
@@ -1071,7 +1071,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "A headphone response shows how the strength of notes changes from bass to treble. Many charts compare the headphone with a target, a chosen reference balance. The fit around your ear can change the bass even with the same headphone.",
+        "text": "The response curve shows the balance from bass to treble. A target is a chosen reference balance. Even with the same headphone, a poor seal around your ear can change the bass.",
         "section": "understand"
       },
       "spec": {
@@ -1164,7 +1164,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Sensitivity tells you how much sound a headphone makes for a stated electrical input. Impedance helps tell you whether your jack will need to supply more voltage or more current for that input. Read the two figures together.",
+        "text": "Sensitivity gives us the sound level for a stated electrical input. Impedance helps work out how much voltage and current the jack needs to supply. Read them together.",
         "section": "understand"
       },
       "spec": {
@@ -1176,7 +1176,7 @@ export default {
         "section": "listening"
       },
       "buy": {
-        "text": "Find the sensitivity unit, the impedance and the jack’s clean output into a similar load. Consider the volume and peak room you actually need. If the only amp rating is into a very different load, look for a closer test.",
+        "text": "High impedance alone doesn't tell you whether you need an amp. Read sensitivity and its units, impedance and clean output into a similar load together. If the jack is quiet and handles your music's peaks at a safe level, more power may not help.",
         "section": "buying"
       },
       "related": {
@@ -1254,7 +1254,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "The jack and the headphones share the available voltage. A jack with a high output impedance can leave less voltage for the headphones. If the headphones’ impedance changes from note to note, the amount they receive can change too.",
+        "text": "The jack's output impedance and the headphones' load determine how much voltage reaches the headphones. If the load varies with frequency, the voltage division can vary too, changing tonal balance.",
         "section": "understand"
       },
       "spec": {
@@ -1262,7 +1262,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "If the jack reduces some notes more than others, the tonal balance can shift. In the lesson’s steady-load example every note loses the same share, so you get less level at the same setting and the same balance.",
+        "text": "A different jack may sound louder without changing tonal balance. If it reduces some frequencies more than others, the balance changes; output impedance may explain that. Match levels before comparing and check fit, too.",
         "section": "listening"
       },
       "buy": {
@@ -1356,7 +1356,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "The music can begin on a record, CD, computer or streamer. A turntable cartridge needs phono gain and RIAA playback equalization; digital playback needs a DAC somewhere before an ordinary analogue amplifier input. Those functions can already be inside the source or the amplifier.",
+        "text": "Follow the signal from the record, CD, computer or streamer. A cartridge needs phono gain and RIAA playback EQ. Digital audio needs DAC conversion before an ordinary analogue input. Those stages may already be built into your gear.",
         "section": "signal-path"
       },
       "spec": {
@@ -1364,7 +1364,7 @@ export default {
         "section": "signal-path"
       },
       "hear": {
-        "text": "Differences can come from record surface noise, cartridge response and tracking, DAC noise/distortion, output levels, operating-system processing or different masters. A source category by itself does not guarantee a distinctive sound. Level-match and compare the same mastering.",
+        "text": "Vinyl and digital can sound different, but liking one doesn't establish why. Surface noise, cartridge response, tracking, conversion, output level, software processing and mastering can all change the result. Match levels and use the same master where possible.",
         "section": "where-changes-happen"
       },
       "buy": {
@@ -1452,7 +1452,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "A source sends a voltage to the amplifier’s input. Input sensitivity tells you the signal needed to reach rated output under stated settings. The maximum clean input tells you how much voltage that input can accept before it overloads.",
+        "text": "Input sensitivity is the voltage needed to reach rated output under stated settings. Maximum clean input is the voltage the input can accept before overload. They're two different limits.",
         "section": "understand"
       },
       "spec": {
@@ -1460,7 +1460,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "An overloaded input can make loud passages sound rough. If the volume control sits after the overloaded stage, turning the amp down may make that distortion quieter while leaving it in the signal.",
+        "text": "If loud passages sound rough even after turning the amp down, an earlier input may be overloading. A volume control after that stage can reduce the level without removing the distortion. Check the source level and input's clean limit.",
         "section": "listening"
       },
       "buy": {
@@ -1541,7 +1541,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "A digital-to-analogue converter (DAC) turns digital samples into an electrical audio signal. Signal-to-noise ratio, or SNR, tells you how far the measured noise sits below a reference signal. Higher SNR means less noise under the same test.",
+        "text": "A DAC turns digital samples into an analogue electrical signal. Signal-to-noise ratio (SNR) describes the measured gap between a reference signal and noise. Higher SNR means less relative noise under the same test conditions.",
         "section": "understand"
       },
       "spec": {
@@ -1549,7 +1549,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "Noise from a DAC or another part of the system can come through as hiss. Whether you hear it depends on gain, the speakers or headphones, background noise and listening level. A higher SNR alone leaves soundstage and musical dynamics to other tests.",
+        "text": "A quieter background can be a genuine improvement if the existing noise is audible. Higher sensitivity headphones may reveal noise that isn't apparent through speakers in a room. Compare at matched levels; SNR alone doesn't establish better imaging or dynamics.",
         "section": "listening"
       },
       "buy": {
@@ -1638,7 +1638,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "An audio interface connects microphones and instruments to a computer for recording. A mixer brings several sounds together and lets you adjust their levels. Some products combine both functions.",
+        "text": "An interface gets audio from microphones or instruments into your computer. A mixer combines signals and lets you adjust their levels. Some devices do both jobs.",
         "section": "jobs"
       },
       "spec": {
@@ -1712,7 +1712,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Sample rate says how often a digital system records the signal’s level. The rate sets the top of the frequency range it can represent. A playback converter uses a filter to turn the samples back into a smooth analogue signal.",
+        "text": "Sample rate is how often we measure the signal. Half the rate is the theoretical upper frequency boundary; proper filtering is essential. The DAC reconstructs the analogue signal from those samples.",
         "section": "understand"
       },
       "spec": {
@@ -1720,7 +1720,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "A higher rate can help with some recording and processing work. For music already properly captured and played within the audible band, compare the same master at matched levels before attributing a sound difference to sample rate.",
+        "text": "A higher rate can be useful in recording and processing. If a high-resolution release sounds better, check the master and playback path before attributing that to sample rate. A controlled comparison holds those and the level consistent.",
         "section": "listening"
       },
       "buy": {
@@ -1806,7 +1806,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Bit depth is the number of choices available for the height of each sound snapshot. More bits mean smaller rounding gaps, not more samples per second or a louder song. Try the simple 8/32/256-level wave in the first exercise.",
+        "text": "Bit depth determines how finely each sample's amplitude can be represented. More bits mean smaller rounding gaps, not more samples or louder music. Try the 8/32/256-level wave example.",
         "section": "compare"
       },
       "spec": {
@@ -1814,7 +1814,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "In the extremely quiet no-dither demo, too few digital level choices cause visible rounding. Properly applied dither can preserve quiet signals as low-level noise rather than a harsh cutoff. A well-mastered 16-bit release can already sound excellent; different masters often matter more than bit depth.",
+        "text": "The quiet no-dither example shows rounding with too few levels. Proper dither replaces correlated quantization distortion with noise, allowing very quiet signals to remain recoverable in that noise. A well-mastered 16-bit release can already sound excellent.",
         "section": "understand"
       },
       "buy": {
@@ -1900,7 +1900,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Lossless compression can restore the original samples exactly. Lossy compression saves more space by leaving out information the encoder expects will be less noticeable. Whether you hear that trade-off depends on the recording, codec and settings.",
+        "text": "Lossless decoding restores the original samples exactly. Lossy encoding saves space by discarding or approximating information. Whether you hear a difference depends on the recording, codec and settings.",
         "section": "formats"
       },
       "spec": {
@@ -1908,7 +1908,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "A demanding lossy encode can change cymbal texture, soften an attack or add a swirly sound on some passages. Try a level-matched comparison from the same master. A different mix or master can easily account for an apparent format difference.",
+        "text": "You might hear swirly cymbals or a softened attack in some lossy encodes, or no difference at all. Compare an encode made from the same master at matched levels. A null result applies to those files and conditions, not every encoder or listener.",
         "section": "listening"
       },
       "buy": {
@@ -1995,7 +1995,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Dispersion describes how a speaker spreads sound around the room. A speaker can send less treble toward a seat off to the side than straight ahead. The way its sound spreads also affects what reaches you after bouncing off the walls.",
+        "text": "Dispersion is how sound spreads away from the speaker's reference axis. Treble may be weaker off to the side. That changes both direct sound at your seat and the sound reflected by the room.",
         "section": "understand"
       },
       "spec": {
@@ -2003,7 +2003,7 @@ export default {
         "section": "decode-the-spec"
       },
       "hear": {
-        "text": "The fictional speaker loses more treble as you move to the side. Vocals or cymbals can seem darker in that seat. Stereo image and spaciousness also depend on room reflections, speaker placement and the recording.",
+        "text": "Turning a speaker toward or away from you may change the treble, as moving to the side does in our fictional example. Room reflections, placement and recording also affect imaging. No one toe angle is best for every room and speaker.",
         "section": "listening"
       },
       "buy": {
@@ -2090,7 +2090,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "All of these are loudspeakers, but they may be built for different jobs. Studio monitors help someone judge recordings, hi-fi speakers are used for listening at home, and PA speakers need to reach an audience. 'Nearfield' means you listen fairly close, often at a desk.",
+        "text": "A studio monitor helps you judge a recording, a home speaker serves a listening space, and PA speakers serve an audience. Nearfield means listening close to the speaker. These are uses, not quality grades.",
         "section": "jobs"
       },
       "spec": {
@@ -2159,7 +2159,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "A recording can start with a microphone capturing air movement, an electrical signal from an instrument, or a sound built by a synth or software. Those routes capture different things.",
+        "text": "A recording can start with sound captured by a mic, an instrument's electrical signal, or audio created in a synth or software. Each route captures or creates something different.",
         "section": "paths"
       },
       "spec": {
@@ -2303,7 +2303,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "The word 'dynamic' usually means a moving-coil microphone. Condensers and ribbons make electrical signals in different ways. Shotgun, lavalier and headset mostly tell you how a mic is shaped or used, while USB and XLR describe how it connects. Different designs can work for the same recording.",
+        "text": "Dynamic usually means moving coil. Condensers and ribbons convert sound differently. Shotgun, lavalier and headset describe form or use; USB and XLR describe connections. These labels are not competing sound-quality grades.",
         "section": "sort"
       },
       "spec": {
@@ -2311,7 +2311,7 @@ export default {
         "section": "sort"
       },
       "hear": {
-        "text": "Two microphone designs can sound different, but placement and the room also change the result. Move a microphone closer to your voice and you will often pick up more direct voice relative to the room. A dynamic mic does not automatically ignore background noise.",
+        "text": "A dynamic mic doesn't automatically ignore background noise. Moving a mic closer often increases direct voice relative to the room; pickup pattern and placement matter as well as its design. Compare at similar voice levels.",
         "section": "situations"
       },
       "buy": {
@@ -2372,7 +2372,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Set recording level so the quiet part is usable and the loudest unexpected note still fits. Bit depth helps describe small levels, and sample rate determines the highest frequencies a recording can represent.",
+        "text": "Set the gain so quiet passages are usable and unexpected peaks still fit. Bit depth affects quantization noise and dynamic range; sample rate sets the frequency range with proper filtering.",
         "section": "chain"
       },
       "spec": {
@@ -2380,7 +2380,7 @@ export default {
         "section": "gain"
       },
       "hear": {
-        "text": "An overloaded take can sound rough because the tops of its biggest waves flatten. Turning down the clipped recording makes that shape quieter.",
+        "text": "A clipped recording may sound rough because the input or recording stage has run out of room. Turning down a recorded clipped waveform doesn't restore its peaks. A floating-point file cannot recover an overloaded analogue input.",
         "section": "gain"
       },
       "buy": {
@@ -2517,7 +2517,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Mixing decides how loud, how far left or right, and how close each part of a performance seems. The recording and playback setup both contribute to the picture you hear.",
+        "text": "Mixing shapes the level, left-right position and apparent distance of each part. What you hear also depends on the original recording, speakers and room.",
         "section": "multitrack"
       },
       "spec": {
@@ -2671,7 +2671,7 @@ export default {
     ],
     "answers": {
       "simple": {
-        "text": "Mixing combines the separate tracks. Mastering usually starts from the finished mix and prepares it for release. Tone and the contrast between the loud hits and their backing can change at that stage.",
+        "text": "Mixing balances the separate tracks. Mastering usually prepares the finished mix for release. It can change tonal balance and the contrast between musical peaks and quieter passages.",
         "section": "mix-and-master"
       },
       "spec": {
@@ -2679,7 +2679,7 @@ export default {
         "section": "playback-demand"
       },
       "hear": {
-        "text": "At a matched listening level, follow the snare’s first crack, how the ring fades, and the bass beneath it. A denser master can bring the backing closer to the accents. EQ can make the same balance of instruments feel warmer or brighter.",
+        "text": "A louder master may seem more exciting. Match levels and follow the snare attack and decay and bass beneath it. Compression can change the contrast between backing and accents; EQ can also change the balance. You may prefer either result.",
         "section": "remaster-example"
       },
       "buy": {
