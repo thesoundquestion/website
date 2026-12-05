@@ -8,8 +8,8 @@ test('Lesson 2 clarifies subjective frequency balance and covers Yamaha and Cerw
   assert.match(h,/Here Comes the Sun, <span class="gradient-text">or is it the speakers\?<\/span>/);
   assert.match(h,/The sunshine hasn't changed, but the balance of sound reaching your ears may have/);
   assert.match(h,/more prominent vocals through one pair of speakers and more bass through another/);
-  assert.match(h,/<strong>Yamaha speakers/);
-  assert.match(h,/<strong>Cerwin-Vega/);
+  assert.match(h,/<strong>Yamaha HS monitors:/);
+  assert.match(h,/<strong>Cerwin-Vega XLS-15:/);
   assert.match(h,/hs-series\/specs\.html/);
   assert.match(h,/cerwinvega\.com\/products\/xls-15/);
 });

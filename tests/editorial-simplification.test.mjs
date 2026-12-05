@@ -80,7 +80,7 @@ test('source levels and power handling retain essential qualification',()=>{
  assert.match(sources,/maximum clean input/);
  assert.match(sources,/doesn't necessarily mean we've overloaded anything/);
  assert.match(power,/Headroom/);
- assert.match(power,/distortion as it approaches its limit/);
+ assert.match(power,/Distortion may rise before the signal visibly clips/);
  assert.match(check,/Continuous/);
  assert.match(check,/peak/);
  assert.match(check,/leave a field blank/);

@@ -178,7 +178,10 @@ try {
   await page.locator('#check').click();
   assert.equal(await page.locator('#result').getAttribute('data-verdict'),'documented_route');
   assert.match(await page.locator('#verdict').innerText(),/These connections can work/);
+  const vinylDetails=page.locator('#result details').filter({has:page.locator('#compare-links')});
+  await vinylDetails.locator('summary').click();
   const vinylCompare=page.locator('#compare-links a').first();
+  assert.ok(await vinylCompare.isVisible());
   await vinylCompare.click();
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
   assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Fluance RT82/);

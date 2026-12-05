@@ -6,7 +6,11 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const excluded = new Set(['.git', '.github', 'staging', 'tests', 'docs', 'assets', 'deployment', 'scripts', 'site-dist', '.pages-dist']);
 const cache = new Map();
+import {validateCatalogue,renderIndex,renderQuestion} from '../scripts/questions-preview-model.mjs';
+const questions=validateCatalogue(JSON.parse(readFileSync(path.join(root,'staging/questions/content.json'),'utf8')));
+const generated=new Map([['questions/index.html',renderIndex(questions)],...questions.articles.map(a=>['questions/'+a.slug+'/index.html',renderQuestion(questions,a.slug)])].map(([p,html])=>[path.resolve(root,p),html]));
 function read(file) {
+ if (generated.has(file)) return generated.get(file);
  if (!cache.has(file)) cache.set(file, readFileSync(file, 'utf8'));
  return cache.get(file);
 }
@@ -43,7 +47,7 @@ test('every internal href/src from published page templates resolves to a staged
    if (!target.startsWith(root + path.sep) && target !== path.join(root,'index.html')) {
     missing.push([path.relative(root,file),href,'outside root']); continue;
    }
-   if (!existsSync(target) || !statSync(target).isFile()) {
+   if (!generated.has(target) && (!existsSync(target) || !statSync(target).isFile())) {
     missing.push([path.relative(root,file),href,'missing target']); continue;
    }
    if (u.hash && target.endsWith('.html')) {

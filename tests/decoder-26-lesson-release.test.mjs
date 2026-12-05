@@ -10,6 +10,9 @@ const curriculum=JSON.parse(read('decoder/curriculum.json'));
 const slugs=curriculum.lessons.map(l=>l.slug);
 const hub=read('decoder/index.html');
 const sitemap=read('sitemap.xml');
+import {validateCatalogue,renderIndex,renderQuestion} from '../scripts/questions-preview-model.mjs';
+const questions=validateCatalogue(JSON.parse(read('staging/questions/content.json')));
+const generated=new Map([['questions/index.html',renderIndex(questions)],...questions.articles.map(a=>['questions/'+a.slug+'/index.html',renderQuestion(questions,a.slug)])]);
 
 test('all 27 lessons have one numbered card or opening link, page title and sitemap entry',()=>{
  assert.equal(slugs.length,27);
@@ -63,9 +66,9 @@ test('the full Decoder course has valid static internal links and illustration f
    if(!pathname || pathname==='/')continue;
    const rel=pathname.slice(1),filename=rel.endsWith('/')?rel+'index.html':rel;
    const file=path.join(root,filename);
-   if(!existsSync(file)){missing.push(from+' -> missing '+target);continue;}
+   if(!existsSync(file)&&!generated.has(filename)){missing.push(from+' -> missing '+target);continue;}
    if(hash && hash.length && /\.html$/.test(filename)){
-    const targetHtml=read(filename);
+    const targetHtml=generated.get(filename)??read(filename);
     if(!targetHtml.includes('id="'+decodeURIComponent(hash)+'"'))
       missing.push(from+' -> missing section '+target);
    }

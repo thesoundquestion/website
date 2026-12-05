@@ -71,5 +71,20 @@ export function sealReleaseCandidate(root,doc){
       if(m[2])check(read(root,destination).includes('id="'+m[2]+'"'),'Missing candidate anchor '+m[1]+'#'+m[2]);
     }
   }
+  // Verify every new Questions reference in the actual packaged HTML, including
+  // canonical lesson bodies, global navigation and the generated section itself.
+  function verifyQuestionReferences(dir){
+    for(const ent of readdirSync(dir,{withFileTypes:true})){
+      const file=path.join(dir,ent.name);
+      if(ent.isDirectory()){verifyQuestionReferences(file);continue;}
+      if(!ent.name.endsWith('.html'))continue;
+      for(const m of readFileSync(file,'utf8').matchAll(/href="(\/questions\/(?:[a-z0-9-]+\/)?)(?:#([^"]+))?"/g)){
+        const dest=path.join(root,m[1].slice(1),'index.html');
+        check(existsSync(dest),'Broken Questions reference '+m[1]+' from '+file);
+        if(m[2])check(readFileSync(dest,'utf8').includes('id="'+m[2]+'"'),'Broken Questions fragment '+m[1]+'#'+m[2]);
+      }
+    }
+  }
+  verifyQuestionReferences(root);
   return {questionRoutes:pages.length,htmlCount,files,maxBytes,nonDeployable:true};
 }
