@@ -529,6 +529,102 @@
         "measurements-vs-listening"
       ],
       "preserve": "Keep material examples and distinction; original engineering breakdown follows."
+    },
+    {
+      "lesson": "sound-basics",
+      "id": "SB-distortion",
+      "before": "Turning a frequency up with ordinary EQ changes the level of sound already present. Clipping and other nonlinear distortion can introduce additional frequencies that were not in the input. Musicians sometimes <em>choose</em> guitar distortion creatively; an amplifier or speaker adding unwanted distortion during playback is a different situation.",
+      "after": "Ordinary EQ changes the level of frequencies already there. Clipping and other nonlinear distortion can add new frequencies. A guitarist may <em>choose</em> distortion for the sound of the instrument; unwanted distortion during playback is a different matter.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep EQ/nonlinear distinction and creative distortion example."
+    },
+    {
+      "lesson": "sound-basics",
+      "id": "SB-ultrasound",
+      "before": "People often call a sound “airy” or “present,” but those descriptions usually involve <strong>audible</strong> upper frequencies, not proof of hearing ultrasound. A published 30 kHz or 40 kHz speaker limit is not evidence of an audible benefit. Ultrasonic output can also create unwanted effects in playback equipment; the claim needs controlled tests, not a bigger number on a box.",
+      "after": "Airiness and presence usually involve <strong>audible</strong> upper frequencies. A 30 kHz or 40 kHz rating doesn't establish an audible benefit; ultrasound may also cause unwanted effects in playback equipment. <a href=\"/questions/hi-res-audibility/\">See what controlled listening research can tell us</a>.",
+      "related": [
+        "hi-res-audibility"
+      ],
+      "preserve": "Preserve both ratings, audible-band distinction and unwanted-effects qualification."
+    },
+    {
+      "lesson": "source-levels",
+      "id": "SL-sensitivity",
+      "before": "Think of sensitivity as “enough signal to reach full output,” and the maximum clean input as “how much incoming signal the first amplifier stages can handle without adding distortion.” A strong source may only require turning the amplifier's volume down. Lowering the source helps with input overload only if it actually lowers the voltage reaching the part that is overloading.",
+      "after": "Sensitivity tells us what input reaches rated output. Maximum clean input tells us how much signal the input stage can handle. A strong source may only need less volume; reducing it helps with overload only if it lowers the voltage before the overloaded stage.",
+      "related": [
+        "volume-knob-power"
+      ],
+      "preserve": "Keep rated-output and overload distinction, signal order."
+    },
+    {
+      "lesson": "source-levels",
+      "id": "SL-output",
+      "before": "Don't stop me now isn't always wise advice for a struggling amplifier: distortion that appears mainly at <em>high speaker playback levels</em> may instead involve the amplifier output stage, its power supply or the speaker itself. See <a href=\"/decoder/amplifier-power/\">power and headroom</a> rather than assuming the source is responsible.",
+      "after": "Distortion at <em>high speaker playback levels</em> may come from the output stage, power supply or speakers. Check <a href=\"/decoder/amplifier-power/\">power and headroom</a> before blaming the source.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Preserve alternative mechanisms and link."
+    },
+    {
+      "lesson": "audio-interfaces-mixers",
+      "id": "AIM-buying",
+      "before": "<strong>Before spending anything:</strong> list the microphones and instruments you already own, count what must be recorded at once, decide what should remain editable, check your computer and headphone needs, and only then compare specifications. Your future <em>“What am I looking to do?”</em> equipment guide can use exactly these questions rather than sending everyone to the same generic product list.",
+      "after": "<strong>Before spending anything:</strong> list the gear you've got, the sources you need to record at once, which tracks must stay editable, and your computer and headphone needs. Then compare specs or use <a href=\"/tools/find-my-setup/\">Find My Setup</a>.",
+      "related": [],
+      "preserve": "Keep simultaneous recording/editability and all workflow variables; replace outdated future-guide reference with existing tool."
+    },
+    {
+      "lesson": "recording-sources",
+      "id": "RS-era",
+      "before": "None of those traits belongs exclusively to one era. Comparing an older release with a remaster of the same album is particularly tricky because the **mastering itself** may be different.",
+      "after": "Those choices aren't exclusive to one era. A remaster of an older album may sound different because the mastering changed. <a href=\"/questions/mastering-vs-format/\">Is it the recording or the format?</a>",
+      "related": [
+        "mastering-vs-format"
+      ],
+      "preserve": "Keep era and remaster caveats; remove literal markdown markers."
+    },
+    {
+      "lesson": "microphone-types",
+      "id": "MIC-compare",
+      "before": "To compare microphones fairly, use the same performance and controlled placement where possible. Match the recorded playback loudness; otherwise the louder sample may seem more impressive even if the microphone itself is not better. For a fuller explanation of recording levels, use the <a href=\"/decoder/recording-resolution/#gain\">gain lesson</a>.",
+      "after": "Use the same performance and controlled placement where possible. Match playback loudness so a louder sample doesn't get an unfair advantage. See the <a href=\"/decoder/recording-resolution/#gain\">gain lesson</a>.",
+      "related": [],
+      "preserve": "Retain comparison controls and existing gain link."
+    },
+    {
+      "lesson": "recording-resolution",
+      "id": "RR-oversampling",
+      "before": "Some audio effects temporarily do their calculations at a higher sample rate. For example, a project at 48 kHz can let an effect work at 96 kHz, filter out unwanted very-high-frequency results, and return to 48 kHz. This is called <em>oversampling</em>. It can help the effect avoid creating false lower-pitched tones, without changing the whole project's file format.",
+      "after": "An effect in a 48 kHz project can do its calculations at 96 kHz, filter unwanted high-frequency content and return to 48 kHz. That's <em>oversampling</em>. It can reduce aliasing, the false lower-frequency tones, without changing the whole project's format.",
+      "related": [],
+      "preserve": "Keep exact rates, filtering and aliasing mechanism; maintain original demonstration."
+    },
+    {
+      "lesson": "mixing-soundstage",
+      "id": "MIX-boundary",
+      "before": "<strong>The honest boundary:</strong> playback components can add measurable coloration or processing, and some DSP can construct new spatial effects. They cannot reliably recreate missing source tracks, the precise unrecorded room or transients deliberately removed from the final mix. A spacious mix still needs reasonably suitable playback for its spatial intentions to translate.",
+      "after": "Playback can change tonal balance, and DSP can create new spatial effects. It can't reliably recover missing tracks, the unrecorded room or transients removed from the mix. Even a spacious mix needs suitable playback for those cues to reach us.",
+      "related": [
+        "mastering-vs-format",
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep playback-processing scope, missing information and playback suitability."
+    },
+    {
+      "lesson": "mastering-dynamic-range",
+      "id": "MD-headroom",
+      "before": "More clean headroom can preserve a peak that the amp would otherwise clip. If the release itself has already flattened the peak, a better amp or DAC still receives that version of the waveform. Your system’s response, distortion, DSP and room can change how prominent the effect sounds.",
+      "after": "More clean headroom can prevent amplifier clipping, but it can't restore a peak flattened in the master. The system's response, distortion, DSP and room may change how noticeable that is. <a href=\"/questions/mastering-vs-format/\">Separate the master from the playback chain</a>.",
+      "related": [
+        "mastering-vs-format",
+        "amplifier-power"
+      ],
+      "preserve": "Keep peak irreversibility and perception conditions; all calculations retained."
     }
   ]
 }
