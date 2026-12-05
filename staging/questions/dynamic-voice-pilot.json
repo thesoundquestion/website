@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "status": "Preview-only presentation-string candidates; no logic or data changes",
+  "patches": [
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "The music player plugs into an amplifier, which powers the two speakers. These speakers need a separate amplifier because they do not have one built in.",
+      "after": "The player connects to the amp, which powers both passive speakers. They need that separate amplifier.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "Before connecting, check the amplifier manual to see which speakers it can handle. Check the actual input sockets and whether it can play cleanly at the volume you want.",
+      "after": "Check the amp manual for supported speaker loads, the inputs you need and clean output at your listening level.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "Your music player connects straight to the powered speakers. Their amplifier is already built in, so you do not need to buy a separate amplifier to power them.",
+      "after": "Connect a compatible player to the powered speakers. The amp is built in, so you do not need another one.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "Check that the price includes both speakers, that they accept your music player’s connection and that you can adjust the volume. Never connect the speaker outputs of another amplifier to their ordinary audio input.",
+      "after": "Check the pair price, player connection and volume control. Never connect another amp’s speaker outputs to their ordinary audio inputs.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "Make sure you are buying TWO speakers. Some studio monitors are sold one at a time. Check that you have the right audio connections, a way to control volume and power for each speaker. Never connect an external amplifier’s speaker output to these speakers’ audio inputs.",
+      "after": "Some monitors are sold individually. Check the price for two, the signal connections, volume control and power for each. Never connect amp speaker outputs to their audio inputs.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "This is another system type to compare. We do not have proof that it best fits your main listening goal.",
+      "after": "Another system type worth comparing, but we have not established that it best suits your listening goal.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "We included this option because it is listed as a possible fit for ",
+      "after": "This example is a possible fit for ",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": ". That is a starting point, not a listening test or a promise of sound quality.",
+      "after": ". It is a starting point, not a listening test or sound-quality guarantee.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "This example includes a separate amplifier and passive speakers. That is a complete starting layout for stereo playback, but the exact models still need checking.",
+      "after": "A separate amp and passive speakers give us a stereo layout. We still need to check the exact models.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "The equipment you selected may not fit this setup. Check the warning in the detailed notes before connecting anything.",
+      "after": "Check the warning in the detailed notes before connecting. Your selected gear may not suit this setup.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "These speakers may be harder for your amplifier to drive than the main rating suggests. Get the exact model manuals or manufacturer advice before connecting.",
+      "after": "These speakers may be a harder load than their main rating suggests. Check both exact manuals or ask the manufacturers before connecting.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "A different plug does not always fix a connection problem. You might need a device that converts the signal.",
+      "after": "A different plug may not be enough. You may need to convert the signal.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "Check that the system can play clearly at your normal listening distance and volume. A watt rating alone cannot tell us that.",
+      "after": "Check clean output at your seat and usual level. Watts alone do not tell us that.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "We have not found an amplifier power rating measured with the same electrical load these speakers are listed for. That does not make the system bad, but we need more information before calling it a good match.",
+      "after": "We have not found a power rating at the listed speaker load. The match may work, but we need more information before confirming it.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "These speakers need an amplifier. This setup includes one, but we have not confirmed that this particular amplifier can safely drive them. Check the manuals before connecting.",
+      "after": "The setup includes an amp, but we have not confirmed it can safely drive these speakers. Check the manuals before connecting.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "No separate amplifier is assumed. Check whether the source has a suitable headphone output and whether it can play these headphones cleanly and quietly at the listening level you use.",
+      "after": "Start with the headphone output you have. Check that it can drive these headphones cleanly and without audible noise at your usual level.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "We do not have a current total price for everything in this setup in your region.",
+      "after": "The current total price in your region is unknown.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/beginner-output.mjs",
+      "before": "Added amplifier/DAC electronics have no verified current regional price in this total. The displayed headphone subtotal excludes them.",
+      "after": "The headphone subtotal excludes the added amp/DAC. We have not verified its current local price.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/empty-shortlist-guidance.mjs",
+      "before": "Battery-only operation is required, but this type of home stereo normally depends on mains electricity.",
+      "after": "You need battery power, but this type of home stereo normally needs a wall outlet.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/empty-shortlist-guidance.mjs",
+      "before": "Choose a documented battery-powered PA option or permit mains power if your location has a suitable outlet.",
+      "after": "Try a documented battery-powered PA system, or allow mains power if a suitable outlet is available.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/empty-shortlist-guidance.mjs",
+      "before": "Check which other outputs your music source actually provides, then select one of those inputs.",
+      "after": "Check the other outputs on your player, then choose a matching input.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/empty-shortlist-guidance.mjs",
+      "before": "No complete setup has been verified within your ",
+      "after": "We have not verified a complete setup within your ",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/empty-shortlist-guidance.mjs",
+      "before": " spending limit. Unpriced parts are not assumed free.",
+      "after": " budget. Parts without prices are not assumed free.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/empty-shortlist-guidance.mjs",
+      "before": "We do not have a verified, ready-to-connect example satisfying all these selections in the current catalog. That does not prove suitable equipment does not exist.",
+      "after": "Nothing in our current catalogue is verified to meet all these requirements. A suitable setup may still exist.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/empty-shortlist-guidance.mjs",
+      "before": "Change one requirement at a time, or search for the exact equipment specifications before attempting a different connection.",
+      "after": "Change one requirement at a time, or check the exact specifications before trying another connection.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/simple-system-summary.mjs",
+      "before": "This is our first example for ",
+      "after": "Our first example for ",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/simple-system-summary.mjs",
+      "before": "This is a system option worth exploring for ",
+      "after": "An option worth exploring for ",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/simple-system-summary.mjs",
+      "before": "Another option to explore for ",
+      "after": "Another option for ",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/simple-system-summary.mjs",
+      "before": "It is a system idea, not an exact performance match.",
+      "after": "A starting point, not a confirmed performance match.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/simple-system-summary.mjs",
+      "before": "Connect the music source to the amplifier, then connect the amplifier to the passive speakers with speaker wire.",
+      "after": "Source to amp, then speaker wire from the amp to the passive speakers.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/simple-system-summary.mjs",
+      "before": "We do not have enough information to say how well this system meets your ",
+      "after": "We cannot yet tell how well this meets your ",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/simple-system-summary.mjs",
+      "before": "We do not have a confirmed total price in your region, so we cannot say whether this fits your budget.",
+      "after": "The local total is unconfirmed, so we cannot establish budget fit.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/provisional-check.mjs",
+      "before": "A clearly labelled estimate for an amplifier whose published output rating is not a validated continuous-power measurement. Explore the assumptions instead of accepting an unqualified number.",
+      "after": "This amp has a published output rating, but not a validated continuous-power measurement. Explore what the estimate assumes before relying on it.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/provisional-check.mjs",
+      "before": "This does not prove the output is clean or sustainable, and it is not a prediction of your actual room SPL. Real speaker impedance, bass, clipping and the supply can reduce the usable margin.",
+      "after": "This is an estimate, not proof of clean or sustained output or a prediction of room SPL. Speaker impedance, bass demand, clipping and the supply can reduce the usable margin.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/provisional-check.mjs",
+      "before": "A source-backed speaker sensitivity is unavailable, so this estimate cannot be calculated.",
+      "after": "We need a source-backed speaker sensitivity to calculate the estimate.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/provisional-check.mjs",
+      "before": "The speaker catalogue did not load, so no sensitivity was inferred.",
+      "after": "The speaker catalogue did not load. We have not guessed a sensitivity.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "Enter the published maximum loudness (peak SPL) and the distance it was measured at. The continuous loudness rating is optional.",
+      "after": "Enter the published peak SPL (maximum loudness) and its test distance. Continuous SPL is optional.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "Find the speaker manual and copy its maximum sound level and measurement distance. Leave the sustained rating blank if it is not stated. Do not guess.",
+      "after": "Copy the maximum sound level and test distance from the manual. Leave the sustained rating blank if it is not stated. Do not guess.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "This model has no saved loudness rating here. Choose the exact model or enter its published ratings.",
+      "after": "We do not have a loudness rating for this model. Choose the exact model or enter its published ratings.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "We cannot tell from this rating whether the speaker will play clearly at your chosen distance and volume. That does not mean it cannot.",
+      "after": "This rating cannot establish clean output at your chosen distance and level. It does not mean the speaker falls short.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "Try a lower listening level or sit closer to the speakers. Change those choices above to check the estimate again.",
+      "after": "Try a lower level or shorter distance, then run the estimate again.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "If you cannot change either, compare speakers with documented higher output. Do not turn up the volume to force a speaker beyond its limits.",
+      "after": "If neither is an option, compare speakers with documented higher output. Do not push the speaker beyond its limits.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "Keep these speakers on your list. Listen at a comfortable level; the calculation does not guarantee clean bass or low distortion.",
+      "after": "These are worth keeping on your list. Listen at a comfortable level; this estimate does not guarantee clean bass or low distortion.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "Try a lower listening level or shorter distance if louder parts sound strained. Do not assume you need new speakers.",
+      "after": "If peaks sound strained, try a lower level or shorter distance before replacing the speakers.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/powered/app.mjs",
+      "before": "Check the missing manufacturer ratings or test conditions. A brief maximum loudness rating does not establish how clearly the speaker can play for longer periods.",
+      "after": "Check the missing ratings or test conditions. A brief maximum SPL does not establish sustained clean output.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/subwoofer/app.mjs",
+      "before": "Use the connection and cable below. Start with the subwoofer volume low and follow the setup steps.",
+      "after": "Use the connection and cable below, follow the setup steps and start with the sub volume low.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/subwoofer/app.mjs",
+      "before": "Do not connect the selected output directly. Keep your existing equipment disconnected until you have a documented matching input and output.",
+      "after": "Do not connect this output directly. Keep the equipment disconnected until you have a documented matching input and output.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/subwoofer/app.mjs",
+      "before": "Check the exact input and output in the manuals. If either model is missing from the list, enter its documented connection types in the section above. Unknown does not mean incompatible.",
+      "after": "Check both manuals. If a model is not listed, enter its documented input or output above. Unknown does not mean incompatible.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-check/subwoofer/app.mjs",
+      "before": "If you are shopping for a subwoofer, these models have a documented connection to your selected device. This is not a sound or price ranking.",
+      "after": "These subs have a documented connection to your selected device. They are not ranked by sound or price.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/digital/app.mjs",
+      "before": "Total incomplete: missing parts or local prices. We cannot confirm budget fit.",
+      "after": "Missing parts or local prices. We cannot confirm the total fits your budget.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/digital/app.mjs",
+      "before": "All listed costs entered; confirm the actual package and remaining setup checks.",
+      "after": "All listed costs entered. Confirm the package and remaining setup checks.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/digital/app.mjs",
+      "before": "Ready. Select the parts you want to use.",
+      "after": "Choose the gear you want to use.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/digital/app.mjs",
+      "before": "Equipment catalogue unavailable. No connection assessment can be shown.",
+      "after": "The catalogue did not load. We cannot check the connections.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/digital/app.mjs",
+      "before": "Your setup needs more information or equipment",
+      "after": "More information or gear needed",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/vinyl/app.mjs",
+      "before": "Here is a documented way to put your selected equipment together, using the standard cartridge. This is a proposed setup, not a check of an unknown installed cartridge.",
+      "after": "This documented route assumes the standard cartridge. It does not verify an unknown cartridge already installed on your turntable.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/vinyl/app.mjs",
+      "before": "Equipment catalogue unavailable. No connection verdict can be shown.",
+      "after": "The catalogue did not load. We cannot check the connections.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/vinyl/app.mjs",
+      "before": "Select your equipment and check the signal path.",
+      "after": "Choose your gear and follow the signal path.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/creating/app.mjs",
+      "before": "Ready to suggest a complete setup. The equipment you already own is optional.",
+      "after": "Choose what you want to make. Include gear you already own if you like.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/creating/app.mjs",
+      "before": "Equipment inventory could not load. We cannot responsibly recommend specific models. Try reloading this page.",
+      "after": "The equipment catalogue did not load. We cannot suggest specific models; try reloading.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/creating/app.mjs",
+      "before": "The equipment list is unavailable right now, so we cannot suggest specific models. Try reloading the page.",
+      "after": "The equipment list is unavailable. Reload before we can suggest specific models.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    },
+    {
+      "path": "system-builder/creating/app.mjs",
+      "before": "Your equipment entry changed. Finish typing and leave the field to update the setup.",
+      "after": "Finish editing the equipment field, then leave it to update the setup.",
+      "scope": "User-facing prose only; preserve all conditions, evidence, warnings, data and control flow."
+    }
+  ]
+}

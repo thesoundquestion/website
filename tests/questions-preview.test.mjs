@@ -119,3 +119,19 @@ test('site-wide voice calibration patches preserve exact anchors, links, scripts
   assert.equal(pages.size,new Set(plan.patches.map(p=>p.path)).size);
   assert.ok(pages.size>=58);
 });
+
+test('dynamic voice replacements only change reversible literal prose',async()=>{
+  const {applyDynamicCopy}=await import('../scripts/questions-preview-dynamic-voice.mjs');
+  const plan=JSON.parse(read('staging/questions/dynamic-voice-pilot.json'));
+  const pages=new Map();
+  for(const p of plan.patches){
+    const original=pages.get(p.path)||read(p.path);
+    const next=applyDynamicCopy(original,p);
+    assert.notEqual(next,original);
+    assert.equal(next.replace(p.after,p.before),original);
+    pages.set(p.path,next);
+  }
+  assert.equal(pages.size,new Set(plan.patches.map(p=>p.path)).size);
+  assert.ok(pages.size>=9);
+  assert.throws(()=>applyDynamicCopy('const status=ready;', {path:'example',before:'ready',after:'waiting'}));
+});
