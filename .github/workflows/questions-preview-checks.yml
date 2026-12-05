@@ -5,6 +5,7 @@ on:
     paths:
       - 'staging/questions/**'
       - 'scripts/*questions-preview*.mjs'
+      - 'scripts/questions-release-candidate.mjs'
       - 'tests/questions-preview*'
       - '.github/workflows/questions-preview-checks.yml'
   workflow_dispatch:
@@ -23,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate candidate schema and production isolation
-        run: node --test tests/questions-preview.test.mjs
+        run: node --test tests/questions-preview.test.mjs tests/questions-preview-release.test.mjs
       - name: Build unchanged production-shaped package
         run: node scripts/build-public-site.mjs
       - name: Create separate development preview
@@ -34,6 +35,13 @@ jobs:
           test ! -e site-dist/assets/questions-integration.css
           ! grep -q 'href="/questions/"' site-dist/index.html
           grep -q 'href="/questions/"' staging/questions-preview-output/index.html
+      - name: Build and seal separate production-shaped release candidate
+        run: |
+          node scripts/build-questions-preview.mjs --release-candidate
+          test -e staging/questions-release-candidate/.questions-release-candidate-only
+          test ! -e site-dist/questions
+          ! grep -q '/questions/' site-dist/sitemap.xml
+          grep -q 'Disallow: /' staging/questions-release-candidate/robots.txt
       - name: Compare generated tool decisions before and after editorial overlay
         run: node tests/questions-preview-dynamic.smoke.mjs
       - name: Install existing browser test runner
@@ -42,7 +50,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m http.server 8767 --bind 127.0.0.1 --directory staging/questions-preview-output >/tmp/tsq-questions-preview.log 2>&1 &
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory staging/questions-release-candidate >/tmp/tsq-questions-preview.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" || true' EXIT
           sleep 1
