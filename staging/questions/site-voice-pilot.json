@@ -638,6 +638,118 @@
       "before": "<strong>“From the original master tape” still leaves a question.</strong> Ask which tape. It could be the finished stereo mixdown or a production tape assembled and prepared for a particular release. The transfer, processing and cutting decisions also affect the sound of the copy you buy.",
       "after": "When you see <strong>“from the original master tape”</strong>, what tape are they actually talking about? It might be the finished stereo mixdown, or a production tape that was put together for a particular release. And what did they do with it after that? The transfer, processing and cutting choices can all contribute to what ends up on the copy you buy.",
       "preserve": "Retain original-master ambiguity, two tape types and downstream processes."
+    },
+    {
+      "path": "journey/index.html",
+      "id": "voice-journey-intro",
+      "before": "A song isn't just a file or a pair of speakers. It starts with people and sounds, gets shaped into a recording, travels through a playback system, and finally reaches you. Here's the whole story in everyday language.",
+      "after": "By the time a song reaches your ears, quite a bit has happened to it. Somebody played or created the sound, somebody put a recording together, and now we're playing it back through our gear in our room. Follow the music through each of those steps and see what could be making a difference along the way.",
+      "preserve": "Retain end-to-end chain, people/electronic creation and listening context."
+    },
+    {
+      "path": "journey/index.html",
+      "id": "voice-journey-performance",
+      "before": "The way a drummer hits a cymbal, how a singer shapes a phrase, or where a guitarist picks a string all affect the sound. Two musicians playing the same notes can make a song feel completely different. A performance can leave you all shook up before anyone even checks a speaker specification.",
+      "after": "Listen to the way a drummer hits a cymbal, the way a singer phrases a line or where a guitarist picks the string. Two people can play the very same notes and give you quite a different feeling. You could be all shook up before we've even talked about the gear.",
+      "preserve": "Keep musical reference, performance variables and distinction from equipment."
+    },
+    {
+      "path": "connect/index.html",
+      "id": "voice-connect-intro",
+      "before": "These are the official accounts for The Sound Question. The website is the central reference point, even as the project grows across platforms.",
+      "after": "You can follow The Sound Question in a few different places. Here are our official accounts. If you want to come back to an explanation, a listening test or one of the tools, the website is where you'll find it.",
+      "preserve": "Preserve official account identity and central site role."
+    },
+    {
+      "path": "connect/index.html",
+      "id": "voice-connect-feedback",
+      "before": "Have a listening-test idea, a question you want explained or feedback about the site? Musicians, engineers and researchers can also offer recordings they have permission to share for educational use.",
+      "after": "Maybe you've got a question we haven't covered yet, something you'd like us to try in a listening test, or an idea for making the site a little better. We'd like to hear about it. If you're a musician, engineer or researcher and have a recording you're authorized to share for educational use, you can get in touch about that too.",
+      "preserve": "Keep all feedback categories, ownership/permission requirement."
+    },
+    {
+      "path": "system-builder/index.html",
+      "id": "voice-builder-missing",
+      "before": "<strong>Don't see your model?</strong> Help us grow the verified presets for everyone using these tools.",
+      "after": "<strong>Don't see your model?</strong> Let us know what gear we're missing. It may help us build a more useful list of verified presets for everybody.",
+      "preserve": "Preserve distinction between suggestion and verified inventory."
+    },
+    {
+      "path": "system-builder/digital/index.html",
+      "id": "voice-digital-intro",
+      "before": "Keep the music player you have. Choose the pieces between it and your speakers or headphones, one at a time.",
+      "after": "Start with whatever you're playing music from now. Then we'll follow the signal to your speakers or headphones, working out which pieces of gear you actually need along the way.",
+      "preserve": "Keep pathway and reuse existing source."
+    },
+    {
+      "path": "system-builder/digital/index.html",
+      "id": "voice-digital-dac",
+      "before": "A DAC changes digital audio into an analogue signal. If the player or amplifier already does that, you may not need another box.",
+      "after": "Somewhere in a digital setup the numbers have to become an analogue signal. That's the DAC's job. If your player or amp is already doing that, you may not need a separate one.",
+      "preserve": "Retain conversion function and optional separate DAC."
+    },
+    {
+      "path": "system-builder/digital/index.html",
+      "id": "voice-digital-select",
+      "before": "Nothing is purchased or selected for you. Choose the exact models you own or are considering. Leave unknown parts empty.",
+      "after": "Put in the exact models you've got or are looking at. If you're not sure about a piece, leave it blank. We're not buying anything or choosing gear on your behalf.",
+      "preserve": "Retain user control, exact model, unknown empty and no purchasing."
+    },
+    {
+      "path": "system-builder/vinyl/index.html",
+      "id": "voice-vinyl-intro",
+      "before": "Choose the record player and where you want the music to play. We will tell you which parts can work together, what is missing and how to fix the connection. This checks connections, not whether your whole system will sound good.",
+      "after": "Let's start with the turntable and where you want to hear the music. We'll work through what can connect to what, whether you're missing anything and which connection to use. This is a check of the connections, not a verdict on how good the whole system will sound.",
+      "preserve": "Preserve compatibility scope and no sound quality guarantee."
+    },
+    {
+      "path": "system-builder/vinyl/index.html",
+      "id": "voice-vinyl-phono",
+      "before": "A record player’s needle makes a very weak electrical signal. A <strong>phono preamp</strong> prepares that signal so ordinary audio equipment can use it. Some record players and amplifiers already have one built in. You need only one in the connection path.",
+      "after": "The stylus follows the groove and the cartridge turns that movement into a very small electrical signal. A <strong>phono preamp</strong> brings the level up and applies the playback equalization it needs. Some turntables and amps already have one built in. For a conventional phono signal, we want that stage once, not twice.",
+      "preserve": "Correct transducer wording, explain gain/equalization and exactly-once condition."
+    },
+    {
+      "path": "system-builder/creating/index.html",
+      "id": "voice-creating-intro",
+      "before": "Tell us what you want to make. We’ll suggest the pieces of a complete recording or live-sound setup, show example equipment from our shared catalogue, and explain what you can reuse, what to look for and why.",
+      "after": "What are you trying to make? Maybe it's a song, a podcast or a setup to play live. We'll work through the pieces you'll need, what you might be able to reuse and what to look for if you're missing something. The examples come from our shared equipment catalogue.",
+      "preserve": "Preserve suggestions, example catalogue, reuse and practical purpose."
+    },
+    {
+      "path": "system-builder/creating/index.html",
+      "id": "voice-creating-purpose",
+      "before": "Recording a song, interviewing two people and playing to a crowd need different equipment. Start with the job, not a brand name or technical specification.",
+      "after": "If you're recording a song, interviewing two people or playing for a crowd, you're asking the gear to do different things. Let's figure out the job before we get into brand names and specs.",
+      "preserve": "Retain task-first distinctions."
+    },
+    {
+      "path": "system-check/index.html",
+      "id": "voice-system-check-intro",
+      "before": "Can your amp handle the loudest hits at your seat? Be careful what you wish for when turning it up: the final countdown to a big chorus can demand more output than the average verse suggests. That doesn't mean you need a bigger amplifier if yours already handles the peaks cleanly. Find out what your speakers ask for and what an upgrade would buy you.",
+      "after": "The music is playing comfortably, then the drums come in and the whole thing gets a little louder. Does your amp have enough clean output for that big chorus? We'll look at what your speakers ask for at your listening distance, and what extra power could give you. If your amp already handles those peaks comfortably, a bigger one isn't necessarily going to help.",
+      "preserve": "Retain peak demand, distance, clean output and no-upgrade outcome; original pun intentionally not forced here."
+    },
+    {
+      "path": "system-check/index.html",
+      "id": "voice-system-check-provisional",
+      "before": "A known amplifier and speaker can have useful published and independently discussed output evidence even when there is no fully validated continuous-power test. This is a provisional estimate, not a guaranteed clean level.",
+      "after": "Sometimes we've got some useful published information or independent output evidence for a particular amp and speaker, but not a fully validated continuous-power test. We can still give you an illustrative estimate using that evidence. It isn't a guaranteed clean output level.",
+      "preserve": "Retain evidence status and explicit provisional uncertainty."
+    },
+    {
+      "path": "system-check/subwoofer/index.html",
+      "id": "voice-subwoofer-intro",
+      "before": "Find out whether your amplifier or powered speakers have an appropriate connection to your subwoofer, which cable to use, and whether the main speakers will have their bass reduced.",
+      "after": "Got a sub you'd like to add to your system? We'll check which connection is suitable for your amp or powered speakers and the sub, and which cable that requires. We'll also check whether that setup actually takes some of the low end away from your main speakers or simply adds bass alongside them.",
+      "preserve": "Retain wiring, cable and main high-pass distinction."
+    },
+    {
+      "path": "system-check/subwoofer/index.html",
+      "id": "voice-subwoofer-safety",
+      "before": "Use specifications from both manuals. These entries can identify an unsuitable connection, but they cannot certify arbitrary hardware as electrically safe.",
+      "after": "Use the specs from both equipment manuals. We can help flag a connection that isn't suitable, but these entries can't certify arbitrary hardware as electrically safe. If the manuals don't establish compatibility, check with the manufacturers before connecting it.",
+      "preserve": "Preserve safety limit, add manufacturer check."
     }
   ]
 }
