@@ -616,7 +616,8 @@ try {
     await hdmiPage.locator('[name="architecture"]').selectOption('consumer_powered_pair');
     await hdmiPage.locator('[name="useCase"]').selectOption('desk');
     const advanced=hdmiPage.locator('.sb-advanced-form');
-    if(!await advanced.evaluate(el=>el.open))await advanced.locator('summary').click();
+    if(!await advanced.evaluate(el=>el.open))await advanced.locator(':scope > summary').click();
+    assert.equal(await advanced.evaluate(el=>el.open),true);
     await hdmiPage.locator('[name="connection"]').selectOption('hdmi');
     await hdmiPage.locator('[name="subMode"]').selectOption('no_sub');
     const input=await hdmiPage.locator('#sb-form').evaluate(form=>Object.fromEntries(new FormData(form)));
