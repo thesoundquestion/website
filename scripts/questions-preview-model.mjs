@@ -1,5 +1,5 @@
 // Preview-only authoring model. Do not publish this catalogue without editorial admission.
-export const categories = ['Amplification','Digital & Sources','Speakers & Room','Headphones','Vinyl & Analogue','Listening & Perception','Recording & Production'];
+export const categories = ['Amplification','Digital & Sources','Speakers & Room','Headphones','Vinyl & Analog','Listening & Perception','Recording & Production','Practical Setup'];
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const plain = v => typeof v === 'string' && v.trim().length > 0;
 const texts = v => Array.isArray(v) && v.length > 0 && v.every(plain);

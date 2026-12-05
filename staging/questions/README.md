@@ -1,6 +1,6 @@
 # The Questions — isolated editorial preview
 
-The three calibration candidates are original draft copy. They are NOT approved for publication; no private research registers, community posts or raw transcripts are present here. Claim-to-source mapping and review notes remain in the private research repository.
+The calibration and subsequent article candidates are original draft copy. They are NOT approved for publication; no private research registers, community posts or raw transcripts are present here. Claim-to-source mapping and review notes remain in the private research repository.
 
 Run from repository root:
 1. node --test tests/questions-preview.test.mjs
