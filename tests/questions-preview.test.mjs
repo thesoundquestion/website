@@ -102,5 +102,5 @@ test('trim pilot uses exact source text and preserves anchors, existing links an
     for(const id of patch.related)assert.ok(doc.articles.some(a=>a.slug===id));
     pages.set(patch.lesson,next);
   }
-  assert.equal(pages.size,3);
+  assert.equal(pages.size,7);
 });

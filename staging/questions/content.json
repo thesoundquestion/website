@@ -1654,7 +1654,8 @@
           "title": "What does high resolution change?",
           "paragraphs": [
             "CD audio uses 44,100 samples per second per channel and 16-bit sample values. Higher sample rates can represent a wider frequency range; higher bit depths can allow lower quantization noise under appropriate conditions. Neither automatically changes the musical dynamics or adds detail to a recording that didn't contain it.",
-            "Different filters, conversion stages or masters can also change the output, so a comparison of two commercial releases is not necessarily a test of resolution alone."
+            "Different filters, conversion stages or masters can also change the output, so a comparison of two commercial releases is not necessarily a test of resolution alone.",
+            "Proper reconstruction of a band-limited digital signal isn't a matter of drawing a line between the samples. A larger sample-rate number alone doesn't establish more open imaging or better separation. A 24-bit recording can give you more useful low-level precision and room for peaks during production; a released 24-bit version can't restore a musical peak removed in mastering."
           ],
           "sources": [
             "dac"
@@ -1922,7 +1923,8 @@
           "title": "What should you listen for?",
           "paragraphs": [
             "Some encoding artifacts are easier to notice around sharp attacks, cymbal textures or complicated passages. Rather than expecting an entire recording to sound obviously worse, try a short section where you think you hear something different.",
-            "A public AAC listening test in 2011 used multiple excerpts and codec configurations around 96 kbps. Its results varied across material and encoders. That isn't a lossless-versus-MP3 ABX experiment or evidence about today's streaming services; it illustrates why a codec name alone isn't enough."
+            "A public AAC listening test in 2011 used multiple excerpts and codec configurations around 96 kbps. Its results varied across material and encoders. That isn't a lossless-versus-MP3 ABX experiment or evidence about today's streaming services; it illustrates why a codec name alone isn't enough.",
+            "A 320 kb/s MP3 has roughly 23% of the raw data rate of stereo 16-bit, 44.1 kHz PCM. That is a comparison of data rates, not a percentage of audible quality lost. A lossy copy that you cannot reliably identify against its matched reference under controlled conditions is often described as perceptually transparent."
           ],
           "sources": [
             "code"
