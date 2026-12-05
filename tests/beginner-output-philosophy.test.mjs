@@ -8,7 +8,7 @@ const catalog=JSON.parse(readFileSync(new URL('../equipment/catalog.generated.js
 
 test('missing price is not a claim of affordability or unaffordability',()=>{
  const x=explainSimpleSystem({title:'Example',architecture:'passive_separates',parts:[]},{budget:500});
- assert.match(x.priceCaution,/cannot say whether this fits your budget/);
+ assert.match(x.priceCaution,/local total is unconfirmed, so we cannot establish budget fit/);
  assert.equal(x.subtotal,null);
 });
 test('missing amplifier match does not imply a confirmed safe speaker load',()=>{

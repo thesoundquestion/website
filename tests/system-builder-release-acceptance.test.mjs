@@ -49,7 +49,7 @@ test('battery-only passive requests explain their blocking constraint without re
  const result=search(options);
  assert.equal(result.selected.length,0);
  const note=explainEmptyExampleShortlist({...base,...options},result);
- assert.match(note.reason.join(' '),/Battery-only/);
+ assert.match(note.reason.join(' '),/need battery power.*normally needs a wall outlet/);
  assert.match(note.actions.join(' '),/battery-powered PA|mains power/);
 });
 
@@ -57,15 +57,15 @@ test('very restrictive known budget never implies that unpriced components cost 
  const options={architecture:'consumer_powered_pair',budget:20};
  const result=search(options);
  const note=explainEmptyExampleShortlist({...base,...options},result);
- assert.ok(note.reason.join(' ').includes('spending limit'));
- assert.match(note.reason.join(' '),/Unpriced parts are not assumed free/);
+ assert.match(note.reason.join(' '),/not verified a complete setup within your CAD 20 budget/);
+ assert.match(note.reason.join(' '),/Parts without prices are not assumed free/);
 });
 
 test('unknown catalog coverage is described as uncertainty, not proof of incompatibility',()=>{
  const note=explainEmptyExampleShortlist({...base,architecture:'active_studio',connection:'undecided'},{
   selected:[],excluded:[]
  });
- assert.match(note.reason[0],/does not prove suitable equipment does not exist/);
+ assert.match(note.reason[0],/Nothing in our current catalogue is verified.*A suitable setup may still exist/);
  assert.ok(note.actions.length>0);
 });
 

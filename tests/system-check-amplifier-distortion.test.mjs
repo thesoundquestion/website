@@ -92,7 +92,7 @@ test('typing a different revision removes untouched rated values but keeps user-
  assert.equal(h.fields.inputZ.value,'99');
  assert.equal(h.ratings.children.length,1);
  assert.equal(h.ratings.children[0],manual);
- assert.match(h.research.allText,/No amplifier preset selected/);
+ assert.match(h.research.allText,/No amp preset selected\. Enter verified test values; a published THD limit is not a measured distortion curve/);
 });
 
 test('a different real amp injects published conditions but never copies picture coordinates',()=>{

@@ -30,7 +30,7 @@ test('USB computer with combined DAC/amp offers published K11 and visible altern
  assert.match(r.copy,/USB digital audio/);
  assert.match(r.copy,/headphone socket/);
  assert.match(r.beginner.matchingEvidence,/manufacturer documents the connections for this setup/);
- assert.match(r.beginner.costAndTradeoffs.join(' '),/headphone subtotal excludes them/);
+ assert.match(r.beginner.costAndTradeoffs.join(' '),/headphone subtotal excludes the added amp\/DAC\. We have not verified its current local price/);
 });
 test('portable phone USB combo picks documented Q11 without assuming desktop K11 power',()=>{
  const r=run({...base,headphoneSource:'phone_usb'});
@@ -54,7 +54,7 @@ test('requesting an analogue-only amplifier for USB does not pretend it has USB 
  assert.equal(r.plan.components.length,0);
  assert.equal(r.item.parts.length,1);
  assert.match(r.copy,/USB digital audio must be converted by a DAC first/);
- assert.match(r.copy,/No amplifier model can be responsibly matched/);
+ assert.match(r.copy,/confirm the source signal before matching an amplifier model/);
 });
 test('USB computer with separate DAC and amp shows a complete two-box stack',()=>{
  const r=run({...base,headphoneDacChoice:'separate'});

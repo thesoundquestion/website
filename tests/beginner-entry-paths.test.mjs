@@ -159,7 +159,7 @@ test('guide and Builder reference the same explicit handoff contract with tab-on
   assert.match(source,/guideBuilderHref\(plan.goalId,answers\)/);
   assert.match(builder,/guideBuilderContext\(window.location.search\)/);
   assert.match(builder,/guideHandoff.prefill/);
-  assert.match(builder,/displayed price does not include your record player, cartridge or phono preamp/);
+  assert.match(builder,/price excludes your turntable, cartridge and phono preamp\. Include any you still need in the budget/);
   assert.doesNotMatch(source,/\b(?:localStorage|sessionStorage|XMLHttpRequest|sendBeacon)\b/);
   assert.doesNotMatch(builder,/\b(?:localStorage|XMLHttpRequest|sendBeacon)\b/);
   assert.match(builder,/sessionStorage\.setItem\(storageKey/);
@@ -198,11 +198,11 @@ test('beginner system results explain why, roles, uncertain pairing and first ri
   const x=explainBeginnerOption(candidate,{goal:'imaging',subMode:'no_sub'});
   assert.match(x.status,/A possible setup/);
   assert.match(x.technicalEvidence,/small listening room/);
-  assert.match(x.rolePath,/amplifier.*two speakers/);
+  assert.match(x.rolePath,/amp, which powers both passive speakers/);
   assert.equal(x.roles.length,2);
-  assert.match(x.matchingEvidence,/have not confirmed that this particular amplifier can safely drive them/);
+  assert.match(x.matchingEvidence,/have not confirmed it can safely drive these speakers\. Check the manuals before connecting/);
   assert.match(x.firstChecks.join(' '),/speaker|amplifier|impedance/i);
-  assert.ok(x.costAndTradeoffs.some(x=>/current total price for everything in this setup in your region/i.test(x)));
+  assert.ok(x.costAndTradeoffs.some(x=>/current total price in your region is unknown/i.test(x)));
   assert.ok(!/guaranteed compatible|perfect sound|100% match/i.test(JSON.stringify(x)));
 });
 
@@ -225,13 +225,13 @@ test('powered and studio paths prevent costly or unsafe beginner assumptions',()
     id:'powered-example',architecture:'consumer_powered_pair',why:'Simple wired stereo pair',
     parts:[{name:'Powered stereo pair',role:'Built-in amplification',count:1}],extra:[],tradeoff:'No Bluetooth'
   },{});
-  assert.match(powered.rolePath,/do not need to buy a separate amplifier/i);
-  assert.match(powered.checks.join(' '),/Never connect the speaker outputs of another amplifier/i);
+  assert.match(powered.rolePath,/amp is built in, so you do not need another one/i);
+  assert.match(powered.checks.join(' '),/Never connect another amp’s speaker outputs to their ordinary audio inputs/i);
   const monitors=explainBeginnerOption({
     id:'studio',architecture:'active_studio',why:'A pair for nearfield listening',
     parts:[{name:'Studio monitor',role:'Sold per cabinet',count:2}],extra:[]
   },{});
-  assert.match(monitors.checks.join(' '),/buying TWO speakers/);
+  assert.match(monitors.checks.join(' '),/Check the price for two, the signal connections, volume control and power for each/);
   assert.ok(monitors.roles[0].startsWith('2 ×'));
   assert.ok(monitors.costAndTradeoffs.some(x=>/one speaker or two/i.test(x)));
 });
@@ -253,7 +253,7 @@ test('extra adapters and unverified source inputs take priority over shopping',(
   },{});
   assert.equal(x.status,'You may need another connection');
   assert.match(x.firstChecks.join(' '),/music player may not plug straight/);
-  assert.ok(x.firstChecks.join(' ').includes('converts the signal'));
+  assert.ok(x.firstChecks.join(' ').includes('convert the signal'));
   assert.ok(x.costAndTradeoffs.some(x=>/priced separately/.test(x)));
 });
 
