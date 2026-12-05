@@ -59,6 +59,8 @@ try{
   assert.match(await audit.locator('h1').innerText(),/receiver/i);
   assert.deepEqual(errors,[]);
   await audit.goto(url+'/system-check/powered/?model=JBL%20305P%20MkII&distance=8');
+  await audit.locator('#powered-technical').waitFor({state:'visible'});
+  await audit.locator('#powered-technical summary').click();
   await audit.locator('#powered-numbers').waitFor({state:'visible'});
   assert.match(await audit.locator('#powered-numbers').innerText(),/cannot establish clean output/);
   await audit.goto(url+'/system-check/subwoofer/?source=WiiM%20Amp&sub=Edifier%20T5');
