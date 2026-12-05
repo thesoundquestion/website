@@ -72,6 +72,200 @@
         "blind-listening"
       ],
       "preserve": "Retain codec variables, transparency, musical reference, matched comparison, ABX definition and exact lab links. Numeric data-rate claim and CBR/VBR remain."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP02-peak",
+      "before": "Picture a quiet verse followed by a hard drum hit. The brief hit can ask the amplifier for much more power than the average music level. <strong>Headroom</strong> is the extra clean output available for moments like that. An amplifier may start adding distortion as it approaches its limit, even before it visibly chops the tops off the signal (called clipping). A wattage rating by itself does not show how clean those last few watts are.",
+      "after": "<strong>Headroom</strong> is the clean output we have in reserve for musical peaks. Distortion may rise before the signal visibly clips. A watt rating alone doesn't tell us how clean those last few watts are.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Retain definition, pre-clipping distortion and limitation; preceding musical peak demonstration remains."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP02-low-power",
+      "before": "Short listening distances, moderate volume, and <a href=\"/decoder/speaker-sensitivity/\">high-sensitivity speakers</a> may allow a good lower-power amplifier to play cleanly with plenty of reserve. If it already maintains sufficiently low distortion, noise and load stress through the required peaks, more wattage generally does not make the music inherently more detailed.",
+      "after": "With a short listening distance, moderate level and <a href=\"/decoder/speaker-sensitivity/\">high-sensitivity speakers</a>, a small amp may have plenty of reserve. More watts don't inherently add detail if the existing amp handles the peaks cleanly. See <a href=\"/questions/amplifier-power/\">how much power you actually need</a>.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Keep conditions and no automatic detail claim; destination explains headroom and load."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP03-recap",
+      "before": "Music is not one continuous test tone. Quiet passages may require modest output while a sudden drum hit asks for much more. Having sufficient clean output for those short moments is often called headroom. The interactive headroom graph above shows what happens when clean power runs out, and why additional watts matter only when they're needed.",
+      "after": "The headroom graph shows why the peaks in music matter more than an average watt figure when judging available clean output.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Earlier headroom definition, waveform and numerical demonstration retained."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP03-dial",
+      "before": "The volume dial is not a watt meter. Different source levels and amplifier gain settings can produce full rated output at very different positions on the knob.",
+      "after": "The volume dial isn't a watt meter. Source level and gain determine where full output occurs. <a href=\"/questions/volume-knob-power/\">Why doesn't halfway mean half power?</a>",
+      "related": [
+        "volume-knob-power"
+      ],
+      "preserve": "Keep source/gain relationship and link to full worked example."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP03-audibility",
+      "before": "An amplifier with insufficient clean output for the level you want may make loud passages harsh or compressed, or reach its protection limits. If it's practically livin' on a prayer every time the big chorus arrives, genuinely higher clean headroom can help. Even without an obviously clipped waveform, some amplifiers show rising distortion as output approaches their limits. Whether that extra distortion becomes audible depends on its amount, spectrum, the speaker and listening conditions.",
+      "after": "If the amp runs out of clean output, loud passages may sound harsh or compressed, or protection may intervene. Distortion can rise before obvious clipping; whether we hear it depends on its amount, spectrum, speakers and listening conditions. More clean headroom can help when that's the limitation.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Keep all operating and audibility conditions; remove forced pun."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP04-buying",
+      "before": "When buying, start with the speaker load, listening distance and how loud you play. Hold on to enough clean headroom for demanding peaks; extra power can help when the existing amp runs out. If your system already has enough headroom, features such as bass management, room correction, phono inputs or simpler source switching may matter more.",
+      "after": "Choose for the load, distance and level you need. Once the peaks fit comfortably, bass management, room correction, phono inputs or simpler switching may matter more. <a href=\"/questions/avr-vs-stereo-amplifier/\">Compare receivers and stereo amps</a>.",
+      "related": [
+        "avr-vs-stereo-amplifier"
+      ],
+      "preserve": "Keep all feature tradeoffs; manufacturer/bench evidence remains in lesson."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "id": "AC02-tradeoffs",
+      "before": "There are legitimate trade-offs here. What changes most reliably is how the amplifier uses electricity, generates heat and delivers power. What you hear depends on the <em>complete circuit</em>, its measured behavior into your speakers, and the listening conditions. Your preference is real as an experience; the class letter alone does not explain its cause.",
+      "after": "Class affects efficiency, heat and power delivery. Sound depends on the <em>complete circuit</em>, the speaker load and listening conditions.",
+      "related": [
+        "amplifier-class-sound"
+      ],
+      "preserve": "Retain class mechanisms and complete-design distinction; preference discussed in destination."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "id": "AC03-preference",
+      "before": "That's a valid listening preference. A particular tube or solid-state amplifier may have audible differences from another because of its distortion spectrum, output impedance, noise, frequency response, clipping behavior or interaction with speakers. Some listeners even prefer a specific, mildly colored presentation. <strong>Preference does not require the least distortion</strong>, but the class label does not prove that coloration exists or caused the preference.",
+      "after": "You may prefer a little colour in the sound. <strong>Preference does not require the least distortion</strong>, and the class label doesn't identify its cause. <a href=\"/questions/amplifier-class-sound/\">Explore how different amplifier designs might sound</a>.",
+      "related": [
+        "amplifier-class-sound"
+      ],
+      "preserve": "Destination retains distortion, output impedance, noise, response, clean limit and speaker interaction; keep preference explicitly."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "id": "AC03-test",
+      "before": "For a useful comparison, match playback levels, keep the same source, speakers and placement, operate both amplifiers safely within their limits, and compare actual measurements where available. If a difference survives a controlled listening test, investigate its source rather than attributing it automatically to 'Class A warmth' or 'Class D harshness.'",
+      "after": "Compare at matched levels with the same source, speakers and placement, within both amps' safe limits. Check measurements where available. <a href=\"/questions/blind-listening/\">What can a controlled listening test tell us?</a>",
+      "related": [
+        "amplifier-class-sound",
+        "blind-listening"
+      ],
+      "preserve": "Keep all controls and safe limits; avoid topology attribution."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-cd",
+      "before": "Only if the connection and implementation solve a measurable or audible limitation. A functioning CD player with clean analogue output has already converted the data; adding another DAC is not automatically an upgrade.",
+      "after": "A CD player with clean analogue output already does the conversion. <a href=\"/questions/cd-player-sound-quality/\">When could another player or DAC make a difference?</a>",
+      "related": [
+        "cd-player-sound-quality",
+        "external-dac"
+      ],
+      "preserve": "Retain conversion and conditional upgrade in destination."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-soundcard",
+      "before": "No. A sound card is an audio interface that includes one or more DAC functions. A card with excellent analogue measurements can perform just as transparently as an external DAC. Installation, noise coupling and connection needs vary.",
+      "after": "No. A sound card includes DAC functions. Its analogue performance, installation, noise coupling and connections matter, not whether it's inside or outside the computer. See <a href=\"/questions/external-dac/\">external DACs</a>.",
+      "related": [
+        "external-dac"
+      ],
+      "preserve": "Retain interface role and noise/connection caveats; no external superiority."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-formats",
+      "before": "It mostly describes an accepted input format, not the noise floor or sound quality of the analogue output. <a href=\"/decoder/bit-depth/\">Bit depth</a> and <a href=\"/decoder/sample-rate/\">sample rate</a> are meaningful concepts, but large advertised numbers are not a listening verdict.",
+      "after": "That's an input-format spec, not a measurement of analogue noise or sound quality. See <a href=\"/decoder/bit-depth/\">bit depth</a>, <a href=\"/decoder/sample-rate/\">sample rate</a> and <a href=\"/questions/hi-res-audibility/\">high-resolution audibility</a>.",
+      "related": [
+        "hi-res-audibility",
+        "external-dac"
+      ],
+      "preserve": "Preserve accepted format and analogue measurement distinction, all links."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS03-mechanism",
+      "before": "Changing the box or medium does not guarantee a change at your ears. Look for an identifiable mechanism and ask whether the magnitude is meaningful.",
+      "after": "Follow the signal. What could change it, and by how much?",
+      "related": [
+        "mastering-vs-format"
+      ],
+      "preserve": "Keep causal map that follows, no blanket guarantee."
+    },
+    {
+      "lesson": "dac-specifications",
+      "id": "DAC01-formats",
+      "before": "Support for <strong>24-bit / 192 kHz</strong> data tells you what digital signals the DAC can accept. It does not measure its analogue noise, distortion or stereo imaging. Likewise, an impressive DAC <em>chip</em> rating does not guarantee identical performance from every finished product built around it.",
+      "after": "<strong>24-bit / 192 kHz</strong> tells us which data the DAC accepts, not its analogue noise, distortion or imaging. A DAC <em>chip</em> rating isn't a measurement of the finished device. <a href=\"/questions/external-dac/\">Would another DAC help?</a>",
+      "related": [
+        "external-dac"
+      ],
+      "preserve": "Retain precise format and chip vs device."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-listening-1",
+      "before": "You might feel you can see for miles across a frequency-response graph, but it is not a map of musical instruments with strict boundaries. A voice, guitar or cymbal contains many notes and overtones spread over a range. No single point on that line determines whether you will enjoy the song.",
+      "after": "A voice, guitar or cymbal spans a range of frequencies and overtones. The graph isn't a map of instruments with fixed boundaries, and no single point tells us whether you'll enjoy the song.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep spectral overlap and limits; no chart changes."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-claims",
+      "before": "“Full,” “warm,” “punchy,” “boomy,” “forward,” “detailed,” “bright,” and “laid-back” are common ways to describe how a speaker sounds, but they don’t have fixed meanings. Tonal balance can influence these impressions: more bass may sound full or boomy, while extra upper-midrange or treble may sound forward or bright. That doesn’t automatically mean a brighter speaker is revealing more detail in the recording.",
+      "after": "More bass may sound full or boomy; extra upper mids or treble may sound forward or bright. These impressions don't have fixed meanings. A brighter speaker isn't necessarily revealing more detail. See the <a href=\"/decoder/audiophile-glossary/\">listening glossary</a>.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep impression/response link and brightness/detail distinction; glossary retains terms."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-measurements",
+      "before": "Measured response can reveal which parts of music are emphasized. In controlled loudspeaker studies, relatively smooth, flat responses and stable behavior away from the central seat tend to perform well, though preferences and rooms still matter. One front-facing graph does not prove imaging, bass control or superiority.",
+      "after": "Controlled loudspeaker studies generally favour smooth, relatively flat response with consistent off-axis behaviour. Rooms and personal preferences still matter. One front-facing graph doesn't prove imaging, bass control or superiority. <a href=\"/questions/measurements-vs-listening/\">What can measurements tell us about preference?</a>",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep group preference evidence and limits; article elaborates."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-brands",
+      "before": "Manufacturers develop reputations for sounding “clinical,” “warm,” “lively” or “detailed.” These are <em>listener perceptions and generalisations</em>, not measured qualities shared by every product. Here's what those impressions might mean, and where the explanation can break down.",
+      "after": "A brand's reputation for sounding warm, clinical or lively is a <em>listener generalisation</em>, not a measured property of every model. Treat the examples below as impressions to investigate.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Retain warning before brand tables; do not remove model-specific information."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-brand-caveat",
+      "before": "And preference counts: some listeners enjoy a mildly coloured presentation. The practical question is <em>what is producing that character in this model and system?</em> Use the reputation as a starting point, then judge the measurements, settings and what you hear, not the logo.",
+      "after": "Judge the particular model, settings and what you hear, not the logo. You may prefer a little colour; see <a href=\"/questions/amplifier-speaker-matching/\">how amp and speaker pairing can change the sound</a>.",
+      "related": [
+        "amplifier-speaker-matching",
+        "measurements-vs-listening"
+      ],
+      "preserve": "Retain model-specific preference and link to interaction explanation."
     }
   ]
 }
