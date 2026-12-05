@@ -7,6 +7,7 @@ on:
       - 'scripts/*questions-preview*.mjs'
       - 'scripts/questions-release-candidate.mjs'
       - 'scripts/questions-site-build.mjs'
+      - 'scripts/questions-publication-readiness.mjs'
       - 'scripts/build-public-site.mjs'
       - 'tests/questions-preview*'
       - '.github/workflows/questions-preview-checks.yml'
@@ -29,6 +30,8 @@ jobs:
         run: node --test tests/questions-preview.test.mjs tests/questions-preview-release.test.mjs
       - name: Build canonical production-shaped candidate
         run: node scripts/build-public-site.mjs
+      - name: Inspect publication transition without writing a deployable package
+        run: node scripts/questions-publication-readiness.mjs
       - name: Create separate development preview
         run: node scripts/build-questions-preview.mjs
       - name: Confirm canonical package and both copies are pending release admission

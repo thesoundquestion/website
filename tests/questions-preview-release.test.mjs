@@ -25,3 +25,37 @@ test('candidate sitemap preserves existing routes and rejects duplicates and uns
   assert.throws(()=>extendSitemap(original,['/questions/','/questions/']));
   assert.throws(()=>extendSitemap(original,['/private/']));
 });
+
+test('publication transition preserves original index policy and rejects ambiguous or mixed preview metadata',async()=>{
+  const {reviewPublicationPage}=await import('../scripts/questions-publication-readiness.mjs');
+  const preview='<html><head><meta name="robots" content="noindex,nofollow"></head><body>Example</body></html>';
+  const original='<html><head><meta name="robots" content="noindex,nofollow"></head><body>Example</body></html>';
+  const untagged='<html><head></head><body>Example</body></html>';
+  assert.equal(reviewPublicationPage(preview,{source:original}).retainsNoindex,true);
+  assert.equal(reviewPublicationPage(preview,{source:original}).originalDirective,'<meta name="robots" content="noindex,nofollow">');
+  assert.equal(reviewPublicationPage(preview,{source:untagged}).originalDirective,null);
+  assert.equal(reviewPublicationPage(preview,{source:original.replace('noindex,nofollow','index,follow')}).originalDirective,'<meta name="robots" content="index,follow">');
+  assert.throws(()=>reviewPublicationPage(untagged,{source:original}));
+  assert.throws(()=>reviewPublicationPage(preview.replace('</head>','<meta name="robots" content="index,follow"></head>'),{source:original}));
+  assert.throws(()=>reviewPublicationPage(preview,{source:original.replace('</head>','<meta name="robots" content="index,follow"></head>')}));
+  assert.throws(()=>reviewPublicationPage(preview));
+  assert.throws(()=>reviewPublicationPage(preview,{question:true}));
+});
+
+test('all prospective Questions renderings remove only their temporary banner and index restriction in memory',async()=>{
+  const {reviewPublicationPage}=await import('../scripts/questions-publication-readiness.mjs');
+  const {renderQuestion}=await import('../scripts/questions-preview-model.mjs');
+  for(const html of [renderIndex(doc),...doc.articles.map(a=>renderQuestion(doc,a.slug))]){
+    const p=reviewPublicationPage(html,{question:true});
+    assert.equal(p.removesPreviewBanner,true);assert.equal(p.originalDirective,null);assert.equal(p.retainsNoindex,false);
+    assert.match(p.sha256,/^[a-f0-9]{64}$/);
+    assert.match(html,/noindex,nofollow/);assert.match(html,/class="q-preview-note"/);
+  }
+});
+
+test('pending admission still refuses both publication environment flags',async()=>{
+ const {assertQuestionsCandidateBuild}=await import('../scripts/questions-site-build.mjs');
+ assert.equal(assertQuestionsCandidateBuild(root,{}).status,'pending');
+ assert.throws(()=>assertQuestionsCandidateBuild(root,{CF_PAGES:'1'}),/not admitted/);
+ assert.throws(()=>assertQuestionsCandidateBuild(root,{TSQ_PUBLISH_RELEASE:'1'}),/not admitted/);
+});
