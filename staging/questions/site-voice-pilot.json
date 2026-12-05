@@ -407,6 +407,132 @@
       "before": "Select a source. Follow each stage from where the recording lives to the amplifier. Labels describe the signal <em>at that point</em>, not a universal ranking of sound quality.",
       "after": "Pick one of the sources below and follow it from where the recording lives to the amp. Watch how the kind of signal changes along the way. The labels describe what we've got <em>at that point</em> in the chain, not which route is supposed to sound better.",
       "preserve": "Retain source interaction instructions and signal-label meaning."
+    },
+    {
+      "path": "decoder/source-levels/index.html",
+      "id": "voice-source-levels-lead",
+      "before": "A source delivering 2 volts might look too powerful for an amplifier marked 200 millivolts, but higher voltage doesn't automatically mean overload. Input sensitivity says how much signal is needed for a particular output, not necessarily the maximum clean input it can handle.",
+      "after": "Let's say the CD player puts out 2 volts and the amp lists an input sensitivity of 200 millivolts. Is that too much signal for the amp? Those two numbers don't answer that question on their own. Input sensitivity tells us how much input it takes to reach a specified output. That's not necessarily the most signal it can take before something starts to distort.",
+      "preserve": "Keep 2 V/200 mV contrast, rated sensitivity vs overload."
+    },
+    {
+      "path": "decoder/source-levels/index.html",
+      "id": "voice-source-levels-numbers",
+      "before": "<strong>2.0 V RMS at 0 dBFS</strong> describes a source's output during a full-scale digital sine-wave test. <strong>200 mV RMS input sensitivity</strong> says 0.20 V is enough for rated amplifier output under the specified test and gain settings.",
+      "after": "Here's what the two manufacturers would be telling us. <strong>2.0 V RMS at 0 dBFS</strong> is the source's output during a full-scale digital sine-wave test. <strong>200 mV RMS input sensitivity</strong> means 0.20 V is enough to get the amp to its rated output under the specified test and gain settings. They're describing two different parts of the chain.",
+      "preserve": "Preserve units, full-scale sine test, output and gain setting."
+    },
+    {
+      "path": "decoder/source-levels/index.html",
+      "id": "voice-source-levels-tenfold",
+      "before": "The source's 2.0 V test signal is ten times the amplifier's 0.2 V sensitivity figure, a <strong>20 dB difference in voltage level</strong>. This does <em>not</em> mean the amplifier is being overloaded. Sensitivity tells you how little signal is needed to reach rated output under certain conditions; it does not tell you the maximum clean input. A volume control can reduce the signal, but only at the stages after it in the circuit.",
+      "after": "The 2.0 V test signal is ten times the 0.2 V sensitivity figure. That's a <strong>20 dB difference in voltage level</strong>. It looks like quite a gap, but it doesn't necessarily mean we've overloaded anything. We still don't know the largest clean signal the input can handle. And while turning down the volume can reduce the signal, it can only do that to the stages after the control in the circuit.",
+      "preserve": "Retain numerical ratio, voltage dB, uncertainty and gain-stage order."
+    },
+    {
+      "path": "decoder/dac-specifications/index.html",
+      "id": "voice-dac-specifications-lead",
+      "before": "Music stored as digital numbers must come back out as an analogue electrical signal before a conventional amplifier can use it. That's the DAC's job. We'll look at what its noise, output-level and distortion specifications do, and don't, tell you about the sound.",
+      "after": "Your music is sitting there as a bunch of digital numbers. At some point those numbers have to become an analogue electrical signal for a conventional amp to work with. That's what a DAC does. Now, when we look at the noise, output level and distortion specs for one of these things, what can we actually learn about the sound?",
+      "preserve": "Retain conversion role, conventional amp and three specification types."
+    },
+    {
+      "path": "decoder/dac-specifications/index.html",
+      "id": "voice-dac-specifications-snr",
+      "before": "A bigger SNR means the measured background noise is smaller <em>compared with the test signal</em>, under the same measurement conditions. The chart places that gap on a decibel ruler. It does not show whether the noise is audible or whether the DAC adds other kinds of distortion.",
+      "after": "A bigger SNR tells us there's less measured noise <em>compared with the test signal</em>, provided we're comparing under the same conditions. The chart shows that gap in decibels. What it doesn't tell us is whether we'd hear the noise through our system, or what other kinds of distortion the DAC might add.",
+      "preserve": "Retain relative reference, matched conditions, no audibility inference."
+    },
+    {
+      "path": "decoder/dac-specifications/index.html",
+      "id": "voice-dac-specifications-fictional",
+      "before": "Switch among three fictional DACs. The same 2.0 V RMS reference and A-weighted method apply in every case. All bars use a 0–120 dB noise-separation scale.",
+      "after": "Try the three examples below. We've kept the 2.0 V RMS reference and the A-weighted measurement method the same for each one, and all three bars use the same 0–120 dB scale. None of these DACs is a real product.",
+      "preserve": "Preserve invented status, numerical reference, weighting and axis."
+    },
+    {
+      "path": "decoder/audio-interfaces-mixers/index.html",
+      "id": "voice-audio-interfaces-mixers-lead",
+      "before": "A microphone starts with sound in the air; a preamp raises its signal, an interface can record it on a computer, and a mixer can combine multiple sources. Mastering comes later in production, so first we'll untangle what the mics, channels and mixer controls actually do.",
+      "after": "Suppose you want to record a vocal and a guitar. The microphone starts with sound in the air, a preamp brings that small electrical signal up, and an interface can get it into your computer. A mixer can bring several signals together. Before we get anywhere near mastering a song, let's work out what all those channels and controls are actually doing.",
+      "preserve": "Retain microphone, gain, interface, mixer and production order."
+    },
+    {
+      "path": "decoder/audio-interfaces-mixers/index.html",
+      "id": "voice-audio-interfaces-mixers-interface",
+      "before": "An interface accepts signals from microphones or instruments and sends them into a computer as recordings. It usually also plays sound from the computer through headphones or speakers.",
+      "after": "Think of the interface as a way of getting audio into and out of the computer. It can take the signal from your mic or instrument and send it in for recording. Usually it can bring sound back out to your headphones or speakers as well.",
+      "preserve": "Retain recording and playback roles."
+    },
+    {
+      "path": "decoder/audio-interfaces-mixers/index.html",
+      "id": "voice-audio-interfaces-mixers-mixer",
+      "before": "A mixer takes different voices and instruments, lets you adjust their individual levels and sends a chosen combination to speakers, headphones, a recorder or another system.",
+      "after": "With a mixer, you can bring in a few voices and instruments, decide how much of each one you want to hear, and send that combination somewhere. That could be the speakers, a pair of headphones, a recorder or another system.",
+      "preserve": "Retain sources, individual gain, output destinations."
+    },
+    {
+      "path": "decoder/sample-rate/index.html",
+      "id": "voice-sample-rate-lead",
+      "before": "Digital recording measures a sound wave at evenly spaced instants, time after time. The sample rate tells you how many measurements are taken each second and sets the highest frequency that can be represented correctly. It isn't a promise that a higher number will sound better.",
+      "after": "Time after time, we're taking a measurement of the sound signal and saving it as a number. How often are we doing that? That's the sample rate. It helps determine the highest frequency we can represent correctly, given suitable filtering. It doesn't tell us, on its own, how good the recording is going to sound.",
+      "preserve": "Keep musical reference, regular samples, band limit and filtering."
+    },
+    {
+      "path": "decoder/sample-rate/index.html",
+      "id": "voice-sample-rate-window",
+      "before": "A second has 1,000 milliseconds. If the recorder or playback system handles <strong>48,000 samples in one second</strong>, it handles <strong>48 samples in just one millisecond</strong>, for each channel.",
+      "after": "48,000 is a pretty big number to try to draw on a graph, so let's look at just one millisecond. There are 1,000 of those in a second. If we've got <strong>48,000 samples in one second</strong>, that gives us <strong>48 samples in one millisecond</strong> for each channel.",
+      "preserve": "Preserve exact arithmetic and per-channel condition."
+    },
+    {
+      "path": "decoder/sample-rate/index.html",
+      "id": "voice-sample-rate-nyquist",
+      "before": "Recording 48,000 readings every second sets a theoretical upper frequency boundary of <strong>24,000 Hz (24 kHz)</strong>, half the sample rate. Engineers call that the <em>Nyquist frequency</em>. It is a mathematical boundary, not a promise that any particular recording or DAC actually reproduces everything up to 24 kHz. Proper filtering is essential.",
+      "after": "With 48,000 readings a second, the theoretical upper frequency boundary is <strong>24,000 Hz (24 kHz)</strong>. Half the sample rate. That's what's called the <em>Nyquist frequency</em>. It's a mathematical boundary, not a promise that your recording or DAC goes right up to 24 kHz with a flat response. We need proper filtering, too.",
+      "preserve": "Preserve Nyquist and hardware caveat."
+    },
+    {
+      "path": "decoder/bit-depth/index.html",
+      "id": "voice-bit-depth-lead",
+      "before": "Each digital audio sample needs a number to describe the wave's amplitude at that instant. Bit depth determines how finely that number can be represented, which matters for quantization noise and available dynamic range, not for adding more notes or instruments.",
+      "after": "Last lesson we looked at how often we're measuring the signal. Now let's look at the numbers we're saving. How finely can we describe the height of the wave at each of those instants? That's what bit depth determines. It matters for things like quantization noise and dynamic range, not for putting more instruments into the recording.",
+      "preserve": "Retain per-sample amplitude, quantization noise and dynamic range."
+    },
+    {
+      "path": "decoder/bit-depth/index.html",
+      "id": "voice-bit-depth-ruler",
+      "before": "Picture a measuring ruler. A ruler marked only at whole inches forces you to round. A ruler with smaller marks lets you record a more precise length. <strong>Bit depth works similarly, but for the height of an audio signal.</strong>",
+      "after": "Imagine measuring something with a ruler that only has whole inches marked on it. You'd have to do quite a bit of rounding. Add smaller marks and you can describe the length a little more precisely. <strong>Bit depth does something similar for the height of the audio signal.</strong>",
+      "preserve": "Retain analogy and amplitude distinction."
+    },
+    {
+      "path": "decoder/bit-depth/index.html",
+      "id": "voice-bit-depth-values",
+      "before": "More, more, more possible values still don't mean 24-bit music has 256 times more detail you can hear. The original microphone, recording noise, mastering choices and your playback system still matter.",
+      "after": "More, more, more possible values. But that doesn't mean you're hearing 256 times as much detail in the 24-bit version. We've still got the microphone, the noise in the recording, what happened in mastering and the system you're listening through to consider.",
+      "preserve": "Retain musical reference, 256 distinction and all factors."
+    },
+    {
+      "path": "decoder/lossy-lossless/index.html",
+      "id": "voice-lossy-lossless-lead",
+      "before": "Inside the codec's black box, audio can be stored without losing the original samples or compressed by discarding information judged less noticeable. FLAC, MP3 and AAC take different approaches, but whether their differences are audible depends on the recording, the encoding and how you compare them.",
+      "after": "Take a song off a CD and save it as a FLAC, then make an MP3 from the same file. One preserves the original samples when it's decoded. The other makes the file smaller by discarding or approximating some information based on how we hear. AAC is another lossy format. What we're interested in is what you can actually hear, and that depends on the recording, how it's encoded and how we do the comparison.",
+      "preserve": "Keep lossless reconstruction, lossy mechanism, AAC and listening conditions."
+    },
+    {
+      "path": "decoder/lossy-lossless/index.html",
+      "id": "voice-lossy-lossless-test",
+      "before": "Try our short listening test with two real songs. Play the original, switch to MP3, and see what you notice. No special knowledge needed.",
+      "after": "We've got two real songs here for you to try. Listen to the original, switch over to the MP3 and see what you notice. You don't need to know a thing about codecs to give it a go.",
+      "preserve": "Preserve actual experiment and novice invitation; no blind priming."
+    },
+    {
+      "path": "decoder/lossy-lossless/index.html",
+      "id": "voice-lossy-lossless-storage",
+      "before": "Here's what 320 kb/s means for storage, not hearing: a file uses roughly <strong>320,000 bits per second</strong>. Eight bits make one byte, so that's about <strong>40,000 bytes each second</strong>, <strong>2.40 MB per minute</strong>, or <strong>9.60 MB for four minutes</strong>, before small file overhead. More bits can preserve more information, but the number alone cannot tell you what differences you'll hear.",
+      "after": "For now, forget about what the music sounds like. What are those 320 kb/s doing to the file size? We're talking about roughly <strong>320,000 bits per second</strong>. There are eight bits in a byte, so that's <strong>40,000 bytes each second</strong>, <strong>2.40 MB per minute</strong>, or <strong>9.60 MB for four minutes</strong>, before a little file overhead. More data can preserve more information, but that number doesn't tell us how much of the difference you'll hear.",
+      "preserve": "Preserve all numerical values and data-rate vs audibility."
     }
   ]
 }
