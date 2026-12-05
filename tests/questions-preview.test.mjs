@@ -21,6 +21,7 @@ test('schema rejects duplicate routes, unknown fields, unlinked sources and unsa
     d=>d.articles.push(d.articles[0]),
     d=>d.articles[0].privateNotes='private',
     d=>d.articles[0].sections[0].sources=['unknown'],
+    d=>d.articles[0].sections[0].technical=[],
     d=>d.articles[0].sources[0].url='javascript:alert(1)',
     d=>d.articles[0].links[0].href='/../secret/',
     d=>d.articles[0].sections.forEach(s=>s.sources=[]),
@@ -195,8 +196,39 @@ test('combined lesson editorial overlay preserves original graphics, media, inte
     assert.deepEqual(controls(next),controls(original),lesson+' input/media/control parity');
     const integrated=integrateHtml(next,file,doc,links).html;
     for(const id of anchors(original))assert.ok(anchors(integrated).has(id),lesson+' lost anchor '+id);
-    for(const href of destinations(original))assert.ok(destinations(integrated).has(href),lesson+' lost destination '+href);
+    const migrated=new Map(trimPatches.flatMap(p=>Object.entries(p.movedLinks||{})));
+    for(const href of destinations(original)){
+      if(migrated.has(href)){
+        const article=doc.articles.find(a=>a.slug===migrated.get(href));
+        assert.ok(article?.sources.some(s=>s.url===href),lesson+' lost migrated source '+href);
+        assert.ok(renderQuestion(doc,article.slug).includes('href="'+href.replaceAll('&','&amp;')+'"'),lesson+' missing rendered migrated source '+href);
+        assert.ok(!destinations(integrated).has(href),lesson+' still retains migrated destination '+href);
+      }else assert.ok(destinations(integrated).has(href),lesson+' lost destination '+href);
+    }
     assert.deepEqual(blocks(integrated),blocks(original),lesson+' integrated graphics/media/script parity');
     assert.deepEqual(controls(integrated),controls(original),lesson+' integrated input/media/control parity');
   }
+});
+
+test('conversational explanations keep detailed test conditions optional and migrate model shopping out of lessons',()=>{
+  const article=doc.articles.find(a=>a.slug==='avr-vs-stereo-amplifier');
+  const main=[...article.answer,...article.sections.flatMap(s=>s.paragraphs)].join(' ');
+  const detail=article.sections.flatMap(s=>s.technical||[]).join(' ');
+  assert.doesNotMatch(main,/72\.7|123 watts|resistive loads|2\.3 dB/);
+  assert.match(detail,/123 watts/);
+  assert.match(detail,/72\.7 watts/);
+  assert.match(detail,/2\.3 dB/);
+  assert.match(renderQuestion(doc,article.slug),/<details class="q-technical"><summary>Supporting technical detail<\/summary>/);
+  const lesson=read('decoder/speaker-frequency-response/index.html');
+  assert.doesNotMatch(lesson,/Examples of what to check on individual models|Optional shopping context/);
+  assert.match(lesson,/id="brand-guide"/);
+  const plan=JSON.parse(read('staging/questions/lesson-trim-pilot.json'));
+  const migration=plan.patches.find(p=>p.id==='FR06-model-context');
+  assert.equal(Object.keys(migration.movedLinks).length,6);
+  for(const [url,slug] of Object.entries(migration.movedLinks)){
+    assert.ok(!lesson.includes(url));
+    assert.ok(doc.articles.find(a=>a.slug===slug).sources.some(s=>s.url===url));
+  }
+  assert.equal(doc.articles.length,25);
+  assert.ok(doc.articles.flatMap(a=>a.sections).filter(s=>s.technical).length>=25);
 });

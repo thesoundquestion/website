@@ -1,17 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {renderQuestion} from '../scripts/questions-preview-model.mjs';
 const read=name=>readFileSync(new URL('../decoder/'+name+'/index.html',import.meta.url),'utf8');
 
-test('Lesson 2 clarifies subjective frequency balance and covers Yamaha and Cerwin-Vega speakers',()=>{
+test('Lesson 2 clarifies subjective frequency balance; named Yamaha and Cerwin-Vega examples migrate to the related Question',()=>{
   const h=read('speaker-frequency-response');
   assert.match(h,/Here Comes the Sun, <span class="gradient-text">or is it the speakers\?<\/span>/);
   assert.match(h,/The sunshine hasn't changed, but the balance of sound reaching your ears may have/);
   assert.match(h,/more prominent vocals through one pair of speakers and more bass through another/);
-  assert.match(h,/<strong>Yamaha HS monitors:/);
-  assert.match(h,/<strong>Cerwin-Vega XLS-15:/);
-  assert.match(h,/hs-series\/specs\.html/);
-  assert.match(h,/cerwinvega\.com\/products\/xls-15/);
+  assert.doesNotMatch(h,/Yamaha HS monitors|Cerwin-Vega XLS-15|hs-series\/specs\.html|cerwinvega\.com\/products\/xls-15/);
+  assert.match(h,/href="\/questions\/measurements-vs-listening\/"/);
+  const doc=JSON.parse(readFileSync(new URL('../staging/questions/content.json',import.meta.url),'utf8'));
+  const article=doc.articles.find(a=>a.slug==='measurements-vs-listening');
+  const detail=article.sections.flatMap(s=>s.technical||[]).join(' ');
+  assert.match(detail,/Yamaha HS monitors/);
+  assert.match(detail,/Cerwin-Vega XLS-15/);
+  const rendered=renderQuestion(doc,article.slug);
+  assert.match(rendered,/hs-series\/specs\.html/);
+  assert.match(rendered,/cerwinvega\.com\/products\/xls-15/);
 });
 test('the same approved pump analogy explains overload without claiming inevitable damage',()=>{
   for(const slug of ['speaker-impedance','ohms-law','technical-glossary']){

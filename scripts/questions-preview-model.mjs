@@ -26,7 +26,7 @@ export function validateCatalogue(doc) {
     assert(Array.isArray(a.sections) && a.sections.length > 0, 'Missing explanation '+a.slug);
     const used = new Set();
     for (const s of a.sections) {
-      assert(keys(s,['title','paragraphs','sources']) && plain(s.title) && texts(s.paragraphs) && Array.isArray(s.sources) && new Set(s.sources).size === s.sources.length && s.sources.every(id => ids.has(id)), 'Invalid section or evidence pointer '+a.slug);
+      assert(keys(s,['title','paragraphs','sources','technical']) && plain(s.title) && texts(s.paragraphs) && (s.technical===undefined||texts(s.technical)) && Array.isArray(s.sources) && new Set(s.sources).size === s.sources.length && s.sources.every(id => ids.has(id)), 'Invalid section or evidence pointer '+a.slug);
       s.sources.forEach(id=>used.add(id));
     }
     assert(used.size === ids.size, 'Unlinked evidence source '+a.slug);
@@ -58,7 +58,7 @@ export function renderQuestion(doc,slug) {
   assert(a,'Unknown article');
   const n = new Map(a.sources.map((s,i)=>[s.id,i+1]));
   const citations = ids => ids.length ? '<p class="q-citations">Sources: '+ids.map(id=>'<a href="#source-'+n.get(id)+'" aria-label="Source '+n.get(id)+'">['+n.get(id)+']</a>').join(' ')+'</p>' : '';
-  const body = a.sections.map(s=>'<section><h2>'+e(s.title)+'</h2>'+p(s.paragraphs)+citations(s.sources)+'</section>').join('\n');
+  const body = a.sections.map(s=>'<section><h2>'+e(s.title)+'</h2>'+p(s.paragraphs)+(s.technical?'<details class="q-technical"><summary>Supporting technical detail</summary>'+p(s.technical)+'</details>':'')+citations(s.sources)+'</section>').join('\n');
   const sources = a.sources.map((s,i)=>'<li id="source-'+(i+1)+'" tabindex="-1"><a href="'+e(s.url)+'" rel="noopener noreferrer">'+e(s.title)+'</a><p>'+e(s.note)+'</p></li>').join('\n');
   const links = a.links.map(l=>'<li><a href="'+e(l.href)+'">'+e(l.label)+'</a></li>').join('\n');
   const related = a.related.map(id=>{const target=doc.articles.find(x=>x.slug===id);return '<li><a href="'+route(id)+'">'+e(target.title)+'</a></li>';}).join('\n');

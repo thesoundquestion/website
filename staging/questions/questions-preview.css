@@ -37,3 +37,7 @@
 
 .q-main:focus-visible,.q-evidence li:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .q-evidence li{scroll-margin-block-start:1rem}
+
+.q-technical{margin:1rem 0;border:1px solid var(--line);border-radius:.55rem;padding:.45rem .85rem;background:var(--surface)}
+.q-technical summary{cursor:pointer;color:var(--text);font-weight:600;padding:.35rem 0}
+.q-technical p{font-size:.93rem;margin:.6rem 0 .85rem}

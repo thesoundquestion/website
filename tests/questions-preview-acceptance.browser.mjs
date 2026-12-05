@@ -51,6 +51,15 @@ try{
     const a=doc.articles.find(x=>route==='/questions/'+x.slug+'/');
     assert.ok(await p.locator('.q-answer').isVisible(),route);
     assert.equal(await p.locator('.q-evidence li').count(),a.sources.length);
+    const technical=p.locator('.q-technical');
+    assert.equal(await technical.count(),a.sections.filter(s=>s.technical).length);
+    for(const disclosure of await technical.all()){
+      assert.equal(await disclosure.evaluate(e=>e.open),false,route+' technical detail initially collapsed');
+      const control=disclosure.locator(':scope > summary');await control.focus();await control.press('Enter');
+      assert.equal(await disclosure.evaluate(e=>e.open),true,route+' technical detail keyboard open');
+      assert.ok(await disclosure.locator('p').first().isVisible());await control.press('Space');
+      assert.equal(await disclosure.evaluate(e=>e.open),false,route+' technical detail keyboard close');
+    }
     const evidence=p.locator('.q-evidence'),summary=evidence.locator(':scope > summary');
     await p.waitForFunction(()=>document.querySelector('.q-evidence').open===false);
     await summary.focus();

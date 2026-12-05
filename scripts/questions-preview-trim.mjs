@@ -7,7 +7,9 @@ export function applyTrim(html,patch){
   check(html.split(patch.before).length===2,'Expected one exact source match '+patch.id);
   const next=html.replace(patch.before,patch.after);
   for(const m of html.matchAll(/\bid="([^"]+)"/g)) check(next.includes('id="'+m[1]+'"'),'Lost anchor '+m[1]+' in '+patch.id);
-  for(const m of patch.before.matchAll(/href="([^"]+)"/g)) check(next.includes('href="'+m[1]+'"'),'Lost existing link '+m[1]+' in '+patch.id);
+  const previousLinks=new Set([...patch.before.matchAll(/href="([^"]+)"/g)].map(m=>m[1]));
+  for(const [href,slug] of Object.entries(patch.movedLinks||{})) check(previousLinks.has(href)&&/^https:\/\//.test(href)&&/^[a-z0-9-]+$/.test(slug)&&patch.related.includes(slug)&&!next.includes('href="'+href+'"'),'Invalid migrated link '+href+' in '+patch.id);
+  for(const href of previousLinks) check(next.includes('href="'+href+'"')||Object.hasOwn(patch.movedLinks||{},href),'Lost existing link '+href+' in '+patch.id);
   check(JSON.stringify([...html.matchAll(/<script\b[\s\S]*?<\/script>/gi)].map(m=>m[0]))===JSON.stringify([...next.matchAll(/<script\b[\s\S]*?<\/script>/gi)].map(m=>m[0])),'Changed scripts '+patch.id);
   return next;
 }
@@ -27,6 +29,7 @@ export function applyTrimPreview(output,doc,plan){
   const ids=new Set(doc.articles.map(a=>a.slug)),unique=new Set(),grouped=new Map();
   for(const patch of plan.patches){
     check(/^[a-z0-9-]+$/.test(patch.lesson)&&!unique.has(patch.id)&&typeof patch.preserve==='string'&&patch.related.every(id=>ids.has(id)),'Invalid trim record '+patch.id);
+    for(const [href,slug] of Object.entries(patch.movedLinks||{})) check(doc.articles.some(a=>a.slug===slug&&a.sources.some(s=>s.url===href)&&a.sections.some(s=>s.sources.some(id=>a.sources.some(source=>source.id===id&&source.url===href)))),'Missing migrated citation '+href+' in '+slug);
     unique.add(patch.id);
     const file=path.join(output,'decoder',patch.lesson,'index.html');
     if(plan.canonical===true){

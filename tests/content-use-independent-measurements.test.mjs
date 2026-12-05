@@ -32,9 +32,16 @@ test('Builder references its own policy, not another review site policy', () => 
   assert.doesNotMatch(builder, /erinsaudiocorner\.com\/measurement-data-policy/);
 });
 
-test('only contextual individual reviews are linked in lessons', () => {
-  assert.match(response, /erinsaudiocorner\.com\/loudspeakers\/kef_r3_meta/);
-  assert.match(response, /model's on- and off-axis response/);
+test('only contextual individual reviews are linked in lessons and migrated Questions', () => {
+  const catalogue = JSON.parse(load('staging/questions/content.json'));
+  const article = catalogue.articles.find(a => a.slug === 'measurements-vs-listening');
+  const detail = article.sections.flatMap(s => s.technical || []).join(' ');
+  assert.doesNotMatch(response, /erinsaudiocorner\.com\/loudspeakers\/kef_r3_meta/);
+  assert.match(response, /href="\/questions\/measurements-vs-listening\/"/);
+  assert.ok(article.sources.some(s => s.url === 'https://www.erinsaudiocorner.com/loudspeakers/kef_r3_meta/'));
+  assert.match(detail, /KEF R3 Meta uses a coaxial Uni-Q/);
+  assert.match(detail, /straight-ahead and off-axis response/);
+  assert.doesNotMatch(JSON.stringify(article), /measurement-data-policy/);
   assert.match(dispersion, /erinsaudiocorner\.com\/loudspeakers\/mkiw150/);
   assert.match(dispersion, /horizontal and vertical off-axis curves/);
   assert.match(bass, /erinsaudiocorner\.com\/loudspeakers\/yamaha_ns800a/);
