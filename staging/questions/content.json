@@ -34,7 +34,7 @@
           "paragraphs": [
             "A receiver may adjust the bass, send some of it to a subwoofer, correct for the room or change the balance at lower listening levels. Some stereo amps do these things too.",
             "If you heard a clear improvement after switching amps, the setups may genuinely sound different. Check the level, bass routing and correction before putting that improvement down to the amplifier itself.",
-            "An integrated amp isn't necessarily an all-analogue signal path, either. Measurements of the NAD C 3050 LE's line input with neutral tone controls suggest digitisation. That observation alone doesn't establish audible degradation."
+            "An integrated amp isn't necessarily all analogue. In the NAD C 3050 LE bench test, the line-input response cut off sharply above 20 kHz with the tone controls active but set flat, consistent with conversion to digital. That doesn't establish audible degradation or the routing of every input."
           ],
           "sources": [
             "aud",
@@ -142,7 +142,7 @@
           "title": "What about amplifier and speaker synergy?",
           "paragraphs": [
             "Sometimes the pairing really can change the tonal balance. An amplifier with enough output impedance relative to the speaker can deliver a slightly different voltage as the speaker's impedance changes with frequency.",
-            "In separate bench tests, the Triode Lab 2A3 EVO's response into a simulated speaker load varied by about ±0.7 dB on its 8-ohm tap and ±0.4 dB on its 4-ohm tap at 2.83 V with the tested Electro-Harmonix tubes. The NAD C 3050 LE showed much less variation. Those results illustrate the interaction, not which topology sounds better or which you'd prefer."
+            "In a Triode Lab 2A3 EVO bench test with Electro-Harmonix tubes, the simulated-speaker response varied by ±0.7 dB on its 8-ohm tap and ±0.4 dB on its 4-ohm tap. The 8-ohm-tap plot uses 2.83 V. A separate NAD C 3050 LE test showed much less variation. That illustrates load interaction, not which circuit sounds better."
           ],
           "sources": [
             "nad",
@@ -320,10 +320,10 @@
         {
           "title": "Where could the difference come from?",
           "paragraphs": [
-            "A player may have trouble reading a scratched disc or an old CD-R. You might hear a glitch, dropout or skip. That's a different problem from the sound of the music when the data has been read correctly.",
+            "A scratched disc or old CD-R may cause glitches or dropouts. Error correction or concealment can also keep a problem inaudible: the Marantz CD5004 test detected interpolated errors before audible glitches appeared. Smooth playback doesn't necessarily establish identical recovered samples.",
             "If two players deliver identical digital samples, the musical information is the same. Timing errors (jitter) and how the receiving DAC handles them are separate questions. A measured interface timing difference doesn't establish that you'll hear a difference through the same DAC.",
             "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response.",
-            "A Peachtree iDac bench test found different timing-related artefacts at its analogue output with optical and USB sources. Both the interface and source changed, so the test doesn't isolate the cable or establish audibility."
+            "A Peachtree iDac bench test found different timing-related artefacts at its analogue output with a 16-bit, 44.1 kHz jitter-test signal over optical and USB. Both the interface and source changed, so the test doesn't isolate the cable or establish audibility."
           ],
           "sources": [
             "marantz",
@@ -1577,7 +1577,7 @@
           "title": "What's being turned off?",
           "paragraphs": [
             "Depending on the model and input, a direct mode may change tone controls, room correction, level-dependent adjustments or other processing. It may also turn off parts of the display or video circuitry. These features aren't necessarily the same across products.",
-            "On the Denon AVR-X3800H, Direct and Pure Direct restrict adjustment of MultEQ XT32, Dynamic EQ, Dynamic Volume and LFC. Pure Direct has additional restrictions. These are documented controls, not a complete map of internal conversion or a measured noise advantage."
+            "On the Denon AVR-X3800H, both Direct and Pure Direct restrict Audyssey, tone and other adjustments. Pure Direct also turns off the front display. These are documented controls, not a complete map of internal conversion or evidence of an audible noise advantage."
           ],
           "sources": [
             "aud",
@@ -1678,8 +1678,8 @@
         {
           "title": "What have listeners actually demonstrated?",
           "paragraphs": [
-            "Meyer and Moran (2007) inserted a CD-standard conversion loop into high-resolution playback. At normal test levels listeners identified the paths correctly on 276 of 554 choices, about 49.8%. Those are repeated choices, not 554 independent listeners. The result applies to that test, not every possible playback path.",
-            "Reiss (2016) pooled 18 experiments and reported a small overall discrimination effect, stronger in studies with extensive training. The review includes Meyer and Moran, so these aren't independent votes. The tests used different methods and playback paths. The pooled result doesn't establish that higher resolution always sounds better."
+            "Meyer and Moran (2007) inserted a CD-standard conversion loop into high-resolution playback. At normal test levels, 276 of 554 choices were correct (49.8%), with levels matched within 0.1 dB. Two listeners did distinguish the extra noise with no signal and unusually high gain. That's a different task. The repeated choices don't establish universal transparency.",
+            "Reiss (2016) pooled 18 experiments and reported a small overall discrimination effect, stronger in studies with extensive training. One analysis estimated 52.3% correct (95% confidence interval 50.6–54.0%). That's not the percentage of people who hear a difference. The review includes Meyer and Moran, and methods varied. Discrimination doesn't establish preference."
           ],
           "sources": [
             "mey",
