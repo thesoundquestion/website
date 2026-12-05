@@ -43,6 +43,30 @@ for(const record of Object.values(poweredOld.POWERED_ACOUSTIC_RECORDS)){
   }
  }
 }
+
+const catalog=JSON.parse(readFileSync(new URL('equipment/catalog.generated.json',root),'utf8'));
+const [dOld,dNew]=await pairs('system-builder/digital/engine.mjs');
+const [vOld,vNew]=await pairs('system-builder/vinyl/engine.mjs');
+const [hOld,hNew]=await pairs('system-builder/recommendation-headroom.mjs');
+const q={source:'research/source/marantz-cd5004',output:'optical',topology:'passive',amp:'legacy/amp/yamaha-a-s301',speaker:'builder/speaker/psb-alpha-p5',speakerUnits:'single',region:'CAD',budget:'',owned:{},quotes:{}};
+for(const overrides of [{},{source:'manual',sourceName:'PC',output:'usb'},{amp:'research/amp/fosi-v3-mono',dac:'legacy/source/topping-e30-ii-rca'},{amp:'research/amp/fosi-v3-mono',controller:'research/source/wiim-ultra',volumeMode:'fixed'},{topology:'powered',source:'manual',sourceName:'Computer',output:'rca',amp:'',speaker:'research/speaker/edifier-mr3-studio',poweredVolume:'speaker'},{topology:'headphones',hpPath:'direct',headphones:'research/headphone/sennheiser-hd-650'},{includeSub:true,tap:'amp',amp:'manual',ampName:'My amplifier',sub:'manual',subName:'My sub',bassOut:'speaker',bassIn:'line'},{output:'network'},{listeningUse:'tv',source:'manual',sourceName:'TV',output:'arc'}]){
+ const req={...q,...overrides};
+ const a=dOld.digitalPlan(catalog,req),b=dNew.digitalPlan(catalog,req);
+ compare(a,b,['warnings']);assert.equal(a.warnings.length,b.warnings.length);
+ assert.deepEqual(dOld.digitalCosts(a,req),dNew.digitalCosts(b,req));
+}
+const base={turntableId:'research/turntable/fluance-rt81',mode:'line',stageId:'none',destinationId:'research/speaker/edifier-mr3-studio',input:'line',cartridge:'factory'};
+for(const overrides of [{},{turntableId:'research/turntable/fluance-rt82'},{mode:'phono'},{cartridge:'unknown'},{destinationId:'legacy/amp/yamaha-r-s700',input:'phono_mm'},{stageId:'research/phono_preamp/art-dj-pre-ii'},{turntableId:'research/turntable/fluance-rt82',mode:'phono',stageId:'research/phono_preamp/fluance-pa10'},{destinationId:'generic-passive'},{}]){
+ const req={...base,...overrides};
+ const a=vOld.vinylRoute(catalog,req),b=vNew.vinylRoute(catalog,req);
+ compare(a,b,['message','notes']);assert.equal(a.notes?.length,b.notes?.length);
+}
+for(const item of EXAMPLES){
+ for(const distanceFt of [3,8,15]){
+  const req={distanceFt,level:'moderate'};
+  compare(hOld.recommendationHeadroom(item,req,catalog),hNew.recommendationHeadroom(item,req,catalog),['summary','detail','basis']);
+ }
+}
 const oldPlan=JSON.parse(readFileSync(new URL('staging/questions/dynamic-voice-pilot.json',root),'utf8'));
 for(const path of new Set(oldPlan.patches.map(x=>x.path))){
  const original=readFileSync(new URL(path,root),'utf8');
