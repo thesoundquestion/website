@@ -4774,9 +4774,9 @@
         ],
         "sourceReferences": [
           {
-            "url": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf",
+            "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/SPECIALS/Stereo-Directory-1978.pdf#page=175",
             "origin": "system-check/compare/specs.js",
-            "checkedDate": "2026-11-11",
+            "checkedDate": "2026-12-05",
             "describedFields": [
               "supplemental specifications"
             ]
@@ -5520,7 +5520,7 @@
         ],
         "sourceReferences": [
           {
-            "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+            "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/V3MONO_-_-240326__compressed.pdf?v=1721643599#page=3",
             "origin": "research/recording-input-catalog-v1.json",
             "checkedDate": "2026-12-01",
             "describedFields": [
@@ -5558,7 +5558,7 @@
         ],
         "sourceReferences": [
           {
-            "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+            "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/ZA3-EN-1218.pdf?v=1703034478#page=3",
             "origin": "research/recording-input-catalog-v1.json",
             "checkedDate": "2026-12-02",
             "describedFields": [
@@ -11884,7 +11884,7 @@
         ],
         "sourceReferences": [
           {
-            "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html",
+            "url": "https://data.yamaha.com/files/download/other_assets/8/890928/web_YJ193A0_EN1_RX-A670_om_UCABGF_En_A0.pdf#page=137",
             "origin": "research/recording-input-catalog-v1.json",
             "checkedDate": "2026-12-02",
             "describedFields": [
@@ -14038,19 +14038,19 @@
         ],
         "sourceReferences": [
           {
-            "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf#page=2",
-            "origin": "research/recording-input-catalog-v1.json",
-            "checkedDate": "2026-12-03",
-            "describedFields": [
-              "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
-            ]
-          },
-          {
             "url": "https://www.sennheiser.com/en-ee/catalog/products/microphones/md-441/md-441-u-000762",
             "origin": "research/recording-input-catalog-v1.json",
             "checkedDate": "2026-12-03",
             "describedFields": [
               "Intake manufacturer link identifies the U version, product 000762, dynamic microphone with three-pin XLR. Other connector versions excluded."
+            ]
+          },
+          {
+            "url": "https://www.sennheiser.com/globalassets/digizuite/41239-en-quick_guide_md_441-u_11_2022.pdf#page=2",
+            "origin": "research/recording-input-catalog-v1.json",
+            "checkedDate": "2026-12-03",
+            "describedFields": [
+              "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
             ]
           }
         ],
@@ -15360,7 +15360,7 @@
         ],
         "sourceReferences": [
           {
-            "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
+            "url": "https://data.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
             "origin": "research/recording-input-catalog-v1.json",
             "checkedDate": "2026-12-03",
             "describedFields": [
@@ -16690,7 +16690,7 @@
         ],
         "sourceReferences": [
           {
-            "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+            "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/PREAMP_P3_User_Manual-20230825.pdf?v=1698315512#page=4",
             "origin": "research/recording-input-catalog-v1.json",
             "checkedDate": "2026-12-03",
             "describedFields": [

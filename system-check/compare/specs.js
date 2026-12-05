@@ -633,13 +633,13 @@ const compareGearDetails = {
       "drivers": "12″ carbon-blend cone woofer; 4″ cone midrange; 1.75″ cone tweeter; high-polymer-film supertweeter",
       "enclosure": "Bass reflex",
       "frequencyResponse": "30 Hz–25 kHz",
-      "responseBasis": "Period catalogue range; tolerance not stated",
-      "crossover": "1.2 kHz / 4 kHz / 12 kHz",
-      "reference": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf",
+      "responseBasis": "1978 Stereo Directory range; tolerance not stated",
+      "crossover": "1.2 or 3 kHz / 4 kHz / 12 kHz (published documents differ)",
+      "reference": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/SPECIALS/Stereo-Directory-1978.pdf#page=175",
       "secondReference": "https://www.worldradiohistory.com/UK/Hi-Fi-Choice/1975-1982/Hi-Fi%20Choice%20Iss.%20010%20Loudspeakers%201978.pdf",
       "reviewStatus": "manufacturer-conflict",
-      "detailNote": "Period Pioneer catalogue and Hi-Fi Choice show 1.2/4/12 kHz, but other published HPM-100 documents specify 3/4/12 kHz, possibly due to revision or transcription. This entry must not be treated as one universal HPM-100 crossover.",
-      "reviewedOn": "2026-11-11"
+      "detailNote": "The 1978 Stereo Directory lists 1.2/4/12 kHz; Pioneer’s February 1976 ART-168-0 service manual lists 3/4/12 kHz. The exact revision must be checked; do not treat either as universal. The 92 dB sensitivity is the separate Hi-Fi Choice measurement.",
+      "reviewedOn": "2026-12-05"
     },
     "Paradigm Phantom v1": {
       "configuration": "2-way / 2 drivers",

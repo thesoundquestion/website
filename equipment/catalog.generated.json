@@ -13005,13 +13005,13 @@
             "drivers": "12″ carbon-blend cone woofer; 4″ cone midrange; 1.75″ cone tweeter; high-polymer-film supertweeter",
             "enclosure": "Bass reflex",
             "frequencyResponse": "30 Hz–25 kHz",
-            "responseBasis": "Period catalogue range; tolerance not stated",
-            "crossover": "1.2 kHz / 4 kHz / 12 kHz",
-            "reference": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf",
+            "responseBasis": "1978 Stereo Directory range; tolerance not stated",
+            "crossover": "1.2 or 3 kHz / 4 kHz / 12 kHz (published documents differ)",
+            "reference": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/SPECIALS/Stereo-Directory-1978.pdf#page=175",
             "secondReference": "https://www.worldradiohistory.com/UK/Hi-Fi-Choice/1975-1982/Hi-Fi%20Choice%20Iss.%20010%20Loudspeakers%201978.pdf",
             "reviewStatus": "manufacturer-conflict",
-            "detailNote": "Period Pioneer catalogue and Hi-Fi Choice show 1.2/4/12 kHz, but other published HPM-100 documents specify 3/4/12 kHz, possibly due to revision or transcription. This entry must not be treated as one universal HPM-100 crossover.",
-            "reviewedOn": "2026-11-11"
+            "detailNote": "The 1978 Stereo Directory lists 1.2/4/12 kHz; Pioneer’s February 1976 ART-168-0 service manual lists 3/4/12 kHz. The exact revision must be checked; do not treat either as universal. The 92 dB sensitivity is the separate Hi-Fi Choice measurement.",
+            "reviewedOn": "2026-12-05"
           },
           "otherFields": {
             "extra": [
@@ -13023,12 +13023,12 @@
       ],
       "evidence": [
         {
-          "url": "https://www.hifi-archiv.info/Pioneer/1978-1.pdf",
+          "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/SPECIALS/Stereo-Directory-1978.pdf#page=175",
           "from": "system-check/compare/specs.js",
           "fields": [
             "supplemental specifications"
           ],
-          "checkedDate": "2026-11-11"
+          "checkedDate": "2026-12-05"
         },
         {
           "url": "https://www.worldradiohistory.com/UK/Hi-Fi-Choice/1975-1982/Hi-Fi%20Choice%20Iss.%20010%20Loudspeakers%201978.pdf",
@@ -16521,7 +16521,7 @@
       ],
       "evidence": [
         {
-          "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/V3MONO_-_-240326__compressed.pdf?v=1721643599#page=3",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "mode and power supply connections"
@@ -16648,7 +16648,7 @@
       ],
       "evidence": [
         {
-          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/ZA3-EN-1218.pdf?v=1703034478#page=3",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
@@ -20135,7 +20135,7 @@
       ],
       "evidence": [
         {
-          "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
+          "url": "https://data.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Factory manual page 22 visually inspected: minimum RMS 100+100 W at 8 Ω 0.015% THD; 120+120 W at 6 Ω 0.03% THD; 20 Hz–20 kHz both; dynamic 140/170/220/290 W at 8/6/4/2 Ω; MM 2.5 mV/47k, MC 160 µV/250 Ω; line, main input, pre output, record output, headphone jack; regional supply differences."
@@ -20516,7 +20516,7 @@
       ],
       "evidence": [
         {
-          "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html",
+          "url": "https://data.yamaha.com/files/download/other_assets/8/890928/web_YJ193A0_EN1_RX-A670_om_UCABGF_En_A0.pdf#page=137",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "US specifications: 80 W, 8 ohms, 20 Hz–20 kHz, 0.09% THD, two channels. Other region listings use a different test load."
@@ -30443,18 +30443,18 @@
       ],
       "evidence": [
         {
-          "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf#page=2",
-          "from": "research/recording-input-catalog-v1.json",
-          "fields": [
-            "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
-          ],
-          "checkedDate": "2026-12-03"
-        },
-        {
           "url": "https://www.sennheiser.com/en-ee/catalog/products/microphones/md-441/md-441-u-000762",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Intake manufacturer link identifies the U version, product 000762, dynamic microphone with three-pin XLR. Other connector versions excluded."
+          ],
+          "checkedDate": "2026-12-03"
+        },
+        {
+          "url": "https://www.sennheiser.com/globalassets/digizuite/41239-en-quick_guide_md_441-u_11_2022.pdf#page=2",
+          "from": "research/recording-input-catalog-v1.json",
+          "fields": [
+            "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
           ],
           "checkedDate": "2026-12-03"
         }
@@ -34210,7 +34210,7 @@
       ],
       "evidence": [
         {
-          "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/PREAMP_P3_User_Manual-20230825.pdf?v=1698315512#page=4",
           "from": "research/recording-input-catalog-v1.json",
           "fields": [
             "Manufacturer setup identifies downstream amplifier, powered speakers or headphones; no speaker power terminals."

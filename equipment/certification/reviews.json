@@ -773,16 +773,16 @@
       "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Original Image B5 specification: 8 ohms nominal, 4 ohms minimum, 87 dB at 2.83 V/1 m; recommended amplifier power is not a damage threshold. Exact pairing still needs review. Not a complete system or deployment approval."
     },
     "research/amp/fosi-v3-mono": {
-      "fingerprint": "79268ee03fe8572e",
+      "fingerprint": "a4fee9a092e1918b",
       "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
-      "reviewedOn": "2026-12-02",
+      "reviewedOn": "2026-12-05",
       "evidence": [
         {
           "url": "https://fosiaudio.com/products/fosi-audio-v3-mono-power-amplifier",
           "fields": "Exact-model source: amplifierKind, amplifierChannels, powerSupply, physicalInputTypes, physicalOutputTypes, manufacturerSpeakerLoadRangeOhms, publishedPowerRatings"
         },
         {
-          "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/V3MONO_-_-240326__compressed.pdf?v=1721643599#page=3",
           "fields": "Exact-model source: mode and power supply connections"
         }
       ],
@@ -792,7 +792,8 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. One amplifier per speaker channel, needs separate volume control. Advertised maximum is not continuous power; supply and speaker wiring must be checked. Not a complete system or deployment approval."
+      "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. One amplifier per speaker channel, needs separate volume control. Advertised maximum is not continuous power; supply and speaker wiring must be checked. Not a complete system or deployment approval.",
+      "linkRepairReview": "V3 Mono manual pp2–5. Mode switch selects RCA versus balanced XLR/TRS. DC 32–48 V, passive binding posts, packing list 48 V/5 A. Keep mono identity and adapter configuration explicit."
     },
     "research/amp/wiim-amp-ultra": {
       "fingerprint": "154c7847d0ca461a",
@@ -861,12 +862,12 @@
       "decisionNote": "Limited to accurately represented published facts, known limitations and evaluated comparison behavior. Manufacturer manual printed p.6 lists 25 ohms and 91 dB without reference; current product page lists 32 ohms and 91 dB. Revision not resolved. Both values retained; impedance, sensitivity and basis remain null for drive calculations. Not a complete system or deployment approval."
     },
     "research/amp/fosi-za3": {
-      "fingerprint": "5248174c68cf3265",
+      "fingerprint": "ae0c33f5c77aa29b",
       "reviewer": "ChatGPT GPT-6.2 (AI-assisted editorial source review; not human deployment sign-off)",
-      "reviewedOn": "2026-12-02",
+      "reviewedOn": "2026-12-05",
       "evidence": [
         {
-          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/ZA3-EN-1218.pdf?v=1703034478#page=3",
           "fields": "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
         },
         {
@@ -880,7 +881,8 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Scope limited to accurate source display and evaluated behavior. Preserves both conflicting manufacturer stereo ratings and separates mono mode; no continuous power or automatic pairing verdict. Unknowns remain explicit; no deployment approval."
+      "decisionNote": "Scope limited to accurate source display and evaluated behavior. Preserves both conflicting manufacturer stereo ratings and separates mono mode; no continuous power or automatic pairing verdict. Unknowns remain explicit; no deployment approval.",
+      "linkRepairReview": "Manufacturer manual physical p3 visually checked. At 48 V/5 A into 4 ohms the table lists stereo 155 W x2 and mono 235 W x1. The adjacent 32 V row differs. No matched bandwidth or distortion criterion for continuous comparison."
     },
     "research/phono_preamp/schiit-mani-3": {
       "fingerprint": "03d316c364efd3c0",
@@ -2949,12 +2951,12 @@
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     },
     "research/amp/yamaha-rx-a670": {
-      "fingerprint": "6c766a786f55c36a",
+      "fingerprint": "a3a70d3772592a75",
       "reviewer": "Codex, AI-assisted source and signal-route review",
-      "reviewedOn": "2026-12-02",
+      "reviewedOn": "2026-12-05",
       "evidence": [
         {
-          "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html",
+          "url": "https://data.yamaha.com/files/download/other_assets/8/890928/web_YJ193A0_EN1_RX-A670_om_UCABGF_En_A0.pdf#page=137",
           "fields": "US specifications: 80 W, 8 ohms, 20 Hz–20 kHz, 0.09% THD, two channels. Other region listings use a different test load."
         }
       ],
@@ -2964,7 +2966,8 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "linkRepairReview": "US spec path goes to search. Official RX-A670 manual physical p137 Audio Section explicitly gives 80 W + 80 W front L/R, two driven, 20 Hz–20 kHz, 0.09% THD. US/Canada use 8 ohms, others 6. Use the US/Canada row."
     },
     "research/amp/yamaha-rx-v677": {
       "fingerprint": "bf63131f36aec137",
@@ -4239,12 +4242,12 @@
       "decisionNote": "The output is specified in millivolts per pascal. Try the bass switch and your usual microphone distance before comparing voice tone. Microphone comparison only. No automatic input pairing, phantom setting, gain calculation, price or shopping approval."
     },
     "research/microphone/sennheiser-md-441-u": {
-      "fingerprint": "3fb851ad532366ae",
+      "fingerprint": "21738c7a624f2f71",
       "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-05",
       "evidence": [
         {
-          "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf#page=2",
+          "url": "https://www.sennheiser.com/globalassets/digizuite/41239-en-quick_guide_md_441-u_11_2022.pdf#page=2",
           "fields": "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
         },
         {
@@ -4258,7 +4261,8 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Check the U suffix and connector on older examples. This entry covers the three-pin XLR version. Microphone comparison only. No automatic input pairing, phantom setting, gain calculation, price or shopping approval."
+      "decisionNote": "Check the U suffix and connector on older examples. This entry covers the three-pin XLR version. Microphone comparison only. No automatic input pairing, phantom setting, gain calculation, price or shopping approval.",
+      "linkRepairReview": "Old asset path returns 404. Same November 2022 MD 441-U quick guide reached through the official migration URL. Physical p2 confirms supercardioid, XLR-3, 200 ohms, minimum 1 kohm termination and free-field 1.8 mV/Pa ±2 dB at 1 kHz."
     },
     "research/microphone/rode-nt1-a": {
       "fingerprint": "c6bd321f4197a803",
@@ -5029,12 +5033,12 @@
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     },
     "research/amp/yamaha-ax-592": {
-      "fingerprint": "2fb6fed7b6371d22",
+      "fingerprint": "c0bc8001e507376b",
       "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-05",
       "evidence": [
         {
-          "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
+          "url": "https://data.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
           "fields": "Factory manual page 22 visually inspected: minimum RMS 100+100 W at 8 Ω 0.015% THD; 120+120 W at 6 Ω 0.03% THD; 20 Hz–20 kHz both; dynamic 140/170/220/290 W at 8/6/4/2 Ω; MM 2.5 mV/47k, MC 160 µV/250 Ω; line, main input, pre output, record output, headphone jack; regional supply differences."
         }
       ],
@@ -5044,7 +5048,8 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "linkRepairReview": "Regional path redirects to 404. Official matching AX-592 manual physical p22 confirms two 100 W at 8 ohms/0.015% THD and two 120 W at 6 ohms/0.03%, both 20 Hz–20 kHz. IHF 140/170/220/290 W at 8/6/4/2. MM 2.5 mV/47 kohms and MC 160 µV/250 ohms. Main, pre, record and headphone entries present. Preserve regional supply rows."
     },
     "research/amp/yamaha-ca-1000": {
       "fingerprint": "8ea9ca45df4732ae",
@@ -5823,16 +5828,16 @@
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
     },
     "research/source/fosi-audio-p3": {
-      "fingerprint": "0029275088506fab",
+      "fingerprint": "33fca924ad5019ee",
       "reviewer": "Codex, AI-assisted comparison review only. No manual release sign-off.",
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-05",
       "evidence": [
         {
           "url": "https://fosiaudio.com/pages/preamp-p3",
           "fields": "Manufacturer specification table: Bluetooth 5.1/RCA input; RCA/AUX/headphone outputs; 20 Hz–20 kHz ±1 dB; headphone ratings as listed, independent THD claim lacks matching power conditions; supplied 12 V 1.5 A adapter; 5654W tubes."
         },
         {
-          "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/PREAMP_P3_User_Manual-20230825.pdf?v=1698315512#page=4",
           "fields": "Manufacturer setup identifies downstream amplifier, powered speakers or headphones; no speaker power terminals."
         }
       ],
@@ -5842,7 +5847,8 @@
         "connections_and_use": "pass",
         "recommendation_safety": "pass"
       },
-      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+      "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "linkRepairReview": "P3 manual pp2 and 4 identifies RCA, AUX and headphones, with downstream amplifier or powered speakers. Connector diagram has no passive speaker terminals. English replacement for retired Spanish route."
     },
     "research/source/sony-bdp-s6700": {
       "fingerprint": "ef96515dc685058e",
@@ -6377,6 +6383,32 @@
         "recommendation_safety": "pass"
       },
       "decisionNote": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval."
+    },
+    "legacy/speaker/pioneer-hpm-100": {
+      "fingerprint": "01dab00c333d9744",
+      "reviewer": "ChatGPT GPT-6.2, AI-assisted historical source correction; not owner release sign-off",
+      "reviewedOn": "2026-12-05",
+      "evidence": [
+        {
+          "url": "https://manualzz.com/doc/23146595/pioneer-hpm-100-speaker-systems-service-manual",
+          "fields": "Pioneer February 1976 service manual ART-168-0 specifications: four-way bass reflex, nominal 8 ohms, 30–25 kHz, 3/4/12 kHz crossover; do not universalize by revision."
+        },
+        {
+          "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/SPECIALS/Stereo-Directory-1978.pdf#page=175",
+          "fields": "1978 Stereo Directory physical p175, printed p173: HPM-100 four-way bass reflex, driver sizes, 30–25 kHz, 8 ohms, 1.2/4/12 kHz; Pioneer 1976 ART-168-0 service manual specifications give 3/4/12 kHz. Independent sensitivity remains unchanged."
+        },
+        {
+          "url": "https://www.worldradiohistory.com/UK/Hi-Fi-Choice/1975-1982/Hi-Fi%20Choice%20Iss.%20010%20Loudspeakers%201978.pdf",
+          "fields": "1978 Hi-Fi Choice measurement at 2.83 V, 92 dB at 1 m; distinguish from period advertised rating."
+        }
+      ],
+      "checks": {
+        "exact_model_variant": "pass",
+        "source_and_measurement_conditions": "pass",
+        "connections_and_use": "pass",
+        "recommendation_safety": "pass"
+      },
+      "decisionNote": "Historical model-level display only; retain revision uncertainty and existing comparison behavior. No new recommendation, load safety or purchase claim. Unsafe redirect removed."
     }
   },
   "approvedRemovals": {}

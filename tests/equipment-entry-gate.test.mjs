@@ -32,7 +32,14 @@ const attest=(kind,id,model,fingerprint,releaseDecision='accepted_verified')=>({
 test('frozen adoption baseline passes exactly against the reviewed draft data',()=>{
  const x=inspect();
  assert.deepEqual(x.errors,[]);
- assert.deepEqual(x.pending,[]);
+ // The frozen adoption hashes remain untouched. The reviewed HPM-100
+ // source quarantine is an intentional legacy change, not a baseline refresh.
+ const pioneer=registry.records.find(r=>r.id==='legacy/speaker/pioneer-hpm-100');
+ assert.deepEqual(x.pending,[{kind:'record',id:pioneer.id,model:pioneer.model,
+   fingerprint:catalogFingerprint(pioneer),reason:'changed'}]);
+ const withoutReview=structuredClone(ledger);
+ delete withoutReview.records[pioneer.id];
+ assert.ok(inspect(registry,withoutReview).errors.some(e=>e.includes(pioneer.id)&&e.includes('attestation')));
  assert.deepEqual(x.checked,{records:197,examples:22});
  assert.equal(Object.keys(baseline.recordFingerprints).length,197);
  assert.equal(baseline.exampleIds.length,22);

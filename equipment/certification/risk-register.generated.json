@@ -8,8 +8,8 @@
     "high": 295,
     "medium": 103,
     "lower": 135,
-    "grandfathered": 195,
-    "certified": 338,
+    "grandfathered": 194,
+    "certified": 339,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -1438,12 +1438,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "3ae58c64c7ee0484"
+      "fingerprint": "01dab00c333d9744"
     },
     {
       "id": "legacy/speaker/pioneer-s-h352f-k",
@@ -1961,7 +1961,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "79268ee03fe8572e"
+      "fingerprint": "a4fee9a092e1918b"
     },
     {
       "id": "research/amp/fosi-za3",
@@ -1975,7 +1975,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "5248174c68cf3265"
+      "fingerprint": "ae0c33f5c77aa29b"
     },
     {
       "id": "research/amp/harman-kardon-430",
@@ -2479,7 +2479,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "2fb6fed7b6371d22"
+      "fingerprint": "c0bc8001e507376b"
     },
     {
       "id": "research/amp/yamaha-ca-1000",
@@ -2535,7 +2535,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "6c766a786f55c36a"
+      "fingerprint": "a3a70d3772592a75"
     },
     {
       "id": "research/amp/yamaha-rx-v677",
@@ -5406,7 +5406,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "3fb851ad532366ae"
+      "fingerprint": "21738c7a624f2f71"
     },
     {
       "id": "research/microphone/shure-mv7-plus",
@@ -6358,7 +6358,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "0029275088506fab"
+      "fingerprint": "33fca924ad5019ee"
     },
     {
       "id": "research/source/fosi-audio-zd3",
