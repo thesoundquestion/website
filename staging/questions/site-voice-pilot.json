@@ -533,6 +533,111 @@
       "before": "Here's what 320 kb/s means for storage, not hearing: a file uses roughly <strong>320,000 bits per second</strong>. Eight bits make one byte, so that's about <strong>40,000 bytes each second</strong>, <strong>2.40 MB per minute</strong>, or <strong>9.60 MB for four minutes</strong>, before small file overhead. More bits can preserve more information, but the number alone cannot tell you what differences you'll hear.",
       "after": "For now, forget about what the music sounds like. What are those 320 kb/s doing to the file size? We're talking about roughly <strong>320,000 bits per second</strong>. There are eight bits in a byte, so that's <strong>40,000 bytes each second</strong>, <strong>2.40 MB per minute</strong>, or <strong>9.60 MB for four minutes</strong>, before a little file overhead. More data can preserve more information, but that number doesn't tell us how much of the difference you'll hear.",
       "preserve": "Preserve all numerical values and data-rate vs audibility."
+    },
+    {
+      "path": "decoder/recording-sources/index.html",
+      "id": "voice-recording-sources-lead",
+      "before": "Every recording has to start somewhere. That might be a microphone in a room, a guitar plugged directly into an interface, a keyboard synthesizer or a computer-made instrument. The choices made at this first stage shape what the mixer and listener will receive later.",
+      "after": "We've spent quite a bit of time looking at what happens on the listening end of the chain. Now let's go back to where the song starts. Maybe it's a voice going into a microphone, a guitar plugged into an interface, a keyboard synth or an instrument made in software. The choices we're making here are already shaping the sound that somebody will mix and eventually listen to.",
+      "preserve": "Keep all four source routes and production-to-listener continuity."
+    },
+    {
+      "path": "decoder/recording-sources/index.html",
+      "id": "voice-recording-sources-routes",
+      "before": "Choose a route and follow the sound into the computer. A microphone captures vibrations; a guitar can be plugged in directly; a keyboard might send digital playing instructions called <strong>MIDI</strong>; or software can generate sound from scratch. When you see <strong>ADC</strong>, that's the analogue-to-digital converter that turns an incoming electrical audio signal into numbers. These are typical paths, not a list of connections every device supports.",
+      "after": "Try one of the routes below. A mic captures sound, a guitar can go in directly, and a keyboard might send the computer instructions about which notes to play rather than audio. Those instructions are called <strong>MIDI</strong>. Or we could make the sound in software. Where you see <strong>ADC</strong>, that's the analogue-to-digital converter turning an electrical audio signal into numbers. These are examples of common routes; your particular gear may not support every connection.",
+      "preserve": "Preserve MIDI/audio distinction, ADC definition and model compatibility."
+    },
+    {
+      "path": "decoder/recording-sources/index.html",
+      "id": "voice-recording-sources-ribbon",
+      "before": "A ribbon microphone uses a very thin metal strip that moves in a magnetic field when sound reaches it. Many classic models pick up from the front and back (a figure-eight pattern). Some are delicate or need a stronger mic preamp, but today's models vary.",
+      "after": "In a ribbon mic we've got a very thin strip of metal moving in a magnetic field as the sound reaches it. Many of the classic ribbons listen from the front and back, which gives us a figure-eight pattern. Some need quite a bit of gain from the mic preamp or need to be handled with care. That varies with the particular design, especially among newer models.",
+      "preserve": "Retain transducer mechanism, pattern, gain and fragility qualifications."
+    },
+    {
+      "path": "decoder/microphone-types/index.html",
+      "id": "voice-microphone-types-lead",
+      "before": "Before you drop a microphone into a recording setup, consider what it needs to capture. Dynamic, condenser, ribbon and other designs respond differently to sound and suit different situations. The right choice depends on the voice, instrument, room and job, not just a famous model name.",
+      "after": "Maybe you're recording a vocal in a spare room, or trying to capture a guitar amp that's turned up pretty loud. Would you want the same mic for both? Dynamic, condenser and ribbon mics work in different ways, and what suits the job depends on what you're recording and where. A familiar name on the mic doesn't settle that for us.",
+      "preserve": "Keep type list, source, room and use-case factors."
+    },
+    {
+      "path": "decoder/microphone-types/index.html",
+      "id": "voice-microphone-types-labels",
+      "before": "Think of a microphone as a tool with several separate features. The words printed on a box may describe completely different things, so they shouldn't all be treated as competing “types.”",
+      "after": "Say the box says condenser, cardioid and XLR. Those words aren't three different choices for the same thing. They're telling us about separate features of the mic. Let's sort out what each kind of label is actually describing.",
+      "preserve": "Retain separate classification axes; example uses established terminology."
+    },
+    {
+      "path": "decoder/microphone-types/index.html",
+      "id": "voice-microphone-types-dynamic",
+      "before": "This is the design people usually mean by a <strong>dynamic microphone</strong>. A <strong>diaphragm</strong> is a thin surface that moves when air vibrates. In this microphone it moves a tiny coil of wire in a magnetic field. That creates a small electrical signal.",
+      "after": "When someone talks about a <strong>dynamic microphone</strong>, this is usually the design they're talking about. Sound moves a thin surface, the <strong>diaphragm</strong>, and it moves a little coil of wire in a magnetic field. That movement gives us a small electrical signal.",
+      "preserve": "Keep diaphragm and moving-coil mechanism."
+    },
+    {
+      "path": "decoder/recording-resolution/index.html",
+      "id": "voice-recording-resolution-lead",
+      "before": "A louder-than-expected note can push a recording input past its clean limit and cause clipping. Sensible gain leaves room for those peaks, while bit depth and other recording settings affect noise and what can be adjusted later. More resolution cannot repair an already clipped input.",
+      "after": "Say you're recording somebody singing, and halfway through the take they hit a note quite a bit louder than the one you set the level with. If the input runs out of room, it can clip that note. Leaving a little room in the gain setting helps. Bit depth and the other recording settings matter too, but a bigger resolution number won't bring back a peak that was already clipped at the input.",
+      "preserve": "Keep gain, clipping, peaks, resolution and irreversibility."
+    },
+    {
+      "path": "decoder/recording-resolution/index.html",
+      "id": "voice-recording-resolution-headroom",
+      "before": "<strong>0 dBFS</strong> is the digital meter's top mark for ordinary fixed-point audio files. A peak at <strong>−12 dBFS</strong> is safely below it. That spare room lets a singer or drummer play louder without hitting the recording limit; engineers call it <em>headroom</em>.",
+      "after": "On an ordinary fixed-point digital file, <strong>0 dBFS</strong> is as high as the meter goes. If our peak is at <strong>−12 dBFS</strong>, we've got some room left for the singer or drummer to get louder before reaching that limit. That's what we call <em>headroom</em>. It doesn't guarantee that an earlier analogue stage hasn't already clipped.",
+      "preserve": "Preserve exact levels and fixed-point context; clarify earlier analogue clipping."
+    },
+    {
+      "path": "decoder/recording-resolution/index.html",
+      "id": "voice-recording-resolution-curves",
+      "before": "Try four settings for the same sound. The blue line shows the signal arriving at the recorder’s converter. The gold line shows what gets saved. The dashed lines mark the converter’s limits. When the signal fits, the two curves overlap. Turn off the saved line to see the blue curve by itself.",
+      "after": "Try the four settings below. The blue line is what we're sending into the recorder's converter, and the gold line is what gets saved. Those dashed lines are the limits of the converter. When the signal fits, the two curves sit on top of one another. You can turn off the saved line to get a better look at the blue one.",
+      "preserve": "Keep all line meanings and control instructions."
+    },
+    {
+      "path": "decoder/mixing-soundstage/index.html",
+      "id": "voice-mixing-soundstage-lead",
+      "before": "A voice seems to float between the speakers while a guitar sits to one side and the drums appear farther back. Much of that apparent space is created in the mix through level, panning, timing and ambience. Your speakers and room then determine how clearly those spatial cues reach you.",
+      "after": "You're sitting in front of two speakers, but somehow the singer seems to be right in the middle, the guitar's off to one side and the drums are a little farther back. Where did all that space come from? Quite a bit of it was put there in the mix, using things like level, panning, timing and ambience. The speakers and room have a part in how those cues get to your ears, too.",
+      "preserve": "Preserve spatial cues, four mechanisms and playback contribution."
+    },
+    {
+      "path": "decoder/mixing-soundstage/index.html",
+      "id": "voice-mixing-soundstage-example",
+      "before": "Imagine a made-up four-track recording: vocal, guitar, bass and drums. Select four <strong>mixing decisions applied to the same hypothetical sources</strong>. The dots show pan placement, and the lower plot shows fictional relative frequency energy, not a measured spectrum or an audibility test.",
+      "after": "Let's say we've recorded four tracks: a vocal, guitar, bass and drums. Below are four <strong>mixing decisions applied to those same hypothetical sources</strong>. The dots show where we've panned each part, and the graph underneath shows made-up relative frequency energy. These are illustrations, not actual measurements or a test of what you can hear.",
+      "preserve": "Keep four tracks, identical source condition and graph limitations."
+    },
+    {
+      "path": "decoder/mixing-soundstage/index.html",
+      "id": "voice-mixing-soundstage-caveat",
+      "before": "The four musical parts are not real audio stems and this demonstration does not play copyrighted or synthetic music. Panning and EQ choices are fictional examples, not claims of measurable effects in a particular studio. The spectrum curves are intentionally schematic. Hiding a trace is a <em>visual overlay control</em>, not a mute that recomputes the mix.",
+      "after": "We're using drawings here, not four actual audio stems, so there's no copyrighted or synthetic music being played by this demonstration. The panning, EQ and spectrum shapes are made-up examples rather than measurements from a particular studio. When you hide a line, you're just taking it off the graph. That's a <em>visual overlay control</em>, not a mute or a new mix calculation.",
+      "preserve": "Retain synthetic nature, rights caveat and no audio or recomputation."
+    },
+    {
+      "path": "decoder/mastering-dynamic-range/index.html",
+      "id": "voice-mastering-dynamic-range-lead",
+      "before": "Two masters of the same performance can compete for your attention, and the louder one may seem to win at first. Match their playback levels, though, and differences in dynamics, tone and impact become easier to judge. Learn what mastering changes and why a louder edition isn't automatically the better one.",
+      "after": "Ever put on a different release of an album you know really well and think, geez, that sounds a little better? Before we decide what changed, let's get the two versions playing at a comparable level. One might simply have been made louder. Once we do that, we can listen to what happened to the drum hits, the tone and the quieter bits of the song. That's where some of the mastering choices start to become apparent.",
+      "preserve": "Keep level matching, mastering and dynamics distinction, no assumption of preference."
+    },
+    {
+      "path": "decoder/mastering-dynamic-range/index.html",
+      "id": "voice-mastering-dynamic-range-shortcut",
+      "before": "<strong>Start with the simple idea:</strong> mixing balances individual instruments; mastering shapes the finished recording. Heavy compression can make a song seem louder and denser but reduce the difference between forceful hits and quieter moments, leaving some performances feeling almost anesthetized. The measurements are optional detail.",
+      "after": "<strong>Here's the basic difference:</strong> in the mix we can work with the individual instruments; in a typical mastering job we're working with the finished recording. Heavy compression can make a song louder and denser, but it can take away some of that difference between a big hit and a quieter passage, leaving a performance feeling almost anesthetized. You can get into the measurements if you want to go a little further.",
+      "preserve": "Preserve mix/master distinction, compression trade-off and original expression."
+    },
+    {
+      "path": "decoder/mastering-dynamic-range/index.html",
+      "id": "voice-mastering-dynamic-range-tape",
+      "before": "<strong>“From the original master tape” still leaves a question.</strong> Ask which tape. It could be the finished stereo mixdown or a production tape assembled and prepared for a particular release. The transfer, processing and cutting decisions also affect the sound of the copy you buy.",
+      "after": "When you see <strong>“from the original master tape”</strong>, what tape are they actually talking about? It might be the finished stereo mixdown, or a production tape that was put together for a particular release. And what did they do with it after that? The transfer, processing and cutting choices can all contribute to what ends up on the copy you buy.",
+      "preserve": "Retain original-master ambiguity, two tape types and downstream processes."
     }
   ]
 }
