@@ -22,7 +22,7 @@
           "title": "How much of that power are you actually using?",
           "paragraphs": [
             "An AV receiver has several amplifier channels that may share a power supply and cooling resources. Ask all of them for a lot of power at once and there may be less available for each one.",
-            "In a bench test of the Denon AVR-X3400H, continuous output into 8-ohm test loads reached 123 watts per channel with two channels driven and 72.7 watts with seven, at the same 0.1% distortion endpoint. That's a difference in available output at the test limit, not a loss of power you automatically experience when playing music.",
+            "In a bench test of the Denon AVR-X3400H, continuous output into 8-ohm resistive loads reached 123 watts per channel with two channels driven and 72.7 watts with seven, at 0.1% distortion. That's about 2.3 dB less available output per channel into the same linear load at the test limit. It isn't a loss of level you automatically experience during music.",
             "If you're only using two channels and the amp already has enough clean output for your speakers, a higher wattage rating alone doesn't establish a sound-quality improvement. If the amp struggles with loud peaks, extra clean output may help."
           ],
           "sources": [
@@ -33,20 +33,25 @@
           "title": "Is it the amplifier or the way you're using it?",
           "paragraphs": [
             "A receiver may adjust the bass, send some of it to a subwoofer, correct for the room or change the balance at lower listening levels. Some stereo amps do these things too.",
-            "Changing the amp and losing those settings changes more than the amplification. Check what the modes actually do on your model. You might prefer the old setup."
+            "Changing the amp and losing those settings changes more than the amplification. Check what the modes actually do on your model. You might prefer the old setup.",
+            "An integrated amp isn't necessarily an all-analogue signal path, either. Measurements of the NAD C 3050 LE's line input with neutral tone controls suggest digitisation. That observation alone doesn't establish audible degradation."
           ],
           "sources": [
             "aud",
-            "crossovers"
+            "crossovers",
+            "integrated-path"
           ]
         },
         {
           "title": "Before you replace it",
           "paragraphs": [
+            "A 1987 controlled magazine comparison reported 388 correct identifications in 772 choices, close to chance overall. Levels were trimmed within ±0.05 dB. The tests included blind manual swaps as well as double-blind relay comparisons. That's useful historical evidence, not a test of every modern receiver, processing mode or speaker load.",
             "Check whether your receiver has enough clean output for your speakers and listening distance. Compare at the same listening level, with the same recording, speakers and position. Check input settings and processing, and keep both amps within their safe operating limits.",
             "A simpler system, different connections or more usable power are perfectly good reasons to look at another amp. You don't need to buy a stereo amplifier simply because you listen in stereo."
           ],
-          "sources": []
+          "sources": [
+            "historical-listening"
+          ]
         }
       ],
       "sources": [
@@ -67,6 +72,18 @@
           "title": "Denon AVR-X3800H: Crossovers",
           "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
           "note": "Model-specific bass routing."
+        },
+        {
+          "id": "integrated-path",
+          "title": "Stereophile: NAD C 3050 LE BluOS streaming integrated amplifier Measurements",
+          "url": "https://stereophile.com/content/nad-c-3050-le-bluos-streaming-integrated-amplifier-measurements",
+          "note": "Measured line-input response and square-wave behaviour; digitisation is the reviewer's inference, not a listening result."
+        },
+        {
+          "id": "historical-listening",
+          "title": "Ian G Masters, Stereo Review: Do All Amplifiers Sound the Same?",
+          "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/80s/HiFi-Stereo-Review-1987-01.pdf#page=86",
+          "note": "January 1987 Stereo Review comparison, setup and aggregate results. Repeated choices, mixed protocols; no universal equivalence conclusion."
         }
       ],
       "links": [
@@ -121,7 +138,7 @@
           "title": "What about amplifier and speaker synergy?",
           "paragraphs": [
             "Sometimes the pairing really can change the tonal balance. An amplifier with enough output impedance relative to the speaker can deliver a slightly different voltage as the speaker's impedance changes with frequency.",
-            "Separate bench tests of the NAD C 3050 LE and Triode Lab 2A3 EVO show why it's worth looking at the individual amplifier and load. Their responses into simulated loudspeaker loads differ in the amount of variation. That doesn't make one topology universally better or tell us which sound you'll prefer."
+            "In separate bench tests, the Triode Lab 2A3 EVO's response into a simulated speaker load varied by about ±0.7 dB on its 8-ohm tap and ±0.4 dB on its 4-ohm tap at 2.83 V with the tested Electro-Harmonix tubes. The NAD C 3050 LE showed much less variation. Those results illustrate the interaction, not which topology sounds better or which you'd prefer."
           ],
           "sources": [
             "nad",
@@ -296,13 +313,15 @@
           "title": "Where could the difference come from?",
           "paragraphs": [
             "A player may have trouble reading a scratched disc or an old CD-R. You might hear a glitch, dropout or skip. That's a different problem from the sound of the music when the data has been read correctly.",
-            "If both players deliver the same digital samples to the same DAC at the same settings, there's no additional musical information in one set of identical samples. Interface timing and how the receiving equipment handles it are separate questions. Measuring a timing difference at the digital interface doesn't establish an audible change at the speakers.",
-            "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response."
+            "Identical digital samples contain the same musical information. Timing errors (jitter) and the receiving DAC's clock recovery are separate issues. A measured timing difference at the interface doesn't establish an audible difference at the speakers.",
+            "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response.",
+            "A Peachtree iDac bench test found different timing-related artefacts at its analogue output with optical and USB sources. Both the interface and source changed, so the test doesn't isolate the cable or establish audibility."
           ],
           "sources": [
             "marantz",
             "rega",
-            "transport"
+            "transport",
+            "receiver-jitter"
           ]
         },
         {
@@ -342,6 +361,12 @@
           "title": "Stereophile: Theta Data Basic transport measurements",
           "url": "https://www.stereophile.com/content/theta-data-basic-cd-transport-measurements",
           "note": "Digital interface measurements, not a listening result."
+        },
+        {
+          "id": "receiver-jitter",
+          "title": "Stereophile: Peachtree iDac D/A converter Measurements",
+          "url": "https://stereophile.com/content/peachtree-idac-da-converter-measurements",
+          "note": "Analogue-output J-Test, 16-bit/44.1 kHz; sources and interfaces differ. Not a controlled cable or listening comparison."
         }
       ],
       "links": [
@@ -1372,10 +1397,12 @@
         {
           "title": "Work out the demand rather than guessing",
           "paragraphs": [
-            "Use the speaker's sensitivity and impedance information, your distance and a reasonable estimate of musical peaks. Compare amplifier ratings with the same test conditions, including the load and distortion limit. The Denon receiver bench results are one example of why channel count also matters.",
+            "Use speaker sensitivity, impedance, distance and an estimate of musical peaks. Compare power ratings at the same load, bandwidth, distortion limit, duration and channel count. A Denon AVR-X3800H front-channel rating, for example, is 105 W per channel into 8 ohms over 20 Hz–20 kHz at 0.08% THD; that is not a seven-channel measurement.",
             "System Check can help estimate the electrical demand. It isn't a guarantee of safe output into every real speaker or a recommendation to listen at very high levels. Check both manufacturers' guidance and leave a useful margin."
           ],
-          "sources": []
+          "sources": [
+            "rating-conditions"
+          ]
         }
       ],
       "sources": [
@@ -1390,6 +1417,12 @@
           "title": "Danger, Low Power",
           "url": "https://jblpro.com/en/site_elements/danger-low-power#page=6",
           "note": "JBL technical discussion of overload, changed spectrum and speaker heating. No universal amplifier-to-speaker power ratio."
+        },
+        {
+          "id": "rating-conditions",
+          "title": "Denon: Audio section AVR-X3800H",
+          "url": "https://manuals.denon.com/AVRX3800H/na/en/DRDZSYifoqoect.php",
+          "note": "Denon AVR-X3800H manufacturer front-channel power rating; separate model from the X3400H bench."
         }
       ],
       "links": [
@@ -1442,7 +1475,7 @@
           "title": "What might really change?",
           "paragraphs": [
             "A different converter and analogue output stage may have a different signal level, noise, distortion or frequency response. Filter settings can change response near the top of the audio band, and a receiving input can load different outputs differently.",
-            "Separate measurements of a Marantz CD5004, Rega Apollo and Topping DM7 illustrate that output levels, impedances and processing differ across designs. They do not establish which device a listener will prefer. Check the actual product rather than assuming the DAC chip determines the sound."
+            "The Topping DM7 measurements illustrate how filter choices can change the response near 20 kHz with 44.1 kHz material. The same review found a measured 18 dB noise-floor reduction when switching a dithered low-level test from 16-bit to 24-bit data. Those are measured changes under specific test conditions, not proof that you'll hear either difference. The finished device matters more than its chip label."
           ],
           "sources": [
             "mar",
@@ -1454,7 +1487,7 @@
           "title": "Does a better number mean a better listening experience?",
           "paragraphs": [
             "If you can hear background hiss from your current source, reducing that noise might help. If the source is already quiet enough in your system, a further reduction might change a measurement without changing what you hear.",
-            "The same distinction applies to distortion and supported digital formats. A device that accepts more bits doesn't necessarily reproduce them all as useful analogue resolution. Compare test conditions and the actual output, not just the biggest number.",
+            "Supported bit depth isn't the same as useful analogue resolution. Check the test conditions and actual output, not just the biggest number.",
             "For example, a 120 dB signal-to-noise ratio versus 110 dB means a lower measured noise level only when the reference, bandwidth and weighting are comparable. It doesn't establish a wider soundstage, more separation or a more detailed presentation. Headphones with high sensitivity may reveal a noise problem that is unobtrusive through speakers in a room."
           ],
           "sources": [
@@ -1536,7 +1569,7 @@
           "title": "What's being turned off?",
           "paragraphs": [
             "Depending on the model and input, a direct mode may change tone controls, room correction, level-dependent adjustments or other processing. It may also turn off parts of the display or video circuitry. These features aren't necessarily the same across products.",
-            "For example, the AVR-X3800H manual lists limitations on adjustment of Audyssey processing in Direct and Pure Direct, and Pure Direct has additional operating restrictions. That is evidence about this receiver's controls, not a complete map of every internal conversion stage."
+            "On the Denon AVR-X3800H, Direct and Pure Direct restrict adjustment of MultEQ XT32, Dynamic EQ, Dynamic Volume and LFC. Pure Direct has additional restrictions. These are documented controls, not a complete map of internal conversion or a measured noise advantage."
           ],
           "sources": [
             "aud",
@@ -1560,9 +1593,7 @@
             "If you want fewer adjustments or prefer the result, a direct mode may suit you. If room correction and bass management improve the system at your seat, you may prefer the other mode. Those are different configured systems, even if the same amplifier channels drive the speakers.",
             "Compare a familiar recording at matched listening levels, checking which adjustments and outputs are active. A difference in that comparison doesn't automatically tell us which electronic stage caused it."
           ],
-          "sources": [
-            "bench"
-          ]
+          "sources": []
         }
       ],
       "sources": [
@@ -1645,8 +1676,8 @@
         {
           "title": "What have listeners actually demonstrated?",
           "paragraphs": [
-            "Meyer and Moran's 2007 study inserted a CD-standard conversion loop into high-resolution playback. At normal test levels the reported aggregate identification performance was near chance. That describes their equipment, stimuli and listeners, not every possible comparison.",
-            "Reiss's 2016 meta-analysis of 18 experiments reported a small overall discrimination effect, with stronger results in studies involving extensive training. It includes the Meyer and Moran study, so these aren't two independent votes. The studies differed in methods and playback paths, and the pooled result doesn't establish that higher resolution always sounds better."
+            "Meyer and Moran (2007) inserted a CD-standard conversion loop into high-resolution playback. At normal test levels listeners identified the paths correctly on 276 of 554 choices, about 49.8%. Those are repeated choices, not 554 independent listeners. The result applies to that test, not every possible playback path.",
+            "Reiss (2016) pooled 18 experiments and reported a small overall discrimination effect, stronger in studies with extensive training. The review includes Meyer and Moran, so these aren't independent votes. The tests used different methods and playback paths. The pooled result doesn't establish that higher resolution always sounds better."
           ],
           "sources": [
             "mey",
@@ -1739,13 +1770,14 @@
         {
           "title": "Why two amps might actually sound different",
           "paragraphs": [
-            "A particular amp may add more noise or distortion, run out of clean output sooner, or interact with the speaker's changing electrical load. The latter can alter tonal balance. Independent measurements of a Triode Lab 2A3 EVO and NAD C 3050 LE show different amounts of response variation into a simulated speaker load.",
+            "An amp may add noise or distortion, run out of clean output sooner, or interact with a speaker's varying impedance. The NAD C 3050 LE, Lyngdorf MXA-8400 and Triode Lab 2A3 EVO bench tests show why measured load-dependent response matters more than a class label.",
             "These are different complete amplifiers, not a controlled test where only the class changed. A measurable difference also doesn't automatically tell us whether you'll hear it or prefer it.",
-            "Words like warm, natural and cold may describe a real listening impression. Some tube circuits or other deliberately coloured designs can add audible harmonics. The amount and character depend on the circuitry, signal and load; a tube, MOSFET or Class A label doesn't establish what that sound will be."
+            "Warm, natural and cold can describe genuine impressions. Added harmonics may contribute when they're audible, but neither a tube, MOSFET nor a Class A label tells us their level or character."
           ],
           "sources": [
             "amp3",
-            "stereo"
+            "stereo",
+            "amp2"
           ]
         },
         {
