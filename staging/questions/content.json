@@ -98,6 +98,10 @@
         {
           "label": "Check your system's headroom",
           "href": "/system-check/"
+        },
+        {
+          "label": "Compare real amplifier ratings and test conditions",
+          "href": "/decoder/amplifier-power/#bench-power"
         }
       ],
       "related": [
@@ -190,6 +194,10 @@
         {
           "label": "Check your system",
           "href": "/system-check/"
+        },
+        {
+          "label": "See how speaker impedance changes amplifier response",
+          "href": "/decoder/speaker-frequency-response/#amp-load-visual"
         }
       ],
       "related": [
@@ -1815,6 +1823,10 @@
         {
           "label": "Compare equipment",
           "href": "/system-check/compare/"
+        },
+        {
+          "label": "Compare real amplifier distortion and load measurements",
+          "href": "/decoder/amplifier-distortion/#bench-distortion"
         }
       ],
       "related": [
