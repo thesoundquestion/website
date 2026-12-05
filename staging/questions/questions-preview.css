@@ -1,0 +1,36 @@
+.q-main [hidden]{display:none!important}
+.q-preview-note{margin:1.2rem 0 0;border:1px solid var(--line);border-radius:.6rem;padding:.65rem .9rem;font-size:.86rem;color:var(--muted)}
+.q-intro{padding:2.5rem 0 1.6rem;max-width:var(--max)}
+.q-intro h1{font-size:clamp(2.7rem,8vw,5rem);margin:0 0 1rem}
+.q-intro .lead{max-width:66ch}
+.q-discovery{padding:1.4rem 0 4rem}
+.q-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:.9rem;align-items:end;margin:1rem 0}
+.q-controls label{display:block;font-size:.9rem;color:var(--text);margin-bottom:.35rem;font-weight:650}
+.q-controls input,.q-controls select,.q-controls button{box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.55rem .8rem}
+.q-controls input,.q-controls select{width:100%}
+.q-controls button{cursor:pointer}
+.q-main :is(a,input,select,button,summary):focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.q-grid{padding:0;margin:1.2rem 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.q-card{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.25rem;min-width:0}
+.q-card h2{font-size:1.25rem;line-height:1.32;margin:.55rem 0}
+.q-card h2 a{color:var(--text);text-decoration-thickness:1px;text-underline-offset:3px}
+.q-card h2 a:hover{color:var(--blue)}
+.q-category{font-size:.78rem;color:var(--blue);font-weight:650}
+.q-card p{margin-bottom:0}
+.q-article{max-width:780px;padding:2rem 0 3.5rem;overflow-wrap:anywhere}
+.q-article h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.13;margin:0 0 1.5rem}
+.q-article h2{font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.3}
+.q-breadcrumb{font-size:.88rem}
+.q-answer{padding:1.1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;margin-bottom:2rem}
+.q-answer p{color:var(--text)}
+.q-answer p:last-child{margin-bottom:0}
+.q-article section{margin:2rem 0}
+.q-article section p{line-height:1.7}
+.q-citations{font-size:.85rem}
+.q-citations a{margin-right:.3rem}
+.q-related,.q-evidence{border-top:1px solid var(--line);padding-top:1.3rem}
+.q-related li,.q-evidence li{margin:.65rem 0}
+.q-evidence summary{cursor:pointer;font-weight:700;color:var(--text);padding:.5rem 0}
+.q-evidence li p{margin:.4rem 0 .8rem;font-size:.93rem}
+.q-article .page-endnav{margin-top:2rem}
+@media(max-width:680px){.q-controls{grid-template-columns:1fr}.q-controls button{justify-self:start}.q-intro{padding-top:1.8rem}.q-card{padding:1rem}}

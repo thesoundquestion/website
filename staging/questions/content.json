@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "articles": [
+    {
+      "slug": "avr-vs-stereo-amplifier",
+      "category": "Amplification",
+      "title": "Do I need a stereo amplifier if I already have a receiver?",
+      "summary": "Two speakers, a seven-channel receiver and the question of whether a dedicated amp would change the sound.",
+      "aliases": [
+        "AVR",
+        "AV receiver",
+        "integrated amplifier",
+        "two channel stereo",
+        "power amp",
+        "home theatre"
+      ],
+      "answer": [
+        "Say you've got an AV receiver hooked up to two speakers, and music is pretty much all you use it for. Would replacing it with a stereo amp make a difference?",
+        "Maybe. The number of speakers the amp can run doesn't tell us which will sound better in your system. We need to look at how much work the amp is doing and what happens to the signal along the way."
+      ],
+      "sections": [
+        {
+          "title": "How much of that power are you actually using?",
+          "paragraphs": [
+            "An AV receiver has several amplifier channels that may share a power supply and cooling resources. Ask all of them for a lot of power at once and there may be less available for each one.",
+            "In a bench test of the Denon AVR-X3400H, continuous output into 8-ohm test loads reached 123 watts per channel with two channels driven and 72.7 watts with seven, at the same 0.1% distortion endpoint. That's a difference in available output at the test limit, not a loss of power you automatically experience when playing music.",
+            "If you're only using two channels and the amp already has enough clean output for your speakers, a higher wattage rating alone doesn't establish a sound-quality improvement. If the amp struggles with loud peaks, extra clean output may help."
+          ],
+          "sources": [
+            "bench"
+          ]
+        },
+        {
+          "title": "Is it the amplifier or the way you're using it?",
+          "paragraphs": [
+            "A receiver may adjust the bass, send some of it to a subwoofer, correct for the room or change the balance at lower listening levels. Some stereo amps do these things too.",
+            "Changing the amp and losing those settings changes more than the amplification. Check what the modes actually do on your model. You might prefer the old setup."
+          ],
+          "sources": [
+            "aud",
+            "crossovers"
+          ]
+        },
+        {
+          "title": "Before you replace it",
+          "paragraphs": [
+            "Check whether your receiver has enough clean output for your speakers and listening distance. Compare at the same listening level, with the same recording, speakers and position. Check input settings and processing, and keep both amps within their safe operating limits.",
+            "A simpler system, different connections or more usable power are perfectly good reasons to look at another amp. You don't need to buy a stereo amplifier simply because you listen in stereo."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "bench",
+          "title": "Sound & Vision: Denon AVR-X3400H test bench",
+          "url": "https://www.soundandvision.com/node/118043",
+          "note": "Continuous 8-ohm output; channel count and distortion endpoints. Not a controlled listening comparison."
+        },
+        {
+          "id": "aud",
+          "title": "Denon AVR-X3800H: Audyssey settings",
+          "url": "https://manuals.denon.com/avrx3800H/na/en/GFNFSYphwaueoj.php",
+          "note": "Model-specific processing settings and listening-mode restrictions."
+        },
+        {
+          "id": "crossovers",
+          "title": "Denon AVR-X3800H: Crossovers",
+          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
+          "note": "Model-specific bass routing."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand amplifier power",
+          "href": "/decoder/amplifier-power/"
+        },
+        {
+          "label": "Understand amplifier distortion",
+          "href": "/decoder/amplifier-distortion/"
+        },
+        {
+          "label": "Check your system's headroom",
+          "href": "/system-check/"
+        }
+      ]
+    },
+    {
+      "slug": "cd-player-sound-quality",
+      "category": "Digital & Sources",
+      "title": "Will a better CD player change the sound?",
+      "summary": "Separate disc reading, digital transport, conversion and the analogue output before deciding to upgrade.",
+      "aliases": [
+        "CD transport",
+        "compact disc",
+        "DAC",
+        "external DAC",
+        "optical",
+        "coaxial",
+        "RCA",
+        "digital player"
+      ],
+      "answer": [
+        "If two CD players read the same disc, shouldn't they sound the same? It depends a little on which part of the player you're using.",
+        "A CD player with red and white analogue outputs is doing two jobs. It's reading the disc and turning that digital information into an electrical signal your amp can use. If you connect its digital output to an external DAC, you're giving the second job to another piece of equipment."
+      ],
+      "sections": [
+        {
+          "title": "Where could the difference come from?",
+          "paragraphs": [
+            "A player may have trouble reading a scratched disc or an old CD-R. You might hear a glitch, dropout or skip. That's a different problem from the sound of the music when the data has been read correctly.",
+            "If both players deliver the same digital samples to the same DAC at the same settings, there's no additional musical information in one set of identical samples. Interface timing and how the receiving equipment handles it are separate questions. Measuring a timing difference at the digital interface doesn't establish an audible change at the speakers.",
+            "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response."
+          ],
+          "sources": [
+            "marantz",
+            "rega",
+            "transport"
+          ]
+        },
+        {
+          "title": "A little louder isn't necessarily better",
+          "paragraphs": [
+            "Separate bench tests measured maximum 1 kHz outputs of 2.35 volts from a Marantz CD5004 and 2.175 volts from a Rega Apollo. That's a difference of about 0.67 dB before accounting for the receiving input's load. If you switch from one to the other without matching their levels, you're not starting with an equal comparison. The measurements don't tell us which one sounds better."
+          ],
+          "sources": [
+            "marantz",
+            "rega"
+          ]
+        },
+        {
+          "title": "Do you need another DAC?",
+          "paragraphs": [
+            "If your player works well, its analogue output is quiet and you like the way your system sounds, you may already have everything you need. An external DAC could be useful for different connections, controls or a specific problem you can identify.",
+            "Try the same disc at matched listening levels. Check whether your amplifier uses different settings for the two inputs before attributing a difference to the player."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "marantz",
+          "title": "Stereophile: Marantz CD5004 measurements",
+          "url": "https://www.stereophile.com/content/marantz-cd5004-cd-player-marantz-cd5004-cd-player-measurements",
+          "note": "Output voltage, impedance, error-test results and response. Independent bench measurement."
+        },
+        {
+          "id": "rega",
+          "title": "Stereophile: Rega Apollo measurements",
+          "url": "https://stereophile.com/content/rega-apollo-cd-player-measurements",
+          "note": "Separate bench test; maximum output level, gap tests and CD-R playback."
+        },
+        {
+          "id": "transport",
+          "title": "Stereophile: Theta Data Basic transport measurements",
+          "url": "https://www.stereophile.com/content/theta-data-basic-cd-transport-measurements",
+          "note": "Digital interface measurements, not a listening result."
+        }
+      ],
+      "links": [
+        {
+          "label": "Follow the playback signal path",
+          "href": "/decoder/playback-sources/"
+        },
+        {
+          "label": "Understand DAC specifications",
+          "href": "/decoder/dac-specifications/"
+        },
+        {
+          "label": "Understand source levels",
+          "href": "/decoder/source-levels/"
+        },
+        {
+          "label": "Explore a digital listening system",
+          "href": "/system-builder/digital/"
+        }
+      ]
+    },
+    {
+      "slug": "subwoofer-main-speakers",
+      "category": "Speakers & Room",
+      "title": "Does adding a subwoofer take work away from my speakers?",
+      "summary": "A sub can fill out the bottom end, but relieving the mains depends on what reaches them.",
+      "aliases": [
+        "sub",
+        "subwoofer crossover",
+        "high pass",
+        "high-pass filter",
+        "low pass",
+        "bass management",
+        "full range",
+        "speaker level",
+        "LFE"
+      ],
+      "answer": [
+        "You add a subwoofer, the bottom end fills out, and now your speakers don't have to work as hard. That's the idea, anyway. It depends on how the system is set up.",
+        "If the main speakers are still receiving the same bass signal as before, adding a sub doesn't automatically relieve them of that work. You may have more bass in the room, but the mains are still trying to play their original signal."
+      ],
+      "sections": [
+        {
+          "title": "Two ways of doing it",
+          "paragraphs": [
+            "Imagine a bass guitar playing a low note. With a sub added to full-range speakers, both may be playing some of that note. A low-pass filter keeps the sub from playing much above its chosen bass range. It doesn't, by itself, remove bass from the main speakers.",
+            "Now imagine your receiver or crossover also reduces the deep bass going to the mains. That's a high-pass filter. The main woofers may not have to move as far, and the main amplifier may need to deliver less power in that range. That can help if bass demand was limiting the system."
+          ],
+          "sources": [
+            "crossovers"
+          ]
+        },
+        {
+          "title": "What happens around the crossover?",
+          "paragraphs": [
+            "The sub and mains overlap as they hand the bass over. Their locations, levels and timing affect how the sound combines at your chair. At some frequencies, adding a sub can even make the bass quieter. Placement, timing and crossover adjustments may help."
+          ],
+          "sources": [
+            "phase"
+          ]
+        },
+        {
+          "title": "Check what your equipment actually does",
+          "paragraphs": [
+            "Look for a setting or output that really reduces bass going to the mains, not just a subwoofer level or low-pass knob. On some receivers a crossover redirects bass from selected channels. Other equipment leaves the mains full range.",
+            "Check both equipment manuals and turn the equipment off before changing connections. Don't connect speaker outputs directly to ordinary line inputs, and don't assume negative speaker terminals can be tied together. Use a compatible connection.",
+            "Use the Subwoofer Connection Checker to see what your setup supports. Then listen at your normal level and adjust the placement before deciding you need a different sub."
+          ],
+          "sources": [
+            "crossovers",
+            "wiring"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "crossovers",
+          "title": "Denon AVR-X3800H: Crossovers",
+          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
+          "note": "Example of a system that can redirect bass; the setting and destination depend on configuration."
+        },
+        {
+          "id": "phase",
+          "title": "Genelec: subwoofer test tone and phase adjustment",
+          "url": "https://support.genelec.com/hc/en-us/articles/360013408939-How-does-the-subwoofer-test-tone-work",
+          "note": "Placement and phase adjustment around the crossover; model-specific method."
+        },
+        {
+          "id": "wiring",
+          "title": "SVS: connecting to standard and differential amplifier outputs",
+          "url": "https://www.svsound.com/blogs/svs/how-to-add-a-subwoofer-to-a-vintage-or-differential-amplifier-without-rca-output",
+          "note": "Product-specific adapter instructions illustrate the importance of amplifier output topology; check your own manuals."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand bass extension",
+          "href": "/decoder/bass-extension/"
+        },
+        {
+          "label": "Learn about subwoofers and crossovers",
+          "href": "/decoder/speaker-drivers/#subwoofers"
+        },
+        {
+          "label": "Check your subwoofer connection",
+          "href": "/system-check/subwoofer/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import path from 'node:path';
+import {validateCatalogue,renderIndex,renderQuestion} from '../scripts/questions-preview-model.mjs';
+import {normalize,matches} from '../staging/questions/questions-preview.mjs';
+const root = path.resolve(import.meta.dirname,'..');
+const read = p => readFileSync(path.join(root,p),'utf8');
+const doc = JSON.parse(read('staging/questions/content.json'));
+test('candidate schema, unique routes and all related destinations resolve',()=>{
+  assert.equal(validateCatalogue(doc),doc);
+  for(const a of doc.articles) for(const l of a.links){
+    const [route,anchor]=l.href.split('#');
+    const file=route.slice(1)+'index.html';
+    assert.ok(existsSync(path.join(root,file)),l.href);
+    if(anchor) assert.ok(read(file).includes('id="'+anchor+'"'),l.href);
+  }
+});
+test('schema rejects duplicate routes, unknown fields, unlinked sources and unsafe URLs',()=>{
+  for(const mutate of [
+    d=>d.articles.push(d.articles[0]),
+    d=>d.articles[0].privateNotes='private',
+    d=>d.articles[0].sections[0].sources=['unknown'],
+    d=>d.articles[0].sources[0].url='javascript:alert(1)',
+    d=>d.articles[0].links[0].href='/../secret/',
+    d=>d.articles[0].sections.forEach(s=>s.sources=[]),
+    d=>d.articles[0].answer=[]
+  ]){const d=structuredClone(doc);mutate(d);assert.throws(()=>validateCatalogue(d));}
+});
+test('index renders ordinary links and all candidates without JS; controls are progressive',()=>{
+  const h=renderIndex(doc);
+  assert.match(h,/name="robots" content="noindex,nofollow"/);
+  assert.match(h,/data-controls hidden/);
+  assert.match(h,/role="status"/);
+  assert.match(h,/label for="q-search"/);
+  for(const a of doc.articles) assert.ok(h.includes('href="/questions/'+a.slug+'/"'));
+  assert.equal((h.match(/data-question data-category/g)||[]).length,doc.articles.length);
+  assert.doesNotMatch(h,/fetch\(|community\.jsonl|RECOVERY_STATE|reddit\.com/i);
+});
+test('article has visible answer, source anchors, evidence and working return path',()=>{
+  for(const a of doc.articles){
+    const h=renderQuestion(doc,a.slug);
+    assert.match(h,/class="q-answer"/);
+    assert.match(h,/class="q-evidence"/);
+    assert.match(h,/href="\/questions\/">Explore more questions/);
+    assert.match(h,/name="robots" content="noindex,nofollow"/);
+    for(let i=1;i<=a.sources.length;i++){assert.ok(h.includes('id="source-'+i+'"'));assert.ok(h.includes('href="#source-'+i+'"'));}
+  }
+});
+test('all author-provided markup is escaped',()=>{
+  const d=structuredClone(doc);d.articles[0].title='<script>alert("x")</script>';
+  const h=renderIndex(d);
+  assert.ok(h.includes('&lt;script&gt;'));
+  assert.doesNotMatch(h,/<script>alert/);
+});
+test('search aliases, accents, multiple terms, category and empty queries',()=>{
+  assert.equal(normalize('  ÉQ / High-Pass '),'eq high pass');
+  assert.equal(matches('AVR receiver integrated amp','Amplification','receiver AVR','Amplification'),true);
+  assert.equal(matches('AVR receiver integrated amp','Amplification','receiver AVR','Speakers & Room'),false);
+  assert.equal(matches('CD player digital transport','Digital & Sources','vinyl',''),false);
+  assert.equal(matches('subwoofer high-pass filter','Speakers & Room','high pass',''),true);
+  assert.equal(matches('subwoofer','Speakers & Room','',''),true);
+});
+test('normal static production build remains isolated from candidate content',()=>{
+  const build=read('scripts/build-public-site.mjs');
+  assert.doesNotMatch(build.match(/const routes = new Set\(\[[\s\S]*?\]\);/)?.[0]||'missing',/['"]questions['"]/);
+  assert.doesNotMatch(read('sitemap.xml'),/\/questions\//);
+  assert.ok(!existsSync(path.join(root,'questions','index.html')));
+  assert.doesNotMatch(read('index.html'),/href="\/questions\//);
+});
