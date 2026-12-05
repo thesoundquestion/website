@@ -41,3 +41,5 @@
 .q-technical{margin:1rem 0;border:1px solid var(--line);border-radius:.55rem;padding:.45rem .85rem;background:var(--surface)}
 .q-technical summary{cursor:pointer;color:var(--text);font-weight:600;padding:.35rem 0}
 .q-technical p{font-size:.93rem;margin:.6rem 0 .85rem}
+
+.q-brand-comparisons{display:grid;gap:.8rem;list-style:none;padding:0;margin:1.1rem 0}.q-brand-comparisons li{border:1px solid var(--line);border-radius:.65rem;background:var(--surface);padding:.9rem 1rem;min-width:0}.q-brand-comparisons h3{font-size:1.1rem;margin:0 0 .35rem}.q-brand-comparisons p{margin:.4rem 0}.q-brand-comparisons .q-reputation{color:var(--text)}

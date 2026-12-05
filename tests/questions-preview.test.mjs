@@ -22,6 +22,8 @@ test('schema rejects duplicate routes, unknown fields, unlinked sources and unsa
     d=>d.articles[0].privateNotes='private',
     d=>d.articles[0].sections[0].sources=['unknown'],
     d=>d.articles[0].sections[0].technical=[],
+    d=>d.articles[0].sections[0].comparisons=[{name:'test',reputation:'test',explanation:'test',sources:['unknown']}],
+    d=>d.articles[0].videos=[{episode:4,id:'javascript:',title:'test',duration:10,start:20,thumbnail:'/bad',description:'test'}],
     d=>d.articles[0].sources[0].url='javascript:alert(1)',
     d=>d.articles[0].links[0].href='/../secret/',
     d=>d.articles[0].sections.forEach(s=>s.sources=[]),
@@ -229,6 +231,29 @@ test('conversational explanations keep detailed test conditions optional and mig
     assert.ok(!lesson.includes(url));
     assert.ok(doc.articles.find(a=>a.slug===slug).sources.some(s=>s.url===url));
   }
-  assert.equal(doc.articles.length,25);
+  assert.equal(doc.articles.length,26);
   assert.ok(doc.articles.flatMap(a=>a.sections).filter(s=>s.technical).length>=25);
+});
+
+test('dedicated brand question consolidates visible amplifier and speaker reputations, model evidence and lesson discovery',()=>{
+ const a=doc.articles.find(a=>a.slug==='brand-sound'),h=renderQuestion(doc,a.slug);
+ assert.equal(a.sections[0].comparisons.length,4);assert.equal(a.sections[1].comparisons.length,6);
+ for(const name of ['Yamaha','Marantz','Denon','Tube amplifiers','Klipsch','Cerwin-Vega','JBL','KEF','Bowers & Wilkins'])assert.ok(a.sections.flatMap(s=>s.comparisons||[]).some(c=>c.name.includes(name)),name);
+ assert.match(h,/class="q-brand-comparisons"/);assert.match(h,/Reputation:/);
+ assert.match(read('decoder/speaker-frequency-response/index.html'),/href="\/questions\/brand-sound\/"/);
+ for(const source of ['yamaha-as501','marantz-40n','klipsch-rp600m-ii','yamaha-hs','cerwin-xls15','kef-r3-meta'])assert.ok(a.sources.some(s=>s.id===source),source);
+});
+test('Questions video cards reuse published lesson episode metadata and validated timestamps',()=>{
+ const register=JSON.parse(read('research/lesson-video-links.json'));let count=0;
+ for(const a of doc.articles)for(const v of a.videos||[]){
+  const episode=register.episodes.find(x=>x.ep===v.episode);
+  assert.ok(episode,a.slug);assert.equal(v.id,episode.id);assert.equal(v.title,episode.title);assert.equal(v.duration,episode.duration);assert.equal(v.thumbnail,episode.thumbnail);
+  assert.ok(Object.values(register.lessons).flat().some(x=>x[0]===v.episode&&x[1]===v.start));
+  assert.ok(existsSync(path.join(root,v.thumbnail.slice(1))));
+  const h=renderQuestion(doc,a.slug);
+  assert.ok(h.includes('https://www.youtube.com/watch?v='+v.id+'&amp;t='+v.start+'s'));
+  assert.ok(h.includes('src="'+v.thumbnail+'"'));assert.match(h,/class="tsq-lesson-video"/);
+  count++;
+ }
+ assert.equal(doc.articles.filter(a=>a.videos).length,12);assert.equal(count,15);
 });

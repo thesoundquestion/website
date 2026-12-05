@@ -19,7 +19,7 @@ test('candidate sitemap preserves existing routes and rejects duplicates and uns
   const original=readFileSync(path.join(root,'sitemap.xml'),'utf8');
   const routes=['/questions/',...doc.articles.map(a=>'/questions/'+a.slug+'/')];
   const updated=extendSitemap(original,routes);
-  assert.equal(updated.split('<loc>').length-original.split('<loc>').length,26);
+  assert.equal(updated.split('<loc>').length-original.split('<loc>').length,27);
   for(const r of routes)assert.ok(updated.includes('<loc>https://thesoundquestion.com'+r+'</loc>'));
   assert.throws(()=>extendSitemap(updated,routes));
   assert.throws(()=>extendSitemap(original,['/questions/','/questions/']));

@@ -10,12 +10,12 @@ test('Lesson 2 clarifies subjective frequency balance; named Yamaha and Cerwin-V
   assert.match(h,/The sunshine hasn't changed, but the balance of sound reaching your ears may have/);
   assert.match(h,/more prominent vocals through one pair of speakers and more bass through another/);
   assert.doesNotMatch(h,/Yamaha HS monitors|Cerwin-Vega XLS-15|hs-series\/specs\.html|cerwinvega\.com\/products\/xls-15/);
-  assert.match(h,/href="\/questions\/measurements-vs-listening\/"/);
+  assert.match(h,/href="\/questions\/brand-sound\/"/);
   const doc=JSON.parse(readFileSync(new URL('../staging/questions/content.json',import.meta.url),'utf8'));
-  const article=doc.articles.find(a=>a.slug==='measurements-vs-listening');
-  const detail=article.sections.flatMap(s=>s.technical||[]).join(' ');
-  assert.match(detail,/Yamaha HS monitors/);
-  assert.match(detail,/Cerwin-Vega XLS-15/);
+  const article=doc.articles.find(a=>a.slug === 'brand-sound');
+  const detail=article.sections.flatMap(s=>s.comparisons||[]).map(c=>c.name+' '+c.explanation).join(' ');
+  assert.match(detail,/HS series is intended/);
+  assert.match(detail,/Cerwin-Vega.*XLS-15/);
   const rendered=renderQuestion(doc,article.slug);
   assert.match(rendered,/hs-series\/specs\.html/);
   assert.match(rendered,/cerwinvega\.com\/products\/xls-15/);

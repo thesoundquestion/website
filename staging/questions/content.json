@@ -413,6 +413,17 @@
         "external-dac",
         "mastering-vs-format",
         "hi-res-audibility"
+      ],
+      "videos": [
+        {
+          "episode": 3,
+          "id": "VIFmp2jt7Xc",
+          "title": "Why Some Recordings Sound Better Than Others",
+          "duration": 1561,
+          "start": 1173,
+          "thumbnail": "/assets/episode-thumbnails/episode-3.webp",
+          "description": "Why matching loudness and checking the recording matter before comparing playback equipment."
+        }
       ]
     },
     {
@@ -510,6 +521,17 @@
         "room-treatment-vs-correction",
         "speaker-placement",
         "pure-direct"
+      ],
+      "videos": [
+        {
+          "episode": 2,
+          "id": "oTBRGEuTIM4",
+          "title": "Before You Upgrade Your Hi-Fi, Try This",
+          "duration": 1617,
+          "start": 471,
+          "thumbnail": "/assets/episode-thumbnails/episode-2.webp",
+          "description": "Understand why bass changes with your listening position before deciding what to correct."
+        }
       ]
     },
     {
@@ -791,6 +813,17 @@
         "speaker-placement",
         "amplifier-power",
         "external-dac"
+      ],
+      "videos": [
+        {
+          "episode": 2,
+          "id": "oTBRGEuTIM4",
+          "title": "Before You Upgrade Your Hi-Fi, Try This",
+          "duration": 1617,
+          "start": 666,
+          "thumbnail": "/assets/episode-thumbnails/episode-2.webp",
+          "description": "Try speaker placement before spending money on different equipment."
+        }
       ]
     },
     {
@@ -892,6 +925,26 @@
         "cd-player-sound-quality",
         "hi-res-audibility",
         "lossless-audibility"
+      ],
+      "videos": [
+        {
+          "episode": 3,
+          "id": "VIFmp2jt7Xc",
+          "title": "Why Some Recordings Sound Better Than Others",
+          "duration": 1561,
+          "start": 1173,
+          "thumbnail": "/assets/episode-thumbnails/episode-3.webp",
+          "description": "Listen to how loudness and musical dynamics affect comparisons between recordings."
+        },
+        {
+          "episode": 3,
+          "id": "VIFmp2jt7Xc",
+          "title": "Why Some Recordings Sound Better Than Others",
+          "duration": 1561,
+          "start": 118,
+          "thumbnail": "/assets/episode-thumbnails/episode-3.webp",
+          "description": "See how recording choices shape the sound before it reaches your system."
+        }
       ]
     },
     {
@@ -980,6 +1033,17 @@
         "subwoofer-main-speakers",
         "room-correction",
         "speaker-placement"
+      ],
+      "videos": [
+        {
+          "episode": 2,
+          "id": "oTBRGEuTIM4",
+          "title": "Before You Upgrade Your Hi-Fi, Try This",
+          "duration": 1617,
+          "start": 471,
+          "thumbnail": "/assets/episode-thumbnails/episode-2.webp",
+          "description": "See why the same bass can sound different from one seat to another; the episode is about room behaviour, not a multi-subwoofer test."
+        }
       ]
     },
     {
@@ -1324,6 +1388,26 @@
         "measurements-vs-listening",
         "hi-res-audibility",
         "lossless-audibility"
+      ],
+      "videos": [
+        {
+          "episode": 1,
+          "id": "qDj_hrahKY0",
+          "title": "Making Audio Make Sense | The Sound Question",
+          "duration": 971,
+          "start": 570,
+          "thumbnail": "/assets/episode-thumbnails/episode-1.webp",
+          "description": "See how the MP3 versus lossless blind comparison works."
+        },
+        {
+          "episode": 4,
+          "id": "Upj9HAdvTaw",
+          "title": "Can You REALLY Hear the Difference Between Speakers?",
+          "duration": 1124,
+          "start": 433,
+          "thumbnail": "/assets/episode-thumbnails/episode-4.webp",
+          "description": "Explore speaker comparisons and what response matching does and does not tell us."
+        }
       ]
     },
     {
@@ -1412,6 +1496,17 @@
         "room-correction",
         "speaker-placement",
         "multiple-subwoofers"
+      ],
+      "videos": [
+        {
+          "episode": 2,
+          "id": "oTBRGEuTIM4",
+          "title": "Before You Upgrade Your Hi-Fi, Try This",
+          "duration": 1617,
+          "start": 471,
+          "thumbnail": "/assets/episode-thumbnails/episode-2.webp",
+          "description": "A practical example of why bass varies around a room; useful background before choosing treatment or correction."
+        }
       ]
     },
     {
@@ -1716,7 +1811,7 @@
       "related": [
         "avr-vs-stereo-amplifier",
         "room-correction",
-        "subwoofer-main-speakers"
+        "brand-sound"
       ]
     },
     {
@@ -1820,6 +1915,17 @@
         "mastering-vs-format",
         "blind-listening",
         "lossless-audibility"
+      ],
+      "videos": [
+        {
+          "episode": 3,
+          "id": "VIFmp2jt7Xc",
+          "title": "Why Some Recordings Sound Better Than Others",
+          "duration": 1561,
+          "start": 1173,
+          "thumbnail": "/assets/episode-thumbnails/episode-3.webp",
+          "description": "Why the master and playback level need to be considered in format comparisons; not a high-resolution listening test."
+        }
       ]
     },
     {
@@ -1865,13 +1971,10 @@
           "sources": [
             "amp3",
             "stereo",
-            "amp2",
-            "marantz-40n"
+            "amp2"
           ],
           "technical": [
-            "An amp may add noise or distortion, run out of clean output sooner, or interact with a speaker's varying impedance. The NAD C 3050 LE, Lyngdorf MXA-8400 and Triode Lab 2A3 EVO bench tests show why measured load-dependent response matters more than a class label.",
-            "Rather than assuming Marantz MODEL 40n will sound warm because of its name, look at its actual response and distortion measurements. Do not infer treble roll-off or added harmonics from a brand reputation.",
-            "Some tube designs have higher output impedance and can interact with speaker impedance, changing tonal balance. Harmonics and clipping are separate effects; other tube amps can be relatively neutral."
+            "An amp may add noise or distortion, run out of clean output sooner, or interact with a speaker's varying impedance. The NAD C 3050 LE, Lyngdorf MXA-8400 and Triode Lab 2A3 EVO bench tests show why measured load-dependent response matters more than a class label."
           ]
         },
         {
@@ -1901,12 +2004,6 @@
           "title": "Triode Lab 2A3 EVO integrated amplifier Measurements",
           "url": "https://www.stereophile.com/content/triode-lab-2a3-evo-integrated-amplifier-measurements",
           "note": "Load-dependent response on two output taps of one tube amplifier; not a class-wide verdict."
-        },
-        {
-          "id": "marantz-40n",
-          "title": "Stereophile: Marantz MODEL 40n measurements",
-          "url": "https://www.stereophile.com/content/marantz-model-40n-integrated-amplifier-measurements",
-          "note": "Independent model-specific amplifier response and distortion measurements, not a listening verdict."
         }
       ],
       "links": [
@@ -1930,7 +2027,7 @@
       "related": [
         "amplifier-speaker-matching",
         "amplifier-power",
-        "measurements-vs-listening"
+        "brand-sound"
       ]
     },
     {
@@ -2015,6 +2112,26 @@
         "room-treatment-vs-correction",
         "room-correction",
         "upgrade-first"
+      ],
+      "videos": [
+        {
+          "episode": 2,
+          "id": "oTBRGEuTIM4",
+          "title": "Before You Upgrade Your Hi-Fi, Try This",
+          "duration": 1617,
+          "start": 666,
+          "thumbnail": "/assets/episode-thumbnails/episode-2.webp",
+          "description": "Hear why changing the angle of a speaker can change the balance of sound."
+        },
+        {
+          "episode": 2,
+          "id": "oTBRGEuTIM4",
+          "title": "Before You Upgrade Your Hi-Fi, Try This",
+          "duration": 1617,
+          "start": 471,
+          "thumbnail": "/assets/episode-thumbnails/episode-2.webp",
+          "description": "See why bass can change when you move around the room."
+        }
       ]
     },
     {
@@ -2101,6 +2218,17 @@
         "hi-res-audibility",
         "blind-listening",
         "mastering-vs-format"
+      ],
+      "videos": [
+        {
+          "episode": 1,
+          "id": "qDj_hrahKY0",
+          "title": "Making Audio Make Sense | The Sound Question",
+          "duration": 971,
+          "start": 570,
+          "thumbnail": "/assets/episode-thumbnails/episode-1.webp",
+          "description": "An introduction to the MP3 versus lossless comparison and the blind listening method."
+        }
       ]
     },
     {
@@ -2279,20 +2407,10 @@
             "Research has found that measurements taken at different angles can help explain which speakers groups of listeners rated more highly for fidelity. Those findings are useful without telling you exactly which speaker to enjoy in your room."
           ],
           "sources": [
-            "speaker",
-            "klipsch-rp600m-ii",
-            "yamaha-hs",
-            "cerwin-xls15",
-            "kef-r3-meta"
+            "speaker"
           ],
           "technical": [
-            "Toole's 1986 loudspeaker study related multi-angle response measurements to fidelity ratings from 28 selected consistent listeners using conventional forward-facing speakers in mono. Those findings help explain group ratings, not your personal preference or every speaker in every room.",
-            "Klipsch RP-600M II: Horns and waveguides can shape dispersion (where sound goes) and improve efficiency, but crossover tuning also matters. Compare this model’s measured response rather than assuming a brand sound.",
-            "Yamaha HS monitors are intended for monitoring and have response adjustments. The same speaker can sound different with different settings; the specifications do not describe the sound of every Yamaha speaker.",
-            "Cerwin-Vega XLS-15 has a large woofer, which can support bass output. Size alone does not establish how deep or clean the bass will be.",
-            "KEF R3 Meta uses a coaxial Uni-Q driver arrangement to help control dispersion and integration. Placement and room reflections still matter.",
-            "JBL: Some models use waveguides to control coverage. A compact bookshelf speaker and a concert PA are designed for different jobs. Compare the actual model and its output capability.",
-            "Bowers & Wilkins: A presence or treble emphasis may draw attention to detail, but it does not prove higher resolution. Look at the actual speaker’s straight-ahead and off-axis response rather than assuming every model is bright."
+            "Toole's 1986 loudspeaker study related multi-angle response measurements to fidelity ratings from 28 selected consistent listeners using conventional forward-facing speakers in mono. Those findings help explain group ratings, not your personal preference or every speaker in every room."
           ]
         },
         {
@@ -2337,6 +2455,235 @@
           "title": "Olive and Lelièvre: The Perception and Measurement of Nonlinear Distortion in Headphones (2026)",
           "url": "https://www.aes.org/publications/elibrary-page/23209.pdf",
           "note": "AES 10263; recorded headphone distortion, adaptive identification and similarity tasks, not preference or safe listening-level guidance."
+        }
+      ],
+      "links": [
+        {
+          "label": "Understand speaker frequency response",
+          "href": "/decoder/speaker-frequency-response/"
+        },
+        {
+          "label": "Understand amplifier distortion",
+          "href": "/decoder/amplifier-distortion/"
+        },
+        {
+          "label": "Understand mixing and soundstage",
+          "href": "/decoder/mixing-soundstage/"
+        },
+        {
+          "label": "Explore the speaker listening test",
+          "href": "/labs/four-speaker-test/"
+        }
+      ],
+      "related": [
+        "blind-listening",
+        "speaker-placement",
+        "brand-sound"
+      ],
+      "videos": [
+        {
+          "episode": 4,
+          "id": "Upj9HAdvTaw",
+          "title": "Can You REALLY Hear the Difference Between Speakers?",
+          "duration": 1124,
+          "start": 433,
+          "thumbnail": "/assets/episode-thumbnails/episode-4.webp",
+          "description": "See how measured response relates to four speaker listening examples, without deciding which speaker you have to prefer."
+        }
+      ]
+    },
+    {
+      "slug": "brand-sound",
+      "category": "Listening & Perception",
+      "title": "Do different amplifier and speaker brands have their own sound?",
+      "summary": "Warm Marantz, lively Klipsch, neutral Yamaha? Let’s look at where these reputations might come from and what they can tell us about the gear.",
+      "aliases": [
+        "brand sound signature",
+        "house sound",
+        "amplifier brands",
+        "speaker brands",
+        "brand reputation",
+        "warm Marantz",
+        "clean Yamaha",
+        "balanced Denon",
+        "tube warmth",
+        "bright Klipsch",
+        "Yamaha HS neutral",
+        "Cerwin Vega bass",
+        "JBL punch",
+        "KEF imaging",
+        "Bowers Wilkins detail",
+        "B&W bright",
+        "brand comparison"
+      ],
+      "answer": [
+        "You’ve probably heard somebody describe Yamaha amps as a little clinical, Marantz as warm, or Klipsch speakers as bright and lively. There may be something to what that person heard, but how much of it comes down to the brand? A manufacturer can make equipment with a particular kind of sound in mind. That doesn’t mean every piece of gear with its name on it will sound the same."
+      ],
+      "sections": [
+        {
+          "title": "Amplifiers: warm, clean or a little clinical?",
+          "paragraphs": [
+            "If you like the way an amp sounds, there's nothing wrong with looking for another one you think will give you a similar sound. The difficult part is figuring out what you liked about it. Was there a little more bass? Were the vocals less sharp? Did it simply play louder?",
+            "Here are some of the descriptions you may come across. They're listening reputations, not test results, universal characteristics or a ranking of brands. The examples give you something concrete to check."
+          ],
+          "comparisons": [
+            {
+              "name": "Yamaha",
+              "reputation": "Clean, neutral, sometimes clinical",
+              "explanation": "A fairly even balance with little added distortion might be what someone means by clean. If the system sounds thin or bright, check the speakers, room and settings before blaming the amp. On the A-S501, Pure Direct bypasses the tone and loudness controls, so even the same amp can sound different depending on how you use it.",
+              "sources": [
+                "yamaha-as501"
+              ]
+            },
+            {
+              "name": "Marantz",
+              "reputation": "Warm, smooth, easy to listen to",
+              "explanation": "Perhaps the listener is hearing a gentler top end or a fuller low end. But the MODEL 40n measurements are a better starting point than assuming that every Marantz has less treble or adds pleasant distortion. Check the response and how the amp behaves with speakers.",
+              "sources": [
+                "marantz-40n"
+              ]
+            },
+            {
+              "name": "Denon",
+              "reputation": "Full, balanced, sometimes warmer than expected",
+              "explanation": "A receiver can change bass, room correction and listening modes. If you swap it for another amp, you may be changing several things besides the amp itself. Check those settings and match the volume before drawing a conclusion.",
+              "sources": [
+                "aud",
+                "crossovers"
+              ]
+            },
+            {
+              "name": "Tube amplifiers (a design family, not a brand)",
+              "reputation": "Rich, warm, sometimes more natural",
+              "explanation": "Some tube amps interact with a speaker in a way that changes the balance of the sound. Others may add a little distortion that a listener enjoys. Some are quite neutral. Changing the balance, adding harmonics and clipping are different effects.",
+              "sources": [
+                "tube",
+                "nad"
+              ]
+            }
+          ],
+          "sources": [
+            "yamaha-as501",
+            "marantz-40n",
+            "aud",
+            "crossovers",
+            "tube",
+            "nad"
+          ],
+          "technical": [
+            "In a Triode Lab 2A3 EVO test with Electro-Harmonix tubes, the simulated-speaker frequency response varied by ±0.7 dB on its 8-ohm tap (2.83 V test plot) and ±0.4 dB on its 4-ohm tap. The separate NAD C 3050 LE bench test showed much less variation. These are complete amplifier designs, not a controlled comparison of brands or amplifier classes. The measurements illustrate one mechanism: varying output voltage as the speaker's electrical load changes. They do not establish which sound is audible or preferable.",
+            "Well-behaved solid-state amplifiers operated within their clean output limits can have very similar response at matched levels. Specific designs can differ in output impedance, response, noise, distortion, clipping and behaviour with real loads. Neither a brand's reputation nor an isolated test number establishes a listening result."
+          ]
+        },
+        {
+          "title": "Speakers: where a reputation may be easier to understand",
+          "paragraphs": [
+            "Speakers can make a pretty substantial difference to the balance of a recording. If a speaker brings the vocals out a little more, you might call it forward. If it gives a bass guitar more weight, you might call it full. A little extra treble may draw your attention to a cymbal without actually revealing anything new in the recording.",
+            "That balance also changes when you move off to the side or put the speaker in a different room. It's worth looking at the actual model rather than shopping by the badge."
+          ],
+          "comparisons": [
+            {
+              "name": "Klipsch",
+              "reputation": "Lively, forward, sometimes bright",
+              "explanation": "Some listeners associate that presentation with horns. Horns and waveguides can affect where sound goes and how efficiently a speaker plays, but crossover tuning matters too. Compare the measured response of the RP-600M II rather than treating every Klipsch as the same speaker.",
+              "sources": [
+                "klipsch-rp600m-ii"
+              ]
+            },
+            {
+              "name": "Yamaha",
+              "reputation": "Neutral, clean, honest",
+              "explanation": "The HS series is intended for studio monitoring, and its response adjustments can change the sound. A studio monitor, a home speaker and a PA speaker don't necessarily have the same design goal. Even the same HS model can sound different with its settings changed.",
+              "sources": [
+                "yamaha-hs"
+              ]
+            },
+            {
+              "name": "Cerwin-Vega",
+              "reputation": "Big, punchy, powerful bass",
+              "explanation": "Something like the XLS-15 has a large woofer. That can be useful when you're after bass output, but a big woofer doesn't tell you how low the speaker can play cleanly or how it'll behave in your room.",
+              "sources": [
+                "cerwin-xls15"
+              ]
+            },
+            {
+              "name": "JBL",
+              "reputation": "Punchy, energetic, dynamic",
+              "explanation": "Some designs use waveguides to control where the sound goes. A small bookshelf speaker and a concert PA have very different jobs. Check the coverage and clean output of the particular model rather than expecting one sound from everything JBL makes.",
+              "sources": []
+            },
+            {
+              "name": "KEF",
+              "reputation": "Precise, coherent, good imaging",
+              "explanation": "The R3 Meta uses a Uni-Q arrangement with the tweeter mounted in the centre of the midrange driver. That can help the drivers work together and control the way sound spreads. Placement and reflections still affect the sound and the impression of where instruments are.",
+              "sources": [
+                "kef-r3-meta"
+              ]
+            },
+            {
+              "name": "Bowers & Wilkins (B&W)",
+              "reputation": "Detailed, sometimes bright",
+              "explanation": "If a particular speaker brings the upper mids or treble forward, you may notice detail in a recording that didn't jump out at you before. That doesn't prove it's resolving more information. Look at the model's response straight ahead and to the sides before assuming that all B&W speakers are bright.",
+              "sources": []
+            }
+          ],
+          "sources": [
+            "klipsch-rp600m-ii",
+            "yamaha-hs",
+            "cerwin-xls15",
+            "kef-r3-meta",
+            "speaker"
+          ],
+          "technical": [
+            "The linked independent measurements of the RP-600M II and R3 Meta are model-specific evidence. The Yamaha HS and Cerwin-Vega links describe those products and their design features, not controlled listening preferences. The JBL and Bowers & Wilkins descriptions are reputation-based examples and general possible mechanisms; no specific model measurement or brand-wide result is claimed for them.",
+            "Toole's 1986 work on forward-facing loudspeakers related response measurements at several angles to fidelity ratings by 28 selected consistent listeners in mono. The findings help explain group ratings under those conditions, not the preferences of every person or the sound of every brand."
+          ]
+        },
+        {
+          "title": "What if you actually like that sound?",
+          "paragraphs": [
+            "Maybe you like a little extra bass, or you like how a particular pair of speakers brings a guitar forward. There is no reason to talk you out of that. It just helps to know what part of the sound you enjoy so you aren't relying on a brand name to find it again.",
+            "Try a song you know well, match the listening level and keep the room, placement and settings as consistent as you can. With amps, check compatibility and stay within the equipment's safe operating limits. If the difference is still there, a measurement of the particular gear may help explain why. And if you just enjoy one more than the other, that's useful information in its own right."
+          ],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "yamaha-as501",
+          "title": "Yamaha A-S501 owner’s manual",
+          "url": "https://data.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=16",
+          "note": "Model-specific Pure Direct bypass of tone and loudness controls."
+        },
+        {
+          "id": "marantz-40n",
+          "title": "Stereophile: Marantz MODEL 40n measurements",
+          "url": "https://www.stereophile.com/content/marantz-model-40n-integrated-amplifier-measurements",
+          "note": "Independent model-specific amplifier response and distortion measurements, not a listening verdict."
+        },
+        {
+          "id": "aud",
+          "title": "Denon AVR-X3800H: Audyssey settings",
+          "url": "https://manuals.denon.com/avrx3800H/na/en/GFNFSYphwaueoj.php",
+          "note": "Model-specific processing settings and listening-mode restrictions."
+        },
+        {
+          "id": "crossovers",
+          "title": "Denon AVR-X3800H: Crossovers",
+          "url": "https://manuals.denon.com/avrx3800h/NA/EN/GFNFSYitmloggd.php",
+          "note": "Model-specific bass routing."
+        },
+        {
+          "id": "tube",
+          "title": "Stereophile: Triode Lab 2A3 EVO measurements",
+          "url": "https://www.stereophile.com/content/triode-lab-2a3-evo-integrated-amplifier-measurements",
+          "note": "Simulated speaker load response on different output taps; different amplifier designs are not a controlled class comparison."
+        },
+        {
+          "id": "nad",
+          "title": "Stereophile: NAD C 3050 LE measurements",
+          "url": "https://stereophile.com/content/nad-c-3050-le-bluos-streaming-integrated-amplifier-measurements",
+          "note": "Output impedance and simulated loudspeaker response, plus power sweeps."
         },
         {
           "id": "klipsch-rp600m-ii",
@@ -2361,11 +2708,17 @@
           "title": "Erin’s Audio Corner: KEF R3 Meta measurements",
           "url": "https://www.erinsaudiocorner.com/loudspeakers/kef_r3_meta/",
           "note": "Independent model-specific response measurements; room and placement remain relevant."
+        },
+        {
+          "id": "speaker",
+          "title": "Loudspeaker Measurements and Their Relationship to Listener Preferences: Part 2",
+          "url": "https://aes.org/publications/elibrary/elibrary-page/?id=5270",
+          "note": "Multi-angle loudspeaker response and preference; study-specific conditions."
         }
       ],
       "links": [
         {
-          "label": "Understand speaker frequency response",
+          "label": "Read a speaker frequency response graph",
           "href": "/decoder/speaker-frequency-response/"
         },
         {
@@ -2373,18 +2726,29 @@
           "href": "/decoder/amplifier-distortion/"
         },
         {
-          "label": "Understand mixing and soundstage",
-          "href": "/decoder/mixing-soundstage/"
+          "label": "Explore the four-speaker blind listening experiment",
+          "href": "/labs/four-speaker-test/"
         },
         {
-          "label": "Explore the speaker listening test",
-          "href": "/labs/four-speaker-test/"
+          "label": "Compare your equipment",
+          "href": "/system-check/compare/"
         }
       ],
       "related": [
-        "blind-listening",
-        "speaker-placement",
+        "measurements-vs-listening",
+        "amplifier-speaker-matching",
         "amplifier-class-sound"
+      ],
+      "videos": [
+        {
+          "episode": 4,
+          "id": "Upj9HAdvTaw",
+          "title": "Can You REALLY Hear the Difference Between Speakers?",
+          "duration": 1124,
+          "start": 433,
+          "thumbnail": "/assets/episode-thumbnails/episode-4.webp",
+          "description": "Hear four actual speakers compared and see how the response curves help explain their different presentations."
+        }
       ]
     }
   ]

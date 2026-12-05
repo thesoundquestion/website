@@ -14,7 +14,8 @@ const journeys=[
  ['Measurement-oriented listener','amplifier-speaker-matching','/decoder/speaker-frequency-response/#amp-load-visual'],
  ['Curious listener / audible comparison','lossless-audibility','/labs/formats/'],
  ['Preference and evidence','measurements-vs-listening','/labs/four-speaker-test/'],
- ['Listening method','blind-listening','/labs/abx/']
+ ['Listening method','blind-listening','/labs/abx/'],
+ ['Brand comparison','brand-sound','/decoder/speaker-frequency-response/']
 ];
 let pages=0,journeyCount=0;
 try{
@@ -51,6 +52,14 @@ try{
     const a=doc.articles.find(x=>route==='/questions/'+x.slug+'/');
     assert.ok(await p.locator('.q-answer').isVisible(),route);
     assert.equal(await p.locator('.q-evidence li').count(),a.sources.length);
+    const videoCards=p.locator('.tsq-lesson-video');
+    assert.equal(await videoCards.count(),(a.videos||[]).length,route+' related video count');
+    for(const [i,v] of (a.videos||[]).entries()){
+      const card=videoCards.nth(i);assert.ok(await card.isVisible());
+      assert.equal(await card.locator('a.tsq-lesson-video-thumb').getAttribute('href'),'https://www.youtube.com/watch?v='+v.id+'&t='+v.start+'s');
+      assert.ok(await card.locator('img').evaluate(el=>el.complete&&el.naturalWidth>0),route+' thumbnail');
+    }
+    if(a.slug==='brand-sound')assert.equal(await p.locator('.q-brand-comparisons li').count(),10);
     const technical=p.locator('.q-technical');
     assert.equal(await technical.count(),a.sections.filter(s=>s.technical).length);
     for(const disclosure of await technical.all()){
