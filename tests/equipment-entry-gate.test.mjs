@@ -34,7 +34,7 @@ test('frozen adoption baseline passes exactly against the reviewed draft data',(
  assert.deepEqual(x.errors,[]);
  // The frozen adoption hashes remain untouched. The reviewed HPM-100
  // source quarantine is an intentional legacy change, not a baseline refresh.
- const reviewedIds=["legacy/speaker/pioneer-hpm-100","legacy/amp/pioneer-sx-950","legacy/speaker/cerwin-vega-d-3","legacy/speaker/cerwin-vega-d-5","legacy/speaker/cerwin-vega-d-7","legacy/speaker/cerwin-vega-d-9","legacy/speaker/elac-debut-3-0-db53","legacy/speaker/elac-debut-3-0-db63","legacy/speaker/elac-debut-3-0-df63"];
+ const reviewedIds=["legacy/speaker/pioneer-hpm-100","legacy/amp/pioneer-sx-950","legacy/speaker/cerwin-vega-d-3","legacy/speaker/cerwin-vega-d-5","legacy/speaker/cerwin-vega-d-7","legacy/speaker/cerwin-vega-d-9","legacy/speaker/elac-debut-3-0-db53","legacy/speaker/elac-debut-3-0-db63","legacy/speaker/elac-debut-3-0-df63","legacy/amp/nad-c-316bee-v2","legacy/speaker/klipsch-rp-600m-original"];
  const reviewed=registry.records.filter(r=>reviewedIds.includes(r.id));
  assert.equal(reviewed.length,reviewedIds.length);
  assert.deepEqual(x.pending,reviewed.map(r=>({kind:'record',id:r.id,model:r.model,fingerprint:catalogFingerprint(r),reason:'changed'})));

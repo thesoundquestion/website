@@ -1299,20 +1299,20 @@
       "reviewScope": "Manufacturer impedance and sensitivity basis comparison only; actual source voltage/current/load and safe listening level require separate evaluation."
     },
     "research/headphone/hifiman-he400se": {
-      "fingerprint": "96519813",
+      "fingerprint": "5f9aa57b",
       "model": "HIFIMAN HE400se",
-      "reviewedOn": "2026-12-02",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://www.hifiman.com/products/detail/310",
-          "claims": "Exact-model source: nominalImpedanceOhms, sensitivityDb, sensitivityBasis, manufacturerImpedanceConflictOhms, manufacturerSensitivityStatement, headphoneKind"
+          "url": "https://hifiman.com/attachments/file/20250211/20250211035004_73539.pdf#page=3",
+          "claims": "Stealth Magnets Version guide physical p3: 32 ohms, 91 dB efficiency with unspecified reference, 385 g; open-back planar magnetic.",
+          "type": "manufacturer"
         },
         {
-          "type": "manufacturer",
-          "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf",
-          "claims": "Owner guide printed p.6, visually inspected: 25 Ω and 91 dB efficiency without reference; manufacturer current product page differs at 32 Ω."
+          "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf#page=4",
+          "claims": "Earlier English guide, physical p4: 25 ohms, 91 dB unspecified reference, 390 g.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -1328,14 +1328,17 @@
       },
       "unknowns": [
         "Exact revision and sensitivity measurement reference unresolved; no power or loudness estimate until confirmed.",
-        "Actual cable, source output, price and listening comfort remain unknown. No recommendation to purchase extra electronics."
+        "Actual cable, source output, price and listening comfort remain unknown. No recommendation to purchase extra electronics.",
+        "Exact physical revision and sensitivity reference are still unresolved; no numerical headphone drive estimate."
       ],
       "reviewScope": "Manufacturer manual printed p.6 lists 25 ohms and 91 dB without reference; current product page lists 32 ohms and 91 dB. Revision not resolved. Both values retained; impedance, sensitivity and basis remain null for drive calculations.",
       "regressionEvidence": "Actions 46898458001 at dd3dc5d0: targeted exact-model tests 151–154 passed; HE400se conflict-preservation test passed in prior CI. Current Actions 46915989534 browser passed; unrelated wording assertions are corrected in this commit, full CI pending.",
       "testedScenarios": [
-        "tests/community-equipment-expansion.test.mjs"
+        "tests/community-equipment-expansion.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
       ],
-      "editorialOutputReview": "Published specifications differ. We cannot reliably estimate how much power these headphones need. That does not mean you need another amplifier."
+      "editorialOutputReview": "The Stealth Magnets guide lists 32 Ω; the earlier English guide lists 25 Ω. Check your exact version. Neither guide explains how 91 dB was measured, so a calculated amplifier requirement would be unreliable.",
+      "linkRepairReview": "Stealth Magnets Version guide cover and p3 verified: 32 ohms, 91 dB reference unstated, 385 g. Earlier English guide p4 gives 25 ohms and 390 g. Do not infer exact revision mapping for every unit. Current record already has both conflict values and null numeric impedance/sensitivity/basis; preserve nulls. Replace stale manufacturerSpec and both evidence descriptions."
     },
     "research/headphone/fiio-jt7": {
       "fingerprint": "4858623a",
@@ -1933,15 +1936,15 @@
       "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
     },
     "research/headphone/hifiman-edition-xs": {
-      "fingerprint": "dd2d5e20",
+      "fingerprint": "d4511ad0",
       "model": "HIFIMAN Edition XS",
-      "reviewedOn": "2026-12-02",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://www.hifiman.com/products/detail/315",
-          "claims": "Manufacturer indexed model page: 18 Ω and 92 dB; sensitivity reference not stated. Exact model source snippet accessible but full page unavailable."
+          "url": "https://hifiman.com/attachments/file/20250211/20250211034100_22527.pdf#page=7",
+          "claims": "Edition XS owner guide physical p7: 18 ohms, 92 dB without measurement reference, 8 Hz–50 kHz without tolerance, 3.5 mm cable with 6.35 mm adapter.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -1962,9 +1965,11 @@
       "reviewScope": "Documented comparison only. Three subwoofer line routes evaluated; no new automatic numerical inputs or curated purchase examples.",
       "editorialOutputReview": "We cannot reliably estimate power needs without knowing how sensitivity was measured. This does not mean you need a new amplifier. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
       "testedScenarios": [
-        "tests/local-equipment-admission.test.mjs"
+        "tests/local-equipment-admission.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
       ],
-      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending."
+      "regressionEvidence": "Actual canonical generator, comparison and legacy modules, regional prices and subwoofer routes exercised in isolated JavaScript; full Node/browser CI pending.",
+      "linkRepairReview": "Manufacturer English owner's guide, physical p7 (printed 09–10), visually inspected: 18 ohms, 92 dB without reference, 8 Hz–50 kHz without tolerance, 3.5 mm plug and 6.35 mm adapter. Keep sensitivity calculation inputs null; no new compatibility approval."
     },
     "research/source/wiim-mini": {
       "fingerprint": "9075e889",
@@ -5699,14 +5704,19 @@
     },
     "research/speaker/kanto-yu-passive-4": {
       "model": "Kanto YU Passive 4",
-      "fingerprint": "bc5d5d68",
-      "reviewedOn": "2026-12-02",
+      "fingerprint": "678cbd68",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
-          "claims": "Manual p3 visually checked: 4-inch woofer, 4 ohm load, 86 dB at 2.83 V/1 m, 60–20000 Hz no tolerance, 70 W per speaker, binding posts, boxed pair."
+          "url": "https://www.bhphotovideo.com/lit_files/1034691.pdf#page=3",
+          "claims": "Manual p3 visually checked: 4-inch woofer, 4 ohm load, 86 dB at 2.83 V/1 m, 60–20000 Hz no tolerance, 70 W per speaker, binding posts, boxed pair.",
+          "type": "manufacturer"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0807/6299/4927/files/Yup4_CompChart_26-09-18.pdf?v=1790720412",
+          "claims": "Manufacturer G1/G2 comparison chart right column confirms G1 4 ohm, 86 dB/2.83V/1m, 60 Hz–20 kHz; power handling momentary 70 W.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -5721,24 +5731,32 @@
         "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately.",
+        "No verified minimum load, sustained thermal rating or acoustic output limit."
       ],
       "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
-      "editorialOutputReview": "Requires a separate amplifier. Check the amplifier's load limits; nominal impedance does not establish the minimum. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is the original 4-inch passive model, not G2. It requires a separate amplifier; nominal impedance is not its minimum. The newer comparison chart calls the 70 W rating momentary, not continuous.",
       "testedScenarios": [
-        "tests/reviewed-receiver-speaker-sub-batch4.test.mjs"
-      ]
+        "tests/reviewed-receiver-speaker-sub-batch4.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "linkRepairReview": "Kanto English original YU Passive 4 and 5.25 manufacturer manual via B&H, p1 pair quantity, p2 binding/wiring and p3 table: 4-inch 4 ohm, 86 dB, 60–20k, 70 W; 5.25-inch 6 ohm, 89 dB, 50–20k, 100 W. Both 1-inch tweeters, sensitivity voltage basis 2.83 V/1m, no response tolerance. New official comparison PDFs visually inspected, specify momentary handling. Keep original manual's range with explicit conflict for 5.25; no minimum impedance or continuous rating assumed. Official legacy archive https://kanto.pxm.pattern.com/share/jvwOKTfgbc."
     },
     "research/speaker/kanto-yu-passive-5": {
       "model": "Kanto YU Passive 5",
-      "fingerprint": "ec1f2ad7",
-      "reviewedOn": "2026-12-02",
+      "fingerprint": "a24593f8",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
-          "claims": "Manual p3 visually checked: 5.25-inch woofer, 6 ohm load, 89 dB at 2.83 V/1 m, 50–20000 Hz no tolerance, 100 W per speaker, binding posts, boxed pair."
+          "url": "https://www.bhphotovideo.com/lit_files/1034691.pdf#page=3",
+          "claims": "Manual p3 visually checked: 5.25-inch woofer, 6 ohm load, 89 dB at 2.83 V/1 m, 50–20000 Hz no tolerance, 100 W per speaker, binding posts, boxed pair.",
+          "type": "manufacturer"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0807/6299/4927/files/Yup6_CompChart_26-09-18.pdf?v=1790720408",
+          "claims": "G1 right column confirms 6 ohm, 89 dB/2.83V/1m, momentary 100 W; range 55 Hz–20 kHz conflicts with G1 manual 50 Hz–20 kHz.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -5753,13 +5771,17 @@
         "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately.",
+        "No verified minimum load, sustained thermal rating or acoustic output limit.",
+        "Original manual 50 Hz versus later G1 comparison chart 55 Hz; neither states tolerance. Original manual range retained only as source-specific information."
       ],
       "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
-      "editorialOutputReview": "Requires a separate amplifier. Check the amplifier's load limits; nominal impedance does not establish the minimum. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "This is the original 5.25-inch passive model, not G2. The original manual lists 50 Hz as the lower range limit; the later manufacturer chart lists 55 Hz. Neither gives a response tolerance. The 100 W handling rating is described as momentary, not continuous. Check the amplifier load limits.",
       "testedScenarios": [
-        "tests/reviewed-receiver-speaker-sub-batch4.test.mjs"
-      ]
+        "tests/reviewed-receiver-speaker-sub-batch4.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "linkRepairReview": "Kanto English original YU Passive 4 and 5.25 manufacturer manual via B&H, p1 pair quantity, p2 binding/wiring and p3 table: 4-inch 4 ohm, 86 dB, 60–20k, 70 W; 5.25-inch 6 ohm, 89 dB, 50–20k, 100 W. Both 1-inch tweeters, sensitivity voltage basis 2.83 V/1m, no response tolerance. New official comparison PDFs visually inspected, specify momentary handling. Keep original manual's range with explicit conflict for 5.25; no minimum impedance or continuous rating assumed. Official legacy archive https://kanto.pxm.pattern.com/share/jvwOKTfgbc."
     },
     "research/speaker/wharfedale-diamond-12-3i": {
       "model": "Wharfedale Diamond 12.3i",
@@ -6339,14 +6361,19 @@
     },
     "research/amp/fosi-audio-bt20a": {
       "model": "Fosi Audio BT20A",
-      "fingerprint": "bd69353a",
-      "reviewedOn": "2026-12-02",
+      "fingerprint": "418abd6b",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://fosiaudio.com/de/pages/user-instruction-bt20a",
-          "claims": "Manufacturer user instruction: 100+100 W maximum into 4 ohms, 24 V 4.5 A supply, RCA/Bluetooth, passive speaker output; 2–8 ohm stated termination range."
+          "url": "https://cdn.shopifycdn.net/s/files/1/2251/7913/files/BT20A_Updated_User_Manual.pdf?v=1614246550#page=2",
+          "claims": "BT20A manual physical pp2–3: 100+100 W claim without linked load/duration, 24 V 4.5 A adapter, 2–8 ohm stated termination range, RCA and Bluetooth inputs, passive output, rear DC 12–24 V. Bluetooth version differs within manual.",
+          "type": "manufacturer"
+        },
+        {
+          "url": "https://fosiaudio.com/products/bluetooth-amplifier-2-channel-stereo-amp-receiver-class-d-amplifier-for-home-audio-system-fosi-audio-bt20a-updated?variant=32737490894932",
+          "claims": "Exact BT20A product details explicitly list 100 W x2 into 4 ohms, 20 Hz–20 kHz and 0.04% THD, but duration/simultaneous test method not established; specs separately list 24 V 4.5 A, 12–24 V, 2–8 ohms.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -6361,13 +6388,16 @@
         "outputAndRegression": "verified"
       },
       "unknowns": [
-        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
+        "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately.",
+        "Duration, simultaneous-channel output and Bluetooth version are not established. No inferred minimum load or clean continuous power."
       ],
       "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
-      "editorialOutputReview": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "The advertised 100 W per channel is not a confirmed sustained two-channel output. Check the documented load range and exact power supply; do not infer listening-position loudness from this rating.",
       "testedScenarios": [
-        "tests/reviewed-amp-cartridge-speaker-batch5.test.mjs"
-      ]
+        "tests/reviewed-amp-cartridge-speaker-batch5.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "linkRepairReview": "Official product page's own linked PDF visually inspected physical pp2–3: 100+100 W unspecified load in manual, RCA/BT to passive terminals, 24 V/4.5 A adapter, 2–8 ohm stated termination, 12–24 V rear panel. Page 2 Bluetooth 5 vs p3 diagram Bluetooth 4.2; do not assert version. 108 W nominal adapter DC capacity cannot sustain 200 W simultaneous output; keep maximum marketing claim and current calculation exclusion, no new load floor approval. Split evidence fields by source."
     },
     "research/amp/fosi-audio-bt20a-max": {
       "model": "Fosi Audio BT20A MAX",
@@ -7085,14 +7115,14 @@
     },
     "research/speaker/kanto-yu": {
       "model": "Kanto YU",
-      "fingerprint": "03abb457",
-      "reviewedOn": "2026-12-03",
+      "fingerprint": "74a771b8",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YU_Fr_Manual_2021-09-22-linear.pdf#page=11",
-          "claims": "French YU powered pair manual p11. Distinct from YU Passive and YU4. RCA and Bluetooth 4.2 inputs, sub output. 4-inch woofer, 1-inch dome, 2 kHz crossover. 60 Hz–20 kHz without tolerance. 140 W peak only in manual. Main high-pass unknown."
+          "url": "https://manuals.plus/m/18a3f86e1e840482cfb4d6920ffb38c28b79807a698e21b78baa0b618b72bedb.pdf#page=11",
+          "claims": "Exact English 2021 manual recovered from distributor/manual archive: physical p11 visually checked 140 W peak, 4-inch woofer, 1-inch silk dome, 2 kHz, 60 Hz–20 kHz no tolerance, RCA, BT 4.2, sub out, boxed pair. No external speaker load or high-pass inferred.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -7110,21 +7140,23 @@
         "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
       ],
       "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
-      "editorialOutputReview": "Check for the powered YU label. This pair accepts a line source or Bluetooth. The subwoofer socket alone tells you nothing about how much bass the main speakers still play. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "Check for the powered YU label. This pair accepts a line source or Bluetooth. The subwoofer socket alone tells you nothing about how much bass the main speakers still play.",
       "testedScenarios": [
-        "tests/reviewed-speakers-batch7.test.mjs"
-      ]
+        "tests/reviewed-speakers-batch7.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "linkRepairReview": "Exact English 2021 manual recovered from distributor/manual archive: physical p11 visually checked 140 W peak, 4-inch woofer, 1-inch silk dome, 2 kHz, 60 Hz–20 kHz no tolerance, RCA, BT 4.2, sub out, boxed pair. No external speaker load or high-pass inferred."
     },
     "research/speaker/kanto-yu2": {
       "model": "Kanto YU2",
-      "fingerprint": "aaf10496",
-      "reviewedOn": "2026-12-03",
+      "fingerprint": "651730dc",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YU2SS_EngManual_2021-09-22-linear.pdf#page=9",
-          "claims": "2021 YU2 manual p9. Powered pair, 25 W RMS each channel, 50 W summed. USB audio and 3.5 mm stereo input, sub output. 3-inch woofer and 0.75-inch tweeter, 2500 Hz crossover. 80 Hz–20 kHz ±6 dB. No external speaker load or high-pass inferred."
+          "url": "https://www.bhphotovideo.com/lit_files/608742.pdf#page=9",
+          "claims": "Original YU2 English manual physical p9: powered boxed pair, 25 W RMS per channel, USB audio and stereo 3.5 mm input, sub output, 3-inch woofer, 0.75-inch tweeter, 2.5 kHz crossover, 80 Hz–20 kHz ±6 dB. No external speaker load or high-pass inferred.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -7142,10 +7174,12 @@
         "Confirm actual wiring, amplifier/speaker limits, acoustic output and regional purchase total separately."
       ],
       "reviewScope": "Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
-      "editorialOutputReview": "For a computer, check USB audio or the small stereo input. Kanto allows a 6 dB variation in its frequency range, which matters when comparing bass figures. Exact-model comparison only; no automatic pairing, acoustic output, wiring safety, purchase or price approval.",
+      "editorialOutputReview": "For a computer, check USB audio or the small stereo input. Kanto allows a 6 dB variation in its frequency range, which matters when comparing bass figures.",
       "testedScenarios": [
-        "tests/reviewed-speakers-batch7.test.mjs"
-      ]
+        "tests/reviewed-speakers-batch7.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "linkRepairReview": "Kanto-branded English original powered YU2 manual p9 visually inspected: 25 W RMS/ch, 80 Hz–20 kHz ±6 dB, 3-inch woofer, 3/4-inch tweeter, 2.5 kHz crossover, 3.5 mm and USB audio, sub out, boxed pair. Do not use internal 4-ohm driver rating as external speaker load; no high-pass assumed. Manufacturer legacy archive https://kanto.pxm.pattern.com/share/L8Y84%24cJ37 names the 2021 manual."
     },
     "research/speaker/ruark-mr1-mk3": {
       "model": "Ruark MR1 MkIII",
@@ -8099,14 +8133,14 @@
     },
     "research/headphone/epos-h6pro-closed": {
       "model": "EPOS H6PRO Closed",
-      "fingerprint": "ef956939",
-      "reviewedOn": "2026-12-03",
+      "fingerprint": "c002f4a1",
+      "reviewedOn": "2026-12-05",
       "releaseDecision": "accepted_with_unknowns",
       "evidence": [
         {
-          "type": "manufacturer",
-          "url": "https://www.eposaudio.com/globalassets/__pim/products/h6-series/h6pro---closed---green/3e6ae19a-9a78-4fee-a8bc-ae04ab3eb042_37374_fact-sheet-h6pro-closed_en_original.pdf#page=2",
-          "claims": "Closed dynamic 42 mm, 28 Ω, 117 dB SPL at 1 kHz/1 V RMS; THD <0.7% at same condition; 20–20000 Hz tolerance unstated; PC split 3.5 mm and console combined 3.5 mm cables, detachable bidirectional microphone. Page 2 visually inspected."
+          "url": "https://products.b-cdn.net/Brochures/08320483-5970-47d0-ac1b-56e62d588c47_23849_fact-sheet-h6pro-closed_en_original.pdf#page=2",
+          "claims": "EPOS-branded closed H6PRO fact sheet physical p2: 42 mm dynamic closed, 28 ohms, 117 dB SPL at 1 kHz/1 V RMS, THD below 0.7% at same conditions, 20–20000 Hz no tolerance, split PC/combined console 3.5 mm cables, detachable bidirectional microphone.",
+          "type": "manufacturer"
         }
       ],
       "checks": {
@@ -8124,10 +8158,12 @@
         "Check the exact inputs, output mode, load, signal format, accessories and local price separately."
       ],
       "reviewScope": "Headphone listening comparison only. No automatic pairing, listening level or power calculation, price or shopping approval.",
-      "editorialOutputReview": "Headphone listening comparison only; the microphone and host jack wiring are not qualified. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked. Headphone listening comparison only. No automatic pairing, listening level or power calculation, price or shopping approval.",
+      "editorialOutputReview": "Headphone listening comparison only; the microphone and host jack wiring are not qualified. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked.",
       "testedScenarios": [
-        "tests/reviewed-headphones-batch11.test.mjs"
-      ]
+        "tests/reviewed-headphones-batch11.test.mjs",
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "linkRepairReview": "Manufacturer-branded English closed acoustic fact sheet hosted by distributor CDN; visually inspected p2: closed dynamic 42 mm, 28 ohms, 117 dB SPL at 1 kHz/1 V RMS, THD <0.7% same condition, 20–20,000 Hz no tolerance, PC split 3.5 mm and console 3.5 mm, detachable bidirectional mic. Distinguish open version and avoid new calculation eligibility."
     },
     "research/headphone/tangzu-waner-ii": {
       "model": "Tangzu Wan'er II",
@@ -11576,6 +11612,77 @@
       "testedScenarios": [
         "tests/launch-critical-legacy-links.test.mjs"
       ]
+    },
+    "legacy/amp/nad-c-316bee-v2": {
+      "model": "NAD C 316BEE V2",
+      "releaseDecision": "accepted_with_unknowns",
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Actual source routing, speaker load and clean output in the selected setup, accessories and regional price remain unknown."
+      ],
+      "testedScenarios": [
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "reviewScope": "Historical link-specific correction only; preserve prior evaluated behavior, no new recommendation eligibility.",
+      "evidence": [
+        {
+          "url": "https://nadelectronics.in/wp-content/uploads/2024/01/NAD_C316BEEV2_Data_Sheet.pdf#page=3",
+          "claims": "Reopened NAD-branded September 2017 sheet on NAD regional site, physical p3: 40 W per channel 8/4 ohms 20 Hz–20 kHz both driven, <0.03% THD from 250 mW–40 W, IHF dynamic 90/120 W; no new load approval.",
+          "type": "manufacturer"
+        }
+      ],
+      "fingerprint": "1df6592c",
+      "reviewedOn": "2026-12-05",
+      "editorialOutputReview": "Existing manufacturer continuous and separate burst figures remain unchanged. No expanded recommendation or load-safety approval.",
+      "linkRepairReview": "Reopened NAD-branded September 2017 sheet on NAD regional site, physical p3: 40 W per channel 8/4 ohms 20 Hz–20 kHz both driven, <0.03% THD from 250 mW–40 W, IHF dynamic 90/120 W; no new load approval."
+    },
+    "legacy/speaker/klipsch-rp-600m-original": {
+      "model": "Klipsch RP-600M (original)",
+      "releaseDecision": "accepted_with_unknowns",
+      "checks": {
+        "identity": "verified",
+        "manufacturerSpecs": "verified",
+        "signalRoles": "unknown",
+        "loadsAndSafety": "unknown",
+        "acousticHeadroom": "unknown",
+        "regionalPricing": "unknown",
+        "soundClaims": "not_applicable",
+        "accessoriesAndSubRouting": "unknown",
+        "outputAndRegression": "verified"
+      },
+      "unknowns": [
+        "Impedance phase and exact amplifier/load conditions matter; 8-ohm compatibility is not a verified minimum or actual nominal value. Actual headroom and regional price remain unknown."
+      ],
+      "testedScenarios": [
+        "tests/sitewide-link-repairs-batch4.test.mjs"
+      ],
+      "reviewScope": "Historical link-specific correction only; preserve prior evaluated behavior, no new recommendation eligibility.",
+      "evidence": [
+        {
+          "url": "https://assets.klipsch.com/product-specsheets/RP-600M_Spec-Sheet_v01.pdf#page=1",
+          "claims": "Official 2018 V01 RP-600M spec sheet visually inspected: 45–25 kHz ±3 dB, 96 dB 2.83 V/1 m manufacturer claim, 100/400 W cont/peak, 8 ohm compatible, 1.5 kHz, rear port, 6.5-inch woofer, 1-inch horn tweeter. Retain existing independent measurement and caveat, do not replace measured sensitivity with claim or conflate II.",
+          "type": "manufacturer"
+        },
+        {
+          "url": "https://www.stereophile.com/content/klipsch-reference-premiere-rp-600m-loudspeaker-measurements",
+          "claims": "Independent Stereophile sensitivity estimate 89.6 dB(B) at 2.83 V/1 m, measured minimum 3.5 ohms at 180–220 Hz. Manufacturer 8-ohm compatible label is not measured nominal impedance.",
+          "type": "independent"
+        }
+      ],
+      "fingerprint": "3923a2a8",
+      "reviewedOn": "2026-12-05",
+      "editorialOutputReview": "Original RP-600M only. Preserve independent measured sensitivity and minimum impedance; manufacturer 96 dB is not substituted. No expanded pairing or recommendation approval.",
+      "linkRepairReview": "Official 2018 V01 RP-600M spec sheet visually inspected: 45–25 kHz ±3 dB, 96 dB 2.83 V/1 m manufacturer claim, 100/400 W cont/peak, 8 ohm compatible, 1.5 kHz, rear port, 6.5-inch woofer, 1-inch horn tweeter. Retain existing independent measurement and caveat, do not replace measured sensitivity with claim or conflate II."
     }
   },
   "examples": {}

@@ -529,7 +529,7 @@ const systemCheckGear = {
       "url": "https://www.stereophile.com/content/klipsch-reference-premiere-rp-600m-loudspeaker-measurements",
       "extra": [
         "Klipsch specifications",
-        "https://www.erinsaudiocorner.com/loudspeakers/klipsch_rp_600m/"
+        "https://assets.klipsch.com/product-specsheets/RP-600M_Spec-Sheet_v01.pdf#page=1"
       ]
     },
     {
@@ -1197,7 +1197,7 @@ const systemCheckGear = {
         ]
       ],
       "note": "NAD specifies the same continuous output into 8 Ω and 4 Ω, with separate IHF dynamic ratings.",
-      "url": "https://nadelectronics.com/wp1.nadelectronics.com/wp-content/uploads/2018/05/NAD_C316BEEV2_Data_Sheet.pdf"
+      "url": "https://nadelectronics.in/wp-content/uploads/2024/01/NAD_C316BEEV2_Data_Sheet.pdf#page=3"
     },
     {
       "model": "Onkyo TX-8220",

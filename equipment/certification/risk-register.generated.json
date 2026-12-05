@@ -8,8 +8,8 @@
     "high": 295,
     "medium": 103,
     "lower": 135,
-    "grandfathered": 186,
-    "certified": 347,
+    "grandfathered": 184,
+    "certified": 349,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -443,12 +443,12 @@
         "amp"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "8ff2160cef315ff3"
+      "fingerprint": "a856790ba454768a"
     },
     {
       "id": "legacy/amp/onkyo-tx-8220",
@@ -1368,12 +1368,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "f427b1ea88abf405"
+      "fingerprint": "a75f9c796ec6a564"
     },
     {
       "id": "legacy/speaker/paradigm-monitor-se-6000f",
@@ -1931,9 +1931,9 @@
       "baseline": "new",
       "certification": "certified",
       "recommendationStatus": "certified_for_evaluated_use",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "6e96d55a2fdb585c"
+      "fingerprint": "b42f5a9d52aeeca1"
     },
     {
       "id": "research/amp/fosi-audio-bt20a-max",
@@ -3515,7 +3515,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 2,
-      "fingerprint": "66ddb559c846ddeb"
+      "fingerprint": "043b13abfc6f5cde"
     },
     {
       "id": "research/speaker/kanto-yu-passive-4",
@@ -3527,9 +3527,9 @@
       "baseline": "new",
       "certification": "certified",
       "recommendationStatus": "certified_for_evaluated_use",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 2,
-      "fingerprint": "5fc3f1ec5738fcf4"
+      "fingerprint": "5172277e70d4d90a"
     },
     {
       "id": "research/speaker/kanto-yu-passive-5",
@@ -3541,9 +3541,9 @@
       "baseline": "new",
       "certification": "certified",
       "recommendationStatus": "certified_for_evaluated_use",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 2,
-      "fingerprint": "0a13b810929d588d"
+      "fingerprint": "d117f4ed37f3834c"
     },
     {
       "id": "research/speaker/kanto-yu2",
@@ -3557,7 +3557,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 1,
-      "fingerprint": "443f45ae9c1681b4"
+      "fingerprint": "aa4798d9ab26d04a"
     },
     {
       "id": "research/speaker/kanto-yu4",
@@ -4748,7 +4748,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "84fab5d8ffa07244"
+      "fingerprint": "abb0549336611aa7"
     },
     {
       "id": "research/headphone/fiio-ft1-pro",
@@ -4818,7 +4818,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 2,
-      "fingerprint": "aeef5bdaba591e87"
+      "fingerprint": "1d65240ae20f1952"
     },
     {
       "id": "research/headphone/hifiman-he400se",
@@ -4832,7 +4832,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 3,
-      "fingerprint": "f7e488ef0d11cbe5"
+      "fingerprint": "dbdff8dbcf306329"
     },
     {
       "id": "research/headphone/hifiman-sundara",
