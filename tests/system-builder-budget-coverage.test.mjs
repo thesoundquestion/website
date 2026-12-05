@@ -5,6 +5,7 @@ import {createContext,runInContext} from 'node:vm';
 import {BUILDER_ONLY_SPEAKERS,builderOnlySpeakerFor} from '../system-builder/supplemental-speakers.mjs';
 import {CANADIAN_PAIR_PRICE_OBSERVATIONS,priceContextFor,broadActivePromotionFor} from '../system-builder/market-price-context.mjs';
 import {shortlistSpeakersForOwnedAmplifier} from '../system-builder/owned-amp-speakers.mjs';
+import {internationalPriceContextFor,corroboratedInternationalPairPriceFor} from '../system-builder/international-price-context.mjs';
 import {ownerEvidenceFor} from '../system-builder/owner-evidence.mjs';
 import {soundProfileFor} from '../system-builder/sound-profiles.mjs';
 
@@ -90,7 +91,10 @@ test('an expired regular price leaves the Atom and its retailer links available'
 test('UK regions use sterling references, not Canadian promotions or converted CAD prices',()=>{
   assert.equal(broadActivePromotionFor('Paradigm Monitor SE Atom','US','USD','2026-11-12'),null);
   const r=leads({region:'GB',currency:'GBP',budget:250});
-  assert.ok(r.selected.some(x=>x.title==='Q Acoustics 3020i'&&x.subtotal===199));
+  assert.equal(corroboratedInternationalPairPriceFor('Q Acoustics 3020i','GB','GBP'),null);
+  assert.equal(internationalPriceContextFor('Q Acoustics 3020i','GB','GBP').regular.length,1);
+  assert.ok(r.selected.every(x=>x.title!=='Q Acoustics 3020i'||x.subtotal===null));
+  assert.ok(r.selected.some(x=>x.subtotal===null&&x.pricingStatus==='regional_price_missing'));
   assert.ok(r.selected.some(x=>x.title==='Wharfedale Diamond 12.1'&&x.subtotal===249));
   assert.ok(r.selected.every(x=>x.pricingCurrency==='GBP'));
 });
