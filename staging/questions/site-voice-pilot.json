@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "status": "Owner-directed site-wide editorial overhaul, initial entry-route calibration. Preview only; not approval.",
+  "patches": [
+    {
+      "path": "index.html",
+      "id": "home-opening",
+      "before": "You don't need to know a thing about audio equipment to love music. But why does one recording move you, why do two speakers sound different, and when is more expensive gear actually worth it? Follow the sound from the moment it's made to the moment you hear it, and discover what shapes the experience along the way.",
+      "after": "Ever put on a song you know pretty well and think, what is it about this recording that sounds so good? Or listen to the same song somewhere else and wonder why it sounds so different? That's what we're here to explore. We'll follow the music from the microphone to your ears, and figure out what all that stuff in between is actually doing. You don't need to know a thing about audio gear to get started.",
+      "preserve": "Shared listening experience, novice invitation, full signal-chain premise; no invented personal anecdote."
+    },
+    {
+      "path": "decoder/index.html",
+      "id": "lessons-opening",
+      "before": "For those about to rock, or simply trying to understand a favourite recording, these are clear, everyday explanations for newcomers and experienced listeners alike. Read a quick recap, explore a practical example, or dig into measurements, sources and what they can actually prove. No course or previous knowledge required.",
+      "after": "Say you're looking at a pair of speakers and the specs list a whole pile of numbers. Knowing what those numbers mean is one thing. Knowing what they might mean when you sit down and listen to music is something else. That's what these lessons are for. Start with the basics, jump to something you're curious about, or get into the measurements if you want to go a little deeper.",
+      "preserve": "Newcomer and refresher entry, optional depth, practical meaning of specifications; retain all course links."
+    },
+    {
+      "path": "decoder/index.html",
+      "id": "lessons-evidence",
+      "before": "We distinguish established principles from published specifications, illustrative examples, measurements and personal listening impressions. Technical detail is available when you want it, not required to get the main answer.",
+      "after": "We'll look at what the specs tell us, what we can measure, and what we might actually hear. Those aren't necessarily the same thing. And whether you prefer the sound is a separate question. We'll keep the technical detail there for when you want it.",
+      "preserve": "Distinguish spec, measurement, audibility and preference; preserve explicit illustration labels and methodological notes in individual lessons."
+    },
+    {
+      "path": "labs/index.html",
+      "id": "labs-opening",
+      "before": "Whether your playlist leans toward Dancing Queen or heavy guitar riffs, understanding audio is one thing. Hearing the result is another. Our listening labs use real musical performances, deliberate production choices and carefully explained comparisons to explore what changes the sound.",
+      "after": "We can talk about what changes the sound all day, but what does that actually sound like? Whether it's Dancing Queen or a big guitar riff, try listening to the examples here. We've used real performances and deliberate changes to the audio so you can hear the difference for yourself and explore what might be causing it.",
+      "preserve": "Musical reference, real performances, deliberately changed audio, comparison purpose. No statement that everyone can discriminate."
+    },
+    {
+      "path": "labs/index.html",
+      "id": "labs-abx",
+      "before": "The ABX Lab brings blind-listening games together in one place: Training, Challenge and Advanced. They are for curiosity, enjoyment and community discussion, not a scientific test of your hearing.",
+      "after": "Curious whether you can tell two versions apart without knowing which is which? Try the ABX Lab. You can start with Training or try the Challenge and Advanced games. It's a way to have a little fun and learn about listening comparisons, not a scientific test of your hearing.",
+      "preserve": "All three modes and nonclinical, nonscientific qualification; no cues about identities."
+    },
+    {
+      "path": "tools/index.html",
+      "id": "tools-opening",
+      "before": "Specifications matter most when they help answer a real question. A bigger number that doesn't solve your problem isn't an upgrade. Choose the tool that fits what you're trying to learn. They're free to use, and you don't need an account.",
+      "after": "Let's say you've got an amp and a pair of speakers, and you're wondering whether they work well together. Or maybe you're putting a system together from scratch. These tools help you make sense of the specs and figure out what you actually need. You might find you've already got it. They're free to use, and you don't need an account.",
+      "preserve": "Practical selection, no-purchase outcome, free use and no account requirement."
+    },
+    {
+      "path": "library/index.html",
+      "id": "library-opening",
+      "before": "Find the free handbook, the technical and listening glossaries, curated music notes, hands-on MP3 and blind listening tests, and explanations behind the experiments. For the best of both worlds, each reference connects the explanations with practical lessons or listening examples.",
+      "after": "Ever come across an audio term or a spec and wonder what the heck it means? Or want to know a little more about how we put an experiment together? This is where you can find the free handbook, glossaries, music notes and listening comparisons, along with the explanations and references behind them. There's no need to read it all at once. Come back when something makes you curious.",
+      "preserve": "All existing reference types retained; explicit MP3 and blind test labels remain on corresponding cards."
+    },
+    {
+      "path": "about/index.html",
+      "id": "about-opening",
+      "before": "Music passes through performances, recording choices, formats, electronics, speakers and rooms before you experience it. We explore what happens along the way, why it matters, and how to understand the science without getting buried in technical language.",
+      "after": "Think about everything that happens between somebody playing a note and you hearing it in your living room. The recording, the mix, the format, the amp, the speakers and the room can all have a part in what you hear. We're interested in figuring out what each of those things does, what difference it might make, and what that means for people like you and me who just enjoy listening to music.",
+      "preserve": "End-to-end signal chain and beginner-friendly mission; no new biographical claims."
+    }
+  ]
+}

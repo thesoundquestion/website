@@ -104,3 +104,17 @@ test('trim pilot uses exact source text and preserves anchors, existing links an
   }
   assert.equal(pages.size,7);
 });
+
+test('site-wide voice calibration patches preserve exact anchors, links, scripts and markup outside selected prose',async()=>{
+  const {applyTrim}=await import('../scripts/questions-preview-trim.mjs');
+  const plan=JSON.parse(read('staging/questions/site-voice-pilot.json'));
+  const pages=new Map();
+  for(const patch of plan.patches){
+    const original=pages.get(patch.path)||read(patch.path);
+    const next=applyTrim(original,patch);
+    assert.notEqual(next,original);
+    assert.equal(next.replace(patch.after,patch.before),original);
+    pages.set(patch.path,next);
+  }
+  assert.equal(pages.size,6);
+});

@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {validateCatalogue,renderIndex,renderQuestion} from './questions-preview-model.mjs';
 import {integratePreview} from './questions-preview-integration.mjs';
 import {applyTrimPreview} from './questions-preview-trim.mjs';
+import {applyVoicePreview} from './questions-preview-voice.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const original = path.join(root,'site-dist');
 const output = path.join(root,'staging','questions-preview-output');
@@ -36,6 +37,8 @@ for (const a of doc.articles) {
 for(const name of ['questions-preview.css','questions-preview.mjs','questions-integration.css']) cpSync(path.join(assets,name),path.join(output,'assets',name));
 const trim=applyTrimPreview(output,doc,JSON.parse(readFileSync(path.join(assets,'lesson-trim-pilot.json'),'utf8')));
 console.log('Preview-only lesson trim pilot:',JSON.stringify(trim));
+const voice=applyVoicePreview(output,JSON.parse(readFileSync(path.join(assets,'site-voice-pilot.json'),'utf8')));
+console.log('Preview-only editorial voice pilot:',JSON.stringify(voice));
 const integration=integratePreview(output,doc,JSON.parse(readFileSync(path.join(assets,'lesson-links.json'),'utf8')));
 console.log('Preview-only navigation and lesson links:',JSON.stringify(integration));
 console.log('Questions preview: '+doc.articles.length+' candidate articles, '+output+' (not production output)');
