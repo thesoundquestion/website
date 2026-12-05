@@ -700,6 +700,66 @@
         "amplifier-speaker-matching"
       ],
       "preserve": "Preserve model/era/application variation in substance, relative speaker-room influence and conditional clean-output comparison; list distinct possible amplifier mechanisms; avoid repeating brand labels."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP02-reference-default",
+      "before": "The lesson adds 7 dB to System Check’s 80 dB average and 95 dB peak defaults. The 15 dB gap stays the same, and the setup asks for about five times the power.",
+      "after": "This lesson uses an illustrative 80 dB average and 95 dB peak starting point, then adds 7 dB to both. The 15 dB gap stays the same, and the setup asks for about five times the power. These are calculation examples, not recommended listening levels.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Preserve original 80/95 and 87/102 example assumptions and fivefold power comparison; remove inaccurate claim about live calculator defaults."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS05-soundcard-example",
+      "before": "For your system, a PC with an X-Fi Titanium HD feeding an amplifier through its RCA outputs already contains the required DAC. You would need a separate converter only for a specific feature, connectivity or measurable performance reason, not because the converter is inside a computer.",
+      "after": "A sound card's analogue line outputs already provide the conversion. A separate DAC may help with a particular connection or performance limitation, not simply because the existing converter is inside a computer. <a href=\"/questions/external-dac/\">Check whether another DAC would help</a>.",
+      "related": [
+        "external-dac"
+      ],
+      "preserve": "Preserve the actual conversion and conditional upgrade principle; remove personalized model assumption and refer to supported Question."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS04-phono-link",
+      "before": "<a href=\"/system-builder/vinyl/\">Check your own turntable and phono connections in the Listening Builder.</a>",
+      "after": "<a href=\"/system-builder/vinyl/\">Check your turntable and phono connections in the Vinyl Builder.</a> Not sure whether you need another phono stage? <a href=\"/questions/phono-preamp/\">Start with the phono preamp question</a>.",
+      "related": [
+        "phono-preamp"
+      ],
+      "preserve": "Preserve Builder route and safety advice; add the migrated decision article."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-codec-link",
+      "before": "Wi-Fi/Ethernet can carry lossless digital audio streams. Bluetooth audio often involves lossy codecs, but the exact result depends on the devices and codec. The connection method alone does not tell you whether two releases use the same master.",
+      "after": "Wi-Fi and Ethernet can carry lossless digital audio. Bluetooth often uses lossy codecs; the result depends on the devices and codec. Neither connection establishes which master you're hearing. <a href=\"/questions/lossless-audibility/\">What could you hear from a different encode?</a>",
+      "related": [
+        "lossless-audibility"
+      ],
+      "preserve": "Retain transport/codec/master distinction; no separate streamer article added."
+    },
+    {
+      "lesson": "speaker-drivers",
+      "id": "DR03-history",
+      "before": "<h3>What about those huge 1970s cabinets covered in tweeters and horns?</h3>\n<p>Vintage hobbyists sometimes use the informal and often derogatory nickname <strong>“Kabuki speakers”</strong> for elaborate multi-driver cabinets, particularly some Japanese models from the 1960s and 1970s. It's <strong>not a formal engineering category</strong> or a reliable verdict on a manufacturer, country of origin or individual loudspeaker. A super-tweeter, horn, extra midrange or level control is only worthwhile if it contributes to the intended acoustic result.</p>\n<p>Driver-count marketing was questioned even in a 1977 <em>Stereo Review</em> discussion. But dismissing every elaborate vintage speaker would make the opposite mistake. Some listeners enjoy them, and some elaborate designs are well engineered. What matters is how the <em>complete speaker</em> measures and behaves, not whether its grille conceals two drivers or ten.</p>",
+      "after": "<h3>Does an elaborate cabinet tell us how well it plays?</h3>\n<p>Driver-count marketing was questioned in a 1977 <em>Stereo Review</em> discussion. That doesn't make elaborate vintage designs inherently poor. Some listeners enjoy them, and additional drivers may serve a useful acoustic purpose. Compare the complete speaker's response, coverage and clean output rather than judging by the number of drivers or its age.</p>",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Remove derogatory nickname from the main lesson; preserve dated historical attribution, underlying distinction and source links in optional references."
+    },
+    {
+      "lesson": "mastering-dynamic-range",
+      "id": "MD03-spotify-scope",
+      "before": "Spotify documents <strong>−14 LUFS</strong> in Normal mode on supported clients, plus Premium Quiet at −19 and Loud at −11. It normally uses a shared adjustment for an album played in order and track-by-track adjustments for playlists or shuffle. Available peak room can limit how far Normal raises a quiet track. Loud mode can apply a limiter during playback. Spotify says normalization is skipped on its web player and third-party devices such as some TVs and speakers.",
+      "after": "Spotify documents <strong>−14 LUFS</strong> in Normal mode, with Premium Quiet at −19 and Loud at −11. Album playback can retain relative track levels; shuffle and playlists use track-level adjustment. Peak room can limit gain in Normal, while Loud can apply limiting. Spotify says the web player and third-party devices do not use normalization. These settings apply to compressed and lossless audio on supported clients; check the current device and settings.",
+      "related": [
+        "mastering-vs-format"
+      ],
+      "preserve": "Verified current Spotify artist documentation on 2026-12-05; retain reference targets and device/album/limiter caveats, add explicit format independence."
     }
   ]
 }
