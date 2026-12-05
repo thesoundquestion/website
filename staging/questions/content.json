@@ -15,8 +15,7 @@
         "home theatre"
       ],
       "answer": [
-        "Say you've got an AV receiver hooked up to two speakers, and music is pretty much all you use it for. Would replacing it with a stereo amp make a difference?",
-        "Maybe. The number of speakers the amp can run doesn't tell us which will sound better in your system. We need to look at how much work the amp is doing and what happens to the signal along the way."
+        "Not necessarily. If your receiver has enough clean power for the speakers you're using, a dedicated stereo amp isn't automatically going to sound better. Check what happens to the signal in each setup, including room correction, bass management and the load the amplifier is driving."
       ],
       "sections": [
         {
@@ -105,8 +104,7 @@
         "speaker compatibility"
       ],
       "answer": [
-        "You've found a pair of speakers you like, but the amplifier says 8 ohms and the speakers say 4. Is that going to be a problem?",
-        "Possibly. Start by checking whether the amplifier is designed to handle that speaker load. Then figure out whether it can provide enough clean output for how far away you sit and how loud you listen. Those are two different questions."
+        "Start with two separate questions: can the amp safely handle the speaker's electrical load, and can it deliver enough clean output for your listening distance and volume? A 4-ohm speaker and an amp marked 8 ohms deserve a closer look at the actual specifications."
       ],
       "sections": [
         {
@@ -200,8 +198,7 @@
         "phono gain"
       ],
       "answer": [
-        "If your turntable is playing through the phono input on your amp, you've already got a phono preamp in the chain. It doesn't have to be a separate box.",
-        "A separate one might be useful if the built-in stage doesn't suit your cartridge, has a noise or overload problem, or doesn't give you the connections or adjustments you need."
+        "If you're playing records through a suitable phono input on your amp, you've already got a phono stage. It doesn't need to be a separate box. Another one may help if you have a cartridge mismatch, noise, overload or a need for different connections and adjustments."
       ],
       "sections": [
         {
@@ -292,8 +289,7 @@
         "digital player"
       ],
       "answer": [
-        "If two CD players read the same disc, shouldn't they sound the same? It depends a little on which part of the player you're using.",
-        "A CD player with red and white analogue outputs is doing two jobs. It's reading the disc and turning that digital information into an electrical signal your amp can use. If you connect its digital output to an external DAC, you're giving the second job to another piece of equipment."
+        "Two CD players can sound different, particularly through their analogue outputs. The player reads the disc, converts the digital data and delivers an analogue signal. Use a digital output into the same external DAC and you're comparing the disc-reading and digital-output parts instead."
       ],
       "sections": [
         {
@@ -388,8 +384,7 @@
         "calibration"
       ],
       "answer": [
-        "You run your receiver's room calibration, put on a favourite album and find that the sound is different. Maybe the bass is better behaved, but the guitars don't sound quite the way you remember.",
-        "Room correction can help, but the fact that it's called correction doesn't mean every adjustment will suit your room, equipment or preference. Look at what the system changed before deciding whether to leave it on."
+        "Room correction can change the tonal balance, timing and bass at your seat. Whether those changes suit you depends on the room, equipment and settings. If the guitars don't sound quite right after calibration, look at what changed before deciding whether to leave it on."
       ],
       "sections": [
         {
@@ -479,8 +474,7 @@
         "record distortion"
       ],
       "answer": [
-        "You've got a record that sounds pretty good until the last song on the side, when the cymbals or vocals start sounding rough. That's often described as inner-groove distortion.",
-        "The inside grooves do present a different tracing challenge, but that doesn't mean every bit of distortion you hear near the label has the same cause."
+        "The last song on a side sits nearer the centre of the record, where the groove travels more slowly past the stylus. That makes some sounds harder to trace. Alignment, tracking, wear and the recording itself can also contribute, so don't assume every rough-sounding last track has the same cause."
       ],
       "sections": [
         {
@@ -557,8 +551,7 @@
         "balanced output"
       ],
       "answer": [
-        "Your phone, computer or audio interface already has some way of driving wired headphones if it has a headphone output. The question isn't whether headphones need amplification. It's whether the one you're using is suitable.",
-        "If your headphones play comfortably at the level you want, without audible noise or signs that the output is struggling, a more powerful headphone amp doesn't automatically improve the sound."
+        "If your headphones play comfortably from the jack you've got, without audible noise or signs that the output is struggling, more maximum power may not help. A separate amp is useful when the existing output can't properly drive the headphones or you need different features."
       ],
       "sections": [
         {
@@ -651,8 +644,7 @@
         "budget"
       ],
       "answer": [
-        "It's tempting to work your way through the system replacing one thing at a time. But before you do, what are you trying to change? More bass? Cleaner loud passages? A quieter background? A sound you enjoy a little more?",
-        "Those don't all point to the same component. You may get more out of what you already own by figuring out where the problem begins."
+        "Start with the thing you want to change. More bass, cleaner loud passages and a quieter background don't necessarily point to the same component. You may get more out of what you already own by working out where the problem begins."
       ],
       "sections": [
         {
@@ -755,8 +747,7 @@
         "recording quality"
       ],
       "answer": [
-        "Put on a favourite album on vinyl, CD and streaming, and you might notice differences before you've changed a single piece of equipment. But are you comparing the same version of the music?",
-        "The format is one part of the chain. The recording, mix, master, playback level and equipment can all contribute. A format comparison doesn't tell us which of those changed unless we control them."
+        "The format is only one part of the chain. A favourite album on CD, vinyl and streaming may use different masters. The recording, mix, mastering, playback level and gear can all contribute to what you hear. Unless we control those variables, we can't put the difference down to the format alone."
       ],
       "sections": [
         {
@@ -851,8 +842,7 @@
         "multiple subs"
       ],
       "answer": [
-        "If one chair has plenty of bass and the next one sounds thin, another subwoofer might help. But if you simply put a second box wherever it fits and turn it on, you may make some of those differences worse.",
-        "There are two separate goals here: more available bass output, and more consistent bass around the room. They don't necessarily call for the same placement."
+        "A second sub can help even out the bass across different seats, or give you more clean output. Those are two separate goals. Where you put the subs and how you adjust them matters; simply adding another one can make some cancellations worse."
       ],
       "sections": [
         {
@@ -936,8 +926,7 @@
         "LFE"
       ],
       "answer": [
-        "You add a subwoofer, the bottom end fills out, and now your speakers don't have to work as hard. That's the idea, anyway. It depends on how the system is set up.",
-        "If the main speakers are still receiving the same bass signal as before, adding a sub doesn't automatically relieve them of that work. You may have more bass in the room, but the mains are still trying to play their original signal."
+        "Not unless the setup actually reduces the bass sent to your main speakers. If they still receive the same full-range signal, they're still doing the same work even if a sub fills out the bottom end."
       ],
       "sections": [
         {
@@ -1028,8 +1017,7 @@
         "power meter"
       ],
       "answer": [
-        "You've got a 100-watt amp and the volume knob is at twelve o'clock. Does that mean you're using 50 watts? No. The volume knob isn't a power meter.",
-        "It changes the level of the signal going through the amp. What comes out depends on the recording, the source's output, the amp's gain, how the control behaves and the speaker load."
+        "No. Twelve o'clock on a 100-watt amp doesn't mean you're using 50 watts. The volume control adjusts the signal level; actual output depends on the recording, source level, amplifier gain, control design and speaker load."
       ],
       "sections": [
         {
@@ -1118,8 +1106,7 @@
         "hiss"
       ],
       "answer": [
-        "There's a low hum coming through the speakers even though nothing is playing. Before replacing the amp or buying another cable, find out whether the noise is coming through the speakers at all. A vibrating transformer in the equipment can make a mechanical hum of its own.",
-        "If it's coming from the speakers, the noise could be entering through a source or connection, or it could originate inside the amp. Those are different problems."
+        "First work out whether the hum is coming through the speakers or from the equipment itself. A transformer can make a mechanical hum. Noise through the speakers could come from a source, a connection or inside the amp. Those are different problems."
       ],
       "sections": [
         {
@@ -1190,8 +1177,7 @@
         "audibility"
       ],
       "answer": [
-        "You've listened to two pieces of gear and thought they sounded different. Then you try a blind comparison and can't reliably tell them apart. What does that mean?",
-        "It means you haven't demonstrated that you can identify the difference under those test conditions. It doesn't mean you're a bad listener, or that every possible difference between the devices has been ruled out."
+        "It means you haven't demonstrated that you can identify the difference under those test conditions. It doesn't rule out every possible difference, and it doesn't tell you whether you're a good or bad listener."
       ],
       "sections": [
         {
@@ -1273,8 +1259,7 @@
         "DSP vs treatment"
       ],
       "answer": [
-        "Room correction changes the signal going to the speakers. Acoustic treatment changes what happens to sound after it leaves them. Both can help with the balance at your chair, but they aren't interchangeable.",
-        "Before covering the walls in panels or asking your receiver to correct everything, work out whether the problem is a frequency imbalance, a reflection, excessive decay or a difference between listening positions."
+        "Room correction changes the signal going to the speakers. Acoustic treatment changes what happens to sound after it leaves them. Both can help, but they aren't interchangeable. Work out whether the problem is a frequency imbalance, reflection, excessive decay or a difference between seats."
       ],
       "sections": [
         {
@@ -1360,8 +1345,7 @@
         "power requirements"
       ],
       "answer": [
-        "A 100-watt amp isn't automatically better than a 50-watt amp. If both can comfortably deliver the output your speakers need for your music, the larger number alone doesn't buy you better sound.",
-        "Start with how loud the speakers need to play, how efficiently they turn electrical input into sound, how far away you sit and how demanding their electrical load is."
+        "A 100-watt amp isn't automatically better than a 50-watt amp. What matters is whether the amp can cleanly deliver the output your speakers need, given their sensitivity, electrical load, listening distance and the peaks in your music."
       ],
       "sections": [
         {
@@ -1451,8 +1435,7 @@
         "USB DAC"
       ],
       "answer": [
-        "If you're already listening to digital music through an analogue amplifier or wired headphones, there is a digital-to-analogue converter somewhere in that path. You may not see a separate box, but the job is being done.",
-        "An external DAC can be useful. Whether it improves what you hear depends on what the current device is doing, and whether the replacement actually solves a limitation."
+        "You've already got a DAC somewhere in the digital-to-analogue playback chain. A separate one may be useful if it solves a limitation in the existing converter or analogue output, or provides features you need. The fact that it's another box doesn't make it an upgrade."
       ],
       "sections": [
         {
@@ -1546,8 +1529,7 @@
         "subwoofer disabled"
       ],
       "answer": [
-        "You press Pure Direct and the sound changes. Maybe the bass drops away, or the vocals move forward. Is that the amplifier sounding better with less stuff in the signal path?",
-        "It might be a difference in what the receiver is doing to the signal. Pure Direct isn't one universal circuit or set of settings, so the first thing to check is what that mode actually changes on your model."
+        "Pure Direct may change processing, tone controls, room correction or bass routing, depending on the model and input. If the bass drops away or vocals seem to move forward, find out which settings changed before attributing the sound to a shorter signal path."
       ],
       "sections": [
         {
@@ -1646,8 +1628,7 @@
         "SACD"
       ],
       "answer": [
-        "If you switch from a CD-quality stream to a high-resolution version of an album and it sounds better, you've had a listening experience worth investigating. But was it the extra sample rate or bit depth, or something else that changed?",
-        "Controlled research doesn't support a guarantee of an audible improvement. Some studies find little or no reliable discrimination under their conditions, while a broader review found a small overall ability to distinguish high-resolution paths."
+        "Sometimes, under particular conditions. Some controlled studies find little or no reliable discrimination, while a broader review found a small overall ability to distinguish high-resolution playback paths. A different master, filter or playback chain can also explain why two releases sound different."
       ],
       "sections": [
         {
@@ -1741,8 +1722,7 @@
         "amplifier character"
       ],
       "answer": [
-        "Someone tells you Class A sounds warmer and Class D sounds colder. Are they describing something they heard, or something every amplifier of that class will do?",
-        "Amplifiers of different classes can sound different, but the class letter alone doesn't establish the difference. It describes how the circuitry operates. What reaches your speakers depends on the whole design and how it's being used."
+        "Amplifiers of different classes can sound different, but Class A, AB or D doesn't come with a fixed sound signature. The letter describes how the circuitry operates. What reaches the speaker depends on the whole design, the load and how hard the amp is working."
       ],
       "sections": [
         {
@@ -1832,8 +1812,7 @@
         "speaker upgrade"
       ],
       "answer": [
-        "You've got a pair of speakers you like, but they sound a little thin or the centre image seems to wander. Before replacing them, try moving them. A speaker's sound at your chair includes the room and the angle you're listening from.",
-        "Placement can produce a meaningful change without changing the equipment. It isn't guaranteed to solve every problem, but it's a useful place to start."
+        "Moving a speaker or your chair changes the balance of direct and reflected sound reaching your ears. If the bass is thin or the centre image wanders, placement is worth trying before replacing the speakers. It won't solve every problem, but it costs nothing to experiment."
       ],
       "sections": [
         {
@@ -1915,8 +1894,7 @@
         "lossy audio"
       ],
       "answer": [
-        "A lossless file keeps the original digital samples intact when decoded. An MP3 is designed to use less data by removing or approximating information based on how we hear sound. They aren't identical by design.",
-        "Whether you can hear a difference is another question. It depends on the encoding settings, the music and your listening conditions. A good lossy encode may be difficult to distinguish, but that isn't a guarantee for every track or listener."
+        "Sometimes. Lossless preserves the original digital samples; MP3 discards or approximates information to make the file smaller. A good lossy encode may be difficult to distinguish from its source, depending on the encoder, settings, music, listener and comparison."
       ],
       "sections": [
         {
@@ -1998,8 +1976,7 @@
         "music vs home theatre"
       ],
       "answer": [
-        "You'll often hear that a sealed sub is better for music and a ported sub is better for movies. But the cabinet type doesn't tell us whether the bass will sound tight or boomy at your chair.",
-        "The enclosure changes how the driver and air work together. What matters in practice is the resulting response, clean output, behaviour near its limits and how the sub blends with the rest of the system."
+        "The cabinet type alone doesn't tell us whether the bass will sound tight or boomy at your chair. Look at the response, clean output, behaviour near the sub's limits and how it blends with the main speakers. A good sealed or ported design can work well for music."
       ],
       "sections": [
         {
@@ -2070,8 +2047,7 @@
         "bridged amplifier"
       ],
       "answer": [
-        "You've got an older stereo amp with no subwoofer jack. Does that mean you can't add a powered sub? Not necessarily.",
-        "Some amps have a suitable volume-controlled pre-out, and some subs accept a compatible speaker-level signal. The important part is finding a connection that both manufacturers support, not just finding a cable with plugs that fit."
+        "Yes, if you've got a compatible connection. Some amps have a suitable volume-controlled pre-out, and some subs accept speaker-level input. Check what both manufacturers support before connecting anything."
       ],
       "sections": [
         {
@@ -2145,8 +2121,7 @@
         "listening preference"
       ],
       "answer": [
-        "If one speaker has a smoother frequency response than another, does that tell us which one you'll enjoy more? Measurements can tell us a great deal about how equipment reproduces sound. They can even help predict preferences across groups of listeners.",
-        "But your own preference depends on more than one line on a graph. We need to separate what changed, whether you can hear it and whether you like it."
+        "Measurements tell us a great deal about how equipment reproduces sound, and some can help predict preferences across groups of listeners. They don't guarantee your individual preference. Separate what changed, whether you can hear it and whether you like it."
       ],
       "sections": [
         {
