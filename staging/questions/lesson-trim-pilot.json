@@ -87,11 +87,11 @@
       "lesson": "amplifier-power",
       "id": "AP02-low-power",
       "before": "Short listening distances, moderate volume, and <a href=\"/decoder/speaker-sensitivity/\">high-sensitivity speakers</a> may allow a good lower-power amplifier to play cleanly with plenty of reserve. If it already maintains sufficiently low distortion, noise and load stress through the required peaks, more wattage generally does not make the music inherently more detailed.",
-      "after": "With a short listening distance, moderate level and <a href=\"/decoder/speaker-sensitivity/\">high-sensitivity speakers</a>, a small amp may have plenty of reserve. More watts don't inherently add detail if the existing amp handles the peaks cleanly. See <a href=\"/questions/amplifier-power/\">how much power you actually need</a>.",
+      "after": "With a short listening distance, moderate level and <a href=\"/decoder/speaker-sensitivity/\">high-sensitivity speakers</a>, a small amp may have plenty of reserve. More watts don't inherently add detail if the existing amp handles the load and peaks cleanly, without audible noise. See <a href=\"/questions/amplifier-power/\">how much power you actually need</a>.",
       "related": [
         "amplifier-power"
       ],
-      "preserve": "Keep conditions and no automatic detail claim; destination explains headroom and load."
+      "preserve": "Keep conditions and no automatic detail claim; destination explains headroom and load. Explicitly retains the original load capability and noise conditions."
     },
     {
       "lesson": "amplifier-power",
@@ -668,6 +668,38 @@
         "upgrade-first"
       ],
       "preserve": "Keep A-S3200 feature list, AHB2 low-noise/distortion design distinction, Cary SLM-100 source and separate loading-versus-harmonic explanation verbatim in optional detail. Existing bench tests and practical bridge remain."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR04-room-next",
+      "before": "For bass peaks and room placement, see the upcoming room-acoustics lesson.",
+      "after": "For bass peaks and room placement, see <a href=\"/questions/speaker-placement/\">what moving the speakers changes</a> and <a href=\"/questions/room-correction/\">what room correction can do</a>.",
+      "related": [
+        "speaker-placement",
+        "room-correction"
+      ],
+      "preserve": "Replaces stale future-lesson promise with two existing candidate routes; no alteration to the 12 × 15 ft model, controls or assumptions."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR05-pairing-bridge",
+      "before": "<p><strong>Preserve the speaker’s balance.</strong> For reference listening, start with a quiet amplifier whose <a href=\"/decoder/amplifier-power/#compare\">output holds up into the speaker’s load</a> and that has enough <a href=\"/decoder/amplifier-power/#headroom\">headroom for your loudest peaks</a>. A <a href=\"https://www.stereophile.com/content/cary-audio-design-slm-100-monoblock-power-amplifier-measurements\">frequency-response test into a speaker-like load</a> can show whether the amp changes the balance. That helps keep the loudspeaker’s own balance from being altered by the amplifier's varying output into its load. Check measured <a href=\"/decoder/speaker-impedance/\">impedance and phase</a>, <a href=\"/decoder/speaker-sensitivity/\">sensitivity</a>, and listening distance before picking the amp. The original RP-600M, for example, measured about 3.5 Ω at its minimum in Stereophile’s test.</p>\n<p><strong>Understand where a tonal change can come from.</strong> A speaker's impedance changes with frequency. Most low-output-impedance amplifiers deliver nearly the same voltage across those changes. An amplifier with appreciable output impedance can deliver a little more voltage where the speaker's impedance is higher and less where it is lower. That can subtly reshape the tonal balance.</p>\n",
+      "after": "<p>If you want to hear the speaker's own balance, start with a quiet amp whose <a href=\"/decoder/amplifier-power/#compare\">output holds up into the speaker's load</a> and has enough <a href=\"/decoder/amplifier-power/#headroom\">headroom for musical peaks</a>. Check <a href=\"https://www.stereophile.com/content/cary-audio-design-slm-100-monoblock-power-amplifier-measurements\">measured response into a speaker-like load</a>, <a href=\"/decoder/speaker-impedance/\">impedance and phase</a>, <a href=\"/decoder/speaker-sensitivity/\">sensitivity</a> and your listening distance. The original RP-600M, for example, measured about 3.5 Ω at its minimum in Stereophile's test.</p>\n<p>Some listeners prefer a different balance. An amplifier with appreciable output impedance can deliver relatively more voltage where the speaker's impedance is higher and less where it's lower. A low-output-impedance amplifier holds the voltage nearly constant. The following examples show the interaction; <a href=\"/questions/amplifier-speaker-matching/\">amp and speaker matching</a> explores what it means for choosing gear.</p>\n",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Keep all original links, RP-600M measured minimum, reference-listening goal and load-dependent voltage explanation; distinguish preference from fidelity. Entire four-case graph, calculation and EQ demonstration remain byte-identical."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR06-reputation-summary",
+      "before": "<p><strong>Why these shortcuts need caution:</strong> A brand may sell products with different drivers, amplifiers, eras, processing and intended audiences. A speaker's frequency response and its interaction with the room often contribute more to perceived tonal character than the badge on an otherwise well-behaved amplifier. Level-matched, competently engineered solid-state amplifiers operated within their clean limits can sound extremely similar, whereas specific amplifiers may differ because of output impedance, frequency response, noise, distortion spectrum, clipping behaviour or interactions with real speaker loads.</p>",
+      "after": "<p>A manufacturer may make very different products for different uses. With well-behaved solid-state amps at matched levels and within their clean limits, the speaker and room can have much more influence on tonal balance. Specific amps can still differ in response, output impedance, noise, distortion, clipping or behaviour into a real speaker load.</p>",
+      "related": [
+        "measurements-vs-listening",
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Preserve model/era/application variation in substance, relative speaker-room influence and conditional clean-output comparison; list distinct possible amplifier mechanisms; avoid repeating brand labels."
     }
   ]
 }
