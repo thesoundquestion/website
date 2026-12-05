@@ -125,7 +125,7 @@
         {
           "title": "What do those ohm numbers tell us?",
           "paragraphs": [
-            "A speaker doesn't present the same electrical load at every frequency. The number on the back is a nominal rating. Some notes can ask considerably more current of the amplifier than others.",
+            "A speaker doesn't present the same electrical load at every frequency. That number is a nominal (approximate) impedance rating, not a constant resistance. Some notes can ask considerably more current of the amplifier than others.",
             "For an ideal test resistance at the same voltage, a 4-ohm load draws twice the current of an 8-ohm load. A real speaker also has frequency-dependent electrical phase, so even its minimum impedance doesn't tell the whole story. Don't assume that every amplifier is safe with every 4-ohm speaker."
           ],
           "sources": [
@@ -308,7 +308,7 @@
         "digital player"
       ],
       "answer": [
-        "Two CD players can sound different, particularly through their analogue outputs. The player reads the disc, converts the digital data and delivers an analogue signal. Use a digital output into the same external DAC and you're comparing the disc-reading and digital-output parts instead."
+        "Two CD players can sound different, particularly through their analogue outputs. The player reads the disc, converts the digital data and delivers an analogue signal. Use a digital output into the same external digital-to-analogue converter (DAC) and you're comparing the disc-reading and digital-output parts instead."
       ],
       "sections": [
         {
@@ -585,7 +585,7 @@
           "title": "Why do some headphones need more drive?",
           "paragraphs": [
             "A high impedance rating doesn't automatically mean a headphone is hard to drive. How much sound it makes from an electrical signal (sensitivity) matters too, as do the voltage and current available. A sensitivity rating per volt isn't the same as one per milliwatt.",
-            "In one iFi ZEN CAN bench test, maximum output into 32 ohms was 1.58 W below 1% THD, compared with 0.425 W at 0 dB gain. The lower gain setting also had a better measured signal-to-noise ratio at the same reference output. More gain isn't automatically better, and these are test limits, not listening targets."
+            "In one iFi ZEN CAN bench test, maximum output into 32 ohms was 1.58 W below 1% total harmonic distortion (THD), compared with 0.425 W at 0 dB gain. The lower gain setting also produced less measured noise relative to the same reference signal. More gain isn't automatically better, and these are test limits, not listening targets."
           ],
           "sources": [
             "ifi",
@@ -774,14 +774,14 @@
         "recording quality"
       ],
       "answer": [
-        "The format is only one part of the chain. A favourite album on CD, vinyl and streaming may use different masters. The recording, mix, mastering, playback level and gear can all contribute to what you hear. Unless we control those variables, we can't put the difference down to the format alone."
+        "The format is only one part of the chain. A favourite album on CD, vinyl and streaming may use different masters (versions prepared for release). The recording, mix, mastering, playback level and gear can all contribute to what you hear. Unless we control those variables, we can't put the difference down to the format alone."
       ],
       "sections": [
         {
           "title": "The music may have changed before you pressed play",
           "paragraphs": [
             "A lossless stream can still sound different from your CD. A remaster can change the balance of instruments and the difference between quiet and loud passages; the same album title or artwork doesn't guarantee the same master.",
-            "Spotify documents loudness normalization for compressed and lossless playback on supported devices. Normal mode targets −14 LUFS, subject to available headroom when raising quieter tracks; Loud mode can apply limiting. A fixed gain change preserves internal dynamics, but limiting may change them. Check settings and edition."
+            "Spotify documents loudness normalization for compressed and lossless playback on supported devices. Normal mode targets −14 LUFS (a measure of programme loudness), subject to available headroom when raising quieter tracks; Loud mode can apply limiting. A fixed gain change preserves internal dynamics, but limiting may change them. Check settings and edition."
           ],
           "sources": [
             "level"
@@ -896,7 +896,7 @@
         {
           "title": "Start with the sub you have",
           "paragraphs": [
-            "Try practical positions for the existing sub and check more than one seat. If measuring separate sub responses for alignment, use a common timing reference. Adjust delay and gain if supported, then measure the combined result across the seats. Compare at similar overall levels.",
+            "Try practical positions for the existing sub and check more than one seat. If measuring separate sub responses for alignment, use the same timing reference for every sweep so you can compare when the sound arrives. Adjust delay and gain if supported, then measure the combined result across the seats. Compare at similar overall levels.",
             "If you're happy with the bass at one seat, more even coverage may not be your priority. Decide whether you want consistency elsewhere or the existing sub is running out of clean output. More power alone may do little for a deep cancellation."
           ],
           "sources": []
@@ -1061,7 +1061,7 @@
         {
           "title": "A little voltage goes a long way",
           "paragraphs": [
-            "Into the same ideal 8-ohm resistance, 10 V RMS is 12.5 W and 20 V RMS is 50 W. Doubling voltage quadruples power. That tells us nothing about the knob position.",
+            "Into the same ideal 8-ohm resistance, 10 volts RMS (the equivalent voltage for average power) delivers 12.5 watts and 20 volts RMS delivers 50 watts. Doubling voltage quadruples power. That tells us nothing about the knob position.",
             "Real volume controls are designed in different ways and some use gain changes rather than simple attenuation. Musical peaks also come and go. A quiet passage can use far less power than the next drum hit."
           ],
           "sources": [
@@ -1389,7 +1389,7 @@
         {
           "title": "Can too little power damage a speaker?",
           "paragraphs": [
-            "A small amplifier doesn't damage a speaker merely by being small. If you drive it past its clean limits, however, the output can clip, changing the waveform and energy delivered to the speaker. Sustained overload can be harmful.",
+            "A small amplifier doesn't damage a speaker merely by being small. If you drive it past its clean limits, however, the peaks of the electrical signal can flatten (clipping), adding distortion and potentially delivering more energy to the speaker, including its tweeter. Sustained overload can be harmful.",
             "A larger amp can damage speakers too, by exceeding their thermal or mechanical limits. A wattage ratio alone can't guarantee safety. Turn it down if the system is struggling; don't deliberately overload equipment to see where the limit is."
           ],
           "sources": [
@@ -1417,8 +1417,8 @@
         {
           "id": "clip",
           "title": "Danger, Low Power",
-          "url": "https://jblpro.com/en/site_elements/danger-low-power#page=6",
-          "note": "JBL technical discussion of overload, changed spectrum and speaker heating. No universal amplifier-to-speaker power ratio."
+          "url": "https://adn.harmanpro.com/site_elements/executables/19191_1571426813/JBL_TechNote_DangerLowPower_original.pdf",
+          "note": "JBL Professional technical note, sections 3–6 and page 3 figures: clipping changes delivered energy and adds harmonics; professional speaker sizing guidance depends on rating conditions and is not a universal safe wattage ratio."
         },
         {
           "id": "rating-conditions",
@@ -1470,14 +1470,14 @@
         "USB DAC"
       ],
       "answer": [
-        "You've already got a DAC somewhere in the digital-to-analogue playback chain. A separate one may be useful if it solves a limitation in the existing converter or analogue output, or provides features you need. The fact that it's another box doesn't make it an upgrade."
+        "You've already got a digital-to-analogue converter (DAC) somewhere in the chain that turns digital audio into an electrical sound signal. A separate one may be useful if it solves a limitation in the existing converter or analogue output, or provides features you need. The fact that it's another box doesn't make it an upgrade."
       ],
       "sections": [
         {
           "title": "What might really change?",
           "paragraphs": [
             "A different converter and analogue output stage may have a different signal level, noise, distortion or frequency response. Filter settings can change response near the top of the audio band, and a receiving input can load different outputs differently.",
-            "In Stereophile's Peachtree iDac bench test, the NOS filter gave a response about 1 dB down at 20 kHz with 44.1 kHz data. The same review found an approximately 18 dB lower noise floor when a dithered 1 kHz test at −90 dBFS changed from 16-bit to 24-bit data. Those are specific measured differences, not evidence that either is audible. The finished device matters more than its chip label."
+            "In Stereophile's Peachtree iDac bench test, the filter labelled NOS gave a response about 1 dB down at 20 kHz with 44.1 kHz data. The same review found an approximately 18 dB lower noise floor when a very quiet 1 kHz test signal (−90 dBFS), with dither applied, changed from 16-bit to 24-bit data. Those are specific measured differences, not evidence that either is audible. The finished device matters more than its chip label."
           ],
           "sources": [
             "mar",
@@ -1661,7 +1661,7 @@
         {
           "title": "What does high resolution change?",
           "paragraphs": [
-            "CD audio uses 44,100 samples per second per channel and 16-bit sample values. Higher sample rates can represent a wider frequency range; higher bit depths can allow lower quantization noise under appropriate conditions. Neither automatically changes the musical dynamics or adds detail to a recording that didn't contain it.",
+            "CD audio uses 44,100 samples per second per channel and 16-bit sample values. Higher sample rates can represent a wider frequency range; higher bit depths can allow less noise from rounding sample values under appropriate conditions. Neither automatically changes the musical dynamics or adds detail to a recording that didn't contain it.",
             "Different filters, conversion stages or masters can also change the output, so a comparison of two commercial releases is not necessarily a test of resolution alone.",
             "Proper reconstruction of a band-limited digital signal isn't a matter of drawing a line between the samples. A larger sample-rate number alone doesn't establish more open imaging or better separation. A 24-bit recording can give you more useful low-level precision and room for peaks during production; a released 24-bit version can't restore a musical peak removed in mastering."
           ],
@@ -1683,7 +1683,7 @@
         {
           "title": "Try to compare the resolution itself",
           "paragraphs": [
-            "Use the same master and a carefully prepared lower-resolution version with appropriate filtering and dither. Keep the playback path and level consistent, then try a blind comparison if you're interested in identifying a difference.",
+            "Use the same master and a carefully prepared lower-resolution version with appropriate filtering and dither (a small noise signal used when reducing bit depth). Keep the playback path and level consistent, then try a blind comparison if you're interested in identifying a difference.",
             "If the high-resolution release is the version you enjoy, play it. Just don't confuse choosing a preferred master with demonstrating that its sample rate or bit depth caused the preference."
           ],
           "sources": []
@@ -1755,7 +1755,7 @@
         {
           "title": "The differences that come with the design",
           "paragraphs": [
-            "Class A devices conduct throughout the signal cycle, Class AB devices share it with some overlap, and Class D uses switching. These approaches have different efficiency and heat trade-offs. Class D also has filtering and load behaviour to consider.",
+            "Class A output devices remain conducting throughout the signal cycle. In Class AB they share the signal with some overlap. Class D switches its output devices on and off rapidly and filters the resulting signal. These approaches have different efficiency and heat trade-offs. Class D also has filtering and load behaviour to consider.",
             "Those design choices create different engineering challenges. They don't require every implementation to have a particular frequency response or distortion spectrum."
           ],
           "sources": [
@@ -1851,7 +1851,7 @@
           "title": "Why moving a speaker can change bass",
           "paragraphs": [
             "Sound reflects off the walls, floor and ceiling. A reflected note can arrive out of step with the direct sound and partly cancel it. Moving the speaker or your chair can change that relationship.",
-            "In a simplified example, a speaker's acoustic centre about 3.3 ft from a rigid rear wall can create a first cancellation near 86 Hz for a distant listener in line with it. Other boundaries, angles and room geometry change the result. This isn't a recommended placement."
+            "In a simplified example, a speaker's effective point from which the sound radiates about 3.3 ft from a rigid rear wall can create a first cancellation near 86 Hz for a distant listener in line with it. Other boundaries, angles and room geometry change the result. This isn't a recommended placement."
           ],
           "sources": [
             "place"
@@ -1934,7 +1934,7 @@
           "paragraphs": [
             "Some encoding artifacts are easier to notice around sharp attacks, cymbal textures or complicated passages. Rather than expecting an entire recording to sound obviously worse, try a short section where you think you hear something different.",
             "A 2011 public AAC listening test compared five codec configurations around 96 kbps across 20 excerpts. Participants graded quality rather than identifying an unknown lossless file. Results varied with material and encoder; this doesn't establish what you'll hear on today's streaming services.",
-            "A 320 kb/s MP3 uses roughly 23% of the raw data rate of stereo 16-bit, 44.1 kHz PCM. That's a data-rate comparison, not a percentage of quality. An encode may be perceptually transparent under particular listening conditions; failing to distinguish it in a small test doesn't prove universal transparency."
+            "A 320 kb/s MP3 uses roughly 23% of the raw data rate of uncompressed stereo 16-bit, 44.1 kHz audio (CD-standard PCM). That's a data-rate comparison, not a percentage of quality. An encode may be perceptually transparent under particular listening conditions; failing to distinguish it in a small test doesn't prove universal transparency."
           ],
           "sources": [
             "code"
@@ -2015,7 +2015,7 @@
           "title": "What does the port do?",
           "paragraphs": [
             "A sealed box uses the trapped air as part of the driver's suspension. A ported enclosure uses a tuned air passage that contributes output around its tuning region. That can increase usable output or extension over part of the range, depending on the design.",
-            "The trade-offs depend on the complete alignment, including the driver, enclosure, filters and amplifier. A ported design can also have limitations below tuning or port noise at high output."
+            "The trade-offs depend on the way the whole system is tuned, including the driver, enclosure, filters and amplifier. A ported design can also have limitations below tuning or port noise at high output."
           ],
           "sources": [
             "woof"
@@ -2024,7 +2024,7 @@
         {
           "title": "What does an actual comparison show?",
           "paragraphs": [
-            "An independent test of the Monolith 13 compared its supported sealed and ported configurations with different DSP settings. The measured response changed with both the ports and the settings. That's one design, not a rule for all subs.",
+            "An independent test of the Monolith 13 compared its supported sealed and ported configurations with different digital signal-processing (DSP) settings. The measured response changed with both the ports and the settings. That's one design, not a rule for all subs.",
             "The measurements don't tell us which cabinet type a listener would prefer."
           ],
           "sources": [
@@ -2079,7 +2079,7 @@
         "bridged amplifier"
       ],
       "answer": [
-        "Yes, if you've got a compatible connection. Some amps have a suitable volume-controlled pre-out, and some subs accept speaker-level input. Check what both manufacturers support before connecting anything."
+        "Yes, if you've got a compatible connection. Some amps have a suitable preamp output that follows the volume control (pre-out), and some subs accept speaker-level input. Check what both manufacturers support before connecting anything."
       ],
       "sections": [
         {
@@ -2170,7 +2170,7 @@
           "title": "Predicting preference is not the same as measuring accuracy",
           "paragraphs": [
             "A 2018 study used one headphone to reproduce the response of 31 models for 130 Harman employees. Its statistical model related response to group preference ratings. It didn't reproduce physical fit, leakage or nonlinear distortion, and group prediction isn't a guarantee of your preference.",
-            "Distortion studies use different signals and tasks. THD tracked detection well in a 2026 headphone study, while a music-based distortion measure tracked similarity ratings better. Neither task establishes preference. A single THD number doesn't capture the spectrum or masking."
+            "Distortion studies use different signals and tasks. Total harmonic distortion (THD) tracked detection well in a 2026 headphone study, while a music-based distortion measure tracked similarity ratings better. Neither task establishes preference. A single THD number doesn't capture the distribution of distortion across frequencies or how the music may conceal it."
           ],
           "sources": [
             "pref",
