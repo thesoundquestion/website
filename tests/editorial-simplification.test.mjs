@@ -78,7 +78,7 @@ test('source levels and power handling retain essential qualification',()=>{
  const power=read('decoder/amplifier-power/index.html');
  const check=read('system-check/index.html');
  assert.match(sources,/maximum clean input/);
- assert.match(sources,/does <em>not<\/em> mean the amplifier is being overloaded/);
+ assert.match(sources,/doesn't necessarily mean we've overloaded anything/);
  assert.match(power,/Headroom/);
  assert.match(power,/distortion as it approaches its limit/);
  assert.match(check,/Continuous/);
@@ -92,7 +92,7 @@ test('first-use physical terms are explained with anchored technical detail',()=
  const classes=read('decoder/amplifier-classes/index.html');
  const headphones=read('decoder/headphone-types/index.html');
  const digital=read('decoder/sample-rate/index.html');
- assert.match(impedance,/how demanding the speaker is to drive/);
+ assert.match(impedance,/How much current does the amp need to supply to play this particular note at a given voltage\?/);
  assert.match(drivers,/A <strong>crossover<\/strong> is the filter/);
  assert.match(classes,/MOSFET are two families of transistor/);
  assert.match(headphones,/Every headphone needs something to move air/);

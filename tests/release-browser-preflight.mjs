@@ -175,7 +175,8 @@ try {
   assert.match(await page.locator('#sub-mains').innerText(),/full-range/);
   await visit(page,'/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&stage=research%2Fphono_preamp%2Ffluance-pa10&destination=research%2Fspeaker%2Fedifier-mr3-studio&input=line&cartridge=factory');
   await page.locator('#check').click();
-  assert.match(await page.locator('#verdict').innerText(),/Documented signal path/);
+  assert.equal(await page.locator('#result').getAttribute('data-verdict'),'documented_route');
+  assert.match(await page.locator('#verdict').innerText(),/These connections can work/);
   const vinylCompare=page.locator('#compare-links a').first();
   await vinylCompare.click();
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
@@ -185,13 +186,14 @@ try {
      destination:'research/speaker/edifier-mr3-studio',input:'line',cartridge:'factory'});
    await visit(page,'/system-builder/vinyl/?'+q);
    await page.locator('#check').click();
-   assert.match(await page.locator('#verdict').innerText(),/Check these details first/);
+   assert.equal(await page.locator('#result').getAttribute('data-verdict'),'conditional');
+   assert.match(await page.locator('#verdict').innerText(),/Not enough information yet|Your setup needs a few details|A possible setup to check/);
   }
   await checkNoErrors(page,errors,device.name+' expanded subwoofer and vinyl Compare handoff');
   outcomes.push(device.name+' WiiM Amp Ultra/RSL route and actual vinyl-to-main-Compare click');
 
   await visit(page,'/system-builder/creating/');
-  await page.waitForFunction(()=>document.querySelector('#sb-purpose-status')?.textContent.includes('Ready to suggest'),null,{timeout:20000});
+  await page.waitForFunction(()=>document.querySelector('#sb-purpose-status')?.textContent.includes('Choose what you want to make'),null,{timeout:20000});
   await page.locator('#sb-purpose-form button[type="submit"]').click();
   await page.waitForFunction(()=>!document.querySelector('#sb-purpose-result')?.hidden,null,{timeout:15000});
   assert.ok((await page.locator('#sb-purpose-result-body').innerText()).length>150);

@@ -13,7 +13,7 @@
       "path": "decoder/index.html",
       "id": "lessons-opening",
       "before": "For those about to rock, or simply trying to understand a favourite recording, these are clear, everyday explanations for newcomers and experienced listeners alike. Read a quick recap, explore a practical example, or dig into measurements, sources and what they can actually prove. No course or previous knowledge required.",
-      "after": "Knowing what the numbers on a spec sheet mean is one thing. Knowing what they might mean when you listen to music is something else. Start with the basics, jump to a topic you're curious about, or dig into the measurements.",
+      "after": "Knowing what the numbers on a spec sheet mean is one thing. Knowing what they might mean when you listen to music is something else. Start with the basics, jump to a topic you're curious about, or dig into the measurements. No previous knowledge required.",
       "preserve": "Newcomer and refresher entry, optional depth, practical meaning of specifications; retain all course links. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
     },
     {
@@ -804,7 +804,7 @@
       "path": "labs/formats/index.html",
       "id": "voice-format-lab",
       "before": "No technical knowledge needed. Your phone, computer or headphones are enough to try it. Headphones can make small differences easier to notice.",
-      "after": "Try it on your usual system. Headphones may make some smaller differences easier to hear. If you can't tell the versions apart, that's useful information about these recordings and your listening conditions, not a verdict on every MP3 or your ability to hear.",
+      "after": "No technical knowledge needed. Try it on your usual system. Headphones may make some smaller differences easier to hear. If you can't tell the versions apart, that's useful information about these recordings and your listening conditions, not a verdict on every MP3 or your ability to hear.",
       "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
     },
     {

@@ -7,7 +7,7 @@ test('Lesson 2 clarifies subjective frequency balance and covers Yamaha and Cerw
   const h=read('speaker-frequency-response');
   assert.match(h,/Here Comes the Sun, <span class="gradient-text">or is it the speakers\?<\/span>/);
   assert.match(h,/the sunshine hasn't changed/);
-  assert.match(h,/Some speakers push vocals forward, others add bass weight/);
+  assert.match(h,/more prominent vocals through one pair of speakers and more bass through another/);
   assert.match(h,/<strong>Yamaha speakers/);
   assert.match(h,/<strong>Cerwin-Vega/);
   assert.match(h,/hs-series\/specs\.html/);
@@ -30,7 +30,7 @@ test('Lesson 7 directly explains every piece of its example before offering opti
   assert.ok(section);
   for(const label of ['80 W/ch','8 Ω','20 Hz','20 kHz','How much electrical power?','Tested with what load?','Across which sound frequencies?','Still missing from the spec:'])
     assert.ok(section.includes(label),'Missing plain-English decoding: '+label);
-  assert.match(section,/Missing test details don't mean the amplifier is bad/);
+  assert.match(section,/Missing test details aren't proof of poor performance/);
   assert.match(section,/Check your own speaker and amplifier combination/);
   assert.match(section,/<details class="dl-advanced dl-power-math">/);
   assert.match(section,/calculated examples, not amplifier measurements/i);

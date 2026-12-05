@@ -44,5 +44,5 @@ test('both models retain source references and unknowns without recommendations'
   assert.match(script,/item\.evidence/);
   assert.match(script,/No verified regional retail pricing label/);
   assert.match(script,/No verified source URL in the catalogue/);
-  assert.match(html,/not a sound-quality ranking or a compatibility guarantee/);
+  assert.match(html,/specs alone won't tell us which one you'll prefer, and this isn't a compatibility guarantee/);
 });

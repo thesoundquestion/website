@@ -86,7 +86,7 @@ test('homepage links only to supported goal-guide IDs',async()=>{
 test('Decoder landing explicitly welcomes refreshers and keeps beginner route',async()=>{
   const source=await readFile(new URL('../decoder/index.html',import.meta.url),'utf8');
   assert.match(source,/refresh what you know/i);
-  assert.match(source,/No course or previous knowledge required/i);
+  assert.match(source,/No previous knowledge required/i);
   assert.match(source,/href="#start-here"/);
 });
 
