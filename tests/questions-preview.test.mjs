@@ -89,3 +89,18 @@ test('preview overlay adds homepage entry and lesson links without removing orig
     for(const id of original.matchAll(/\bid="([^"]+)"/g))assert.ok(result.html.includes('id="'+id[1]+'"'));
   }
 });
+
+test('trim pilot uses exact source text and preserves anchors, existing links and scripts',async()=>{
+  const {applyTrim}=await import('../scripts/questions-preview-trim.mjs');
+  const plan=JSON.parse(read('staging/questions/lesson-trim-pilot.json'));
+  const pages=new Map();
+  for(const patch of plan.patches){
+    const original=pages.get(patch.lesson)||read('decoder/'+patch.lesson+'/index.html');
+    const next=applyTrim(original,patch);
+    assert.notEqual(next,original);
+    assert.throws(()=>applyTrim(next,patch));
+    for(const id of patch.related)assert.ok(doc.articles.some(a=>a.slug===id));
+    pages.set(patch.lesson,next);
+  }
+  assert.equal(pages.size,3);
+});

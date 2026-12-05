@@ -1368,7 +1368,8 @@
           "title": "How much does doubling the power buy you?",
           "paragraphs": [
             "If the same speaker stays linear and everything else stays the same, doubling available power gives roughly 3 dB more maximum sound level. Four times the power gives roughly 6 dB. Neither is a promise that the music sounds twice as loud or more detailed.",
-            "Music also has peaks. A quiet section may use little power, followed by a drum hit that asks for substantially more. The useful reserve above ordinary output is called headroom."
+            "Music also has peaks. A quiet section may use little power, followed by a drum hit that asks for substantially more. The useful reserve above ordinary output is called headroom.",
+            "Claims about a bigger transformer giving bass more authority need the same context. Supply design matters when an amplifier is asked for output, but transformer size or rated watts alone don't establish a difference in bass response at the level you're actually using."
           ],
           "sources": [
             "bench"
@@ -1470,7 +1471,8 @@
           "title": "Does a better number mean a better listening experience?",
           "paragraphs": [
             "If you can hear background hiss from your current source, reducing that noise might help. If the source is already quiet enough in your system, a further reduction might change a measurement without changing what you hear.",
-            "The same distinction applies to distortion and supported digital formats. A device that accepts more bits doesn't necessarily reproduce them all as useful analogue resolution. Compare test conditions and the actual output, not just the biggest number."
+            "The same distinction applies to distortion and supported digital formats. A device that accepts more bits doesn't necessarily reproduce them all as useful analogue resolution. Compare test conditions and the actual output, not just the biggest number.",
+            "For example, a 120 dB signal-to-noise ratio versus 110 dB means a lower measured noise level only when the reference, bandwidth and weighting are comparable. It doesn't establish a wider soundstage, more separation or a more detailed presentation. Headphones with high sensitivity may reveal a noise problem that is unobtrusive through speakers in a room."
           ],
           "sources": [
             "dac"
@@ -1757,7 +1759,8 @@
           "title": "Why two amps might actually sound different",
           "paragraphs": [
             "A particular amp may add more noise or distortion, run out of clean output sooner, or interact with the speaker's changing electrical load. The latter can alter tonal balance. Independent measurements of a Triode Lab 2A3 EVO and NAD C 3050 LE show different amounts of response variation into a simulated speaker load.",
-            "These are different complete amplifiers, not a controlled test where only the class changed. A measurable difference also doesn't automatically tell us whether you'll hear it or prefer it."
+            "These are different complete amplifiers, not a controlled test where only the class changed. A measurable difference also doesn't automatically tell us whether you'll hear it or prefer it.",
+            "Words like warm, natural and cold may describe a real listening impression. Some tube circuits or other deliberately coloured designs can add audible harmonics. The amount and character depend on the circuitry, signal and load; a tube, MOSFET or Class A label doesn't establish what that sound will be."
           ],
           "sources": [
             "amp3",
