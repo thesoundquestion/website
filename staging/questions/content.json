@@ -33,7 +33,7 @@
           "title": "Is it the amplifier or the way you're using it?",
           "paragraphs": [
             "A receiver may adjust the bass, send some of it to a subwoofer, correct for the room or change the balance at lower listening levels. Some stereo amps do these things too.",
-            "Changing the amp and losing those settings changes more than the amplification. Check what the modes actually do on your model. You might prefer the old setup.",
+            "If you heard a clear improvement after switching amps, the setups may genuinely sound different. Check the level, bass routing and correction before putting that improvement down to the amplifier itself.",
             "An integrated amp isn't necessarily an all-analogue signal path, either. Measurements of the NAD C 3050 LE's line input with neutral tone controls suggest digitisation. That observation alone doesn't establish audible degradation."
           ],
           "sources": [
@@ -148,7 +148,7 @@
         {
           "title": "Before you buy or connect anything",
           "paragraphs": [
-            "Read the amplifier's load limits and the speaker's impedance and sensitivity information. Allow enough clean output for the louder parts of your music. If either device's compatibility is unclear, check with the manufacturer rather than guessing.",
+            "An amp may play a low-impedance speaker quietly without a problem, but that doesn't establish that it's safe at higher output. Check the rated load limits, speaker impedance and sensitivity, and ask the manufacturer if compatibility is unclear.",
             "Use System Check to estimate demand, not as a guarantee of thermal stability or reactive-load behaviour. Don't wire extra speakers in parallel or change impedance selector settings contrary to the manual."
           ],
           "sources": []
@@ -232,7 +232,7 @@
         {
           "title": "When can changing it make a difference?",
           "paragraphs": [
-            "The stage has to suit the cartridge's type and signal level. Gain that's too low can leave you turning the volume way up; too much may overload the stage or a downstream input on loud passages. Noise and available overload margin matter too.",
+            "The stage has to suit the cartridge's type and signal level. More gain may make a new stage sound louder at the same knob setting, not necessarily better. Too little gain can leave you turning the volume up; too much may overload the stage or a downstream input. Noise and overload margin matter too.",
             "Loading can change the response of a moving-magnet cartridge. For example, Ortofon specifies 47 kilohms and 150–300 picofarads of load capacitance for its 2M Red. That's the total relevant capacitance, including the wiring, not just the number on the preamp. Other cartridges can have different requirements."
           ],
           "sources": [
@@ -313,7 +313,7 @@
           "title": "Where could the difference come from?",
           "paragraphs": [
             "A player may have trouble reading a scratched disc or an old CD-R. You might hear a glitch, dropout or skip. That's a different problem from the sound of the music when the data has been read correctly.",
-            "Identical digital samples contain the same musical information. Timing errors (jitter) and the receiving DAC's clock recovery are separate issues. A measured timing difference at the interface doesn't establish an audible difference at the speakers.",
+            "If two players deliver identical digital samples, the musical information is the same. Timing errors (jitter) and how the receiving DAC handles them are separate questions. A measured interface timing difference doesn't establish that you'll hear a difference through the same DAC.",
             "With analogue outputs, we're also comparing the converters and the circuits that follow them. Those can differ in level, noise, distortion and frequency response.",
             "A Peachtree iDac bench test found different timing-related artefacts at its analogue output with optical and USB sources. Both the interface and source changed, so the test doesn't isolate the cable or establish audibility."
           ],
@@ -426,7 +426,7 @@
           "title": "Can it make things worse?",
           "paragraphs": [
             "In a 2009 experiment, eight trained listeners rated five correction products and a hidden uncorrected reference, using one room and speaker/subwoofer system. Differences in preference and tonal balance broadly tracked the spatially averaged response.",
-            "That doesn't tell us which modern system is best, or whether you should correct above a particular frequency. It does show why the measured result and the chosen correction matter more than the name of the feature."
+            "A flatter graph doesn't necessarily mean you'll prefer the result. The study doesn't establish which modern system is best or how high in frequency you should correct; the target and the actual result in your room matter."
           ],
           "sources": [
             "room"
@@ -582,7 +582,7 @@
         {
           "title": "Why do some headphones need more drive?",
           "paragraphs": [
-            "Some headphones make a lot of sound from a small electrical signal. Others need more voltage or current to produce the same sound. That's where sensitivity and impedance come in. Compare the sensitivity units carefully; a rating per volt isn't the same as one per milliwatt.",
+            "A high impedance rating doesn't automatically mean a headphone is hard to drive. How much sound it makes from an electrical signal (sensitivity) matters too, as do the voltage and current available. A sensitivity rating per volt isn't the same as one per milliwatt.",
             "In one iFi ZEN CAN bench test, maximum output into 32 ohms was about 1.58 W below 1% distortion, falling to 0.425 W in its 0 dB gain mode. Gain affects available output and noise. That isn't a level you need to listen at."
           ],
           "sources": [
@@ -604,7 +604,7 @@
         {
           "title": "Check the limitation first",
           "paragraphs": [
-            "Do you need a different connector, a quieter background or more usable clean level? Check the headphones' sensitivity and impedance and the output's measured capability into a relevant load.",
+            "Getting loud enough on ordinary music is a useful check, but loud peaks or bass EQ can require more reserve. Check sensitivity, impedance and clean output into a relevant load. A quieter background or a different connector may also be worth having.",
             "If an output is already meeting those needs, more maximum power may not provide a benefit. Don't test maximum loudness on your ears, and don't use extra amplifier power to push listening levels beyond what's comfortable and safe."
           ],
           "sources": []
@@ -675,7 +675,7 @@
         {
           "title": "Start with the sound you're hearing",
           "paragraphs": [
-            "If bass is weak at your chair but stronger elsewhere in the room, try moving the speakers or the listening position before assuming you need a bigger amp or sub. Reflections can create a dip in one place even when the speaker is producing the note.",
+            "Even speakers you liked in another room may sound different here. If bass is weak at your chair but stronger elsewhere, try moving the speakers or your seat before replacing the amp or sub. Reflections can cancel part of a note the speaker is producing.",
             "If a correction setting changed the sound, compare it at a matched level with other settings fixed. Room correction can help or change the presentation in ways you may not prefer."
           ],
           "sources": [
@@ -778,7 +778,7 @@
         {
           "title": "The music may have changed before you pressed play",
           "paragraphs": [
-            "A remaster can alter the balance of instruments and the difference between quiet and loud passages. Even two releases carrying the same album title may not contain the same master.",
+            "A lossless stream can still sound different from your CD. A remaster can change the balance of instruments and the difference between quiet and loud passages; the same album title or artwork doesn't guarantee the same master.",
             "Spotify's loudness normalization changes playback gain, with headroom constraints and limiting in its Loud setting. Turning a track down by a fixed amount preserves its internal dynamics; compression or limiting may change them. Check the settings as well as the edition."
           ],
           "sources": [
@@ -895,7 +895,7 @@
           "title": "Start with the sub you have",
           "paragraphs": [
             "Try different practical positions for the existing sub and check more than one seat. If you can measure, save separate sweeps for each candidate location. When you add another, compare the combined response at similar overall levels and adjust timing and gain using the equipment's available controls.",
-            "Don't turn a deep cancellation into a contest of how much power you can throw at it. Decide first whether you're trying to improve coverage or whether the existing sub is genuinely running out of clean output."
+            "If you're happy with the bass at one seat, more even coverage may not be your priority. Decide whether you want consistency elsewhere or the existing sub is running out of clean output. More power alone may do little for a deep cancellation."
           ],
           "sources": []
         }
@@ -957,7 +957,7 @@
         {
           "title": "Two ways of doing it",
           "paragraphs": [
-            "Imagine a bass guitar playing a low note. With a sub added to full-range speakers, both may be playing some of that note. A low-pass filter keeps the sub from playing much above its chosen bass range. It doesn't, by itself, remove bass from the main speakers.",
+            "The crossover dial on your sub may only control which notes the sub plays. That low-pass filter doesn't necessarily remove anything from the mains. Both may still be playing the same low bass guitar note.",
             "Now imagine your receiver or crossover also reduces the deep bass going to the mains. That's a high-pass filter. The main woofers may not have to move as far, and the main amplifier may need to deliver less power in that range. That can help if bass demand was limiting the system."
           ],
           "sources": [
@@ -1138,7 +1138,7 @@
           "title": "Why connected equipment can introduce noise",
           "paragraphs": [
             "When several devices are joined by audio cables, their grounding arrangements can allow unwanted currents to affect the audio signal. This is one possible cause of hum. It doesn't mean every hum is a ground loop.",
-            "Properly implemented balanced audio connections can reject some interference. A different connector alone does not guarantee that the problem is solved."
+            "Hum that appeared after changing a cable doesn't prove that the cable itself is faulty. Properly implemented balanced connections can reject some interference, but a different connector alone doesn't guarantee a fix."
           ],
           "sources": [
             "hum"
@@ -1209,7 +1209,7 @@
           "title": "What are we actually testing?",
           "paragraphs": [
             "In an ABX test you have two references, A and B, and an unknown X that is one of them. Your job is to identify X. Hiding the identity and matching the levels helps separate the sound from other clues.",
-            "A test about identifying differences isn't a test about which sound you enjoy. You can detect something and have no preference, or prefer one option once you know what it is for reasons unrelated to the audio signal."
+            "You may have heard a convincing difference before hiding the identities. If you can't reliably identify it now, the cause is still unresolved; it isn't proof you imagined it. Detecting a difference and preferring one option are separate questions."
           ],
           "sources": [
             "abx",
@@ -1312,7 +1312,7 @@
         {
           "title": "Use the two tools for the jobs they can do",
           "paragraphs": [
-            "Start with placement and listen at more than one seat. If you're measuring, look at both frequency response and decay rather than trying to make one line perfectly flat. Consider treatment suitable for the problem and only then decide what electronic correction is useful.",
+            "If correction has improved the balance where you sit, you may not need treatment for that problem. Listen at more than one seat and try placement; if measuring, look at response and how long sound lingers (decay). Choose treatment or correction for the issue that remains.",
             "There is no requirement to turn a living room into a recording studio. Make the changes that suit the room, the people using it and the music you enjoy."
           ],
           "sources": []
@@ -1378,7 +1378,7 @@
           "paragraphs": [
             "If the same speaker stays linear and everything else stays the same, doubling available power gives roughly 3 dB more maximum sound level. Four times the power gives roughly 6 dB. Neither is a promise that the music sounds twice as loud or more detailed.",
             "Music also has peaks. A quiet section may use little power, followed by a drum hit that asks for substantially more. The useful reserve above ordinary output is called headroom.",
-            "Claims about a bigger transformer giving bass more authority need the same context. Supply design matters when an amplifier is asked for output, but transformer size or rated watts alone don't establish a difference in bass response at the level you're actually using."
+            "If a more powerful amp gave you stronger bass, it may have handled demanding peaks better, or other settings or the load interaction may have changed. Supply design matters under demand; transformer size or rated watts alone doesn't establish different bass response at your listening level."
           ],
           "sources": [
             "bench"
@@ -1486,7 +1486,7 @@
         {
           "title": "Does a better number mean a better listening experience?",
           "paragraphs": [
-            "If you can hear background hiss from your current source, reducing that noise might help. If the source is already quiet enough in your system, a further reduction might change a measurement without changing what you hear.",
+            "If a new DAC sounds clearer, check whether the output level changed and whether background noise actually fell. Reducing audible hiss from a source may help; reducing noise you couldn't hear may improve a measurement without changing the music.",
             "Supported bit depth isn't the same as useful analogue resolution. Check the test conditions and actual output, not just the biggest number.",
             "For example, a 120 dB signal-to-noise ratio versus 110 dB means a lower measured noise level only when the reference, bandwidth and weighting are comparable. It doesn't establish a wider soundstage, more separation or a more detailed presentation. Headphones with high sensitivity may reveal a noise problem that is unobtrusive through speakers in a room."
           ],
@@ -1590,7 +1590,7 @@
         {
           "title": "Is there a reason to use it?",
           "paragraphs": [
-            "If you want fewer adjustments or prefer the result, a direct mode may suit you. If room correction and bass management improve the system at your seat, you may prefer the other mode. Those are different configured systems, even if the same amplifier channels drive the speakers.",
+            "A shorter route isn't automatically more accurate at your chair. If correction and bass management improve the balance there, you may prefer them on. You may also prefer the direct mode. The same amplifier channels can be driving two differently configured systems.",
             "Compare a familiar recording at matched listening levels, checking which adjustments and outputs are active. A difference in that comparison doesn't automatically tell us which electronic stage caused it."
           ],
           "sources": []
@@ -1845,7 +1845,7 @@
           "title": "Why moving a speaker can change bass",
           "paragraphs": [
             "Sound reflects off the walls, floor and ceiling. A reflected note can arrive out of step with the direct sound and partly cancel it. Moving the speaker or your chair can change that relationship.",
-            "In a simplified example, a speaker's acoustic centre 1 m (about 3.3 ft) from a rigid rear wall can create a first cancellation near 86 Hz for a distant listener in line with it. Other boundaries, angles and room geometry change the result. This isn't a recommended placement."
+            "In a simplified example, a speaker's acoustic centre about 3.3 ft from a rigid rear wall can create a first cancellation near 86 Hz for a distant listener in line with it. Other boundaries, angles and room geometry change the result. This isn't a recommended placement."
           ],
           "sources": [
             "place"
@@ -1948,7 +1948,7 @@
           "title": "Why keep lossless if you can't hear the difference?",
           "paragraphs": [
             "Lossless is useful for preserving the original digital samples, archiving and making future encodes without another lossy generation. A smaller file may suit portable listening or limited data better. Both choices can make sense.",
-            "Our format demonstration lets you compare specific prepared examples. The outcome applies to those files, your system and your listening conditions. It isn't a test of whether you're a real music lover."
+            "If you can't hear a difference, you can still choose lossless for preservation. Our format demonstration compares specific prepared examples; the result applies to those files, your system and listening conditions."
           ],
           "sources": []
         }
@@ -2028,7 +2028,7 @@
         {
           "title": "Choose for the room and the job",
           "paragraphs": [
-            "Consider how low you want the system to play, the clean output you need, the space available and how it integrates with your speakers. A well-integrated ported sub may sound more controlled than a poorly placed sealed one, and the reverse can also happen.",
+            "If you've heard a sealed sub sound tighter, consider whether the two subs had the same response and were equally well integrated. Choose for extension, clean output, space and the blend with your speakers, not a music-versus-movies rule.",
             "Look at relevant measurements, try placement and crossover adjustments, and compare at similar levels. Don't change a cabinet configuration unless the manufacturer explicitly supports it."
           ],
           "sources": []
@@ -2174,7 +2174,7 @@
         {
           "title": "Use both kinds of information",
           "paragraphs": [
-            "If you're looking at a graph, ask which measurement it is, how it was made and whether it relates to the listening experience you're trying to change. If you hear a difference, ask whether the level, recording, placement or settings changed as well.",
+            "You can prefer a speaker that measures less evenly without disproving the measurements or group preferences. Ask what the graph measures and whether it relates to what you hear. Check level, recording, placement and settings before deciding what caused the difference.",
             "Use the measurements to investigate the cause and your listening to decide what you enjoy. The Listening Lab gives you a way to explore some controlled examples rather than asking you to choose a side."
           ],
           "sources": []
