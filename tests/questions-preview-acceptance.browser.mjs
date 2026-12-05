@@ -51,6 +51,15 @@ try{
     const a=doc.articles.find(x=>route==='/questions/'+x.slug+'/');
     assert.ok(await p.locator('.q-answer').isVisible(),route);
     assert.equal(await p.locator('.q-evidence li').count(),a.sources.length);
+    const evidence=p.locator('.q-evidence'),summary=evidence.locator(':scope > summary');
+    await p.waitForFunction(()=>document.querySelector('.q-evidence').open===false);
+    await summary.focus();
+    assert.ok(await summary.evaluate(el=>document.activeElement===el),route+' evidence summary focus');
+    await summary.press('Enter');
+    await p.waitForFunction(()=>document.querySelector('.q-evidence').open===true);
+    await summary.press('Space');
+    await p.waitForFunction(()=>document.querySelector('.q-evidence').open===false);
+    assert.equal(await evidence.evaluate(e=>e.open),false,route+' keyboard disclosure');
     const citation=p.locator('.q-citations a').first();
     await p.evaluate(()=>{window.__tsqSourceHashSeen=false;window.addEventListener('hashchange',()=>{window.__tsqSourceHashSeen=true;},{once:true});});
     await citation.focus();await p.keyboard.press('Enter');
@@ -59,10 +68,9 @@ try{
     assert.match(hash,/^#source-\d+$/);
     assert.equal(await p.evaluate(()=>document.activeElement.id),hash.slice(1),route+' citation focus');
     assert.ok(await p.locator(hash).isVisible(),route);
-    await p.locator('.q-evidence summary').focus();await p.keyboard.press('Space');
-    await p.waitForFunction(()=>document.querySelector('.q-evidence').open===false);
-    assert.equal(await p.locator('.q-evidence').evaluate(e=>e.open),false,route);
-    await p.reload();
+    // Fragment navigation can cause the browser to reveal an ancestor disclosure.
+    // Verify a fresh deep link independently of native keyboard toggling above.
+    await p.goto(base+route+hash,{waitUntil:'load'});
     assert.ok(await p.locator(hash).isVisible(),route+' direct source link');
    }else{
     const search=p.getByRole('searchbox',{name:'Search questions'});
