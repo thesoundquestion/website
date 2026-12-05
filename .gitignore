@@ -1,2 +1,4 @@
 site-dist/
 .pages-dist/
+staging/questions-preview-output/
+staging/questions-release-candidate/

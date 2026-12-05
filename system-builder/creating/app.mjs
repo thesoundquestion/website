@@ -144,7 +144,7 @@ async function loadOnce(){
     catalog=await loadEquipmentCatalog();
     try{prices=await loadRegionalPriceTiers()}catch{prices=null}
     refreshEquipmentOptions();buildSlots();
-    status.textContent='Ready to suggest a complete setup. The equipment you already own is optional.';
+    status.textContent='Choose what you want to make. Include gear you already own if you like.';
     return catalog;
   })().catch(err=>{loadPending=null;throw err});
   return loadPending;
@@ -174,7 +174,7 @@ async function showMode(){
     ' You can leave the equipment choices empty. We will still suggest a setup.';
   result.hidden=true;body.replaceChildren();
   try{await loadOnce();if(hasRun)refreshPlan(false)}catch{
-    status.textContent='Equipment inventory could not load. We cannot responsibly recommend specific models. Try reloading this page.';
+    status.textContent='The equipment catalogue did not load. We cannot suggest specific models; try reloading.';
   }
 }
 for(const [key,choice] of Object.entries(choices)){
@@ -189,7 +189,7 @@ for(const [key,choice] of Object.entries(choices)){
   });
   choice.other.addEventListener('input',()=>{
     if(choice.other.value.trim())choice.select.value='';
-    if(hasRun){result.hidden=true;status.textContent='Your equipment entry changed. Finish typing and leave the field to update the setup.';}
+    if(hasRun){result.hidden=true;status.textContent='Finish editing the equipment field, then leave it to update the setup.';}
   });
 }
 priceRegion.addEventListener('change',refreshEquipmentOptions);
@@ -368,7 +368,7 @@ function render(plan){
   result.hidden=false;
 }
 function refreshPlan(manual){
-  if(!catalog){status.textContent='The equipment list is unavailable right now, so we cannot suggest specific models. Try reloading the page.';return}
+  if(!catalog){status.textContent='The equipment list is unavailable. Reload before we can suggest specific models.';return}
   const count=Number(countInput.value);
   if(!Number.isInteger(count)||count<0||count>32||(!count&&!directSources().length)||!Number.isInteger(Number(directCount.value))||Number(directCount.value)<0||Number(directCount.value)>8){
     status.textContent='Choose 0–32 microphones and 0–8 direct sources, with at least one source.';

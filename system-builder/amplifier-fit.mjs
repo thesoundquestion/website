@@ -38,8 +38,8 @@ export const AMP_LISTENING_REPORTS = Object.freeze({
 // Do not extrapolate permission from a resistive amplifier bench test.
 // Missing manufacturer data is unknown, not proof of a conflict.
 const KNOWN_NOMINAL_LOADS=Object.freeze({
-  'Yamaha A-S301':{min:4,high:6,source:'https://fr.yamaha.com/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf'},
-  'Yamaha A-S501':{min:4,high:6,source:'https://fr.yamaha.com/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf'},
+  'Yamaha A-S301':{min:4,high:6,source:'https://data.yamaha.com/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf#page=9'},
+  'Yamaha A-S501':{min:4,high:6,source:'https://data.yamaha.com/files/download/other_assets/0/332210/web_VEX7920_A-S701_A-S501_A-S301_om_G_EnFrDeSvItEsNlRu_A0.pdf#page=9'},
   'Sony STR-DH190':{min:6,max:16,source:'https://www.sony.ca/en/electronics/support/audio-components-receivers-amplifiers/str-dh190/specifications'}
 });
 export function manufacturerNominalPairing(model,nominal){

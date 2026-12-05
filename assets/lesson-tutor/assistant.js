@@ -5,9 +5,9 @@ import {
 } from './core.js';
 
 const AI_PATH = '/api/lesson-tutor';
-const NO_AI = 'AI help is unavailable right now. You can still use all the prepared answers and lesson examples.';
+const NO_AI = 'AI help is unavailable. The prepared answers and lesson examples still work.';
 const UNSAFE = 'Powered amplifiers and mains circuits can be dangerous. Have a qualified technician handle internal testing or repairs.';
-const OFF_TOPIC = 'Try a question about this lesson, its examples or a closely related audio topic.';
+const OFF_TOPIC = 'Ask about this lesson, its examples or a related audio topic.';
 let bankRequest;
 
 function loadBank() {
@@ -242,7 +242,7 @@ export function mountLessonTutor() {
       status.textContent = '';
       return true;
     } catch {
-      status.textContent = 'The prepared answers could not load. Reopen this panel to try again.';
+      status.textContent = 'The prepared answers could not load. Reopen the panel to retry.';
       return false;
     }
   }
@@ -321,10 +321,10 @@ export function mountLessonTutor() {
     } else if (!isInScope(bank, current, question, Boolean(clarification))) {
       status.textContent = OFF_TOPIC;
     } else if (!AI_ENABLED) {
-      status.textContent = 'That wording did not match a prepared answer. These related questions may help:';
+      status.textContent = 'No prepared answer matched. Try one of these related questions:';
       offerAlternatives(question);
     } else if (activeAi) {
-      status.textContent = 'An AI answer is still loading. You can use the prepared answers in the meantime.';
+      status.textContent = 'The AI answer is still loading. Prepared answers are available.';
     } else {
       pending = {
         question, lesson: slug, section: current.section,

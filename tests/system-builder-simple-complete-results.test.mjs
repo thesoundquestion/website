@@ -100,7 +100,7 @@ test('unqualified goal or room examples are visibly research leads, not certifie
  assert.equal(report.qualifiedFit,false);
  assert.match(report.fitCaution,/outdoor space/);
  assert.match(report.fitCaution,/stronger bass/);
- assert.match(report.priceCaution,/cannot say whether this fits your budget/);
+ assert.match(report.priceCaution,/local total is unconfirmed, so we cannot establish budget fit/);
  const qualified=explainSimpleSystem(item,{...base,goal:'natural',useCase:'desk',budget:null},true);
  assert.equal(qualified.qualifiedFit,true);
  assert.equal(qualified.fitCaution,'');

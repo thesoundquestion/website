@@ -56,7 +56,7 @@ test('dynamic is introduced alongside moving-coil in prose and illustration',()=
  const lesson=read('decoder/microphone-types/index.html');
  const figure=read('assets/illustrations/mic-types-mechanisms.svg');
  assert.match(lesson,/Dynamic \(moving-coil\)/i);
- assert.match(lesson,/usually mean by a <strong>dynamic microphone<\/strong>/i);
+ assert.match(lesson,/talks about a <strong>dynamic microphone<\/strong>, this is usually the design/i);
  assert.match(figure,/>DYNAMIC \(MOVING-COIL\)<\/text>/);
 });
 test('vector teaching figures describe concepts, not fabricated product measurements',()=>{

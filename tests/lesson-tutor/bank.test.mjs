@@ -78,7 +78,11 @@ test('typed answers prefer authored phrases and link to appropriate explanations
   assert.match(answer.text, /twice the current/);
   assert.equal(answer.href, '/decoder/speaker-impedance/#understand');
   assert.equal(preparedAnswer(impedance, 'related').href, '/decoder/ohms-law/#same-voltage');
-  assert.match(matchQuestion(impedance, 'What does impedance mean?').text, /opposes the electrical current/);
+  const definition=matchQuestion(impedance, 'What does impedance mean?');
+  assert.equal(definition.text, bank['speaker-impedance'].answers.simple.text);
+  assert.match(definition.text, /opposition.*changing electrical signal/);
+  assert.match(definition.text, /lower impedance.*more current/);
+  assert.ok(isLessonLink(definition.href));
   assert.equal(matchQuestion(impedance, 'Will the 4 Ω version of my speaker always have better bass?'), null);
   assert.equal(isInScope(bank, impedance, 'Will the 4 Ω version of my speaker always have better bass?'), true);
   assert.equal(isInScope(bank, impedance, 'What is headroom at low impedance?'), true);
@@ -128,8 +132,13 @@ test('every published lesson has a specific beginner FAQ in addition to generic 
 
 test('common beginner phrasings reuse authored answers without a model call', () => {
   const interfaceLesson = getContext(bank, { lesson: 'audio-interfaces-mixers' });
-  assert.match(matchQuestion(interfaceLesson, 'What is a mixer?').text, /mixer brings several sounds/);
-  assert.match(matchQuestion(interfaceLesson, "What's the difference between a mixer and an audio interface?").text, /interface connects microphones/);
+  for (const phrase of ['What is a mixer?', "What's the difference between a mixer and an audio interface?"]) {
+    const matched=matchQuestion(interfaceLesson,phrase);
+    assert.equal(matched.text,bank['audio-interfaces-mixers'].answers.simple.text,phrase);
+    assert.match(matched.text,/interface gets audio from microphones or instruments into your computer/);
+    assert.match(matched.text,/mixer combines signals.*adjust their levels/);
+    assert.ok(isLessonLink(matched.href));
+  }
 
   const impedance = graph('speaker-impedance', 'speaker-impedance', 'even');
   assert.match(matchQuestion(impedance, 'Why do 4 ohm speakers draw more current?').text, /twice the current/);

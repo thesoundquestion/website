@@ -17,7 +17,7 @@
 </div>
 <p class="section-kicker">LESSON 25 · RECORDING &amp; PRODUCTION · PART 3</p>
 <h1>Take It to the Limit: <span class="gradient-text">Recording Gain and Resolution</span></h1>
-<p class="lead">A louder-than-expected note can push a recording input past its clean limit and cause clipping. Sensible gain leaves room for those peaks, while bit depth and other recording settings affect noise and what can be adjusted later. More resolution cannot repair an already clipped input.</p>
+<p class="lead">A singer hits a note much louder than the one you set the gain with. If the input runs out of room, it can clip. Leave some headroom for those peaks. Bit depth and other settings affect noise and what we can adjust later, but more resolution won't bring back a clipped peak.</p>
 <div class="rr-answer"><strong>24-bit recording</strong> lets you leave room for loud notes while keeping the errors from rounding each level reading low. <strong>32-bit float</strong> gives you more room to adjust a clean track. A <strong>higher sample rate</strong> can help some effects avoid adding stray pitches.</div>
 <div class="rr-links"><a href="#chain">Follow the recording ↓</a><a href="#gain">Set the recording level ↓</a><a href="#float">When float can help ↓</a><a href="#aliasing">Why effects use oversampling ↓</a><a href="#settings">Choose your settings ↓</a></div></div>
 <section class="rr-section" id="chain"><div class="container"><p class="section-kicker">01 / FOLLOW THE SIGNAL</p><h2>Where can a loud note get cut off?</h2>
@@ -25,14 +25,14 @@
 <div class="rr-chain" aria-label="Typical recording and delivery signal chain">
 <div class="rr-chain-step"><span class="rr-chain-num">1</span><b>Mic or direct input</b><small>Pick up a voice or plug in an instrument</small></div><span class="rr-chain-arrow" aria-hidden="true">→</span><div class="rr-chain-step"><span class="rr-chain-num">2</span><b>Preamp</b><small>Raises the incoming signal</small></div><span class="rr-chain-arrow" aria-hidden="true">→</span><div class="rr-chain-step"><span class="rr-chain-num">3</span><b>Recording converter</b><small>Turns the signal into numbers (ADC)</small></div><span class="rr-chain-arrow" aria-hidden="true">→</span><div class="rr-chain-step"><span class="rr-chain-num">4</span><b>Recording software</b><small>Edits and mixes tracks (a DAW)</small></div><span class="rr-chain-arrow" aria-hidden="true">→</span><div class="rr-chain-step"><span class="rr-chain-num">5</span><b>Export</b><small>Saves the finished mix as a file</small></div><span class="rr-chain-arrow" aria-hidden="true">→</span><div class="rr-chain-step"><span class="rr-chain-num">6</span><b>Playback</b><small>A converter and amp play the file</small></div></div>
 <div class="rr-triplet">
-<article><strong>0 dBFS is the top of the meter</strong><p><strong>0 dBFS</strong> is the digital meter's top mark for ordinary fixed-point audio files. A peak at <strong>−12 dBFS</strong> is safely below it. That spare room lets a singer or drummer play louder without hitting the recording limit; engineers call it <em>headroom</em>.</p></article>
+<article><strong>0 dBFS is the top of the meter</strong><p>On an ordinary fixed-point digital file, <strong>0 dBFS</strong> is as high as the meter goes. If our peak is at <strong>−12 dBFS</strong>, we've got some room left for the singer or drummer to get louder before reaching that limit. That's what we call <em>headroom</em>. It doesn't guarantee that an earlier analogue stage hasn't already clipped.</p></article>
 <article><strong>Bit depth sets how finely levels are stored</strong><p>24-bit uses finer steps than 16-bit. Both have a 0 dBFS ceiling. Read more about <a href="/decoder/bit-depth/">bit depth</a>.</p></article>
 <article><strong>A higher rate means more readings each second</strong><p>At 48 kHz, the recorder takes 48,000 readings per second. That rate sets the highest pitch it can store correctly. See <a href="/decoder/sample-rate/">how sample rate works</a>.</p></article>
 </div>
 </div></section>
 
 <section class="rr-section rr-section--alt" id="gain"><div class="container"><p class="section-kicker">02 / SET THE RECORDING LEVEL</p><h2>Hit me with your best shot: leave room for the next loud note</h2>
-<p>Try four settings for the same sound. The blue line shows the signal arriving at the recorder’s converter. The gold line shows what gets saved. The dashed lines mark the converter’s limits. When the signal fits, the two curves overlap. Turn off the saved line to see the blue curve by itself.</p>
+<p>Try the four settings below. The blue line is what we're sending into the recorder's converter, and the gold line is what gets saved. Those dashed lines are the limits of the converter. When the signal fits, the two curves sit on top of one another. You can turn off the saved line to get a better look at the blue one.</p>
 <div class="dl-figure rr-demo" data-lesson-plot="recording-gain">
 <div class="dl-graph-toolbar" role="group" aria-label="Select a recording peak level" hidden>
 <button type="button" class="dl-option is-current" data-select-case="safe" aria-pressed="true">−12 dBFS</button>
@@ -207,7 +207,7 @@
  <text x="380" y="293" fill="#b7d2e5" font-size="15" text-anchor="middle">Pitch (kHz) · marker heights are illustrative</text>
  </svg>
 <p class="rr-line-key"><span data-rr-legend="original"><span class="rr-line rr-line--cyan"></span> Original 10 kHz tone</span><span data-rr-legend="result"><span class="rr-line rr-line--gold"></span> Added 30 kHz tone inside the effect, before filtering</span></p>
-<p>Some audio effects temporarily do their calculations at a higher sample rate. For example, a project at 48 kHz can let an effect work at 96 kHz, filter out unwanted very-high-frequency results, and return to 48 kHz. This is called <em>oversampling</em>. It can help the effect avoid creating false lower-pitched tones, without changing the whole project's file format.</p></article><div data-plot-status class="dl-plot-status" role="status" hidden></div></div>
+<p>An effect in a 48 kHz project can do its calculations at 96 kHz, filter unwanted high-frequency content and return to 48 kHz. That's <em>oversampling</em>. It can reduce aliasing, the false lower-frequency tones, without changing the whole project's format.</p></article><div data-plot-status class="dl-plot-status" role="status" hidden></div></div>
 <p class="rr-fine">The markers show where the tones would land. Whether you could hear a stray tone in a real mix depends on its pitch and level. A higher project rate also uses more storage and processing power.</p>
 <details class="dl-advanced">
 <summary><span>Why a sound designer might record at 96 kHz</span></summary>

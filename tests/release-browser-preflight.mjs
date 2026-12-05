@@ -24,7 +24,7 @@ const categories={
   subwoofer:['Woofer diameter','Inputs','Verified main-speaker high-pass']
 };
 const legacyCategories=['amp','speaker','source','headphone'];
-const expectedPitch="You don't need to know a thing about audio equipment to love music.";
+const expectedPitch="A favourite recording can sound quite different on another system.";
 const devices=[
  {name:'desktop',options:{viewport:{width:1365,height:900}}},
  {name:'mobile',options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}
@@ -63,7 +63,8 @@ try {
   assert.ok((await lead.innerText()).startsWith(expectedPitch));
   const font=parseFloat(await lead.evaluate(el=>getComputedStyle(el).fontSize));
   assert.ok(font>=14.4&&font<=17.5,device.name+' hero introduction larger than planned: '+font);
-  assert.equal(await page.locator('.home-quick-links a').count(),3);
+  assert.equal(await page.locator('.home-quick-links a').count(),4);
+  assert.ok(await page.locator('.home-quick-links a[href="/questions/"]').isVisible());
   assert.equal(await page.locator('.home-goal-grid .home-goal-card').count(),6);
   await checkNoErrors(page,errors,device.name+' homepage');
   outcomes.push(device.name+' compact homepage text and hierarchy');
@@ -139,7 +140,7 @@ try {
   await visit(page,'/system-check/powered/?model=JBL%20305P%20MkII&distance=6&level=high&count=2');
   assert.equal(await page.locator('#powered-model').inputValue(),'JBL 305P MkII');
   assert.match(await page.locator('#powered-verdict').innerText(),/do not know how far away it was measured/);
-  assert.match(await page.locator('#powered-numbers').textContent(),/cannot tell from this rating/);
+  assert.match(await page.locator('#powered-numbers').textContent(),/rating cannot establish clean output at your chosen distance and level\. It does not mean the speaker falls short/);
   assert.ok(await page.locator('#powered-technical').isVisible());
   await checkNoErrors(page,errors,device.name+' powered speaker unknown test distance');
   await visit(page,'/system-check/powered/?model=Kali%20Audio%20LP-6%20V2&distance=6&level=high&count=2');
@@ -149,7 +150,7 @@ try {
   await checkNoErrors(page,errors,device.name+' peak-only powered speaker loudness');
   await visit(page,'/system-check/powered/?model=QSC%20K12.2%20II&distance=6&level=high');
   assert.equal(await page.locator('#powered-model').inputValue(),'');
-  assert.match(await page.locator('#powered-verdict').innerText(),/no saved loudness rating/);
+  assert.match(await page.locator('#powered-verdict').innerText(),/do not have a loudness rating for this model\. Choose the exact model or enter its published ratings/);
   assert.ok(await page.locator('#powered-technical').isHidden());
   outcomes.push(device.name+' powered JBL unknown-distance and Kali peak-only evidence protections');
 
@@ -175,8 +176,12 @@ try {
   assert.match(await page.locator('#sub-mains').innerText(),/full-range/);
   await visit(page,'/system-builder/vinyl/?deck=research%2Fturntable%2Ffluance-rt82&mode=phono&stage=research%2Fphono_preamp%2Ffluance-pa10&destination=research%2Fspeaker%2Fedifier-mr3-studio&input=line&cartridge=factory');
   await page.locator('#check').click();
-  assert.match(await page.locator('#verdict').innerText(),/Documented signal path/);
+  assert.equal(await page.locator('#result').getAttribute('data-verdict'),'documented_route');
+  assert.match(await page.locator('#verdict').innerText(),/These connections can work/);
+  const vinylDetails=page.locator('#result details').filter({has:page.locator('#compare-links')});
+  await vinylDetails.locator('summary').click();
   const vinylCompare=page.locator('#compare-links a').first();
+  assert.ok(await vinylCompare.isVisible());
   await vinylCompare.click();
   await page.waitForFunction(()=>document.querySelector('#gc-expanded-left')?.value==='research/turntable/fluance-rt82',null,{timeout:20000});
   assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Fluance RT82/);
@@ -185,13 +190,43 @@ try {
      destination:'research/speaker/edifier-mr3-studio',input:'line',cartridge:'factory'});
    await visit(page,'/system-builder/vinyl/?'+q);
    await page.locator('#check').click();
-   assert.match(await page.locator('#verdict').innerText(),/Check these details first/);
+   assert.equal(await page.locator('#result').getAttribute('data-verdict'),'conditional');
+   assert.match(await page.locator('#verdict').innerText(),/Not enough information yet|Your setup needs a few details|A possible setup to check/);
   }
   await checkNoErrors(page,errors,device.name+' expanded subwoofer and vinyl Compare handoff');
   outcomes.push(device.name+' WiiM Amp Ultra/RSL route and actual vinyl-to-main-Compare click');
 
+  // Reproduce the previously failing canonical speaker comparison from its actual
+  // Vinyl Builder source page; preserve exact model IDs and the shared category.
+  const amphion='research/speaker/amphion-one15';
+  const fluance='builder/speaker/fluance-sx6-elite-sx6-bk';
+  const passiveVinyl=new URLSearchParams({deck:'research/turntable/fluance-rt82',cartridge:'factory',
+    mode:'phono',stage:'research/phono_preamp/fluance-pa10',destination:'legacy/amp/yamaha-r-s700',input:'line'});
+  await visit(page,'/system-builder/vinyl/?'+passiveVinyl);
+  await page.locator('#check').waitFor({state:'visible'});
+  await page.locator('#speaker').selectOption(amphion);
+  await page.locator('#check').click();
+  assert.equal(await page.locator('#speaker').inputValue(),amphion);
+  const amphionCompare=page.locator('#compare-links a').filter({hasText:'Amphion One15'});
+  assert.equal(await amphionCompare.count(),1);
+  await page.locator('#result details').filter({has:amphionCompare}).locator('summary').click();
+  assert.ok(await amphionCompare.isVisible());
+  const amphionLink=new URL(await amphionCompare.getAttribute('href'),BASE);
+  assert.equal(amphionLink.searchParams.get('type'),'catalog_speaker');
+  assert.equal(amphionLink.searchParams.get('left'),amphion);
+  assert.equal(amphionLink.searchParams.get('right'),fluance);
+  await amphionCompare.click();
+  await page.waitForFunction(id=>document.querySelector('#gc-expanded-left')?.value===id&&
+    !document.querySelector('#gc-expanded-results')?.hidden,amphion,{timeout:20000});
+  assert.equal(await page.locator('#gc-expanded-right').inputValue(),fluance);
+  assert.match(await page.locator('#gc-expanded-left-title').innerText(),/Amphion One15/);
+  assert.match(await page.locator('#gc-expanded-right-title').innerText(),/Fluance SX6/);
+  await checkNoErrors(page,errors,device.name+' exact Amphion to Fluance comparison');
+  outcomes.push(device.name+' Amphion/Fluance actual Vinyl-to-Compare round trip');
+
+
   await visit(page,'/system-builder/creating/');
-  await page.waitForFunction(()=>document.querySelector('#sb-purpose-status')?.textContent.includes('Ready to suggest'),null,{timeout:20000});
+  await page.waitForFunction(()=>document.querySelector('#sb-purpose-status')?.textContent.includes('Choose what you want to make'),null,{timeout:20000});
   await page.locator('#sb-purpose-form button[type="submit"]').click();
   await page.waitForFunction(()=>!document.querySelector('#sb-purpose-result')?.hidden,null,{timeout:15000});
   assert.ok((await page.locator('#sb-purpose-result-body').innerText()).length>150);
@@ -204,14 +239,36 @@ try {
   await page.locator('#sb-purpose-tracks').check();
   await page.locator('#sb-purpose-form button[type="submit"]').click();
   await page.waitForFunction(()=>!document.querySelector('#sb-purpose-result')?.hidden,null,{timeout:15000});
+  const incompletePodcast=await page.locator('#sb-purpose-result-body .sb-build-workflow').innerText();
+  assert.match(incompletePodcast,/Select or verify every individual source before treating this as a complete recording path/);
+  assert.match(incompletePodcast,/Microphone [12] — model not selected/);
+  const owned=page.locator('.sb-own-equipment');
+  if(!await owned.evaluate(el=>el.open))await owned.locator('summary').click();
+  await page.locator('#sb-purpose-input').selectOption('research/audio_interface/maudio-mtrack-duo');
+  await page.locator('#sb-role-state-capture').selectOption('retained');
+  const micSlots=page.locator('#sb-source-slots');
+  if(!await micSlots.evaluate(el=>el.open))await micSlots.locator('summary').click();
+  for(const [i,label,model] of [[1,'Host','research/microphone/shure-sm58'],[2,'Guest','research/microphone/shure-sm57']]){
+    await page.locator('#sb-slot-position-'+i).fill(label);
+    await page.locator('#sb-slot-model-'+i).selectOption(model);
+  }
+  await page.locator('#sb-purpose-form button[type="submit"]').click();
   const podcastExplanation=await page.locator('#sb-purpose-result-body .sb-build-workflow').innerText();
   assert.match(podcastExplanation,/How will this setup work\?/);
-  assert.match(podcastExplanation,/by XLR cable/);
-  assert.match(podcastExplanation,/this setup uses their XLR outputs/);
+  assert.match(podcastExplanation,/Host — Shure SM58 → physical input [12]/);
+  assert.match(podcastExplanation,/Guest — Shure SM57 → physical input [12]/);
+  assert.equal(new Set([...podcastExplanation.matchAll(/physical input (\d+)/g)].map(m=>m[1])).size,2);
+  assert.match(podcastExplanation,/each named source reaches its own recording track/);
   assert.match(podcastExplanation,/M-Track Duo/);
   assert.match(podcastExplanation,/headphone output/);
-  assert.doesNotMatch(podcastExplanation,/extra software routing|multiple USB microphones on Windows/);
-  assert.ok(await page.locator('#sb-purpose-result-body .sb-build-workflow-sources a').count()>=2);
+  assert.doesNotMatch(podcastExplanation,/model not selected|extra software routing|multiple USB microphones on Windows/);
+  assert.ok(await page.locator('#sb-purpose-result-body .sb-build-workflow-sources a[href*="m-audio.com"]').isVisible());
+  for(const role of ['mic_1','mic_2','capture']){
+    const source=page.locator('[data-role="'+role+'"] a').filter({hasText:'Model specifications / source'});
+    assert.equal(await source.count(),1,role+' exact model documentation');
+    assert.match(await source.getAttribute('href'),/^https:\/\//);
+    assert.ok(await source.isVisible());
+  }
   await checkNoErrors(page,errors,device.name+' podcast monitoring instructions');
   outcomes.push(device.name+' two-mic podcast: XLR capture, separate tracks and monitoring explanation');
 
@@ -377,12 +434,18 @@ try {
    assert.equal(await page.locator('.sb-headphone-electronics-card').count(),0);
    assert.match(await page.locator('.sb-headphone-amp-result').innerText(),/No separate headphone amplifier requested/);
    await page.locator('#sb-headphone-amp-choice').selectOption('unsure');
-   await page.locator('#sb-headphone-dac-choice').selectOption('unsure');
-   await page.locator('#sb-actions button[type="submit"]').click();
-   assert.equal(await page.locator('.sb-headphone-electronics-card').count(),0);
-   assert.match(await page.locator('.sb-headphone-amp-result').innerText(),/help you decide/);
+    await page.locator('#sb-headphone-dac-choice').selectOption('unsure');
+    await page.locator('#sb-actions button[type="submit"]').click();
+    assert.match(await page.locator('.sb-headphone-electronics-card').first().innerText(),/FiiO K11/);
+    assert.doesNotMatch(await page.locator('.sb-headphone-card-electronics').first().innerText(),/Schiit Modi\+|JDS Labs Atom Amp 2/);
+    // Help-me-decide must not add hardware to an unverified existing receiver output.
+    await page.locator('#sb-headphone-source').selectOption('receiver_headphones');
+    await page.locator('#sb-actions button[type="submit"]').click();
+    assert.equal(await page.locator('.sb-headphone-electronics-card').count(),0);
+    assert.match(await page.locator('.sb-headphone-amp-result').innerText(),/dedicated headphone amplifier or DAC may offer no practical improvement/);
+    await page.locator('#sb-headphone-source').selectOption('computer_usb');
 
-   // Selecting a combined product explicitly turns the amplifier back on;
+    // Selecting a combined product explicitly turns the amplifier back on;
    // switching to speaker building disables the irrelevant questions.
    await page.locator('#sb-headphone-dac-choice').selectOption('combo');
    assert.equal(await page.locator('#sb-headphone-amp-choice').inputValue(),'yes');
@@ -571,22 +634,40 @@ try {
 
   // An impossible input requirement must produce specific, actionable
   // explanation rather than a fake adapter-dependent recommendation.
-  await visit(page,'/system-builder/');
-  await page.locator('#sb-build-intent').selectOption('complete_system');
-  await page.locator('[name="architecture"]').selectOption('consumer_powered_pair');
-  await page.locator('.sb-advanced-form > summary').click();
-  await page.locator('[name="connection"]').selectOption('hdmi');
-  await page.locator('#sb-form button[type="submit"]').click();
-  await page.waitForFunction(()=>!document.querySelector('#sb-results')?.hidden,null,{timeout:20000});
-  const noMatch=page.locator('#sb-results .sb-simple-empty');
-  assert.equal(await noMatch.count(),1,device.name+' cannot show a fake direct-HDMI powered system');
-  assert.match(await noMatch.innerText(),/No verified complete-system match yet/);
-  assert.match(await noMatch.innerText(),/direct HDMI input/);
-  assert.match(await noMatch.innerText(),/other outputs/);
-  assert.match(await noMatch.innerText(),/separate purchase/);
-  assert.equal(await page.locator('#sb-results .sb-simple-primary').count(),0);
-  await checkNoErrors(page,errors,device.name+' actionable no-match guidance');
-  outcomes.push(device.name+' incompatible HDMI system produces explicit safe alternatives');
+  // This is a new-system scenario, not a resumption of the earlier saved
+  // subwoofer or owned-equipment setup. Use a fresh tab and explicit inputs.
+  const hdmiPage=await context.newPage();
+  const hdmiErrors=[];
+  hdmiPage.on('pageerror',e=>hdmiErrors.push(e.message));
+  try{
+    await visit(hdmiPage,'/system-builder/');
+    await hdmiPage.locator('#sb-build-intent').selectOption('complete_system');
+    await hdmiPage.locator('[name="architecture"]').selectOption('consumer_powered_pair');
+    await hdmiPage.locator('[name="useCase"]').selectOption('desk');
+    const advanced=hdmiPage.locator('.sb-advanced-form');
+    if(!await advanced.evaluate(el=>el.open))await advanced.locator(':scope > summary').click();
+    assert.equal(await advanced.evaluate(el=>el.open),true);
+    await hdmiPage.locator('[name="connection"]').selectOption('hdmi');
+    await hdmiPage.locator('[name="subMode"]').selectOption('no_sub');
+    const input=await hdmiPage.locator('#sb-form').evaluate(form=>Object.fromEntries(new FormData(form)));
+    assert.equal(input.buildIntent,'complete_system');
+    assert.equal(input.architecture,'consumer_powered_pair');
+    assert.equal(input.connection,'hdmi');
+    assert.equal(input.subMode,'no_sub');
+    for(const field of ['speaker','speakerOther','amp','ampOther','source','sourceOther','headphone','headphoneOther'])
+      assert.ok(!input[field],device.name+' fresh setup unexpectedly contains '+field);
+    await hdmiPage.locator('#sb-form button[type="submit"]').click();
+    await hdmiPage.waitForFunction(()=>!document.querySelector('#sb-results')?.hidden,null,{timeout:20000});
+    const noMatch=hdmiPage.locator('#sb-results .sb-simple-empty');
+    assert.equal(await noMatch.count(),1,device.name+' cannot show a fake direct-HDMI powered system: '+(await hdmiPage.locator('#sb-results').innerText()).slice(0,1600));
+    assert.match(await noMatch.innerText(),/No verified complete-system match yet/);
+    assert.match(await noMatch.innerText(),/direct HDMI input/);
+    assert.match(await noMatch.innerText(),/other outputs/);
+    assert.match(await noMatch.innerText(),/separate purchase/);
+    assert.equal(await hdmiPage.locator('#sb-results .sb-simple-primary').count(),0);
+    await checkNoErrors(hdmiPage,hdmiErrors,device.name+' actionable no-match guidance');
+    outcomes.push(device.name+' incompatible HDMI system produces explicit safe alternatives');
+  }finally{await hdmiPage.close();}
 
   // Regression: the real owned A-720 + Titan v3 route used to return ONLY a
   // "keep your gear" card and omit System Check, despite a high/dynamic target.

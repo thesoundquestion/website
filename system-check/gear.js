@@ -27,8 +27,8 @@ const systemCheckGear = {
         "basis": "power",
         "load": 8
       },
-      "note": "Original D-Series brochure. Sensitivity is for one speaker at 1 W / 3.28 ft.",
-      "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "note": "Original D-series brochure lists 94 dB at 1 W / 3.28 ft and 8 Ω nominal for this model. Historical published figures can differ by edition; confirm the exact unit before relying on a calculated estimate.",
+      "url": "https://gotnorice.com/cerwin.JPG"
     },
     {
       "model": "Cerwin-Vega D-5",
@@ -37,8 +37,8 @@ const systemCheckGear = {
         "basis": "power",
         "load": 8
       },
-      "note": "12-inch three-way. The original D-Series brochure lists 96 dB at 1 W / 3.28 ft and 8 Ω nominal.",
-      "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "note": "Original D-series brochure lists 96 dB at 1 W / 3.28 ft and 8 Ω nominal for this model. Historical published figures can differ by edition; confirm the exact unit before relying on a calculated estimate.",
+      "url": "https://gotnorice.com/cerwin.JPG"
     },
     {
       "model": "Cerwin-Vega D-7",
@@ -47,18 +47,17 @@ const systemCheckGear = {
         "basis": "power",
         "load": 8
       },
-      "note": "12-inch three-way. The original D-Series brochure lists 98 dB at 1 W / 3.28 ft and 8 Ω nominal.",
-      "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "note": "Original D-series brochure lists 98 dB at 1 W / 3.28 ft and 8 Ω nominal for this model. Historical published figures can differ by edition; confirm the exact unit before relying on a calculated estimate.",
+      "url": "https://gotnorice.com/cerwin.JPG"
     },
     {
       "model": "Cerwin-Vega D-9",
       "values": {
         "sensitivity": 101,
-        "basis": "power",
-        "load": 8
+        "basis": "power"
       },
-      "note": "15-inch three-way. The original D-Series brochure lists 101 dB at 1 W / 3.28 ft and 8 Ω nominal.",
-      "url": "https://hifigoteborg.se/pdf/Cerwin-Vega_speakers.pdf"
+      "note": "15-inch three-way. The preserved D-series brochure lists 101 dB at 1 W / 3.28 ft and 8 Ω; the 1990 Stereo Buyer's Guide lists 4 Ω for D-9. Check the nominal impedance marked on your actual speaker and your amplifier’s load requirements before connecting. Do not assume 8 Ω.",
+      "url": "https://gotnorice.com/cerwin.JPG"
     },
     {
       "model": "Cerwin-Vega XLS-12",
@@ -188,11 +187,11 @@ const systemCheckGear = {
         "speakerPowerNominal": 50,
         "speakerPowerPeak": 70,
         "speakerRecommendedAmpMax": 120,
-        "speakerPowerSource": "https://w.elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf",
+        "speakerPowerSource": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
         "speakerPowerNote": "Owner's manual: nominal/peak handling 50/70 W; recommended amplifier maximum 120 W. The separate introduction page displays conflicting power figures, so these are explicitly sourced to the manual."
       },
       "note": "The sensitivity figure is for one speaker at 2.83 V / 3.28 ft. ELAC lists a 4.8 Ω minimum at 200 Hz.",
-      "url": "https://1www.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf"
+      "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3"
     },
     {
       "model": "ELAC Debut 3.0 DB63",
@@ -205,11 +204,11 @@ const systemCheckGear = {
         "speakerPowerNominal": 60,
         "speakerPowerPeak": 80,
         "speakerRecommendedAmpMax": 140,
-        "speakerPowerSource": "https://w.elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf",
+        "speakerPowerSource": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
         "speakerPowerNote": "Owner's manual: nominal/peak handling 60/80 W; recommendation up to 140 W. Not a measured failure threshold."
       },
       "note": "The sensitivity figure is for one speaker at 2.83 V / 3.28 ft. ELAC lists a 4.8 Ω minimum at 200 Hz.",
-      "url": "https://1www.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf"
+      "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3"
     },
     {
       "model": "ELAC Debut 3.0 DF63",
@@ -222,11 +221,11 @@ const systemCheckGear = {
         "speakerPowerNominal": 100,
         "speakerPowerPeak": 150,
         "speakerRecommendedAmpMax": 180,
-        "speakerPowerSource": "https://w.elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf",
+        "speakerPowerSource": "https://elac.com/download/dc53/debut-3-owners-manual_1.0.0.pdf#page=13",
         "speakerPowerNote": "Owner's manual: nominal/peak handling 100/150 W; amplifier recommendation up to 180 W. Manufacturer's introduction page conflicts with manual's nominal/peak figures."
       },
       "note": "The sensitivity figure is for one speaker at 2.83 V / 3.28 ft. ELAC’s sales sheet lists 4 Ω nominal and a 3.6 Ω minimum at 500 Hz.",
-      "url": "https://1www.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf"
+      "url": "https://elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3"
     },
     {
       "model": "ELAC Debut Reference DBR62",
@@ -530,7 +529,7 @@ const systemCheckGear = {
       "url": "https://www.stereophile.com/content/klipsch-reference-premiere-rp-600m-loudspeaker-measurements",
       "extra": [
         "Klipsch specifications",
-        "https://www.erinsaudiocorner.com/loudspeakers/klipsch_rp_600m/"
+        "https://assets.klipsch.com/product-specsheets/RP-600M_Spec-Sheet_v01.pdf#page=1"
       ]
     },
     {
@@ -1198,7 +1197,7 @@ const systemCheckGear = {
         ]
       ],
       "note": "NAD specifies the same continuous output into 8 Ω and 4 Ω, with separate IHF dynamic ratings.",
-      "url": "https://nadelectronics.com/wp1.nadelectronics.com/wp-content/uploads/2018/05/NAD_C316BEEV2_Data_Sheet.pdf"
+      "url": "https://nadelectronics.in/wp-content/uploads/2024/01/NAD_C316BEEV2_Data_Sheet.pdf#page=3"
     },
     {
       "model": "Onkyo TX-8220",
@@ -1275,7 +1274,7 @@ const systemCheckGear = {
         ]
       ],
       "note": "Original SX-950 receiver. Pioneer's period catalogue lists the 85 W full-band stereo rating.",
-      "url": "https://hifigoteborg.se/pdf/Pioneer_1976-77.pdf"
+      "url": "https://www.preservationsound.com/wp-content/uploads/2012/08/Pioneer_1977_Catalog.pdf#page=2"
     },
     {
       "model": "Sansui AU-517",

@@ -1,0 +1,751 @@
+{
+  "version": 1,
+  "status": "All 75 lesson consolidation edits are canonical on the draft release branch; retain this receipt for reversible parity and original anchor, media and control checks.",
+  "patches": [
+    {
+      "lesson": "amplifier-power",
+      "id": "AP03-pilot",
+      "before": "<div class=\"dl-claims-grid\" id=\"claims\"><div class=\"dl-audiophile\"><p class=\"dl-box-label\">WHAT AUDIOPHILES SAY</p><p>“More watts means more authority” and “a huge transformer makes bass tighter” are common claims. Available power and supply design matter in some conditions, but neither statement is guaranteed by a single specification.</p></div>\n <div class=\"dl-evidence\"><p class=\"dl-box-label\">WHAT THE EVIDENCE TELLS US</p><p>The load impedance, frequency range, distortion allowance, number of driven channels and duration all matter. The US FTC Amplifier Rule exists partly to improve power-claim comparisons; other markets and product categories can use different requirements.</p></div></div>",
+      "after": "<div id=\"claims\" class=\"dl-evidence\"><p>Power supply design matters when an amplifier is working hard. The relevant rating conditions are load, frequency range, distortion allowance, number of channels and duration. The US FTC Amplifier Rule helps make power claims comparable; other markets and product categories may differ. <a href=\"/questions/amplifier-power/\">How much power do you actually need?</a> covers the practical question and claims about tighter bass or more authority.</p></div>",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Keep claims anchor, rating conditions, FTC scope and practical qualifier. No bench data, graph or safety changes."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "id": "AC04-pilot",
+      "before": "<section class=\"dl-section-soft dl-listening\" id=\"listening\"><div class=\"container dl-reading\"><p class=\"section-kicker\">WHAT MIGHT YOU HEAR?</p><h2>Connect the measurements to listening</h2><p>A carefully engineered Class D amplifier can reproduce music very accurately, just as a well-made Class A or AB amplifier can. The class label alone does not prove that one will have smoother guitars or punchier drums. <strong>Why might a listener prefer one?</strong> They might hear a real model-specific difference, like a particular distortion pattern or speaker interaction, or value its physical design, power delivery, efficiency and ownership experience. Those explanations should be investigated separately.</p><p>Some tube designs or other deliberately colored circuits can add audible harmonics. That coloration depends on the particular circuitry and load, not merely the presence of tubes, MOSFETs or a Class A badge.</p><div class=\"dl-claims-grid\"><div class=\"dl-audiophile\"><p class=\"dl-box-label\">WHAT AUDIOPHILES SAY</p><p>“I love the warmth of my Class A amp,” “Class AB sounds more natural,” “MOSFETs sound like tubes” and “Class D sounds cold” describe listener impressions worth investigating, not universal laws. A preference is meaningful; its cause remains a separate question.</p></div><div class=\"dl-evidence\"><p class=\"dl-box-label\">WHAT THE EVIDENCE TELLS US</p><p>Amplifier operating class is directly related to conduction or switching behavior, efficiency and thermal design. It does not, by itself, establish output-stage linearity under real loads or a unique audible tonal character. Compare distortion-versus-power, noise, response into the speaker load, and level-matched listening results.</p></div></div></div></section>",
+      "after": "<section class=\"dl-section-soft dl-listening\" id=\"listening\"><div class=\"container dl-reading\"><p class=\"section-kicker\">WHAT MIGHT YOU HEAR?</p><h2>Connect the measurements to listening</h2><p>The operating class tells us about conduction or switching, heat and efficiency. A well-made Class A, AB or D amplifier can reproduce music accurately. Actual response into the speaker load, distortion, noise and clean output matter more than the class label alone.</p><p>A particular circuit can add audible colour, and you may prefer it. To explore warmth, tube or MOSFET claims, and how to compare designs, read <a href=\"/questions/amplifier-class-sound/\">Do Class A, AB and D amplifiers sound different?</a></p></div></section>",
+      "related": [
+        "amplifier-class-sound"
+      ],
+      "preserve": "Keep listening anchor, class mechanism, conditional audibility and preference. Detailed earlier preferences section, hybrid A/AB caution and tool callout unchanged."
+    },
+    {
+      "lesson": "dac-specifications",
+      "id": "DAC02-pilot",
+      "before": "<section id=\"listening\" class=\"dl-section-soft dl-listening\"><div class=\"container dl-reading\"><h2>What could you notice when listening?</h2><p>Lower DAC noise can produce a quieter background <strong>if that DAC's noise was audible through the system</strong>. Sensitive headphones may expose noise that speakers in a normal room do not. Silence is golden, but if the existing DAC is already quiet under your listening conditions, improving SNR on paper may change nothing you can hear.</p><p>Terms such as <a href=\"/decoder/audiophile-glossary/#black-background\">“black background”</a> describe an impression. A 120 dB SNR label cannot establish “holographic imaging,” more musicality or increased separation.</p><div class=\"dl-claims-grid\"><div class=\"dl-audiophile\"><p class=\"dl-box-label\">COMMON CLAIM</p><p>“A 120 dB SNR DAC must sound more detailed than one rated at 110 dB.”</p></div><div class=\"dl-evidence\"><p class=\"dl-box-label\">WHAT CAN BE CONCLUDED</p><p>At equivalent reference, weighting and bandwidth, it has a lower noise measurement. Audibility and preference are separate questions.</p></div></div></div></section>",
+      "after": "<section id=\"listening\" class=\"dl-section-soft dl-listening\"><div class=\"container dl-reading\"><h2>What could you notice when listening?</h2><p>Lower DAC noise can produce a quieter background <strong>if the existing noise is audible</strong>. Sensitive headphones may reveal noise that speakers in a normal room do not. At the same reference, weighting and bandwidth, a 120 dB SNR is a lower noise measurement than 110 dB, not a listening verdict.</p><p>A <a href=\"/decoder/audiophile-glossary/#black-background\">“black background”</a> is a listening impression. For detail, imaging, preference and whether an upgrade actually helps, see <a href=\"/questions/external-dac/\">Will an external DAC improve my sound?</a></p></div></section>",
+      "related": [
+        "external-dac"
+      ],
+      "preserve": "Retain exact SNR comparison conditions, audible-noise principle, glossary anchor, measurement charts and equations."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS03-pilot",
+      "before": "<aside class=\"ps-myth\">\n          <span class=\"ps-tag\">CLAIM CHECK</span><h3>“Vinyl is warm. Digital is cold.”</h3>\n          <p>Neither medium has one inevitable tonal signature. A vinyl cartridge, its loading, tracking and mastering may create measurable differences. A digital release may use a different master.</p>\n          <p>When two sources are clean, level-matched and reproduce the <em>same</em> programme, a controlled comparison is more informative than adjectives or price tags.</p>\n          <p><strong>Preference isn't an error.</strong> Enjoying a coloured presentation and accurately identifying its cause are separate questions.</p>\n        </aside>",
+      "after": "<aside class=\"ps-myth\"><span class=\"ps-tag\">ACCURACY AND PREFERENCE</span><h3>Does the format have a sound of its own?</h3><p>You may prefer the sound of your records, but neither vinyl nor digital has one inevitable tonal signature. Cartridge loading, tracking, conversion and the master can change what reaches your ears. Preference and its cause are separate questions. <a href=\"/questions/mastering-vs-format/\">Is it the recording, the format or my equipment?</a></p></aside>",
+      "related": [
+        "mastering-vs-format"
+      ],
+      "preserve": "Keep conditional mechanisms. Article expands same-master comparison, level matching and preference. RIAA graph, cards and connection guidance unchanged. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "sample-rate",
+      "id": "SR-listening-pilot",
+      "before": "<section class=\"dl-section-soft dl-listening\" id=\"listening\"><div class=\"container dl-reading\"><h2>Can you hear 96 kHz or 192 kHz playback?</h2>\n<p><strong>Not from the number alone.</strong> A properly band-limited 44.1 kHz recording can preserve the ordinary audible frequency band. A higher rate may contain ultrasonic content, but that is not automatically audible and does not mean extra detail appears within the same audible band.</p>\n<p>A genuine audible difference between releases might come from a <strong>different master</strong>, different processing, level mismatch, poorer conversion, or a real flaw in the hardware rather than the sample rate itself.</p>\n<div class=\"dl-claims-grid\"><div class=\"dl-audiophile\"><p class=\"dl-box-label\">COMMON CLAIM</p><p>“192 kHz sounds more open and holographic because it draws a smoother wave.”</p></div><div class=\"dl-evidence\"><p class=\"dl-box-label\">WHAT TO CHECK</p><p>Proper reconstruction doesn't connect the dots. Ask whether the same master, level, filters and playback chain were compared. The sample-rate badge cannot prove greater imaging or instrument separation.</p></div></div>\n<p>Our <a href=\"/decoder/audiophile-glossary/#holographic\">holographic</a> and <a href=\"/decoder/audiophile-glossary/#separation\">separation</a> glossary entries explore the actual listening descriptions and possible causes.</p>\n</div></section>",
+      "after": "<section class=\"dl-section-soft dl-listening\" id=\"listening\"><div class=\"container dl-reading\"><h2>Can you hear 96 kHz or 192 kHz playback?</h2><p>A properly band-limited 44.1 kHz recording can preserve the ordinary audible frequency band. A higher rate may contain ultrasonic content; that is not automatically audible. Proper reconstruction does not simply connect the dots.</p><p>Different masters, filters, levels or playback paths can affect <a href=\"/decoder/audiophile-glossary/#holographic\">imaging</a> and <a href=\"/decoder/audiophile-glossary/#separation\">separation</a>. If a high-resolution release sounds different, those changes are worth checking before attributing the difference to sample rate. <a href=\"/questions/hi-res-audibility/\">Can you hear CD versus high-resolution audio?</a> explores the listening evidence.</p></div></section>",
+      "related": [
+        "hi-res-audibility"
+      ],
+      "preserve": "Preserve band-limiting, reconstruction, ultrasonic qualification, other variables and both glossary links. Recording and sampling guidance unchanged. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "bit-depth",
+      "id": "BD-listening-pilot",
+      "before": "<section class=\"dl-section-soft dl-listening\" id=\"listening\"><div class=\"container dl-reading\"><h2>Can you actually hear 16-bit versus 24-bit music?</h2>\n<p>Often, the bigger audible difference comes from the <strong>recording and mastering</strong>, not the number on the file. A well-made, properly dithered 16-bit version can already reproduce music extremely well under typical listening conditions.</p>\n<p>A 24-bit recording is valuable while you work, but it cannot add a missing voice to Bohemian Rhapsody or restore a transient already flattened by mastering. Here's where those extra bits really help: it gives you far more space for low-level information when leaving extra headroom for unexpected peaks. But a released 24-bit file does not automatically have wider soundstage, clearer instruments or more powerful drums than its 16-bit counterpart.</p>\n<div class=\"dl-claims-grid\"><div class=\"dl-audiophile\"><p class=\"dl-box-label\">COMMON CLAIM</p><p>“24-bit always means more detail, deeper soundstage and bigger dynamics.”</p></div><div class=\"dl-evidence\"><p class=\"dl-box-label\">WHAT THE SPEC ACTUALLY SUPPORTS</p><p>More possible numerical levels for each snapshot. The <em>mix</em>, mastering, source noise and playback chain determine whether that extra precision makes an audible difference.</p></div></div>\n</div></section>",
+      "after": "<section class=\"dl-section-soft dl-listening\" id=\"listening\"><div class=\"container dl-reading\"><h2>Can you actually hear 16-bit versus 24-bit music?</h2><p>More bit depth gives us more possible numerical levels. A well-made, dithered 16-bit version can reproduce music very well under typical listening conditions. During production, 24-bit recording lets you leave room for unexpected peaks while preserving useful low-level information.</p><p>Extra bits cannot add a missing voice to Bohemian Rhapsody or restore a peak flattened in mastering. The file badge alone cannot establish a wider soundstage or more detail. <a href=\"/questions/hi-res-audibility/\">Explore the listening research on CD and high-resolution audio.</a></p></div></section>",
+      "related": [
+        "hi-res-audibility"
+      ],
+      "preserve": "Preserve quantization, dither, production headroom, musical reference and mastering limitation. Dither demonstration and storage calculation unchanged."
+    },
+    {
+      "lesson": "lossy-lossless",
+      "id": "LL-listening-pilot",
+      "before": "<p>Sometimes, depending on the track, encoder, bitrate, equipment and listener. If you're comparing a familiar song like Don't Stop Believin', use the same master and match playback levels before deciding which file sounds different. In other situations, a good lossy copy may be <strong>perceptually transparent</strong>: you cannot reliably distinguish it from the matched reference under controlled conditions. The file being smaller does not establish an audible problem.</p>\n<p>For a fair comparison, start with <strong>the exact same master</strong>, encode the lossy copy directly from that lossless source, match playback levels, avoid visual cues, and compare blind. An <strong>ABX test</strong> asks whether an unknown “X” is A or B across repeated trials, so a claimed difference can be checked rather than merely described. The <a href=\"/labs/formats/\">Listening Lab</a> lets you compare real audio, and the <a href=\"/labs/abx/?test=formats-light-128-v1&amp;mode=training\">ABX Training game</a> lets you test your guesses without seeing which version is playing. These are listening examples, not proof that everyone will hear the same differences.</p>",
+      "after": "<p>Sometimes, depending on the track, encoder, bitrate, equipment and listener. With a familiar song like Don&#39;t Stop Believin&#39;, start from the same master and match playback levels. A smaller file isn't proof of an audible problem. A lossy encode that cannot be distinguished reliably under the stated listening conditions can be described as <strong>perceptually transparent</strong> under those conditions.</p><p>ABX asks you to identify an unknown X as A or B over repeated trials. Try the <a href=\"/labs/formats/\">Listening Lab</a> or <a href=\"/labs/abx/?test=formats-light-128-v1&amp;mode=training\">ABX Training game</a>; the examples do not establish what everyone can hear. <a href=\"/questions/lossless-audibility/\">Read the practical question about MP3 and lossless listening.</a></p>",
+      "related": [
+        "lossless-audibility",
+        "blind-listening"
+      ],
+      "preserve": "Retain codec variables, transparency, musical reference, matched comparison, ABX definition and exact lab links. Numeric data-rate claim and CBR/VBR remain. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP02-peak",
+      "before": "Picture a quiet verse followed by a hard drum hit. The brief hit can ask the amplifier for much more power than the average music level. <strong>Headroom</strong> is the extra clean output available for moments like that. An amplifier may start adding distortion as it approaches its limit, even before it visibly chops the tops off the signal (called clipping). A wattage rating by itself does not show how clean those last few watts are.",
+      "after": "<strong>Headroom</strong> is the clean output we have in reserve for musical peaks. Distortion may rise before the signal visibly clips. A watt rating alone doesn't tell us how clean those last few watts are.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Retain definition, pre-clipping distortion and limitation; preceding musical peak demonstration remains."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP02-low-power",
+      "before": "Short listening distances, moderate volume, and <a href=\"/decoder/speaker-sensitivity/\">high-sensitivity speakers</a> may allow a good lower-power amplifier to play cleanly with plenty of reserve. If it already maintains sufficiently low distortion, noise and load stress through the required peaks, more wattage generally does not make the music inherently more detailed.",
+      "after": "With a short listening distance, moderate level and <a href=\"/decoder/speaker-sensitivity/\">high-sensitivity speakers</a>, a small amp may have plenty of reserve. More watts don't inherently add detail if the existing amp handles the load and peaks cleanly, without audible noise. See <a href=\"/questions/amplifier-power/\">how much power you actually need</a>.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Keep conditions and no automatic detail claim; destination explains headroom and load. Explicitly retains the original load capability and noise conditions."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP03-recap",
+      "before": "Music is not one continuous test tone. Quiet passages may require modest output while a sudden drum hit asks for much more. Having sufficient clean output for those short moments is often called headroom. The interactive headroom graph above shows what happens when clean power runs out, and why additional watts matter only when they're needed.",
+      "after": "The headroom graph shows why the peaks in music matter more than an average watt figure when judging available clean output.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Earlier headroom definition, waveform and numerical demonstration retained."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP03-dial",
+      "before": "The volume dial is not a watt meter. Different source levels and amplifier gain settings can produce full rated output at very different positions on the knob.",
+      "after": "The volume dial isn't a watt meter. Source level and gain determine where full output occurs. <a href=\"/questions/volume-knob-power/\">Why doesn't halfway mean half power?</a>",
+      "related": [
+        "volume-knob-power"
+      ],
+      "preserve": "Keep source/gain relationship and link to full worked example."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP03-audibility",
+      "before": "An amplifier with insufficient clean output for the level you want may make loud passages harsh or compressed, or reach its protection limits. If it's practically livin' on a prayer every time the big chorus arrives, genuinely higher clean headroom can help. Even without an obviously clipped waveform, some amplifiers show rising distortion as output approaches their limits. Whether that extra distortion becomes audible depends on its amount, spectrum, the speaker and listening conditions.",
+      "after": "If the amp runs out of clean output, loud passages may sound harsh or compressed, or protection may intervene. Distortion can rise before obvious clipping; whether we hear it depends on its amount, spectrum, speakers and listening conditions. More clean headroom can help when that's the limitation.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Keep all operating and audibility conditions; remove forced pun."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP04-buying",
+      "before": "When buying, start with the speaker load, listening distance and how loud you play. Hold on to enough clean headroom for demanding peaks; extra power can help when the existing amp runs out. If your system already has enough headroom, features such as bass management, room correction, phono inputs or simpler source switching may matter more.",
+      "after": "Choose for the load, distance and level you need. Once the peaks fit comfortably, bass management, room correction, phono inputs or simpler switching may matter more. <a href=\"/questions/avr-vs-stereo-amplifier/\">Compare receivers and stereo amps</a>.",
+      "related": [
+        "avr-vs-stereo-amplifier"
+      ],
+      "preserve": "Keep all feature tradeoffs; manufacturer/bench evidence remains in lesson."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "id": "AC02-tradeoffs",
+      "before": "There are legitimate trade-offs here. What changes most reliably is how the amplifier uses electricity, generates heat and delivers power. What you hear depends on the <em>complete circuit</em>, its measured behavior into your speakers, and the listening conditions. Your preference is real as an experience; the class letter alone does not explain its cause.",
+      "after": "Class affects efficiency, heat and power delivery. Sound depends on the <em>complete circuit</em>, the speaker load and listening conditions.",
+      "related": [
+        "amplifier-class-sound"
+      ],
+      "preserve": "Retain class mechanisms and complete-design distinction; preference discussed in destination."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "id": "AC03-preference",
+      "before": "That's a valid listening preference. A particular tube or solid-state amplifier may have audible differences from another because of its distortion spectrum, output impedance, noise, frequency response, clipping behavior or interaction with speakers. Some listeners even prefer a specific, mildly colored presentation. <strong>Preference does not require the least distortion</strong>, but the class label does not prove that coloration exists or caused the preference.",
+      "after": "You may prefer a little colour in the sound. <strong>Preference does not require the least distortion</strong>, and the class label doesn't identify its cause. <a href=\"/questions/amplifier-class-sound/\">Explore how different amplifier designs might sound</a>.",
+      "related": [
+        "amplifier-class-sound"
+      ],
+      "preserve": "Destination retains distortion, output impedance, noise, response, clean limit and speaker interaction; keep preference explicitly."
+    },
+    {
+      "lesson": "amplifier-classes",
+      "id": "AC03-test",
+      "before": "For a useful comparison, match playback levels, keep the same source, speakers and placement, operate both amplifiers safely within their limits, and compare actual measurements where available. If a difference survives a controlled listening test, investigate its source rather than attributing it automatically to 'Class A warmth' or 'Class D harshness.'",
+      "after": "Compare at matched levels with the same source, speakers and placement, within both amps' safe limits. Check measurements where available. <a href=\"/questions/blind-listening/\">What can a controlled listening test tell us?</a>",
+      "related": [
+        "amplifier-class-sound",
+        "blind-listening"
+      ],
+      "preserve": "Keep all controls and safe limits; avoid topology attribution."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-cd",
+      "before": "Only if the connection and implementation solve a measurable or audible limitation. A functioning CD player with clean analogue output has already converted the data; adding another DAC is not automatically an upgrade.",
+      "after": "A CD player with clean analogue output already does the conversion. <a href=\"/questions/cd-player-sound-quality/\">When could another player or DAC make a difference?</a>",
+      "related": [
+        "cd-player-sound-quality",
+        "external-dac"
+      ],
+      "preserve": "Retain conversion and conditional upgrade in destination."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-soundcard",
+      "before": "No. A sound card is an audio interface that includes one or more DAC functions. A card with excellent analogue measurements can perform just as transparently as an external DAC. Installation, noise coupling and connection needs vary.",
+      "after": "No. A sound card includes DAC functions. Its analogue performance, installation, noise coupling and connections matter, not whether it's inside or outside the computer. See <a href=\"/questions/external-dac/\">external DACs</a>.",
+      "related": [
+        "external-dac"
+      ],
+      "preserve": "Retain interface role and noise/connection caveats; no external superiority."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-formats",
+      "before": "It mostly describes an accepted input format, not the noise floor or sound quality of the analogue output. <a href=\"/decoder/bit-depth/\">Bit depth</a> and <a href=\"/decoder/sample-rate/\">sample rate</a> are meaningful concepts, but large advertised numbers are not a listening verdict.",
+      "after": "That's an input-format spec, not a measurement of analogue noise or sound quality. See <a href=\"/decoder/bit-depth/\">bit depth</a>, <a href=\"/decoder/sample-rate/\">sample rate</a> and <a href=\"/questions/hi-res-audibility/\">high-resolution audibility</a>.",
+      "related": [
+        "hi-res-audibility",
+        "external-dac"
+      ],
+      "preserve": "Preserve accepted format and analogue measurement distinction, all links."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS03-mechanism",
+      "before": "Changing the box or medium does not guarantee a change at your ears. Look for an identifiable mechanism and ask whether the magnitude is meaningful.",
+      "after": "Follow the signal. What could change it, and by how much?",
+      "related": [
+        "mastering-vs-format"
+      ],
+      "preserve": "Keep causal map that follows, no blanket guarantee."
+    },
+    {
+      "lesson": "dac-specifications",
+      "id": "DAC01-formats",
+      "before": "Support for <strong>24-bit / 192 kHz</strong> data tells you what digital signals the DAC can accept. It does not measure its analogue noise, distortion or stereo imaging. Likewise, an impressive DAC <em>chip</em> rating does not guarantee identical performance from every finished product built around it.",
+      "after": "<strong>24-bit / 192 kHz</strong> tells us which data the DAC accepts, not its analogue noise, distortion or imaging. A DAC <em>chip</em> rating isn't a measurement of the finished device. <a href=\"/questions/external-dac/\">Would another DAC help?</a>",
+      "related": [
+        "external-dac"
+      ],
+      "preserve": "Retain precise format and chip vs device."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-listening-1",
+      "before": "You might feel you can see for miles across a frequency-response graph, but it is not a map of musical instruments with strict boundaries. A voice, guitar or cymbal contains many notes and overtones spread over a range. No single point on that line determines whether you will enjoy the song.",
+      "after": "A voice, guitar or cymbal spans a range of frequencies and overtones. The graph isn't a map of instruments with fixed boundaries, and no single point tells us whether you'll enjoy the song.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep spectral overlap and limits; no chart changes."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-claims",
+      "before": "“Full,” “warm,” “punchy,” “boomy,” “forward,” “detailed,” “bright,” and “laid-back” are common ways to describe how a speaker sounds, but they don’t have fixed meanings. Tonal balance can influence these impressions: more bass may sound full or boomy, while extra upper-midrange or treble may sound forward or bright. That doesn’t automatically mean a brighter speaker is revealing more detail in the recording.",
+      "after": "More bass may sound full or boomy; extra upper mids or treble may sound forward or bright. These impressions don't have fixed meanings. If a brighter speaker seems more detailed, it may simply be emphasizing sounds already in the recording. See the <a href=\"/decoder/audiophile-glossary/\">listening glossary</a>.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep impression/response link and brightness/detail distinction; glossary retains terms. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR-measurements",
+      "before": "Measured response can reveal which parts of music are emphasized. In controlled loudspeaker studies, relatively smooth, flat responses and stable behavior away from the central seat tend to perform well, though preferences and rooms still matter. One front-facing graph does not prove imaging, bass control or superiority.",
+      "after": "Controlled loudspeaker studies generally favour smooth, relatively flat response with consistent off-axis behaviour. You may prefer a different balance; that doesn't make your preference wrong or invalidate the measurements. One front-facing graph doesn't prove imaging, bass control or superiority. <a href=\"/questions/measurements-vs-listening/\">What can measurements tell us about preference?</a>",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep group preference evidence and limits; article elaborates. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR06-model-context",
+      "before": "<section class=\"dl-section-soft\" id=\"brand-guide\"><div class=\"container dl-reading\">\n<h2>Brands you’ll see while shopping</h2>\n<p>Manufacturers develop reputations for sounding “clinical,” “warm,” “lively” or “detailed.” These are <em>listener perceptions and generalisations</em>, not measured qualities shared by every product. Here's what those impressions might mean, and where the explanation can break down.</p>\n<h3>Amplifier reputations</h3>\n<ul>\n<li><strong>Yamaha · often called “clean” or “clinical”:</strong> Listeners may be describing a neutral balance with little added coloration, or the way a particular speaker and room make detail stand out. Settings also matter: on compatible models, <a href=\"https://data.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=16\" rel=\"noopener noreferrer\">Pure Direct bypasses tone and loudness controls</a>. A flat, low-distortion amplifier does not automatically create a clinical sound. Check the actual model and operating mode.</li>\n<li><strong>Marantz · often called “warm” or “smooth”:</strong> This is a familiar listening reputation, not proof that every Marantz rolls off the treble or adds audible harmonics. Some individual circuits, controls or older models might behave differently, but <a href=\"https://www.stereophile.com/content/marantz-model-40n-integrated-amplifier-measurements\" rel=\"noopener noreferrer\">measurements of the MODEL 40n</a> are a better guide to that amplifier than the reputation alone.</li>\n<li><strong>Denon · sometimes described as “full” or “balanced”:</strong> A home-theater receiver's room correction, subwoofer crossover, tone controls or listening mode can produce much bigger changes than the brand's nominal amplifier character. Compare the same processing and levels before drawing conclusions.</li>\n<li><strong>Tube amplifiers · commonly described as “rich” or “warm”:</strong> In some actual designs, a higher output impedance interacts with a loudspeaker's changing impedance, while measurable harmonic distortion or clipping behaviour can add coloration. Other tube amplifiers are relatively neutral. The circuit and speaker pairing matter more than the glowing tubes.</li>\n</ul>\n<h3>Speaker reputations</h3>\n<ul>\n<li><strong>Klipsch · “lively” or “forward”:</strong> Horn or waveguide loading shapes dispersion and can improve acoustic efficiency. Crossover tuning can produce an audible tonal emphasis in some models, but it varies by generation; compare measurements of a particular product such as the <a href=\"https://www.erinsaudiocorner.com/loudspeakers/klipsch_rp_600m_ii/\" rel=\"noopener noreferrer\">RP-600M II</a>.</li>\n<li><strong>Yamaha speakers · often called “neutral” or “honest”:</strong> Yamaha makes everything from home speakers to professional studio monitors. Its <a href=\"https://ca.yamaha.com/en/audio/music-audio-production/products/studio-monitors/hs-series/specs.html\" rel=\"noopener noreferrer\">HS studio monitors</a> are designed to help people hear what's actually in a recording. They also have bass and treble adjustment switches, so even the same speaker can sound different with different settings. That doesn't describe every Yamaha speaker.</li>\n<li><strong>Cerwin-Vega · often called “punchy” or “powerful”:</strong> The brand is known for speakers with big woofers that can deliver strong bass and play loudly, like the <a href=\"https://cerwinvega.com/products/xls-15\" rel=\"noopener noreferrer\">XLS-15</a>. But a large woofer doesn't automatically mean deeper, cleaner bass. Two Cerwin-Vega models can sound different, so compare the actual speaker rather than the logo.</li>\n<li><strong>JBL · “punchy” or “energetic”:</strong> Certain designs emphasise output capability and controlled coverage, often through waveguides. A compact bookshelf and a concert PA system serve very different jobs, so neither defines the sound of every JBL.</li>\n<li><strong>KEF · “precise” or “coherent”:</strong> The coaxial Uni-Q arrangement in models such as the <a href=\"https://www.erinsaudiocorner.com/loudspeakers/kef_r3_meta/\" rel=\"noopener noreferrer\">R3 Meta</a> can help control midrange/treble dispersion and integration. Placement, room reflections and response still determine what you hear.</li>\n<li><strong>Bowers &amp; Wilkins · “detailed,” sometimes “bright”:</strong> Some models have tonal shaping in the presence or treble region that can draw attention to certain details. That is not universal, and it is not the same as proving higher resolution. Compare the model's measured on- and off-axis response.</li>\n</ul>\n<p><strong>Why these shortcuts need caution:</strong> A brand may sell products with different drivers, amplifiers, eras, processing and intended audiences. A speaker's frequency response and its interaction with the room often contribute more to perceived tonal character than the badge on an otherwise well-behaved amplifier. Level-matched, competently engineered solid-state amplifiers operated within their clean limits can sound extremely similar, whereas specific amplifiers may differ because of output impedance, frequency response, noise, distortion spectrum, clipping behaviour or interactions with real speaker loads.</p>\n<p>And preference counts: some listeners enjoy a mildly coloured presentation. The practical question is <em>what is producing that character in this model and system?</em> Use the reputation as a starting point, then judge the measurements, settings and what you hear, not the logo.</p>\n</div></section>",
+      "after": "<section class=\"dl-section-soft\" id=\"brand-guide\"><div class=\"container dl-reading\">\n<h2>Does a brand tell you how it will sound?</h2>\n<p>Maybe you’ve heard Yamaha described as clean, Marantz as warm or Klipsch as lively. What does that actually tell us about the equipment? See <a href=\"/questions/brand-sound/\">how amplifier and speaker brand reputations compare</a> for model examples and possible explanations. The lesson here is about reading the response graph, not buying a brand.</p>\n</div></section>",
+      "related": [
+        "brand-sound"
+      ],
+      "preserve": "Owner-directed migration: retain brand-guide anchor, consolidate ten reputation/model examples and six original external links in a dedicated Question; original lesson does not repeat the comparison.",
+      "movedLinks": {
+        "https://data.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=16": "brand-sound",
+        "https://www.stereophile.com/content/marantz-model-40n-integrated-amplifier-measurements": "brand-sound",
+        "https://www.erinsaudiocorner.com/loudspeakers/klipsch_rp_600m_ii/": "brand-sound",
+        "https://ca.yamaha.com/en/audio/music-audio-production/products/studio-monitors/hs-series/specs.html": "brand-sound",
+        "https://cerwinvega.com/products/xls-15": "brand-sound",
+        "https://www.erinsaudiocorner.com/loudspeakers/kef_r3_meta/": "brand-sound"
+      }
+    },
+    {
+      "lesson": "speaker-impedance",
+      "id": "IMP-recap",
+      "before": "Look at the ohm value for the note you’re playing. By <a href=\"/decoder/ohms-law/#same-voltage\">Ohm’s law</a>, fewer ohms draw more current at the same voltage. Compare <a href=\"/decoder/amplifier-power/#compare\">how two amps handle a 4 Ω load</a> to see why their 8 Ω wattage ratings only tell part of the story. A real speaker’s electrical phase also affects how much power it receives.",
+      "after": "By <a href=\"/decoder/ohms-law/#same-voltage\">Ohm’s law</a>, an impedance dip draws more current at the same voltage. Electrical phase also matters for a real speaker. Compare <a href=\"/decoder/amplifier-power/#compare\">how two amps handle a 4 Ω load</a>.",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Keep both existing links, fixed-voltage relationship and phase."
+    },
+    {
+      "lesson": "speaker-impedance",
+      "id": "IMP-claims",
+      "before": "“Eight-ohm speakers are easy to drive” and “four-ohm speakers have more powerful bass” are common shortcuts. A nominal label alone doesn't establish either conclusion.",
+      "after": "An 8 Ω label doesn't guarantee an easy load, and 4 Ω doesn't guarantee better bass. Playing a difficult load quietly without a problem doesn't establish safe operation on loud peaks. <a href=\"/questions/amplifier-speaker-matching/\">Check the actual pairing</a>.",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Preserve nominal-label caveat and move practical discussion. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "speaker-sensitivity",
+      "id": "SENS-recap",
+      "before": "Sensitivity is a rough indication of how much sound a speaker makes from a fixed test signal, at a defined distance. Picture two speaker cabinets playing the same guitar riff at the same measured amplifier input and listening distance. One may play louder; that alone doesn't tell you which sounds more natural or enjoyable.",
+      "after": "Sensitivity describes sound output for a stated input and distance. A more sensitive speaker may sound livelier at the same knob setting because it plays louder. Match levels before judging its character.",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Keep reference input/distance and preference distinction. Earlier example and graphs remain. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "speaker-sensitivity",
+      "id": "SENS-volume",
+      "before": "An amp's volume dial does not have a universal meaning between systems. The actual sound also depends on the source level, amplifier gain, distance and the room.",
+      "after": "Knob position isn't a universal measure of output. Source level, gain, distance and the room matter. <a href=\"/questions/volume-knob-power/\">Why halfway isn't half power</a>.",
+      "related": [
+        "volume-knob-power"
+      ],
+      "preserve": "Keep all relevant variables and link to detailed answer."
+    },
+    {
+      "lesson": "speaker-sensitivity",
+      "id": "SENS-evidence",
+      "before": "Sensitivity predicts output level at a defined test point. It says little about how cleanly a speaker plays very loudly. When one manufacturer uses 2.83 volts and another uses one watt, an apparently direct comparison can be unfair without checking impedance.",
+      "after": "Sensitivity isn't maximum clean output. A 2.83 V rating and a 1 W rating aren't directly comparable without knowing impedance.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Retain rating distinction, maximum-output caveat and existing numeric derivation."
+    },
+    {
+      "lesson": "bass-extension",
+      "id": "BASS-recap",
+      "before": "An entry such as <strong>45 Hz at −6 dB</strong> doesn't mean “bass down to 45 Hz and nothing below.” It means that at this particular low note, the speaker's measured level is 6 dB below its chosen reference. Look at the rest of the bass curve to see how rapidly the lower notes fade.",
+      "after": "<strong>45 Hz at −6 dB</strong> isn't a cutoff. It's a measured point 6 dB below the reference. Follow the rest of the curve to see how the lower notes fade.",
+      "related": [
+        "sealed-vs-ported-sub"
+      ],
+      "preserve": "Keep precise definition and rolloff."
+    },
+    {
+      "lesson": "bass-extension",
+      "id": "BASS-claims",
+      "before": "“Tight bass,” “fast bass,” “one-note bass,” and “authoritative bass” are common descriptions. The terms can describe real differences, but they do not uniquely identify a woofer material or amplifier damping factor.",
+      "after": "If a different sub sounds tighter, consider its response, placement and integration before attributing that to driver material or amplifier damping factor. <a href=\"/questions/sealed-vs-ported-sub/\">Cabinet type alone doesn't settle it, either</a>.",
+      "related": [
+        "sealed-vs-ported-sub"
+      ],
+      "preserve": "Preserve listening term limitations; article discusses alignment and response. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "bass-extension",
+      "id": "BASS-evidence",
+      "before": "A well-measured low-frequency curve can show where bass loses strength. Whether the bass sounds boomy or powerful in your room also depends heavily on placement, room modes, distortion and how loud the system is pushed. A −6 dB point is not the lowest note the speaker can make.",
+      "after": "The curve shows where bass fades. Placement, room modes, distortion and playback level affect how it sounds at your seat. <a href=\"/questions/speaker-placement/\">Try placement before replacing the speaker</a>.",
+      "related": [
+        "speaker-placement"
+      ],
+      "preserve": "Keep conditions; preceding paragraph defines −6 dB."
+    },
+    {
+      "lesson": "speaker-dispersion",
+      "id": "DISP-plane",
+      "before": "A published <strong>horizontal</strong> plot tells you what happens when you move left or right. A <strong>vertical</strong> plot describes moving above or below the speaker's reference axis, such as standing up from the sofa or sitting lower than the tweeter.",
+      "after": "A <strong>horizontal</strong> plot shows changes left and right. A <strong>vertical</strong> plot shows changes above and below the reference axis, such as when you stand up from the sofa.",
+      "related": [
+        "speaker-placement"
+      ],
+      "preserve": "Retain planes and axis; all standardized angle definitions and data remain."
+    },
+    {
+      "lesson": "speaker-dispersion",
+      "id": "DISP-placement",
+      "before": "When reviewing speaker measurements, look for <strong>both directions</strong>, especially if your speakers sit high, low, on a shelf, or cover people at different seated and standing heights.",
+      "after": "Check <strong>both directions</strong> if the speakers sit above or below ear height, or serve listeners at different heights. <a href=\"/questions/speaker-placement/\">Explore placement</a>.",
+      "related": [
+        "speaker-placement"
+      ],
+      "preserve": "Retain both directions and listening heights."
+    },
+    {
+      "lesson": "amplifier-distortion",
+      "id": "DIST-claims",
+      "before": "“Second harmonic is warm and musical; third harmonic is harsh.” That familiar explanation contains a useful starting idea, but it isn't a universal rule. Both added tones are musically related to the original note, and audibility depends on more than the order.",
+      "after": "You may enjoy an amp's coloration, but second harmonic isn't automatically warm or third automatically harsh. Both relate to the original note; their levels and listening conditions matter.",
+      "related": [
+        "amplifier-class-sound"
+      ],
+      "preserve": "Keep harmonic relationship and reject fixed sonic character. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "amplifier-distortion",
+      "id": "DIST-explain",
+      "before": "A second harmonic of a 200 Hz note appears at 400 Hz; a third appears at 600 Hz. Their measured levels and combinations matter. The sum called THD loses information about which harmonics dominate, how the distortion changes with frequency and power, and what happens with several musical notes playing together. Tube or transistor labels do not supply that missing evidence.",
+      "after": "For a 200 Hz note, H2 is 400 Hz and H3 is 600 Hz. THD combines harmonic levels into one number; it doesn't show the mixture, changes with frequency and power, or how the amp handles several notes together. A tube or transistor label can't fill in those details.",
+      "related": [
+        "amplifier-class-sound",
+        "measurements-vs-listening"
+      ],
+      "preserve": "Preserve numeric examples, harmonic mixture, stimulus dependency and device-label caveat."
+    },
+    {
+      "lesson": "amplifier-distortion",
+      "id": "DIST-practical",
+      "before": "Pay for the difference that solves a problem in your system: less audible hiss, clean peaks on a demanding speaker, or the inputs and routing you need. See <a href=\"/decoder/amplifier-power/#signal-paths\">how integrated amps, receivers and separates route the signal</a>.",
+      "after": "Look for less audible hiss, clean peaks or useful connections, as needed. See <a href=\"/decoder/amplifier-power/#signal-paths\">amplifier signal paths</a> and <a href=\"/questions/upgrade-first/\">what to upgrade first</a>.",
+      "related": [
+        "upgrade-first"
+      ],
+      "preserve": "Keep practical priorities and existing anchor link."
+    },
+    {
+      "lesson": "headphone-types",
+      "id": "HT-fit",
+      "before": "If an IEM suddenly loses low bass, try a comfortable tip that seals. If an over-ear model sounds thinner with glasses on, reseat the pad and compare at the same volume. The <a href=\"/decoder/headphone-frequency-response/#compare\">response and fit lesson</a> shows that kind of bass change on a graph.",
+      "after": "Losing bass? Check the ear tip or pad seal, especially around glasses. Compare at the same level. The <a href=\"/decoder/headphone-frequency-response/#compare\">response and fit lesson</a> shows why.",
+      "related": [
+        "headphone-amplifier"
+      ],
+      "preserve": "Retain fit, comfort implied by existing fit instructions, glasses and matched comparison."
+    },
+    {
+      "lesson": "headphone-types",
+      "id": "HT-drivers",
+      "before": "Some IEMs combine driver types and use crossovers to divide the frequency range. Driver choice influences how the device can be built and tuned. Listen to and compare measurements of the finished headphone to evaluate the result.",
+      "after": "Some IEMs use several driver types and crossovers. Judge the tuning and performance of the finished headphone, not the driver count.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep multiple types/crossover and finished response principle."
+    },
+    {
+      "lesson": "headphone-frequency-response",
+      "id": "HF-fit",
+      "before": "If low notes come back when you reseat the pads or adjust an IEM tip, fit is a likely factor. If both channels have a repeatable bass lift with a good seal, you may simply prefer more or less bass.",
+      "after": "If reseating the pads or tips brings back the bass, fit may be the cause. A repeatable lift in both channels with a good seal may just be a matter of tuning and taste.",
+      "related": [
+        "headphone-amplifier"
+      ],
+      "preserve": "Retain repeated fit and bilateral response condition."
+    },
+    {
+      "lesson": "headphone-frequency-response",
+      "id": "HF-compare",
+      "before": "Compare with the same passage at a matched midrange level. A kick drum and bass line you know can help you hear whether the change is concentrated in the low end.",
+      "after": "Match the midrange level, then listen to a familiar kick drum or bass line to hear what's changed down low.",
+      "related": [
+        "headphone-amplifier"
+      ],
+      "preserve": "Retain same passage implied by familiar recording; midrange match not full loudness match."
+    },
+    {
+      "lesson": "headphone-sensitivity",
+      "id": "HS-recap",
+      "before": "Sensitivity answers the other part of the question. It tells you how much input a headphone needs to reach a given sound level. That is why the 300 Ω example needs the most voltage and the 16 Ω example needs the most current at the same test level.",
+      "after": "Sensitivity tells us how much input gets us to a given sound level. At the same test level, our 300 Ω example needs the most voltage and the 16 Ω example needs the most current.",
+      "related": [
+        "headphone-amplifier"
+      ],
+      "preserve": "Keep both numerical examples and equal test level."
+    },
+    {
+      "lesson": "headphone-sensitivity",
+      "id": "HS-practical",
+      "before": "Try music you know at your usual volume. If the source runs out of voltage or current on a drum hit, the peak can sound rough or squashed. Hiss in quiet passages can come from the source’s noise, especially with sensitive headphones.",
+      "after": "Even if ordinary passages get loud enough, a drum hit may sound rough or squashed if the jack runs out of voltage or current. Bass EQ can use some of that reserve. Sensitive headphones may also reveal source hiss. <a href=\"/questions/headphone-amplifier/\">Do you need a separate amp?</a>",
+      "related": [
+        "headphone-amplifier"
+      ],
+      "preserve": "Retain voltage/current, noise and usual-level caution. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "headphone-output-impedance",
+      "id": "HO-recap",
+      "before": "Say it ain't so: the same headphones really can sound different through two headphone jacks. Keep the headphones and music the same, and match the volume before comparing jacks. If a jack reduces every note by the same amount, you mainly hear a volume change. If it reduces bass more than treble, or vice versa, the tone itself can change. The jack's output impedance is one possible reason, not proof of a fault.",
+      "after": "If the jack reduces every note by the same amount, that's a level change. If it reduces bass more than treble, the tonal balance changes. Match levels with the same headphones and music. Output impedance is one possible cause, not proof of a fault.",
+      "related": [
+        "headphone-amplifier"
+      ],
+      "preserve": "Preserve level versus frequency-dependent effect and matched controls."
+    },
+    {
+      "lesson": "headphone-output-impedance",
+      "id": "HO-no-problem",
+      "before": "<strong>Example 3: No problem at all.</strong> Many headphones have a fairly steady electrical demand, and many modern headphone jacks have a low output impedance. In those combinations, changing jacks may make little difference to the balance once you match the volume. Don’t buy extra equipment to solve a problem you can’t demonstrate.",
+      "after": "<strong>Example 3: Little change from the output impedance.</strong> With a fairly steady headphone load and low output impedance, swapping jacks may change little once levels are matched. <a href=\"/questions/headphone-amplifier/\">Check whether another amp would help</a>.",
+      "related": [
+        "headphone-amplifier"
+      ],
+      "preserve": "Keep no-purchase outcome and conditional load/level. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "speaker-types",
+      "id": "ST-monitor",
+      "before": "If their inputs, output, placement and listening area suit your living room, studio monitors can be very satisfying for music listening. They're not restricted to mixing work.",
+      "after": "Studio monitors can work well at home if their inputs, output and placement suit your listening area.",
+      "related": [
+        "upgrade-first"
+      ],
+      "preserve": "Keep conditional suitability."
+    },
+    {
+      "lesson": "speaker-types",
+      "id": "ST-final",
+      "before": "<strong>The final question:</strong> “Which one sounds best?” has no useful answer without the room, listening position, desired loudness and actual speaker design. Compare candidates using real information about those things, not their market category.",
+      "after": "Compare the actual design for your room, listening position and desired level, rather than treating its market category as a quality rating.",
+      "related": [
+        "upgrade-first",
+        "speaker-placement"
+      ],
+      "preserve": "Keep all suitability factors."
+    },
+    {
+      "lesson": "speaker-drivers",
+      "id": "SD-sub",
+      "before": "A subwoofer handles the lowest frequencies, adding extension or clean bass output that the main speakers may lack. A low-pass filter limits what the sub plays. If your system also high-passes the mains, their woofers do less deep-bass work, which can free up headroom. With a low-pass on the sub alone, the mains still receive their usual bass signal.",
+      "after": "A sub can add bass extension or clean output. Its low-pass filter limits what it plays; a high-pass on the mains reduces their deep-bass work and may free up headroom. Low-passing the sub alone doesn't relieve the mains. <a href=\"/questions/subwoofer-main-speakers/\">See what adding a sub actually changes</a>.",
+      "related": [
+        "subwoofer-main-speakers"
+      ],
+      "preserve": "Keep both filter roles and headroom condition."
+    },
+    {
+      "lesson": "speaker-drivers",
+      "id": "SD-placement",
+      "before": "Moving the sub changes which <strong>room modes</strong> it excites. These standing waves can make a bass note boom in one seat and nearly disappear in another. A wall or corner can increase output while making some notes stronger than others. Try a spot near the front wall, slightly off-center, and compare it with another location using the same bass sweep or track at your usual seats. Once you pick a spot, adjust crossover, level and phase or delay so the sub and mains add smoothly where they overlap.",
+      "after": "<strong>Room modes</strong> are standing waves that can make bass strong at one seat and weak at another. A wall or corner may add output unevenly. Try an off-centre spot near the front wall and compare another position with the same sweep or track at your usual seats. Adjust crossover, level and phase or delay for smooth integration. <a href=\"/questions/multiple-subwoofers/\">Would a second sub help?</a>",
+      "related": [
+        "multiple-subwoofers",
+        "speaker-placement"
+      ],
+      "preserve": "Keep room mechanism, trial method and controls."
+    },
+    {
+      "lesson": "speaker-drivers",
+      "id": "SD-materials",
+      "before": "“Beryllium is the holy grail,” “soft domes are warm,” and “paper cones are slow” are claims that often confuse material properties with the behavior of a complete loudspeaker.",
+      "after": "If a metal dome sounded harsh to you, its material may seem like the obvious explanation. Resonances, crossover and dispersion also matter. Beryllium, soft domes and paper cones aren't fixed sound signatures.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep material examples and distinction; original engineering breakdown follows. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "sound-basics",
+      "id": "SB-distortion",
+      "before": "Turning a frequency up with ordinary EQ changes the level of sound already present. Clipping and other nonlinear distortion can introduce additional frequencies that were not in the input. Musicians sometimes <em>choose</em> guitar distortion creatively; an amplifier or speaker adding unwanted distortion during playback is a different situation.",
+      "after": "Ordinary EQ changes the level of frequencies already there. Clipping and other nonlinear distortion can add new frequencies. A guitarist may <em>choose</em> distortion for the sound of the instrument; unwanted distortion during playback is a different matter.",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep EQ/nonlinear distinction and creative distortion example."
+    },
+    {
+      "lesson": "sound-basics",
+      "id": "SB-ultrasound",
+      "before": "People often call a sound “airy” or “present,” but those descriptions usually involve <strong>audible</strong> upper frequencies, not proof of hearing ultrasound. A published 30 kHz or 40 kHz speaker limit is not evidence of an audible benefit. Ultrasonic output can also create unwanted effects in playback equipment; the claim needs controlled tests, not a bigger number on a box.",
+      "after": "Airiness and presence usually involve <strong>audible</strong> upper frequencies. A 30 kHz or 40 kHz rating doesn't establish an audible benefit; ultrasound may also cause unwanted effects in playback equipment. <a href=\"/questions/hi-res-audibility/\">See what controlled listening research can tell us</a>.",
+      "related": [
+        "hi-res-audibility"
+      ],
+      "preserve": "Preserve both ratings, audible-band distinction and unwanted-effects qualification."
+    },
+    {
+      "lesson": "source-levels",
+      "id": "SL-sensitivity",
+      "before": "Think of sensitivity as “enough signal to reach full output,” and the maximum clean input as “how much incoming signal the first amplifier stages can handle without adding distortion.” A strong source may only require turning the amplifier's volume down. Lowering the source helps with input overload only if it actually lowers the voltage reaching the part that is overloading.",
+      "after": "Sensitivity tells us what input reaches rated output. Maximum clean input tells us how much signal the input stage can handle. A strong source may only need less volume; reducing it helps with overload only if it lowers the voltage before the overloaded stage.",
+      "related": [
+        "volume-knob-power"
+      ],
+      "preserve": "Keep rated-output and overload distinction, signal order."
+    },
+    {
+      "lesson": "source-levels",
+      "id": "SL-output",
+      "before": "Don't stop me now isn't always wise advice for a struggling amplifier: distortion that appears mainly at <em>high speaker playback levels</em> may instead involve the amplifier output stage, its power supply or the speaker itself. See <a href=\"/decoder/amplifier-power/\">power and headroom</a> rather than assuming the source is responsible.",
+      "after": "Distortion at <em>high speaker playback levels</em> may come from the output stage, power supply or speakers. Check <a href=\"/decoder/amplifier-power/\">power and headroom</a> before replacing the source.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Preserve alternative mechanisms and link. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "audio-interfaces-mixers",
+      "id": "AIM-buying",
+      "before": "<strong>Before spending anything:</strong> list the microphones and instruments you already own, count what must be recorded at once, decide what should remain editable, check your computer and headphone needs, and only then compare specifications. Your future <em>“What am I looking to do?”</em> equipment guide can use exactly these questions rather than sending everyone to the same generic product list.",
+      "after": "<strong>Before spending anything:</strong> list the gear you've got, the sources you need to record at once, which tracks must stay editable, and your computer and headphone needs. Then compare specs or use <a href=\"/tools/find-my-setup/\">Find My Setup</a>.",
+      "related": [],
+      "preserve": "Keep simultaneous recording/editability and all workflow variables; replace outdated future-guide reference with existing tool."
+    },
+    {
+      "lesson": "recording-sources",
+      "id": "RS-era",
+      "before": "None of those traits belongs exclusively to one era. Comparing an older release with a remaster of the same album is particularly tricky because the **mastering itself** may be different.",
+      "after": "Those choices aren't exclusive to one era. A remaster of an older album may sound different because the mastering changed. <a href=\"/questions/mastering-vs-format/\">Is it the recording or the format?</a>",
+      "related": [
+        "mastering-vs-format"
+      ],
+      "preserve": "Keep era and remaster caveats; remove literal markdown markers."
+    },
+    {
+      "lesson": "microphone-types",
+      "id": "MIC-compare",
+      "before": "To compare microphones fairly, use the same performance and controlled placement where possible. Match the recorded playback loudness; otherwise the louder sample may seem more impressive even if the microphone itself is not better. For a fuller explanation of recording levels, use the <a href=\"/decoder/recording-resolution/#gain\">gain lesson</a>.",
+      "after": "Use the same performance and controlled placement where possible. Match playback loudness so a louder sample doesn't get an unfair advantage. See the <a href=\"/decoder/recording-resolution/#gain\">gain lesson</a>.",
+      "related": [],
+      "preserve": "Retain comparison controls and existing gain link."
+    },
+    {
+      "lesson": "recording-resolution",
+      "id": "RR-oversampling",
+      "before": "Some audio effects temporarily do their calculations at a higher sample rate. For example, a project at 48 kHz can let an effect work at 96 kHz, filter out unwanted very-high-frequency results, and return to 48 kHz. This is called <em>oversampling</em>. It can help the effect avoid creating false lower-pitched tones, without changing the whole project's file format.",
+      "after": "An effect in a 48 kHz project can do its calculations at 96 kHz, filter unwanted high-frequency content and return to 48 kHz. That's <em>oversampling</em>. It can reduce aliasing, the false lower-frequency tones, without changing the whole project's format.",
+      "related": [],
+      "preserve": "Keep exact rates, filtering and aliasing mechanism; maintain original demonstration."
+    },
+    {
+      "lesson": "mixing-soundstage",
+      "id": "MIX-boundary",
+      "before": "<strong>The honest boundary:</strong> playback components can add measurable coloration or processing, and some DSP can construct new spatial effects. They cannot reliably recreate missing source tracks, the precise unrecorded room or transients deliberately removed from the final mix. A spacious mix still needs reasonably suitable playback for its spatial intentions to translate.",
+      "after": "Playback can change tonal balance, and DSP can create new spatial effects. It can't reliably recover missing tracks, the unrecorded room or transients removed from the mix. Even a spacious mix needs suitable playback for those cues to reach us.",
+      "related": [
+        "mastering-vs-format",
+        "measurements-vs-listening"
+      ],
+      "preserve": "Keep playback-processing scope, missing information and playback suitability."
+    },
+    {
+      "lesson": "mastering-dynamic-range",
+      "id": "MD-headroom",
+      "before": "More clean headroom can preserve a peak that the amp would otherwise clip. If the release itself has already flattened the peak, a better amp or DAC still receives that version of the waveform. Your system’s response, distortion, DSP and room can change how prominent the effect sounds.",
+      "after": "If a more powerful amp makes loud passages sound cleaner, it may have avoided clipping. More clean headroom can't restore a peak flattened in the master. The system's response, distortion, DSP and room may change how noticeable that is. <a href=\"/questions/mastering-vs-format/\">Separate the master from the playback chain</a>.",
+      "related": [
+        "mastering-vs-format",
+        "amplifier-power"
+      ],
+      "preserve": "Keep peak irreversibility and perception conditions; all calculations retained. Reader-perspective refinement; keep cause distinct from impression and comparison conditions."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP04-model-optional",
+      "before": "<p>Yamaha rates the <a href=\"https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/a-s801/specs.html\">A-S801 integrated amp</a> at <strong>100 W per channel</strong> into 8 Ω from 20 Hz to 20 kHz at 0.019% THD. The <a href=\"https://manual.yamaha.com/av/20/rxa6a/en-US/329936523.html\">RX-A6A receiver</a> is rated at <strong>150 W per channel</strong> over the same band and load with two channels driven, at 0.06% THD. Those are manufacturer ratings at different distortion limits. If both powers were available cleanly under the same conditions, 150 W versus 100 W would buy about <strong>1.8 dB of extra peak level</strong> on the same speaker. That extra room matters when peaks approach the amp’s limit.</p>\n<p>The RX-A6A spec sheet also lists 185 W into 8 Ω at 1 kHz and 0.9% THD with one channel driven. The bigger number belongs to a different test. To compare independent measurements, open Audioholics’ <a href=\"https://www.audioholics.com/amplifier-reviews/yamaha-a-s801-amplifier-review\">A-S801 bench test</a> and <a href=\"https://www.audioholics.com/av-receiver-reviews/yamaha-rx-a6a\">RX-A6A bench test</a>. Look for the same load, number of driven channels, bandwidth, duration and THD+N threshold. A two-channel test addresses stereo use. A multichannel test helps explain what happens when more channels draw from the receiver’s supply.</p>\n",
+      "after": "<p>Compare ratings at the same load, frequency range, distortion limit and number of driven channels. The model comparison below shows why those conditions matter. For the listening decision, see <a href=\"/questions/avr-vs-stereo-amplifier/\">stereo amps versus AV receivers</a>.</p>\n<details class=\"dl-advanced\"><summary><span>Compare two Yamaha ratings and bench tests</span><small>Model-specific example</small></summary>\n<p>Yamaha's published rating for the <a href=\"https://ca.yamaha.com/en/audio/home-audio/products/hifi-components/a-s801/specs.html\">A-S801 integrated amp</a> is <strong>100 W per channel</strong> into 8 Ω from 20 Hz to 20 kHz at 0.019% THD. The <a href=\"https://manual.yamaha.com/av/20/rxa6a/en-US/329936523.html\">RX-A6A receiver</a> is rated at <strong>150 W per channel</strong> over the same band and load with two channels driven, at 0.06% THD. Those are manufacturer ratings at different distortion limits. If both powers were available cleanly under the same conditions, 150 W versus 100 W would buy about <strong>1.8 dB of extra peak level</strong> on the same speaker. That extra room matters when peaks approach the amp’s limit.</p>\n<p>The RX-A6A spec sheet also lists 185 W into 8 Ω at 1 kHz and 0.9% THD with one channel driven. The bigger number belongs to a different test. To compare independent measurements, open Audioholics’ <a href=\"https://www.audioholics.com/amplifier-reviews/yamaha-a-s801-amplifier-review\">A-S801 bench test</a> and <a href=\"https://www.audioholics.com/av-receiver-reviews/yamaha-rx-a6a\">RX-A6A bench test</a>. Look for the same load, number of driven channels, bandwidth, duration and THD+N threshold. A two-channel test addresses stereo use. A multichannel test helps explain what happens when more channels draw from the receiver’s supply.</p>\n</details>\n",
+      "related": [
+        "avr-vs-stereo-amplifier"
+      ],
+      "preserve": "Retain both manufacturer ratings, 1.8 dB conditional calculation, 185 W single-channel conditions, bench links and cautions with unchanged numerical conditions in optional detail. No claim that separate benches establish audible differences."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP05-direct-bridge",
+      "before": "<p><strong>Try it at home:</strong> With the same track and seat, compare your usual stereo setting with Direct at matched level. Listen for changes to the bass first. If the subwoofer or EQ changes, you’re hearing a different system setting. That change can matter more to you than the bench difference between two power stages.</p>\n",
+      "after": "<p>Compare your usual stereo setting with Direct using the same track, seat and matched level. Check whether the subwoofer or EQ changed before attributing a difference to the power stage. <a href=\"/questions/pure-direct/\">What does Pure Direct change?</a></p>\n",
+      "related": [
+        "pure-direct"
+      ],
+      "preserve": "Preserve same track, seat, level and changed processing as confounds. Signal path definitions, manuals, pre-out example and MAIN DIRECT volume safety remain visible and unchanged."
+    },
+    {
+      "lesson": "amplifier-distortion",
+      "id": "AD05-model-context",
+      "before": "<h3>What makes an amplifier worth more to you?</h3>\n<p>Yamaha’s A-S3200 illustrates an integrated amp with source and volume controls, a phono stage and a dedicated power-amp input. The Benchmark AHB2 illustrates an engineering focus on very low noise and distortion in a dedicated power amp. If a tube amp is described as “warm,” check its harmonic spectrum and its response into a speaker-like load. <a href=\"https://www.stereophile.com/content/cary-audio-design-slm-100-monoblock-power-amplifier-measurements\">Stereophile’s Cary SLM-100 test</a> shows how a high output impedance can change frequency response with the load. That tonal shift and the added harmonics are separate effects.</p>\n",
+      "after": "<details class=\"dl-advanced\"><summary><span>Different designs, different things to measure</span><small>Model-specific examples</small></summary>\n<p>Yamaha’s A-S3200 illustrates an integrated amp with source and volume controls, a phono stage and a dedicated power-amp input. The Benchmark AHB2 illustrates an engineering focus on very low noise and distortion in a dedicated power amp. If a tube amp is described as “warm,” check its harmonic spectrum and its response into a speaker-like load. <a href=\"https://www.stereophile.com/content/cary-audio-design-slm-100-monoblock-power-amplifier-measurements\">Stereophile’s Cary SLM-100 test</a> shows how a high output impedance can change frequency response with the load. That tonal shift and the added harmonics are separate effects.</p>\n</details>\n",
+      "related": [
+        "amplifier-class-sound",
+        "amplifier-speaker-matching",
+        "upgrade-first"
+      ],
+      "preserve": "Keep A-S3200 feature list, AHB2 low-noise/distortion design distinction, Cary SLM-100 source and separate loading-versus-harmonic explanation verbatim in optional detail. Existing bench tests and practical bridge remain."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR04-room-next",
+      "before": "For bass peaks and room placement, see the upcoming room-acoustics lesson.",
+      "after": "For bass peaks and room placement, see <a href=\"/questions/speaker-placement/\">what moving the speakers changes</a> and <a href=\"/questions/room-correction/\">what room correction can do</a>.",
+      "related": [
+        "speaker-placement",
+        "room-correction"
+      ],
+      "preserve": "Replaces stale future-lesson promise with two existing candidate routes; no alteration to the 12 × 15 ft model, controls or assumptions."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR05-pairing-bridge",
+      "before": "<p><strong>Preserve the speaker’s balance.</strong> For reference listening, start with a quiet amplifier whose <a href=\"/decoder/amplifier-power/#compare\">output holds up into the speaker’s load</a> and that has enough <a href=\"/decoder/amplifier-power/#headroom\">headroom for your loudest peaks</a>. A <a href=\"https://www.stereophile.com/content/cary-audio-design-slm-100-monoblock-power-amplifier-measurements\">frequency-response test into a speaker-like load</a> can show whether the amp changes the balance. That helps keep the loudspeaker’s own balance from being altered by the amplifier's varying output into its load. Check measured <a href=\"/decoder/speaker-impedance/\">impedance and phase</a>, <a href=\"/decoder/speaker-sensitivity/\">sensitivity</a>, and listening distance before picking the amp. The original RP-600M, for example, measured about 3.5 Ω at its minimum in Stereophile’s test.</p>\n<p><strong>Understand where a tonal change can come from.</strong> A speaker's impedance changes with frequency. Most low-output-impedance amplifiers deliver nearly the same voltage across those changes. An amplifier with appreciable output impedance can deliver a little more voltage where the speaker's impedance is higher and less where it is lower. That can subtly reshape the tonal balance.</p>\n",
+      "after": "<p>If you want to hear the speaker's own balance, start with a quiet amp whose <a href=\"/decoder/amplifier-power/#compare\">output holds up into the speaker's load</a> and has enough <a href=\"/decoder/amplifier-power/#headroom\">headroom for musical peaks</a>. Check <a href=\"https://www.stereophile.com/content/cary-audio-design-slm-100-monoblock-power-amplifier-measurements\">measured response into a speaker-like load</a>, <a href=\"/decoder/speaker-impedance/\">impedance and phase</a>, <a href=\"/decoder/speaker-sensitivity/\">sensitivity</a> and your listening distance. The original RP-600M, for example, measured about 3.5 Ω at its minimum in Stereophile's test.</p>\n<p>Some listeners prefer a different balance. An amplifier with appreciable output impedance can deliver relatively more voltage where the speaker's impedance is higher and less where it's lower. A low-output-impedance amplifier holds the voltage nearly constant. The following examples show the interaction; <a href=\"/questions/amplifier-speaker-matching/\">amp and speaker matching</a> explores what it means for choosing gear.</p>\n",
+      "related": [
+        "amplifier-speaker-matching"
+      ],
+      "preserve": "Keep all original links, RP-600M measured minimum, reference-listening goal and load-dependent voltage explanation; distinguish preference from fidelity. Entire four-case graph, calculation and EQ demonstration remain byte-identical."
+    },
+    {
+      "lesson": "amplifier-power",
+      "id": "AP02-reference-default",
+      "before": "The lesson adds 7 dB to System Check’s 80 dB average and 95 dB peak defaults. The 15 dB gap stays the same, and the setup asks for about five times the power.",
+      "after": "This lesson uses an illustrative 80 dB average and 95 dB peak starting point, then adds 7 dB to both. The 15 dB gap stays the same, and the setup asks for about five times the power. These are calculation examples, not recommended listening levels.",
+      "related": [
+        "amplifier-power"
+      ],
+      "preserve": "Preserve original 80/95 and 87/102 example assumptions and fivefold power comparison; remove inaccurate claim about live calculator defaults."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS05-soundcard-example",
+      "before": "For your system, a PC with an X-Fi Titanium HD feeding an amplifier through its RCA outputs already contains the required DAC. You would need a separate converter only for a specific feature, connectivity or measurable performance reason, not because the converter is inside a computer.",
+      "after": "A sound card's analogue line outputs already provide the conversion. A separate DAC may help with a particular connection or performance limitation, not simply because the existing converter is inside a computer. <a href=\"/questions/external-dac/\">Check whether another DAC would help</a>.",
+      "related": [
+        "external-dac"
+      ],
+      "preserve": "Preserve the actual conversion and conditional upgrade principle; remove personalized model assumption and refer to supported Question."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS04-phono-link",
+      "before": "<a href=\"/system-builder/vinyl/\">Check your own turntable and phono connections in the Listening Builder.</a>",
+      "after": "<a href=\"/system-builder/vinyl/\">Check your turntable and phono connections in the Vinyl Builder.</a> Not sure whether you need another phono stage? <a href=\"/questions/phono-preamp/\">Start with the phono preamp question</a>.",
+      "related": [
+        "phono-preamp"
+      ],
+      "preserve": "Preserve Builder route and safety advice; add the migrated decision article."
+    },
+    {
+      "lesson": "playback-sources",
+      "id": "PS02-codec-link",
+      "before": "Wi-Fi/Ethernet can carry lossless digital audio streams. Bluetooth audio often involves lossy codecs, but the exact result depends on the devices and codec. The connection method alone does not tell you whether two releases use the same master.",
+      "after": "Wi-Fi and Ethernet can carry lossless digital audio. Bluetooth often uses lossy codecs; the result depends on the devices and codec. Neither connection establishes which master you're hearing. <a href=\"/questions/lossless-audibility/\">What could you hear from a different encode?</a>",
+      "related": [
+        "lossless-audibility"
+      ],
+      "preserve": "Retain transport/codec/master distinction; no separate streamer article added."
+    },
+    {
+      "lesson": "speaker-drivers",
+      "id": "DR03-history",
+      "before": "<h3>What about those huge 1970s cabinets covered in tweeters and horns?</h3>\n<p>Vintage hobbyists sometimes use the informal and often derogatory nickname <strong>“Kabuki speakers”</strong> for elaborate multi-driver cabinets, particularly some Japanese models from the 1960s and 1970s. It's <strong>not a formal engineering category</strong> or a reliable verdict on a manufacturer, country of origin or individual loudspeaker. A super-tweeter, horn, extra midrange or level control is only worthwhile if it contributes to the intended acoustic result.</p>\n<p>Driver-count marketing was questioned even in a 1977 <em>Stereo Review</em> discussion. But dismissing every elaborate vintage speaker would make the opposite mistake. Some listeners enjoy them, and some elaborate designs are well engineered. What matters is how the <em>complete speaker</em> measures and behaves, not whether its grille conceals two drivers or ten.</p>",
+      "after": "<h3>Does an elaborate cabinet tell us how well it plays?</h3>\n<p>Driver-count marketing was questioned in a 1977 <em>Stereo Review</em> discussion. That doesn't make elaborate vintage designs inherently poor. Some listeners enjoy them, and additional drivers may serve a useful acoustic purpose. Compare the complete speaker's response, coverage and clean output rather than judging by the number of drivers or its age.</p>",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Remove derogatory nickname from the main lesson; preserve dated historical attribution, underlying distinction and source links in optional references."
+    },
+    {
+      "lesson": "mastering-dynamic-range",
+      "id": "MD03-spotify-scope",
+      "before": "Spotify documents <strong>−14 LUFS</strong> in Normal mode on supported clients, plus Premium Quiet at −19 and Loud at −11. It normally uses a shared adjustment for an album played in order and track-by-track adjustments for playlists or shuffle. Available peak room can limit how far Normal raises a quiet track. Loud mode can apply a limiter during playback. Spotify says normalization is skipped on its web player and third-party devices such as some TVs and speakers.",
+      "after": "Spotify documents <strong>−14 LUFS</strong> in Normal mode, with Premium Quiet at −19 and Loud at −11. Album playback can retain relative track levels; shuffle and playlists use track-level adjustment. Peak room can limit gain in Normal, while Loud can apply limiting. Spotify says the web player and third-party devices do not use normalization. These settings apply to compressed and lossless audio on supported clients; check the current device and settings.",
+      "related": [
+        "mastering-vs-format"
+      ],
+      "preserve": "Verified current Spotify artist documentation on 2026-12-05; retain reference targets and device/album/limiter caveats, add explicit format independence."
+    },
+    {
+      "lesson": "speaker-frequency-response",
+      "id": "FR06-jump-label",
+      "before": "<a href=\"#brand-guide\">Compare brands ↓</a>",
+      "after": "<a href=\"#brand-guide\">Does the brand matter? ↓</a>",
+      "related": [
+        "measurements-vs-listening"
+      ],
+      "preserve": "Retain the exact anchor; relabel the jump to reflect the concise model-specific interpretation bridge, not a shopping guide."
+    }
+  ],
+  "canonical": true
+}

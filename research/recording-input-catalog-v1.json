@@ -3873,7 +3873,7 @@
           ]
         },
         {
-          "url": "https://fosiaudio.com/pages/user-instruction-v3mono",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/V3MONO_-_-240326__compressed.pdf?v=1721643599#page=3",
           "fields": [
             "mode and power supply connections"
           ]
@@ -3948,7 +3948,7 @@
           ]
         },
         {
-          "url": "https://fosiaudio.com/pages/user-instruction-ZA3",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/ZA3-EN-1218.pdf?v=1703034478#page=3",
           "fields": [
             "155 W/channel stereo and 235 W mono at 48 V/4 Ω"
           ]
@@ -4441,7 +4441,7 @@
       "editorialNote": "106 dB/V, not dB/mW. Standard HD 599 record; SE SKU distinct. No arbitrary loudness or sound-quality score."
     },
     {
-      "evidenceCheckedDate": "2026-12-01",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "price": null,
       "priceCurrency": null,
@@ -4462,29 +4462,24 @@
         25,
         32
       ],
-      "manufacturerSensitivityStatement": "91 dB; reference not established from product page",
+      "manufacturerSensitivityStatement": "91 dB; neither reviewed manual states the measurement reference",
       "headphoneKind": "open-back planar magnetic",
-      "manufacturerSpec": "https://www.hifiman.com/products/detail/310",
+      "manufacturerSpec": "https://hifiman.com/attachments/file/20250211/20250211035004_73539.pdf#page=3",
       "sourceEvidence": [
         {
-          "url": "https://www.hifiman.com/products/detail/310",
+          "url": "https://hifiman.com/attachments/file/20250211/20250211035004_73539.pdf#page=3",
           "fields": [
-            "nominalImpedanceOhms",
-            "sensitivityDb",
-            "sensitivityBasis",
-            "manufacturerImpedanceConflictOhms",
-            "manufacturerSensitivityStatement",
-            "headphoneKind"
+            "Stealth Magnets Version guide physical p3: 32 ohms, 91 dB efficiency with unspecified reference, 385 g; open-back planar magnetic."
           ]
         },
         {
-          "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf",
+          "url": "https://down.hifiman.com/manual/HE400SE-EN.pdf#page=4",
           "fields": [
-            "earlier manufacturer manual indexed 25 ohms; direct PDF page verification pending"
+            "Earlier English guide, physical p4: 25 ohms, 91 dB unspecified reference, 390 g."
           ]
         }
       ],
-      "editorialNote": "Manufacturer current product page lists 32 Ω; earlier manual indexed 25 Ω. Revision/market unresolved; no calculated headphone drive verdict until exact version and sensitivity basis verified."
+      "editorialNote": "The Stealth Magnets guide lists 32 Ω; the earlier English guide lists 25 Ω. Check your exact version. Neither guide explains how 91 dB was measured, so a calculated amplifier requirement would be unreliable."
     },
     {
       "evidenceCheckedDate": "2026-12-01",
@@ -5299,7 +5294,7 @@
       "editorialNote": "Choose the MM setting. The capacitance recommendation includes the record player cable; check the arm and cartridge installation too. Published specifications are for reference; automatic calculation inputs are withheld until the exact setup is checked."
     },
     {
-      "evidenceCheckedDate": "2026-12-02",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "price": null,
       "priceCurrency": null,
@@ -5321,9 +5316,9 @@
       "manufacturerSensitivityStatement": "92 dB, reference not confirmed",
       "sourceEvidence": [
         {
-          "url": "https://www.hifiman.com/products/detail/315",
+          "url": "https://hifiman.com/attachments/file/20250211/20250211034100_22527.pdf#page=7",
           "fields": [
-            "Manufacturer indexed model page: 18 Ω and 92 dB; sensitivity reference not stated. Exact model source snippet accessible but full page unavailable."
+            "Edition XS owner guide physical p7: 18 ohms, 92 dB without measurement reference, 8 Hz–50 kHz without tolerance, 3.5 mm cable with 6.35 mm adapter."
           ]
         }
       ],
@@ -9259,7 +9254,7 @@
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://usa.yamaha.com/products/audio_visual/av_receivers_amps/rx-a670_u/specs.html",
+          "url": "https://data.yamaha.com/files/download/other_assets/8/890928/web_YJ193A0_EN1_RX-A670_om_UCABGF_En_A0.pdf#page=137",
           "fields": [
             "US specifications: 80 W, 8 ohms, 20 Hz–20 kHz, 0.09% THD, two channels. Other region listings use a different test load."
           ]
@@ -9903,17 +9898,23 @@
       "physicalInputTypes": [
         "passive_speaker_binding_posts"
       ],
-      "evidenceCheckedDate": "2026-12-02",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
+          "url": "https://www.bhphotovideo.com/lit_files/1034691.pdf#page=3",
           "fields": [
             "Manual p3 visually checked: 4-inch woofer, 4 ohm load, 86 dB at 2.83 V/1 m, 60–20000 Hz no tolerance, 70 W per speaker, binding posts, boxed pair."
           ]
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0807/6299/4927/files/Yup4_CompChart_26-09-18.pdf?v=1790720412",
+          "fields": [
+            "Manufacturer G1/G2 comparison chart right column confirms G1 4 ohm, 86 dB/2.83V/1m, 60 Hz–20 kHz; power handling momentary 70 W."
+          ]
         }
       ],
-      "editorialNote": "Requires a separate amplifier. Check the amplifier's load limits; nominal impedance does not establish the minimum.",
+      "editorialNote": "This is the original 4-inch passive model, not G2. It requires a separate amplifier; nominal impedance is not its minimum. The newer comparison chart calls the 70 W rating momentary, not continuous.",
       "price": null,
       "priceCurrency": null,
       "priceCheckedDate": null,
@@ -9948,17 +9949,23 @@
       "physicalInputTypes": [
         "passive_speaker_binding_posts"
       ],
-      "evidenceCheckedDate": "2026-12-02",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YUP-_Tri_EngManual_2021-01-20-linear.pdf#page=3",
+          "url": "https://www.bhphotovideo.com/lit_files/1034691.pdf#page=3",
           "fields": [
             "Manual p3 visually checked: 5.25-inch woofer, 6 ohm load, 89 dB at 2.83 V/1 m, 50–20000 Hz no tolerance, 100 W per speaker, binding posts, boxed pair."
           ]
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0807/6299/4927/files/Yup6_CompChart_26-09-18.pdf?v=1790720408",
+          "fields": [
+            "G1 right column confirms 6 ohm, 89 dB/2.83V/1m, momentary 100 W; range 55 Hz–20 kHz conflicts with G1 manual 50 Hz–20 kHz."
+          ]
         }
       ],
-      "editorialNote": "Requires a separate amplifier. Check the amplifier's load limits; nominal impedance does not establish the minimum.",
+      "editorialNote": "This is the original 5.25-inch passive model, not G2. The original manual lists 50 Hz as the lower range limit; the later manufacturer chart lists 55 Hz. Neither gives a response tolerance. The 100 W handling rating is described as momentary, not continuous. Check the amplifier load limits.",
       "price": null,
       "priceCurrency": null,
       "priceCheckedDate": null,
@@ -10798,18 +10805,24 @@
         "speaker_terminals"
       ],
       "powerSupply": "24 V 4.5 A supplied; 12–24 V DC",
-      "ratingCaveat": "Maximum claim not confirmed simultaneous clean output with supplied adapter.",
-      "evidenceCheckedDate": "2026-12-02",
+      "ratingCaveat": "The advertised maximum is not verified sustained two-channel power; the supplied 24 V 4.5 A adapter is rated for 108 W DC.",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://fosiaudio.com/de/pages/user-instruction-bt20a",
+          "url": "https://cdn.shopifycdn.net/s/files/1/2251/7913/files/BT20A_Updated_User_Manual.pdf?v=1614246550#page=2",
           "fields": [
-            "Manufacturer user instruction: 100+100 W maximum into 4 ohms, 24 V 4.5 A supply, RCA/Bluetooth, passive speaker output; 2–8 ohm stated termination range."
+            "BT20A manual physical pp2–3: 100+100 W claim without linked load/duration, 24 V 4.5 A adapter, 2–8 ohm stated termination range, RCA and Bluetooth inputs, passive output, rear DC 12–24 V. Bluetooth version differs within manual."
+          ]
+        },
+        {
+          "url": "https://fosiaudio.com/products/bluetooth-amplifier-2-channel-stereo-amp-receiver-class-d-amplifier-for-home-audio-system-fosi-audio-bt20a-updated?variant=32737490894932",
+          "fields": [
+            "Exact BT20A product details explicitly list 100 W x2 into 4 ohms, 20 Hz–20 kHz and 0.04% THD, but duration/simultaneous test method not established; specs separately list 24 V 4.5 A, 12–24 V, 2–8 ohms."
           ]
         }
       ],
-      "editorialNote": "Check the amplifier's documented speaker-load requirements. Published power is not a guarantee of listening-position loudness.",
+      "editorialNote": "The advertised 100 W per channel is not a confirmed sustained two-channel output. Check the documented load range and exact power supply; do not infer listening-position loudness from this rating.",
       "price": null,
       "priceCurrency": null,
       "priceCheckedDate": null,
@@ -11758,13 +11771,13 @@
         20000
       ],
       "frequencyRangeToleranceDb": null,
-      "evidenceCheckedDate": "2026-12-03",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YU_Fr_Manual_2021-09-22-linear.pdf#page=11",
+          "url": "https://manuals.plus/m/18a3f86e1e840482cfb4d6920ffb38c28b79807a698e21b78baa0b618b72bedb.pdf#page=11",
           "fields": [
-            "French YU powered pair manual p11. Distinct from YU Passive and YU4. RCA and Bluetooth 4.2 inputs, sub output. 4-inch woofer, 1-inch dome, 2 kHz crossover. 60 Hz–20 kHz without tolerance. 140 W peak only in manual. Main high-pass unknown."
+            "Exact English 2021 manual recovered from distributor/manual archive: physical p11 visually checked 140 W peak, 4-inch woofer, 1-inch silk dome, 2 kHz, 60 Hz–20 kHz no tolerance, RCA, BT 4.2, sub out, boxed pair. No external speaker load or high-pass inferred."
           ]
         }
       ],
@@ -11808,13 +11821,13 @@
         20000
       ],
       "frequencyRangeToleranceDb": 6,
-      "evidenceCheckedDate": "2026-12-03",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://www.kantoaudio.com/wp-content/uploads/YU2SS_EngManual_2021-09-22-linear.pdf#page=9",
+          "url": "https://www.bhphotovideo.com/lit_files/608742.pdf#page=9",
           "fields": [
-            "2021 YU2 manual p9. Powered pair, 25 W RMS each channel, 50 W summed. USB audio and 3.5 mm stereo input, sub output. 3-inch woofer and 0.75-inch tweeter, 2500 Hz crossover. 80 Hz–20 kHz ±6 dB. No external speaker load or high-pass inferred."
+            "Original YU2 English manual physical p9: powered boxed pair, 25 W RMS per channel, USB audio and stereo 3.5 mm input, sub output, 3-inch woofer, 0.75-inch tweeter, 2.5 kHz crossover, 80 Hz–20 kHz ±6 dB. No external speaker load or high-pass inferred."
           ]
         }
       ],
@@ -12231,7 +12244,7 @@
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://assets.sennheiser.com/global-downloads/file/3758/Quick_Guide_MD_441-U_11_2022.pdf#page=2",
+          "url": "https://www.sennheiser.com/globalassets/digizuite/41239-en-quick_guide_md_441-u_11_2022.pdf#page=2",
           "fields": [
             "MD 441-U quick guide. Supercardioid, XLR-3, 200 ohms and minimum 1 kilohm termination. Free-field sensitivity 1.8 mV/Pa ±2 dB at 1 kHz. No converted rating."
           ]
@@ -12896,13 +12909,13 @@
       "sensitivityDb": 117,
       "sensitivityBasis": "dB_SPL_per_V",
       "sensitivityConditions": "1 kHz, 1 V RMS",
-      "evidenceCheckedDate": "2026-12-03",
+      "evidenceCheckedDate": "2026-12-05",
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://www.eposaudio.com/globalassets/__pim/products/h6-series/h6pro---closed---green/3e6ae19a-9a78-4fee-a8bc-ae04ab3eb042_37374_fact-sheet-h6pro-closed_en_original.pdf#page=2",
+          "url": "https://products.b-cdn.net/Brochures/08320483-5970-47d0-ac1b-56e62d588c47_23849_fact-sheet-h6pro-closed_en_original.pdf#page=2",
           "fields": [
-            "Closed dynamic 42 mm, 28 Ω, 117 dB SPL at 1 kHz/1 V RMS; THD <0.7% at same condition; 20–20000 Hz tolerance unstated; PC split 3.5 mm and console combined 3.5 mm cables, detachable bidirectional microphone. Page 2 visually inspected."
+            "EPOS-branded closed H6PRO fact sheet physical p2: 42 mm dynamic closed, 28 ohms, 117 dB SPL at 1 kHz/1 V RMS, THD below 0.7% at same conditions, 20–20000 Hz no tolerance, split PC/combined console 3.5 mm cables, detachable bidirectional microphone."
           ]
         }
       ],
@@ -14181,7 +14194,7 @@
       "evidenceTier": "manufacturer_primary_or_documented",
       "sourceEvidence": [
         {
-          "url": "https://kr.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
+          "url": "https://data.yamaha.com/files/download/other_assets/9/335629/AX-592_e.pdf#page=22",
           "fields": [
             "Factory manual page 22 visually inspected: minimum RMS 100+100 W at 8 Ω 0.015% THD; 120+120 W at 6 Ω 0.03% THD; 20 Hz–20 kHz both; dynamic 140/170/220/290 W at 8/6/4/2 Ω; MM 2.5 mV/47k, MC 160 µV/250 Ω; line, main input, pre output, record output, headphone jack; regional supply differences."
           ]
@@ -15904,7 +15917,7 @@
           ]
         },
         {
-          "url": "https://fosiaudio.com/es/pages/user-instruction-p3",
+          "url": "https://cdn.shopify.com/s/files/1/2251/7913/files/PREAMP_P3_User_Manual-20230825.pdf?v=1698315512#page=4",
           "fields": [
             "Manufacturer setup identifies downstream amplifier, powered speakers or headphones; no speaker power terminals."
           ]

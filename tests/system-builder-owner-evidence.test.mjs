@@ -6,6 +6,7 @@ import {OWNER_EVIDENCE,ownerEvidenceFor,ownerEvidenceTier} from '../system-build
 import {soundProfileFor} from '../system-builder/sound-profiles.mjs';
 import {BUILDER_ONLY_SPEAKERS} from '../system-builder/supplemental-speakers.mjs';
 import {shortlistSpeakersForOwnedAmplifier} from '../system-builder/owned-amp-speakers.mjs';
+import {internationalPriceContextFor,corroboratedInternationalPairPriceFor} from '../system-builder/international-price-context.mjs';
 
 const file = path => readFileSync(new URL(path,import.meta.url),'utf8');
 const ctx={window:{}};
@@ -112,9 +113,13 @@ test('a missing nominal speaker rating prevents a purchase recommendation until 
   assert.ok(result.excluded.some(x=>x.title===target&&/nominal impedance/.test(x.reason)));
 });
 
-test('UK buyers receive the actually priced Q Acoustics, while unknown-priced options stay unknown',()=>{
+test('UK buyers retain eligible unknown-price options without a fabricated Q Acoustics reference',()=>{
   const result=shortlistSpeakersForOwnedAmplifier({...base,region:'GB',currency:'GBP',budget:200});
-  assert.ok(result.selected.some(x=>x.title==='Q Acoustics 3020i'&&x.subtotal===199));
+  assert.equal(corroboratedInternationalPairPriceFor('Q Acoustics 3020i','GB','GBP'),null);
+  assert.equal(internationalPriceContextFor('Q Acoustics 3020i','GB','GBP').regular.length,1);
+  assert.ok(result.selected.length>0);
+  assert.ok(result.selected.every(x=>x.title!=='Q Acoustics 3020i'||x.subtotal===null));
+  assert.ok(result.selected.every(x=>x.pricingCurrency==='GBP'));
   assert.ok(result.selected.some(x=>x.subtotal===null&&x.pricingStatus==='regional_price_missing'));
 });
 

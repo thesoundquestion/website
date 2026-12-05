@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "sourceSnapshot": "9faa0332d14bb4a17a93bb3b485f2689657e3ccf",
+  "scope": "Editorial/technical review against previously collected original-source receipts, not independent final approval. New live source attempts partial.",
+  "records": [
+    {
+      "slug": "avr-vs-stereo-amplifier",
+      "claims": [
+        "C001",
+        "C005",
+        "C006",
+        "C007",
+        "C004",
+        "C048"
+      ],
+      "review": "Record-supported with original recheck locators; corrected 2.28 dB ceiling interpretation and added qualified historical result. No modern AVR equivalence claim.",
+      "limits": "No universal safe load, audible digitisation, or subgroup p-value. Live bench/NAD reread unavailable this session."
+    },
+    {
+      "slug": "amplifier-speaker-matching",
+      "claims": [
+        "C003",
+        "C049"
+      ],
+      "review": "Record-supported specific simulated-load comparison; fixed voltage, tap and tube conditions; no preference extrapolation.",
+      "limits": "C049 original-source register reviewed but no second independent re-extraction in this session; live Triode/NAD retrieval unavailable."
+    },
+    {
+      "slug": "cd-player-sound-quality",
+      "claims": [
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C050"
+      ],
+      "review": "Record-supported output delta, disc-reading qualifications and downstream jitter mechanism; distinguish timing interface from analogue output.",
+      "limits": "Do not compare peak-to-peak interface or analyser jitter with RMS perceptual thresholds; live re-extraction incomplete."
+    },
+    {
+      "slug": "external-dac",
+      "claims": [
+        "C008",
+        "C009",
+        "C013",
+        "C014"
+      ],
+      "review": "Record-supported filter and measured noise-floor example; no audibility conclusion or unsupported numeric threshold.",
+      "limits": "DM7 18 dB measured test delta, not achieved bit depth for all material. Live re-extraction incomplete."
+    },
+    {
+      "slug": "amplifier-power",
+      "claims": [
+        "C001",
+        "C002",
+        "C007",
+        "C040"
+      ],
+      "review": "Record-supported power ratio, rating conditions and clipping/speaker damage mechanism; 3/6 dB derivation assumes constant load and linear output.",
+      "limits": "No universal power ratio; C040 stored manufacturer engineering note, not newly independently extracted."
+    },
+    {
+      "slug": "amplifier-class-sound",
+      "claims": [
+        "C003",
+        "C004",
+        "C015",
+        "C049",
+        "C060"
+      ],
+      "review": "Record-supported model-specific interactions; no universal signature or THD-only preference inference.",
+      "limits": "C015/C049/C060 register evidence not second independently extracted this session; no class-controlled experiment."
+    },
+    {
+      "slug": "pure-direct",
+      "claims": [
+        "C005",
+        "C006",
+        "C056",
+        "C059"
+      ],
+      "review": "Manual-specific restrictions stated without claiming exact bypass, measured noise advantage or universal sub routing; removed irrelevant bench citation from preference discussion.",
+      "limits": "No inference of every signal route or firmware behaviour; C056/C059 first-pass records only."
+    },
+    {
+      "slug": "hi-res-audibility",
+      "claims": [
+        "C016",
+        "C017",
+        "C027",
+        "C079",
+        "C013",
+        "C014"
+      ],
+      "review": "Record-supported contrast between conversion-loop result and meta-analysis; overlap and repeated choices explicitly stated.",
+      "limits": "Study records previously reviewed, not fresh independent reread this session. No claim-specific effect size from abstract-only C079; no preference or universal transparency conclusion."
+    }
+  ]
+}

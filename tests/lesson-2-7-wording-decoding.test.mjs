@@ -1,17 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {renderQuestion} from '../scripts/questions-preview-model.mjs';
 const read=name=>readFileSync(new URL('../decoder/'+name+'/index.html',import.meta.url),'utf8');
 
-test('Lesson 2 clarifies subjective frequency balance and covers Yamaha and Cerwin-Vega speakers',()=>{
+test('Lesson 2 clarifies subjective frequency balance; named Yamaha and Cerwin-Vega examples migrate to the related Question',()=>{
   const h=read('speaker-frequency-response');
   assert.match(h,/Here Comes the Sun, <span class="gradient-text">or is it the speakers\?<\/span>/);
-  assert.match(h,/the sunshine hasn't changed/);
-  assert.match(h,/Some speakers push vocals forward, others add bass weight/);
-  assert.match(h,/<strong>Yamaha speakers/);
-  assert.match(h,/<strong>Cerwin-Vega/);
-  assert.match(h,/hs-series\/specs\.html/);
-  assert.match(h,/cerwinvega\.com\/products\/xls-15/);
+  assert.match(h,/The sunshine hasn't changed, but the balance of sound reaching your ears may have/);
+  assert.match(h,/more prominent vocals through one pair of speakers and more bass through another/);
+  assert.doesNotMatch(h,/Yamaha HS monitors|Cerwin-Vega XLS-15|hs-series\/specs\.html|cerwinvega\.com\/products\/xls-15/);
+  assert.match(h,/href="\/questions\/brand-sound\/"/);
+  const doc=JSON.parse(readFileSync(new URL('../staging/questions/content.json',import.meta.url),'utf8'));
+  const article=doc.articles.find(a=>a.slug === 'brand-sound');
+  const detail=article.sections.flatMap(s=>s.comparisons||[]).map(c=>c.name+' '+c.explanation).join(' ');
+  assert.match(detail,/HS series is intended/);
+  assert.match(detail,/Cerwin-Vega.*XLS-15/);
+  const rendered=renderQuestion(doc,article.slug);
+  assert.match(rendered,/hs-series\/specs\.html/);
+  assert.match(rendered,/cerwinvega\.com\/products\/xls-15/);
 });
 test('the same approved pump analogy explains overload without claiming inevitable damage',()=>{
   for(const slug of ['speaker-impedance','ohms-law','technical-glossary']){
@@ -30,7 +37,7 @@ test('Lesson 7 directly explains every piece of its example before offering opti
   assert.ok(section);
   for(const label of ['80 W/ch','8 Ω','20 Hz','20 kHz','How much electrical power?','Tested with what load?','Across which sound frequencies?','Still missing from the spec:'])
     assert.ok(section.includes(label),'Missing plain-English decoding: '+label);
-  assert.match(section,/Missing test details don't mean the amplifier is bad/);
+  assert.match(section,/Missing test details aren't proof of poor performance/);
   assert.match(section,/Check your own speaker and amplifier combination/);
   assert.match(section,/<details class="dl-advanced dl-power-math">/);
   assert.match(section,/calculated examples, not amplifier measurements/i);

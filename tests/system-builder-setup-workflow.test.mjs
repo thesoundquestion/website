@@ -34,7 +34,7 @@ test('powered speakers contain amplification and do not need an external amp',()
 test('studio monitors need two powered cabinets and volume control',()=>{
  const text=joined(explainSetupWorkflow(example('active_studio'),{subMode:'no_sub'}));
  assert.match(text,/line-level output and volume controller/);
- assert.match(text,/each cabinet/);assert.match(text,/Two monitor cabinets/);
+ assert.match(text,/each cabinet/);assert.match(text,/two monitor cabinets and stereo volume control/);
  assert.match(text,/do not attach amplifier speaker terminals/);
 });
 test('headphones need headphone output, not a DAC line output',()=>{
@@ -84,7 +84,7 @@ test('equipment retained for another route does not claim a complete connected s
   {name:'Vintage receiver',role:'Already owned'},{name:'Headphones',role:'Already owned'}]};
  const text=joined(explainSetupWorkflow(item,{}));
  assert.match(text,/may be retained for separate use/);
- assert.match(text,/does not establish a complete connected audio path/);
+ assert.match(text,/not a confirmed complete signal path\. Check the system layout and missing gear first/);
 });
 test('all cards retain a complete setup guide and primary card collapses it',()=>{
  const app=readFileSync(new URL('../system-builder/app.mjs',import.meta.url),'utf8');

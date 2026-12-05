@@ -4,7 +4,7 @@
 export const ownedHeadphoneReviews = {
   'drop-sennheiser-hd-6xx': {use: 'load', fingerprint: 'ec5e32a2'},
   'fiio-ft1-pro': {use: 'demand', fingerprint: '933d9db1'},
-  'hifiman-edition-xs': {use: 'load', fingerprint: 'dd2d5e20'},
+  'hifiman-edition-xs': {use: 'load', fingerprint: 'd4511ad0'},
   'meze-105-aer': {use: 'demand', fingerprint: '165f0b9f'},
   'meze-109-pro': {use: 'demand', fingerprint: '58705f65'},
   'sony-mdr-mv1': {use: 'demand', fingerprint: '4290685a'},

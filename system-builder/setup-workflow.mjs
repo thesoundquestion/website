@@ -27,12 +27,12 @@ function sourceInstructions(item,request,destination){
   const preferred=analogOrDigital[request?.connection]||null;
   const inputs=Array.isArray(item?.connections)?item.connections:[];
   if(item?.sourceConnectionStatus==='extra_hardware_or_alternate_output')
-    return 'Use '+name+' with '+destination+' only after resolving their output/input mismatch. A suitable signal converter or a different output may be needed; a cable alone does not convert digital to analogue.';
+    return 'Use '+name+' with '+destination+' only after resolving their output/input mismatch. A converter or a different output may be needed; a cable alone does not convert digital to analogue.';
   if(item?.connectionStatus==='adapter_needed')
     return 'Connect '+name+' to '+destination+' through a compatible input. The selected output may need an adapter or converter; confirm whether it is analogue or digital first.';
   if(preferred&&inputs.includes(request.connection))
     return 'Send audio from '+name+' to the '+preferred+' input on '+destination+'. Confirm the actual socket, cable and signal format on both models.';
-  return 'Connect '+name+' to a compatible input on '+destination+'. Check whether it uses RCA, optical, USB, Bluetooth or another connection before choosing the cable.';
+  return 'Connect '+name+' to a compatible input on '+destination+'. Check whether the connection is RCA, optical, USB, Bluetooth or something else before choosing a cable.';
 }
 function subStep(item,request){
   if(item?.bassSetup?.setup)
@@ -63,7 +63,7 @@ export function explainSetupWorkflow(item={},request={}){
     steps.push(amp+' controls the listening volume and sends amplified left and right signals over speaker wire to '+sp+'. The speakers do not plug directly into the source.');
     const sub=subStep(item,request);
     if(sub)steps.push(sub);
-    equipment='You need suitable speaker wire and a source-to-amplifier connection. Check the amplifier speaker-load rating before wiring the pair.';
+    equipment='Check the amp speaker-load rating before wiring. You need suitable speaker wire and a source-to-amp connection.';
   }else if(architecture==='consumer_powered_pair'){
     steps.push(sourceInstructions(item,request,primary));
     steps.push(primary+' uses its built-in amplification to drive the stereo speakers. Provide mains power and use the included speaker link or the manufacturer’s specified left/right connection.');
@@ -73,10 +73,10 @@ export function explainSetupWorkflow(item={},request={}){
   }else if(architecture==='active_studio'){
     steps.push('Send stereo audio from '+(label(sourcePart(parts))||'your music source')+
       ' through a suitable line-level output and volume controller to '+primary+'.');
-    steps.push('Each powered studio monitor amplifies its own audio. Provide power and the correct signal cable for each cabinet; do not attach amplifier speaker terminals to the monitor inputs.');
+    steps.push('Each monitor has its own amp. Provide power and the correct signal cable for each cabinet; do not attach amplifier speaker terminals to the monitor inputs.');
     const sub=subStep(item,request);
     if(sub)steps.push(sub);
-    equipment='Two monitor cabinets and a practical stereo volume-control path are needed; some models are sold one at a time.';
+    equipment='You need two monitor cabinets and stereo volume control. Some models are sold individually.';
   }else if(architecture==='headphone_first'){
     const plan=item.headphoneAmpPlan;
     const source=plan?.sourceLabel||label(sourcePart(parts))||'your phone, computer, player or DAC';
@@ -104,7 +104,7 @@ export function explainSetupWorkflow(item={},request={}){
     }else if(plan?.choice==='yes'){
       steps.push('Before selecting a separate headphone amplifier, establish what audio output '+source+' provides: a USB digital source needs DAC conversion and an RCA line source can feed an analogue headphone amplifier.');
       steps.push('Connect '+hp+' only to a real, volume-controlled headphone output after checking plug, sensitivity, impedance and required listening level.');
-      equipment='No amplifier model can be responsibly matched without confirming the source signal. '+(plan?.issue||'')+' No additional electronics are included or priced.';
+      equipment='We need to confirm the source signal before matching an amplifier model. '+(plan?.issue||'')+' No additional electronics are included or priced.';
     }else{
       steps.push('Play music from '+source+' through a real, volume-controlled headphone output. An ordinary RCA or other line output is not automatically suitable for driving headphones.');
       steps.push('Connect '+hp+' using the correct headphone plug or an electrically compatible adapter, then set the volume low before listening.');
@@ -125,7 +125,7 @@ export function explainSetupWorkflow(item={},request={}){
   }else{
     steps.push('Keep the listed equipment for the listening path it is designed to serve. Identify the source output, volume control, amplification and final speakers or headphones before connecting it.');
     if(parts.length)steps.push('The equipment considered here is: '+parts.map(p=>label(p)).join(', ')+'. Some items may be retained for separate use rather than joined into one new system.');
-    equipment='This option does not establish a complete connected audio path. Check the architecture and any missing equipment first.';
+    equipment='This is not a confirmed complete signal path. Check the system layout and missing gear first.';
   }
   return {steps,equipment,architecture};
 }

@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "sourceSnapshot": "9faa0332d14bb4a17a93bb3b485f2689657e3ccf",
+  "scope": "Record-based technical and editorial pass; no fresh independent source extraction claimed. Final release admission remains pending.",
+  "records": [
+    {
+      "slug": "phono-preamp",
+      "claims": [
+        "C030",
+        "C031",
+        "C069",
+        "C070"
+      ],
+      "review": "RIAA playback, cartridge matching, total capacitance, gain and overload distinguished. Exact 2M Red values supported by stored recheck.",
+      "limits": "No generic cartridge load or guaranteed overload margin."
+    },
+    {
+      "slug": "vinyl-distortion",
+      "claims": [
+        "C032",
+        "C071"
+      ],
+      "review": "Derived half-radius speed and tracing geometry, separate tracing from mistracking and wear. Removed vague model-specific example that did not provide a usable value.",
+      "limits": "No cartridge-specific distortion number or universal cause assigned."
+    },
+    {
+      "slug": "headphone-amplifier",
+      "claims": [
+        "C073",
+        "C074",
+        "C034"
+      ],
+      "review": "Stored bench figures clarify gain-dependent limit; voltage/current, sensitivity units, fit and safe volume preserved.",
+      "limits": "Bench load and endpoint specific. Not a recommendation to approach maximum output or listening SPL."
+    },
+    {
+      "slug": "room-correction",
+      "claims": [
+        "C005",
+        "C019",
+        "C038",
+        "C056"
+      ],
+      "review": "Narrowed preference results to recorded methodological findings. Distinguishes correction target and level-dependent settings from a universal recommendation.",
+      "limits": "No modern product ranking or fixed optimum upper correction frequency. Source author account and same-study record, not independent replications."
+    },
+    {
+      "slug": "multiple-subwoofers",
+      "claims": [
+        "C020",
+        "C075",
+        "C080"
+      ],
+      "review": "Table 4 supports opposing room outcomes and optimization tradeoff. No preference ranking or promise of automatic improvement.",
+      "limits": "Calculated configurations based on measured responses, distinct from live listener comparisons."
+    },
+    {
+      "slug": "subwoofer-main-speakers",
+      "claims": [
+        "C006",
+        "C042",
+        "C080"
+      ],
+      "review": "Qualified constant-signal assumption; corrected bass destination to reflect Denon configuration. Preserved crossover, phase and wiring cautions.",
+      "limits": "No specific crossover slope or headroom guarantee."
+    },
+    {
+      "slug": "subwoofer-without-sub-output",
+      "claims": [
+        "C042"
+      ],
+      "review": "Preserved explicit speaker/line-level prohibition, fixed output caveat, driven negative terminals and no generic wiring instructions.",
+      "limits": "Manufacturer-specific documented interface only; no certification of arbitrary equipment."
+    },
+    {
+      "slug": "sealed-vs-ported-sub",
+      "claims": [
+        "C043"
+      ],
+      "review": "Same-device measurement conditions and response change preserved; removed redundant limitation wording.",
+      "limits": "No universal speed, distortion, output or music preference ranking."
+    },
+    {
+      "slug": "speaker-placement",
+      "claims": [
+        "C038",
+        "C029"
+      ],
+      "review": "Derived 343/(4 × 1) ≈ 86 Hz with explicit geometry; multi-angle evidence and secure placement retained.",
+      "limits": "Not an exact room prediction or universal placement rule."
+    },
+    {
+      "slug": "room-treatment-vs-correction",
+      "claims": [
+        "C038",
+        "C054",
+        "C076"
+      ],
+      "review": "Same absorber count and arrangement comparison supported, with decay and early/late energy differentiated from preference.",
+      "limits": "One room/material, not a prescription for deep bass treatment."
+    },
+    {
+      "slug": "upgrade-first",
+      "claims": [
+        "C038",
+        "C019",
+        "C001",
+        "C008",
+        "C009"
+      ],
+      "review": "Conditional diagnosis and preference framing, no universal upgrade order. Source measurement used as mechanism rather than comparative verdict.",
+      "limits": "No claim that all DACs sound the same."
+    },
+    {
+      "slug": "mastering-vs-format",
+      "claims": [
+        "C035",
+        "C030",
+        "C031",
+        "C032"
+      ],
+      "review": "Constant gain vs dynamics processing, source/recording/format confound and phono chain preserved.",
+      "limits": "Service-specific documented behavior can vary with client, settings and edition; no claim that all streaming normalizes identically."
+    },
+    {
+      "slug": "volume-knob-power",
+      "claims": [
+        "C008",
+        "C009",
+        "C055"
+      ],
+      "review": "Derived P=V²/R checked, exact voltage examples retained, input and gain distinction.",
+      "limits": "Resistive example; real speaker impedance varies."
+    },
+    {
+      "slug": "speaker-hum",
+      "claims": [
+        "C037"
+      ],
+      "review": "Mechanisms distinguished. Existing copy preserves protective ground, qualified technician, power-off external-cable check, and conditional speaker-only operation. No copy change needed.",
+      "limits": "No internal tests or generic ground modification; not diagnosis."
+    },
+    {
+      "slug": "blind-listening",
+      "claims": [
+        "C018",
+        "C028"
+      ],
+      "review": "Binomial tail computed from (1820+560+120+16+1)/65536 = 3.8406%; distinguishes identification from preference and prespecified testing.",
+      "limits": "Illustration only; repeated testing and dependent trials invalidate simple interpretation."
+    },
+    {
+      "slug": "lossless-audibility",
+      "claims": [
+        "C044",
+        "C035"
+      ],
+      "review": "Historical AAC task not misrepresented as ABX or MP3 threshold; 320/1411.2 = 22.68%; avoids equating null result with universal transparency.",
+      "limits": "No current-service or universal bitrate threshold."
+    },
+    {
+      "slug": "measurements-vs-listening",
+      "claims": [
+        "C029",
+        "C021",
+        "C022",
+        "C078"
+      ],
+      "review": "Rechecked headphone methodology and constrained group inference; no selective reported correlation or universal distortion threshold. The distinct detection and preference tasks stay separate.",
+      "limits": "Virtual reproduction excludes actual fit and several nonlinear/phase variables; C078 different methodology, no pooling."
+    }
+  ]
+}

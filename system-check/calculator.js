@@ -342,7 +342,7 @@ function summarizePower({ mode, entries, load, minimum, distance, peakV, average
 
   const explanation = document.createElement('p');
   explanation.className = 'sc-load-intro';
-  explanation.textContent = 'This comparison uses only the speaker impedance you entered. The listening-level power requirement is a model estimate. Manufacturer wattage at another impedance is not silently treated as a measured rating for your speakers.';
+  explanation.textContent = 'We use the speaker impedance you entered and estimate the power you need at your seat. A rating at another impedance is not a measured rating for your speakers.';
   section.append(explanation);
 
   const stack = document.createElement('div');
@@ -450,7 +450,7 @@ function summarizePower({ mode, entries, load, minimum, distance, peakV, average
         if(list.children.length)alternatives.append(list);
         else {
           const none=document.createElement('p');
-          none.textContent='No saved model meets all our current documentation checks for this target. This is not proof that no suitable equipment exists.';
+          none.textContent='No saved model passes all the documentation checks for this target. Suitable gear may still exist.';
           alternatives.append(none);
         }
         guide.append(alternatives);
@@ -576,15 +576,15 @@ function summarizePower({ mode, entries, load, minimum, distance, peakV, average
     }
     if (averageCode === 'unverified' || peakCode === 'unverified') {
       return { code: 'unverified', label: 'Peak headroom not verified',
-        detail: 'The requested musical peak exceeds the continuous rating, and no comparable short-burst rating establishes the needed capacity. An average-level pass does not verify musical peaks.' + footer };
+        detail: 'The estimated peak exceeds the continuous rating. Your amp may deliver more on brief hits, but we lack a comparable burst rating to establish that. Meeting the average level does not verify the peaks.' + footer };
     }
     if (averageCode === 'not_assessed' || peakCode === 'not_assessed') {
       return { code: 'not_assessed', label: 'Full listening target not assessed',
-        detail: 'The entered ratings do not establish both required power comparisons.' + footer };
+        detail: 'We cannot compare both average and peak demands with the entered ratings.' + footer };
     }
     if (averageCode === 'estimate' || peakCode === 'estimate') {
       return { code: 'estimate', label: 'Estimated power below target at this load',
-        detail: 'The interpolated available power falls below at least one requested level. This is a calculated shortfall, not a directly measured clipping limit.' + footer };
+        detail: 'The interpolated power falls short of at least one target. This is a calculated shortfall, not a measured clipping limit.' + footer };
     }
     const usedInterpolation = Boolean(averageResult?.projected || peakResult?.projected);
     if (speakerConcern) return { code: 'caution', label: 'Amplifier power meets targets · check speaker handling',
@@ -592,9 +592,9 @@ function summarizePower({ mode, entries, load, minimum, distance, peakV, average
         (usedInterpolation ? ' using interpolated wattage at this speaker load' : '') +
         ', but a documented speaker power-handling concern remains.' };
     if (usedInterpolation) return { code: 'pass', label: 'Pass · average and peak power targets met',
-      detail: 'Both power demands fit the interpolated amplifier wattage at this speaker load. The calculation uses published ratings at neighboring impedances; the interpolated value is not a separate manufacturer measurement.' };
+      detail: 'Both demands fit the estimated wattage at this load. We interpolated between published ratings at nearby impedances; this is not a separate manufacturer measurement.' };
     return { code: 'pass', label: 'Average and peak power targets met',
-      detail: 'Both demands fit the corresponding entered amplifier ratings at this speaker load. This compares rated watts, not measured distortion or real-room maximum sound level.' };
+      detail: 'Both demands fit the entered ratings at this load. If the setup sounds strained anyway, watts alone cannot diagnose why. We have not measured distortion or maximum sound level in your room.' };
   }
 
   let hasDefinitiveFailure = false;
@@ -832,7 +832,7 @@ function mountGearPresets(catalog) {
           }
           if (kind === 'speaker') {
             const provenance = document.querySelector('#speaker-power-provenance');
-            if (provenance) provenance.textContent = 'No saved power specification selected. Enter published values for the exact speaker model; unknown categories remain blank.';
+            if (provenance) provenance.textContent = 'Choose a saved power specification or enter published values for the exact speaker. Leave unknown categories blank.';
           } else {
             // Only catalogue-sourced rows are removed, not manually edited ratings.
             for (const row of Array.from(ratings.children)) {
@@ -840,7 +840,7 @@ function mountGearPresets(catalog) {
             }
             if (!ratings.children.length) addRating();
             const panel = document.querySelector('#amp-distortion-research');
-            if (panel) panel.textContent = 'No amplifier preset selected. Enter verified test values manually; published THD limits are not measured distortion curves.';
+            if (panel) panel.textContent = 'No amp preset selected. Enter verified test values; a published THD limit is not a measured distortion curve.';
           }
         }
         return;

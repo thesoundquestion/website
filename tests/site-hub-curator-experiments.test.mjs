@@ -123,8 +123,8 @@ test('Reference Library directly exposes MP3 versus FLAC and ABX labs without re
   }
 });
 
-test('homepage restores the original curiosity-led introduction without another section',()=>{
-  const copy="You don't need to know a thing about audio equipment to love music. But why does one recording move you, why do two speakers sound different, and when is more expensive gear actually worth it? Follow the sound from the moment it's made to the moment you hear it, and discover what shapes the experience along the way.";
+test('homepage introduces the listening journey and informed opinions without another section',()=>{
+  const copy="A favourite recording can sound quite different on another system. We'll follow the music from the performance to your ears and explore what the recording, gear and room each contribute. Whether you're new to audio or have listened for years, the aim is to help you make sense of what you hear and form your own opinions.";
   assert.ok(home.includes(copy));
   assert.equal((home.match(/class="lead home-homepage-question"/g)||[]).length,1);
   assert.ok(home.indexOf('home-homepage-question')>home.indexOf('home-brand-signature'));

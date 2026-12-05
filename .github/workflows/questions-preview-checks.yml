@@ -1,0 +1,67 @@
+name: Questions canonical candidate checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'staging/questions/**'
+      - 'scripts/*questions-preview*.mjs'
+      - 'scripts/questions-release-candidate.mjs'
+      - 'scripts/questions-site-build.mjs'
+      - 'scripts/questions-publication-readiness.mjs'
+      - 'scripts/questions-publication-admission.mjs'
+      - 'scripts/build-public-site.mjs'
+      - 'tests/questions-preview*'
+      - '.github/workflows/questions-preview-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'review/the-questions-consolidated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate candidate schema and production isolation
+        run: node --test tests/questions-preview.test.mjs tests/questions-preview-release.test.mjs
+      - name: Build canonical production-shaped candidate
+        run: node scripts/build-public-site.mjs
+      - name: Inspect publication transition without writing a deployable package
+        run: node scripts/questions-publication-readiness.mjs
+      - name: Create separate development preview
+        run: node scripts/build-questions-preview.mjs
+      - name: Confirm local package and both copies cannot be deployed
+        run: |
+          test -e site-dist/.questions-release-candidate-only
+          test -e site-dist/questions/index.html
+          grep -q 'href="/questions/"' site-dist/index.html
+          grep -q '/questions/' site-dist/sitemap.xml
+          grep -q 'Disallow: /' site-dist/robots.txt
+          diff -qr site-dist staging/questions-preview-output
+          node scripts/build-questions-preview.mjs --release-candidate
+          diff -qr site-dist staging/questions-release-candidate
+          test ! -e site-dist/staging
+          test ! -e site-dist/research
+          if CF_PAGES=1 node scripts/build-public-site.mjs; then exit 1; fi
+          if test "$(node -p "JSON.parse(require('node:fs').readFileSync('staging/questions/release-admission.json','utf8')).status")" = pending; then
+            if TSQ_PUBLISH_RELEASE=1 node scripts/build-public-site.mjs; then exit 1; fi
+          fi
+      - name: Compare generated tool decisions before and after editorial overlay
+        run: node tests/questions-preview-dynamic.smoke.mjs
+      - name: Install existing browser test runner
+        run: npm install --no-save --no-package-lock playwright@1.56.0
+      - name: Check desktop, mobile and no-script navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory staging/questions-release-candidate >/tmp/tsq-questions-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          sleep 1
+          node tests/questions-preview-browser.smoke.mjs
+          node tests/questions-preview-acceptance.browser.mjs

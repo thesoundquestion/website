@@ -85,10 +85,10 @@ export function poweredListeningAssessment(evidence,request={}) {
   estimatedContinuousDb:null,
   targetPeakDb:targetPeak,targetAverageDb:targetAverage,
   marginDb:null,
-  text:margin>=5?'Published maximum peaks suggest room for brief transients at '+distanceFt+
-     ' ft, but sustained clean loudness is not established.'
+  text:margin>=5?'The published peak rating suggests room for brief peaks at '+distanceFt+
+     ' ft, but we cannot establish sustained clean output.'
     :margin>=0?'Published peak output is close to the requested level at '+distanceFt+
-      ' ft; not enough evidence to promise clean headroom.'
+      ' ft; clean headroom remains unverified.'
     :'Published peak output falls below the selected target at '+distanceFt+' ft.',
   detail:'Maker quotes '+evidence.maxPeakDb+' dB maximum peak at '+evidence.referenceMeters+
     ' m; geometric distance estimate is '+Math.round(peak)+' dB peak at '+distanceFt+
@@ -99,9 +99,9 @@ export function poweredListeningAssessment(evidence,request={}) {
   status:margin>=5?'estimated_suitable':margin>=0?'estimated_limited_reserve':'estimated_below_target',
   estimatedPeakDb:Number(peak.toFixed(1)),estimatedContinuousDb:Number(continuous.toFixed(1)),
   targetPeakDb:targetPeak,targetAverageDb:targetAverage,marginDb:Number(margin.toFixed(1)),
-  text:margin>=5?'Yes. Published output supports your listening goal at '+distanceFt+' ft, with reserve.'
-    :margin>=0?'Probably. Published output suggests it can manage at '+distanceFt+' ft, with limited reserve.'
-    :'Not a reliable choice for this volume and distance. Consider a higher-output option.',
+  text:margin>=5?'The published ratings suggest enough output at '+distanceFt+' ft, with reserve.'
+    :margin>=0?'The published ratings suggest it may reach your target at '+distanceFt+' ft, with limited reserve.'
+    :'The estimate falls short at this level and distance. Consider a lower target, shorter distance or higher-output option.',
   detail:'Manufacturer reports '+evidence.maxContinuousDb+' dB continuous and '+
     evidence.maxPeakDb+' dB peak at '+evidence.referenceMeters+' m per cabinet. Estimated at '+
     distanceFt+' ft: '+Math.round(continuous)+' dB continuous and '+Math.round(peak)+

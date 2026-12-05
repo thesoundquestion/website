@@ -8,8 +8,8 @@
     "high": 295,
     "medium": 103,
     "lower": 135,
-    "grandfathered": 195,
-    "certified": 338,
+    "grandfathered": 184,
+    "certified": 349,
     "reviewRequired": 0,
     "removed": 0
   },
@@ -443,12 +443,12 @@
         "amp"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "8ff2160cef315ff3"
+      "fingerprint": "a856790ba454768a"
     },
     {
       "id": "legacy/amp/onkyo-tx-8220",
@@ -499,12 +499,12 @@
         "amp"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "0378e9fcd652b910"
+      "fingerprint": "517082f1ec1bdce2"
     },
     {
       "id": "legacy/amp/sansui-au-517",
@@ -850,12 +850,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "7ea5699ddc23f124"
+      "fingerprint": "8ff9f7d294a3101f"
     },
     {
       "id": "legacy/speaker/cerwin-vega-d-5",
@@ -864,12 +864,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "5227ee0c20846e43"
+      "fingerprint": "4387e12cc007542f"
     },
     {
       "id": "legacy/speaker/cerwin-vega-d-7",
@@ -878,12 +878,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "ff471bb723026cd4"
+      "fingerprint": "aa86a69b056d10c0"
     },
     {
       "id": "legacy/speaker/cerwin-vega-d-9",
@@ -892,12 +892,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "3faf35f309b2dc4a"
+      "fingerprint": "5327e66542e60451"
     },
     {
       "id": "legacy/speaker/cerwin-vega-xls-12",
@@ -1032,12 +1032,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "58f7668208b14b7d"
+      "fingerprint": "1c4a51c93a973a19"
     },
     {
       "id": "legacy/speaker/elac-debut-3-0-db63",
@@ -1046,12 +1046,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "883696ed4a834bad"
+      "fingerprint": "c5ebc7875141a861"
     },
     {
       "id": "legacy/speaker/elac-debut-3-0-df63",
@@ -1060,12 +1060,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "4739cb09c65dcf31"
+      "fingerprint": "2887a88d979d0169"
     },
     {
       "id": "legacy/speaker/elac-debut-reference-dbr62",
@@ -1368,12 +1368,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "f427b1ea88abf405"
+      "fingerprint": "a75f9c796ec6a564"
     },
     {
       "id": "legacy/speaker/paradigm-monitor-se-6000f",
@@ -1438,12 +1438,12 @@
         "speaker"
       ],
       "risk": "high",
-      "baseline": "unchanged",
-      "certification": "grandfathered_not_certified",
-      "recommendationStatus": "legacy_existing_behavior_only",
+      "baseline": "modified",
+      "certification": "certified",
+      "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "3ae58c64c7ee0484"
+      "fingerprint": "01dab00c333d9744"
     },
     {
       "id": "legacy/speaker/pioneer-s-h352f-k",
@@ -1931,9 +1931,9 @@
       "baseline": "new",
       "certification": "certified",
       "recommendationStatus": "certified_for_evaluated_use",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "6e96d55a2fdb585c"
+      "fingerprint": "b42f5a9d52aeeca1"
     },
     {
       "id": "research/amp/fosi-audio-bt20a-max",
@@ -1961,7 +1961,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "79268ee03fe8572e"
+      "fingerprint": "a4fee9a092e1918b"
     },
     {
       "id": "research/amp/fosi-za3",
@@ -1975,7 +1975,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "5248174c68cf3265"
+      "fingerprint": "ae0c33f5c77aa29b"
     },
     {
       "id": "research/amp/harman-kardon-430",
@@ -2479,7 +2479,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "2fb6fed7b6371d22"
+      "fingerprint": "c0bc8001e507376b"
     },
     {
       "id": "research/amp/yamaha-ca-1000",
@@ -2535,7 +2535,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "6c766a786f55c36a"
+      "fingerprint": "a3a70d3772592a75"
     },
     {
       "id": "research/amp/yamaha-rx-v677",
@@ -3515,7 +3515,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 2,
-      "fingerprint": "66ddb559c846ddeb"
+      "fingerprint": "043b13abfc6f5cde"
     },
     {
       "id": "research/speaker/kanto-yu-passive-4",
@@ -3527,9 +3527,9 @@
       "baseline": "new",
       "certification": "certified",
       "recommendationStatus": "certified_for_evaluated_use",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 2,
-      "fingerprint": "5fc3f1ec5738fcf4"
+      "fingerprint": "5172277e70d4d90a"
     },
     {
       "id": "research/speaker/kanto-yu-passive-5",
@@ -3541,9 +3541,9 @@
       "baseline": "new",
       "certification": "certified",
       "recommendationStatus": "certified_for_evaluated_use",
-      "sourceLinks": 1,
+      "sourceLinks": 2,
       "declaredUnknowns": 2,
-      "fingerprint": "0a13b810929d588d"
+      "fingerprint": "d117f4ed37f3834c"
     },
     {
       "id": "research/speaker/kanto-yu2",
@@ -3557,7 +3557,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 1,
-      "fingerprint": "443f45ae9c1681b4"
+      "fingerprint": "aa4798d9ab26d04a"
     },
     {
       "id": "research/speaker/kanto-yu4",
@@ -4748,7 +4748,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 0,
-      "fingerprint": "84fab5d8ffa07244"
+      "fingerprint": "abb0549336611aa7"
     },
     {
       "id": "research/headphone/fiio-ft1-pro",
@@ -4818,7 +4818,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 1,
       "declaredUnknowns": 2,
-      "fingerprint": "aeef5bdaba591e87"
+      "fingerprint": "1d65240ae20f1952"
     },
     {
       "id": "research/headphone/hifiman-he400se",
@@ -4832,7 +4832,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 3,
-      "fingerprint": "f7e488ef0d11cbe5"
+      "fingerprint": "dbdff8dbcf306329"
     },
     {
       "id": "research/headphone/hifiman-sundara",
@@ -5406,7 +5406,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "3fb851ad532366ae"
+      "fingerprint": "21738c7a624f2f71"
     },
     {
       "id": "research/microphone/shure-mv7-plus",
@@ -6358,7 +6358,7 @@
       "recommendationStatus": "certified_for_evaluated_use",
       "sourceLinks": 2,
       "declaredUnknowns": 0,
-      "fingerprint": "0029275088506fab"
+      "fingerprint": "33fca924ad5019ee"
     },
     {
       "id": "research/source/fosi-audio-zd3",

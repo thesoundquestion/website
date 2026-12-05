@@ -13,7 +13,7 @@
 </div>
 <p class="section-kicker">LESSON 20 · SOURCES &amp; DACS</p>
 <h1>Time After Time: <span class="gradient-text">Understanding Sample Rates</span></h1>
-<p class="lead">Digital recording measures a sound wave at evenly spaced instants, time after time. The sample rate tells you how many measurements are taken each second and sets the highest frequency that can be represented correctly. It isn't a promise that a higher number will sound better.</p>
+<p class="lead">Time after time, we're measuring the sound signal and saving a number. The sample rate is how often we do that. With proper filtering, it determines the frequency range we can represent, not how good the recording is going to sound.</p>
 <dl class="dl-term-grid"><div><dt>Sample</dt><dd>One numerical reading of a sound signal at a particular instant.</dd></div><div><dt>Sample rate</dt><dd>How many readings happen every second, <strong>per audio channel</strong>.</dd></div><div><dt>Bandwidth</dt><dd>The range of low to high frequencies a signal or system can handle.</dd></div></dl>
 <div class="dl-example-spec" role="note"><span class="dl-spec-tag">EXAMPLE DIGITAL AUDIO SPECIFICATION</span><strong>48 kHz PCM · 48,000 samples/second per channel</strong><p>We will use a one-millisecond, 1 kHz teaching signal to make this number visible. <a href="#decode-the-spec">See the exact specification illustrated ↓</a></p></div>
 <nav class="dl-lesson-jumps" aria-label="On this page"><a href="#decode-the-spec">Decode 48 kHz ↓</a><a href="#compare">Compare four rates ↓</a><a href="#understand">Understand the why ↓</a><a href="#listening">What might change? ↓</a><a href="#buying">What to choose ↓</a></nav>
@@ -22,7 +22,7 @@
 <div class="dl-stat-grid dl-stat-copy-first">
 <div class="dl-stat-explanation">
 <p class="dl-stat-key">One millisecond contains exactly 48 sample instants at 48 kHz.</p>
-<p>A second has 1,000 milliseconds. If the recorder or playback system handles <strong>48,000 samples in one second</strong>, it handles <strong>48 samples in just one millisecond</strong>, for each channel.</p>
+<p>48,000 is a pretty big number to try to draw on a graph, so let's look at just one millisecond. There are 1,000 of those in a second. If we've got <strong>48,000 samples in one second</strong>, that gives us <strong>48 samples in one millisecond</strong> for each channel.</p>
 <p>The gold dots show exactly 48 evenly spaced sample positions over a one-millisecond window of a made-up 1 kHz tone. The blue curve represents the original, smooth, <em>band-limited</em> tone. It is not a line drawn by joining the digital dots.</p>
 <p class="dl-stat-warning"><strong>Don't confuse the labels:</strong> <strong>48 kHz</strong> is how often samples are taken. <strong>1 kHz</strong> is the frequency of the example tone. They are completely different quantities.</p>
 </div>
@@ -40,7 +40,7 @@
 </svg><p class="dl-stat-caption">Original mathematical illustration, not a recording or measured audio device. Sample instants are spaced 1/48,000 second apart. The graph shows times 0 to just under 1 ms; the right-hand endpoint marks the next sample period.</p></div>
 </div>
 <div class="sr-exact-extra"><h3>What frequency range can 48 kHz represent?</h3>
-<p>Recording 48,000 readings every second sets a theoretical upper frequency boundary of <strong>24,000 Hz (24 kHz)</strong>, half the sample rate. Engineers call that the <em>Nyquist frequency</em>. It is a mathematical boundary, not a promise that any particular recording or DAC actually reproduces everything up to 24 kHz. Proper filtering is essential.</p>
+<p>With 48,000 readings a second, the theoretical upper frequency boundary is <strong>24,000 Hz (24 kHz)</strong>. Half the sample rate. That's what's called the <em>Nyquist frequency</em>. It's a mathematical boundary, not a promise that your recording or DAC goes right up to 24 kHz with a flat response. We need proper filtering, too.</p>
 <div class="sr-band-mini" role="img" aria-label="A conceptual frequency range from 0 to 30 kilohertz; the approximate 20 kilohertz audible upper reference is below the 24 kilohertz Nyquist boundary of 48 kilohertz audio."><div class="sr-band-content"></div><span class="sr-band-20" aria-hidden="true"></span><span class="sr-band-24" aria-hidden="true"></span></div>
 <div class="sr-band-labels"><span>0 kHz</span><span>20 kHz reference</span><span>24 kHz Nyquist</span><span>30 kHz</span></div>
 <p class="sr-fineprint">Conceptual frequency boundary, not a claim that a particular converter measures flat to 24 kHz or that every listener hears to 20 kHz.</p></div>
@@ -105,12 +105,7 @@
 <p>For a continuous-time signal restricted to frequencies strictly below <em>f<sub>s</sub>/2</em>, samples taken at regular rate <em>f<sub>s</sub></em> can, in theory, reconstruct the original signal. The ideal mathematical model assumes perfect timing, complete band-limiting, and reconstruction; practical devices have finite filters, noise, nonlinearities and jitter. A sample exactly at the Nyquist boundary has special phase ambiguities, so the limit is best treated as a boundary, not a promise that the highest tone is always recoverable.</p>
 <p>For the example, <em>f<sub>s</sub></em> = 48,000 samples/s, so its nominal Nyquist boundary is 24,000 Hz. The aliasing example uses |48,000 − 30,000| = 18,000 Hz. In an actual recording path the anti-alias filter is supposed to attenuate the offending 30 kHz component before it gets sampled.</p></details>
 </div></section>
-<section class="dl-section-soft dl-listening" id="listening"><div class="container dl-reading"><h2>Can you hear 96 kHz or 192 kHz playback?</h2>
-<p><strong>Not from the number alone.</strong> A properly band-limited 44.1 kHz recording can preserve the ordinary audible frequency band. A higher rate may contain ultrasonic content, but that is not automatically audible and does not mean extra detail appears within the same audible band.</p>
-<p>A genuine audible difference between releases might come from a <strong>different master</strong>, different processing, level mismatch, poorer conversion, or a real flaw in the hardware rather than the sample rate itself.</p>
-<div class="dl-claims-grid"><div class="dl-audiophile"><p class="dl-box-label">COMMON CLAIM</p><p>“192 kHz sounds more open and holographic because it draws a smoother wave.”</p></div><div class="dl-evidence"><p class="dl-box-label">WHAT TO CHECK</p><p>Proper reconstruction doesn't connect the dots. Ask whether the same master, level, filters and playback chain were compared. The sample-rate badge cannot prove greater imaging or instrument separation.</p></div></div>
-<p>Our <a href="/decoder/audiophile-glossary/#holographic">holographic</a> and <a href="/decoder/audiophile-glossary/#separation">separation</a> glossary entries explore the actual listening descriptions and possible causes.</p>
-</div></section>
+<section class="dl-section-soft dl-listening" id="listening"><div class="container dl-reading"><h2>Can you hear 96 kHz or 192 kHz playback?</h2><p>A properly band-limited 44.1 kHz recording can preserve the ordinary audible frequency band. A higher rate may contain ultrasonic content; that is not automatically audible. Proper reconstruction does not simply connect the dots.</p><p>Different masters, filters, levels or playback paths can affect <a href="/decoder/audiophile-glossary/#holographic">imaging</a> and <a href="/decoder/audiophile-glossary/#separation">separation</a>. If a high-resolution release sounds different, those changes are worth checking before attributing the difference to sample rate. <a href="/questions/hi-res-audibility/">Can you hear CD versus high-resolution audio?</a> explores the listening evidence.</p></div></section>
 <section class="container dl-buy-section" id="buying"><div class="dl-reading"><h2>What sample rate should you choose?</h2>
 <ol class="dl-buy-list">
 <li><strong>Listening to music?</strong> 44.1 or 48 kHz with a properly implemented playback chain is a sensible baseline. A larger rate number is not automatically better.</li>

@@ -107,7 +107,7 @@ test('rights policy offers direct contact and long lessons begin with plain-lang
  assert.match(rights,/Last reviewed: November 17, 2026/);
  for(const page of ['decoder/speaker-frequency-response/index.html','decoder/mixing-soundstage/index.html','decoder/mastering-dynamic-range/index.html']){
   assert.match(read(page),/tsq-lesson-shortcut/);
-  assert.match(read(page),/Start with the simple idea:/);
+  assert.match(read(page),page.includes('mastering-dynamic-range')?/Here's the basic difference:.*?finished recording/:/Start with the simple idea:/);
  }
  assert.match(read('library/curators-listening-room/index.html'),/51 selections cover 55 tracks/);
 });

@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const lessons=[
- ['bass-extension','Bass extension describes how far down','low-frequency number'],
- ['speaker-sensitivity','Speaker sensitivity helps describe','test conditions'],
- ['speaker-impedance','lower impedance asks the amplifier for more current','At the same voltage'],
- ['speaker-drivers','A crossover directs different parts of the music','whole speaker'],
- ['amplifier-power',"An amplifier's watt rating does not directly tell you how loud",'speaker load'],
- ['amplifier-distortion',"That's distortion",'test frequency']
+ ['bass-extension','Bass extension describes how far down','low number on the box'],
+ ['speaker-sensitivity','sensitivity helps us understand: how much sound','test conditions'],
+ ['speaker-impedance','lower impedance draws more current','at the same voltage'],
+ ['speaker-drivers','The crossover splits the music between them','whole speaker'],
+ ['amplifier-power',"aren't necessarily going to sound different",'what load the amp was driving'],
+ ['amplifier-distortion',"that's distortion",'test frequency']
 ];
 
 for(const [slug,explanation,context] of lessons){

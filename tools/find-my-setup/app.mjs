@@ -173,7 +173,7 @@ function updatePath(manual){
   if(!answer){notice.textContent='Please choose an answer for: '+q.prompt;if(manual)form.querySelector('input[name="'+q.id+'"]')?.focus();return;}
   answers[q.id]=answer.value;
  }
- try{render(buildPath(selected,answers),answers,manual);notice.textContent='Your suggested path is below.';}catch(e){notice.textContent='Could not build that path. Please review your choices.';}
+ try{render(buildPath(selected,answers),answers,manual);notice.textContent='Here is a possible setup.';}catch(e){notice.textContent='We could not build that setup. Check your choices.';}
 }
 form.addEventListener('submit',event=>{event.preventDefault();updatePath(true)});
 form.addEventListener('change',()=>{if(!result.hidden)updatePath(false);});

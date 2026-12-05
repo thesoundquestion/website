@@ -3,10 +3,15 @@ import { copyFileSync, existsSync, mkdirSync, rmSync, lstatSync, statSync, readF
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { analyticsConfig, injectAnalytics } from './analytics-build.mjs';
+import {assertQuestionsCandidateBuild,generateQuestionsCandidate,generateQuestionsApprovedRelease} from './questions-site-build.mjs';
+import {assertProductionAdmission} from './questions-publication-admission.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const publishing=Boolean(process.env.CF_PAGES||process.env.TSQ_PUBLISH_RELEASE);
+if(publishing)assertProductionAdmission(root,process.env);
+else assertQuestionsCandidateBuild(root,process.env);
 // Never publish a stale projection or a partially updated inventory.
 // This is a read-only preflight; regeneration remains an explicit development step.
 execFileSync(process.execPath,['scripts/build-equipment-catalog.mjs','--check'],
@@ -199,4 +204,5 @@ for (const kind of ['dynamic','moderate','brickwalled']) {
  if (actual !== entry.svg_sha256) throw new Error('Mastering waveform mismatch: '+kind);
 }
 if ([...approvedMedia.keys()].some(file => !existsSync(path.join(output, ...file.split('/'))))) throw new Error('Approved MP3 asset missing from public build');
-console.log('PUBLIC_BUILD_OK trackedFiles=' + files.length + ' maxBytes=' + maxBytes + ' output=site-dist');
+const candidate=publishing?generateQuestionsApprovedRelease(root,output,analytics,process.env):generateQuestionsCandidate(root,output,analytics);
+console.log('PUBLIC_BUILD_OK trackedFiles=' + files.length + ' maxBytes=' + maxBytes + ' output=site-dist candidate='+JSON.stringify(candidate));

@@ -318,6 +318,8 @@ export function buildEquipmentComparison(left,right,{category}={}) {
     observations:describeEquipmentDifferences(left,right,selected),
     notes:[
       ...(left.id===right.id?[left]:[left,right]).filter(item=>item.id.startsWith('research/')&&item.profiles.some(p=>p.category===selected&&p.specifications)).flatMap(item=>item.profiles.filter(p=>p.category===selected&&p.note).map(p=>item.model+': '+p.note)),
+      // Historical specification caveats remain visible in the expanded comparison.
+      ...(left.id===right.id?[left]:[left,right]).filter(item=>item.id.startsWith('legacy/')).flatMap(item=>item.profiles.filter(p=>p.category===selected&&p.details?.detailNote).map(p=>item.model+': '+p.details.detailNote)),
       'Published specifications are not sound-quality scores.',
       'Not verified means the catalogue has no confirmed figure, not that the feature is absent.',
       'Matching connectors or impedance figures do not establish a safe or suitable pairing.'

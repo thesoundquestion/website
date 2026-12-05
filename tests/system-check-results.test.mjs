@@ -147,7 +147,7 @@ test('6 Ω between published 4 Ω and 8 Ω passes both targets when interpolated
   assert.doesNotMatch(r.cards[0].allText,/Pass · 6 Ω/);
   assert.equal(r.summary.code,'pass');
   assert.equal(r.summary.label,'Pass · average and peak power targets met');
-  assert.match(r.summary.detail,/interpolated amplifier wattage/);
+  assert.match(r.summary.detail,/interpolated between published ratings at nearby impedances; this is not a separate manufacturer measurement/);
   assert.match(r.cards[0].allText,/Interpolated: 150 W\/ch/);
   assert.match(r.cards[0].allText,/Pass · interpolated power covers target/);
   assert.doesNotMatch(r.cards[0].allText,/Power capacity estimated at this load/);

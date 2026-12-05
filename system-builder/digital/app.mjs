@@ -76,7 +76,7 @@ function showPrice(plan){
    group.append(label,priceLabel);target.append(group);
   }
  }
- const message='Known subtotal: '+q.region+' '+cost.known.toFixed(2)+'. '+(cost.complete?'All listed costs entered; confirm the actual package and remaining setup checks.':'Total incomplete: missing parts or local prices. We cannot confirm budget fit.')+(cost.over?' Known parts alone exceed your budget.':'');
+ const message='Known subtotal: '+q.region+' '+cost.known.toFixed(2)+'. '+(cost.complete?'All listed costs entered. Confirm the package and remaining setup checks.':'Missing parts or local prices. We cannot confirm the total fits your budget.')+(cost.over?' Known parts alone exceed your budget.':'');
  $('digital-total').textContent=message;
 }
 function render(){
@@ -86,7 +86,7 @@ function render(){
  $('volume-mode-field').hidden=q.topology==='headphones'||!q.controller&&!q.dac&&!q.source;
  $('seat').disabled=$('seat').hidden=q.topology!=='powered';
  $('powered-volume-field').hidden=q.topology!=='powered';
- $('digital-verdict').textContent={blocked:'Change this connection before using it',missing:'Your setup needs more information or equipment',conditional:'Your proposed setup needs a few checks',proposed:'Your proposed connection path'}[plan.status];
+ $('digital-verdict').textContent={blocked:'Change this connection before using it',missing:'More information or gear needed',conditional:'Your proposed setup needs a few checks',proposed:'Your proposed connection path'}[plan.status];
  $('digital-result').dataset.verdict=plan.status;
  $('digital-chain').replaceChildren(...plan.chain.map(x=>node('li',x)));
  $('digital-conversion').textContent=plan.conversion;$('digital-volume').textContent=plan.volume;
@@ -140,9 +140,9 @@ async function init(){
  syncSeat();
  $('volume-mode').value=q.volumeMode;$('speaker-units').value=q.speakerUnits;$('powered-volume').value=q.poweredVolume;
  $('topology').value=q.topology;$('output').append(...Object.entries(ports).map(([v,t])=>opt(v,t)));$('output').value=q.output;$('region').value=q.region;$('budget').value=q.budget;
- refreshOptions();$('digital-check').disabled=false;$('digital-status').textContent='Ready. Select the parts you want to use.';
+ refreshOptions();$('digital-check').disabled=false;$('digital-status').textContent='Choose the gear you want to use.';
  if(q.source||q.amp||q.speaker||q.headphones||q.includeSub)render();
- }catch(e){$('digital-status').textContent='Equipment catalogue unavailable. No connection assessment can be shown.';console.error(e);}
+ }catch(e){$('digital-status').textContent='The catalogue did not load. We cannot check the connections.';console.error(e);}
 }
 $('digital-form').addEventListener('submit',e=>{e.preventDefault();if(catalog){render();$('digital-verdict').focus();}});
 $('listening-use').addEventListener('change',()=>{q.listeningUse=$('listening-use').value;refreshOptions();render();});

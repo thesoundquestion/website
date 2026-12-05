@@ -1,0 +1,910 @@
+{
+  "version": 1,
+  "status": "Canonicalized in tracked HTML on draft release branch; exact before/after retained for reversible parity checks. Verified static voice and lesson trim operations commute across all overlapping lessons.",
+  "patches": [
+    {
+      "path": "index.html",
+      "id": "home-opening",
+      "before": "You don't need to know a thing about audio equipment to love music. But why does one recording move you, why do two speakers sound different, and when is more expensive gear actually worth it? Follow the sound from the moment it's made to the moment you hear it, and discover what shapes the experience along the way.",
+      "after": "A favourite recording can sound quite different on another system. We'll follow the music from the performance to your ears and explore what the recording, gear and room each contribute. Whether you're new to audio or have listened for years, the aim is to help you make sense of what you hear and form your own opinions.",
+      "preserve": "Shared listening experience, novice invitation, full signal-chain premise; no invented personal anecdote. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "decoder/index.html",
+      "id": "lessons-opening",
+      "before": "For those about to rock, or simply trying to understand a favourite recording, these are clear, everyday explanations for newcomers and experienced listeners alike. Read a quick recap, explore a practical example, or dig into measurements, sources and what they can actually prove. No course or previous knowledge required.",
+      "after": "Knowing what the numbers on a spec sheet mean is one thing. Knowing what they might mean when you listen to music is something else. Start with the basics, jump to a topic you're curious about, or dig into the measurements. No previous knowledge required.",
+      "preserve": "Newcomer and refresher entry, optional depth, practical meaning of specifications; retain all course links. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/index.html",
+      "id": "lessons-evidence",
+      "before": "We distinguish established principles from published specifications, illustrative examples, measurements and personal listening impressions. Technical detail is available when you want it, not required to get the main answer.",
+      "after": "We'll look at what specs describe, what measurements can establish and what we might hear. If your experience seems at odds with a number, we'll look at the conditions rather than dismiss either. Which sound you prefer is a separate question. Technical detail is there when you want it.",
+      "preserve": "Distinguish spec, measurement, audibility and preference; preserve explicit illustration labels and methodological notes in individual lessons. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "labs/index.html",
+      "id": "labs-opening",
+      "before": "Whether your playlist leans toward Dancing Queen or heavy guitar riffs, understanding audio is one thing. Hearing the result is another. Our listening labs use real musical performances, deliberate production choices and carefully explained comparisons to explore what changes the sound.",
+      "after": "Try real performances and deliberately changed recordings to explore what makes a difference to the sound. You may hear something you didn't expect, or find less difference than you anticipated. Neither outcome is a verdict on your hearing. We'll explain what changed and what each comparison can tell us.",
+      "preserve": "Musical reference, real performances, deliberately changed audio, comparison purpose. No statement that everyone can discriminate. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "labs/index.html",
+      "id": "labs-abx",
+      "before": "The ABX Lab brings blind-listening games together in one place: Training, Challenge and Advanced. They are for curiosity, enjoyment and community discussion, not a scientific test of your hearing.",
+      "after": "Try identifying two versions without knowing which is which. Start with Training or try Challenge and Advanced. ABX is a way to investigate whether you can distinguish these examples under these conditions, not a scientific assessment of your hearing or a preference test.",
+      "preserve": "All three modes and nonclinical, nonscientific qualification; no cues about identities. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "tools/index.html",
+      "id": "tools-opening",
+      "before": "Specifications matter most when they help answer a real question. A bigger number that doesn't solve your problem isn't an upgrade. Choose the tool that fits what you're trying to learn. They're free to use, and you don't need an account.",
+      "after": "Work out what you need for your system, whether you're starting from scratch or trying to make sense of the gear you've got. You might find you've already got everything you need. The tools are free, with no account required.",
+      "preserve": "Practical selection, no-purchase outcome, free use and no account requirement. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "library/index.html",
+      "id": "library-opening",
+      "before": "Find the free handbook, the technical and listening glossaries, curated music notes, hands-on MP3 and blind listening tests, and explanations behind the experiments. For the best of both worlds, each reference connects the explanations with practical lessons or listening examples.",
+      "after": "Come back here when an unfamiliar term, a specification or a listening experience raises a question. Our free handbook, glossaries, music notes and experiment methods help you explore the evidence behind an explanation without needing to agree with our preferences.",
+      "preserve": "All existing reference types retained; explicit MP3 and blind test labels remain on corresponding cards. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "about/index.html",
+      "id": "about-opening",
+      "before": "Music passes through performances, recording choices, formats, electronics, speakers and rooms before you experience it. We explore what happens along the way, why it matters, and how to understand the science without getting buried in technical language.",
+      "after": "A lot happens between somebody playing a note and you hearing it. The recording, mix, format, amp, speakers and room can all shape the sound. We're here to understand what each one does and what it means for those of us who enjoy listening to music.",
+      "preserve": "End-to-end signal chain and beginner-friendly mission; no new biographical claims. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-lead",
+      "before": "Before speaker graphs, amplifier specifications or file formats, start with the bare necessities: frequency describes pitch, decibels describe level, and distortion describes changes or additions to the signal. These three ideas help make sense of nearly every audio claim you'll meet.",
+      "after": "How high or low is the note? How loud is it? Has the signal changed along the way? Frequency, decibels and distortion help us answer those questions. Once you understand those three things, a whole lot of audio specs start to make sense.",
+      "preserve": "Retain all three foundational concepts; pitch, level and changes/additions defined in body. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-fundamental",
+      "before": "A real note is usually more than one frequency. A guitar string has a lowest repeating rate, called its <strong>fundamental</strong>, plus higher frequencies called <strong>harmonics</strong>. Those layers help a guitar and a piano playing the same note sound different.",
+      "after": "Think about a guitar and a piano playing the same note. We can tell which is which pretty easily. A guitar string has a lowest repeating rate, called its <strong>fundamental</strong>, along with higher frequencies called <strong>harmonics</strong>. Those extra frequencies are part of what gives each instrument its own sound.",
+      "preserve": "Keep fundamental/harmonics definitions and distinguish timbre contributors."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-overlap",
+      "before": "The beat goes on, but it doesn't sit in one tidy frequency box. A kick drum is not confined to one bass number: its deep thump may live low down while the beater's click reaches much higher. Guitar and voice can compete in the mids. This overlap is why one instrument can <strong>mask</strong> another, making it harder to follow.",
+      "after": "The beat goes on, but listen to a kick drum for a minute. You've got the thump down low, and quite a bit higher up you may hear the click of the beater. That's the same instrument making sound in different parts of the frequency range. A guitar and a voice can occupy some of the same mids, too. When one makes the other harder to hear, we call that <strong>masking</strong>.",
+      "preserve": "Preserve musical reference, instrument overlap and masking."
+    },
+    {
+      "path": "decoder/sound-basics/index.html",
+      "id": "voice-sound-basics-decibel",
+      "before": "<strong>dB</strong> stands for <strong>decibel</strong>. It describes a difference or level compared with a stated reference. On a speaker's frequency-response graph, <strong>0 dB is our comparison line</strong>, not silence.",
+      "after": "When we say something is 3 dB louder, we're comparing it with another level. <strong>dB</strong> stands for <strong>decibel</strong>, and the reference is important. On a speaker's frequency-response graph, <strong>0 dB is our comparison line</strong>. It doesn't mean the speaker has stopped making sound.",
+      "preserve": "Retain relative reference and non-silence distinction."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-lead",
+      "before": "If the same recording sounds brighter on a different pair of speakers, the sunshine hasn't changed. The balance of frequencies reaching your ears has. Some speakers push vocals forward, others add bass weight, and a response graph helps explain why.",
+      "after": "The same recording might have more prominent vocals through one pair of speakers and more bass through another. The sunshine hasn't changed, but the balance of sound reaching your ears may have. A frequency-response graph helps explain why.",
+      "preserve": "Preserve sunshine reference and qualify response as one explanatory measurement. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-spec",
+      "before": "Read <strong>55 Hz–20 kHz (±3 dB)</strong> as a claim about a range of notes, from low bass toward the highest treble. Across that range, the manufacturer says the output stays no more than 3 decibels (dB) above or below its reference level under the stated test conditions. The shaded band shows that allowance. It does <strong>not</strong> promise that every note is equally strong, and the missing measurement details limit what we can conclude.",
+      "after": "So what does <strong>55 Hz–20 kHz (±3 dB)</strong> actually tell us? The manufacturer is saying that, under the stated test conditions, the output over that range stays within 3 decibels (dB) either side of its reference level. That's the shaded area on the graph. The line could move up and down quite a bit within that area, though. It does <strong>not</strong> tell us that every note comes through equally strongly, and we still need to know how the measurement was made.",
+      "preserve": "Retain all numerical values, tolerance and measurement limitations."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-curves",
+      "before": "Move from left to right: deep bass, voices and guitars, then high notes. A higher line means those notes are stronger relative to other notes. The straight centre line is a reference, not a commandment. These are our own Episode 4 speaker measurements, not invented response shapes.",
+      "after": "Start on the left with the low end, work your way through the voices and guitars, then up into the treble. Where a line is higher, that part of the sound comes through more strongly relative to the reference. The centre line gives us something to compare with, not something you have to prefer. These are our own Episode 4 speaker measurements, not invented response shapes.",
+      "preserve": "Keep actual measurement identity, relative response and preference distinction."
+    },
+    {
+      "path": "decoder/speaker-frequency-response/index.html",
+      "id": "voice-speaker-frequency-response-band",
+      "before": "Each line is moved up or down to align the average energy from 2 to 4 kHz (the shaded band). This makes tonal differences easier to see without confusing them with overall level. It is not equalization or a full loudness match.",
+      "after": "We've moved each whole line up or down until its average energy from 2 to 4 kHz lines up with the others (the shaded band). That gives us a common area to compare the rest of the sound against. We're not changing the shape of the curves with EQ, and this isn't a full loudness match.",
+      "preserve": "Preserve matching band and methodology exactly; no change to graph data."
+    },
+    {
+      "path": "decoder/bass-extension/index.html",
+      "id": "voice-bass-extension-lead",
+      "before": "Two pairs of speakers can both give a kick drum a solid thump, but only one might play the very lowest notes clearly. Bass extension describes how far down a speaker can reach before its output fades. The graph shows what a single low-frequency number on the box leaves out.",
+      "after": "A small speaker can give a kick drum a good thump without reproducing the deepest notes very strongly. Bass extension describes how far down the speaker plays before its output fades. That low number on the box is only part of the story.",
+      "preserve": "Retain distinction between bass weight and extension, no implied model result. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/bass-extension/index.html",
+      "id": "voice-bass-extension-spec",
+      "before": "This figure tells you how far one low note has faded compared with the speaker's reference level. At 45 Hz, it is 6 decibels (dB) lower. Think of turning down <em>just that bass note</em>, while other notes stay stronger. The orange dot is the stated point; the blue falling line is only one possible way the bass could fade.",
+      "after": "At 45 Hz the manufacturer is telling us the output is 6 decibels (dB) below its reference level. Think of turning down <em>just that bass note</em> rather than the whole song. That's our orange dot. The blue line is one way the speaker might get there, but the spec doesn't tell us what the rest of that line actually looks like.",
+      "preserve": "Keep example 45 Hz/-6 dB, graph encodings and hypothetical nature."
+    },
+    {
+      "path": "decoder/bass-extension/index.html",
+      "id": "voice-bass-extension-limited",
+      "before": "This speaker starts losing strength sooner. It isn't necessarily bad. A compact speaker with limited deep-bass output may still have exceptionally clean and engaging midrange.",
+      "after": "This one starts to lose some of the low end a little sooner. Is that necessarily a bad thing? Not if it does the rest of the job well. A small speaker might not get down into the deepest notes and still sound lovely through the mids.",
+      "preserve": "Keep example tradeoff without preference mandate."
+    },
+    {
+      "path": "decoder/speaker-sensitivity/index.html",
+      "id": "voice-speaker-sensitivity-lead",
+      "before": "Give two speakers the same test signal and one may play noticeably louder. Speaker sensitivity helps describe that difference. We'll explain the numbers and the test conditions so you can compare them fairly before choosing an amplifier.",
+      "after": "At the same electrical input, one speaker might play noticeably louder than another. That's what sensitivity helps us understand: how much sound we get for the signal we put in. Compare the numbers under the same test conditions.",
+      "preserve": "Retain same-input condition and sensitivity purpose. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/speaker-sensitivity/index.html",
+      "id": "voice-speaker-sensitivity-rating",
+      "before": "In the specified test setup, 2.83 volts applied to the speaker produces a stated sound-pressure level of 87 decibels measured at 3.28 ft. That is an output rating under a defined input and distance, not a frequency-response graph.",
+      "after": "For this particular spec, put 2.83 volts into the speaker and measure 3.28 ft away. The stated result is a sound-pressure level of 87 decibels. That tells us how much output we get under those conditions. It doesn't tell us which notes are stronger or weaker, like a frequency-response graph would.",
+      "preserve": "Retain voltage, distance and SPL claim and distinction."
+    },
+    {
+      "path": "decoder/speaker-sensitivity/index.html",
+      "id": "voice-speaker-sensitivity-lower",
+      "before": "This speaker produces less sound from the same electrical power. You may need to turn the amplifier up further to reach the same level.",
+      "after": "This one needs more electrical power to give us the same measured sound level. That's not a problem by itself, provided the amplifier and speaker can comfortably handle what we're asking them to do.",
+      "preserve": "Keep power not knob position, safe operating qualification."
+    },
+    {
+      "path": "decoder/speaker-impedance/index.html",
+      "id": "voice-speaker-impedance-lead",
+      "before": "An “8-ohm speaker” does not stay at exactly 8 ohms for every note. Its electrical load changes with frequency. At the same voltage, lower impedance asks the amplifier for more current. We'll show what those numbers mean before you try matching equipment.",
+      "after": "The 8 ohms on the back of your speaker isn't a fixed value. The electrical load changes with frequency, and at the same voltage a lower impedance draws more current. That's important when you're matching speakers and amps.",
+      "preserve": "Preserve nominal rating, frequency dependence and fixed-voltage current. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/speaker-impedance/index.html",
+      "id": "voice-speaker-impedance-definition",
+      "before": "Impedance is the opposition a speaker presents to the changing electrical signal from an amplifier. Think of it as how demanding the speaker is to drive at a particular note. The number on the box, such as 8 Ω, is a rough label, not a value that stays fixed. The voice coil, crossover and moving parts make that load change with frequency.",
+      "after": "How much current does the amp need to supply to play this particular note at a given voltage? The speaker presents opposition to that changing electrical signal, which we call impedance. The voice coil, crossover and moving parts all play a role. That's why the 8 Ω on the box is a nominal rating rather than a value that stays put throughout the song.",
+      "preserve": "Retain formal impedance concept and all physical contributors."
+    },
+    {
+      "path": "decoder/speaker-impedance/index.html",
+      "id": "voice-speaker-impedance-listening",
+      "before": "An amplifier may sound clean with a demanding loudspeaker at modest levels, then approach clipping, protection or excess heating when a loud passage requires more current. The show must go on, but its protection circuit may disagree when the load becomes unsafe. That is a system interaction, not proof that low impedance inherently sounds worse.",
+      "after": "At a comfortable listening level that amp may be doing a perfectly good job with the speaker. Then the big chorus comes in and it needs to deliver quite a bit more current. If it runs into clipping, excess heat or its protection limits, the show must go on but the amp might disagree. That's an interaction between this amp, this load and the level we're using, not proof that a lower-impedance speaker sounds worse.",
+      "preserve": "Keep clipping, thermal and protection limits; existing musical reference."
+    },
+    {
+      "path": "decoder/speaker-drivers/index.html",
+      "id": "voice-speaker-drivers-lead",
+      "before": "A woofer handles lower notes, while a tweeter handles higher ones. A crossover directs different parts of the music to the right drivers. Their materials matter, but how the whole speaker is designed and tuned matters just as much.",
+      "after": "A woofer handles the lower notes and a tweeter handles the highs. The crossover splits the music between them. The materials those drivers are made of matter, but so does what the designer does with the whole speaker.",
+      "preserve": "Retain woofer/tweeter roles via body and crossover function. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/speaker-drivers/index.html",
+      "id": "voice-speaker-drivers-approaches",
+      "before": "Compare four familiar approaches. Soft and metal describe dome materials; AMT describes a different diaphragm mechanism; horn loading describes how a driver couples sound to the air. None of these labels alone guarantees sound quality.",
+      "after": "We're not comparing four materials here. Soft and metal domes describe what the dome is made of. An AMT moves air with a different diaphragm mechanism, and a horn is a way of coupling the driver to the air. So before we decide which one we like, let's look at what each design is doing.",
+      "preserve": "Keep taxonomy distinctions and avoid automatic quality hierarchy."
+    },
+    {
+      "path": "decoder/speaker-drivers/index.html",
+      "id": "voice-speaker-drivers-soft",
+      "before": "A soft tweeter dome can naturally reduce some unwanted vibrations (called damping). That does not mean the speaker will sound “warm.” The finished sound still depends on the dome's shape, its driving system, the surrounding guide for sound, and the crossover.",
+      "after": "A soft dome can help damp some unwanted vibrations. Damping is just reducing that vibration. Does that mean the tweeter will sound warm? Not necessarily. The dome shape, the way it's driven, the guide around it and the crossover all contribute to what comes out of the speaker.",
+      "preserve": "Retain damping, geometry, driving system, guide and crossover."
+    },
+    {
+      "path": "decoder/speaker-dispersion/index.html",
+      "id": "voice-speaker-dispersion-lead",
+      "before": "Move from side to side on the couch and a speaker may sound different, even though nobody touched the volume control. Its dispersion describes how sound spreads away from straight ahead, and that affects more than just the person in the centre seat.",
+      "after": "Move a little to the side of the couch and the cymbals might sound different, even though nobody touched the volume. How sound spreads out from the speaker is called dispersion. It affects more than just the person sitting in the middle.",
+      "preserve": "Retain dispersion concept and no guaranteed change. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/speaker-dispersion/index.html",
+      "id": "voice-speaker-dispersion-angle",
+      "before": "Imagine measuring one speaker at the same distance in two directions while feeding it the same test signal. Straight in front is called <strong>0°</strong>. Move the measurement microphone <strong>30° sideways</strong>, and in this made-up example the <strong>8 kHz</strong> sound pressure level drops by <strong>6 dB</strong>.",
+      "after": "Let's put a microphone directly in front of the speaker, which we'll call <strong>0°</strong>. Now move it <strong>30° sideways</strong> without changing the distance or the signal going to the speaker. In this made-up example, the <strong>8 kHz</strong> sound pressure level is <strong>6 dB</strong> lower. We're comparing the same speaker and frequency from two different angles.",
+      "preserve": "Preserve exact measurement geometry, rate, level and invented status."
+    },
+    {
+      "path": "decoder/speaker-dispersion/index.html",
+      "id": "voice-speaker-dispersion-reference",
+      "before": "This graph compares every direction with the sound directly in front of the speaker, so its 0° line is always labelled 0 dB. That is the <em>starting reference</em>, not proof that the speaker plays every pitch equally loudly.",
+      "after": "We've used the sound straight in front of the speaker as our reference at each frequency. That's why the 0° line stays at 0 dB. It's our <em>starting reference</em>, not a measurement telling us the speaker itself has a perfectly flat response.",
+      "preserve": "Retain normalized per-frequency reference."
+    },
+    {
+      "path": "decoder/speaker-types/index.html",
+      "id": "voice-speaker-types-lead",
+      "before": "Some loudspeakers are built to fill a concert space; others are designed to sound clear a few feet from a desk or across a living room. They're all speakers, but the distance, output level and audience they're designed for determine which features matter most.",
+      "after": "A concert speaker and the little one beside your computer have the same basic job, but we're asking very different things of them. Listening distance, output level and the people we're trying to reach help determine which features matter.",
+      "preserve": "Retain distance/output/audience distinction. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/speaker-types/index.html",
+      "id": "voice-speaker-types-categories",
+      "before": "The names are confusing because they describe different things. Think of four separate questions about any speaker.",
+      "after": "Part of the confusion is that those names aren't necessarily describing the same thing. We can ask four separate questions about the very same speaker.",
+      "preserve": "Keep taxonomy framework."
+    },
+    {
+      "path": "decoder/speaker-types/index.html",
+      "id": "voice-speaker-types-monitor",
+      "before": "A <strong>studio monitor</strong> is a loudspeaker used to listen critically while editing, recording or mixing. A common goal is a predictable tonal balance, so the person working on the recording isn't misled by large changes added by the speaker.",
+      "after": "When you're mixing a song you want to know what's in the recording, rather than spending the whole time correcting for something the speaker is doing. A <strong>studio monitor</strong> is a loudspeaker used for that kind of critical listening while recording, editing or mixing. A predictable tonal balance is one of the usual goals.",
+      "preserve": "Preserve definition and typical goal, no guaranteed neutrality."
+    },
+    {
+      "path": "decoder/amplifier-power/index.html",
+      "id": "voice-amplifier-power-lead",
+      "before": "An amplifier's watt rating does not directly tell you how loud your music will play. You need to know what speaker load it was tested with and under what conditions. We'll decode an example power rating before looking at how much room the amplifier has for loud musical peaks.",
+      "after": "An 80-watt amp and a 100-watt amp aren't necessarily going to sound different. We need to know how those ratings were measured, what load the amp was driving and how much clean output your speakers need for the peaks in the music.",
+      "preserve": "Retain example, load/test conditions and peak headroom; no wattage verdict. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/amplifier-power/index.html",
+      "id": "voice-amplifier-power-rating",
+      "before": "These three numbers describe the <strong>amplifier's power test</strong>. They do not tell you how loud it will sound in your room.",
+      "after": "We're looking at three pieces of information about the <strong>amplifier's power test</strong>. None of them tells us, on its own, how loud the music is going to be at your chair.",
+      "preserve": "Retain test vs listening level distinction."
+    },
+    {
+      "path": "decoder/amplifier-power/index.html",
+      "id": "voice-amplifier-power-missing",
+      "before": "<strong>The important part:</strong> Missing test details don't mean the amplifier is bad. They mean we can't fairly compare that wattage claim with another one yet.",
+      "after": "<strong>Don't write off the amp just yet.</strong> Missing test details aren't proof of poor performance. They just mean we haven't got enough information to make a fair comparison.",
+      "preserve": "Retain incomplete evidence caveat."
+    },
+    {
+      "path": "decoder/amplifier-distortion/index.html",
+      "id": "voice-amplifier-distortion-lead",
+      "before": "An amplifier should reproduce the signal you feed it, but real circuits can change the sound or add something that was not in the recording. That's distortion. We'll explain what a percentage on a spec sheet means and why the output level, speaker load and test frequency matter.",
+      "after": "Ideally the amp gives us a bigger version of the signal we put in. If the circuit changes its shape or adds frequencies that weren't there, that's distortion. The percentage on the spec sheet needs context: output level, load and test frequency all matter.",
+      "preserve": "Retain linear amplification, distortion, conditions; following section specifies load, frequency and output. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/amplifier-distortion/index.html",
+      "id": "voice-amplifier-distortion-ratings",
+      "before": "These are common ways manufacturers express measurements. The graphs show exactly what each fictional statement can tell you, and just as importantly, what it cannot.",
+      "after": "Here are three ways you might see distortion listed on a spec sheet. We've made these examples up to show you which information is actually there, and which bits we'd still need before comparing two amps.",
+      "preserve": "Keep synthetic label and missing context."
+    },
+    {
+      "path": "decoder/amplifier-distortion/index.html",
+      "id": "voice-amplifier-distortion-graph",
+      "before": "Follow the examples in order: first, low and flat distortion; next, an earlier rise with increasing output; finally, two different mixtures of added harmonics even when the overall distortion figure is identical. Moving right means more output power, and upward means more distortion.",
+      "after": "Work your way through these examples. The first stays fairly low and flat, the next starts adding more distortion as we ask for more power, and the last compares two different mixtures of harmonics with the same overall distortion figure. Moving right means we're asking for more output power; moving up means more distortion.",
+      "preserve": "Preserve axes, examples and identical overall distortion."
+    },
+    {
+      "path": "decoder/amplifier-classes/index.html",
+      "id": "voice-amplifier-classes-lead",
+      "before": "Class A, AB, D and G/H are all ways of building an amplifier, but members of this family handle power and heat differently. The class tells you something about the circuitry; it doesn't, by itself, tell you whether the music will sound better.",
+      "after": "Class A, AB, D and G/H aren't grades of sound quality. They describe different ways an amp operates and handles power and heat. Understanding the design helps us work out what might actually affect the sound.",
+      "preserve": "Retain listed classes, operation and heat, no topology hierarchy. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/amplifier-classes/index.html",
+      "id": "voice-amplifier-classes-mosfet",
+      "before": "<strong>Class AB</strong> describes the operating method: complementary output devices share the audio signal with some overlap. <strong>MOSFET</strong> describes the kind of transistor used. Both terms can describe one amplifier, because operating class and transistor type are independent design choices.",
+      "after": "There are two different things going on in this description. <strong>Class AB</strong> tells us how the output devices operate: complementary devices share the signal with a little overlap. <strong>MOSFET</strong> tells us what kind of transistor is used. You can have both in the same amp because those are separate design choices.",
+      "preserve": "Preserve precise operating method and device distinction."
+    },
+    {
+      "path": "decoder/amplifier-classes/index.html",
+      "id": "voice-amplifier-classes-transistors",
+      "before": "Inside an amplifier, <strong>transistors</strong> are tiny electronic controls that manage the electricity sent to your speakers. Think of them as very fast, precise switches or adjustable taps. Class A and AB control how much current passes; Class D switches fully on and off extremely quickly. Choose a class below to see how that works. The same example audio wave appears underneath each picture so you can compare what changes inside the amplifier. These simplified diagrams are not measurements.",
+      "after": "Inside the amp are <strong>transistors</strong>, little electronic devices that control the electricity going to the speakers. Think of them as taps that can be adjusted or switches that work incredibly fast. With Class A and AB we control how much current passes through the devices; in Class D we're switching them on and off very quickly. Try the different classes below. We've kept the same example audio wave under each picture so you can see what's changing inside the amp. These are simplified illustrations, not measurements.",
+      "preserve": "Preserve device mechanism, wave consistency and synthetic diagrams."
+    },
+    {
+      "path": "decoder/headphone-types/index.html",
+      "id": "voice-headphone-types-lead",
+      "before": "Headphones can sit over your ears, rest on them or fit inside them. Open-back designs also let more sound travel in and out, while closed-back cups and well-fitting tips help keep the outside world farther away. The fit and enclosure both affect what you hear.",
+      "after": "A pair of headphones that works beautifully in a quiet room might not be what you want on the bus. Over-ear, on-ear and in-ear designs fit differently. Open backs let sound in and out, while closed cups and well-fitting tips help reduce outside noise.",
+      "preserve": "Retain fit types, isolation and enclosure behavior. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/headphone-types/index.html",
+      "id": "voice-headphone-types-open",
+      "before": "Some listeners enjoy the sense of space in a quiet room. Tuning, the recording and your ear shape also influence that impression.",
+      "after": "You might enjoy the sense of space you get from a particular pair of open backs. But the way they're tuned, the recording you're listening to and even the shape of your ears can all have something to do with that.",
+      "preserve": "Preserve conditional preference and multiple factors."
+    },
+    {
+      "path": "decoder/headphone-types/index.html",
+      "id": "voice-headphone-types-pads",
+      "before": "Pad fit and internal damping affect the response. Glasses, hair or worn pads can leave a gap that reduces bass on some models.",
+      "after": "Don't overlook the pads. The way they fit and the damping inside the cup affect the sound. On some headphones, something as simple as your glasses, a bit of hair or a worn pad can leave enough of a gap to reduce the bass.",
+      "preserve": "Keep fit, damping and conditional seal effect."
+    },
+    {
+      "path": "decoder/headphone-frequency-response/index.html",
+      "id": "voice-headphone-frequency-response-lead",
+      "before": "A loose ear pad or a poor seal can let the bass down, even when the headphones and recording haven't changed. A frequency-range label shows the endpoints, but the response curve and how the headphones fit tell you much more about the balance you'll hear.",
+      "after": "Move your headphones a little and you might get some of the bass back. Nothing in the recording changed. A loose pad or poor seal can affect the sound reaching your ears, and a pair of frequency endpoints on the box won't tell you much about that.",
+      "preserve": "Retain seal and endpoint/response distinction. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/headphone-frequency-response/index.html",
+      "id": "voice-headphone-frequency-response-endpoints",
+      "before": "<strong>20 Hz</strong> marks the bass endpoint. <strong>20 kHz</strong> marks the upper treble endpoint. Both example curves cover the marked span, yet example B has 4 dB more output at 50 Hz in this level-matched comparison.",
+      "after": "The <strong>20 Hz</strong> is down at the bass end of that stated range and <strong>20 kHz</strong> is up at the treble end. Both of our example curves cover it. But look at 50 Hz: B has 4 dB more output in this level-matched comparison. The two endpoints don't show that difference.",
+      "preserve": "Keep all numeric values and level matching."
+    },
+    {
+      "path": "decoder/headphone-frequency-response/index.html",
+      "id": "voice-headphone-frequency-response-tuning",
+      "before": "Some people like the extra weight under drums and bass guitar. A consistent lift that follows the headphone across placements can reflect its tuning.",
+      "after": "Maybe you like that extra bit of weight under the drums and bass guitar. If the lift is still there when we reseat the headphone, it may be part of its tuning rather than a change in the way it fits.",
+      "preserve": "Preserve preference, repeated seating and conditional inference."
+    },
+    {
+      "path": "decoder/headphone-sensitivity/index.html",
+      "id": "voice-headphone-sensitivity-lead",
+      "before": "Turning up the volume only works if the headphone output can supply enough voltage and current for the headphones connected to it. Sensitivity and impedance help estimate what it takes to play at a given level, including the peaks that can come with the music.",
+      "after": "Some headphones play comfortably from a computer jack; others ask quite a bit more of it. Sensitivity and impedance help estimate the voltage and current needed for a given sound level, including musical peaks. Turning the volume up can't create output the jack can't supply.",
+      "preserve": "Keep voltage/current, peak demand and source limit; no unsafe advice. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/headphone-sensitivity/index.html",
+      "id": "voice-headphone-sensitivity-rms",
+      "before": "<strong>300 Ω</strong> is the headphone’s stated impedance. The gold dot shows that applying <strong>1 V RMS</strong> produces <strong>102 dB SPL</strong> in the example test. RMS is the effective voltage of the test signal. SPL means sound pressure level.",
+      "after": "The headphone in this example is rated at <strong>300 Ω</strong>. Put <strong>1 V RMS</strong> into it and the gold dot gives us a test level of <strong>102 dB SPL</strong>. RMS is the effective voltage of the test signal, and SPL is sound pressure level. That's a test reference, not a level you need to listen at.",
+      "preserve": "Retain impedance, voltage, SPL, definitions and safe-test qualification."
+    },
+    {
+      "path": "decoder/headphone-sensitivity/index.html",
+      "id": "voice-headphone-sensitivity-bars",
+      "before": "Choose a headphone and imagine playing the same test note equally loudly through each model. The bars show how much electrical push (voltage) and flow (current) the headphone jack must supply. A high-ohm model may need more voltage, while a low-ohm, less-sensitive model may ask for more current. Read the two rows separately.",
+      "after": "Pick a headphone below. We're aiming for the same measured test level with each example, and looking at what the jack has to supply to get there. One row shows voltage, the electrical push, and the other shows current, the electrical flow. A high-impedance headphone may ask for more voltage, while a less-sensitive low-impedance one may need more current. Compare the rows separately.",
+      "preserve": "Keep test method and distinct voltage/current, conditional examples."
+    },
+    {
+      "path": "decoder/headphone-output-impedance/index.html",
+      "id": "voice-headphone-output-impedance-lead",
+      "before": "The song is the same, and so are the headphones, but two different headphone jacks can change the tonal balance. A source's output impedance interacts with some headphone loads, sometimes making bass or treble louder or quieter even after you match volume.",
+      "after": "Same song, same headphones, different jack. Even after matching levels, the tonal balance may change if the jack's output impedance interacts with the headphones' electrical load.",
+      "preserve": "Keep conditional load interaction and level matching. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/headphone-output-impedance/index.html",
+      "id": "voice-headphone-output-impedance-voltage",
+      "before": "At the <strong>1 kHz</strong> test note, the jack in this example acts as if it has <strong>10 Ω</strong> of resistance inside it. With nothing plugged in, the jack reads <strong>1.00 V RMS</strong>.",
+      "after": "For this example, at our <strong>1 kHz</strong> test note the jack behaves as though there's <strong>10 Ω</strong> of resistance in series with its output. Before we plug in a load, we've got <strong>1.00 V RMS</strong> at the jack.",
+      "preserve": "Retain simplified series resistance model, frequency and open voltage."
+    },
+    {
+      "path": "decoder/headphone-output-impedance/index.html",
+      "id": "voice-headphone-output-impedance-bass",
+      "before": "On the same headphones, the 10 Ω jack sends about 0.83 V to the bass note and 0.62 V to the midrange note. If you turn up the volume until the midrange matches the other jack, the bass can sound stronger.",
+      "after": "Now try that same headphone with the 10 Ω jack. About 0.83 V reaches it for the bass note, but only 0.62 V for the midrange note. Match the midrange level with the other jack and the bass can still be stronger. We haven't simply turned the whole song up.",
+      "preserve": "Keep exact calculated voltages and comparison condition."
+    },
+    {
+      "path": "decoder/playback-sources/index.html",
+      "id": "voice-playback-sources-lead",
+      "before": "Your playback system is a chain: a source supplies the music, a converter or phono stage makes the signal usable, and an amplifier drives the speakers. Every link has a job, and following them in order makes it easier to spot what really changes the sound.",
+      "after": "A CD player, turntable and computer can all play music through the same amp, but they take different routes to get there. Follow the signal through the source, any conversion or phono stage it needs, and the amplifier to see where the sound might change.",
+      "preserve": "Keep chain roles and different source routes. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/playback-sources/index.html",
+      "id": "voice-playback-sources-summary",
+      "before": "<strong>The useful question is not “Which format sounds best?” It's “What happens to the signal at each step, and where could something change?”</strong>",
+      "after": "<strong>Before we decide which source sounds better, let's figure out what each piece of gear is actually doing to the signal.</strong>",
+      "preserve": "Keep causal framing; no format verdict."
+    },
+    {
+      "path": "decoder/playback-sources/index.html",
+      "id": "voice-playback-sources-routes",
+      "before": "Select a source. Follow each stage from where the recording lives to the amplifier. Labels describe the signal <em>at that point</em>, not a universal ranking of sound quality.",
+      "after": "Pick one of the sources below and follow it from where the recording lives to the amp. Watch how the kind of signal changes along the way. The labels describe what we've got <em>at that point</em> in the chain, not which route is supposed to sound better.",
+      "preserve": "Retain source interaction instructions and signal-label meaning."
+    },
+    {
+      "path": "decoder/source-levels/index.html",
+      "id": "voice-source-levels-lead",
+      "before": "A source delivering 2 volts might look too powerful for an amplifier marked 200 millivolts, but higher voltage doesn't automatically mean overload. Input sensitivity says how much signal is needed for a particular output, not necessarily the maximum clean input it can handle.",
+      "after": "A CD player rated at 2 volts and an amp with 200 millivolts of input sensitivity might look like a mismatch. Input sensitivity tells us how much signal reaches a specified output, not necessarily the maximum clean input the amp can handle.",
+      "preserve": "Keep 2 V/200 mV contrast, rated sensitivity vs overload. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/source-levels/index.html",
+      "id": "voice-source-levels-numbers",
+      "before": "<strong>2.0 V RMS at 0 dBFS</strong> describes a source's output during a full-scale digital sine-wave test. <strong>200 mV RMS input sensitivity</strong> says 0.20 V is enough for rated amplifier output under the specified test and gain settings.",
+      "after": "Here's what the two manufacturers would be telling us. <strong>2.0 V RMS at 0 dBFS</strong> is the source's output during a full-scale digital sine-wave test. <strong>200 mV RMS input sensitivity</strong> means 0.20 V is enough to get the amp to its rated output under the specified test and gain settings. They're describing two different parts of the chain.",
+      "preserve": "Preserve units, full-scale sine test, output and gain setting."
+    },
+    {
+      "path": "decoder/source-levels/index.html",
+      "id": "voice-source-levels-tenfold",
+      "before": "The source's 2.0 V test signal is ten times the amplifier's 0.2 V sensitivity figure, a <strong>20 dB difference in voltage level</strong>. This does <em>not</em> mean the amplifier is being overloaded. Sensitivity tells you how little signal is needed to reach rated output under certain conditions; it does not tell you the maximum clean input. A volume control can reduce the signal, but only at the stages after it in the circuit.",
+      "after": "The 2.0 V test signal is ten times the 0.2 V sensitivity figure. That's a <strong>20 dB difference in voltage level</strong>. It looks like quite a gap, but it doesn't necessarily mean we've overloaded anything. We still don't know the largest clean signal the input can handle. And while turning down the volume can reduce the signal, it can only do that to the stages after the control in the circuit.",
+      "preserve": "Retain numerical ratio, voltage dB, uncertainty and gain-stage order."
+    },
+    {
+      "path": "decoder/dac-specifications/index.html",
+      "id": "voice-dac-specifications-lead",
+      "before": "Music stored as digital numbers must come back out as an analogue electrical signal before a conventional amplifier can use it. That's the DAC's job. We'll look at what its noise, output-level and distortion specifications do, and don't, tell you about the sound.",
+      "after": "Your digital music is stored as numbers. A conventional analogue amp needs an electrical audio signal, and the DAC does that conversion. Let's see what its noise, output level and distortion specs actually tell us.",
+      "preserve": "Retain conversion role, conventional amp and three specification types. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/dac-specifications/index.html",
+      "id": "voice-dac-specifications-snr",
+      "before": "A bigger SNR means the measured background noise is smaller <em>compared with the test signal</em>, under the same measurement conditions. The chart places that gap on a decibel ruler. It does not show whether the noise is audible or whether the DAC adds other kinds of distortion.",
+      "after": "A bigger SNR tells us there's less measured noise <em>compared with the test signal</em>, provided we're comparing under the same conditions. The chart shows that gap in decibels. What it doesn't tell us is whether we'd hear the noise through our system, or what other kinds of distortion the DAC might add.",
+      "preserve": "Retain relative reference, matched conditions, no audibility inference."
+    },
+    {
+      "path": "decoder/dac-specifications/index.html",
+      "id": "voice-dac-specifications-fictional",
+      "before": "Switch among three fictional DACs. The same 2.0 V RMS reference and A-weighted method apply in every case. All bars use a 0–120 dB noise-separation scale.",
+      "after": "Try the three examples below. We've kept the 2.0 V RMS reference and the A-weighted measurement method the same for each one, and all three bars use the same 0–120 dB scale. None of these DACs is a real product.",
+      "preserve": "Preserve invented status, numerical reference, weighting and axis."
+    },
+    {
+      "path": "decoder/audio-interfaces-mixers/index.html",
+      "id": "voice-audio-interfaces-mixers-lead",
+      "before": "A microphone starts with sound in the air; a preamp raises its signal, an interface can record it on a computer, and a mixer can combine multiple sources. Mastering comes later in production, so first we'll untangle what the mics, channels and mixer controls actually do.",
+      "after": "A mic turns sound into an electrical signal, a preamp brings that level up, and an interface can get it into your computer. A mixer brings several signals together. Before we get into mastering a song, it helps to understand those channels and controls.",
+      "preserve": "Retain microphone, gain, interface, mixer and production order. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/audio-interfaces-mixers/index.html",
+      "id": "voice-audio-interfaces-mixers-interface",
+      "before": "An interface accepts signals from microphones or instruments and sends them into a computer as recordings. It usually also plays sound from the computer through headphones or speakers.",
+      "after": "Think of the interface as a way of getting audio into and out of the computer. It can take the signal from your mic or instrument and send it in for recording. Usually it can bring sound back out to your headphones or speakers as well.",
+      "preserve": "Retain recording and playback roles."
+    },
+    {
+      "path": "decoder/audio-interfaces-mixers/index.html",
+      "id": "voice-audio-interfaces-mixers-mixer",
+      "before": "A mixer takes different voices and instruments, lets you adjust their individual levels and sends a chosen combination to speakers, headphones, a recorder or another system.",
+      "after": "With a mixer, you can bring in a few voices and instruments, decide how much of each one you want to hear, and send that combination somewhere. That could be the speakers, a pair of headphones, a recorder or another system.",
+      "preserve": "Retain sources, individual gain, output destinations."
+    },
+    {
+      "path": "decoder/sample-rate/index.html",
+      "id": "voice-sample-rate-lead",
+      "before": "Digital recording measures a sound wave at evenly spaced instants, time after time. The sample rate tells you how many measurements are taken each second and sets the highest frequency that can be represented correctly. It isn't a promise that a higher number will sound better.",
+      "after": "Time after time, we're measuring the sound signal and saving a number. The sample rate is how often we do that. With proper filtering, it determines the frequency range we can represent, not how good the recording is going to sound.",
+      "preserve": "Keep musical reference, regular samples, band limit and filtering. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/sample-rate/index.html",
+      "id": "voice-sample-rate-window",
+      "before": "A second has 1,000 milliseconds. If the recorder or playback system handles <strong>48,000 samples in one second</strong>, it handles <strong>48 samples in just one millisecond</strong>, for each channel.",
+      "after": "48,000 is a pretty big number to try to draw on a graph, so let's look at just one millisecond. There are 1,000 of those in a second. If we've got <strong>48,000 samples in one second</strong>, that gives us <strong>48 samples in one millisecond</strong> for each channel.",
+      "preserve": "Preserve exact arithmetic and per-channel condition."
+    },
+    {
+      "path": "decoder/sample-rate/index.html",
+      "id": "voice-sample-rate-nyquist",
+      "before": "Recording 48,000 readings every second sets a theoretical upper frequency boundary of <strong>24,000 Hz (24 kHz)</strong>, half the sample rate. Engineers call that the <em>Nyquist frequency</em>. It is a mathematical boundary, not a promise that any particular recording or DAC actually reproduces everything up to 24 kHz. Proper filtering is essential.",
+      "after": "With 48,000 readings a second, the theoretical upper frequency boundary is <strong>24,000 Hz (24 kHz)</strong>. Half the sample rate. That's what's called the <em>Nyquist frequency</em>. It's a mathematical boundary, not a promise that your recording or DAC goes right up to 24 kHz with a flat response. We need proper filtering, too.",
+      "preserve": "Preserve Nyquist and hardware caveat."
+    },
+    {
+      "path": "decoder/bit-depth/index.html",
+      "id": "voice-bit-depth-lead",
+      "before": "Each digital audio sample needs a number to describe the wave's amplitude at that instant. Bit depth determines how finely that number can be represented, which matters for quantization noise and available dynamic range, not for adding more notes or instruments.",
+      "after": "Sample rate tells us how often we measure the signal. Bit depth tells us how finely we can describe its height at each instant. That matters for quantization noise and dynamic range, not for adding instruments to the recording.",
+      "preserve": "Retain per-sample amplitude, quantization noise and dynamic range. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/bit-depth/index.html",
+      "id": "voice-bit-depth-ruler",
+      "before": "Picture a measuring ruler. A ruler marked only at whole inches forces you to round. A ruler with smaller marks lets you record a more precise length. <strong>Bit depth works similarly, but for the height of an audio signal.</strong>",
+      "after": "Imagine measuring something with a ruler that only has whole inches marked on it. You'd have to do quite a bit of rounding. Add smaller marks and you can describe the length a little more precisely. <strong>Bit depth does something similar for the height of the audio signal.</strong>",
+      "preserve": "Retain analogy and amplitude distinction."
+    },
+    {
+      "path": "decoder/bit-depth/index.html",
+      "id": "voice-bit-depth-values",
+      "before": "More, more, more possible values still don't mean 24-bit music has 256 times more detail you can hear. The original microphone, recording noise, mastering choices and your playback system still matter.",
+      "after": "More, more, more possible values. But that doesn't mean you're hearing 256 times as much detail in the 24-bit version. We've still got the microphone, the noise in the recording, what happened in mastering and the system you're listening through to consider.",
+      "preserve": "Retain musical reference, 256 distinction and all factors."
+    },
+    {
+      "path": "decoder/lossy-lossless/index.html",
+      "id": "voice-lossy-lossless-lead",
+      "before": "Inside the codec's black box, audio can be stored without losing the original samples or compressed by discarding information judged less noticeable. FLAC, MP3 and AAC take different approaches, but whether their differences are audible depends on the recording, the encoding and how you compare them.",
+      "after": "FLAC preserves the original samples when decoded. MP3 and AAC make the file smaller by discarding or approximating information based on how we hear. Whether you notice the difference depends on the recording, encoding and how you compare them.",
+      "preserve": "Keep lossless reconstruction, lossy mechanism, AAC and listening conditions. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/lossy-lossless/index.html",
+      "id": "voice-lossy-lossless-test",
+      "before": "Try our short listening test with two real songs. Play the original, switch to MP3, and see what you notice. No special knowledge needed.",
+      "after": "We've got two real songs here for you to try. Listen to the original, switch over to the MP3 and see what you notice. You don't need to know a thing about codecs to give it a go.",
+      "preserve": "Preserve actual experiment and novice invitation; no blind priming."
+    },
+    {
+      "path": "decoder/lossy-lossless/index.html",
+      "id": "voice-lossy-lossless-storage",
+      "before": "Here's what 320 kb/s means for storage, not hearing: a file uses roughly <strong>320,000 bits per second</strong>. Eight bits make one byte, so that's about <strong>40,000 bytes each second</strong>, <strong>2.40 MB per minute</strong>, or <strong>9.60 MB for four minutes</strong>, before small file overhead. More bits can preserve more information, but the number alone cannot tell you what differences you'll hear.",
+      "after": "For now, forget about what the music sounds like. What are those 320 kb/s doing to the file size? We're talking about roughly <strong>320,000 bits per second</strong>. There are eight bits in a byte, so that's <strong>40,000 bytes each second</strong>, <strong>2.40 MB per minute</strong>, or <strong>9.60 MB for four minutes</strong>, before a little file overhead. More data can preserve more information, but that number doesn't tell us how much of the difference you'll hear.",
+      "preserve": "Preserve all numerical values and data-rate vs audibility."
+    },
+    {
+      "path": "decoder/recording-sources/index.html",
+      "id": "voice-recording-sources-lead",
+      "before": "Every recording has to start somewhere. That might be a microphone in a room, a guitar plugged directly into an interface, a keyboard synthesizer or a computer-made instrument. The choices made at this first stage shape what the mixer and listener will receive later.",
+      "after": "Before we hear a song through our speakers, somebody has to create or capture the sound. That could mean a microphone, a guitar plugged into an interface, a keyboard synth or a software instrument. Those choices already shape the music the mixer receives.",
+      "preserve": "Keep all four source routes and production-to-listener continuity. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/recording-sources/index.html",
+      "id": "voice-recording-sources-routes",
+      "before": "Choose a route and follow the sound into the computer. A microphone captures vibrations; a guitar can be plugged in directly; a keyboard might send digital playing instructions called <strong>MIDI</strong>; or software can generate sound from scratch. When you see <strong>ADC</strong>, that's the analogue-to-digital converter that turns an incoming electrical audio signal into numbers. These are typical paths, not a list of connections every device supports.",
+      "after": "Try one of the routes below. A mic captures sound, a guitar can go in directly, and a keyboard might send the computer instructions about which notes to play rather than audio. Those instructions are called <strong>MIDI</strong>. Or we could make the sound in software. Where you see <strong>ADC</strong>, that's the analogue-to-digital converter turning an electrical audio signal into numbers. These are examples of common routes; your particular gear may not support every connection.",
+      "preserve": "Preserve MIDI/audio distinction, ADC definition and model compatibility."
+    },
+    {
+      "path": "decoder/recording-sources/index.html",
+      "id": "voice-recording-sources-ribbon",
+      "before": "A ribbon microphone uses a very thin metal strip that moves in a magnetic field when sound reaches it. Many classic models pick up from the front and back (a figure-eight pattern). Some are delicate or need a stronger mic preamp, but today's models vary.",
+      "after": "In a ribbon mic we've got a very thin strip of metal moving in a magnetic field as the sound reaches it. Many of the classic ribbons listen from the front and back, which gives us a figure-eight pattern. Some need quite a bit of gain from the mic preamp or need to be handled with care. That varies with the particular design, especially among newer models.",
+      "preserve": "Retain transducer mechanism, pattern, gain and fragility qualifications."
+    },
+    {
+      "path": "decoder/microphone-types/index.html",
+      "id": "voice-microphone-types-lead",
+      "before": "Before you drop a microphone into a recording setup, consider what it needs to capture. Dynamic, condenser, ribbon and other designs respond differently to sound and suit different situations. The right choice depends on the voice, instrument, room and job, not just a famous model name.",
+      "after": "Recording a vocal in a spare room and recording a loud guitar amp are different jobs. Dynamic, condenser and ribbon mics work differently, and the best fit depends on the source and room, not just the name on the mic.",
+      "preserve": "Keep type list, source, room and use-case factors. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/microphone-types/index.html",
+      "id": "voice-microphone-types-labels",
+      "before": "Think of a microphone as a tool with several separate features. The words printed on a box may describe completely different things, so they shouldn't all be treated as competing “types.”",
+      "after": "Say the box says condenser, cardioid and XLR. Those words aren't three different choices for the same thing. They're telling us about separate features of the mic. Let's sort out what each kind of label is actually describing.",
+      "preserve": "Retain separate classification axes; example uses established terminology."
+    },
+    {
+      "path": "decoder/microphone-types/index.html",
+      "id": "voice-microphone-types-dynamic",
+      "before": "This is the design people usually mean by a <strong>dynamic microphone</strong>. A <strong>diaphragm</strong> is a thin surface that moves when air vibrates. In this microphone it moves a tiny coil of wire in a magnetic field. That creates a small electrical signal.",
+      "after": "When someone talks about a <strong>dynamic microphone</strong>, this is usually the design they're talking about. Sound moves a thin surface, the <strong>diaphragm</strong>, and it moves a little coil of wire in a magnetic field. That movement gives us a small electrical signal.",
+      "preserve": "Keep diaphragm and moving-coil mechanism."
+    },
+    {
+      "path": "decoder/recording-resolution/index.html",
+      "id": "voice-recording-resolution-lead",
+      "before": "A louder-than-expected note can push a recording input past its clean limit and cause clipping. Sensible gain leaves room for those peaks, while bit depth and other recording settings affect noise and what can be adjusted later. More resolution cannot repair an already clipped input.",
+      "after": "A singer hits a note much louder than the one you set the gain with. If the input runs out of room, it can clip. Leave some headroom for those peaks. Bit depth and other settings affect noise and what we can adjust later, but more resolution won't bring back a clipped peak.",
+      "preserve": "Keep gain, clipping, peaks, resolution and irreversibility. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/recording-resolution/index.html",
+      "id": "voice-recording-resolution-headroom",
+      "before": "<strong>0 dBFS</strong> is the digital meter's top mark for ordinary fixed-point audio files. A peak at <strong>−12 dBFS</strong> is safely below it. That spare room lets a singer or drummer play louder without hitting the recording limit; engineers call it <em>headroom</em>.",
+      "after": "On an ordinary fixed-point digital file, <strong>0 dBFS</strong> is as high as the meter goes. If our peak is at <strong>−12 dBFS</strong>, we've got some room left for the singer or drummer to get louder before reaching that limit. That's what we call <em>headroom</em>. It doesn't guarantee that an earlier analogue stage hasn't already clipped.",
+      "preserve": "Preserve exact levels and fixed-point context; clarify earlier analogue clipping."
+    },
+    {
+      "path": "decoder/recording-resolution/index.html",
+      "id": "voice-recording-resolution-curves",
+      "before": "Try four settings for the same sound. The blue line shows the signal arriving at the recorder’s converter. The gold line shows what gets saved. The dashed lines mark the converter’s limits. When the signal fits, the two curves overlap. Turn off the saved line to see the blue curve by itself.",
+      "after": "Try the four settings below. The blue line is what we're sending into the recorder's converter, and the gold line is what gets saved. Those dashed lines are the limits of the converter. When the signal fits, the two curves sit on top of one another. You can turn off the saved line to get a better look at the blue one.",
+      "preserve": "Keep all line meanings and control instructions."
+    },
+    {
+      "path": "decoder/mixing-soundstage/index.html",
+      "id": "voice-mixing-soundstage-lead",
+      "before": "A voice seems to float between the speakers while a guitar sits to one side and the drums appear farther back. Much of that apparent space is created in the mix through level, panning, timing and ambience. Your speakers and room then determine how clearly those spatial cues reach you.",
+      "after": "Two speakers, yet the singer seems to be in the middle, the guitar off to one side and the drums farther back. Much of that space is created in the mix through level, panning, timing and ambience. The speakers and room help determine how those cues reach you.",
+      "preserve": "Preserve spatial cues, four mechanisms and playback contribution. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/mixing-soundstage/index.html",
+      "id": "voice-mixing-soundstage-example",
+      "before": "Imagine a made-up four-track recording: vocal, guitar, bass and drums. Select four <strong>mixing decisions applied to the same hypothetical sources</strong>. The dots show pan placement, and the lower plot shows fictional relative frequency energy, not a measured spectrum or an audibility test.",
+      "after": "Let's say we've recorded four tracks: a vocal, guitar, bass and drums. Below are four <strong>mixing decisions applied to those same hypothetical sources</strong>. The dots show where we've panned each part, and the graph underneath shows made-up relative frequency energy. These are illustrations, not actual measurements or a test of what you can hear.",
+      "preserve": "Keep four tracks, identical source condition and graph limitations."
+    },
+    {
+      "path": "decoder/mixing-soundstage/index.html",
+      "id": "voice-mixing-soundstage-caveat",
+      "before": "The four musical parts are not real audio stems and this demonstration does not play copyrighted or synthetic music. Panning and EQ choices are fictional examples, not claims of measurable effects in a particular studio. The spectrum curves are intentionally schematic. Hiding a trace is a <em>visual overlay control</em>, not a mute that recomputes the mix.",
+      "after": "We're using drawings here, not four actual audio stems, so there's no copyrighted or synthetic music being played by this demonstration. The panning, EQ and spectrum shapes are made-up examples rather than measurements from a particular studio. When you hide a line, you're just taking it off the graph. That's a <em>visual overlay control</em>, not a mute or a new mix calculation.",
+      "preserve": "Retain synthetic nature, rights caveat and no audio or recomputation."
+    },
+    {
+      "path": "decoder/mastering-dynamic-range/index.html",
+      "id": "voice-mastering-dynamic-range-lead",
+      "before": "Two masters of the same performance can compete for your attention, and the louder one may seem to win at first. Match their playback levels, though, and differences in dynamics, tone and impact become easier to judge. Learn what mastering changes and why a louder edition isn't automatically the better one.",
+      "after": "A different release of a favourite album might sound better simply because it's louder. Match the playback levels and listen to the drum hits, the tone and the quieter passages. That's where the mastering choices become easier to judge.",
+      "preserve": "Keep level matching, mastering and dynamics distinction, no assumption of preference. Concision/variation pass: retain substantive concepts, use direct explanations where a setup is unnecessary."
+    },
+    {
+      "path": "decoder/mastering-dynamic-range/index.html",
+      "id": "voice-mastering-dynamic-range-shortcut",
+      "before": "<strong>Start with the simple idea:</strong> mixing balances individual instruments; mastering shapes the finished recording. Heavy compression can make a song seem louder and denser but reduce the difference between forceful hits and quieter moments, leaving some performances feeling almost anesthetized. The measurements are optional detail.",
+      "after": "<strong>Here's the basic difference:</strong> in the mix we can work with the individual instruments; in a typical mastering job we're working with the finished recording. Heavy compression can make a song louder and denser, but it can take away some of that difference between a big hit and a quieter passage, leaving a performance feeling almost anesthetized. You can get into the measurements if you want to go a little further.",
+      "preserve": "Preserve mix/master distinction, compression trade-off and original expression."
+    },
+    {
+      "path": "decoder/mastering-dynamic-range/index.html",
+      "id": "voice-mastering-dynamic-range-tape",
+      "before": "<strong>“From the original master tape” still leaves a question.</strong> Ask which tape. It could be the finished stereo mixdown or a production tape assembled and prepared for a particular release. The transfer, processing and cutting decisions also affect the sound of the copy you buy.",
+      "after": "When you see <strong>“from the original master tape”</strong>, what tape are they actually talking about? It might be the finished stereo mixdown, or a production tape that was put together for a particular release. And what did they do with it after that? The transfer, processing and cutting choices can all contribute to what ends up on the copy you buy.",
+      "preserve": "Retain original-master ambiguity, two tape types and downstream processes."
+    },
+    {
+      "path": "journey/index.html",
+      "id": "voice-journey-intro",
+      "before": "A song isn't just a file or a pair of speakers. It starts with people and sounds, gets shaped into a recording, travels through a playback system, and finally reaches you. Here's the whole story in everyday language.",
+      "after": "By the time a song reaches your ears, a performance or sound has been captured or created, a recording put together and the result played through your gear. If a song sounds different from what you remember, several of those stages could explain it. Follow each one to see what changes.",
+      "preserve": "Retain end-to-end chain, people/electronic creation and listening context. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "journey/index.html",
+      "id": "voice-journey-performance",
+      "before": "The way a drummer hits a cymbal, how a singer shapes a phrase, or where a guitarist picks a string all affect the sound. Two musicians playing the same notes can make a song feel completely different. A performance can leave you all shook up before anyone even checks a speaker specification.",
+      "after": "Listen to the way a drummer hits a cymbal, a singer phrases a line or a guitarist picks the string. Two musicians can play the same notes and give you quite a different feeling, before we've even talked about the gear.",
+      "preserve": "Keep musical reference, performance variables and distinction from equipment. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "connect/index.html",
+      "id": "voice-connect-intro",
+      "before": "These are the official accounts for The Sound Question. The website is the central reference point, even as the project grows across platforms.",
+      "after": "You can follow The Sound Question in a few different places. Here are our official accounts. If you want to come back to an explanation, a listening test or one of the tools, the website is where you'll find it.",
+      "preserve": "Preserve official account identity and central site role."
+    },
+    {
+      "path": "connect/index.html",
+      "id": "voice-connect-feedback",
+      "before": "Have a listening-test idea, a question you want explained or feedback about the site? Musicians, engineers and researchers can also offer recordings they have permission to share for educational use.",
+      "after": "Maybe you've got a question we haven't covered yet, something you'd like us to try in a listening test, or an idea for making the site a little better. We'd like to hear about it. If you're a musician, engineer or researcher and have a recording you're authorized to share for educational use, you can get in touch about that too.",
+      "preserve": "Keep all feedback categories, ownership/permission requirement."
+    },
+    {
+      "path": "system-builder/index.html",
+      "id": "voice-builder-missing",
+      "before": "<strong>Don't see your model?</strong> Help us grow the verified presets for everyone using these tools.",
+      "after": "<strong>Don't see your model?</strong> Let us know what gear we're missing. It may help us build a more useful list of verified presets for everybody.",
+      "preserve": "Preserve distinction between suggestion and verified inventory."
+    },
+    {
+      "path": "system-builder/digital/index.html",
+      "id": "voice-digital-intro",
+      "before": "Keep the music player you have. Choose the pieces between it and your speakers or headphones, one at a time.",
+      "after": "Start with whatever you're playing music from now. Then we'll follow the signal to your speakers or headphones, working out which pieces of gear you actually need along the way.",
+      "preserve": "Keep pathway and reuse existing source."
+    },
+    {
+      "path": "system-builder/digital/index.html",
+      "id": "voice-digital-dac",
+      "before": "A DAC changes digital audio into an analogue signal. If the player or amplifier already does that, you may not need another box.",
+      "after": "A DAC turns digital samples into an analogue signal. Your player or amp may already do that. A separate DAC can be useful for connections or a specific performance limitation, but you don't need another one simply because the source is digital.",
+      "preserve": "Retain conversion function and optional separate DAC. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "system-builder/digital/index.html",
+      "id": "voice-digital-select",
+      "before": "Nothing is purchased or selected for you. Choose the exact models you own or are considering. Leave unknown parts empty.",
+      "after": "Put in the exact models you've got or are looking at. If you're not sure about a piece, leave it blank. We're not buying anything or choosing gear on your behalf.",
+      "preserve": "Retain user control, exact model, unknown empty and no purchasing."
+    },
+    {
+      "path": "system-builder/vinyl/index.html",
+      "id": "voice-vinyl-intro",
+      "before": "Choose the record player and where you want the music to play. We will tell you which parts can work together, what is missing and how to fix the connection. This checks connections, not whether your whole system will sound good.",
+      "after": "Start with the turntable and where you want to hear the music. We'll check which pieces of gear can connect, what you may be missing and which route to use. An external phono stage isn't compulsory if you already have a suitable one. A connection check isn't a verdict on how the system will sound.",
+      "preserve": "Preserve compatibility scope and no sound quality guarantee. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "system-builder/vinyl/index.html",
+      "id": "voice-vinyl-phono",
+      "before": "A record player’s needle makes a very weak electrical signal. A <strong>phono preamp</strong> prepares that signal so ordinary audio equipment can use it. Some record players and amplifiers already have one built in. You need only one in the connection path.",
+      "after": "The stylus follows the groove and the cartridge turns that movement into a very small electrical signal. A <strong>phono preamp</strong> brings the level up and applies the playback equalization it needs. Some turntables and amps already have one built in. For a conventional phono signal, we want that stage once, not twice.",
+      "preserve": "Correct transducer wording, explain gain/equalization and exactly-once condition."
+    },
+    {
+      "path": "system-builder/creating/index.html",
+      "id": "voice-creating-intro",
+      "before": "Tell us what you want to make. We’ll suggest the pieces of a complete recording or live-sound setup, show example equipment from our shared catalogue, and explain what you can reuse, what to look for and why.",
+      "after": "What are you trying to make? Maybe it's a song, a podcast or a setup to play live. We'll work through the pieces you'll need, what you might be able to reuse and what to look for if you're missing something. The examples come from our shared equipment catalogue.",
+      "preserve": "Preserve suggestions, example catalogue, reuse and practical purpose."
+    },
+    {
+      "path": "system-builder/creating/index.html",
+      "id": "voice-creating-purpose",
+      "before": "Recording a song, interviewing two people and playing to a crowd need different equipment. Start with the job, not a brand name or technical specification.",
+      "after": "If you're recording a song, interviewing two people or playing for a crowd, you're asking the gear to do different things. Let's figure out the job before we get into brand names and specs.",
+      "preserve": "Retain task-first distinctions."
+    },
+    {
+      "path": "system-check/index.html",
+      "id": "voice-system-check-intro",
+      "before": "Can your amp handle the loudest hits at your seat? Be careful what you wish for when turning it up: the final countdown to a big chorus can demand more output than the average verse suggests. That doesn't mean you need a bigger amplifier if yours already handles the peaks cleanly. Find out what your speakers ask for and what an upgrade would buy you.",
+      "after": "If loud drum hits sound strained, your amp may be running out of clean output, but speakers and their load matter too. We'll estimate what your speakers ask for at your listening distance. A bigger amp may help if clean power is the limit; the estimate isn't a diagnosis of the sound you heard.",
+      "preserve": "Retain peak demand, distance, clean output and no-upgrade outcome; original pun intentionally not forced here. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "system-check/index.html",
+      "id": "voice-system-check-provisional",
+      "before": "A known amplifier and speaker can have useful published and independently discussed output evidence even when there is no fully validated continuous-power test. This is a provisional estimate, not a guaranteed clean level.",
+      "after": "Some amps have useful published or independently measured output information without a validated continuous-power test. We can estimate from that evidence without assuming the amp is inadequate. Check the conditions; the estimate isn't a guaranteed clean output level.",
+      "preserve": "Retain evidence status and explicit provisional uncertainty. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "system-check/subwoofer/index.html",
+      "id": "voice-subwoofer-intro",
+      "before": "Find out whether your amplifier or powered speakers have an appropriate connection to your subwoofer, which cable to use, and whether the main speakers will have their bass reduced.",
+      "after": "Adding a sub may give you more bass without reducing the work your main speakers do. We'll check the connection and cable your gear supports, then whether its actual filtering takes some bass away from the mains or simply adds bass alongside them.",
+      "preserve": "Retain wiring, cable and main high-pass distinction. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "system-check/subwoofer/index.html",
+      "id": "voice-subwoofer-safety",
+      "before": "Use specifications from both manuals. These entries can identify an unsuitable connection, but they cannot certify arbitrary hardware as electrically safe.",
+      "after": "Use the specs from both equipment manuals. We can help flag a connection that isn't suitable, but these entries can't certify arbitrary hardware as electrically safe. If the manuals don't establish compatibility, check with the manufacturers before connecting it.",
+      "preserve": "Preserve safety limit, add manufacturer check."
+    },
+    {
+      "path": "decoder/audiophile-glossary/index.html",
+      "id": "voice-glossary",
+      "before": "Reviewers say music is <em>holographic</em>, <em>punchy</em>, <em>muddy</em>, or <em>effortless</em>. These words describe impressions, not measurements. Here’s what people usually mean, the sounds to listen for, and how recordings and equipment could be involved.",
+      "after": "When someone describes a system as <em>holographic</em>, <em>punchy</em>, <em>muddy</em> or <em>effortless</em>, what are they hearing? These are descriptions of sound, not measurements. We'll look at what people generally mean and what might be creating that impression.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "decoder/ohms-law/index.html",
+      "id": "voice-ohm",
+      "before": "The <strong>load</strong> is the electrical thing an amplifier is driving. In this teaching example, imagine connecting one simple 8-ohm resistor and then a 4-ohm resistor, asking the amplifier to keep the same 8 volts across each. These resistors stand in for the speaker's electrical demand; real speakers are more complicated.",
+      "after": "The <strong>load</strong> is what the amp is driving. For this example we'll use an 8-ohm resistor, then a 4-ohm resistor, with the same 8 volts across each. A real speaker is a more complicated load, but the resistors make the relationship easy to see.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "decoder/quick-reference/index.html",
+      "id": "voice-quick",
+      "before": "This is one stop along the sound journey. Find out what the numbers on amplifier and speaker listings mean for music, what might matter when buying, and which differences are simply a matter of taste. Start with everyday explanations, then go deeper when you're curious.",
+      "after": "Looking up a spec on an amp or speaker? Here's what the number means, what it might tell you about your system, and what it doesn't. The full lessons are there if you want to dig deeper.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "decoder/technical-glossary/index.html",
+      "id": "voice-technical",
+      "before": "Watts, ohms, gain, harmonics, bit depth. You see these words on equipment and in reviews. Here's what they mean, with ordinary examples first and deeper explanations one click away.",
+      "after": "Watts, ohms, gain, harmonics, bit depth. Here's what those terms mean in everyday language, with examples and links to the fuller explanations.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "lab/index.html",
+      "id": "voice-mix-lab",
+      "before": "Same musicians, same notes, same 30 seconds. Hear how changing a mix can make a band feel crowded, comfortable or larger than the space between your speakers.",
+      "after": "The musicians, notes and 30 seconds of music haven't changed. Only the mix has. Listen to how the space between and around the instruments changes from one version to the next.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "lab/mastering/index.html",
+      "id": "voice-mastering-lab",
+      "before": "We built one stereo mix from 33 separate recorded parts (called stems), then mastered that exact recording three ways. Hear how processing changes the music's loud-and-quiet contrasts, from a more natural version to an extreme example of the “loudness war,” where making music consistently loud can cost it some punch and expression.",
+      "after": "We took 33 recorded parts (stems), put them together in one stereo mix, and mastered that same mix three ways. Listen to the quieter passages and the big hits as we make the recording progressively louder and denser. The extreme version illustrates the “loudness war.”",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "labs/abx/index.html",
+      "id": "voice-abx-intro",
+      "before": "You hear reference A, reference B, and a mystery X. Listen as many times as you like, then guess whether X is A or B. No account, no expensive equipment, no golden-ear credentials required.",
+      "after": "Listen to A and B, then try X. Is X the same as A or B? Take as much time as you need and replay them as often as you like. No account or special gear required.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "labs/formats/index.html",
+      "id": "voice-format-lab",
+      "before": "No technical knowledge needed. Your phone, computer or headphones are enough to try it. Headphones can make small differences easier to notice.",
+      "after": "No technical knowledge needed. Try it on your usual system. Headphones may make some smaller differences easier to hear. If you can't tell the versions apart, that's useful information about these recordings and your listening conditions, not a verdict on every MP3 or your ability to hear.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "labs/four-speaker-test/index.html",
+      "id": "voice-speaker-lab",
+      "before": "Four speakers play the same minute of music. Switch between the recordings and see if matching their levels changes which one you prefer.",
+      "after": "We've recorded the same minute of music through four speakers. Start at matched levels, then try the smaller 2–4 kHz reference band, and restore original recorded levels last. A change in preference can help you explore the role of level without invalidating what you liked.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "library/behind-the-experiments/index.html",
+      "id": "voice-methods",
+      "before": "The listening pages let you hear a difference. This is where we explain what changed, what we measured, how blind comparisons work, and what we can reasonably conclude. The goal isn't to crown a winner. It's to make the cause of an audible change easier to understand.",
+      "after": "What changed in a listening test, and what else could explain what you heard? Here are the methods, measurements and limitations behind our examples and blind comparisons. Use them to decide what each result establishes, rather than to declare a winner.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "library/make-audio-make-sense/index.html",
+      "id": "voice-handbook",
+      "before": "Understand the terms you encounter from recording to listening, and learn what an audio specification can tell you.",
+      "after": "Keep this handy when you run into an unfamiliar audio term or spec. It follows the music from recording to playback and explains what those numbers mean.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "system-check/compare/index.html",
+      "id": "voice-compare",
+      "before": "Put a model you already own next to one you're considering. Compare the relevant specifications for twelve equipment types, from amplifier power and speaker sensitivity to microphone pickup patterns, recording channels and actual input/output connections. Missing or unverified information stays clearly marked, not guessed.",
+      "after": "Compare the gear you own with something you're considering. Across twelve equipment types, we'll show the relevant specs, test conditions and connections. A better number may solve a real limitation, or make no practical difference to your use. Missing or unverified information stays marked.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "system-check/powered/index.html",
+      "id": "voice-powered",
+      "before": "See what published acoustic output ratings suggest about your listening distance. This checks loudness evidence, not internal amplifier watts.",
+      "after": "How much sound can your powered speakers deliver at your seat? We'll estimate from acoustic output ratings, not the wattage of the amps inside. A peak rating alone can't establish sustained clean output, and missing evidence doesn't mean the speakers are inadequate.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "tools/chain-check-preview/index.html",
+      "id": "voice-chain-preview",
+      "before": "Start with the equipment you want to use. We'll distinguish documented capacity, known limits and information that still needs checking. We do not certify safe wiring or predict sound quality.",
+      "after": "Pick the gear you want to use together. We'll show what its documentation tells us, where the limits are and what we still need to check. This isn't a safety certification or a prediction of sound quality.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "tools/equipment-comparison-preview/index.html",
+      "id": "voice-comparison-preview",
+      "before": "Choose two products of the same type. We'll show the documented differences, missing information and what the figures actually mean. This is a specification comparison, not a sound-quality ranking or a compatibility guarantee.",
+      "after": "Compare two pieces of the same kind of gear. We'll explain the documented differences and point out any missing information. The specs alone won't tell us which one you'll prefer, and this isn't a compatibility guarantee.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "tools/find-my-setup/index.html",
+      "id": "voice-find",
+      "before": "Building your first stereo? Unsure whether your amplifier works with your speakers? Starting with vinyl or digital music? You shouldn't have to walk 500 miles through gear reviews to find a sensible starting point. Choose your question and get a practical path, with everyday explanations and clear notes about what still needs checking.",
+      "after": "Start with what you want to do: put a stereo together, check the gear you have, play records or listen to digital music. We'll help you find a starting point and explain what still needs checking, including whether your existing gear might already do the job.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged. Reader-perspective refinement: retain scoped evidence, preference and practical exceptions."
+    },
+    {
+      "path": "tools/recommend-gear/index.html",
+      "id": "voice-recommend",
+      "before": "Can't find your amplifier, speakers, headphones, DAC or other audio equipment in our tools? Tell us the <strong>brand and exact model</strong>. We'll use your suggestion as a starting point for researching its specifications.",
+      "after": "If we're missing a piece of gear you use, send us the <strong>brand and exact model</strong>. That gives us somewhere to start researching its specs.",
+      "preserve": "Preserve factual and functional scope, test conditions, evidence and safety limits; surrounding text unchanged."
+    },
+    {
+      "path": "system-builder/index.html",
+      "id": "reader-builder-lead",
+      "before": "Tell us what you need. See the best match, how each option sounds, and why it fits.",
+      "after": "Tell us what you want to achieve. Compare documented options, what each may offer and which checks still matter for your setup. You may already own the gear you need.",
+      "preserve": "Correct unsupported promise to predict sound and rank a universal best; retain goal-based options and evidence checks."
+    },
+    {
+      "path": "lab/mastering/index.html",
+      "id": "reader-mastering-level",
+      "before": "The dynamic, moderate and brickwalled masters differ by more than <strong>12 LU overall</strong> in their original output levels. Louder recordings can seem more impressive even when the dynamics processing makes them less enjoyable.",
+      "after": "The dynamic, moderate and brickwalled masters differ by more than <strong>12 LU overall</strong> in their original output levels. You may genuinely prefer a louder, denser version. Matching levels helps separate the processing you prefer from the effect of extra volume.",
+      "preserve": "Preserve measured loudness difference; do not presume a listener will prefer a more dynamic master."
+    },
+    {
+      "path": "lab/mastering/index.html",
+      "id": "reader-mastering-expression",
+      "before": "A more noticeable instrument does not necessarily retain more of its original expression.",
+      "after": "A more noticeable instrument may be easier to follow, even if its contrast between softer and louder notes has been reduced.",
+      "preserve": "Explain the potential benefit and trade-off without dictating preference."
+    },
+    {
+      "path": "labs/abx/index.html",
+      "id": "reader-abx-scores",
+      "before": "A high score isn't a certificate of hearing ability. A low score isn't a failure. Speakers, headphones, background noise, familiarity, volume and the particular music all matter.",
+      "after": "A score describes your answers in this comparison. If you heard a difference before the identities were hidden but now struggle to identify it, the cause remains uncertain. Speakers, headphones, background noise, familiarity, volume and the particular music all matter.",
+      "preserve": "Distinguish discrimination under test conditions from ability and unblinded observations; retain all consent and privacy wording."
+    },
+    {
+      "path": "system-builder/creating/index.html",
+      "id": "reader-creating-mixer",
+      "before": "A mixer that sends one combined recording to the computer won't let you separate them afterward.",
+      "after": "If a finished stereo recording is all you need, a combined mixer output may be enough. If you want to edit those voices independently afterward, check for separate USB recording channels.",
+      "preserve": "Preserve recording-channel limitation while recognizing legitimate stereo capture use."
+    }
+  ],
+  "canonical": true
+}

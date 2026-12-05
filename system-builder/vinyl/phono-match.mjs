@@ -34,7 +34,7 @@ export function integratedPhono(device,input='phono_mm'){
    maximumInputCondition:'at 1 kHz and 0.03% distortion (Yamaha publishes a minimum rating)',
    nominalInputMv:3
   }:{})
- }}],source:a720?'https://audiocircuit.dk/downloads/yamaha/Yamaha-A720-int-sm.pdf#page=2':yamaha?'https://au.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=19':device.phonoSource||device.source};
+ }}],source:a720?'https://audiocircuit.dk/downloads/yamaha/Yamaha-A720-int-sm.pdf#page=2':yamaha?'https://data.yamaha.com/files/download/other_assets/9/332209/web_VEX7910_A-S701_A-S501_A-S301_om_AB_En_A0.pdf#page=19':device.phonoSource||device.source};
 }
 export function stageAdvice(cart,stage,cablePf=null){
  if(!cart||!stage)return [];

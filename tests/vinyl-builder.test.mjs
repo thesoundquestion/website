@@ -423,3 +423,14 @@ test('Vinyl quote quantities distinguish an MR3 package from two individually so
  const stereo=componentCosts(catalog,{...q,destinationId:'research/speaker/edifier-mr3-studio'},route,{region:'CA'});
  assert.equal(stereo.parts.find(x=>x.role==='receiver').quantity,1);
 });
+
+// The expanded compare modes accept canonical catalogue IDs; legacy speaker/amp modes do not.
+for(const category of ['speaker','amp','turntable','phono_preamp','cartridge'])test('vinyl canonical comparison handoff '+category,()=>{
+ const row=catalog.records.find(r=>r.categories.includes(category)&&r.id.startsWith('research/'));
+ assert.ok(row);
+ const u=new URL(vinylCompareHref(catalog,row.id,category),'https://thesoundquestion.com');
+ assert.equal(u.searchParams.get('type'),['speaker','amp'].includes(category)?'catalog_'+category:category);
+ assert.equal(u.searchParams.get('left'),row.id);
+ const right=catalog.records.find(r=>r.id===u.searchParams.get('right'));
+ assert.ok(right&&right.id!==row.id&&right.categories.includes(category));
+});
