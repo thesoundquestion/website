@@ -147,3 +147,31 @@ test('prepared tutor voice preserves all routing, answer keys, examples, links a
  assert.deepEqual(updated,bank);
  assert.throws(()=>applyTutorCopy(bank,{version:1,patches:[{lesson:'sound-basics',key:'simple',before:'not original',after:'changed'}]}));
 });
+
+test('combined lesson editorial overlay preserves original graphics, media, interactive controls and destinations on all 27 lessons',async()=>{
+  const {applyTrim}=await import('../scripts/questions-preview-trim.mjs');
+  const {integrateHtml}=await import('../scripts/questions-preview-integration.mjs');
+  const trims=JSON.parse(read('staging/questions/lesson-trim-pilot.json')).patches;
+  const voice=JSON.parse(read('staging/questions/site-voice-pilot.json')).patches;
+  const links=JSON.parse(read('staging/questions/lesson-links.json'));
+  const lessons=[...new Set(trims.map(p=>p.lesson))];
+  assert.equal(lessons.length,27);
+  const blocks=html=>[...html.matchAll(/<(svg|script|audio|video|canvas|iframe)\b[\s\S]*?<\/\1>/gi)].map(m=>m[0]);
+  const controls=html=>[...html.matchAll(/<(?:img|source|input|button|select|textarea)\b[^>]*>/gi)].map(m=>m[0]);
+  const anchors=html=>new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+  const destinations=html=>new Set([...html.matchAll(/\bhref="([^"]+)"/g)].map(m=>m[1]));
+  for(const lesson of lessons){
+    const file='decoder/'+lesson+'/index.html';
+    const original=read(file);
+    let next=original;
+    for(const p of trims.filter(p=>p.lesson===lesson))next=applyTrim(next,p);
+    for(const p of voice.filter(p=>p.path===file))next=applyTrim(next,p);
+    assert.deepEqual(blocks(next),blocks(original),lesson+' graphics/media/script parity');
+    assert.deepEqual(controls(next),controls(original),lesson+' input/media/control parity');
+    const integrated=integrateHtml(next,file,doc,links).html;
+    for(const id of anchors(original))assert.ok(anchors(integrated).has(id),lesson+' lost anchor '+id);
+    for(const href of destinations(original))assert.ok(destinations(integrated).has(href),lesson+' lost destination '+href);
+    assert.deepEqual(blocks(integrated),blocks(original),lesson+' integrated graphics/media/script parity');
+    assert.deepEqual(controls(integrated),controls(original),lesson+' integrated input/media/control parity');
+  }
+});
