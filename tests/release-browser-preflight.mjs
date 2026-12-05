@@ -149,7 +149,7 @@ try {
   await checkNoErrors(page,errors,device.name+' peak-only powered speaker loudness');
   await visit(page,'/system-check/powered/?model=QSC%20K12.2%20II&distance=6&level=high');
   assert.equal(await page.locator('#powered-model').inputValue(),'');
-  assert.match(await page.locator('#powered-verdict').innerText(),/no saved loudness rating/);
+  assert.match(await page.locator('#powered-verdict').innerText(),/do not have a loudness rating for this model\. Choose the exact model or enter its published ratings/);
   assert.ok(await page.locator('#powered-technical').isHidden());
   outcomes.push(device.name+' powered JBL unknown-distance and Kali peak-only evidence protections');
 
