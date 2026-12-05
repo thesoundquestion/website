@@ -93,7 +93,8 @@ function render(){
  const warnings=$('digital-warnings');warnings.replaceChildren();for(const x of [...plan.blocked,...plan.missing.map(x=>'Still needed: '+x),...plan.warnings])warnings.append(node('p',x));
  const evidence=$('digital-evidence');evidence.replaceChildren();
  for(const part of plan.parts){const r=catalog.records.find(x=>x.id===part.id);if(!r)continue;
-  const line=node('p'),href=compareCatalogHandoff(r);
+  const fallback=['amp','speaker','source'].find(type=>r.categories.includes(type));
+  const line=node('p'),href=compareCatalogHandoff(r)||(fallback?'/system-check/compare/?'+new URLSearchParams({type:'catalog_'+fallback,left:r.id}):null);
   if(href){const a=node('a','Compare '+r.model);a.href=href;line.append(a);}
   else line.append(document.createTextNode(r.model+' · exact comparison unavailable for this record'));
   const url=r.evidence?.find(x=>x.url?.startsWith('https://'))?.url;if(url){const s=node('a','Source documentation');s.href=url;line.append(' · ',s);}evidence.append(line);

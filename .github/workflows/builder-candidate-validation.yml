@@ -93,6 +93,14 @@ jobs:
               failed=1
             fi
           done
+          for width in 1365 390 320; do
+            if TSQ_TEST_WIDTH="$width" timeout 180s node tests/guide-specialist-parity.browser.mjs; then
+              echo "PASS guide-specialist-parity $width"
+            else
+              echo "FAIL guide-specialist-parity $width"
+              failed=1
+            fi
+          done
           exit "$failed"
   product-acceptance:
     runs-on: ubuntu-latest
