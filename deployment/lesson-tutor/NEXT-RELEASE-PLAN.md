@@ -1,5 +1,13 @@
 # Ask TSQ AI search: next-release gate (staged, not live)
 
+## Standing site-wide purpose and reader-perspective requirement — owner reaffirmed 2026-12-05
+
+**The Sound Question exists not to tell people what to think about sound, but to give them the understanding necessary to form their own informed opinions.** This is the original binding direction of the whole site, not a feature limited to The Questions. Apply it to all editorial and implementation work, including lessons, references, Labs, equipment tools, recommendations, Tutor and interface explanations.
+
+Anticipate existing beliefs, listening experiences, prior advice, differing interpretations and reasonable objections. Acknowledge experiences without assuming their cause; explain mechanisms, conditions and legitimate exceptions in proportion to evidence. Respect preferences while preserving technical accuracy, safety and uncertainty. Avoid false balance, condescension, purchase-shaming, forced objection sections and needless repetition. Success is independent understanding, not agreement with TSQ. For Tutor answers, meet the reader at their current understanding, address the misconception naturally and retain approved evidence, scope and safety limits.
+
+Apply the canonical TSQ Editorial and Evidence Standard and Website Editorial Voice Standard in the research repository. Carry this purpose explicitly into every future implementation handoff and editorial acceptance review. Existing engineering, evidence, safety, rights and release gates remain binding. This clarification does not change recorded historical checkpoints or authorize deployment.
+
 Updated 2026-11-17. Feature branch: `feature/ask-tsq-free-ai-next-release-20261117`.
 
 ## Scope

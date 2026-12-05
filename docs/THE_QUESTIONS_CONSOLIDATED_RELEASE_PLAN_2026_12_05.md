@@ -1,4 +1,13 @@
 # The Questions — consolidated release plan
+
+## Standing site-wide purpose and reader-perspective requirement — owner reaffirmed 2026-12-05
+
+**The Sound Question exists not to tell people what to think about sound, but to give them the understanding necessary to form their own informed opinions.** This is the original binding direction of the whole site, not a feature limited to The Questions. Apply it to all editorial and implementation work, including lessons, references, Labs, equipment tools, recommendations, Tutor and interface explanations.
+
+Anticipate existing beliefs, listening experiences, prior advice, differing interpretations and reasonable objections. Acknowledge experiences without assuming their cause; explain mechanisms, conditions and legitimate exceptions in proportion to evidence. Respect preferences while preserving technical accuracy, safety and uncertainty. Avoid false balance, condescension, purchase-shaming, forced objection sections and needless repetition. Success is independent understanding, not agreement with TSQ.
+
+Apply the canonical TSQ Editorial and Evidence Standard and Website Editorial Voice Standard in the research repository. Carry this purpose explicitly into every future implementation handoff and editorial acceptance review. Existing engineering, evidence, safety, rights and release gates remain binding. This clarification does not change recorded historical checkpoints or authorize deployment.
+
 Date: 2026-12-05 | Status: planning and initial structural audit; NOT release-qualified.
 Base: main at 190b925c60f9b3c175b871b410990ee795b695c0, consolidated PR #51 merged. Verify current refs before each execution. PR #53 (specification-first Builder) remains independent; coordinate links, do not make it a dependency.
 Owner direction: one public introduction of The Questions, with existing lessons trimmed/rebalanced, beginner-first voice increasingly grounded in actual presenter transcripts. No piecemeal public updates, no deployment until explicit release authorization. Internal small reviewable commits and recovery checkpoints are encouraged.

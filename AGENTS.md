@@ -1,5 +1,13 @@
 # Website authoring
 
+## Standing site-wide purpose and reader-perspective requirement — owner reaffirmed 2026-12-05
+
+**The Sound Question exists not to tell people what to think about sound, but to give them the understanding necessary to form their own informed opinions.** This is the original binding direction of the whole site, not a feature limited to The Questions. Apply it to all editorial and implementation work, including lessons, references, Labs, equipment tools, recommendations, Tutor and interface explanations.
+
+Anticipate existing beliefs, listening experiences, prior advice, differing interpretations and reasonable objections. Acknowledge experiences without assuming their cause; explain mechanisms, conditions and legitimate exceptions in proportion to evidence. Respect preferences while preserving technical accuracy, safety and uncertainty. Avoid false balance, condescension, purchase-shaming, forced objection sections and needless repetition. Success is independent understanding, not agreement with TSQ.
+
+Apply the canonical TSQ Editorial and Evidence Standard and Website Editorial Voice Standard in the research repository. Carry this purpose explicitly into every future implementation handoff and editorial acceptance review. Existing engineering, evidence, safety, rights and release gates remain binding. This clarification does not change recorded historical checkpoints or authorize deployment.
+
 ## Builder execution and acceptance
 
 Use the live private recovery manifest, the product acceptance contract and its ledger. Apply the same complete-chain checks to every Listening, Vinyl and Creating path, including each recording goal. Test every essential role, integrated alternatives, exact and unlisted choices, real ports and direction, physical quantities versus selling units, ownership, regional cost gaps, practical suitability and explicit reversible transfers. Exercise blank, incomplete, incompatible and revised setups on desktop and mobile. Preserve unrelated choices. Record the tested commit, browser journey and CI evidence before passing a row. General regressions alone cannot qualify a workflow.
