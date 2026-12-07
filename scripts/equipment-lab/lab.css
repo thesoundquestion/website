@@ -1,0 +1,42 @@
+.equipment{padding-block:2rem 4rem;overflow-wrap:anywhere}
+.equipment h1{font-size:clamp(2rem,5vw,4rem);max-width:23ch;line-height:1.08}
+.equipment .lead,.equipment>p{max-width:68ch}
+.equipment .layout{display:grid;grid-template-columns:minmax(220px,27%) minmax(0,1fr);gap:2rem;margin-block:2rem}
+.equipment .topics label,.equipment #jump,.equipment .hide,.equipment [hidden],.equipment p:empty{display:none}
+.equipment .navgroup{margin:0 0 1.3rem;padding:0}
+.equipment .navgroup h3,.equipment .tag{color:var(--blue);font-size:.82rem;letter-spacing:.06em}
+.equipment button,.equipment select{font:inherit;line-height:1.35;color:var(--text);background:var(--surface2);border:1px solid #52677e;border-radius:.65rem;min-height:44px;padding:.65rem .9rem;cursor:pointer;white-space:normal;max-width:100%}
+.equipment .navbuttons button{width:100%;text-align:left;background:transparent;border-color:transparent}
+.equipment button:hover:not(:disabled){border-color:var(--blue)}
+.equipment button[aria-pressed=true],.equipment .primary{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
+.equipment button[aria-pressed=true]::before{content:'✓ ';speak:never}
+.equipment button:disabled{opacity:.55;cursor:default}
+.equipment :focus-visible{outline:3px solid #ffce7d;outline-offset:3px}
+.equipment .panel{padding:clamp(1rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-radius:1.25rem;scroll-margin-top:6rem}
+.equipment h2{font-size:clamp(1.6rem,3vw,2.55rem);line-height:1.16;margin:.55rem 0}
+.equipment h3{font-size:1.1rem;margin:1.3rem 0 .45rem}
+.equipment p{margin:.5rem 0 1rem}
+.equipment .specname,.equipment small,.equipment .muted{color:var(--muted)}
+.equipment .row,.equipment .options,.equipment .pager{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}
+.equipment .pager{justify-content:space-between}
+.equipment .transport{position:sticky;top:4.7rem;z-index:2;padding:.8rem;background:var(--bg2);border:1px solid var(--line);border-radius:1rem}
+.equipment #status{flex:1 0 100%;font-size:.92rem;color:var(--blue)}
+.equipment .controls,.equipment .teaching{margin-block:1.25rem;padding:1rem;border-left:3px solid var(--blue);background:var(--bg2)}
+.equipment details{padding:.9rem 0;border-top:1px solid var(--line)}
+.equipment summary{font-weight:650;cursor:pointer;padding:.5rem 0}
+.equipment details a{color:var(--blue);text-decoration:underline}
+.equipment #realWorldSources a{display:block;padding:.5rem 0}
+.equipment progress,.equipment .graphic{width:100%;accent-color:var(--blue)}
+.equipment .graphic{background:white;border-radius:.5rem}
+.equipment pre{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:840px){
+ .equipment .layout{display:block;margin-top:1rem}
+ .equipment #nav{display:none}
+ .equipment .topics label,.equipment #jump{display:block;width:100%;margin-bottom:.6rem}
+ .equipment .transport{top:4.4rem;padding:.45rem;gap:.35rem}
+ .equipment .transport button{padding:.45rem;font-size:.92rem}
+ .equipment .panel{padding:.9rem}
+ .equipment #status{max-height:3.8em;overflow:auto}
+}
+@media(max-height:530px){.equipment .transport{position:static}}
+.equipment #topics{scroll-margin-top:6rem}.equipment #backTopics{color:var(--blue);text-decoration:underline}
