@@ -532,11 +532,14 @@ async function buffer(a, signal) {
 const level = a => common * (relative ? 10 ** (-a.trim / 20) : 1);
 function ramp(n, value, t) {
   const g = n.gain.gain;
-  g.cancelAndHoldAtTime(t);
+  // Anchor both sides of the fade explicitly. An unanchored ramp can begin at the preceding event.
+  g.setValueAtTime(n.target, t);
+  n.target = value;
+  n.until = t + .015;
   g.linearRampToValueAtTime(value, t + .015);
 }
 function adjust() {
-  if (current) ramp(current, level(current.asset), Math.max(current.frame / 44100 + .015, ctx.currentTime + .006));
+  if (current) ramp(current, level(current.asset), Math.max(current.until, ctx.currentTime + .006));
 }
 function stop() {
   epoch++;
@@ -579,7 +582,7 @@ async function play() {
     if (ticket !== epoch) return;
     // Schedule on integer frames of one shared clock. Do not restart a loop
     // when a second version finishes downloading partway through a passage.
-    const frame = Math.ceil(ctx.currentTime * 44100) + 1323,
+    const frame = Math.max(Math.ceil(ctx.currentTime * 44100) + 1323, Math.ceil((current?.until || 0) * 44100)),
       t = frame / 44100;
     if (!current) origin = frame;
     const source = ctx.createBufferSource(),
@@ -588,6 +591,7 @@ async function play() {
       source,
       gain,
       asset: a,
+      target: 0,
       key: selected,
       offset: (frame - origin) % b.length,
       frame
@@ -596,8 +600,7 @@ async function play() {
     source.loop = true;
     source.connect(gain).connect(ctx.destination);
     gain.gain.value = 0;
-    gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(level(a), t + .015);
+    ramp(n, level(a), t);
     source.onended = () => {
       source.disconnect();
       gain.disconnect();
