@@ -160,6 +160,67 @@ function displayName() {
   if (page().mode === 'room') return positionNames[position] + ' · ' + (bits.some(Boolean) ? page().controls.effects.filter((_, i) => bits[i]).map(effectLabel).join(' + ') : 'electronics unchanged');
   return page().mode === 'stack' ? bits.some(Boolean) ? page().controls.effects.filter((_, i) => bits[i]).map(effectLabel).join(' + ') : 'Original' : optionLabel(selected);
 }
+
+// Show modeled signal results alongside the selection. Raw measurements remain
+// in the technical section. Never use these numbers as a listener score.
+const num = (n, decimals = 2) => Number(n).toLocaleString('en-CA', {maximumFractionDigits: decimals});
+const db = n => (Math.abs(n) < .005 ? '0' : (n > 0 ? '+' : '−') + num(Math.abs(n), 2)) + ' dB';
+const pct = n => n === 0 ? '0%' : n * 100 < .01 ? '< 0.01%' : num(n * 100, 2) + '%';
+function resultPair(name, value, explanation) {
+  const item = document.createElement('div'), term = document.createElement('dt'), val = document.createElement('dd'), note = document.createElement('small');
+  term.textContent = name; val.textContent = value; note.textContent = explanation;
+  item.append(term, val, note); $('resultNumbers').append(item);
+}
+function resultBar(name, value, maximum, unit, limited = false) {
+  const item = document.createElement('div'), label = document.createElement('div'), text = document.createElement('span'), number = document.createElement('strong'), track = document.createElement('div'), fill = document.createElement('div');
+  item.className = 'result-bar'; label.className = 'result-bar-label'; text.textContent = name; number.textContent = num(value) + ' ' + unit;
+  label.append(text, number); track.className = 'result-track'; track.setAttribute('aria-hidden', 'true');
+  fill.className = 'result-fill' + (limited ? ' limited' : ''); fill.style.width = (maximum > 0 ? Math.min(100, Math.max(0, 100 * value / maximum)) : 0) + '%';
+  track.append(fill); item.append(label, track); $('resultBars').append(item);
+}
+function playerResults(p, a) {
+  const box = $('playerResults'), summary = $('resultSummary'), note = $('resultNote');
+  box.hidden = !a?.detail || !['load', 'overload', 'context'].includes(p.id);
+  $('resultBars').replaceChildren(); $('resultNumbers').replaceChildren();
+  summary.textContent = ''; note.textContent = '';
+  if (box.hidden) return;
+  const m = JSON.parse(a.detail);
+  let limited = false;
+  if (p.id === 'overload') {
+    limited = m.limited_samples > 0;
+    summary.textContent = limited ? 'The amp runs out of power on musical peaks.' : 'The amp can reproduce the peaks at this setting.';
+    const scale = Math.max(m.peak_sine_equiv_w, m.burst_w);
+    resultBar('Power needed for the loudest peak', m.peak_sine_equiv_w, scale, 'W');
+    resultBar('Short-burst power available from the amp', m.burst_w, scale, 'W', limited);
+    resultPair('Average power requested', num(m.requested_mean_w) + ' W/ch', 'The chosen simulated listening level.');
+    resultPair('Average power delivered', num(m.delivered_mean_w) + ' W/ch', 'What the model actually delivers over the passage.');
+    resultPair('Level lost at the loudest peak', num(Math.max(0, -m.peak_loss_db)) + ' dB', 'How much quieter the biggest electrical peak becomes.');
+    resultPair('Signal affected by clipping', pct(m.limited_fraction), 'Share of internal audio samples limited, across both channels.');
+    resultPair('Peak-to-average level', num(m.crest_db) + ' dB', 'How far the loudest peak rises above the average signal.');
+    note.textContent = 'These are modeled electrical results into 8 Ω, not the power or volume of your own stereo. Peak power is expressed as an equivalent sine-wave rating so it can be compared with the amp’s short-burst rating. Equal loudness changes playback gain, not these results.';
+  } else if (p.id === 'load') {
+    limited = m.limited_scored > 0;
+    summary.textContent = limited ? 'The amp cannot deliver the entire requested signal into this speaker load.' : 'The amp stays within its modeled limits at this setting.';
+    const scale = Math.max(m.requested_peak_v, m.peak_terminal_v);
+    resultBar('Peak voltage the music asks for', m.requested_peak_v, scale, 'V');
+    resultBar('Peak voltage delivered to the speaker', m.peak_terminal_v, scale, 'V', limited);
+    resultPair('Average power delivered', m.mean_power_w.map(v => num(v)).join(' / ') + ' W', 'Left / right channel power into this load.');
+    resultPair('Peak current delivered', num(m.peak_current_a) + ' A', 'The highest current the model supplies.');
+    resultPair('Signal affected by limiting', pct(m.limited_fraction), 'Share of internal channel samples that hit a limit.');
+    resultPair('What limits the output?', !limited ? 'Neither limit reached' : [m.voltage_limited_scored ? 'Voltage / power capability' : '', m.current_limited_scored ? 'Current' : ''].filter(Boolean).join(' and '), 'The fitted electrical boundary, not a real amp protection rating.');
+    note.textContent = 'These results describe the selected speaker load and simulated volume. They are not measurements of the amplifier or speaker in your room. The small voltage drop even without limiting comes from the modeled output resistance.';
+  } else {
+    const bass = Math.abs(m.relative_100hz_db) >= .005;
+    const levelLoss = Math.abs(m.at_1khz_db) >= .005;
+    summary.textContent = bass ? 'The headphone output changes both signal level and bass balance.' : levelLoss ? 'The headphone output reduces signal level without a bass-to-midrange change at the displayed precision.' : 'There is no level or bass-balance change at these two frequencies at the displayed precision.';
+    resultPair('Bass signal level (100 Hz)', db(m.at_100hz_db), 'Compared with an ideal 0 Ω headphone output.');
+    resultPair('Midrange signal level (1 kHz)', db(m.at_1khz_db), 'Compared with an ideal 0 Ω headphone output.');
+    resultPair('Bass relative to midrange', db(m.relative_100hz_db), 'Positive means more bass relative to the middle, not extra absolute output.');
+    note.textContent = 'These are electrical signal changes, not measured headphone sound or a clipping test. Equal loudness compensates for overall level differences; the numbers still describe the selected electrical model.';
+  }
+  summary.dataset.limited = String(limited);
+}
+
 function update() {
   const p = page();
   $('selected').textContent = displayName();
@@ -184,12 +245,14 @@ function update() {
     metric = 'Voltage change at 100 Hz: ' + m.at_100hz_db.toFixed(3) + ' dB\nVoltage change at 1 kHz: ' + m.at_1khz_db.toFixed(3) + ' dB\n100 Hz relative to 1 kHz: ' + m.relative_100hz_db.toFixed(3) + ' dB';
   }
   $('metrics').textContent = metric;
+  playerResults(p, a);
 }
 function drawOptions() {
   const p = page(),
     el = $('options');
   el.replaceChildren();
   if (p.mode === 'discussion') {
+    playerResults(p, null);
     for (const id of ['metrics', 'outcome', 'selected']) $(id).textContent = '';
     return;
   }
@@ -214,7 +277,7 @@ function drawOptions() {
       stop();
       select(kk + ':' + v);
       if (resume) play();
-    }))), row('2. Average power per channel (8 Ω)', p.controls.powers.map(ww => button(ww + ' W', w === ww, () => select(k + ':' + ww + '_' + a)))), row('3. Amp burst power (8 Ω)', p.controls.amps.map(([aa, label]) => button(label, a === aa, () => select(k + ':' + w + '_' + aa)))));
+    }))), row('2. Listening volume (average watts per channel, 8 Ω)', p.controls.powers.map(ww => button(ww + ' W', w === ww, () => select(k + ':' + ww + '_' + a)))), row('3. Choose an amp (short-burst power, 8 Ω)', p.controls.amps.map(([aa, label]) => button(label, a === aa, () => select(k + ':' + w + '_' + aa)))));
   } else if (p.mode === 'musiccontext') {
     const [k, v] = selected.split(':');
     el.append(row('1. Choose a musical passage', p.controls.passages.map(([key, label]) => button(label, k === key, () => {
