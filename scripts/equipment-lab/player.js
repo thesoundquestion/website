@@ -165,6 +165,9 @@ function displayName() {
 // in the technical section. Never use these numbers as a listener score.
 const num = (n, decimals = 2) => Number(n).toLocaleString('en-CA', {maximumFractionDigits: decimals});
 const db = n => (Math.abs(n) < .005 ? '0' : (n > 0 ? '+' : '−') + num(Math.abs(n), 2)) + ' dB';
+// Same illustrative free-field stereo estimate as the Lab's existing real-world notes.
+// 88 dB SPL at 1 W / 1 m, 3 m listening distance, +3 dB for two speakers.
+const roughSPL = watts => num(88 + 10 * Math.log10(watts) - 20 * Math.log10(3) + 3, 1) + ' dB SPL';
 const pct = n => n === 0 ? '0%' : n * 100 < .01 ? '< 0.01%' : num(n * 100, 2) + '%';
 function resultPair(name, value, explanation) {
   const item = document.createElement('div'), term = document.createElement('dt'), val = document.createElement('dd'), note = document.createElement('small');
@@ -192,12 +195,12 @@ function playerResults(p, a) {
     const scale = Math.max(m.peak_sine_equiv_w, m.burst_w);
     resultBar('Power needed for the loudest peak', m.peak_sine_equiv_w, scale, 'W');
     resultBar('Short-burst power available from the amp', m.burst_w, scale, 'W', limited);
-    resultPair('Average power requested', num(m.requested_mean_w) + ' W/ch', 'The chosen simulated listening level.');
-    resultPair('Average power delivered', num(m.delivered_mean_w) + ' W/ch', 'What the model actually delivers over the passage.');
+    resultPair('Average power requested', num(m.requested_mean_w) + ' W/ch', 'Rough listening level: ' + roughSPL(m.requested_mean_w) + ' before any limiting.');
+    resultPair('Average power delivered', num(m.delivered_mean_w) + ' W/ch', 'Rough listening level: ' + roughSPL(m.delivered_mean_w) + ' after any limiting.');
     resultPair('Level lost at the loudest peak', num(Math.max(0, -m.peak_loss_db)) + ' dB', 'How much quieter the biggest electrical peak becomes.');
     resultPair('Signal affected by clipping', pct(m.limited_fraction), 'Share of internal audio samples limited, across both channels.');
     resultPair('Peak-to-average level', num(m.crest_db) + ' dB', 'How far the loudest peak rises above the average signal.');
-    note.textContent = 'These are modeled electrical results into 8 Ω, not the power or volume of your own stereo. Peak power is expressed as an equivalent sine-wave rating so it can be compared with the amp’s short-burst rating. Equal loudness changes playback gain, not these results.';
+    note.textContent = 'Rough SPL assumes two 88 dB-sensitive speakers (1 W at 1 metre), about 10 feet away, with no room reflections and +3 dB for the pair. Your speakers and room will change the result. These are average, unweighted estimates, not measured sound levels or safe-listening recommendations. The electrical model uses 8 Ω; your own stereo’s volume is independent. Peak power is expressed as an equivalent sine-wave rating so it can be compared with the amp’s short-burst rating. Equal loudness changes playback gain, not these results.';
   } else if (p.id === 'load') {
     limited = m.limited_scored > 0;
     summary.textContent = limited ? 'The amp cannot deliver the entire requested signal into this speaker load.' : 'The amp stays within its modeled limits at this setting.';
