@@ -14,7 +14,7 @@ let pages = [],
   epoch = 0;
 const page = () => pages[index];
 const labels = {
-  "profiles": "Hear two amplifier profiles",
+  "profiles": "Hear Amp vs Receiver",
   "thd": "Hear different distortion levels",
   "snr": "Hear SNR differences",
   "tone": "Hear DAC filter differences",
