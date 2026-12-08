@@ -29,7 +29,7 @@ const routes = new Set([
   'about', 'connect', 'content-use', 'decoder', 'journey', 'lab', 'labs',
   'library', 'privacy', 'system-builder', 'system-check', 'tools', 'assets', 'equipment',
 ]);
-const rootFiles = new Set(['index.html', '404.html', 'robots.txt', 'sitemap.xml', '_redirects', '_routes.json', 'favicon.ico', 'favicon-96x96.png']);
+const rootFiles = new Set(['index.html', '404.html', 'robots.txt', 'sitemap.xml', '_redirects', '_routes.json', '_headers', 'favicon.ico', 'favicon-96x96.png']);
 const runtimeExt = new Set([
   '.html', '.css', '.js', '.mjs', '.json', '.svg', '.webp', '.png',
   '.jpg', '.jpeg', '.gif', '.ico', '.woff', '.woff2', '.pdf', '.txt',
@@ -81,6 +81,28 @@ const speakerMedia = new Map([
   ['assets/speaker-comparison/speaker-d.flac','9b92209dc6d1121c3b0caa94a2c7f368221041d449d53392d0c60cd001f8869f'],
 ]);
 
+// Explicitly admitted Equipment Listening Lab. The fixed catalog digest
+// binds every allowed audio hash, trim, byte count, frame count and selection.
+const labPrefix='labs/equipment/';
+const labCatalogPath=labPrefix+'catalog.json';
+const labCatalogBytes=readFileSync(path.join(root,labCatalogPath));
+const labCatalogDigest='ad1ea4af58f9ec44faeda917e93225d149e8d5924bfad0ee18a35315c23e2821';
+if(createHash('sha256').update(labCatalogBytes).digest('hex')!==labCatalogDigest) throw new Error('Equipment Lab catalog digest changed');
+const labDoc=JSON.parse(labCatalogBytes);
+const equipmentLabMedia=new Map(), equipmentLabSizes=new Map();
+if(labDoc.pages.length!==16||labDoc.pages.reduce((n,p)=>n+Object.keys(p.options).length,0)!==200) throw new Error('Incomplete Equipment Lab');
+for(const p of labDoc.pages)for(const v of Object.values(p.options)){
+  if(!/^[a-f0-9]{64}$/.test(v.sha256)||v.url!=='audio/'+v.sha256+'.flac'||!Number.isInteger(v.bytes)||v.bytes<=0||v.bytes>25*1024*1024||!Number.isInteger(v.frames)||v.frames<=0)throw new Error('Invalid Equipment Lab asset');
+  const entry=labPrefix+v.url;
+  if(equipmentLabSizes.has(entry)&&equipmentLabSizes.get(entry)!==v.bytes)throw new Error('Conflicting asset size');
+  equipmentLabMedia.set(entry,v.sha256);equipmentLabSizes.set(entry,v.bytes);
+}
+if(equipmentLabMedia.size!==131)throw new Error('Incomplete Equipment Lab media set');
+const equipmentLabGraphics=new Map([
+  ['labs/equipment/graphics/03_filter_responses.png','f67e0f0d8129786824a186120181b434db3f245f98360f25e5a81b08891a6592'],
+  ['labs/equipment/graphics/07_headphone_impedance.png','ac4357d387e619f11e5392a4804c7672f5d8bffd604cb0b05440eee83f87a668'],
+]);
+
 const git = process.env.TSQ_GIT_EXECUTABLE || 'git';
 const raw = execFileSync(git, ['ls-files', '-z'], { cwd: root });
 const tracked = raw.toString('utf8').split('\0').filter(Boolean);
@@ -99,7 +121,7 @@ for (const entry of tracked) {
   if (!inPublicRoute && !topLevel) continue;
   if (parts[0] === 'equipment' && !equipmentRuntime.has(entry)) continue;
   if (entry === retiredHandbook) continue; // Preserve in Git history, but do not serve the retired three-page edition.
-  const mediaHash = approvedMedia.get(entry) ?? speakerMedia.get(entry);
+  const mediaHash = approvedMedia.get(entry) ?? speakerMedia.get(entry) ?? equipmentLabMedia.get(entry);
   if (mediaExt.has(ext) && !mediaHash) throw new Error('Publication of unapproved audio/video blocked: ' + entry);
   if (!topLevel && !runtimeExt.has(ext) && !mediaHash) continue;
   if (parts.some(p => p.startsWith('.'))) continue;
@@ -116,8 +138,10 @@ for (const entry of tracked) {
     const digest = createHash('sha256').update(readFileSync(from)).digest('hex');
     if (digest !== illustratedHandbookExpectedSha256) throw new Error('Wrong illustrated handbook SHA-256; refusing unapproved PDF');
   }
+  if (equipmentLabGraphics.has(entry) && createHash('sha256').update(readFileSync(from)).digest('hex')!==equipmentLabGraphics.get(entry)) throw new Error('Equipment Lab graphic hash mismatch: '+entry);
+  if(equipmentLabSizes.has(entry)&&statSync(from).size!==equipmentLabSizes.get(entry))throw new Error('Equipment Lab asset size mismatch: '+entry);
   if (mediaHash) {
-    const maxMediaBytes = (speakerMedia.has(entry) ? 12 : 2) * 1024 * 1024;
+    const maxMediaBytes = (equipmentLabMedia.has(entry) ? 25 : speakerMedia.has(entry) ? 12 : 2) * 1024 * 1024;
     if (statSync(from).size > maxMediaBytes) throw new Error('Approved media unexpectedly large: ' + entry);
     const digest = createHash('sha256').update(readFileSync(from)).digest('hex');
     if (digest !== mediaHash) throw new Error('Approved media hash changed: ' + entry);
@@ -150,6 +174,7 @@ for (const {entry, from} of files) {
 if (files.length > 20000) throw new Error('Cloudflare Free 20,000-file quota exceeded');
 if (maxBytes > 25 * 1024 * 1024) throw new Error('Cloudflare Pages 25 MiB per-file limit exceeded');
 const required = [
+ '_headers', labCatalogPath, labPrefix+'index.html', labPrefix+'player.js', labPrefix+'lab.css', ...equipmentLabMedia.keys(), ...equipmentLabGraphics.keys(),
  'index.html', '_routes.json', 'favicon.ico', 'favicon-96x96.png', 'assets/styles.css', 'assets/lesson-tutor/approved-answers.json',
  'decoder/index.html', 'decoder/technical-glossary/index.html', approvedPumpImage, 'labs/index.html', 'lab/index.html',
  'lab/mastering/index.html', 'labs/formats/index.html', 'tools/index.html', 'system-check/index.html', 'system-check/compare/index.html', 'system-check/compare/expanded.mjs',

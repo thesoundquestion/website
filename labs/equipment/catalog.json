@@ -1,0 +1,2712 @@
+{
+ "meta": {
+  "audio": 131,
+  "bytes": 201305949,
+  "largest": 3848262,
+  "peak_both_modes": 0.5454547026194202,
+  "common_gain": 1,
+  "source_routes": 208
+ },
+ "pages": [
+  {
+   "id": "profiles",
+   "title": "Two amps on paper",
+   "question": "Do I need a dedicated amplifier, or is my receiver good enough?",
+   "purpose": "Say you've got a receiver and you're looking at buying a separate amp. The specs look a whole lot better. What does that actually get you when you're listening to music?",
+   "how": "We've given two examples different amounts of distortion and background noise. Both use the same music and basic gain.",
+   "listen": "Play A and B at equal loudness. Switch back and forth without touching your volume.",
+   "notice": "These aren't recordings of a receiver and a separate amp. Better specs, hearing a difference and needing more power are three different things.",
+   "stat": "THD: 1 kHz, nominal 15 W into 8 Ω. SNR: 1 W into 8 Ω, A-weighted.",
+   "technical": "Both profiles use the same recording and basic gain. Harmonic distortion and noise are changed together. These are hypothetical specification examples, not measurements of a receiver and separate amplifier.",
+   "method": "We used six seconds of the finished Take On The Seas master. In Python, a nonlinear waveform model adds second and third harmonics. SciPy adjusts the model to the target THD using a 1 kHz tone. A separate, repeatable hiss/hum signal is A-weighted and scaled to the target SNR. Both profiles keep the same basic gain and harmonic mixture. We check the exported levels.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [],
+   "base": "A · 0.001% THD / 95 dB SNR",
+   "reveal": [
+    {
+     "label": "Amp A · 0.001% THD / 95 dB SNR",
+     "description": "Very small harmonic distortion (0.001% on the test tone) and less background hiss/hum (95 dB SNR)."
+    },
+    {
+     "label": "Amp B · 0.1% THD / 83 dB SNR",
+     "description": "More of that same harmonic distortion (0.1% on the test tone) and four times the weighted noise voltage (83 dB SNR). Both changes are together; the recording and basic gain stay the same."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Why buy a separate amp?",
+      "text": "A receiver may be all you need. A separate amp can help with demanding speakers, several channels sharing a supply, connections or noise in a particular setup. Check power into your speaker load with the relevant number of channels driven. Match volume, processing and bass settings before comparing. Separate doesn't automatically mean cleaner."
+     }
+    ],
+    "sources": [
+     {
+      "label": "NAD C 316BEE V2 specifications",
+      "url": "https://nadelectronics.com/products/c-316bee-v2-stereo-integrated-amplifier"
+     },
+     {
+      "label": "Rotel RB-1582 MkII construction and minimum speaker impedance",
+      "url": "https://rotel.com/en-apac/product/rb-1582-mkii"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "A · 0.001% THD / 95 dB SNR": {
+     "url": "audio/90ca2d14401b7e899e0ff232a6d712b4629baed89ab4bdc62f4ec22071293c3a.flac",
+     "bytes": 1151257,
+     "sha256": "90ca2d14401b7e899e0ff232a6d712b4629baed89ab4bdc62f4ec22071293c3a",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "B · 0.1% THD / 83 dB SNR": {
+     "url": "audio/fe9a529dbf7143a39bd21e1b6880533525c1f5f7fdf6685f9d0973d129c1c2df.flac",
+     "bytes": 1151258,
+     "sha256": "fe9a529dbf7143a39bd21e1b6880533525c1f5f7fdf6685f9d0973d129c1c2df",
+     "frames": 264600,
+     "trim": 0.004973283500907755
+    }
+   }
+  },
+  {
+   "id": "thd",
+   "title": "How much does distortion matter?",
+   "question": "Is an amplifier with lower distortion necessarily going to sound better?",
+   "purpose": "What does the difference between 0.001% and 0.1% distortion actually sound like?",
+   "how": "An amp should make the music louder without changing its shape. If it changes the waveform, it can add sounds that weren't in the recording. THD measures harmonic distortion.",
+   "listen": "Start with the reference and the smaller numbers. Try the larger examples afterwards.",
+   "notice": "The percentages come from a test tone, not the music itself. We're demonstrating one kind of distortion.",
+   "stat": "Calibration: 1 kHz, nominal 15 W into 8 Ω. THD excludes noise; THD+N includes noise.",
+   "technical": "The same second- and third-harmonic model is applied to a finished stereo master. Its test-tone calibration is not the distortion percentage of the music.",
+   "method": "In Python, NumPy and SciPy, we change the waveform itself so it produces second and third harmonics. The third-order coefficient is 0.3 times the second-order coefficient, not a fixed ratio of measured harmonics. We adjust the coefficients to match the target THD using a 1 kHz tone at 4× the sample rate and a Fourier transform. Then we process the same six-second music excerpt.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [
+    "1% THD",
+    "3% THD",
+    "10% THD"
+   ],
+   "base": "Linear reference",
+   "reveal": [
+    {
+     "label": "No added distortion (reference)",
+     "description": "No added harmonic distortion in this model."
+    },
+    {
+     "label": "0.001%, 0.01%, 0.1%, 1% THD",
+     "description": "Increasing amounts of the same second- and third-harmonic distortion, calibrated on a test tone. The music isn't distorted by those exact percentages."
+    },
+    {
+     "label": "3% and 10% THD",
+     "description": "Much larger amounts of the same distortion, included to make the effect easier to explore. Not typical clean amplifier operation."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Where do the better numbers come from?",
+      "text": "Circuit design, bias, feedback, available power and the load all affect distortion. Yamaha specifies the A-S501 at 0.019% THD at 50 W into 8 Ω across the audio band. That's one test condition, not the distortion in every song. Compare the conditions as well as the numbers."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Yamaha A-S501 specifications",
+      "url": "https://usa.yamaha.com/audio/home-audio/products/hifi-components/a-s501/specs.html"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "Linear reference": {
+     "url": "audio/31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd.flac",
+     "bytes": 1151256,
+     "sha256": "31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "0.001% THD": {
+     "url": "audio/7e75b0d5ef713d2c0b724564f6080a00084709c430ebc755062e19f6b3281e83.flac",
+     "bytes": 1151254,
+     "sha256": "7e75b0d5ef713d2c0b724564f6080a00084709c430ebc755062e19f6b3281e83",
+     "frames": 264600,
+     "trim": 5.024088842375818e-05
+    },
+    "0.01% THD": {
+     "url": "audio/52db304355aeb8fc25037798bb735a2093b5b34f02f2e799d16d1893544d66cc.flac",
+     "bytes": 1151257,
+     "sha256": "52db304355aeb8fc25037798bb735a2093b5b34f02f2e799d16d1893544d66cc",
+     "frames": 264600,
+     "trim": 0.0005024034366858388
+    },
+    "0.1% THD": {
+     "url": "audio/036c2a0d3c91b6b3026abb397d6b9ae8c5e821c717555b070ecf0bf4bb605d5c.flac",
+     "bytes": 1151254,
+     "sha256": "036c2a0d3c91b6b3026abb397d6b9ae8c5e821c717555b070ecf0bf4bb605d5c",
+     "frames": 264600,
+     "trim": 0.005022622292891299
+    },
+    "1% THD": {
+     "url": "audio/b0e60648772e26c506c95764344c617681ef075efb725a7fe590254c4664aee6.flac",
+     "bytes": 1151265,
+     "sha256": "b0e60648772e26c506c95764344c617681ef075efb725a7fe590254c4664aee6",
+     "frames": 264600,
+     "trim": 0.050081511425116965
+    },
+    "3% THD": {
+     "url": "audio/a30bad6a58b8b93b956020686d7e88e73dc3e8d0cd9d8ac4c1de1fc04ee2dd6c.flac",
+     "bytes": 1151288,
+     "sha256": "a30bad6a58b8b93b956020686d7e88e73dc3e8d0cd9d8ac4c1de1fc04ee2dd6c",
+     "frames": 264600,
+     "trim": 0.1492272860962247
+    },
+    "10% THD": {
+     "url": "audio/4226e6fe2289397ab33d6438f2a874a4f3d7482814896d460dd061a1a3b837cf.flac",
+     "bytes": 1151642,
+     "sha256": "4226e6fe2289397ab33d6438f2a874a4f3d7482814896d460dd061a1a3b837cf",
+     "frames": 264600,
+     "trim": 0.4835521248591972
+    }
+   }
+  },
+  {
+   "id": "snr",
+   "title": "How much noise is too much?",
+   "question": "Will a quieter amplifier or DAC reveal more detail?",
+   "purpose": "Think about a guitar chord ringing out. How much of the tail end can you still hear over the background noise?",
+   "how": "Gear can add a little hiss or hum. Signal-to-noise ratio (SNR) tells us how far below the signal that noise sits. Higher SNR means less noise under the same test conditions.",
+   "listen": "Start with No added noise. Try 95, 90 and 83 dB, then the two much noisier examples. Leave your volume alone.",
+   "notice": "Your speakers or headphones, listening level and room noise can all affect what you hear.",
+   "stat": "SNR referenced to 1 W into 8 Ω, A-weighted.",
+   "technical": "The same modeled noise spectrum is scaled to each rating and added to an isolated guitar passage. Noise referenced to full amplifier power is not directly comparable. The 60 and 40 dB examples illustrate larger noise levels.",
+   "method": "Python generates one repeatable hiss/hum signal. We set the reference to 1 W into 8 Ω (2.828 V RMS), then A-weight and scale the noise to each SNR. We add it to the same six-second isolated guitar excerpt using the model scale of 4 V per full-scale sample. The reference has no added noise. This doesn't recreate a particular noise circuit.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [
+    "60 dB SNR",
+    "40 dB SNR"
+   ],
+   "base": "No added noise",
+   "reveal": [
+    {
+     "label": "No added noise",
+     "description": "The guitar without added hiss or hum."
+    },
+    {
+     "label": "95 / 90 / 83 dB SNR",
+     "description": "Same background noise pattern, progressively louder; the guitar stays the same before matching."
+    },
+    {
+     "label": "60 / 40 dB SNR",
+     "description": "Much louder versions of that same noise, included for illustration. No new guitar processing."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "When is a quieter output worth paying for?",
+      "text": "Sensitive IEMs in a quiet room may reveal hiss you can't hear from speakers across the room. Check connections, gain and grounding if you hear noise. Yamaha lists 105 dB SNR for CD-S303 CD playback; that isn't directly comparable with an amp measured at 1 W. The reference matters."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Yamaha CD-S303 specifications",
+      "url": "https://usa.yamaha.com/audio/home-audio/products/hifi-components/cd-s303/specs.html"
+     },
+     {
+      "label": "NAD C 316BEE V2 specifications",
+      "url": "https://nadelectronics.com/products/c-316bee-v2-stereo-integrated-amplifier"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "No added noise": {
+     "url": "audio/d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2.flac",
+     "bytes": 957600,
+     "sha256": "d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "95 dB SNR": {
+     "url": "audio/0fd3dce4c67dcabfc25c0b06ddb409b64aa46e287bea063592eac513f8443eb9.flac",
+     "bytes": 957889,
+     "sha256": "0fd3dce4c67dcabfc25c0b06ddb409b64aa46e287bea063592eac513f8443eb9",
+     "frames": 264600,
+     "trim": -2.1476925947894188e-05
+    },
+    "90 dB SNR": {
+     "url": "audio/62a08e1410fe92b2284ba504aeab4966d71aac3929b1e88554607dcaf6ba777f.flac",
+     "bytes": 958425,
+     "sha256": "62a08e1410fe92b2284ba504aeab4966d71aac3929b1e88554607dcaf6ba777f",
+     "frames": 264600,
+     "trim": -3.862107230645506e-05
+    },
+    "83 dB SNR": {
+     "url": "audio/fc045c528f8a2c9ba62c5b35a0b4afe2b028460034fc2b3d8bd9ec8c405ef8be.flac",
+     "bytes": 961058,
+     "sha256": "fc045c528f8a2c9ba62c5b35a0b4afe2b028460034fc2b3d8bd9ec8c405ef8be",
+     "frames": 264600,
+     "trim": -8.918067185703649e-05
+    },
+    "60 dB SNR": {
+     "url": "audio/704c6bc942b891c7185d93d6f50be387958415e102ac3bfa84b7b270d2b17459.flac",
+     "bytes": 1034579,
+     "sha256": "704c6bc942b891c7185d93d6f50be387958415e102ac3bfa84b7b270d2b17459",
+     "frames": 264600,
+     "trim": -0.002170373234225309
+    },
+    "40 dB SNR": {
+     "url": "audio/1a085d3474c8aa8859a23a5f7e3db02425264ef702ecffba5b97d924501c1417.flac",
+     "bytes": 1199006,
+     "sha256": "1a085d3474c8aa8859a23a5f7e3db02425264ef702ecffba5b97d924501c1417",
+     "frames": 264600,
+     "trim": 0.12802767182526154
+    }
+   }
+  },
+  {
+   "id": "tone",
+   "title": "What difference can a DAC filter make?",
+   "question": "Can two DACs with different filters sound different?",
+   "purpose": "Maybe you've heard that one DAC sounds a little smoother or brighter than another. Could the filter have something to do with it?",
+   "how": "A DAC uses a filter when turning digital audio back into an analogue signal. Some filters change the very top end a little.",
+   "listen": "Compare DAC A and B first. Try the two larger treble changes afterwards.",
+   "notice": "The larger cuts help demonstrate the effect. They aren't meant to represent normal DAC filters.",
+   "stat": "The same recording and gain-matching method are used for every filter.",
+   "technical": "The slow reconstruction filter is fitted to published response measurements. The 14 and 8 kHz low-pass examples are deliberately larger teaching changes, not DAC settings. The audio uses an isolated overhead recording.",
+   "method": "We model DAC reconstruction with SciPy at 8× the audio sample rate. Both reconstruction filters are finite impulse response (FIR) filters. The slow one follows published measurements, including about 2 dB of loss at 20 kHz before the common export filter. The larger 14 and 8 kHz cuts are separate fourth-order Butterworth low-pass filters, applied forwards and backwards to avoid added phase shift. All use the same overhead recording.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [
+    "14 kHz low-pass",
+    "8 kHz low-pass"
+   ],
+   "base": "Reference",
+   "reveal": [
+    {
+     "label": "DAC A · Reference filter",
+     "description": "Reference DAC reconstruction, no extra treble cut."
+    },
+    {
+     "label": "DAC B · Slow filter",
+     "description": "A different reconstruction filter, based on the published slow-filter response; about 2 dB down at 20 kHz before the common export filter."
+    },
+    {
+     "label": "Larger treble change (14 kHz)",
+     "description": "A separate teaching filter that gradually cuts the top end above its 14 kHz corner."
+    },
+    {
+     "label": "Much larger treble change (8 kHz)",
+     "description": "A much stronger teaching filter with its corner at 8 kHz. Neither teaching filter represents ordinary DAC operation."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Where would you see this on actual gear?",
+      "text": "The Mark Levinson No.585 offers selectable filters, and independent measurements show its slow filter changes the top end. If your DAC offers filter options, try those at the same level before buying another DAC. Our two larger cuts are teaching examples, not extra DAC modes."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Mark Levinson No.585 independent filter measurements",
+      "url": "https://www.stereophile.com/content/mark-levinson-no585-integrated-amplifier-measurements"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "Reference": {
+     "url": "audio/0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37.flac",
+     "bytes": 936664,
+     "sha256": "0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37",
+     "frames": 264600,
+     "trim": 0
+    },
+    "Slow DAC model": {
+     "url": "audio/0ea74a773a190716225ca9c844c717d325cf390b565a932d225090b77d737723.flac",
+     "bytes": 933926,
+     "sha256": "0ea74a773a190716225ca9c844c717d325cf390b565a932d225090b77d737723",
+     "frames": 264600,
+     "trim": 0.007356745401615683
+    },
+    "14 kHz low-pass": {
+     "url": "audio/5ce6551d4e25f393c9f5e442882610e00aea21a7e149b206afa3b0974f80551f.flac",
+     "bytes": 851719,
+     "sha256": "5ce6551d4e25f393c9f5e442882610e00aea21a7e149b206afa3b0974f80551f",
+     "frames": 264600,
+     "trim": 0.34309513801137115
+    },
+    "8 kHz low-pass": {
+     "url": "audio/d14fd1b1544b584ff71264ac50a2866dda5481e90a65a24bce9473187c434a32.flac",
+     "bytes": 653382,
+     "sha256": "d14fd1b1544b584ff71264ac50a2866dda5481e90a65a24bce9473187c434a32",
+     "frames": 264600,
+     "trim": 3.057830203574543
+    }
+   }
+  },
+  {
+   "id": "nos",
+   "title": "One difference between DAC designs",
+   "question": "What difference can non-oversampling make?",
+   "purpose": "R2R, delta-sigma, oversampling, non-oversampling. Do those names necessarily tell you how a DAC will sound?",
+   "how": "An ideal non-oversampling design can roll off a little of the top end. That's the part we're listening to here.",
+   "listen": "Switch between the two versions at equal loudness.",
+   "notice": "We're not comparing complete DACs. The rest of the circuit matters too.",
+   "stat": "Ideal sample-and-hold frequency response at 44.1 kHz, normalized at 1 kHz.",
+   "technical": "The ideal response is about 3.16 dB lower at 20 kHz relative to 1 kHz. This isolates one possible effect of non-oversampling; ultrasonic images and analogue-stage differences are not reproduced. It does not compare complete R2R and delta-sigma DACs.",
+   "method": "An ideal sample-and-hold converter holds each sample until the next. Its frequency response follows a sinc curve. We reproduce the audible-band response with a 1,025-tap FIR filter in SciPy at 44.1 kHz, referenced to 1 kHz, and apply it to the reference. This is a response model, not a complete DAC circuit.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [],
+   "base": "Reference reconstruction",
+   "reveal": [
+    {
+     "label": "Oversampling reference",
+     "description": "The reference reconstruction filter."
+    },
+    {
+     "label": "Non-oversampling (NOS) example",
+     "description": "The ideal sample-hold frequency response without oversampling: a gradual loss toward the top end (about 3.16 dB at 20 kHz relative to 1 kHz). Not an actual R2R or NOS DAC recording."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Why choose one DAC design over another?",
+      "text": "Different reconstruction filters and analogue stages can behave differently even within the same DAC architecture. You may prefer a design or want its features, but the name alone doesn't tell you how it'll sound. A CD player with analogue outputs already has a DAC; adding an external one changes that part of the chain, not the recording."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Mark Levinson No.585 independent filter measurements",
+      "url": "https://www.stereophile.com/content/mark-levinson-no585-integrated-amplifier-measurements"
+     },
+     {
+      "label": "Yamaha CD-S303 specifications",
+      "url": "https://usa.yamaha.com/audio/home-audio/products/hifi-components/cd-s303/specs.html"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "Reference reconstruction": {
+     "url": "audio/326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff.flac",
+     "bytes": 1151247,
+     "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "Ideal NOS-style treble drop": {
+     "url": "audio/b5a55b6e58746df828c4fc342e1d627d3d9139b2822f01956a62b6f7136b5e5c.flac",
+     "bytes": 1138665,
+     "sha256": "b5a55b6e58746df828c4fc342e1d627d3d9139b2822f01956a62b6f7136b5e5c",
+     "frames": 264600,
+     "trim": 0.02044731716642012
+    }
+   }
+  },
+  {
+   "id": "crossover",
+   "title": "What happens at low volume?",
+   "question": "Does an amplifier sound different at low volume?",
+   "purpose": "An amp can have excellent distortion figures at high output. What about when you're sitting there listening quietly?",
+   "how": "In many amps, different parts of the circuit take turns as the signal changes direction. That handoff isn't always perfect, even when the amp has plenty of power left.",
+   "listen": "Start with No added distortion. Try the two error levels without turning up your own stereo.",
+   "notice": "We've modeled the handoff error, not adjusted a real amp's bias. One THD rating doesn't describe every output level.",
+   "stat": "The same current-dependent handoff model, calibrated at 0.01% and 0.1% THD with a 1 kHz test tone at nominal 15 W into 8 Ω.",
+   "technical": "This illustrates the effect of output-stage handoff error; it is not a measured change in a real amplifier's bias or volume setting.",
+   "method": "We calculate speaker current from an electrical load model throughout a bass guitar passage. A nonlinear error depends on that current near the point where it changes direction. We convert the result back into audio. The larger error is calibrated at 1 kHz and the smaller uses one tenth of its coefficient. This models one kind of output-stage error, not a complete bias circuit.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [
+    "0.1% calibration"
+   ],
+   "base": "Reference",
+   "reveal": [
+    {
+     "label": "No added distortion",
+     "description": "No added handoff error."
+    },
+    {
+     "label": "Small distortion (0.01% THD)",
+     "description": "A small error added around the point where the current changes direction, calibrated at 0.01% on the test tone."
+    },
+    {
+     "label": "More distortion (0.1% THD)",
+     "description": "Ten times the same error coefficient, calibrated at 0.1% on the test tone. Not a general distortion percentage for music."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Why does this matter when you listen quietly?",
+      "text": "In a Class AB amp, bias helps smooth the handoff between output devices. Design and temperature matter; Class A and D work differently. Look for distortion measured across output levels, like the Yamaha A-S3200 bench tests. Our model isn't its distortion curve or proof that a different bias sounds better."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Yamaha A-S3200 independent distortion measurements",
+      "url": "https://www.stereophile.com/content/yamaha-a-s3200-integrated-amplifier-measurements"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "Reference": {
+     "url": "audio/6ab3933a1332adbda9c8c4776006a98bf81fa0b2855bd489c5b494001b83d567.flac",
+     "bytes": 331261,
+     "sha256": "6ab3933a1332adbda9c8c4776006a98bf81fa0b2855bd489c5b494001b83d567",
+     "frames": 264600,
+     "trim": 0
+    },
+    "0.01% calibration": {
+     "url": "audio/1954d5e142625941daaaebace3a155abcf95e5db2cf372f36d5518df428afc8e.flac",
+     "bytes": 331318,
+     "sha256": "1954d5e142625941daaaebace3a155abcf95e5db2cf372f36d5518df428afc8e",
+     "frames": 264600,
+     "trim": 0.0275625672648232
+    },
+    "0.1% calibration": {
+     "url": "audio/5f47ba86a77cca7a2e094ac83ca00f421fdd090aff102ad13d12123c5f09dec9.flac",
+     "bytes": 331752,
+     "sha256": "5f47ba86a77cca7a2e094ac83ca00f421fdd090aff102ad13d12123c5f09dec9",
+     "frames": 264600,
+     "trim": 0.2775154496475025
+    }
+   }
+  },
+  {
+   "id": "load",
+   "title": "How much amplifier do you need?",
+   "question": "Does a harder-to-drive speaker need a better amplifier?",
+   "purpose": "Maybe you've got a little desktop amp and a bigger pair of speakers. Would a regular integrated amp be enough, or would a separate power amp help?",
+   "how": "A lower speaker impedance asks for more current at the same voltage. As we turn up the volume, some amps run out of room sooner than others.",
+   "listen": "Start at 8 Ω and Everyday. Compare all three amps, then try 4 Ω at the same setting. Turn up the simulated volume and try the speaker-like load. Leave your own volume alone.",
+   "notice": "The three amps are models based on measured power, not recordings of the actual gear. Real amps may have more short-term reserve or shut down under a difficult load. The 3.1 Ω example extends the measured 8 and 4 Ω figures; it isn't a safe-load rating.",
+   "stat": "Independent 1 kHz clipping measurements, both channels driven at 1% THD+N, watts per channel at 8 / 4 Ω: compact 32 / 57; integrated 95 / 138; dedicated 219.2 / 349.1 (left channel). Same modeled gain and 0.05 Ω output resistance.",
+   "technical": "All three models match their measured 8 and 4 Ω sine-wave power figures by construction. Available voltage falls as current demand rises. We don't add an invented separate peak-current rating. The 3.1 Ω reactive example extends the resistive measurements; it doesn't establish an actual amp's response or a 2 Ω rating. Supply, temperature and protection circuits aren't modeled.",
+   "method": "We use independent clipping measurements of the PS Audio Sprout, Yamaha A-S501 and Rotel RB-991. From the measured 8 and 4 Ω power, we calculate a fitted voltage-versus-current boundary for each amp. Python calculates current and available voltage through the same musical passage; if the request exceeds the boundary, the output is limited. The calculated speaker voltage becomes the audio. The bench tests use comparable frequency, distortion threshold and channel count, but aren't identical lab protocols.",
+   "validation": "All 39 states passed audio and level checks, including comparisons at 4× and 8× sample rates. The Everyday files are identical across all three amps. We haven't measured what listeners can hear.",
+   "mode": "capability",
+   "controls": {
+    "kind": "current"
+   },
+   "teaching": [],
+   "base": "8:normal:A",
+   "reveal": [
+    {
+     "label": "Compact amp (A)",
+     "description": "Based on 32 W into 8 Ω and 57 W into 4 Ω measured at continuous clipping; modeled internal voltage ceiling 22.77 V peak."
+    },
+    {
+     "label": "Integrated amp (C)",
+     "description": "Based on the Yamaha A-S501 independent 95 W into 8 Ω and 138 W into 4 Ω two-channel clipping measurements; modeled internal voltage ceiling 39.23 V peak. A conventional stereo amp between the compact and dedicated examples."
+    },
+    {
+     "label": "Dedicated amp (B)",
+     "description": "Based on 219.2 W into 8 Ω and 349.1 W into 4 Ω measured at continuous clipping; modeled internal voltage ceiling 59.59 V peak."
+    },
+    {
+     "label": "8 Ω / 4 Ω fixed loads",
+     "description": "Same voltage, twice the current into 4 Ω compared with 8 Ω."
+    },
+    {
+     "label": "Speaker-like load",
+     "description": "Generic passive network with minimum impedance 3.07 Ω; its load behavior extrapolates the fitted capability curves. Not a real speaker acoustic response."
+    },
+    {
+     "label": "Simulated volume",
+     "description": "Five requested drive scales; playback is normalized for drive and matched by constant gain. Not a prediction of your room SPL."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "What is a small amp capable of?",
+      "text": "The original PS Audio Sprout measured 32 W into 8 Ω and 57 W into 4 Ω per channel. A little Fosi BT20A Pro can use a 32 V, 5 A adapter (160 W DC shared by both channels); STEREO measured 94 W into 4 Ω at 1% distortion and 125 W on a 1 kHz impulse. Adapter current isn't speaker peak current. Not every small amp has the same limits."
+     },
+     {
+      "heading": "What about a conventional integrated amp?",
+      "text": "The Yamaha A-S501 is rated at 85 W into 8 Ω. AUDIO measured 95 W into 8 Ω and 138 W into 4 Ω, both channels driven at 1 kHz and 1% THD+N. We use those figures for the middle amp, not its dynamic power ratings. A regular integrated amp might be all you need."
+     },
+     {
+      "heading": "What does a dedicated amp buy you?",
+      "text": "The Rotel RB-991 measured 219.2 W into 8 Ω and 349.1 W into 4 Ω (left channel, both driven). A short one-channel burst reached 539 W into 4 Ω. That extra reserve can help on peaks. Rotel recommends 4 Ω or higher; this isn't an endorsement of running 2 Ω loads."
+     },
+     {
+      "heading": "Would you actually need it?",
+      "text": "If you're sitting close to efficient bookshelf speakers, the little amp might be plenty. A bigger room, less sensitive speakers or higher volume changes the demand. Look at power into your load, speaker sensitivity, distance and recommended impedance. More reserve doesn't change a clean signal by itself."
+     }
+    ],
+    "sources": [
+     {
+      "label": "PS Audio Sprout independent clipping measurements",
+      "url": "https://stereophile.com/content/ps-audio-sprout-integrated-amplifier-measurements"
+     },
+     {
+      "label": "Rotel RB-991 independent clipping and burst measurements",
+      "url": "https://www.stereophile.com/content/rotel-rb-991-power-amplifier-measurements"
+     },
+     {
+      "label": "Fosi BT20A Pro independent power measurements (STEREO)",
+      "url": "https://www.stereo.de/test/fosi-audio-bt20a-pro-im-test/"
+     },
+     {
+      "label": "Fosi BT20A Pro power supply specification",
+      "url": "https://fosiaudio.com/pages/2-1-channel-amplifier-bt20a-pro"
+     },
+     {
+      "label": "Yamaha A-S501 independent stereo clipping measurements",
+      "url": "https://audio.com.pl/testy/stereo/wzmacniacze-stereo/2415-yamaha-a-s501"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "8:quiet:A": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": -3.552713678800501e-15,
+     "detail": "{\"load\": \"8\", \"drive\": \"quiet\", \"requested_peak_v\": 3.770216890848248, \"peak_terminal_v\": 3.7467993946317995, \"peak_current_a\": 0.4683499243289749, \"mean_power_w\": [0.1928788585627846, 0.18653351679057562], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:quiet:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": -3.552713678800501e-15,
+     "detail": "{\"load\": \"8\", \"drive\": \"quiet\", \"requested_peak_v\": 3.770216890848248, \"peak_terminal_v\": 3.7467993946317995, \"peak_current_a\": 0.4683499243289749, \"mean_power_w\": [0.1928788585627846, 0.18653351679057562], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:normal:A": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.0,
+     "detail": "{\"load\": \"8\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.240398183895397, \"peak_current_a\": 1.4050497729869247, \"mean_power_w\": [1.7359097270648707, 1.6788016511152022], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:normal:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.0,
+     "detail": "{\"load\": \"8\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.240398183895397, \"peak_current_a\": 1.4050497729869247, \"mean_power_w\": [1.7359097270648707, 1.6788016511152022], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:near:A": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.0,
+     "detail": "{\"load\": \"8\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.480796367790795, \"peak_current_a\": 2.8100995459738494, \"mean_power_w\": [6.943638908259483, 6.715206604460809], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:near:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.0,
+     "detail": "{\"load\": \"8\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.480796367790795, \"peak_current_a\": 2.8100995459738494, \"mean_power_w\": [6.943638908259483, 6.715206604460809], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:high:A": {
+     "url": "audio/85fc6dcc7a5416f4ef532f30370b6164d1689077f2512c53ed54c7803d91945c.flac",
+     "bytes": 1156573,
+     "sha256": "85fc6dcc7a5416f4ef532f30370b6164d1689077f2512c53ed54c7803d91945c",
+     "frames": 264600,
+     "trim": 0.22246592437407475,
+     "detail": "{\"load\": \"8\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 22.627416997969526, \"peak_current_a\": 2.8284271247461903, \"mean_power_w\": [14.7697674456286, 14.349536073354155], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 166735, \"limited_fraction\": 0.03938373960695389, \"current_limited_scored\": 0, \"voltage_limited_scored\": 166735}"
+    },
+    "8:high:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": -5.329070518200751e-15,
+     "detail": "{\"load\": \"8\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 33.72119455168619, \"peak_current_a\": 4.215149318960774, \"mean_power_w\": [15.623187543585555, 15.1092148600361], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:very_high:A": {
+     "url": "audio/c64f41375b565f1957e5dc7c0e7eadfb6070cdf5f7240c0ec5c1853b1591a308.flac",
+     "bytes": 1173917,
+     "sha256": "c64f41375b565f1957e5dc7c0e7eadfb6070cdf5f7240c0ec5c1853b1591a308",
+     "frames": 264600,
+     "trim": 1.5585291149498532,
+     "detail": "{\"load\": \"8\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 22.627416997969526, \"peak_current_a\": 2.8284271247461903, \"mean_power_w\": [27.52304533010796, 27.053768705571763], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 898347, \"limited_fraction\": 0.21219458616780046, \"current_limited_scored\": 0, \"voltage_limited_scored\": 898347}"
+    },
+    "8:very_high:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 3.552713678800501e-15,
+     "detail": "{\"load\": \"8\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 54.328591222161094, \"peak_current_a\": 6.791073902770136, \"mean_power_w\": [40.552780012824556, 39.2186719052192], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "4:normal:A": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.053782770215627274,
+     "detail": "{\"load\": \"4\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.171013009920735, \"peak_current_a\": 2.7927532524801837, \"mean_power_w\": [3.429089775587203, 3.3162793475505237], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "4:normal:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.053782770215627274,
+     "detail": "{\"load\": \"4\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.171013009920735, \"peak_current_a\": 2.7927532524801837, \"mean_power_w\": [3.429089775587203, 3.3162793475505237], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "4:near:A": {
+     "url": "audio/838f188b6595328f2ecaeab6463248f60dedfcee4168fb603f7586e8c6966dc4.flac",
+     "bytes": 1151322,
+     "sha256": "838f188b6595328f2ecaeab6463248f60dedfcee4168fb603f7586e8c6966dc4",
+     "frames": 264600,
+     "trim": 0.05457846023597401,
+     "detail": "{\"load\": \"4\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 21.354156504062622, \"peak_current_a\": 5.338539126015656, \"mean_power_w\": [13.713397027286275, 13.262943520266461], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 3139, \"limited_fraction\": 0.0007414493575207861, \"current_limited_scored\": 0, \"voltage_limited_scored\": 3139}"
+    },
+    "4:near:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.053782770215627274,
+     "detail": "{\"load\": \"4\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.34202601984147, \"peak_current_a\": 5.585506504960367, \"mean_power_w\": [13.716359102348813, 13.265117390202095], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "4:high:A": {
+     "url": "audio/296c0167e80f9ed84dceba8f0a44fe9dd1624997c56b19db8a514ea47035c760.flac",
+     "bytes": 1158016,
+     "sha256": "296c0167e80f9ed84dceba8f0a44fe9dd1624997c56b19db8a514ea47035c760",
+     "frames": 264600,
+     "trim": 0.35762055886452426,
+     "detail": "{\"load\": \"4\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 21.354156504062622, \"peak_current_a\": 5.338539126015656, \"mean_power_w\": [28.586866282073647, 27.808050839286096], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 219556, \"limited_fraction\": 0.0518603552532124, \"current_limited_scored\": 0, \"voltage_limited_scored\": 219556}"
+    },
+    "4:high:B": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.053782770215627274,
+     "detail": "{\"load\": \"4\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 33.513039029762204, \"peak_current_a\": 8.378259757440551, \"mean_power_w\": [30.861807980280467, 29.846514127952783], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "4:very_high:A": {
+     "url": "audio/8f11ba859254c703b18df87f2e58115fe9448fcda9678f77cd1a7de4b24f26c5.flac",
+     "bytes": 1175928,
+     "sha256": "8f11ba859254c703b18df87f2e58115fe9448fcda9678f77cd1a7de4b24f26c5",
+     "frames": 264600,
+     "trim": 1.829909596690734,
+     "detail": "{\"load\": \"4\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 21.354156504062622, \"peak_current_a\": 5.338539126015656, \"mean_power_w\": [51.53345901576083, 50.71001648568011], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 1001058, \"limited_fraction\": 0.23645549886621314, \"current_limited_scored\": 0, \"voltage_limited_scored\": 1001058}"
+    },
+    "4:very_high:B": {
+     "url": "audio/29fba41704339467cd06dfdc3ab89d64aa28b186a215451a23044f066c21df16.flac",
+     "bytes": 1151255,
+     "sha256": "29fba41704339467cd06dfdc3ab89d64aa28b186a215451a23044f066c21df16",
+     "frames": 264600,
+     "trim": 0.05386915405833559,
+     "detail": "{\"load\": \"4\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 52.84694882393873, \"peak_current_a\": 13.211737205984683, \"mean_power_w\": [80.10564823884656, 77.4703763078364], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 616, \"limited_fraction\": 0.0001455026455026455, \"current_limited_scored\": 0, \"voltage_limited_scored\": 616}"
+    },
+    "demanding:normal:A": {
+     "url": "audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+     "bytes": 1151555,
+     "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+     "frames": 264600,
+     "trim": 0.03140104571162006,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.20063025086723, \"peak_current_a\": 3.4196814193955873, \"mean_power_w\": [2.8287354671666542, 2.666654459854988], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "demanding:normal:B": {
+     "url": "audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+     "bytes": 1151555,
+     "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+     "frames": 264600,
+     "trim": 0.03140104571162006,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.20063025086723, \"peak_current_a\": 3.4196814193955873, \"mean_power_w\": [2.8287354671666542, 2.666654459854988], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "demanding:near:A": {
+     "url": "audio/f61a6c85c863eef77d3f40bd3a389c7f6d8377053b57e25a9adc534cd1668a9f.flac",
+     "bytes": 1151582,
+     "sha256": "f61a6c85c863eef77d3f40bd3a389c7f6d8377053b57e25a9adc534cd1668a9f",
+     "frames": 264600,
+     "trim": 0.03196562946949477,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.26927368233252, \"peak_current_a\": 6.624010713049026, \"mean_power_w\": [11.313285140120309, 10.664784726657151], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 1789, \"limited_fraction\": 0.00042257180650037793, \"current_limited_scored\": 0, \"voltage_limited_scored\": 1789}"
+    },
+    "demanding:near:B": {
+     "url": "audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+     "bytes": 1151555,
+     "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+     "frames": 264600,
+     "trim": 0.03140104571162006,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.40126050173446, \"peak_current_a\": 6.839362838791175, \"mean_power_w\": [11.314941868666617, 10.666617839419953], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "demanding:high:A": {
+     "url": "audio/41689a871297f61ba1b0107b010550f3d4206d041ad8675cfdb6a1b55ad7734b.flac",
+     "bytes": 1157778,
+     "sha256": "41689a871297f61ba1b0107b010550f3d4206d041ad8675cfdb6a1b55ad7734b",
+     "frames": 264600,
+     "trim": 0.30659353646564735,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 22.801133444365874, \"peak_current_a\": 8.152532757869295, \"mean_power_w\": [23.767487573530964, 22.497838177693186], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 199343, \"limited_fraction\": 0.047085931594860166, \"current_limited_scored\": 0, \"voltage_limited_scored\": 199343}"
+    },
+    "demanding:high:B": {
+     "url": "audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+     "bytes": 1151555,
+     "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+     "frames": 264600,
+     "trim": 0.031401045711616504,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 33.60189075260169, \"peak_current_a\": 10.259044258186758, \"mean_power_w\": [25.458619204500465, 23.999890138694894], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "demanding:very_high:A": {
+     "url": "audio/fb710e18f5f7e36390a6ce32513daec91f7fede2a97d51c15b095b755730e34f.flac",
+     "bytes": 1175717,
+     "sha256": "fb710e18f5f7e36390a6ce32513daec91f7fede2a97d51c15b095b755730e34f",
+     "frames": 264600,
+     "trim": 1.7446563133881297,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 22.909635672597297, \"peak_current_a\": 9.349206249337001, \"mean_power_w\": [43.195788917315696, 41.3377175339882], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 22.768838354206835, \"current_limit_a\": 52.62332211009961, \"limited_scored\": 967721, \"limited_fraction\": 0.22858111300075587, \"current_limited_scored\": 0, \"voltage_limited_scored\": 967721}"
+    },
+    "demanding:very_high:B": {
+     "url": "audio/fb2c79ffe77b2ee0b53e99f3a84994e032e369f6a60f197815460395b05d2843.flac",
+     "bytes": 1151571,
+     "sha256": "fb2c79ffe77b2ee0b53e99f3a84994e032e369f6a60f197815460395b05d2843",
+     "frames": 264600,
+     "trim": 0.03171008992741342,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 54.136379545858276, \"peak_current_a\": 15.974028883335835, \"mean_power_w\": [66.07763164590206, 62.289282438040814], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 59.591752785096034, \"current_limit_a\": 64.29918892277519, \"limited_scored\": 894, \"limited_fraction\": 0.00021116780045351473, \"current_limited_scored\": 0, \"voltage_limited_scored\": 894}"
+    },
+    "8:quiet:C": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": -3.552713678800501e-15,
+     "detail": "{\"load\": \"8\", \"drive\": \"quiet\", \"requested_peak_v\": 3.770216890848248, \"peak_terminal_v\": 3.7467993946317995, \"peak_current_a\": 0.4683499243289749, \"mean_power_w\": [0.1928788585627846, 0.18653351679057562], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:normal:C": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.0,
+     "detail": "{\"load\": \"8\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.240398183895397, \"peak_current_a\": 1.4050497729869247, \"mean_power_w\": [1.7359097270648707, 1.6788016511152022], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:near:C": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.0,
+     "detail": "{\"load\": \"8\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.480796367790795, \"peak_current_a\": 2.8100995459738494, \"mean_power_w\": [6.943638908259483, 6.715206604460809], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:high:C": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": -5.329070518200751e-15,
+     "detail": "{\"load\": \"8\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 33.72119455168619, \"peak_current_a\": 4.215149318960774, \"mean_power_w\": [15.623187543585555, 15.1092148600361], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "8:very_high:C": {
+     "url": "audio/31b015b4b090d1794d6ea96487cf7bbb88912090e7d2bdd8118b4524fc4f2fc6.flac",
+     "bytes": 1154811,
+     "sha256": "31b015b4b090d1794d6ea96487cf7bbb88912090e7d2bdd8118b4524fc4f2fc6",
+     "frames": 264600,
+     "trim": 0.13875905419419343,
+     "detail": "{\"load\": \"8\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 38.98717737923586, \"peak_current_a\": 4.873397172404482, \"mean_power_w\": [39.15347172970748, 37.9835846393264], \"min_impedance_ohm\": 8.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 111726, \"limited_fraction\": 0.02639030612244898, \"current_limited_scored\": 0, \"voltage_limited_scored\": 111726}"
+    },
+    "4:normal:C": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.053782770215627274,
+     "detail": "{\"load\": \"4\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.171013009920735, \"peak_current_a\": 2.7927532524801837, \"mean_power_w\": [3.429089775587203, 3.3162793475505237], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "4:near:C": {
+     "url": "audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+     "bytes": 1151255,
+     "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+     "frames": 264600,
+     "trim": 0.053782770215627274,
+     "detail": "{\"load\": \"4\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.34202601984147, \"peak_current_a\": 5.585506504960367, \"mean_power_w\": [13.716359102348813, 13.265117390202095], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "4:high:C": {
+     "url": "audio/0b1aa19b690dbdf01279fe7fd32eeca2176593cd3f025ed4b2ae73ca10627294.flac",
+     "bytes": 1151254,
+     "sha256": "0b1aa19b690dbdf01279fe7fd32eeca2176593cd3f025ed4b2ae73ca10627294",
+     "frames": 264600,
+     "trim": 0.05379307202463668,
+     "detail": "{\"load\": \"4\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 33.2264954516723, \"peak_current_a\": 8.306623862918075, \"mean_power_w\": [30.861717105806413, 29.84645129597861], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 152, \"limited_fraction\": 3.5903250188964474e-05, \"current_limited_scored\": 0, \"voltage_limited_scored\": 152}"
+    },
+    "4:very_high:C": {
+     "url": "audio/dd1b7a036eef8732d3e83803647119aa668a15eaabdc8f7efff8dee3629085d8.flac",
+     "bytes": 1159142,
+     "sha256": "dd1b7a036eef8732d3e83803647119aa668a15eaabdc8f7efff8dee3629085d8",
+     "frames": 264600,
+     "trim": 0.4213294102441507,
+     "detail": "{\"load\": \"4\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 33.2264954516723, \"peak_current_a\": 8.306623862918075, \"mean_power_w\": [73.03008519354194, 71.10188195817598], \"min_impedance_ohm\": 4.0, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 260172, \"limited_fraction\": 0.06145408163265306, \"current_limited_scored\": 0, \"voltage_limited_scored\": 260172}"
+    },
+    "demanding:normal:C": {
+     "url": "audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+     "bytes": 1151555,
+     "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+     "frames": 264600,
+     "trim": 0.03140104571162006,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"normal\", \"requested_peak_v\": 11.310650672544744, \"peak_terminal_v\": 11.20063025086723, \"peak_current_a\": 3.4196814193955873, \"mean_power_w\": [2.8287354671666542, 2.666654459854988], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "demanding:near:C": {
+     "url": "audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+     "bytes": 1151555,
+     "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+     "frames": 264600,
+     "trim": 0.03140104571162006,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"near\", \"requested_peak_v\": 22.62130134508949, \"peak_terminal_v\": 22.40126050173446, \"peak_current_a\": 6.839362838791175, \"mean_power_w\": [11.314941868666617, 10.666617839419953], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 0, \"limited_fraction\": 0.0, \"current_limited_scored\": 0, \"voltage_limited_scored\": 0}"
+    },
+    "demanding:high:C": {
+     "url": "audio/711891f45d523c24aa8f2b6c0594ca963165bc79418f51802f74817d795ca544.flac",
+     "bytes": 1151569,
+     "sha256": "711891f45d523c24aa8f2b6c0594ca963165bc79418f51802f74817d795ca544",
+     "frames": 264600,
+     "trim": 0.031697357871835585,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"high\", \"requested_peak_v\": 33.93195201763423, \"peak_terminal_v\": 33.60189075260169, \"peak_current_a\": 9.864600659980091, \"mean_power_w\": [25.45679512033775, 23.997461800031466], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 757, \"limited_fraction\": 0.00017880763416477702, \"current_limited_scored\": 0, \"voltage_limited_scored\": 757}"
+    },
+    "demanding:very_high:C": {
+     "url": "audio/5c8285166e717969b08b337e3a174b8e46737cc6c86ab6e6abb531792a00c7a6.flac",
+     "bytes": 1157876,
+     "sha256": "5c8285166e717969b08b337e3a174b8e46737cc6c86ab6e6abb531792a00c7a6",
+     "frames": 264600,
+     "trim": 0.3207606044081244,
+     "detail": "{\"load\": \"demanding\", \"drive\": \"very_high\", \"requested_peak_v\": 54.6681449172996, \"peak_terminal_v\": 39.2495593043367, \"peak_current_a\": 12.274771733288755, \"mean_power_w\": [61.19811175448524, 57.99787164863294], \"min_impedance_ohm\": 3.0718375115271126, \"voltage_ceiling_v\": 39.23084723785608, \"current_limit_a\": 28.972143918166584, \"limited_scored\": 203362, \"limited_fraction\": 0.04803524187452759, \"current_limited_scored\": 0, \"voltage_limited_scored\": 203362}"
+    }
+   }
+  },
+  {
+   "id": "bass",
+   "title": "What about bass control?",
+   "question": "Does a higher damping factor give better bass?",
+   "purpose": "More bass and better-defined bass aren't necessarily the same thing. When somebody says a new amp tightened up the bottom end, what's actually changed?",
+   "how": "Speaker impedance changes with frequency. An amp's output impedance can affect how much voltage reaches the speaker at each frequency. Damping factor describes that relationship.",
+   "listen": "Compare the two versions before opening the reveal.",
+   "notice": "We're changing the signal sent to the speaker, not measuring how quickly the woofer stops moving. The room matters too.",
+   "stat": "Output impedance: 0.05 Ω versus 1 Ω; damping factors 160 and 8 respectively, referenced to 8 Ω.",
+   "technical": "The same frequency-dependent electrical speaker load is used in both versions. This is the effect on voltage delivered to the speaker, not a measurement of mechanical woofer decay or room bass.",
+   "method": "We connect the same passive speaker model (resistors, inductors and capacitors) to a voltage source with either 0.05 or 1 Ω of output resistance. Python calculates current and voltage throughout the music. Because the load varies with frequency, changing the resistance changes the voltage balance. The calculated speaker voltage is the audio; we don't add bass boost or woofer decay.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [
+    "1 Ω (DF 8 at 8 Ω)"
+   ],
+   "base": "0.05 Ω (DF 160 at 8 Ω)",
+   "reveal": [
+    {
+     "label": "Amp A · Higher damping factor (160)",
+     "description": "Lower amplifier output impedance (0.05 Ω), same frequency-dependent speaker load. Damping factor is quoted for 8 Ω."
+    },
+    {
+     "label": "Amp B · Lower damping factor (8)",
+     "description": "Higher amplifier output impedance (1 Ω), with damping factor quoted for 8 Ω. The speaker's changing impedance now changes the delivered voltage more across frequency. No simulated woofer ringing or room response."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Is a high damping factor worth buying an amp for?",
+      "text": "Lower output impedance means less change in the voltage sent to a speaker as its impedance varies. Circuit design, feedback and cable resistance matter. Yamaha lists damping factor 240 for the A-S501; Rotel lists 800 for the RB-1582 MkII. Those figures alone don't tell you which bass you'll prefer. Try moving your seat or speakers if the bass is boomy."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Yamaha A-S501 specifications",
+      "url": "https://usa.yamaha.com/audio/home-audio/products/hifi-components/a-s501/specs.html"
+     },
+     {
+      "label": "Rotel RB-1582 MkII construction and minimum speaker impedance",
+      "url": "https://rotel.com/en-apac/product/rb-1582-mkii"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "0.05 Ω (DF 160 at 8 Ω)": {
+     "url": "audio/c5e75cc51c2dfa8299f3a33ace08aaf4fc81f21ccaef7d83fffb8e09ad394940.flac",
+     "bytes": 1151561,
+     "sha256": "c5e75cc51c2dfa8299f3a33ace08aaf4fc81f21ccaef7d83fffb8e09ad394940",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "1 Ω (DF 8 at 8 Ω)": {
+     "url": "audio/c64fbf2a007e4b4a601512d7119b629bfb48b6cee5ef1441d147084039022733.flac",
+     "bytes": 1155809,
+     "sha256": "c64fbf2a007e4b4a601512d7119b629bfb48b6cee5ef1441d147084039022733",
+     "frames": 264600,
+     "trim": 1.4360179144821101
+    }
+   }
+  },
+  {
+   "id": "overload",
+   "title": "More watts and musical peaks",
+   "question": "Does more power mean better dynamics?",
+   "purpose": "A bigger amp might give you more punch if your current amp is running out of power on the loudest hits. But what if it can already play those hits cleanly?",
+   "how": "Even if you're only using a few watts on average, a drum hit or cannon blast can ask for a whole lot more for a moment. That's where headroom comes in. Those peaks are already in the recording; the amp has to be able to play them back.",
+   "listen": "Start at 0.5 W and compare the three amps. Increase the average power a step at a time. Try the other passages at the same power. Keep your own stereo at a comfortable level.",
+   "notice": "The watts here describe the simulated amp, not your stereo. We use short-burst power figures into a fixed 8 Ω load, not the amps' continuous ratings. These are simplified models, not recordings of the gear.",
+   "stat": "Fixed 8 Ω resistive load. Requested mean powers 0.5, 2, 5, 10 and 20 W, averaged across channels over each 12-second passage before limiting. Short-burst capability anchors 40, 100 and 281.5 W into 8 Ω. Corresponding peak voltage ceilings 25.30, 40.00 and 67.11 V. Same input waveform and drive within each comparison.",
+   "technical": "Peak sine-equivalent power = Vpeak²/(2R); instantaneous peak power = Vpeak²/R. A 10 ms burst doesn't establish the actual clipping shape, supply sag, shared stereo reserve, current protection or thermal response to music. The Brio's waveform triangulates at its 1% distortion threshold; our symmetric voltage ceiling doesn't reproduce that shape. Take On The Seas: original stereo masters, 6–18 s and 141–153 s. 1812 Overture: US Army Band, Colonel Thomas Rotondi Jr., 2005, 14:49–15:01; 44.1 kHz stereo Ogg Vorbis, not a verified lossless master. The finale contains sharp low-frequency transients; no artificial cannons or bass enhancement were added.",
+   "method": "Stereophile measured the original Rega Brio, Bryston B-60R and Rotel RB-991 with a 1 kHz burst: ten cycles on, forty off, one channel driven. We use their approximate 8 Ω burst powers of 40, 100 (rounded) and 281.5 W. In Python and SciPy, we reconstruct the music at 8× the sample rate, scale both channels to the requested mean power, and limit voltage at each amp's calculated peak ceiling. We remove the simulated drive scale and match loudness with constant gain. No compressor or extra dynamics are added.",
+   "validation": "All 45 states passed 4×/8× residual convergence, decoded-file, level and peak checks. At 0.5 W all three amps produce identical files within each passage. Simulated power doesn't raise your playback volume. Electrical results aren't listening scores.",
+   "mode": "musiccontext",
+   "controls": {
+    "passages": [
+     [
+      "seas_sparse",
+      "Take On The Seas · opening"
+     ],
+     [
+      "seas_dense",
+      "Take On The Seas · full band"
+     ],
+     [
+      "army_1812",
+      "1812 Overture · finale"
+     ]
+    ],
+    "powers": [
+     "0.5",
+     "2",
+     "5",
+     "10",
+     "20"
+    ],
+    "amps": [
+     [
+      "A",
+      "40 W burst"
+     ],
+     [
+      "C",
+      "100 W burst"
+     ],
+     [
+      "B",
+      "281.5 W burst"
+     ]
+    ],
+    "versions": [
+     [
+      "0.5_A",
+      "0.5 W average · 40.0 W burst"
+     ],
+     [
+      "0.5_C",
+      "0.5 W average · 100.0 W burst"
+     ],
+     [
+      "0.5_B",
+      "0.5 W average · 281.5 W burst"
+     ],
+     [
+      "2_A",
+      "2 W average · 40.0 W burst"
+     ],
+     [
+      "2_C",
+      "2 W average · 100.0 W burst"
+     ],
+     [
+      "2_B",
+      "2 W average · 281.5 W burst"
+     ],
+     [
+      "5_A",
+      "5 W average · 40.0 W burst"
+     ],
+     [
+      "5_C",
+      "5 W average · 100.0 W burst"
+     ],
+     [
+      "5_B",
+      "5 W average · 281.5 W burst"
+     ],
+     [
+      "10_A",
+      "10 W average · 40.0 W burst"
+     ],
+     [
+      "10_C",
+      "10 W average · 100.0 W burst"
+     ],
+     [
+      "10_B",
+      "10 W average · 281.5 W burst"
+     ],
+     [
+      "20_A",
+      "20 W average · 40.0 W burst"
+     ],
+     [
+      "20_C",
+      "20 W average · 100.0 W burst"
+     ],
+     [
+      "20_B",
+      "20 W average · 281.5 W burst"
+     ]
+    ]
+   },
+   "teaching": [],
+   "base": "seas_sparse:0.5_A",
+   "reveal": [
+    {
+     "label": "40 W burst example",
+     "description": "Based on the original Rega Brio short one-channel 8 Ω burst measurement. A simplified 25.30 V peak limit."
+    },
+    {
+     "label": "100 W burst example",
+     "description": "Based on the Bryston B-60R short one-channel 8 Ω burst measurement, rounded to 100 W. A 40 V peak limit."
+    },
+    {
+     "label": "281.5 W burst example",
+     "description": "Based on the Rotel RB-991 short one-channel 8 Ω burst measurement. A 67.11 V peak limit."
+    },
+    {
+     "label": "Average power versus peaks",
+     "description": "Same mean requested watts per channel across the three passages; the music retains its own crest factor. No assumption that a given peak is audible."
+    },
+    {
+     "label": "What you hear",
+     "description": "Calculated terminal waveform at comparable playback loudness, not a simulation of loudspeaker SPL. Keep level differences restores only the constant matching gain."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "How much power does music ask for?",
+      "text": "A 10 dB crest factor means the instantaneous peak power is 10 times the average; 15 dB means roughly 32 times. A 40 W sine-burst rating is equivalent to 80 W instantaneous peak into the same resistive load. Even a few average watts can use up an amp's reserve."
+     },
+     {
+      "heading": "Why the 1812 Overture is a useful example",
+      "text": "This 1812 finale excerpt has a crest factor of about 20.1 dB. At 5 W average into 8 Ω, the peak is equivalent to a 256 W sine wave. The two Take On The Seas passages need about 86 W and 24 W. Instantaneous peak watts are twice those figures. This is about these recordings, not classical music in general."
+     },
+     {
+      "heading": "Why use burst power?",
+      "text": "A continuous power rating doesn't necessarily tell you what the amp can do for a few milliseconds. Stereophile measured these single-channel 8 Ω figures: Rega Brio 33 W continuous / 40 W burst; Bryston B-60R 67 W / just over 100 W; Rotel RB-991 238.7 W / 281.5 W. Different amps have different short-term reserve."
+     },
+     {
+      "heading": "Do you need the larger amp?",
+      "text": "It depends on how loud you listen, how far away you sit, your speakers and your music. If the amp can already play every peak cleanly, more power won't add dynamics at the same volume. See Matching amps and speakers for the effect of a difficult load."
+     },
+     {
+      "heading": "How loud is 20 watts per channel, really?",
+      "text": "Say you've got two speakers rated at 88 dB (1 W at 1 metre), and you're sitting about ten feet (3 m) away. At 20 W average per channel, you'd get roughly 94.5 dB average SPL. That's quite loud for sustained listening. With 85 dB speakers it's about 91.5 dB; with 91 dB speakers, 97.5 dB. At 2 W, take off 10 dB; at 0.5 W, about 16 dB. At 20 W per channel, estimated average SPL at 1, 2, 3 and 4 metres respectively: 85 dB sensitivity: 101.0 dB, 95.0 dB, 91.5 dB, 89.0 dB. 88 dB sensitivity: 104.0 dB, 98.0 dB, 94.5 dB, 92.0 dB. 91 dB sensitivity: 107.0 dB, 101.0 dB, 97.5 dB, 95.0 dB. These estimates assume free-field distance loss and +3 dB for two speakers: sensitivity + 10 log10(watts) − 20 log10(metres) + 3 dB. Room reflections, placement, directivity, frequency response, channel correlation and compression change the result. These aren't measured dBA exposure levels or listening recommendations. A 2.83 V/1 m rating equals 1 W/1 m into 8 Ω; into a fixed 4 Ω load that's 2 W, or about 3 dB higher than the 1 W rating. Real speaker impedance varies."
+     },
+     {
+      "heading": "What is 20 watts asking of the amplifier?",
+      "text": "Into 8 Ω, 20 W average per channel means about 12.65 V RMS and 1.58 A RMS (averaged across the two channels over 12 seconds, before limiting). That's 40 W average output in total, not power from the wall. Now look at what the music asks for on its loudest peaks: Take On The Seas — full band: 95.1 W sine-equivalent peak, 39.0 V peak and 4.87 A peak (instantaneous peak power 190 W). Take On The Seas — opening: 343.7 W sine-equivalent peak, 74.2 V peak and 9.27 A peak (instantaneous peak power 687 W). 1812 Overture — finale: 1024.9 W sine-equivalent peak, 128.1 V peak and 16.01 A peak (instantaneous peak power 2050 W). Those are momentary requests, not continuous requirements. The sine-equivalent number (Vpeak²/2R) lets us compare with the 40, 100 and 281.5 W burst ratings. Instantaneous power (Vpeak²/R) is twice that. An amp can run out of room on a hit long before average power reaches its rating. Real amps may respond differently to music, stereo loads or reactive speakers."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Rega Brio original independent burst measurements",
+      "url": "https://www.stereophile.com/content/rega-brio-integrated-amplifier-measurements"
+     },
+     {
+      "label": "Bryston B-60R independent burst measurements",
+      "url": "https://www.stereophile.com/content/bryston-b-60r-integrated-amplifier-measurements"
+     },
+     {
+      "label": "Rotel RB-991 independent burst measurements",
+      "url": "https://www.stereophile.com/content/rotel-rb-991-power-amplifier-measurements"
+     },
+     {
+      "label": "1812 Overture — United States Army Band, 2005 (Wikimedia source and rights)",
+      "url": "https://commons.wikimedia.org/wiki/File:1812_Overture.ogg"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "seas_sparse:0.5_A": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 11.725177319712719, \"delivered_peak_v\": 11.725177319712719, \"peak_sine_equiv_w\": 8.592486448669096, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:0.5_C": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 11.725177319712719, \"delivered_peak_v\": 11.725177319712719, \"peak_sine_equiv_w\": 8.592486448669096, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:0.5_B": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 11.725177319712719, \"delivered_peak_v\": 11.725177319712719, \"peak_sine_equiv_w\": 8.592486448669096, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:2_A": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 23.450354639425438, \"delivered_peak_v\": 23.450354639425438, \"peak_sine_equiv_w\": 34.36994579467638, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:2_C": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 23.450354639425438, \"delivered_peak_v\": 23.450354639425438, \"peak_sine_equiv_w\": 34.36994579467638, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:2_B": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 23.450354639425438, \"delivered_peak_v\": 23.450354639425438, \"peak_sine_equiv_w\": 34.36994579467638, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:5_A": {
+     "url": "audio/5690fce3767f3554638f24b26f90a0700d5fc80eef2764d3390b72d598a72aac.flac",
+     "bytes": 2101548,
+     "sha256": "5690fce3767f3554638f24b26f90a0700d5fc80eef2764d3390b72d598a72aac",
+     "frames": 529200,
+     "trim": 0.012152390258843404,
+     "detail": "{\"requested_mean_w\": 5.000000000000002, \"delivered_mean_w\": 4.986425064170148, \"requested_peak_v\": 37.07826629964049, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 85.92486448669098, \"burst_w\": 40.0, \"limited_fraction\": 0.0006652730536659108, \"limited_samples\": 5633, \"crest_db\": 15.361788472058462, \"peak_loss_db\": -3.320588645499215}"
+    },
+    "seas_sparse:5_C": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": -1.3322676295501878e-15,
+     "detail": "{\"requested_mean_w\": 5.000000000000002, \"delivered_mean_w\": 5.000000000000002, \"requested_peak_v\": 37.07826629964049, \"delivered_peak_v\": 37.07826629964049, \"peak_sine_equiv_w\": 85.92486448669098, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:5_B": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": -1.3322676295501878e-15,
+     "detail": "{\"requested_mean_w\": 5.000000000000002, \"delivered_mean_w\": 5.000000000000002, \"requested_peak_v\": 37.07826629964049, \"delivered_peak_v\": 37.07826629964049, \"peak_sine_equiv_w\": 85.92486448669098, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:10_A": {
+     "url": "audio/09fd4d80d7f22b6ecb8965d43d285ab2534f46adb6bcf1507efddcb4fc72a4af.flac",
+     "bytes": 2116780,
+     "sha256": "09fd4d80d7f22b6ecb8965d43d285ab2534f46adb6bcf1507efddcb4fc72a4af",
+     "frames": 529200,
+     "trim": 0.12599864409292127,
+     "detail": "{\"requested_mean_w\": 10.000000000000004, \"delivered_mean_w\": 9.719874192359825, \"requested_peak_v\": 52.436587070232854, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 171.84972897338196, \"burst_w\": 40.0, \"limited_fraction\": 0.009411848072562358, \"limited_samples\": 79692, \"crest_db\": 15.361788472058462, \"peak_loss_db\": -6.3308886021390265}"
+    },
+    "seas_sparse:10_C": {
+     "url": "audio/abc87a0b5444c527001de8eeb98b30749a2f3e36c7de9af957496cc651bdf23c.flac",
+     "bytes": 2100581,
+     "sha256": "abc87a0b5444c527001de8eeb98b30749a2f3e36c7de9af957496cc651bdf23c",
+     "frames": 529200,
+     "trim": 0.004713822270505208,
+     "detail": "{\"requested_mean_w\": 10.000000000000004, \"delivered_mean_w\": 9.989608985891637, \"requested_peak_v\": 52.436587070232854, \"delivered_peak_v\": 40.0, \"peak_sine_equiv_w\": 171.84972897338196, \"burst_w\": 100.0, \"limited_fraction\": 0.00025427532123960695, \"limited_samples\": 2153, \"crest_db\": 15.361788472058462, \"peak_loss_db\": -2.3514885154186507}"
+    },
+    "seas_sparse:10_B": {
+     "url": "audio/3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8.flac",
+     "bytes": 2099700,
+     "sha256": "3dddbb6dcd9b05b560ee569b9dc0f1f3d8a31891df468fc70dd47cb0044619b8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 10.000000000000004, \"delivered_mean_w\": 10.000000000000004, \"requested_peak_v\": 52.436587070232854, \"delivered_peak_v\": 52.436587070232854, \"peak_sine_equiv_w\": 171.84972897338196, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "seas_sparse:20_A": {
+     "url": "audio/917025691f610503bc4cbafa9f198382891af14937693707291bafe17737f734.flac",
+     "bytes": 2150783,
+     "sha256": "917025691f610503bc4cbafa9f198382891af14937693707291bafe17737f734",
+     "frames": 529200,
+     "trim": 0.5834800087989365,
+     "detail": "{\"requested_mean_w\": 20.000000000000007, \"delivered_mean_w\": 17.53747839458255, \"requested_peak_v\": 74.15653259928098, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 343.6994579467639, \"burst_w\": 40.0, \"limited_fraction\": 0.05116071428571429, \"limited_samples\": 433188, \"crest_db\": 15.361788472058462, \"peak_loss_db\": -9.341188558778839}"
+    },
+    "seas_sparse:20_C": {
+     "url": "audio/7a70e849f6eeab147bb845083f44e3fd0da12a9550950a9d524a27251346cb45.flac",
+     "bytes": 2109538,
+     "sha256": "7a70e849f6eeab147bb845083f44e3fd0da12a9550950a9d524a27251346cb45",
+     "frames": 529200,
+     "trim": 0.0650825724242794,
+     "detail": "{\"requested_mean_w\": 20.000000000000007, \"delivered_mean_w\": 19.708640187575522, \"requested_peak_v\": 74.15653259928098, \"delivered_peak_v\": 40.0, \"peak_sine_equiv_w\": 343.6994579467639, \"burst_w\": 100.0, \"limited_fraction\": 0.004633881330309902, \"limited_samples\": 39236, \"crest_db\": 15.361788472058462, \"peak_loss_db\": -5.361788472058462}"
+    },
+    "seas_sparse:20_B": {
+     "url": "audio/d4eaf9d28c0acd69c05b1dbab469c81014e0840c73eab56a687be7597643d4da.flac",
+     "bytes": 2099909,
+     "sha256": "d4eaf9d28c0acd69c05b1dbab469c81014e0840c73eab56a687be7597643d4da",
+     "frames": 529200,
+     "trim": 0.0004501816162947314,
+     "detail": "{\"requested_mean_w\": 20.000000000000007, \"delivered_mean_w\": 19.99810912570571, \"requested_peak_v\": 74.15653259928098, \"delivered_peak_v\": 67.11184694225007, \"peak_sine_equiv_w\": 343.6994579467639, \"burst_w\": 281.5, \"limited_fraction\": 3.9918745275888136e-05, \"limited_samples\": 338, \"crest_db\": 15.361788472058462, \"peak_loss_db\": -0.8670044801848129}"
+    },
+    "seas_dense:0.5_A": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 6.166055946377484, \"delivered_peak_v\": 6.166055946377484, \"peak_sine_equiv_w\": 2.376265370866071, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:0.5_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 6.166055946377484, \"delivered_peak_v\": 6.166055946377484, \"peak_sine_equiv_w\": 2.376265370866071, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:0.5_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 6.166055946377484, \"delivered_peak_v\": 6.166055946377484, \"peak_sine_equiv_w\": 2.376265370866071, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:2_A": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 12.332111892754968, \"delivered_peak_v\": 12.332111892754968, \"peak_sine_equiv_w\": 9.505061483464283, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:2_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 12.332111892754968, \"delivered_peak_v\": 12.332111892754968, \"peak_sine_equiv_w\": 9.505061483464283, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:2_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 12.332111892754968, \"delivered_peak_v\": 12.332111892754968, \"peak_sine_equiv_w\": 9.505061483464283, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:5_A": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": -1.7763568394002505e-15,
+     "detail": "{\"requested_mean_w\": 5.0, \"delivered_mean_w\": 5.0, \"requested_peak_v\": 19.49878097057791, \"delivered_peak_v\": 19.49878097057791, \"peak_sine_equiv_w\": 23.762653708660704, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:5_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": -1.7763568394002505e-15,
+     "detail": "{\"requested_mean_w\": 5.0, \"delivered_mean_w\": 5.0, \"requested_peak_v\": 19.49878097057791, \"delivered_peak_v\": 19.49878097057791, \"peak_sine_equiv_w\": 23.762653708660704, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:5_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": -1.7763568394002505e-15,
+     "detail": "{\"requested_mean_w\": 5.0, \"delivered_mean_w\": 5.0, \"requested_peak_v\": 19.49878097057791, \"delivered_peak_v\": 19.49878097057791, \"peak_sine_equiv_w\": 23.762653708660704, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:10_A": {
+     "url": "audio/cf260ffdf77d0bbecb29821dc1a6762ea04bfca65176953050e4edc4fa157cc5.flac",
+     "bytes": 2236502,
+     "sha256": "cf260ffdf77d0bbecb29821dc1a6762ea04bfca65176953050e4edc4fa157cc5",
+     "frames": 529200,
+     "trim": 0.004129515009776874,
+     "detail": "{\"requested_mean_w\": 10.0, \"delivered_mean_w\": 9.989996789697038, \"requested_peak_v\": 27.575440498333705, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 47.525307417321415, \"burst_w\": 40.0, \"limited_fraction\": 0.0019322798563869991, \"limited_samples\": 16361, \"crest_db\": 9.779549304432194, \"peak_loss_db\": -0.7486494345127587}"
+    },
+    "seas_dense:10_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 3.9968028886505635e-15,
+     "detail": "{\"requested_mean_w\": 10.0, \"delivered_mean_w\": 10.0, \"requested_peak_v\": 27.575440498333705, \"delivered_peak_v\": 27.575440498333705, \"peak_sine_equiv_w\": 47.525307417321415, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:10_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 3.9968028886505635e-15,
+     "detail": "{\"requested_mean_w\": 10.0, \"delivered_mean_w\": 10.0, \"requested_peak_v\": 27.575440498333705, \"delivered_peak_v\": 27.575440498333705, \"peak_sine_equiv_w\": 47.525307417321415, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:20_A": {
+     "url": "audio/d99b5e2a0d12e6027532f04569ee44f43053614138664001c84fda7c32f21598.flac",
+     "bytes": 2247319,
+     "sha256": "d99b5e2a0d12e6027532f04569ee44f43053614138664001c84fda7c32f21598",
+     "frames": 529200,
+     "trim": 0.25830531753201313,
+     "detail": "{\"requested_mean_w\": 20.0, \"delivered_mean_w\": 18.782189405454755, \"requested_peak_v\": 38.99756194115582, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 95.05061483464281, \"burst_w\": 40.0, \"limited_fraction\": 0.04452062074829932, \"limited_samples\": 376965, \"crest_db\": 9.779549304432194, \"peak_loss_db\": -3.7589493911525693}"
+    },
+    "seas_dense:20_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": -1.7763568394002505e-15,
+     "detail": "{\"requested_mean_w\": 20.0, \"delivered_mean_w\": 20.0, \"requested_peak_v\": 38.99756194115582, \"delivered_peak_v\": 38.99756194115582, \"peak_sine_equiv_w\": 95.05061483464281, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "seas_dense:20_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": -1.7763568394002505e-15,
+     "detail": "{\"requested_mean_w\": 20.0, \"delivered_mean_w\": 20.0, \"requested_peak_v\": 38.99756194115582, \"delivered_peak_v\": 38.99756194115582, \"peak_sine_equiv_w\": 95.05061483464281, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "army_1812:0.5_A": {
+     "url": "audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+     "bytes": 1558879,
+     "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 20.247224070873404, \"delivered_peak_v\": 20.247224070873404, \"peak_sine_equiv_w\": 25.621880161009713, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 20.106709869002305, \"peak_loss_db\": 0.0}"
+    },
+    "army_1812:0.5_C": {
+     "url": "audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+     "bytes": 1558879,
+     "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 20.247224070873404, \"delivered_peak_v\": 20.247224070873404, \"peak_sine_equiv_w\": 25.621880161009713, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 20.106709869002305, \"peak_loss_db\": 0.0}"
+    },
+    "army_1812:0.5_B": {
+     "url": "audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+     "bytes": 1558879,
+     "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 20.247224070873404, \"delivered_peak_v\": 20.247224070873404, \"peak_sine_equiv_w\": 25.621880161009713, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 20.106709869002305, \"peak_loss_db\": 0.0}"
+    },
+    "army_1812:2_A": {
+     "url": "audio/d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532.flac",
+     "bytes": 1574099,
+     "sha256": "d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532",
+     "frames": 529200,
+     "trim": 0.026307213290399645,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 1.9849672117070458, \"requested_peak_v\": 40.49444814174681, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 102.48752064403885, \"burst_w\": 40.0, \"limited_fraction\": 0.0006167328042328042, \"limited_samples\": 5222, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -4.086109955722684}"
+    },
+    "army_1812:2_C": {
+     "url": "audio/cf3fa38881dd8fdff24137a0feffda46124620a9f8d21263b5709294b147e085.flac",
+     "bytes": 1559334,
+     "sha256": "cf3fa38881dd8fdff24137a0feffda46124620a9f8d21263b5709294b147e085",
+     "frames": 529200,
+     "trim": 7.812699686304825e-06,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 1.9999969629714236, \"requested_peak_v\": 40.49444814174681, \"delivered_peak_v\": 40.0, \"peak_sine_equiv_w\": 102.48752064403885, \"burst_w\": 100.0, \"limited_fraction\": 9.448223733938019e-07, \"limited_samples\": 8, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -0.10670986900230779}"
+    },
+    "army_1812:2_B": {
+     "url": "audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+     "bytes": 1558879,
+     "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 40.49444814174681, \"delivered_peak_v\": 40.49444814174681, \"peak_sine_equiv_w\": 102.48752064403885, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 20.106709869002305, \"peak_loss_db\": 0.0}"
+    },
+    "army_1812:5_A": {
+     "url": "audio/fc226fa46a80cfe7c7e8978ce0158ab9473810a56540c43163f81f21748f41f0.flac",
+     "bytes": 1619822,
+     "sha256": "fc226fa46a80cfe7c7e8978ce0158ab9473810a56540c43163f81f21748f41f0",
+     "frames": 529200,
+     "trim": 0.17552677097229408,
+     "detail": "{\"requested_mean_w\": 5.0, \"delivered_mean_w\": 4.716691291922718, \"requested_peak_v\": 64.02734435974644, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 256.2188016100971, \"burst_w\": 40.0, \"limited_fraction\": 0.004987835411942555, \"limited_samples\": 42233, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -8.065510042443059}"
+    },
+    "army_1812:5_C": {
+     "url": "audio/d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532.flac",
+     "bytes": 1574099,
+     "sha256": "d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532",
+     "frames": 529200,
+     "trim": 0.02630721329036323,
+     "detail": "{\"requested_mean_w\": 5.0, \"delivered_mean_w\": 4.962418029267615, \"requested_peak_v\": 64.02734435974644, \"delivered_peak_v\": 40.0, \"peak_sine_equiv_w\": 256.2188016100971, \"burst_w\": 100.0, \"limited_fraction\": 0.0006167328042328042, \"limited_samples\": 5222, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -4.086109955722684}"
+    },
+    "army_1812:5_B": {
+     "url": "audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+     "bytes": 1558879,
+     "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+     "frames": 529200,
+     "trim": 1.6431300764452317e-14,
+     "detail": "{\"requested_mean_w\": 5.0, \"delivered_mean_w\": 5.0, \"requested_peak_v\": 64.02734435974644, \"delivered_peak_v\": 64.02734435974644, \"peak_sine_equiv_w\": 256.2188016100971, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 20.106709869002305, \"peak_loss_db\": 0.0}"
+    },
+    "army_1812:10_A": {
+     "url": "audio/7f43289ae9cfd42f622d0b11b73ae46e0dda6c1723c24d457c4fd52c9b8577f8.flac",
+     "bytes": 1759267,
+     "sha256": "7f43289ae9cfd42f622d0b11b73ae46e0dda6c1723c24d457c4fd52c9b8577f8",
+     "frames": 529200,
+     "trim": 0.3992943674513416,
+     "detail": "{\"requested_mean_w\": 10.0, \"delivered_mean_w\": 8.763687549778432, \"requested_peak_v\": 90.5483387562859, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 512.4376032201942, \"burst_w\": 40.0, \"limited_fraction\": 0.0147942649281935, \"limited_samples\": 125266, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -11.075809999082871}"
+    },
+    "army_1812:10_C": {
+     "url": "audio/b3f60f043ea8bda0a8508229eefbc3ad135fe6fad2651345fde7b35e016b2497.flac",
+     "bytes": 1593269,
+     "sha256": "b3f60f043ea8bda0a8508229eefbc3ad135fe6fad2651345fde7b35e016b2497",
+     "frames": 529200,
+     "trim": 0.1255488953846684,
+     "detail": "{\"requested_mean_w\": 10.0, \"delivered_mean_w\": 9.599666743264514, \"requested_peak_v\": 90.5483387562859, \"delivered_peak_v\": 40.0, \"peak_sine_equiv_w\": 512.4376032201942, \"burst_w\": 100.0, \"limited_fraction\": 0.00344281462585034, \"limited_samples\": 29151, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -7.096409912362494}"
+    },
+    "army_1812:10_B": {
+     "url": "audio/2a9cf627861d59c51222c023922773028f7aaaf13db043b92a7834eaebd07b0b.flac",
+     "bytes": 1570241,
+     "sha256": "2a9cf627861d59c51222c023922773028f7aaaf13db043b92a7834eaebd07b0b",
+     "frames": 529200,
+     "trim": 0.0068223988873170605,
+     "detail": "{\"requested_mean_w\": 10.0, \"delivered_mean_w\": 9.982150756169636, \"requested_peak_v\": 90.5483387562859, \"delivered_peak_v\": 67.11184694225007, \"peak_sine_equiv_w\": 512.4376032201942, \"burst_w\": 281.5, \"limited_fraction\": 0.00017833522297808012, \"limited_samples\": 1510, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -2.6016259204888446}"
+    },
+    "army_1812:20_A": {
+     "url": "audio/1069de05a7a32705c25b5921e0886291fca4ff366c0a40558223e9c120775ce1.flac",
+     "bytes": 1928636,
+     "sha256": "1069de05a7a32705c25b5921e0886291fca4ff366c0a40558223e9c120775ce1",
+     "frames": 529200,
+     "trim": 0.8727860292581857,
+     "detail": "{\"requested_mean_w\": 20.0, \"delivered_mean_w\": 15.366205229375709, \"requested_peak_v\": 128.05468871949287, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 1024.8752064403884, \"burst_w\": 40.0, \"limited_fraction\": 0.04909486016628874, \"limited_samples\": 415696, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -14.086109955722684}"
+    },
+    "army_1812:20_C": {
+     "url": "audio/fc68ad622adda8df408fb6ffba7d19a951c13f54246cac736519e1ba1ee5a497.flac",
+     "bytes": 1700671,
+     "sha256": "fc68ad622adda8df408fb6ffba7d19a951c13f54246cac736519e1ba1ee5a497",
+     "frames": 529200,
+     "trim": 0.3115590890123072,
+     "detail": "{\"requested_mean_w\": 20.0, \"delivered_mean_w\": 18.015491672748816, \"requested_peak_v\": 128.05468871949287, \"delivered_peak_v\": 40.0, \"peak_sine_equiv_w\": 1024.8752064403884, \"burst_w\": 100.0, \"limited_fraction\": 0.01017750850340136, \"limited_samples\": 86175, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -10.106709869002305}"
+    },
+    "army_1812:20_B": {
+     "url": "audio/bc220428fe37924f5bef50d797157260fa063b51683a9d706488149a3c57bf57.flac",
+     "bytes": 1578221,
+     "sha256": "bc220428fe37924f5bef50d797157260fa063b51683a9d706488149a3c57bf57",
+     "frames": 529200,
+     "trim": 0.06510372737545733,
+     "detail": "{\"requested_mean_w\": 20.0, \"delivered_mean_w\": 19.601280894706303, \"requested_peak_v\": 128.05468871949287, \"delivered_peak_v\": 67.11184694225007, \"peak_sine_equiv_w\": 1024.8752064403884, \"burst_w\": 281.5, \"limited_fraction\": 0.0016974914965986394, \"limited_samples\": 14373, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -5.611925877128659}"
+    }
+   }
+  },
+  {
+   "id": "stereo",
+   "title": "That imaginary stage",
+   "question": "Can electronics change soundstage or imaging?",
+   "purpose": "There are only two speakers, yet you can picture a singer between them and instruments spread out on either side. Can the electronics affect how well you can place those instruments?",
+   "how": "A small difference in left and right volume, or a little signal leaking between channels, can change the stereo image.",
+   "listen": "Compare the original with each of the other versions.",
+   "notice": "These are two possible causes, not an explanation for every difference in soundstage.",
+   "stat": "Right-channel level reduction: 0.6 dB. Separate cross-channel leakage example: −20 dB in each direction.",
+   "technical": "The same stereo recording is used for both changes. The leakage example is deliberately strong; neither reproduces a particular component's acoustic soundstage.",
+   "method": "In Python, one version reduces the right channel by 0.6 dB. The other mixes one tenth of each channel's amplitude (−20 dB) into the opposite channel. Both start with the same stereo recording. These are direct signal changes, not a model of a particular amp or room.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [
+    "Strong channel leakage"
+   ],
+   "base": "Original stereo",
+   "reveal": [
+    {
+     "label": "Original stereo",
+     "description": "Unchanged left and right channels."
+    },
+    {
+     "label": "Right side a little quieter (0.6 dB)",
+     "description": "Only the right channel was turned down by 0.6 dB before matching."
+    },
+    {
+     "label": "Left and right mixed together a little",
+     "description": "A little of each channel was mixed into the opposite channel at -20 dB. This is a deliberately strong example of crosstalk."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "What would you check at home?",
+      "text": "Unequal channel levels or leakage between channels can change the stereo image. Check balance, speaker placement and whether you're sitting equally far from each speaker before replacing gear. NAD lists channel separation above 70 dB at 1 kHz for the C 316BEE V2; our −20 dB leakage example is much stronger."
+     }
+    ],
+    "sources": [
+     {
+      "label": "NAD C 316BEE V2 specifications",
+      "url": "https://nadelectronics.com/products/c-316bee-v2-stereo-integrated-amplifier"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "Original stereo": {
+     "url": "audio/326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff.flac",
+     "bytes": 1151247,
+     "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "One channel 0.6 dB lower": {
+     "url": "audio/3a98243048c20859bdbc62dfb56584798b95ae2653677a96672b74335e9d0227.flac",
+     "bytes": 1150777,
+     "sha256": "3a98243048c20859bdbc62dfb56584798b95ae2653677a96672b74335e9d0227",
+     "frames": 264600,
+     "trim": 0.28381092635791116
+    },
+    "Strong channel leakage": {
+     "url": "audio/4da7877834c19a789ebc59a8024622d945b816138f4b7727057911a70702a68a.flac",
+     "bytes": 1143748,
+     "sha256": "4da7877834c19a789ebc59a8024622d945b816138f4b7727057911a70702a68a",
+     "frames": 264600,
+     "trim": -0.6324845102090855
+    }
+   }
+  },
+  {
+   "id": "start",
+   "title": "A little extra volume",
+   "question": "Could one piece of equipment just be slightly louder?",
+   "purpose": "Two pieces of gear might sound different simply because one is a little louder.",
+   "how": "The same volume knob position doesn't necessarily give you the same listening level.",
+   "listen": "Compare at Equal loudness first. Then select Keep level differences and try again without touching your own volume.",
+   "notice": "Only the level changes. No extra detail has been added to the recording.",
+   "stat": "One constant 0.5 dB gain difference.",
+   "technical": "Equal loudness removes the gain difference apart from digital rounding. Keep level differences restores it. Nothing else changes.",
+   "method": "We multiply the samples by the gain ratio for 0.5 dB (about 1.059). Equal loudness removes that gain, and Keep level differences restores it. No change to waveform shape, frequency balance, distortion or stereo.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "buttons",
+   "controls": null,
+   "teaching": [],
+   "base": "Original",
+   "reveal": [
+    {
+     "label": "Original volume",
+     "description": "The unaltered reference version."
+    },
+    {
+     "label": "0.5 dB louder",
+     "description": "Exactly the same music with a small constant gain increase. Equal loudness removes that difference apart from export rounding; Keep level differences restores it."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Why might one CD player or DAC seem louder?",
+      "text": "DACs and CD players can have different output levels, and amps can have different input sensitivities. That's not necessarily a fault. Match the actual volume before comparing. If a receiver has room correction or bass settings enabled, those are separate changes."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Yamaha CD-S303 specifications",
+      "url": "https://usa.yamaha.com/audio/home-audio/products/hifi-components/cd-s303/specs.html"
+     },
+     {
+      "label": "NAD C 316BEE V2 specifications",
+      "url": "https://nadelectronics.com/products/c-316bee-v2-stereo-integrated-amplifier"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "Original": {
+     "url": "audio/326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff.flac",
+     "bytes": 1151247,
+     "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "0.5 dB louder": {
+     "url": "audio/326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff.flac",
+     "bytes": 1151247,
+     "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
+     "frames": 264600,
+     "trim": -0.5000000000000036
+    }
+   }
+  },
+  {
+   "id": "mask",
+   "title": "Same change, different music",
+   "question": "Why can I hear it on one song but not another?",
+   "purpose": "Maybe you heard a difference on an acoustic track, then put on something busier and couldn't pick it out.",
+   "how": "One sound can cover up another. That's masking. The music itself can affect how easy a change is to hear.",
+   "listen": "Compare A with another letter on the opening of Take On The Seas. Try those same two letters on the full-band passage and Karma. Open the reveal afterwards.",
+   "notice": "You might hear a difference more easily on one passage. That doesn't prove masking alone is responsible.",
+   "stat": "Three 12-second excerpts from finished stereo masters. Reference levels aligned across excerpts; constant gain matching within each passage.",
+   "technical": "The same DAC reconstruction, harmonic distortion and electrical output-impedance settings are applied to each excerpt, individually or together. The reveal identifies the settings. The comparison explores musical context; it does not isolate masking alone.",
+   "method": "We use two passages from the finished Take On The Seas master and one from Karma. Python and SciPy apply the same DAC filter, calibrated amp distortion and electrical output-impedance models to each. The combined version runs through the stages in order. We check 4× and 8× results for convergence, align the reference levels across passages and match versions with constant gain.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "musiccontext",
+   "controls": {
+    "passages": [
+     [
+      "seas_sparse",
+      "Take On The Seas · opening"
+     ],
+     [
+      "seas_dense",
+      "Take On The Seas · full band"
+     ],
+     [
+      "karma_open",
+      "Karma · opening"
+     ]
+    ],
+    "versions": [
+     [
+      "A",
+      "A · Reference"
+     ],
+     [
+      "B",
+      "Version B"
+     ],
+     [
+      "C",
+      "Version C"
+     ],
+     [
+      "D",
+      "Version D"
+     ],
+     [
+      "E",
+      "Version E"
+     ],
+     [
+      "F",
+      "Version F"
+     ],
+     [
+      "G",
+      "Version G"
+     ]
+    ]
+   },
+   "teaching": [],
+   "base": "seas_sparse:A",
+   "reveal": [
+    {
+     "label": "A · Reference",
+     "description": "The common reference signal. No added equipment change."
+    },
+    {
+     "label": "B",
+     "description": "The slower DAC reconstruction filter used in the DAC-filter example; no added amp distortion or extra output impedance."
+    },
+    {
+     "label": "C",
+     "description": "The smaller amplifier harmonic distortion example, calibrated at 0.1% THD on the test tone. DAC and output impedance unchanged."
+    },
+    {
+     "label": "D",
+     "description": "A small increase in amplifier output impedance, from 0.05 to 0.25 Ω, into the same reactive load."
+    },
+    {
+     "label": "E",
+     "description": "A larger increase in output impedance, from 0.05 to 1 Ω."
+    },
+    {
+     "label": "F",
+     "description": "B, C and D applied together in the signal chain: DAC filter, amplifier distortion and smaller output impedance change."
+    },
+    {
+     "label": "G",
+     "description": "The stronger amplifier harmonic distortion teaching example, calibrated at 1% THD on a test tone. No extra DAC or impedance change."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "How would you use this when trying new gear?",
+      "text": "Use songs you know well when trying gear. Try a quiet voice or guitar, a busy track and something with strong peaks. You might be able to pick apart the individual instruments on one song more easily than another. Repeat the same gear comparison on each. A difference you hear on one song may still matter to you even if you don't hear it on another."
+     }
+    ],
+    "sources": []
+   },
+   "sub": "",
+   "options": {
+    "seas_sparse:A": {
+     "url": "audio/6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048.flac",
+     "bytes": 2100679,
+     "sha256": "6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048",
+     "frames": 529200,
+     "trim": 0.0
+    },
+    "seas_sparse:B": {
+     "url": "audio/9086bb9d9d6d48271548dedc37e93d0c5966c594a70c9bd54f6d2bb775cfdcbc.flac",
+     "bytes": 2094996,
+     "sha256": "9086bb9d9d6d48271548dedc37e93d0c5966c594a70c9bd54f6d2bb775cfdcbc",
+     "frames": 529200,
+     "trim": -7.84355923499902e-06
+    },
+    "seas_sparse:C": {
+     "url": "audio/abf0b7187f2af16b68f3b20da105c00f0e547bc1e3828da18ff75a40f9784058.flac",
+     "bytes": 2100685,
+     "sha256": "abf0b7187f2af16b68f3b20da105c00f0e547bc1e3828da18ff75a40f9784058",
+     "frames": 529200,
+     "trim": 0.007489914074820803
+    },
+    "seas_sparse:D": {
+     "url": "audio/83179d8db729c2a4da1eaedb1c210173ca400248f91d62f39ba28fa51898fadf.flac",
+     "bytes": 2104304,
+     "sha256": "83179d8db729c2a4da1eaedb1c210173ca400248f91d62f39ba28fa51898fadf",
+     "frames": 529200,
+     "trim": 0.4037377962026234
+    },
+    "seas_sparse:E": {
+     "url": "audio/34ce85a7654747d4e909ff7ef8ed97024ddc79607ceb539408cec9db148090cc.flac",
+     "bytes": 2115260,
+     "sha256": "34ce85a7654747d4e909ff7ef8ed97024ddc79607ceb539408cec9db148090cc",
+     "frames": 529200,
+     "trim": 1.7402367536724377
+    },
+    "seas_sparse:F": {
+     "url": "audio/cb0ec04031a3a652364ff042073ff1a3cc28719d88331d2d2806b5b598884824.flac",
+     "bytes": 2098711,
+     "sha256": "cb0ec04031a3a652364ff042073ff1a3cc28719d88331d2d2806b5b598884824",
+     "frames": 529200,
+     "trim": 0.4112241399954435
+    },
+    "seas_sparse:G": {
+     "url": "audio/d439cf360186e0ced0e43f117299eb9d5a2c4bb99125cc45d5b8dd381e5b152c.flac",
+     "bytes": 2100686,
+     "sha256": "d439cf360186e0ced0e43f117299eb9d5a2c4bb99125cc45d5b8dd381e5b152c",
+     "frames": 529200,
+     "trim": 0.07515156781668253
+    },
+    "seas_dense:A": {
+     "url": "audio/5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0.flac",
+     "bytes": 2236706,
+     "sha256": "5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0",
+     "frames": 529200,
+     "trim": 0.0
+    },
+    "seas_dense:B": {
+     "url": "audio/d597851b42298c0a46d4488bc300dc78ad35bd54c36d3618fa80b4cba5a51ee2.flac",
+     "bytes": 2231852,
+     "sha256": "d597851b42298c0a46d4488bc300dc78ad35bd54c36d3618fa80b4cba5a51ee2",
+     "frames": 529200,
+     "trim": -2.0013137497443267e-05
+    },
+    "seas_dense:C": {
+     "url": "audio/38048001b211f294dc4b3cf3f836d7ec626185a2f32cb465c0b925124c3a0cba.flac",
+     "bytes": 2236708,
+     "sha256": "38048001b211f294dc4b3cf3f836d7ec626185a2f32cb465c0b925124c3a0cba",
+     "frames": 529200,
+     "trim": 0.0051287643779573955
+    },
+    "seas_dense:D": {
+     "url": "audio/47093520b0137e745f001b04932654609a78fed0e84f09458ad809a2d59e6005.flac",
+     "bytes": 2239002,
+     "sha256": "47093520b0137e745f001b04932654609a78fed0e84f09458ad809a2d59e6005",
+     "frames": 529200,
+     "trim": 0.3346959286113851
+    },
+    "seas_dense:E": {
+     "url": "audio/261a285c16e92167ba1d141bc8122571b7c224adc66d198804145ca53a412bed.flac",
+     "bytes": 2245413,
+     "sha256": "261a285c16e92167ba1d141bc8122571b7c224adc66d198804145ca53a412bed",
+     "frames": 529200,
+     "trim": 1.451813613170252
+    },
+    "seas_dense:F": {
+     "url": "audio/a1b1d8ff03c83b2914f71662ab4bb332501d20f15552b22fdce5a00a0a9e46da.flac",
+     "bytes": 2234121,
+     "sha256": "a1b1d8ff03c83b2914f71662ab4bb332501d20f15552b22fdce5a00a0a9e46da",
+     "frames": 529200,
+     "trim": 0.3397965303993189
+    },
+    "seas_dense:G": {
+     "url": "audio/5febb1a90a2103befa1a22295b3eefd96033c9756c436cb96f5bf9956f4f9e0a.flac",
+     "bytes": 2236732,
+     "sha256": "5febb1a90a2103befa1a22295b3eefd96033c9756c436cb96f5bf9956f4f9e0a",
+     "frames": 529200,
+     "trim": 0.05115196745707706
+    },
+    "karma_open:A": {
+     "url": "audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+     "bytes": 2012667,
+     "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+     "frames": 529200,
+     "trim": 0.0
+    },
+    "karma_open:B": {
+     "url": "audio/7d538af3588ff2a33ee5b6b3d00d9cc955d8d4a7347538a652cd7ef5dd630d5a.flac",
+     "bytes": 2007063,
+     "sha256": "7d538af3588ff2a33ee5b6b3d00d9cc955d8d4a7347538a652cd7ef5dd630d5a",
+     "frames": 529200,
+     "trim": -2.768621331128429e-05
+    },
+    "karma_open:C": {
+     "url": "audio/0486bed830be8fbce37bcbf9f17efb44a58e666a26915e1bda19339fa6ace800.flac",
+     "bytes": 2012672,
+     "sha256": "0486bed830be8fbce37bcbf9f17efb44a58e666a26915e1bda19339fa6ace800",
+     "frames": 529200,
+     "trim": 0.006963159423342802
+    },
+    "karma_open:D": {
+     "url": "audio/4e663e93a5239fae1254687bce71f413c3b6bcd85fc55afabb1c31c0e84f22a1.flac",
+     "bytes": 2016522,
+     "sha256": "4e663e93a5239fae1254687bce71f413c3b6bcd85fc55afabb1c31c0e84f22a1",
+     "frames": 529200,
+     "trim": 0.4095012517418297
+    },
+    "karma_open:E": {
+     "url": "audio/ff259b3f035e19459b9ac7ebc3877c60f26fc397eaa3a5fbf4c4e17b671e8d39.flac",
+     "bytes": 2028147,
+     "sha256": "ff259b3f035e19459b9ac7ebc3877c60f26fc397eaa3a5fbf4c4e17b671e8d39",
+     "frames": 529200,
+     "trim": 1.7707298120453565
+    },
+    "karma_open:F": {
+     "url": "audio/a29fce75bb494b7a5d3ed7559450e7a0869a02360c0ddb7a0e2d2eacd11eb0a5.flac",
+     "bytes": 2010974,
+     "sha256": "a29fce75bb494b7a5d3ed7559450e7a0869a02360c0ddb7a0e2d2eacd11eb0a5",
+     "frames": 529200,
+     "trim": 0.41643580662361757
+    },
+    "karma_open:G": {
+     "url": "audio/95cbd74bfa57e93e89002a76d0768be3b127c8c55004e023289bc17da10adf09.flac",
+     "bytes": 2012689,
+     "sha256": "95cbd74bfa57e93e89002a76d0768be3b127c8c55004e023289bc17da10adf09",
+     "frames": 529200,
+     "trim": 0.06980809975340208
+    }
+   }
+  },
+  {
+   "id": "stack",
+   "title": "A little bit of everything",
+   "question": "What if lots of small differences add up?",
+   "purpose": "We've been changing one thing at a time. What if your DAC and amp both change the sound a little, and there's a bit of noise in there too?",
+   "how": "The changes happen along the same signal chain. The combined effect isn't necessarily what you'd expect from the individual specs.",
+   "listen": "Start with everything off. Try the switches one at a time, then together. Go back to the original whenever you like.",
+   "notice": "More measurable changes don't necessarily mean you'll hear more or prefer the result.",
+   "stat": "Eight combinations of the same slow DAC filter, current-dependent amplifier error and 85 µV A-weighted modeled output noise.",
+   "technical": "The changes are applied in sequence at the same nominal operating level without clipping. A constant comparison gain matches each version.",
+   "method": "We process the same music through the enabled DAC filter and electrical amp/load stages in sequence, with a current-dependent output-stage error. If noise is enabled, we add the same repeatable 85 µV A-weighted noise. All eight combinations use the same drive and electrical gain without limiting. We check the outputs and match the exported levels.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "stack",
+   "controls": {
+    "effects": [
+     "DAC filter",
+     "Amplifier distortion",
+     "Output noise"
+    ]
+   },
+   "teaching": [],
+   "base": "000",
+   "reveal": [
+    {
+     "label": "All switches off",
+     "description": "Reference signal, no added equipment changes."
+    },
+    {
+     "label": "Different DAC filter",
+     "description": "The slow reconstruction filter."
+    },
+    {
+     "label": "Amp distortion",
+     "description": "The small current-dependent amplifier error."
+    },
+    {
+     "label": "Added background noise",
+     "description": "The modeled low-level hiss and hum (85 µV A-weighted)."
+    },
+    {
+     "label": "Any two / all three",
+     "description": "Those exact changes applied together in sequence, not extra residuals boosted or added afterward."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Before changing everything",
+      "text": "Going from a CD player and receiver to a streamer, DAC and separate amp changes a lot at once. Use the same master, match volume, check processing and change one thing at a time where practical. Features and compatibility can be good reasons to upgrade too. Our switches illustrate three specific changes, not the entire system."
+     }
+    ],
+    "sources": []
+   },
+   "sub": "",
+   "options": {
+    "000": {
+     "url": "audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+     "bytes": 3848262,
+     "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+     "frames": 882000,
+     "trim": 0.0
+    },
+    "100": {
+     "url": "audio/fc197c6f23cd84d9d3df01ab73e04be5294bf4f7e09b3c0ab2521cb5af23d972.flac",
+     "bytes": 3840409,
+     "sha256": "fc197c6f23cd84d9d3df01ab73e04be5294bf4f7e09b3c0ab2521cb5af23d972",
+     "frames": 882000,
+     "trim": 3.0135195210334587e-06
+    },
+    "010": {
+     "url": "audio/4b65429c50dad97a62086ea68d8aefe1a41c27fafaf28dfda07f9d0d17d87998.flac",
+     "bytes": 3848190,
+     "sha256": "4b65429c50dad97a62086ea68d8aefe1a41c27fafaf28dfda07f9d0d17d87998",
+     "frames": 882000,
+     "trim": -0.007098118726768021
+    },
+    "001": {
+     "url": "audio/3142ce5c90a3c279272f3acc8b9f531d4885825484b933bb1199a9fc3256a5f2.flac",
+     "bytes": 3848250,
+     "sha256": "3142ce5c90a3c279272f3acc8b9f531d4885825484b933bb1199a9fc3256a5f2",
+     "frames": 882000,
+     "trim": 4.566882873646705e-06
+    },
+    "110": {
+     "url": "audio/49c10c5f3a740cdec1e3fed00abaecc5789178f8881eaf4852aafeccde9a5f3d.flac",
+     "bytes": 3840340,
+     "sha256": "49c10c5f3a740cdec1e3fed00abaecc5789178f8881eaf4852aafeccde9a5f3d",
+     "frames": 882000,
+     "trim": -0.007095121306059937
+    },
+    "101": {
+     "url": "audio/3caeef3bc4ae1e886387cc0270a8bbcf712b0f07252cd419d99892c80becc761.flac",
+     "bytes": 3840430,
+     "sha256": "3caeef3bc4ae1e886387cc0270a8bbcf712b0f07252cd419d99892c80becc761",
+     "frames": 882000,
+     "trim": 7.580580081878452e-06
+    },
+    "011": {
+     "url": "audio/8609c64922664da974f908c4763d02e387f95e1477dc1e44b60fcb337d7eb784.flac",
+     "bytes": 3848177,
+     "sha256": "8609c64922664da974f908c4763d02e387f95e1477dc1e44b60fcb337d7eb784",
+     "frames": 882000,
+     "trim": -0.0070935525069977245
+    },
+    "111": {
+     "url": "audio/d979f943431bfdd9bd7612d98df113c4e6281face38a8551ab9b8c86a2a7de9a.flac",
+     "bytes": 3840340,
+     "sha256": "d979f943431bfdd9bd7612d98df113c4e6281face38a8551ab9b8c86a2a7de9a",
+     "frames": 882000,
+     "trim": -0.007090554908495861
+    }
+   }
+  },
+  {
+   "id": "transparency",
+   "title": "Is your system revealing enough?",
+   "question": "Your system just isn’t revealing enough. Is that a testable explanation?",
+   "purpose": "Maybe you couldn't hear a difference between two DACs and somebody told you your system just isn't good enough. What exactly would be hiding the difference?",
+   "how": "A fan can cover up the tail end of a quiet guitar note. Your speakers or where you sit can make certain frequencies quieter. Those are things we can investigate; price alone doesn't tell us.",
+   "listen": "Try the same comparison on two setups you already own at comfortable, comparable levels. Keep the settings and listening position consistent on each.",
+   "notice": "That's an informal check. We'd need controlled listening tests to establish whether a particular system makes a particular difference easier to hear.",
+   "stat": "A test would keep the source comparison fixed, vary the playback system, match listening levels and use repeated randomized trials with predefined scoring.",
+   "technical": "No general resolving-power rating follows from price or any single specification. ITU-R BS.1116-3 describes controlled listening methods for small impairments; a system-by-comparison test would need its own defined conditions and listener results.",
+   "method": "To test whether one system makes a particular change easier to hear, we'd need the same source comparison on the actual systems, matched listening levels, controlled settings and repeated blind trials. The results would apply to those systems and that comparison, not a general ranking of how revealing gear is.",
+   "validation": "No audio or listening result is presented for this question.",
+   "mode": "discussion",
+   "controls": null,
+   "teaching": [],
+   "base": "",
+   "real_world": {
+    "entries": [
+     {
+      "heading": "What would actually make a difference harder to hear?",
+      "text": "A speaker or listening spot that reduces the frequencies you're comparing could hide a change. Room noise can cover up quiet sounds. A speaker being pushed too hard can add distortion. Those are specific possibilities; the same setup may work perfectly well for a different comparison."
+     },
+     {
+      "heading": "How would we find out?",
+      "text": "Compare the same recordings on the actual systems at comparable levels. For stronger evidence, use repeated blind trials, control order and settings, and decide how to score them before starting. Consistent differences in identification would tell us about that particular comparison, not which system is better at everything. We haven't run that test here."
+     },
+     {
+      "heading": "Before spending money",
+      "text": "If there's a problem you can hear, check room noise, placement, headphone fit, headroom and settings first. Someone else hearing a difference you didn't doesn't establish that you need new gear."
+     }
+    ],
+    "sources": [
+     {
+      "label": "ITU-R BS.1116-3: controlled listening tests for small impairments",
+      "url": "https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {}
+  },
+  {
+   "id": "room",
+   "title": "What if you just move a little?",
+   "question": "Could moving my head matter more than swapping equipment?",
+   "purpose": "Before buying another piece of gear, try moving your head a couple of inches. The sound reaching you from the speakers and the room can change.",
+   "how": "We've used actual measurements from three spots a couple of inches apart, along with the same small electronics changes.",
+   "listen": "Start at the original spot with everything off. Try the switches, then move 2 or 4 inches over and compare again.",
+   "notice": "These measurements use one speaker and microphone in one room, played in both channels. They don't recreate your own room or ears.",
+   "stat": "Measured room impulse responses at three microphone positions, spaced 5 cm (about 2 inches) apart.",
+   "technical": "MeshRIR v1.2, S1-M3969, Koyama et al., CC BY 4.0, DOI 10.5281/zenodo.10852693. One speaker and omnidirectional microphone. The left channel is convolved with the measured response and reproduced in both channels. Electronics changes use the same three mechanisms as the combined-changes example. Not a binaural recreation.",
+   "method": "We use three adjacent measured room responses from MeshRIR. These record how sound travels from a speaker to a microphone, including reflections. After verifying the files, Python and SciPy resample from 48 to 44.1 kHz and apply each response to the music by convolution. All eight electronics combinations go through each response (24 states). The mono microphone result plays in both channels, not as a simulation of your ears.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "room",
+   "controls": {
+    "effects": [
+     "DAC filter",
+     "Amplifier distortion",
+     "Output noise"
+    ],
+    "positions": [
+     0,
+     5,
+     10
+    ]
+   },
+   "teaching": [],
+   "base": "0:000",
+   "reveal": [
+    {
+     "label": "Starting spot / 2 inches over / 4 inches over",
+     "description": "Three actual measured microphone positions in one room, applied to the same music. One speaker/microphone, reproduced in both channels; not a stereo head-movement simulation."
+    },
+    {
+     "label": "All switches off",
+     "description": "No added electronic alterations at the selected position."
+    },
+    {
+     "label": "Different DAC filter",
+     "description": "Same slow reconstruction filter as in the combined-changes example."
+    },
+    {
+     "label": "Amp distortion",
+     "description": "Same small current-dependent amplifier error as in the combined-changes example."
+    },
+    {
+     "label": "Added background noise",
+     "description": "Same low-level hiss and hum (85 µV A-weighted)."
+    },
+    {
+     "label": "Any combination",
+     "description": "The same selected electronic changes passed through the room response at the selected position."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "What does moving your seat cost?",
+      "text": "Near a wall or corner, moving a little can change how direct and reflected sounds combine. Try a few spots at the same volume. If you can't move the couch, try moving or turning the speakers instead. Our measured room is one example; yours will be different."
+     }
+    ],
+    "sources": [
+     {
+      "label": "MeshRIR measured room responses",
+      "url": "https://doi.org/10.5281/zenodo.10852693"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "0:000": {
+     "url": "audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+     "bytes": 560437,
+     "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+     "frames": 264600,
+     "trim": 0.0
+    },
+    "0:001": {
+     "url": "audio/016115fa177c28322e2e97757c7187c5cefaf0933d1ba8d803f5551178a85ca2.flac",
+     "bytes": 560430,
+     "sha256": "016115fa177c28322e2e97757c7187c5cefaf0933d1ba8d803f5551178a85ca2",
+     "frames": 264600,
+     "trim": -1.7039134796448252e-06
+    },
+    "0:010": {
+     "url": "audio/929b1b311d0c3d5b8e174a858010b0a179ea840849760831c71daf17a97a0a77.flac",
+     "bytes": 560420,
+     "sha256": "929b1b311d0c3d5b8e174a858010b0a179ea840849760831c71daf17a97a0a77",
+     "frames": 264600,
+     "trim": -0.0075251475524673594
+    },
+    "0:011": {
+     "url": "audio/fec225d8f678f6142cedbf2c755d2cb2f60eaf67a75f134bd3794ae2b7503dcf.flac",
+     "bytes": 560417,
+     "sha256": "fec225d8f678f6142cedbf2c755d2cb2f60eaf67a75f134bd3794ae2b7503dcf",
+     "frames": 264600,
+     "trim": -0.007526854853969311
+    },
+    "0:100": {
+     "url": "audio/2d6b53173e9c909853e3228b1ae3bba8aaab35e0d697429399750f170f48aa2e.flac",
+     "bytes": 559662,
+     "sha256": "2d6b53173e9c909853e3228b1ae3bba8aaab35e0d697429399750f170f48aa2e",
+     "frames": 264600,
+     "trim": -7.494572235344776e-05
+    },
+    "0:101": {
+     "url": "audio/648811cbbf2dcc93545be553eac2784f1fd2fefede0163b74c21fbae4141be59.flac",
+     "bytes": 559668,
+     "sha256": "648811cbbf2dcc93545be553eac2784f1fd2fefede0163b74c21fbae4141be59",
+     "frames": 264600,
+     "trim": -7.665721546779025e-05
+    },
+    "0:110": {
+     "url": "audio/5db9e997304a2bd617473fb72bf3fb2181c96017c8c3e813318f389828558b33.flac",
+     "bytes": 559649,
+     "sha256": "5db9e997304a2bd617473fb72bf3fb2181c96017c8c3e813318f389828558b33",
+     "frames": 264600,
+     "trim": -0.007600074034304072
+    },
+    "0:111": {
+     "url": "audio/a5ea3bad92efdfa2fb87ff8c07c8414a36434297b81da4aa054173ef94ea8c29.flac",
+     "bytes": 559654,
+     "sha256": "a5ea3bad92efdfa2fb87ff8c07c8414a36434297b81da4aa054173ef94ea8c29",
+     "frames": 264600,
+     "trim": -0.007601806065085981
+    },
+    "1:000": {
+     "url": "audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+     "bytes": 559153,
+     "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+     "frames": 264600,
+     "trim": -0.22554975836103708
+    },
+    "1:001": {
+     "url": "audio/8e973fbc57c7a586f2041398064e572920cd28a2e55ece3807978d0c68c080e9.flac",
+     "bytes": 559161,
+     "sha256": "8e973fbc57c7a586f2041398064e572920cd28a2e55ece3807978d0c68c080e9",
+     "frames": 264600,
+     "trim": -0.2255512515708311
+    },
+    "1:010": {
+     "url": "audio/1f67441c838d71542933624a262fcef2a8aa5b5094be244da013b7aea81dba81.flac",
+     "bytes": 559135,
+     "sha256": "1f67441c838d71542933624a262fcef2a8aa5b5094be244da013b7aea81dba81",
+     "frames": 264600,
+     "trim": -0.23319116373392923
+    },
+    "1:011": {
+     "url": "audio/817ea2c999756cfcb63ed9b83f0a506b1057e606d6a9d290126b1c3d2ad60760.flac",
+     "bytes": 559150,
+     "sha256": "817ea2c999756cfcb63ed9b83f0a506b1057e606d6a9d290126b1c3d2ad60760",
+     "frames": 264600,
+     "trim": -0.23319265799335653
+    },
+    "1:100": {
+     "url": "audio/86c5628a8e87aec55ef62ffc07f3a51d08c164bae6526a8a1e2e29cefd38fc79.flac",
+     "bytes": 558334,
+     "sha256": "86c5628a8e87aec55ef62ffc07f3a51d08c164bae6526a8a1e2e29cefd38fc79",
+     "frames": 264600,
+     "trim": -0.22562185325299744
+    },
+    "1:101": {
+     "url": "audio/72b7e04af12122c2e8691eef8f750c50be2bdc4452d8c959676a01aa2e38cacc.flac",
+     "bytes": 558336,
+     "sha256": "72b7e04af12122c2e8691eef8f750c50be2bdc4452d8c959676a01aa2e38cacc",
+     "frames": 264600,
+     "trim": -0.22562335606629524
+    },
+    "1:110": {
+     "url": "audio/8b47fa9d99f065857bc73d516d1fecf6d350ac9615c05773b123f6d5b46b5f43.flac",
+     "bytes": 558312,
+     "sha256": "8b47fa9d99f065857bc73d516d1fecf6d350ac9615c05773b123f6d5b46b5f43",
+     "frames": 264600,
+     "trim": -0.23326324039593693
+    },
+    "1:111": {
+     "url": "audio/e026c04ba26add6390d5ee9f270b924ec723824345accc6775ecff398dd23d88.flac",
+     "bytes": 558322,
+     "sha256": "e026c04ba26add6390d5ee9f270b924ec723824345accc6775ecff398dd23d88",
+     "frames": 264600,
+     "trim": -0.23326475277704795
+    },
+    "2:000": {
+     "url": "audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+     "bytes": 559168,
+     "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+     "frames": 264600,
+     "trim": -0.3815829107356645
+    },
+    "2:001": {
+     "url": "audio/bfffac3e5417ff9a4125fa23236f008c0edbddc15d7b27229b876deec4075993.flac",
+     "bytes": 559172,
+     "sha256": "bfffac3e5417ff9a4125fa23236f008c0edbddc15d7b27229b876deec4075993",
+     "frames": 264600,
+     "trim": -0.3815838919681305
+    },
+    "2:010": {
+     "url": "audio/47d99b74c9f07be4ead5dd0330a98927d57967a89c7febb15c0a1e126a1ad442.flac",
+     "bytes": 559144,
+     "sha256": "47d99b74c9f07be4ead5dd0330a98927d57967a89c7febb15c0a1e126a1ad442",
+     "frames": 264600,
+     "trim": -0.3894573982776173
+    },
+    "2:011": {
+     "url": "audio/82aad6aea74679c66345ab349618ee828ecdd6be34c58189351df6d87a443f1c.flac",
+     "bytes": 559147,
+     "sha256": "82aad6aea74679c66345ab349618ee828ecdd6be34c58189351df6d87a443f1c",
+     "frames": 264600,
+     "trim": -0.3894583685808328
+    },
+    "2:100": {
+     "url": "audio/92bf9d8f79d33e518ad24a1836f102b08d570ffeed43f1293bc091d77334a898.flac",
+     "bytes": 558383,
+     "sha256": "92bf9d8f79d33e518ad24a1836f102b08d570ffeed43f1293bc091d77334a898",
+     "frames": 264600,
+     "trim": -0.3816507479803626
+    },
+    "2:101": {
+     "url": "audio/6c96963156add0fe736124f9eb18eed625f9d92c976dca24b332d4ab1ceabfa3.flac",
+     "bytes": 558378,
+     "sha256": "6c96963156add0fe736124f9eb18eed625f9d92c976dca24b332d4ab1ceabfa3",
+     "frames": 264600,
+     "trim": -0.3816517489841864
+    },
+    "2:110": {
+     "url": "audio/54bc207d8eba5452a4b20ed7ac377ced5cfac1fed1b422d0b09b5b99b9856f6e.flac",
+     "bytes": 558361,
+     "sha256": "54bc207d8eba5452a4b20ed7ac377ced5cfac1fed1b422d0b09b5b99b9856f6e",
+     "frames": 264600,
+     "trim": -0.38952521120848616
+    },
+    "2:111": {
+     "url": "audio/85a62bbb78e728a4ff4a30da382fa1e06ec79a5aedf6e15f90c42bcd0cf96cc6.flac",
+     "bytes": 558368,
+     "sha256": "85a62bbb78e728a4ff4a30da382fa1e06ec79a5aedf6e15f90c42bcd0cf96cc6",
+     "frames": 264600,
+     "trim": -0.38952620280420547
+    }
+   }
+  },
+  {
+   "id": "context",
+   "title": "Matching headphones and amps",
+   "question": "Do higher-ohm headphones need a better amp?",
+   "purpose": "Why does the same headphone sometimes come in 32, 80 or 250 ohm versions? Does a higher number mean you need a separate amp?",
+   "how": "Impedance affects the voltage and current the headphones ask for. The jack's output impedance affects how much of that signal gets through. Sensitivity tells you how loud the headphones get for a given input.",
+   "listen": "Start with 32 Ω and a low-impedance jack. Try 250 or 600 Ω, then change the jack. Try both headphone impedance shapes. Use Equal loudness first, then Keep level differences.",
+   "notice": "Higher ohms don't automatically mean better sound or harder to drive. We're modeling the electrical interaction, not the actual sound, fit, sensitivity or clipping of different headphones. Don't turn up your own headphones to compensate.",
+   "stat": "32, 80, 250 and 600 Ω baseline loads; constant impedance or a 100 Hz peak twice the baseline (Q=2). Output impedances: 0, 0.5, 10 and 32 Ω.",
+   "technical": "The same complex voltage-divider transfer is applied to a finished stereo excerpt at a common source voltage. Constant gain matching removes overall level differences. The model isolates electrical interaction, not sensitivity, acoustic response, fit or amplifier clipping. The headphone impedance graphic illustrates the 32 Ω load only.",
+   "method": "We model constant headphone resistance and a frequency-dependent load (a series resistor with a parallel resistor, inductor and capacitor resonance at 100 Hz). The same shapes are scaled to four baseline impedances. For each jack resistance we calculate the complex voltage divider H(f) = Z(f)/(Z(f) + R), which gives voltage amplitude and phase. We apply it to the same 12 seconds of music with padded Fourier transforms, verify that doubling padding changes the result by less than −95 dB relative to the signal, and check that a constant load only changes gain. We then match listening levels.",
+   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "mode": "headphone",
+   "controls": {
+    "types": [
+     [
+      "variable",
+      "Impedance varies with frequency"
+     ],
+     [
+      "flat",
+      "Impedance stays nearly constant"
+     ]
+    ],
+    "outputs": [
+     [
+      "0",
+      "Ideal headphone output (0 Ω)"
+     ],
+     [
+      "0.5",
+      "Low output impedance (0.5 Ω)"
+     ],
+     [
+      "10",
+      "Higher output impedance (10 Ω)"
+     ],
+     [
+      "32",
+      "High output impedance (32 Ω)"
+     ]
+    ],
+    "impedances": [
+     [
+      "32",
+      "32 Ω"
+     ],
+     [
+      "80",
+      "80 Ω"
+     ],
+     [
+      "250",
+      "250 Ω"
+     ],
+     [
+      "600",
+      "600 Ω"
+     ]
+    ]
+   },
+   "teaching": [],
+   "base": "32:variable:0.5",
+   "reveal": [
+    {
+     "label": "32 / 80 / 250 / 600 Ω headphones",
+     "description": "The same illustrative headphone impedance shape scaled to four familiar baseline values. We haven't changed a real driver's winding, sensitivity, tuning or fit. Higher impedance reduces the relative voltage-divider effect for the same output impedance and shape."
+    },
+    {
+     "label": "Impedance varies with frequency",
+     "description": "A hypothetical impedance peak at 100 Hz, twice the selected baseline (64, 160, 500 or 1,200 Ω). This is similar in kind to the bass-region impedance peak measured on the Sennheiser HD 600, not its actual curve."
+    },
+    {
+     "label": "Impedance stays nearly constant",
+     "description": "A constant load at the selected impedance, like the nearly flat impedance measured on the HiFiMAN Sundara and Audeze LCD2 Classic. The output can change the voltage, but this model has no frequency-dependent colouration from that interaction."
+    },
+    {
+     "label": "Ideal headphone output (0 Ω)",
+     "description": "An ideal zero-ohm source: no voltage-divider loss or tonal change for any selected headphone load."
+    },
+    {
+     "label": "Low output impedance (0.5 Ω)",
+     "description": "A small series resistance. Its effect depends on the headphone impedance relative to it."
+    },
+    {
+     "label": "Higher output impedance (10 Ω)",
+     "description": "The variable 32 Ω load has about 1.09 dB relative lift at 100 Hz versus 1 kHz. Higher baseline impedances with the same relative shape reduce that effect."
+    },
+    {
+     "label": "High output impedance (32 Ω)",
+     "description": "An intentionally high illustrative source resistance. The 32 Ω constant load receives half the source voltage, while a 600 Ω constant load receives about 95%. Equal loudness removes overall loss, not a change in balance."
+    },
+    {
+     "label": "Power, sensitivity and fit",
+     "description": "No acoustic sensitivity, maximum amp voltage/current or fit was changed in the audio. See the practical section for why high and low impedance can need different electrical capabilities. Try reseating your own headphones separately."
+    }
+   ],
+   "real_world": {
+    "entries": [
+     {
+      "heading": "Why are some headphones 32 ohms and others 600?",
+      "text": "Beyerdynamic sells the DT 770 PRO in 32, 80 and 250 Ω, and the DT 880 Edition in 32, 250 and 600 Ω. Different voice-coil windings can change impedance; the designs may also sound different. The ohm rating isn't a quality rating. These models aren't recordings of those headphones."
+     },
+     {
+      "heading": "High impedance needs voltage; low impedance needs current",
+      "text": "For the same 1 mW into a constant load: 32 Ω needs 0.179 V / 5.59 mA RMS; 80 Ω, 0.283 V / 3.54 mA; 250 Ω, 0.500 V / 2.00 mA; 600 Ω, 0.775 V / 1.29 mA. Higher ohms need more voltage; lower ohms need more current for the same power. Equal power only means equal loudness if sensitivity per mW is the same. This isn't a listening-level recommendation."
+     },
+     {
+      "heading": "Sensitivity can change the answer completely",
+      "text": "The Sennheiser HD 600 is specified at 300 Ω and 97 dB SPL at 1 V, not per mW. A less sensitive low-ohm headphone can ask for more current and power; an efficient high-ohm one may be easy to drive. Check sensitivity units and actual amp capability, not just impedance."
+     },
+     {
+      "heading": "Which headphones behave this way?",
+      "text": "The HD 600 family rises from around 300 Ω to 500 Ω near 100 Hz, a resonance effect common in moving-coil designs. The HiFiMAN Sundara (just over 38 Ω) and Audeze LCD2 Classic (around 72 Ω) measure fairly flat. Many planar headphones behave that way, but driver type isn't a guarantee. Dynamic headphones can be flat too, and multi-driver IEMs can have peaks and dips."
+     },
+     {
+      "heading": "How do I know which option applies to my headphones?",
+      "text": "Look up your exact headphone model and impedance version plus 'impedance curve'. Frequency in Hz goes along the bottom and impedance in ohms up the side. A flat trace means little change; peaks or dips mean the load varies. Don't confuse that with an acoustic frequency-response graph in dB. The box rating and a multimeter's DC resistance reading alone won't tell you. If no measured curve is available, try both examples."
+     },
+     {
+      "heading": "Why does the jack's impedance matter too?",
+      "text": "Some jacks have series resistors. NAD specifies 8 Ω for the C 316BEE V2 headphone output; the Benchmark HPA4 measured about 0.6 Ω at 20 Hz and 1 kHz. A lower output impedance usually reduces changes in signal caused by a varying headphone load. Higher-ohm headphones interact less with the same jack if their relative impedance curves are alike. These aren't models of those jacks."
+     },
+     {
+      "heading": "Would you need a separate headphone amp?",
+      "text": "Check whether the output has enough voltage for your headphones. For low-sensitivity, low-ohm models, check current and power too. Sensitive IEMs may need less noise and a usable volume range. If your jack already provides enough clean output and suits the headphones, a separate amp may not help. Fit and seal matter, especially with inserts."
+     }
+    ],
+    "sources": [
+     {
+      "label": "Beyerdynamic DT 770 PRO nominal impedance variants",
+      "url": "https://global.beyerdynamic.com/p/dt-770-pro"
+     },
+     {
+      "label": "Beyerdynamic DT 880 Edition nominal impedance variants",
+      "url": "https://global.beyerdynamic.com/p/dt-880-edition"
+     },
+     {
+      "label": "Beyerdynamic guidance on headphone impedance and source choice",
+      "url": "https://support.beyerdynamic.com/hc/en-us/articles/201058791-What-do-impedance-and-ohms-mean"
+     },
+     {
+      "label": "Sennheiser HD 600 impedance and voltage sensitivity",
+      "url": "https://global.sennheiser-hearing.com/products/hd-600"
+     },
+     {
+      "label": "Sennheiser HD 580/600/650 independent impedance measurements",
+      "url": "https://www.stereophile.com/content/very-important-sennheiser-hd-580-hd-600-and-hd-650-measurements"
+     },
+     {
+      "label": "HiFiMAN Sundara independent impedance measurements",
+      "url": "https://headphonetestlab.co.uk/test-results-manufacturers-e-h-hifiman-sundara"
+     },
+     {
+      "label": "Audeze LCD2 Classic independent impedance measurements",
+      "url": "https://stereophile.com/content/audeze-lcd2-classic-open-over-ear-planar-magnetic-headphones-measurements"
+     },
+     {
+      "label": "How to interpret headphone impedance measurements",
+      "url": "https://www.stereophile.com/content/innerfidelity-headphone-measurements-explained"
+     },
+     {
+      "label": "NAD C 316BEE V2 specifications",
+      "url": "https://nadelectronics.com/products/c-316bee-v2-stereo-integrated-amplifier"
+     },
+     {
+      "label": "Benchmark HPA4 independent measurements",
+      "url": "https://www.stereophile.com/content/benchmark-hpa4-headphone-amplifierline-preamplifier-measurements"
+     },
+     {
+      "label": "Kohnen et al., headphone fit and repositioning study",
+      "url": "https://doi.org/10.1051/aacus/2021051"
+     }
+    ]
+   },
+   "sub": "",
+   "options": {
+    "32:flat:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"key\": \"32:flat:0\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": 0.0, \"relative_100hz_db\": 0.0}"
+    },
+    "32:flat:0.5": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.13466765317936336,
+     "detail": "{\"key\": \"32:flat:0.5\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 0.5, \"at_100hz_db\": -0.13466765317936757, \"at_1khz_db\": -0.13466765317936757, \"relative_100hz_db\": 0.0}"
+    },
+    "32:flat:10": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 2.361986241559883,
+     "detail": "{\"key\": \"32:flat:10\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 10.0, \"at_100hz_db\": -2.3619862415598902, \"at_1khz_db\": -2.3619862415598902, \"relative_100hz_db\": 0.0}"
+    },
+    "32:flat:32": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 6.0205999132796215,
+     "detail": "{\"key\": \"32:flat:32\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 32.0, \"at_100hz_db\": -6.020599913279624, \"at_1khz_db\": -6.020599913279624, \"relative_100hz_db\": 0.0}"
+    },
+    "32:variable:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"key\": \"32:variable:0\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": 0.0, \"relative_100hz_db\": 0.0}"
+    },
+    "32:variable:0.5": {
+     "url": "audio/694db5f038bb733a96007ea3270209dfa60585512025a40fe8ec6bc965414164.flac",
+     "bytes": 2104510,
+     "sha256": "694db5f038bb733a96007ea3270209dfa60585512025a40fe8ec6bc965414164",
+     "frames": 529200,
+     "trim": 0.12327031346079664,
+     "detail": "{\"key\": \"32:variable:0.5\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 0.5, \"at_100hz_db\": -0.06759481302761206, \"at_1khz_db\": -0.13399537049739538, \"relative_100hz_db\": 0.066400557469784}"
+    },
+    "32:variable:10": {
+     "url": "audio/943b83964d5930a0d05a71d5c5627efbfe189274679aa294d77e3c7dd35a6ee9.flac",
+     "bytes": 2101014,
+     "sha256": "943b83964d5930a0d05a71d5c5627efbfe189274679aa294d77e3c7dd35a6ee9",
+     "frames": 529200,
+     "trim": 2.183334291772386,
+     "detail": "{\"key\": \"32:variable:10\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 10.0, \"at_100hz_db\": -1.2610349149417799, \"at_1khz_db\": -2.352153031124419, \"relative_100hz_db\": 1.091118116182639}"
+    },
+    "32:variable:32": {
+     "url": "audio/5b03257e4d27141111ba3db191c55327eaf0020552ac5371c36c2121075c8cda.flac",
+     "bytes": 2096875,
+     "sha256": "5b03257e4d27141111ba3db191c55327eaf0020552ac5371c36c2121075c8cda",
+     "frames": 529200,
+     "trim": 5.640185444498549,
+     "detail": "{\"key\": \"32:variable:32\", \"nominal_baseline_ohm\": 32, \"output_ohm\": 32.0, \"at_100hz_db\": -3.521825181113625, \"at_1khz_db\": -6.001367021058779, \"relative_100hz_db\": 2.4795418399451536}"
+    },
+    "80:flat:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"key\": \"80:flat:0\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": 0.0, \"relative_100hz_db\": 0.0}"
+    },
+    "80:flat:0.5": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.054117867518492346,
+     "detail": "{\"key\": \"80:flat:0.5\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 0.5, \"at_100hz_db\": -0.05411786751849965, \"at_1khz_db\": -0.05411786751849965, \"relative_100hz_db\": 0.0}"
+    },
+    "80:flat:10": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 1.0230504489476182,
+     "detail": "{\"key\": \"80:flat:10\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 10.0, \"at_100hz_db\": -1.023050448947625, \"at_1khz_db\": -1.023050448947625, \"relative_100hz_db\": 0.0}"
+    },
+    "80:flat:32": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 2.9225607135647564,
+     "detail": "{\"key\": \"80:flat:32\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 32.0, \"at_100hz_db\": -2.9225607135647618, \"at_1khz_db\": -2.9225607135647618, \"relative_100hz_db\": 0.0}"
+    },
+    "80:variable:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": -3.552713678800501e-15,
+     "detail": "{\"key\": \"80:variable:0\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": 0.0, \"relative_100hz_db\": 0.0}"
+    },
+    "80:variable:0.5": {
+     "url": "audio/892595f191987030bd6c85e49b6a4b571dfd1a9922da4a7f712dad48f9313b78.flac",
+     "bytes": 2104677,
+     "sha256": "892595f191987030bd6c85e49b6a4b571dfd1a9922da4a7f712dad48f9313b78",
+     "frames": 529200,
+     "trim": 0.04951896112165244,
+     "detail": "{\"key\": \"80:variable:0.5\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 0.5, \"at_100hz_db\": -0.027101081699322044, \"at_1khz_db\": -0.05384583671657178, \"relative_100hz_db\": 0.026744755017248947}"
+    },
+    "80:variable:10": {
+     "url": "audio/6fd9b31847e736c64eb67d6d1b4cfb387e91ce3e26e15622edf68778c79d5706.flac",
+     "bytes": 2103021,
+     "sha256": "6fd9b31847e736c64eb67d6d1b4cfb387e91ce3e26e15622edf68778c79d5706",
+     "frames": 529200,
+     "trim": 0.9402747221145304,
+     "detail": "{\"key\": \"80:variable:10\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 10.0, \"at_100hz_db\": -0.5265787744469831, \"at_1khz_db\": -1.018309499649144, \"relative_100hz_db\": 0.4917307252021611}"
+    },
+    "80:variable:32": {
+     "url": "audio/d8a2283c3c0a6d9a026d18ffe637fe10a2543d32480d107891bd8b4d25dc0bb6.flac",
+     "bytes": 2100249,
+     "sha256": "d8a2283c3c0a6d9a026d18ffe637fe10a2543d32480d107891bd8b4d25dc0bb6",
+     "frames": 529200,
+     "trim": 2.707617760817133,
+     "detail": "{\"key\": \"80:variable:32\", \"nominal_baseline_ohm\": 80, \"output_ohm\": 32.0, \"at_100hz_db\": -1.5836249209524975, \"at_1khz_db\": -2.910907786206815, \"relative_100hz_db\": 1.3272828652543183}"
+    },
+    "250:flat:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"key\": \"250:flat:0\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": 0.0, \"relative_100hz_db\": 0.0}"
+    },
+    "250:flat:0.5": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.01735443062453257,
+     "detail": "{\"key\": \"250:flat:0.5\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 0.5, \"at_100hz_db\": -0.01735443062453871, \"at_1khz_db\": -0.01735443062453871, \"relative_100hz_db\": 0.0}"
+    },
+    "250:flat:10": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.3406667859756034,
+     "detail": "{\"key\": \"250:flat:10\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 10.0, \"at_100hz_db\": -0.34066678597560685, \"at_1khz_db\": -0.34066678597560685, \"relative_100hz_db\": 0.0}"
+    },
+    "250:flat:32": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 1.0461819929464617,
+     "detail": "{\"key\": \"250:flat:32\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 32.0, \"at_100hz_db\": -1.0461819929464702, \"at_1khz_db\": -1.0461819929464702, \"relative_100hz_db\": 0.0}"
+    },
+    "250:variable:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": -3.552713678800501e-15,
+     "detail": "{\"key\": \"250:variable:0\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": -9.643274665532871e-16, \"relative_100hz_db\": 1.928654933106574e-15}"
+    },
+    "250:variable:0.5": {
+     "url": "audio/88b2bac6671f087d42433db7d9e568cc51795623fa292135d410edca693696cb.flac",
+     "bytes": 2104736,
+     "sha256": "88b2bac6671f087d42433db7d9e568cc51795623fa292135d410edca693696cb",
+     "frames": 529200,
+     "trim": 0.01587690887715354,
+     "detail": "{\"key\": \"250:variable:0.5\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 0.5, \"at_100hz_db\": -0.00868154958637252, \"at_1khz_db\": -0.017266921138632537, \"relative_100hz_db\": 0.008585371552259384}"
+    },
+    "250:variable:10": {
+     "url": "audio/f40031e13f66233fba558dea8e1e4178022bcfeebff9581c8cdeaf2c4a117e63.flac",
+     "bytes": 2104157,
+     "sha256": "f40031e13f66233fba558dea8e1e4178022bcfeebff9581c8cdeaf2c4a117e63",
+     "frames": 529200,
+     "trim": 0.3121345768657591,
+     "detail": "{\"key\": \"250:variable:10\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 10.0, \"at_100hz_db\": -0.1720034352383516, \"at_1khz_db\": -0.33899562092802726, \"relative_100hz_db\": 0.1669921856896756}"
+    },
+    "250:variable:32": {
+     "url": "audio/e881c3f3af79c67df5d62498ab8f7dfe246cb7278fe50c6f5c1a4850ec83d695.flac",
+     "bytes": 2102980,
+     "sha256": "e881c3f3af79c67df5d62498ab8f7dfe246cb7278fe50c6f5c1a4850ec83d695",
+     "frames": 529200,
+     "trim": 0.9616335788994874,
+     "detail": "{\"key\": \"250:variable:32\", \"nominal_baseline_ohm\": 250, \"output_ohm\": 32.0, \"at_100hz_db\": -0.5388325591805875, \"at_1khz_db\": -1.041343061166327, \"relative_100hz_db\": 0.502510501985739}"
+    },
+    "600:flat:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.0,
+     "detail": "{\"key\": \"600:flat:0\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": 0.0, \"relative_100hz_db\": 0.0}"
+    },
+    "600:flat:0.5": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.0072352271056175255,
+     "detail": "{\"key\": \"600:flat:0.5\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 0.5, \"at_100hz_db\": -0.0072352271056246135, \"at_1khz_db\": -0.0072352271056246135, \"relative_100hz_db\": 0.0}"
+    },
+    "600:flat:10": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.14357169254246216,
+     "detail": "{\"key\": \"600:flat:10\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 10.0, \"at_100hz_db\": -0.14357169254246818, \"at_1khz_db\": -0.14357169254246818, \"relative_100hz_db\": 0.0}"
+    },
+    "600:flat:32": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": 0.45131655797482395,
+     "detail": "{\"key\": \"600:flat:32\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 32.0, \"at_100hz_db\": -0.45131655797482806, \"at_1khz_db\": -0.45131655797482806, \"relative_100hz_db\": 0.0}"
+    },
+    "600:variable:0": {
+     "url": "audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+     "bytes": 2104763,
+     "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+     "frames": 529200,
+     "trim": -3.552713678800501e-15,
+     "detail": "{\"key\": \"600:variable:0\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 0.0, \"at_100hz_db\": 0.0, \"at_1khz_db\": 0.0, \"relative_100hz_db\": 0.0}"
+    },
+    "600:variable:0.5": {
+     "url": "audio/c507fe73d26cbf15f601fcc98003ec0f9f41242146a4b5517e447669ab157382.flac",
+     "bytes": 2104748,
+     "sha256": "c507fe73d26cbf15f601fcc98003ec0f9f41242146a4b5517e447669ab157382",
+     "frames": 529200,
+     "trim": 0.006618918065605328,
+     "detail": "{\"key\": \"600:variable:0.5\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 0.5, \"at_100hz_db\": -0.0036183669084261204, \"at_1khz_db\": -0.007198711907864022, \"relative_100hz_db\": 0.003580344999437813}"
+    },
+    "600:variable:10": {
+     "url": "audio/225a538766314d883ca0773fb5533d605c3e90075b992221465357f352aa9133.flac",
+     "bytes": 2104480,
+     "sha256": "225a538766314d883ca0773fb5533d605c3e90075b992221465357f352aa9133",
+     "frames": 529200,
+     "trim": 0.13142626033060623,
+     "detail": "{\"key\": \"600:variable:10\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 10.0, \"at_100hz_db\": -0.07208248537650483, \"at_1khz_db\": -0.14285550350019846, \"relative_100hz_db\": 0.07077301812369294}"
+    },
+    "600:variable:32": {
+     "url": "audio/45028c8f56ac8e032dc40e7893152be6c046644097bace4e484497ac07659000.flac",
+     "bytes": 2103956,
+     "sha256": "45028c8f56ac8e032dc40e7893152be6c046644097bace4e484497ac07659000",
+     "frames": 529200,
+     "trim": 0.4137282999840366,
+     "detail": "{\"key\": \"600:variable:32\", \"nominal_baseline_ohm\": 600, \"output_ohm\": 32.0, \"at_100hz_db\": -0.2285892356156356, \"at_1khz_db\": -0.44912317066241725, \"relative_100hz_db\": 0.22053393504678198}"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+/labs/equipment/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+/labs/equipment/catalog.json
+  Cache-Control: no-cache

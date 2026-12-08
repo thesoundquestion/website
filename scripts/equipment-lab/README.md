@@ -16,3 +16,7 @@ The player requests one version on Play. Changes start on the shared 44.1 kHz lo
 Serve media as same-origin static Pages assets. Keep the generated _headers and existing _routes.json. No Worker, database, autoplay, scoring submission or new analytics endpoint is required. Rebuild the overlay after the normal site build because that build replaces site-dist.
 
 Before any public release resolve recording rights, review credits and remove the review notice, confirm final indexing policy, verify the assembled Pages artifact and obtain owner approval. Merging these tools alone does not publish the Lab.
+
+## Approved release integration
+
+The full Equipment Lab is now tracked under labs/equipment and admitted by the public build using the fixed catalog digest, exact audio hashes and graphics hashes. The original overlay tools are retained for historical private staging only; do not run them over the normal build. The approved 200-state release includes the Army Band recording under the documented publisher redistribution policy, with international rights uncertainty recorded privately. No new Worker or paid service is required.
