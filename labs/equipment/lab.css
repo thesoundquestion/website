@@ -43,3 +43,7 @@
 
 /* Author display rules must not override HTML hidden state, e.g. discussion-only transport. */
 .equipment [hidden]{display:none!important}
+
+.equipment #powerSummary{border-top:1px solid var(--line);margin-top:1rem;padding-top:.25rem}
+.equipment #powerOutcome{font-weight:650}
+.equipment .power-metrics{white-space:pre-wrap;line-height:1.7;font-variant-numeric:tabular-nums}
