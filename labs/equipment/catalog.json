@@ -1816,26 +1816,26 @@
    "id": "start",
    "title": "A little extra volume",
    "question": "Could one piece of equipment just be slightly louder?",
-   "purpose": "Two pieces of gear might sound different simply because one is a little louder.",
-   "how": "The same volume knob position doesn't necessarily give you the same listening level.",
-   "listen": "Compare at Equal loudness first. Then select Keep level differences and try again without touching your own volume.",
-   "notice": "Only the level changes. No extra detail has been added to the recording.",
+   "purpose": "Even a 0.5 dB increase in volume can be mistaken for better clarity, more detail or better sound quality. This is why matching actual listening levels matters when comparing audio equipment. This example is not just about whether you can hear a small volume change; it is about whether that change influences which version you think sounds better.",
+   "how": "Two devices at the same volume knob position can produce different listening levels. A small increase can make the louder device seem more impressive even when the signal is otherwise identical. Compare A and B before checking which is louder.",
+   "listen": "Switch between A and B without touching your volume. Can you tell them apart? Does one seem clearer, fuller or more detailed? Open the reveal after listening.",
+   "notice": "A small volume difference can influence which version you prefer. This is an informal listening example, not a scored blind test.",
    "stat": "One constant 0.5 dB gain difference.",
-   "technical": "Equal loudness removes the gain difference apart from digital rounding. Keep level differences restores it. Nothing else changes.",
-   "method": "We multiply the samples by the gain ratio for 0.5 dB (about 1.059). Equal loudness removes that gain, and Keep level differences restores it. No change to waveform shape, frequency balance, distortion or stereo.",
-   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "technical": "Both options use the same lossless audio file. A plays at the reference level; B applies a constant 0.5 dB gain increase. Nothing else changes.",
+   "method": "The player applies a gain ratio of 10^(0.5/20), about 1.059, to version B. No change to waveform shape, frequency balance, distortion or stereo.",
+   "validation": "Both options use the same verified 24-bit, 44.1 kHz FLAC. The gain difference is applied during playback and is not removed by loudness matching.",
    "mode": "buttons",
    "controls": null,
    "teaching": [],
    "base": "Original",
    "reveal": [
     {
-     "label": "Original volume",
-     "description": "The unaltered reference version."
+     "label": "Version A",
+     "description": "Original reference level."
     },
     {
-     "label": "0.5 dB louder",
-     "description": "Exactly the same music with a small constant gain increase. Equal loudness removes that difference apart from export rounding; Keep level differences restores it."
+     "label": "Version B",
+     "description": "Exactly the same recording, 0.5 dB louder. No additional detail, bass, clarity or other processing has been added."
     }
    ],
    "real_world": {

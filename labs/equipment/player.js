@@ -121,7 +121,8 @@ const optionNames = {
     'Strong channel leakage': 'Left and right mixed together a little'
   },
   start: {
-    'Original': 'Original volume'
+    'Original': 'A',
+    '0.5 dB louder': 'B'
   }
 };
 const optionLabel = (k, p = page()) => optionNames[p.id]?.[k] || k;
@@ -158,7 +159,7 @@ const listeningNotes = {
   bass: 'Same music and speaker model. Only the amplifier output resistance changes.',
   overload: 'One simulated volume setting: the opening keeps its natural quieter level, while the full band and the separately recorded 1812 have the same average power reference. Their musical peaks are not matched.',
   stereo: 'Same recording, different channel balance or channel mixing. Listen for where sounds appear rather than which version is louder.',
-  start: 'Only the volume changes. At equal loudness these two versions should sound alike; keeping the level difference restores the 0.5 dB change.',
+  start: 'Listen to A and B before revealing what changed. Keep your own volume steady and decide whether either version sounds better.',
   mask: 'The opening, full band and Karma are brought to comparable listening loudness on purpose. Switch between equipment versions within each passage, then try the same comparison on another passage. This tests audibility, not the original song’s dynamics.',
   stack: 'Same music, same modeled drive. Switch individual changes on or off; level matching helps compare their combined effect.',
   room: 'Same music and electronics choices at each measured position. Matching loudness helps compare the change in sound; it does not recreate the natural level change when you move.',
@@ -193,10 +194,10 @@ function update() {
   $('relative').setAttribute('aria-pressed', String(relative));
   $('gainHelp').textContent = p.id === 'overload' ? 'The watts tell you what we’re asking of the model. We take that volume increase back out for playback. Keep level differences lets you hear the level change caused by the model itself.' : p.mode === 'musiccontext' ? 'Start at equal loudness. Keep level differences lets you hear any volume change caused by the equipment example, not the original loudness difference between songs.' : p.mode === 'capability' ? 'These settings simulate turning up the amp, not your own stereo. Playback levels are kept comparable. Keep level differences restores volume changes caused by the example, not the simulated volume setting itself.' : 'Start at equal loudness. Keep level differences lets you hear any volume difference that was part of the example.';
   const fixed = isFixedVolume();
-  $('gain').hidden = fixed;
+  $('gain').hidden = fixed || p.id === 'start';
   $('comparisonNote').textContent = p.id === 'overload' && !fixedVolumeAvailable(p) ? 'Each musical excerpt is independently adjusted to the same average power. This illustrates peak headroom, not the original level differences within a song.' : listeningNotes[p.id] || '';
   if (p.id === 'mask') $('gainHelp').textContent = 'Equal loudness matches the equipment versions. Keep level differences restores only the modeled equipment-related change. The original song-to-song or opening-to-full-band level differences are not restored in this experiment.';
-  if (p.id === 'start') $('gainHelp').textContent = 'Equal loudness removes the 0.5 dB level difference. Keep level differences restores it. Nothing else changes.';
+  if (p.id === 'start') $('gainHelp').textContent = 'The intended difference is always active in this comparison.';
   if (p.id === 'overload' && !fixed) $('gainHelp').textContent = 'Equal loudness matches the amp versions for listening. Keep level differences restores only the level lost due to the modeled amp limit, not the original passage levels. The selected watts do not change your stereo volume.';
   $('powerSummary').hidden = p.id !== 'overload';
   if (fixed) $('gainHelp').textContent = 'Playback preserves relative passage levels and modeled amp limits. The simulated wattage does not turn up your actual stereo.';
@@ -584,7 +585,7 @@ async function buffer(a, signal) {
   while (decoded.size > 4) decoded.delete(decoded.keys().next().value);
   return b;
 }
-const level = a => common * (page().id === 'overload' && selected.startsWith('army_1812:') ? 10 ** ((page().controls.armyReferenceGainDb - a.trim) / 20) : relative ? 10 ** (-a.trim / 20) : 1);
+const level = a => common * (page().id === 'overload' && selected.startsWith('army_1812:') ? 10 ** ((page().controls.armyReferenceGainDb - a.trim) / 20) : (relative || page().id === 'start') ? 10 ** (-a.trim / 20) : 1);
 function ramp(n, value, t) {
   const g = n.gain.gain;
   // Anchor both sides of the fade explicitly. An unanchored ramp can begin at the preceding event.

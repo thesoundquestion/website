@@ -86,7 +86,7 @@ const speakerMedia = new Map([
 const labPrefix='labs/equipment/';
 const labCatalogPath=labPrefix+'catalog.json';
 const labCatalogBytes=readFileSync(path.join(root,labCatalogPath));
-const labCatalogDigest='688a1d5a73b6d8c0c77bf2df27e4390102720306ef24cdfe8c588253707e5caa';
+const labCatalogDigest='7819df38686b6c8ab0981be6cd885877e2629a73537a1bedc61cfe7cffa19399';
 if(createHash('sha256').update(labCatalogBytes).digest('hex')!==labCatalogDigest) throw new Error('Equipment Lab catalog digest changed');
 const labDoc=JSON.parse(labCatalogBytes);
 const equipmentLabMedia=new Map(), equipmentLabSizes=new Map();
