@@ -14,12 +14,12 @@ let pages = [],
   epoch = 0;
 const page = () => pages[index];
 const labels = {
-  "profiles": "Hear Amp vs Receiver",
+  "profiles": "Hear amp vs. receiver",
   "thd": "Hear different distortion levels",
   "snr": "Hear SNR differences",
   "tone": "Hear DAC filter differences",
   "nos": "Hear oversampling vs. NOS",
-  "crossover": "Hear Crossover distortion",
+  "crossover": "Hear crossover distortion",
   "load": "Hear amps under different speaker loads",
   "bass": "Hear damping factor differences",
   "overload": "Hear power limits on musical peaks",
@@ -27,7 +27,7 @@ const labels = {
   "start": "Hear a small volume difference",
   "mask": "Same gear change, different music",
   "stack": "Hear small gear changes together",
-  "transparency": "Is your system revealing enough? (Guide)",
+  "transparency": "Is your system revealing enough? (guide)",
   "room": "Gear changes vs. listening position",
   "context": "Hear headphone amp matching"
 };
