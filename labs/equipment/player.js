@@ -144,6 +144,9 @@ const ampLabel = (a, p = page()) => p.controls.kind === 'power' ? a === 'A' ? '5
   C: 'Integrated amp (C)',
   B: 'Dedicated power amp (B)'
 }[a];
+const isFixedVolume = (key = selected) => page()?.id === 'overload' && key.startsWith('fixed_');
+const fixedVolumeAvailable = p => p.id === 'overload' && p.controls.passages.filter(([k]) => k !== 'army_1812').every(([k]) => p.controls.powers.every(w => p.controls.amps.every(([a]) => Object.hasOwn(p.options, 'fixed_' + k + ':' + w + '_' + a))));
+const estimatedSpl = watts => watts > 0 ? (88 + 10 * Math.log10(watts) - 20 * Math.log10(3) + 3).toFixed(1) + ' dB SPL' : '—';
 function displayName() {
   if (page().mode === 'headphone') {
     const [z, h, r] = selected.split(':');
@@ -151,7 +154,12 @@ function displayName() {
   }
   if (page().mode === 'musiccontext') {
     const [k, v] = selected.split(':');
-    return page().controls.passages.find(x => x[0] === k)[1] + ' · ' + page().controls.versions.find(x => x[0] === v)[1];
+    const label = page().controls.passages.find(x => x[0] === k.replace(/^fixed_/, ''))[1];
+    if (isFixedVolume()) {
+      const [w, a] = v.split('_');
+      return label + ' · ' + w + ' W full-band reference · ' + page().controls.amps.find(x => x[0] === a)[1];
+    }
+    return label + ' · ' + page().controls.versions.find(x => x[0] === v)[1];
   }
   if (page().mode === 'capability') {
     let [l, d, a] = selected.split(':');
@@ -166,6 +174,10 @@ function update() {
   $('matched').setAttribute('aria-pressed', String(!relative));
   $('relative').setAttribute('aria-pressed', String(relative));
   $('gainHelp').textContent = p.id === 'overload' ? 'The watts tell you what we’re asking of the model. We take that volume increase back out for playback. Keep level differences lets you hear the level change caused by the model itself.' : p.mode === 'musiccontext' ? 'Start at equal loudness. Keep level differences lets you hear any volume change caused by the equipment example, not the original loudness difference between songs.' : p.mode === 'capability' ? 'These settings simulate turning up the amp, not your own stereo. Playback levels are kept comparable. Keep level differences restores volume changes caused by the example, not the simulated volume setting itself.' : 'Start at equal loudness. Keep level differences lets you hear any volume difference that was part of the example.';
+  const fixed = isFixedVolume();
+  $('gain').hidden = fixed;
+  $('powerSummary').hidden = p.id !== 'overload';
+  if (fixed) $('gainHelp').textContent = 'The same playback gain is used for the opening and full band, including changes caused by amp limits. The simulated wattage does not turn up your actual stereo.';
   let a = p.options[selected];
   let metric = '';
   $('outcome').textContent = '';
@@ -177,7 +189,19 @@ function update() {
   if (p.id === 'overload') {
     let m = JSON.parse(a.detail);
     $('outcome').textContent = m.limited_samples ? 'Some requested peaks exceed this modeled voltage ceiling.' : 'All requested peaks fit within this modeled voltage ceiling.';
-    metric = 'Requested mean power: ' + m.requested_mean_w.toFixed(2) + ' W/channel\nDelivered mean power: ' + m.delivered_mean_w.toFixed(2) + ' W/channel\nCrest factor: ' + m.crest_db.toFixed(2) + ' dB\nRequired peak (sine-equivalent): ' + m.peak_sine_equiv_w.toFixed(2) + ' W\nPeak loss: ' + m.peak_loss_db.toFixed(3) + ' dB\nLimited internal channel samples: ' + (100 * m.limited_fraction).toFixed(4) + '%';
+    const requested = m.requested_mean_w.toFixed(2), delivered = m.delivered_mean_w.toFixed(2);
+    const peakLoss = Math.max(0, -m.peak_loss_db);
+    const powerLines = [
+      'Average power requested: ' + requested + ' W/ch  (roughly ' + estimatedSpl(m.requested_mean_w) + ')',
+      'Average power delivered: ' + delivered + ' W/ch  (roughly ' + estimatedSpl(m.delivered_mean_w) + ')',
+      'Amp power needed for the loudest peak: ' + m.peak_sine_equiv_w.toFixed(1) + ' W burst',
+      'Level lost on the loudest peak: ' + peakLoss.toFixed(2) + ' dB',
+      'Signal samples affected by the limit: ' + (100 * m.limited_fraction).toFixed(4) + '%'
+    ];
+    $('powerOutcome').textContent = m.limited_samples ? 'This amp runs out of headroom on some peaks.' : 'This amp can reproduce every requested peak.';
+    $('powerMetrics').textContent = powerLines.join('\n');
+    $('powerNote').textContent = 'Estimated average loudness assumes two 88 dB (1 W/1 m) speakers at 3 m in free field. This is not your playback volume. Peak watts are equivalent sine-burst watts, not continuous output.';
+    metric = powerLines.join('\n') + '\nCrest factor: ' + m.crest_db.toFixed(2) + ' dB';
   }
   if (p.mode === 'headphone') {
     let m = JSON.parse(a.detail);
@@ -206,15 +230,33 @@ function drawOptions() {
     return;
   }
   if (p.id === 'overload') {
-    const [k, v] = selected.split(':');
+    const [key, v] = selected.split(':');
     const [w, a] = v.split('_');
-    el.append(row('1. Choose the music', p.controls.passages.map(([kk, label]) => button(label, k === kk, () => {
+    const fixed = isFixedVolume();
+    const k = key.replace(/^fixed_/, '');
+    const choosePassage = kk => {
       if (k === kk) return;
       const resume = playing || loading;
       stop();
-      select(kk + ':' + v);
+      select((fixed ? 'fixed_' : '') + kk + ':' + v);
       if (resume) play();
-    }))), row('2. Average power per channel (8 Ω)', p.controls.powers.map(ww => button(ww + ' W', w === ww, () => select(k + ':' + ww + '_' + a)))), row('3. Amp burst power (8 Ω)', p.controls.amps.map(([aa, label]) => button(label, a === aa, () => select(k + ':' + w + '_' + aa)))));
+    };
+    if (fixedVolumeAvailable(p)) {
+      const chooseMode = useFixed => {
+        if (fixed === useFixed) return;
+        const resume = playing || loading;
+        stop();
+        relative = false;
+        select((useFixed ? 'fixed_' : '') + (useFixed && k === 'army_1812' ? 'seas_dense' : k) + ':' + v);
+        if (resume) play();
+      };
+      const note = document.createElement('p');
+      note.className = 'muted';
+      note.textContent = fixed ? 'Keep the volume knob in the same position. The opening stays quieter than the full band, just like the original song. The wattage below describes the full-band reference; the opening draws its own power.' : 'Each passage is adjusted to the same average electrical power. The opening can now demand more peak power because its individual hits stand further above its average. The 1812 is a separate recording and is available only in this mode.';
+      el.append(row('1. Choose how to compare', [button('Same volume setting', fixed, () => chooseMode(true)), button('Same average output', !fixed, () => chooseMode(false))]), note);
+    }
+    const offset = fixedVolumeAvailable(p) ? 1 : 0;
+    el.append(row((1+offset) + '. Choose the music', p.controls.passages.filter(([kk]) => !fixed || kk !== 'army_1812').map(([kk, label]) => button(label, k === kk, () => choosePassage(kk)))), row((2+offset) + (fixed ? '. Volume setting (full-band reference, 8 Ω)' : '. Average power per channel (8 Ω)'), p.controls.powers.map(ww => button(ww + ' W', w === ww, () => select(key + ':' + ww + '_' + a)))), row((3+offset) + '. Amp burst power (8 Ω)', p.controls.amps.map(([aa, label]) => button(label, a === aa, () => select(key + ':' + w + '_' + aa)))));
   } else if (p.mode === 'musiccontext') {
     const [k, v] = selected.split(':');
     el.append(row('1. Choose a musical passage', p.controls.passages.map(([key, label]) => button(label, k === key, () => {
@@ -268,6 +310,7 @@ function drawOptions() {
 function reset() {
   const restart = page().mode === 'musiccontext' && (playing || loading) && selected.split(':')[0] !== page().base.split(':')[0];
   if (restart) stop();
+  if (isFixedVolume(page().base)) relative = false;
   bits = [0, 0, 0];
   position = 0;
   select(page().base);
