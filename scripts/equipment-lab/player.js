@@ -16,10 +16,10 @@ const page = () => pages[index];
 const labels = {
   "profiles": "Hear two amplifier profiles",
   "thd": "Hear different distortion levels",
-  "snr": "Hear differences in background noise",
+  "snr": "Hear SNR Differences",
   "tone": "Hear DAC filter differences",
   "nos": "Hear oversampling vs. NOS",
-  "crossover": "Hear distortion at low output",
+  "crossover": "Hear Crossover distortion",
   "load": "Hear amps under different speaker loads",
   "bass": "Hear damping factor differences",
   "overload": "Hear power limits on musical peaks",
