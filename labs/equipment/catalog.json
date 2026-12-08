@@ -1814,8 +1814,8 @@
   },
   {
    "id": "start",
-   "title": "A little extra volume",
-   "question": "Could one piece of equipment just be slightly louder?",
+   "title": "How volume affects preference",
+   "question": "Can louder be mistaken for better sound?",
    "purpose": "Even a 0.5 dB increase in volume can be mistaken for better clarity, more detail or better sound quality. This is why matching actual listening levels matters when comparing audio equipment. This example is not just about whether you can hear a small volume change; it is about whether that change influences which version you think sounds better.",
    "how": "Two devices at the same volume knob position can produce different listening levels. A small increase can make the louder device seem more impressive even when the signal is otherwise identical. Compare A and B before checking which is louder.",
    "listen": "Switch between A and B without touching your volume. Can you tell them apart? Does one seem clearer, fuller or more detailed? Open the reveal after listening.",

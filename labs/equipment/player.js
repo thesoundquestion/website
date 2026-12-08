@@ -24,7 +24,7 @@ const labels = {
   "bass": "Hear damping factor differences",
   "overload": "Hear power limits on musical peaks",
   "stereo": "Hear changes to the stereo image",
-  "start": "Hear a small volume difference",
+  "start": "Hear how volume affects preference",
   "mask": "Same gear change, different music",
   "stack": "Hear small gear changes together",
   "transparency": "Is your system revealing enough? (guide)",
