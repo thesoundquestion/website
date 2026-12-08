@@ -24,7 +24,7 @@ const labels = {
   "bass": "Hear damping factor differences",
   "overload": "Hear power limits on musical peaks",
   "stereo": "Hear changes to the stereo image",
-  "start": "Hear how volume affects preference",
+  "start": "Mystery Gear Change",
   "mask": "Same gear change, different music",
   "stack": "Hear small gear changes together",
   "transparency": "Is your system revealing enough? (guide)",
@@ -42,7 +42,7 @@ const cats = {
   'bass': 'BASS CONTROL',
   'overload': 'POWER AND DYNAMICS',
   'stereo': 'STEREO SOUND',
-  'start': 'VOLUME MATCHING',
+  'start': 'MYSTERY COMPARISON',
   'mask': 'THE MUSIC ITSELF',
   'stack': 'SMALL CHANGES TOGETHER',
   'room': 'SPEAKERS AND ROOM',
@@ -159,7 +159,7 @@ const listeningNotes = {
   bass: 'Same music and speaker model. Only the amplifier output resistance changes.',
   overload: 'One simulated volume setting: the opening keeps its natural quieter level, while the full band and the separately recorded 1812 have the same average power reference. Their musical peaks are not matched.',
   stereo: 'Same recording, different channel balance or channel mixing. Listen for where sounds appear rather than which version is louder.',
-  start: 'Listen to A and B before revealing what changed. Keep your own volume steady and decide whether either version sounds better.',
+  start: 'Make up your own mind before opening the reveal.',
   mask: 'The opening, full band and Karma are brought to comparable listening loudness on purpose. Switch between equipment versions within each passage, then try the same comparison on another passage. This tests audibility, not the original song’s dynamics.',
   stack: 'Same music, same modeled drive. Switch individual changes on or off; level matching helps compare their combined effect.',
   room: 'Same music and electronics choices at each measured position. Matching loudness helps compare the change in sound; it does not recreate the natural level change when you move.',
@@ -197,7 +197,7 @@ function update() {
   $('gain').hidden = fixed || p.id === 'start';
   $('comparisonNote').textContent = p.id === 'overload' && !fixedVolumeAvailable(p) ? 'Each musical excerpt is independently adjusted to the same average power. This illustrates peak headroom, not the original level differences within a song.' : listeningNotes[p.id] || '';
   if (p.id === 'mask') $('gainHelp').textContent = 'Equal loudness matches the equipment versions. Keep level differences restores only the modeled equipment-related change. The original song-to-song or opening-to-full-band level differences are not restored in this experiment.';
-  if (p.id === 'start') $('gainHelp').textContent = 'The intended difference is always active in this comparison.';
+  if (p.id === 'start') $('gainHelp').textContent = '';
   if (p.id === 'overload' && !fixed) $('gainHelp').textContent = 'Equal loudness matches the amp versions for listening. Keep level differences restores only the level lost due to the modeled amp limit, not the original passage levels. The selected watts do not change your stereo volume.';
   $('powerSummary').hidden = p.id !== 'overload';
   if (fixed) $('gainHelp').textContent = 'Playback preserves relative passage levels and modeled amp limits. The simulated wattage does not turn up your actual stereo.';
@@ -371,8 +371,25 @@ function show(i) {
   $('title').textContent = p.mode === 'discussion' ? 'A guide to testing your own setup' : labels[p.id];
   for (const d of $('lesson').querySelectorAll('details')) d.open = d.id === 'downloads' && !!preload;
   const reveal = $('changeReveal');
+  const mystery = p.id === 'start';
+  $('lesson').classList.toggle('mystery-comparison', mystery);
+  $('title').hidden = mystery;
+  $('lessonEyebrow').hidden = mystery;
   reveal.hidden = !p.reveal;
+  $('revealSummary').textContent = mystery ? 'Reveal the gear change' : 'Reveal what changed between versions';
+  $('revealPrompt').textContent = mystery ? 'Made up your mind? Here is what we changed.' : 'Have a listen first, then see what we actually changed in each example.';
   realWorld(p);
+  $('technicalDetails').hidden = mystery;
+  if (mystery) $('realWorld').hidden = true;
+  reveal.ontoggle = () => {
+    if (page().id !== 'start') return;
+    $('technicalDetails').hidden = !reveal.open;
+    $('realWorld').hidden = !reveal.open || !page().real_world;
+    if (!reveal.open) {
+      $('technicalDetails').open = false;
+      $('realWorld').open = false;
+    }
+  };
   $('revealList').replaceChildren();
   if (p.reveal) {
     for (const item of p.reveal) {

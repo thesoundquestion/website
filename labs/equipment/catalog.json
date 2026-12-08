@@ -1814,12 +1814,12 @@
   },
   {
    "id": "start",
-   "title": "How volume affects preference",
-   "question": "Can louder be mistaken for better sound?",
-   "purpose": "Even a 0.5 dB increase in volume can be mistaken for better clarity, more detail or better sound quality. This is why matching actual listening levels matters when comparing audio equipment. This example is not just about whether you can hear a small volume change; it is about whether that change influences which version you think sounds better.",
-   "how": "Two devices at the same volume knob position can produce different listening levels. A small increase can make the louder device seem more impressive even when the signal is otherwise identical. Compare A and B before checking which is louder.",
-   "listen": "Switch between A and B without touching your volume. Can you tell them apart? Does one seem clearer, fuller or more detailed? Open the reveal after listening.",
-   "notice": "A small volume difference can influence which version you prefer. This is an informal listening example, not a scored blind test.",
+   "title": "Mystery Gear Change",
+   "question": "Mystery Gear Change",
+   "purpose": "Imagine we've swapped out a piece of gear in your system. We're not going to tell you what it is just yet. Have a listen and see what you think.",
+   "how": "Both versions use the same piece of music. See what stands out to you when you switch between them.",
+   "listen": "Play A, then switch to B. Go back and forth a few times. Does anything sound different? Do you prefer one over the other? Have a guess at what we changed before opening the reveal.",
+   "notice": "There is no right or wrong preference here. Go by what you hear, not what you think you should be hearing.",
    "stat": "One constant 0.5 dB gain difference.",
    "technical": "Both options use the same lossless audio file. A plays at the reference level; B applies a constant 0.5 dB gain increase. Nothing else changes.",
    "method": "The player applies a gain ratio of 10^(0.5/20), about 1.059, to version B. No change to waveform shape, frequency balance, distortion or stereo.",
@@ -1830,12 +1830,12 @@
    "base": "Original",
    "reveal": [
     {
-     "label": "Version A",
-     "description": "Original reference level."
+     "label": "We didn't change any gear",
+     "description": "All we did was turn B up by 0.5 dB. Same music, same signal. Nothing else changed."
     },
     {
-     "label": "Version B",
-     "description": "Exactly the same recording, 0.5 dB louder. No additional detail, bass, clarity or other processing has been added."
+     "label": "Why does that matter?",
+     "description": "If B sounded clearer, fuller or more detailed, it may have just been the extra bit of volume. That's why it's worth matching the actual listening levels when comparing gear. If you didn't hear a difference, that's worth knowing too."
     }
    ],
    "real_world": {

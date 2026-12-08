@@ -49,3 +49,10 @@
 .equipment .power-metrics{white-space:pre-wrap;line-height:1.7;font-variant-numeric:tabular-nums}
 
 .equipment .comparison-note{font-size:.95rem;padding:.75rem 1rem;border-left:2px solid var(--line);color:var(--text);background:var(--bg2)}
+
+/* Keep the answer beside the listening controls, not below technical notes. */
+.equipment #changeReveal{margin:1.1rem 0;padding:.8rem 1rem;border:1px solid var(--blue);border-radius:.8rem;background:var(--bg2)}
+.equipment #changeReveal summary{color:var(--blue);font-weight:700;min-height:44px;display:list-item;cursor:pointer}
+.equipment .mystery-comparison #changeReveal{padding:1rem 1.2rem;border-width:2px}
+.equipment .mystery-comparison #changeReveal summary{font-size:1.15rem;color:var(--bg);background:var(--blue);border-radius:.6rem;padding:.8rem 1rem}
+.equipment .mystery-comparison #changeReveal[open] #revealList p:first-child strong{font-size:1.2rem;display:block;color:var(--text);margin-bottom:.35rem}
