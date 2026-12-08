@@ -16,7 +16,7 @@ const page = () => pages[index];
 const labels = {
   "profiles": "Hear two amplifier profiles",
   "thd": "Hear different distortion levels",
-  "snr": "Hear SNR Differences",
+  "snr": "Hear SNR differences",
   "tone": "Hear DAC filter differences",
   "nos": "Hear oversampling vs. NOS",
   "crossover": "Hear Crossover distortion",
