@@ -86,18 +86,18 @@ const speakerMedia = new Map([
 const labPrefix='labs/equipment/';
 const labCatalogPath=labPrefix+'catalog.json';
 const labCatalogBytes=readFileSync(path.join(root,labCatalogPath));
-const labCatalogDigest='ad1ea4af58f9ec44faeda917e93225d149e8d5924bfad0ee18a35315c23e2821';
+const labCatalogDigest='10342cdb5d136229175ee386f1d36c13c34a9ec2d5d5c5f60aac29eaf90ae92b';
 if(createHash('sha256').update(labCatalogBytes).digest('hex')!==labCatalogDigest) throw new Error('Equipment Lab catalog digest changed');
 const labDoc=JSON.parse(labCatalogBytes);
 const equipmentLabMedia=new Map(), equipmentLabSizes=new Map();
-if(labDoc.pages.length!==16||labDoc.pages.reduce((n,p)=>n+Object.keys(p.options).length,0)!==200) throw new Error('Incomplete Equipment Lab');
+if(labDoc.pages.length!==16||labDoc.pages.reduce((n,p)=>n+Object.keys(p.options).length,0)!==232) throw new Error('Incomplete Equipment Lab');
 for(const p of labDoc.pages)for(const v of Object.values(p.options)){
   if(!/^[a-f0-9]{64}$/.test(v.sha256)||v.url!=='audio/'+v.sha256+'.flac'||!Number.isInteger(v.bytes)||v.bytes<=0||v.bytes>25*1024*1024||!Number.isInteger(v.frames)||v.frames<=0)throw new Error('Invalid Equipment Lab asset');
   const entry=labPrefix+v.url;
   if(equipmentLabSizes.has(entry)&&equipmentLabSizes.get(entry)!==v.bytes)throw new Error('Conflicting asset size');
   equipmentLabMedia.set(entry,v.sha256);equipmentLabSizes.set(entry,v.bytes);
 }
-if(equipmentLabMedia.size!==131)throw new Error('Incomplete Equipment Lab media set');
+if(equipmentLabMedia.size!==135)throw new Error('Incomplete Equipment Lab media set');
 const equipmentLabGraphics=new Map([
   ['labs/equipment/graphics/03_filter_responses.png','f67e0f0d8129786824a186120181b434db3f245f98360f25e5a81b08891a6592'],
   ['labs/equipment/graphics/07_headphone_impedance.png','ac4357d387e619f11e5392a4804c7672f5d8bffd604cb0b05440eee83f87a668'],

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "ownerApproval": "Owner explicitly approved full Equipment Listening Lab for live publication on 2026-12-07 in ChatGPT, following local preview review and final label corrections; previous Questions approval preserved, PR #54 issuecomment-7447330764.",
-  "reviewedHead": "0d0c0c2e49aa87ad97ef1ed67254010e417b4e64",
-  "approvedTreeDigest": "0e3c207f45a26789eee3d3e81e94d2d63eea3685623ba64c582a5d3467a4051c"
+  "ownerApproval": "Owner explicitly authorized production deployment of reviewed candidate c124dc7 in ChatGPT on 2026-12-08 at 01:18 Atlantic: Send it live. PR #56 final exact-head review passed; prior Questions approval preserved (PR #54 issuecomment-7447330764).",
+  "reviewedHead": "c124dc7955980ca9aaee76b40ea09faf548e215a",
+  "approvedTreeDigest": "4da86dd85fda32e556a3439eb4ed82e6167d5ceed12ae31bd8e5918dbe2fb5cf"
 }

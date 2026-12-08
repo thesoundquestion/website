@@ -1,7 +1,7 @@
 {
  "meta": {
-  "audio": 131,
-  "bytes": 201305949,
+  "audio": 135,
+  "bytes": 209616378,
   "largest": 3848262,
   "peak_both_modes": 0.5454547026194202,
   "common_gain": 1,
@@ -12,10 +12,10 @@
    "id": "profiles",
    "title": "Two amps on paper",
    "question": "Do I need a dedicated amplifier, or is my receiver good enough?",
-   "purpose": "Say you've got a receiver and you're looking at buying a separate amp. The specs look a whole lot better. What does that actually get you when you're listening to music?",
+   "purpose": "Say you've got a receiver and you're looking at buying a separate amp. The specs look a whole lot better. Does that mean your music will sound any different?",
    "how": "We've given two examples different amounts of distortion and background noise. Both use the same music and basic gain.",
-   "listen": "Play A and B at equal loudness. Switch back and forth without touching your volume.",
-   "notice": "These aren't recordings of a receiver and a separate amp. Better specs, hearing a difference and needing more power are three different things.",
+   "listen": "Play A and B. Switch back and forth and see if either sounds different.",
+   "notice": "These aren't recordings of two actual amps. Better specs, an audible difference and needing more power are three different things.",
    "stat": "THD: 1 kHz, nominal 15 W into 8 Ω. SNR: 1 W into 8 Ω, A-weighted.",
    "technical": "Both profiles use the same recording and basic gain. Harmonic distortion and noise are changed together. These are hypothetical specification examples, not measurements of a receiver and separate amplifier.",
    "method": "We used six seconds of the finished Take On The Seas master. In Python, a nonlinear waveform model adds second and third harmonics. SciPy adjusts the model to the target THD using a 1 kHz tone. A separate, repeatable hiss/hum signal is A-weighted and scaled to the target SNR. Both profiles keep the same basic gain and harmonic mixture. We check the exported levels.",
@@ -75,8 +75,8 @@
    "title": "How much does distortion matter?",
    "question": "Is an amplifier with lower distortion necessarily going to sound better?",
    "purpose": "What does the difference between 0.001% and 0.1% distortion actually sound like?",
-   "how": "An amp should make the music louder without changing its shape. If it changes the waveform, it can add sounds that weren't in the recording. THD measures harmonic distortion.",
-   "listen": "Start with the reference and the smaller numbers. Try the larger examples afterwards.",
+   "how": "An amp should make the music louder without changing its shape. If it changes the shape, it can add sounds that weren't in the recording. Total harmonic distortion (THD) is one way of measuring that.",
+   "listen": "Start with the reference and the smaller numbers, then try the larger examples. See if you can pick out a change.",
    "notice": "The percentages come from a test tone, not the music itself. We're demonstrating one kind of distortion.",
    "stat": "Calibration: 1 kHz, nominal 15 W into 8 Ω. THD excludes noise; THD+N includes noise.",
    "technical": "The same second- and third-harmonic model is applied to a finished stereo master. Its test-tone calibration is not the distortion percentage of the music.",
@@ -177,8 +177,8 @@
    "question": "Will a quieter amplifier or DAC reveal more detail?",
    "purpose": "Think about a guitar chord ringing out. How much of the tail end can you still hear over the background noise?",
    "how": "Gear can add a little hiss or hum. Signal-to-noise ratio (SNR) tells us how far below the signal that noise sits. Higher SNR means less noise under the same test conditions.",
-   "listen": "Start with No added noise. Try 95, 90 and 83 dB, then the two much noisier examples. Leave your volume alone.",
-   "notice": "Your speakers or headphones, listening level and room noise can all affect what you hear.",
+   "listen": "Start with No added noise. Try 95, 90 and 83 dB, then the much noisier examples. Listen to the quiet part of the guitar note.",
+   "notice": "A quiet room or sensitive headphones may make the noise easier to hear. Higher SNR figures only mean less noise when the test conditions are the same.",
    "stat": "SNR referenced to 1 W into 8 Ω, A-weighted.",
    "technical": "The same modeled noise spectrum is scaled to each rating and added to an isolated guitar passage. Noise referenced to full amplifier power is not directly comparable. The 60 and 40 dB examples illustrate larger noise levels.",
    "method": "Python generates one repeatable hiss/hum signal. We set the reference to 1 W into 8 Ω (2.828 V RMS), then A-weight and scale the noise to each SNR. We add it to the same six-second isolated guitar excerpt using the model scale of 4 V per full-scale sample. The reference has no added noise. This doesn't recreate a particular noise circuit.",
@@ -357,8 +357,8 @@
    "question": "What difference can non-oversampling make?",
    "purpose": "R2R, delta-sigma, oversampling, non-oversampling. Do those names necessarily tell you how a DAC will sound?",
    "how": "An ideal non-oversampling design can roll off a little of the top end. That's the part we're listening to here.",
-   "listen": "Switch between the two versions at equal loudness.",
-   "notice": "We're not comparing complete DACs. The rest of the circuit matters too.",
+   "listen": "Switch between the two versions. Listen to the top end and see if you hear a difference.",
+   "notice": "This isolates the small treble change, not the sound of two complete DACs. The rest of the circuit matters too.",
    "stat": "Ideal sample-and-hold frequency response at 44.1 kHz, normalized at 1 kHz.",
    "technical": "The ideal response is about 3.16 dB lower at 20 kHz relative to 1 kHz. This isolates one possible effect of non-oversampling; ultrasonic images and analogue-stage differences are not reproduced. It does not compare complete R2R and delta-sigma DACs.",
    "method": "An ideal sample-and-hold converter holds each sample until the next. Its frequency response follows a sinc curve. We reproduce the audible-band response with a 1,025-tap FIR filter in SciPy at 44.1 kHz, referenced to 1 kHz, and apply it to the reference. This is a response model, not a complete DAC circuit.",
@@ -418,7 +418,7 @@
    "title": "What happens at low volume?",
    "question": "Does an amplifier sound different at low volume?",
    "purpose": "An amp can have excellent distortion figures at high output. What about when you're sitting there listening quietly?",
-   "how": "In many amps, different parts of the circuit take turns as the signal changes direction. That handoff isn't always perfect, even when the amp has plenty of power left.",
+   "how": "In many amps, different parts of the circuit take turns handling the signal. That handoff isn't always perfect, even when the amp has plenty of power left.",
    "listen": "Start with No added distortion. Try the two error levels without turning up your own stereo.",
    "notice": "We've modeled the handoff error, not adjusted a real amp's bias. One THD rating doesn't describe every output level.",
    "stat": "The same current-dependent handoff model, calibrated at 0.01% and 0.1% THD with a 1 kHz test tone at nominal 15 W into 8 Ω.",
@@ -490,8 +490,8 @@
    "question": "Does a harder-to-drive speaker need a better amplifier?",
    "purpose": "Maybe you've got a little desktop amp and a bigger pair of speakers. Would a regular integrated amp be enough, or would a separate power amp help?",
    "how": "A lower speaker impedance asks for more current at the same voltage. As we turn up the volume, some amps run out of room sooner than others.",
-   "listen": "Start at 8 Ω and Everyday. Compare all three amps, then try 4 Ω at the same setting. Turn up the simulated volume and try the speaker-like load. Leave your own volume alone.",
-   "notice": "The three amps are models based on measured power, not recordings of the actual gear. Real amps may have more short-term reserve or shut down under a difficult load. The 3.1 Ω example extends the measured 8 and 4 Ω figures; it isn't a safe-load rating.",
+   "listen": "Start at 8 Ω and Everyday. Try all three amps, then try 4 Ω and the speaker-like load. Turn up the simulated volume and watch what happens to the signal. You don't need to turn up your own stereo.",
+   "notice": "These are models based on measured power, not recordings of the actual amps. The speaker-like load dips to 3.1 Ω; that isn't a safe-load rating. Real amps may have more short-term reserve or shut down.",
    "stat": "Independent 1 kHz clipping measurements, both channels driven at 1% THD+N, watts per channel at 8 / 4 Ω: compact 32 / 57; integrated 95 / 138; dedicated 219.2 / 349.1 (left channel). Same modeled gain and 0.05 Ω output resistance.",
    "technical": "All three models match their measured 8 and 4 Ω sine-wave power figures by construction. Available voltage falls as current demand rises. We don't add an invented separate peak-current rating. The 3.1 Ω reactive example extends the resistive measurements; it doesn't establish an actual amp's response or a 2 Ω rating. Supply, temperature and protection circuits aren't modeled.",
    "method": "We use independent clipping measurements of the PS Audio Sprout, Yamaha A-S501 and Rotel RB-991. From the measured 8 and 4 Ω power, we calculate a fitted voltage-versus-current boundary for each amp. Python calculates current and available voltage through the same musical passage; if the request exceeds the boundary, the output is limited. The calculated speaker voltage becomes the audio. The bench tests use comparable frequency, distortion threshold and channel count, but aren't identical lab protocols.",
@@ -891,9 +891,9 @@
    "title": "What about bass control?",
    "question": "Does a higher damping factor give better bass?",
    "purpose": "More bass and better-defined bass aren't necessarily the same thing. When somebody says a new amp tightened up the bottom end, what's actually changed?",
-   "how": "Speaker impedance changes with frequency. An amp's output impedance can affect how much voltage reaches the speaker at each frequency. Damping factor describes that relationship.",
+   "how": "A speaker's impedance changes with frequency. Some amps deliver slightly different levels at different frequencies as a result. Damping factor is related to how much the amp interacts with that speaker.",
    "listen": "Compare the two versions before opening the reveal.",
-   "notice": "We're changing the signal sent to the speaker, not measuring how quickly the woofer stops moving. The room matters too.",
+   "notice": "This changes the signal sent to a speaker. It doesn't measure how quickly the woofer stops moving. The speaker and room matter too.",
    "stat": "Output impedance: 0.05 Ω versus 1 Ω; damping factors 160 and 8 respectively, referenced to 8 Ω.",
    "technical": "The same frequency-dependent electrical speaker load is used in both versions. This is the effect on voltage delivered to the speaker, not a measurement of mechanical woofer decay or room bass.",
    "method": "We connect the same passive speaker model (resistors, inductors and capacitors) to a voltage source with either 0.05 or 1 Ω of output resistance. Python calculates current and voltage throughout the music. Because the load varies with frequency, changing the resistance changes the voltage balance. The calculated speaker voltage is the audio; we don't add bass boost or woofer decay.",
@@ -954,14 +954,14 @@
    "id": "overload",
    "title": "More watts and musical peaks",
    "question": "Does more power mean better dynamics?",
-   "purpose": "A bigger amp might give you more punch if your current amp is running out of power on the loudest hits. But what if it can already play those hits cleanly?",
-   "how": "Even if you're only using a few watts on average, a drum hit or cannon blast can ask for a whole lot more for a moment. That's where headroom comes in. Those peaks are already in the recording; the amp has to be able to play them back.",
-   "listen": "Start at 0.5 W and compare the three amps. Increase the average power a step at a time. Try the other passages at the same power. Keep your own stereo at a comfortable level.",
-   "notice": "The watts here describe the simulated amp, not your stereo. We use short-burst power figures into a fixed 8 Ω load, not the amps' continuous ratings. These are simplified models, not recordings of the gear.",
-   "stat": "Fixed 8 Ω resistive load. Requested mean powers 0.5, 2, 5, 10 and 20 W, averaged across channels over each 12-second passage before limiting. Short-burst capability anchors 40, 100 and 281.5 W into 8 Ω. Corresponding peak voltage ceilings 25.30, 40.00 and 67.11 V. Same input waveform and drive within each comparison.",
+   "purpose": "If your amp can already play every peak cleanly at the volume you listen at, more power won't give you better dynamics. What happens when the amp can't keep up?",
+   "how": "The opening of Take On The Seas stays quieter than the full band, just as it does in the song. We bring the separate 1812 recording to the same average level as the full band, without taking away its bigger peaks.",
+   "listen": "Pick a passage, a listening level and an amp. Watch how much power the music needs on its loudest peaks, and listen for what happens when the amp runs out of room.",
+   "notice": "The selected watts set the full-band and 1812 average level. The quieter opening asks for less power. Keep your own stereo at a comfortable level.",
+   "stat": "Fixed 8 ohm load. Reference average power 0.5, 2, 5, 10 or 20 W/ch for the full band and 1812. The opening retains the original relative gain (12.53% of the full-band average). Short-burst capability 40, 100 or 281.5 W.",
    "technical": "Peak sine-equivalent power = Vpeak²/(2R); instantaneous peak power = Vpeak²/R. A 10 ms burst doesn't establish the actual clipping shape, supply sag, shared stereo reserve, current protection or thermal response to music. The Brio's waveform triangulates at its 1% distortion threshold; our symmetric voltage ceiling doesn't reproduce that shape. Take On The Seas: original stereo masters, 6–18 s and 141–153 s. 1812 Overture: US Army Band, Colonel Thomas Rotondi Jr., 2005, 14:49–15:01; 44.1 kHz stereo Ogg Vorbis, not a verified lossless master. The finale contains sharp low-frequency transients; no artificial cannons or bass enhancement were added.",
-   "method": "Stereophile measured the original Rega Brio, Bryston B-60R and Rotel RB-991 with a 1 kHz burst: ten cycles on, forty off, one channel driven. We use their approximate 8 Ω burst powers of 40, 100 (rounded) and 281.5 W. In Python and SciPy, we reconstruct the music at 8× the sample rate, scale both channels to the requested mean power, and limit voltage at each amp's calculated peak ceiling. We remove the simulated drive scale and match loudness with constant gain. No compressor or extra dynamics are added.",
-   "validation": "All 45 states passed 4×/8× residual convergence, decoded-file, level and peak checks. At 0.5 W all three amps produce identical files within each passage. Simulated power doesn't raise your playback volume. Electrical results aren't listening scores.",
+   "method": "The music is reconstructed at 8 times its sample rate and scaled to the selected simulated reference power. The two passages of Take On The Seas share the original electrical gain. The 1812 is independently aligned once to the full-band mean-square reference. All amp outputs use the same peak voltage limits. For listening, the fixed-volume song files share one playback gain; the 1812 files have their original amp-specific loudness trim removed and are aligned to that same reference scale. Simulated watts do not directly change your stereo volume.",
+   "validation": "All active states use the previously verified audio and electrical measurements. The 1812 playback gain is aligned to the full-band reference and its individual matching trims removed. Original equal-average song states remain in the catalog as archived verification data; they are not part of the simplified controls or preload list.",
    "mode": "musiccontext",
    "controls": {
     "passages": [
@@ -1060,10 +1060,11 @@
       "20_B",
       "20 W average · 281.5 W burst"
      ]
-    ]
+    ],
+    "armyReferenceGainDb": 0.18569752336390977
    },
    "teaching": [],
-   "base": "seas_sparse:0.5_A",
+   "base": "fixed_seas_sparse:0.5_A",
    "reveal": [
     {
      "label": "40 W burst example",
@@ -1079,22 +1080,26 @@
     },
     {
      "label": "Average power versus peaks",
-     "description": "Same mean requested watts per channel across the three passages; the music retains its own crest factor. No assumption that a given peak is audible."
+     "description": "The same simulated volume preserves the original opening-to-full-band level difference. The separately mastered 1812 is matched to the full-band average, not its peaks."
     },
     {
      "label": "What you hear",
-     "description": "Calculated terminal waveform at comparable playback loudness, not a simulation of loudspeaker SPL. Keep level differences restores only the constant matching gain."
+     "description": "The modeled electrical waveform, with the relative passage levels and modeled peak loss preserved. Playback is safely attenuated and does not represent your actual speaker SPL."
     }
    ],
    "real_world": {
     "entries": [
+     {
+      "heading": "Why does the opening need less power here?",
+      "text": "At one unchanged simulated volume setting, the opening consumes 12.53% of the full-band average power and about 45.3% of its peak power. The separate 1812 recording is matched to the full-band average, so you can compare its larger peaks without changing the volume setting."
+     },
      {
       "heading": "How much power does music ask for?",
       "text": "A 10 dB crest factor means the instantaneous peak power is 10 times the average; 15 dB means roughly 32 times. A 40 W sine-burst rating is equivalent to 80 W instantaneous peak into the same resistive load. Even a few average watts can use up an amp's reserve."
      },
      {
       "heading": "Why the 1812 Overture is a useful example",
-      "text": "This 1812 finale excerpt has a crest factor of about 20.1 dB. At 5 W average into 8 Ω, the peak is equivalent to a 256 W sine wave. The two Take On The Seas passages need about 86 W and 24 W. Instantaneous peak watts are twice those figures. This is about these recordings, not classical music in general."
+      "text": "At a 5 W full-band/1812 reference, the finale needs about 256 W of sine-equivalent burst capability; the full band needs about 24 W and the quieter opening about 11 W. The 1812 has a measured crest factor of about 20.1 dB. This comparison refers to these specific recordings."
      },
      {
       "heading": "Why use burst power?",
@@ -1109,8 +1114,8 @@
       "text": "Say you've got two speakers rated at 88 dB (1 W at 1 metre), and you're sitting about ten feet (3 m) away. At 20 W average per channel, you'd get roughly 94.5 dB average SPL. That's quite loud for sustained listening. With 85 dB speakers it's about 91.5 dB; with 91 dB speakers, 97.5 dB. At 2 W, take off 10 dB; at 0.5 W, about 16 dB. At 20 W per channel, estimated average SPL at 1, 2, 3 and 4 metres respectively: 85 dB sensitivity: 101.0 dB, 95.0 dB, 91.5 dB, 89.0 dB. 88 dB sensitivity: 104.0 dB, 98.0 dB, 94.5 dB, 92.0 dB. 91 dB sensitivity: 107.0 dB, 101.0 dB, 97.5 dB, 95.0 dB. These estimates assume free-field distance loss and +3 dB for two speakers: sensitivity + 10 log10(watts) − 20 log10(metres) + 3 dB. Room reflections, placement, directivity, frequency response, channel correlation and compression change the result. These aren't measured dBA exposure levels or listening recommendations. A 2.83 V/1 m rating equals 1 W/1 m into 8 Ω; into a fixed 4 Ω load that's 2 W, or about 3 dB higher than the 1 W rating. Real speaker impedance varies."
      },
      {
-      "heading": "What is 20 watts asking of the amplifier?",
-      "text": "Into 8 Ω, 20 W average per channel means about 12.65 V RMS and 1.58 A RMS (averaged across the two channels over 12 seconds, before limiting). That's 40 W average output in total, not power from the wall. Now look at what the music asks for on its loudest peaks: Take On The Seas — full band: 95.1 W sine-equivalent peak, 39.0 V peak and 4.87 A peak (instantaneous peak power 190 W). Take On The Seas — opening: 343.7 W sine-equivalent peak, 74.2 V peak and 9.27 A peak (instantaneous peak power 687 W). 1812 Overture — finale: 1024.9 W sine-equivalent peak, 128.1 V peak and 16.01 A peak (instantaneous peak power 2050 W). Those are momentary requests, not continuous requirements. The sine-equivalent number (Vpeak²/2R) lets us compare with the 40, 100 and 281.5 W burst ratings. Instantaneous power (Vpeak²/R) is twice that. An amp can run out of room on a hit long before average power reaches its rating. Real amps may respond differently to music, stereo loads or reactive speakers."
+      "heading": "What does a 20 watt reference ask of the amplifier?",
+      "text": "At one simulated volume setting, the full band and 1812 each request 20 W average per channel. The opening requests 2.51 W average. Their largest peaks require about 95.1 W, 1024.9 W and 43.1 W of sine-equivalent burst capability respectively. These are momentary requests, not continuous requirements. Instantaneous peak power is twice the sine-equivalent figure. Real amplifiers may behave differently."
      }
     ],
     "sources": [
@@ -1493,6 +1498,246 @@
      "frames": 529200,
      "trim": 0.06510372737545733,
      "detail": "{\"requested_mean_w\": 20.0, \"delivered_mean_w\": 19.601280894706303, \"requested_peak_v\": 128.05468871949287, \"delivered_peak_v\": 67.11184694225007, \"peak_sine_equiv_w\": 1024.8752064403884, \"burst_w\": 281.5, \"limited_fraction\": 0.0016974914965986394, \"limited_samples\": 14373, \"crest_db\": 20.106709869002305, \"peak_loss_db\": -5.611925877128659}"
+    },
+    "fixed_seas_sparse:0.5_A": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 0.5, \"requested_mean_w\": 0.0626349919185383, \"delivered_mean_w\": 0.0626349919185383, \"requested_peak_v\": 4.149950628226947, \"delivered_peak_v\": 4.149950628226947, \"peak_sine_equiv_w\": 1.0763806385450772, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:0.5_C": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 0.5, \"requested_mean_w\": 0.0626349919185383, \"delivered_mean_w\": 0.0626349919185383, \"requested_peak_v\": 4.149950628226947, \"delivered_peak_v\": 4.149950628226947, \"peak_sine_equiv_w\": 1.0763806385450772, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:0.5_B": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 0.5, \"requested_mean_w\": 0.0626349919185383, \"delivered_mean_w\": 0.0626349919185383, \"requested_peak_v\": 4.149950628226947, \"delivered_peak_v\": 4.149950628226947, \"peak_sine_equiv_w\": 1.0763806385450772, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:2_A": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 2, \"requested_mean_w\": 0.2505399676741532, \"delivered_mean_w\": 0.2505399676741532, \"requested_peak_v\": 8.299901256453895, \"delivered_peak_v\": 8.299901256453895, \"peak_sine_equiv_w\": 4.305522554180309, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:2_C": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 2, \"requested_mean_w\": 0.2505399676741532, \"delivered_mean_w\": 0.2505399676741532, \"requested_peak_v\": 8.299901256453895, \"delivered_peak_v\": 8.299901256453895, \"peak_sine_equiv_w\": 4.305522554180309, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:2_B": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 2, \"requested_mean_w\": 0.2505399676741532, \"delivered_mean_w\": 0.2505399676741532, \"requested_peak_v\": 8.299901256453895, \"delivered_peak_v\": 8.299901256453895, \"peak_sine_equiv_w\": 4.305522554180309, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:5_A": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 5, \"requested_mean_w\": 0.6263499191853831, \"delivered_mean_w\": 0.6263499191853831, \"requested_peak_v\": 13.123296162443808, \"delivered_peak_v\": 13.123296162443808, \"peak_sine_equiv_w\": 10.763806385450772, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:5_C": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 5, \"requested_mean_w\": 0.6263499191853831, \"delivered_mean_w\": 0.6263499191853831, \"requested_peak_v\": 13.123296162443808, \"delivered_peak_v\": 13.123296162443808, \"peak_sine_equiv_w\": 10.763806385450772, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:5_B": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 5, \"requested_mean_w\": 0.6263499191853831, \"delivered_mean_w\": 0.6263499191853831, \"requested_peak_v\": 13.123296162443808, \"delivered_peak_v\": 13.123296162443808, \"peak_sine_equiv_w\": 10.763806385450772, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:10_A": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 10, \"requested_mean_w\": 1.2526998383707661, \"delivered_mean_w\": 1.2526998383707661, \"requested_peak_v\": 18.559143415966822, \"delivered_peak_v\": 18.559143415966822, \"peak_sine_equiv_w\": 21.52761277090154, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:10_C": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 10, \"requested_mean_w\": 1.2526998383707661, \"delivered_mean_w\": 1.2526998383707661, \"requested_peak_v\": 18.559143415966822, \"delivered_peak_v\": 18.559143415966822, \"peak_sine_equiv_w\": 21.52761277090154, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:10_B": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 10, \"requested_mean_w\": 1.2526998383707661, \"delivered_mean_w\": 1.2526998383707661, \"requested_peak_v\": 18.559143415966822, \"delivered_peak_v\": 18.559143415966822, \"peak_sine_equiv_w\": 21.52761277090154, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:20_A": {
+     "url": "audio/98e6d043a9a383956696c54802a27a39c585ef38d18eae35a92bc8c517275b8c.flac",
+     "bytes": 1916198,
+     "sha256": "98e6d043a9a383956696c54802a27a39c585ef38d18eae35a92bc8c517275b8c",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 20, \"requested_mean_w\": 2.5053996767415323, \"delivered_mean_w\": 2.5053840702100603, \"requested_peak_v\": 26.246592324887615, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 43.05522554180309, \"burst_w\": 40.0, \"limited_fraction\": 6.3775510204081635e-06, \"limited_samples\": 54, \"crest_db\": 15.361788472058462, \"peak_loss_db\": -0.31965877266504195}"
+    },
+    "fixed_seas_sparse:20_C": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 20, \"requested_mean_w\": 2.5053996767415323, \"delivered_mean_w\": 2.5053996767415323, \"requested_peak_v\": 26.246592324887615, \"delivered_peak_v\": 26.246592324887615, \"peak_sine_equiv_w\": 43.05522554180309, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_sparse:20_B": {
+     "url": "audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+     "bytes": 1916179,
+     "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 20, \"requested_mean_w\": 2.5053996767415323, \"delivered_mean_w\": 2.5053996767415323, \"requested_peak_v\": 26.246592324887615, \"delivered_peak_v\": 26.246592324887615, \"peak_sine_equiv_w\": 43.05522554180309, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 15.361788472058462, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:0.5_A": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 0.5, \"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 6.166055946377484, \"delivered_peak_v\": 6.166055946377484, \"peak_sine_equiv_w\": 2.376265370866071, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:0.5_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 0.5, \"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 6.166055946377484, \"delivered_peak_v\": 6.166055946377484, \"peak_sine_equiv_w\": 2.376265370866071, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:0.5_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 0.5, \"requested_mean_w\": 0.5, \"delivered_mean_w\": 0.5, \"requested_peak_v\": 6.166055946377484, \"delivered_peak_v\": 6.166055946377484, \"peak_sine_equiv_w\": 2.376265370866071, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:2_A": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 2, \"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 12.332111892754968, \"delivered_peak_v\": 12.332111892754968, \"peak_sine_equiv_w\": 9.505061483464283, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:2_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 2, \"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 12.332111892754968, \"delivered_peak_v\": 12.332111892754968, \"peak_sine_equiv_w\": 9.505061483464283, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:2_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 2, \"requested_mean_w\": 2.0, \"delivered_mean_w\": 2.0, \"requested_peak_v\": 12.332111892754968, \"delivered_peak_v\": 12.332111892754968, \"peak_sine_equiv_w\": 9.505061483464283, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:5_A": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 5, \"requested_mean_w\": 5.0, \"delivered_mean_w\": 5.0, \"requested_peak_v\": 19.49878097057791, \"delivered_peak_v\": 19.49878097057791, \"peak_sine_equiv_w\": 23.762653708660704, \"burst_w\": 40.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:5_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 5, \"requested_mean_w\": 5.0, \"delivered_mean_w\": 5.0, \"requested_peak_v\": 19.49878097057791, \"delivered_peak_v\": 19.49878097057791, \"peak_sine_equiv_w\": 23.762653708660704, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:5_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 5, \"requested_mean_w\": 5.0, \"delivered_mean_w\": 5.0, \"requested_peak_v\": 19.49878097057791, \"delivered_peak_v\": 19.49878097057791, \"peak_sine_equiv_w\": 23.762653708660704, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:10_A": {
+     "url": "audio/4b890bddcf341b0f9c10bd984b4dc30211b13fb86eebaf9f02bdc6ebfbe6039c.flac",
+     "bytes": 2236409,
+     "sha256": "4b890bddcf341b0f9c10bd984b4dc30211b13fb86eebaf9f02bdc6ebfbe6039c",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 10, \"requested_mean_w\": 10.0, \"delivered_mean_w\": 9.989996789697038, \"requested_peak_v\": 27.575440498333705, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 47.525307417321415, \"burst_w\": 40.0, \"limited_fraction\": 0.0019322798563869991, \"limited_samples\": 16361, \"crest_db\": 9.779549304432194, \"peak_loss_db\": -0.7486494345127587}"
+    },
+    "fixed_seas_dense:10_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 10, \"requested_mean_w\": 10.0, \"delivered_mean_w\": 10.0, \"requested_peak_v\": 27.575440498333705, \"delivered_peak_v\": 27.575440498333705, \"peak_sine_equiv_w\": 47.525307417321415, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:10_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 10, \"requested_mean_w\": 10.0, \"delivered_mean_w\": 10.0, \"requested_peak_v\": 27.575440498333705, \"delivered_peak_v\": 27.575440498333705, \"peak_sine_equiv_w\": 47.525307417321415, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:20_A": {
+     "url": "audio/88b09b2e5b3454938d006210ea93c2e7d86acfd543f391c7a9dc51002556ae7f.flac",
+     "bytes": 2241643,
+     "sha256": "88b09b2e5b3454938d006210ea93c2e7d86acfd543f391c7a9dc51002556ae7f",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 20, \"requested_mean_w\": 20.0, \"delivered_mean_w\": 18.782189405454755, \"requested_peak_v\": 38.99756194115582, \"delivered_peak_v\": 25.298221281347036, \"peak_sine_equiv_w\": 95.05061483464281, \"burst_w\": 40.0, \"limited_fraction\": 0.04452062074829932, \"limited_samples\": 376965, \"crest_db\": 9.779549304432194, \"peak_loss_db\": -3.7589493911525693}"
+    },
+    "fixed_seas_dense:20_C": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 20, \"requested_mean_w\": 20.0, \"delivered_mean_w\": 20.0, \"requested_peak_v\": 38.99756194115582, \"delivered_peak_v\": 38.99756194115582, \"peak_sine_equiv_w\": 95.05061483464281, \"burst_w\": 100.0, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
+    },
+    "fixed_seas_dense:20_B": {
+     "url": "audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+     "bytes": 2236098,
+     "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+     "frames": 529200,
+     "trim": 0,
+     "detail": "{\"reference_mean_w\": 20, \"requested_mean_w\": 20.0, \"delivered_mean_w\": 20.0, \"requested_peak_v\": 38.99756194115582, \"delivered_peak_v\": 38.99756194115582, \"peak_sine_equiv_w\": 95.05061483464281, \"burst_w\": 281.5, \"limited_fraction\": 0.0, \"limited_samples\": 0, \"crest_db\": 9.779549304432194, \"peak_loss_db\": 0.0}"
     }
    }
   },
@@ -1503,7 +1748,7 @@
    "purpose": "There are only two speakers, yet you can picture a singer between them and instruments spread out on either side. Can the electronics affect how well you can place those instruments?",
    "how": "A small difference in left and right volume, or a little signal leaking between channels, can change the stereo image.",
    "listen": "Compare the original with each of the other versions.",
-   "notice": "These are two possible causes, not an explanation for every difference in soundstage.",
+   "notice": "The channel-leakage example is deliberately strong. These are two possible causes, not an explanation for every change in soundstage.",
    "stat": "Right-channel level reduction: 0.6 dB. Separate cross-channel leakage example: −20 dB in each direction.",
    "technical": "The same stereo recording is used for both changes. The leakage example is deliberately strong; neither reproduces a particular component's acoustic soundstage.",
    "method": "In Python, one version reduces the right channel by 0.6 dB. The other mixes one tenth of each channel's amplitude (−20 dB) into the opposite channel. Both start with the same stereo recording. These are direct signal changes, not a model of a particular amp or room.",
@@ -1569,28 +1814,39 @@
   },
   {
    "id": "start",
-   "title": "A little extra volume",
-   "question": "Could one piece of equipment just be slightly louder?",
-   "purpose": "Two pieces of gear might sound different simply because one is a little louder.",
-   "how": "The same volume knob position doesn't necessarily give you the same listening level.",
-   "listen": "Compare at Equal loudness first. Then select Keep level differences and try again without touching your own volume.",
-   "notice": "Only the level changes. No extra detail has been added to the recording.",
+   "title": "Mystery Gear Change",
+   "question": "Mystery Gear Change",
+   "purpose": "Imagine we've swapped out a piece of gear in your system. We're not going to tell you what it is just yet. Have a listen and see what you think.",
+   "how": "We've given you two different pieces of music to try. Both have the same mystery change.",
+   "listen": "Pick a song and play A, then switch to B. Go back and forth a few times, then try the other song. Does anything sound different? Do you prefer one over the other? Have a guess at what we changed before opening the reveal.",
+   "notice": "There is no right or wrong preference here. Go by what you hear, not what you think you should be hearing.",
    "stat": "One constant 0.5 dB gain difference.",
-   "technical": "Equal loudness removes the gain difference apart from digital rounding. Keep level differences restores it. Nothing else changes.",
-   "method": "We multiply the samples by the gain ratio for 0.5 dB (about 1.059). Equal loudness removes that gain, and Keep level differences restores it. No change to waveform shape, frequency balance, distortion or stereo.",
-   "validation": "We check the 24-bit, 44.1 kHz FLAC files after decoding: samples, duration, matching gain and file identity. That verifies the examples, not a particular commercial device or what you'll hear.",
+   "technical": "Each song uses its own lossless reference file for both versions. A plays at the reference level; B applies a constant 0.5 dB increase. Nothing else changes within either song.",
+   "method": "The player applies a gain ratio of 10^(0.5/20), about 1.059, to version B. No change to waveform shape, frequency balance, distortion or stereo.",
+   "validation": "Both songs use existing verified 24-bit, 44.1 kHz FLAC files. The player applies the same 0.5 dB increase to B in each case; it is not removed by matching. Playback peak headroom is checked.",
    "mode": "buttons",
-   "controls": null,
+   "controls": {
+    "songs": [
+     [
+      "seas",
+      "Take On The Seas"
+     ],
+     [
+      "karma",
+      "Karma · opening"
+     ]
+    ]
+   },
    "teaching": [],
    "base": "Original",
    "reveal": [
     {
-     "label": "Original volume",
-     "description": "The unaltered reference version."
+     "label": "We didn't change any gear",
+     "description": "All we did was turn B up by 0.5 dB on both songs. Same music, same signal. Nothing else changed."
     },
     {
-     "label": "0.5 dB louder",
-     "description": "Exactly the same music with a small constant gain increase. Equal loudness removes that difference apart from export rounding; Keep level differences restores it."
+     "label": "Why does that matter?",
+     "description": "If B sounded clearer, fuller or more detailed, it may have just been the extra bit of volume. That's why it's worth matching the actual listening levels when comparing gear. If you didn't hear a difference, that's worth knowing too."
     }
    ],
    "real_world": {
@@ -1626,6 +1882,20 @@
      "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
      "frames": 264600,
      "trim": -0.5000000000000036
+    },
+    "karma:A": {
+     "url": "audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+     "bytes": 2012667,
+     "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+     "frames": 529200,
+     "trim": 0.0
+    },
+    "karma:B": {
+     "url": "audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+     "bytes": 2012667,
+     "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+     "frames": 529200,
+     "trim": -0.5
     }
    }
   },
@@ -1634,7 +1904,7 @@
    "title": "Same change, different music",
    "question": "Why can I hear it on one song but not another?",
    "purpose": "Maybe you heard a difference on an acoustic track, then put on something busier and couldn't pick it out.",
-   "how": "One sound can cover up another. That's masking. The music itself can affect how easy a change is to hear.",
+   "how": "One sound can cover up another. That's called masking. You may hear the same small gear change more easily on one song than another.",
    "listen": "Compare A with another letter on the opening of Take On The Seas. Try those same two letters on the full-band passage and Karma. Open the reveal afterwards.",
    "notice": "You might hear a difference more easily on one passage. That doesn't prove masking alone is responsible.",
    "stat": "Three 12-second excerpts from finished stereo masters. Reference levels aligned across excerpts; constant gain matching within each passage.",
@@ -1886,8 +2156,8 @@
    "question": "What if lots of small differences add up?",
    "purpose": "We've been changing one thing at a time. What if your DAC and amp both change the sound a little, and there's a bit of noise in there too?",
    "how": "The changes happen along the same signal chain. The combined effect isn't necessarily what you'd expect from the individual specs.",
-   "listen": "Start with everything off. Try the switches one at a time, then together. Go back to the original whenever you like.",
-   "notice": "More measurable changes don't necessarily mean you'll hear more or prefer the result.",
+   "listen": "Start with all three changes off. Try them one at a time, then together. Go back to the original whenever you like.",
+   "notice": "More measurable changes don't necessarily mean you'll hear a bigger difference or prefer the result.",
    "stat": "Eight combinations of the same slow DAC filter, current-dependent amplifier error and 85 µV A-weighted modeled output noise.",
    "technical": "The changes are applied in sequence at the same nominal operating level without clipping. A constant comparison gain matches each version.",
    "method": "We process the same music through the enabled DAC filter and electrical amp/load stages in sequence, with a current-dependent output-stage error. If noise is enabled, we add the same repeatable 85 µV A-weighted noise. All eight combinations use the same drive and electrical gain without limiting. We check the outputs and match the exported levels.",
@@ -2041,7 +2311,7 @@
    "purpose": "Before buying another piece of gear, try moving your head a couple of inches. The sound reaching you from the speakers and the room can change.",
    "how": "We've used actual measurements from three spots a couple of inches apart, along with the same small electronics changes.",
    "listen": "Start at the original spot with everything off. Try the switches, then move 2 or 4 inches over and compare again.",
-   "notice": "These measurements use one speaker and microphone in one room, played in both channels. They don't recreate your own room or ears.",
+   "notice": "These are measurements of one speaker at three spots in one room, played in both channels. They don't recreate your own room or ears.",
    "stat": "Measured room impulse responses at three microphone positions, spaced 5 cm (about 2 inches) apart.",
    "technical": "MeshRIR v1.2, S1-M3969, Koyama et al., CC BY 4.0, DOI 10.5281/zenodo.10852693. One speaker and omnidirectional microphone. The left channel is convolved with the measured response and reproduced in both channels. Electronics changes use the same three mechanisms as the combined-changes example. Not a binaural recreation.",
    "method": "We use three adjacent measured room responses from MeshRIR. These record how sound travels from a speaker to a microphone, including reflections. After verifying the files, Python and SciPy resample from 48 to 44.1 kHz and apply each response to the music by convolution. All eight electronics combinations go through each response (24 states). The mono microphone result plays in both channels, not as a simulation of your ears.",
@@ -2279,8 +2549,8 @@
    "question": "Do higher-ohm headphones need a better amp?",
    "purpose": "Why does the same headphone sometimes come in 32, 80 or 250 ohm versions? Does a higher number mean you need a separate amp?",
    "how": "Impedance affects the voltage and current the headphones ask for. The jack's output impedance affects how much of that signal gets through. Sensitivity tells you how loud the headphones get for a given input.",
-   "listen": "Start with 32 Ω and a low-impedance jack. Try 250 or 600 Ω, then change the jack. Try both headphone impedance shapes. Use Equal loudness first, then Keep level differences.",
-   "notice": "Higher ohms don't automatically mean better sound or harder to drive. We're modeling the electrical interaction, not the actual sound, fit, sensitivity or clipping of different headphones. Don't turn up your own headphones to compensate.",
+   "listen": "Start with 32 Ω and a low-impedance jack. Try 250 or 600 Ω, then change the jack. Try both headphone impedance shapes. Match levels to compare the sound; keep level differences to hear how much signal is lost.",
+   "notice": "Higher ohms don't automatically mean better sound or harder to drive. Sensitivity matters too. We're modeling the electrical interaction, not the sound or fit of actual headphones. Don't turn up your own headphones to compensate.",
    "stat": "32, 80, 250 and 600 Ω baseline loads; constant impedance or a 100 Hz peak twice the baseline (Q=2). Output impedances: 0, 0.5, 10 and 32 Ω.",
    "technical": "The same complex voltage-divider transfer is applied to a finished stereo excerpt at a common source voltage. Constant gain matching removes overall level differences. The model isolates electrical interaction, not sensitivity, acoustic response, fit or amplifier clipping. The headphone impedance graphic illustrates the 32 Ω load only.",
    "method": "We model constant headphone resistance and a frequency-dependent load (a series resistor with a parallel resistor, inductor and capacitor resonance at 100 Hz). The same shapes are scaled to four baseline impedances. For each jack resistance we calculate the complex voltage divider H(f) = Z(f)/(Z(f) + R), which gives voltage amplitude and phase. We apply it to the same 12 seconds of music with padded Fourier transforms, verify that doubling padding changes the result by less than −95 dB relative to the signal, and check that a constant load only changes gain. We then match listening levels.",
