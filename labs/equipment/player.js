@@ -149,22 +149,23 @@ const isFixedVolume = (key = selected) => page()?.id === 'overload' && (key.star
 const fixedVolumeAvailable = p => p.id === 'overload' && p.controls.passages.filter(([k]) => k !== 'army_1812').every(([k]) => p.controls.powers.every(w => p.controls.amps.every(([a]) => Object.hasOwn(p.options, 'fixed_' + k + ':' + w + '_' + a))));
 // Playback matching is a listening control, not a change to the modeled electrical drive.
 const listeningNotes = {
-  profiles: 'Same music, different amp specifications. Matching loudness helps you judge sound rather than volume.',
+  profiles: 'Same music and nearly identical playback levels. Only the modeled distortion and noise change.',
   thd: 'Same excerpt and simulated drive. Only the modeled distortion changes; matching loudness helps isolate it.',
-  snr: 'Same guitar excerpt, different amounts of added noise. Keep your own volume steady.',
+  snr: 'The guitar stays at the same level. Only the amount of added noise changes.',
   tone: 'Same recording, different filters. Match loudness first so overall level does not influence your comparison.',
-  nos: 'Same recording, different conversion responses. Match loudness before judging the sound.',
+  nos: 'Same recording, different conversion responses. Playback levels are matched for you.',
   crossover: 'Same bass passage, different amounts of modeled output-stage error. This does not change your actual listening volume.',
   load: 'Same music and simulated volume when comparing amps at one speaker setting. Changing speaker load or simulated volume changes the electrical demand, not your own volume knob.',
   bass: 'Same music and speaker model. Only the amplifier output resistance changes.',
-  overload: 'One simulated volume setting: the opening keeps its natural quieter level, while the full band and the separately recorded 1812 have the same average power reference. Their musical peaks are not matched.',
+  overload: 'Watch the amp results as you change the music, volume or amp. More watts only matter here if the smaller amp runs out of room.',
   stereo: 'Same recording, different channel balance or channel mixing. Listen for where sounds appear rather than which version is louder.',
   start: 'Make up your own mind before opening the reveal.',
   mask: 'The opening, full band and Karma are brought to comparable listening loudness on purpose. Switch between equipment versions within each passage, then try the same comparison on another passage. This tests audibility, not the original song’s dynamics.',
-  stack: 'Same music, same modeled drive. Switch individual changes on or off; level matching helps compare their combined effect.',
+  stack: 'Same music and playback level. Switch each change on or off to hear how they add up.',
   room: 'Same music and electronics choices at each measured position. Matching loudness helps compare the change in sound; it does not recreate the natural level change when you move.',
   context: 'Same music and voltage-divider model; different headphone and jack impedances. Match loudness to compare tonal balance, then restore the modeled level difference to hear attenuation.'
 };
+const fixedMatchedTopics = new Set(['profiles','nos','stack']);
 const estimatedSpl = watts => watts > 0 ? (88 + 10 * Math.log10(watts) - 20 * Math.log10(3) + 3).toFixed(1) + ' dB SPL' : '—';
 const mysterySong = key => key.startsWith('karma:') ? 'karma' : 'seas';
 const mysteryVersion = key => key === '0.5 dB louder' || key === 'karma:B' ? 'B' : 'A';
@@ -198,12 +199,17 @@ function update() {
   $('relative').setAttribute('aria-pressed', String(relative));
   $('gainHelp').textContent = p.id === 'overload' ? 'The watts tell you what we’re asking of the model. We take that volume increase back out for playback. Keep level differences lets you hear the level change caused by the model itself.' : p.mode === 'musiccontext' ? 'Start at equal loudness. Keep level differences lets you hear any volume change caused by the equipment example, not the original loudness difference between songs.' : p.mode === 'capability' ? 'These settings simulate turning up the amp, not your own stereo. Playback levels are kept comparable. Keep level differences restores volume changes caused by the example, not the simulated volume setting itself.' : 'Start at equal loudness. Keep level differences lets you hear any volume difference that was part of the example.';
   const fixed = isFixedVolume();
-  $('gain').hidden = fixed || p.id === 'start';
+  $('gain').hidden = fixed || p.id === 'start' || p.id === 'snr' || fixedMatchedTopics.has(p.id);
+  if (fixedMatchedTopics.has(p.id) || p.id === 'snr') $('gainHelp').textContent = '';
   $('comparisonNote').textContent = p.id === 'overload' && !fixedVolumeAvailable(p) ? 'Each musical excerpt is independently adjusted to the same average power. This illustrates peak headroom, not the original level differences within a song.' : listeningNotes[p.id] || '';
   if (p.id === 'mask') $('gainHelp').textContent = 'Equal loudness matches the equipment versions. Keep level differences restores only the modeled equipment-related change. The original song-to-song or opening-to-full-band level differences are not restored in this experiment.';
   if (p.id === 'start') $('gainHelp').textContent = '';
   if (p.id === 'overload' && !fixed) $('gainHelp').textContent = 'Equal loudness matches the amp versions for listening. Keep level differences restores only the level lost due to the modeled amp limit, not the original passage levels. The selected watts do not change your stereo volume.';
-  $('powerSummary').hidden = p.id !== 'overload';
+  $('powerSummary').hidden = !['overload','load','context'].includes(p.id);
+  $('powerHeading').textContent = p.id === 'context' ? 'What reaches the headphones?' : 'Can the amp keep up?';
+  $('powerOutcome').textContent = '';
+  $('powerMetrics').textContent = '';
+  $('powerNote').textContent = '';
   if (fixed) $('gainHelp').textContent = 'Playback preserves relative passage levels and modeled amp limits. The simulated wattage does not turn up your actual stereo.';
   let a = p.options[selected];
   let metric = '';
@@ -211,6 +217,17 @@ function update() {
   if (p.mode === 'capability') {
     let m = JSON.parse(a.detail);
     $('outcome').textContent = m.limited_scored ? 'The model encountered a voltage or current limit.' : 'The model stayed within both limits.';
+    const mean = (m.mean_power_w[0] + m.mean_power_w[1]) / 2;
+    $('powerOutcome').textContent = m.limited_scored ? 'This amp runs out of room on some peaks.' : 'This amp can keep up at this setting.';
+    $('powerMetrics').textContent = [
+      'Average power delivered: ' + mean.toFixed(2) + ' W/ch',
+      'Peak voltage needed: ' + m.requested_peak_v.toFixed(1) + ' V',
+      'Peak voltage at the speaker: ' + m.peak_terminal_v.toFixed(1) + ' V',
+      'Peak current delivered: ' + m.peak_current_a.toFixed(2) + ' A',
+      'Signal samples affected by a limit: ' + (100 * m.limited_fraction).toFixed(3) + '%',
+      ...(m.limited_scored ? ['Limit reached: ' + [m.current_limited_scored ? 'current' : '', m.voltage_limited_scored ? 'voltage / power' : ''].filter(Boolean).join(' and ')] : [])
+    ].join('\n');
+    $('powerNote').textContent = 'These are the modeled electrical results, not measurements of your speakers or your listening volume. A little voltage can also be lost through the amp’s output resistance.';
     metric = 'Requested peak: ' + m.requested_peak_v.toFixed(2) + ' V\nDelivered peak: ' + m.peak_terminal_v.toFixed(2) + ' V\nPeak current: ' + m.peak_current_a.toFixed(2) + ' A\nMean real power L/R: ' + m.mean_power_w.map(x => x.toFixed(1)).join(' / ') + ' W\nLimited internal channel samples: ' + (100 * m.limited_fraction).toFixed(3) + '%\nCurrent-limited samples: ' + m.current_limited_scored + '\nVoltage/capability-limited samples: ' + m.voltage_limited_scored;
   }
   if (p.id === 'overload') {
@@ -233,6 +250,14 @@ function update() {
   }
   if (p.mode === 'headphone') {
     let m = JSON.parse(a.detail);
+    const attenuation = -m.at_1khz_db;
+    const bass = m.relative_100hz_db;
+    $('powerOutcome').textContent = Math.abs(bass) < .05 ? 'Almost no change in bass relative to the midrange.' : 'The jack changes the balance between bass and midrange.';
+    $('powerMetrics').textContent = [
+      'Signal level lost at 1 kHz: ' + Math.max(0,attenuation).toFixed(2) + ' dB',
+      'Bass at 100 Hz relative to 1 kHz: ' + (bass > 0 ? '+' : '') + bass.toFixed(2) + ' dB'
+    ].join('\n');
+    $('powerNote').textContent = 'These figures show the electrical change caused by the jack. Equal loudness removes overall level differences for listening; it does not remove the change in tonal balance. The actual sound of your headphones also depends on their sensitivity and response.';
     metric = 'Voltage change at 100 Hz: ' + m.at_100hz_db.toFixed(3) + ' dB\nVoltage change at 1 kHz: ' + m.at_1khz_db.toFixed(3) + ' dB\n100 Hz relative to 1 kHz: ' + m.relative_100hz_db.toFixed(3) + ' dB';
   }
   $('metrics').textContent = metric;
@@ -618,7 +643,7 @@ async function buffer(a, signal) {
   while (decoded.size > 4) decoded.delete(decoded.keys().next().value);
   return b;
 }
-const level = a => common * (page().id === 'overload' && selected.startsWith('army_1812:') ? 10 ** ((page().controls.armyReferenceGainDb - a.trim) / 20) : (relative || page().id === 'start') ? 10 ** (-a.trim / 20) : 1);
+const level = a => common * (page().id === 'overload' && selected.startsWith('army_1812:') ? 10 ** ((page().controls.armyReferenceGainDb - a.trim) / 20) : (page().id === 'start' || page().id === 'snr' || (relative && !fixedMatchedTopics.has(page().id))) ? 10 ** (-a.trim / 20) : 1);
 function ramp(n, value, t) {
   const g = n.gain.gain;
   // Anchor both sides of the fade explicitly. An unanchored ramp can begin at the preceding event.
