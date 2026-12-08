@@ -262,7 +262,8 @@ function drawOptions() {
       if (k === kk) return;
       const resume = playing || loading;
       stop();
-      select((fixed ? 'fixed_' : '') + kk + ':' + v);
+      if (fixed && kk === 'army_1812') relative = false;
+      select((fixed && kk !== 'army_1812' ? 'fixed_' : '') + kk + ':' + v);
       if (resume) play();
     };
     if (fixedVolumeAvailable(p)) {
@@ -276,11 +277,11 @@ function drawOptions() {
       };
       const note = document.createElement('p');
       note.className = 'muted';
-      note.textContent = fixed ? 'Keep the volume knob in the same position. The opening stays quieter than the full band, just like the original song. The wattage below describes the full-band reference; the opening draws its own power.' : 'Each passage is adjusted to the same average electrical power. The opening can now demand more peak power because its individual hits stand further above its average. The 1812 is a separate recording and is available only in this mode.';
+      note.textContent = fixed ? 'Keep the volume knob in the same position. The opening stays quieter than the full band, just like the original song. The wattage below describes the full-band reference; the opening draws its own power. Choosing 1812 switches to Same average output because it is a separate recording.' : 'Each passage is adjusted to the same average electrical power. The opening can now demand more peak power because its individual hits stand further above its average. The 1812 finale is a separate recording, so we use this mode to compare its peaks at a known average output.';
       el.append(row('1. Choose how to compare', [button('Same volume setting', fixed, () => chooseMode(true)), button('Same average output', !fixed, () => chooseMode(false))]), note);
     }
     const offset = fixedVolumeAvailable(p) ? 1 : 0;
-    el.append(row((1+offset) + '. Choose the music', p.controls.passages.filter(([kk]) => !fixed || kk !== 'army_1812').map(([kk, label]) => button(label, k === kk, () => choosePassage(kk)))), row((2+offset) + (fixed ? '. Volume setting (full-band reference, 8 Ω)' : '. Average power per channel (8 Ω)'), p.controls.powers.map(ww => button(ww + ' W', w === ww, () => select(key + ':' + ww + '_' + a)))), row((3+offset) + '. Amp burst power (8 Ω)', p.controls.amps.map(([aa, label]) => button(label, a === aa, () => select(key + ':' + w + '_' + aa)))));
+    el.append(row((1+offset) + '. Choose the music', p.controls.passages.map(([kk, label]) => button(fixed && kk === 'army_1812' ? label + ' (switches to same average output)' : label, k === kk, () => choosePassage(kk)))), row((2+offset) + (fixed ? '. Volume setting (full-band reference, 8 Ω)' : '. Average power per channel (8 Ω)'), p.controls.powers.map(ww => button(ww + ' W', w === ww, () => select(key + ':' + ww + '_' + a)))), row((3+offset) + '. Amp burst power (8 Ω)', p.controls.amps.map(([aa, label]) => button(label, a === aa, () => select(key + ':' + w + '_' + aa)))));
   } else if (p.mode === 'musiccontext') {
     const [k, v] = selected.split(':');
     el.append(row('1. Choose a musical passage', p.controls.passages.map(([key, label]) => button(label, k === key, () => {
