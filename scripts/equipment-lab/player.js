@@ -14,22 +14,22 @@ let pages = [],
   epoch = 0;
 const page = () => pages[index];
 const labels = {
-  'profiles': 'Receiver or separate amp?',
-  'thd': 'Amplifier distortion (THD)',
-  'snr': 'Hiss and hum (SNR)',
-  'tone': 'DAC filters',
-  'nos': 'Oversampling / NOS',
-  'crossover': 'Sound at low volume',
-  'load': 'Matching amps and speakers',
-  'bass': 'Bass control / damping factor',
-  'overload': 'More watts / dynamics',
-  'stereo': 'Soundstage / stereo',
-  'start': 'Volume differences',
-  'mask': 'Different songs',
-  'stack': 'Small changes together',
-  'room': 'Where you sit',
-  'context': 'Headphones and amps',
-  'transparency': 'Is your system revealing enough?'
+  "profiles": "Hear two amplifier profiles",
+  "thd": "Hear different distortion levels",
+  "snr": "Hear differences in background noise",
+  "tone": "Hear DAC filter differences",
+  "nos": "Hear oversampling vs. NOS",
+  "crossover": "Hear distortion at low output",
+  "load": "Hear amps under different speaker loads",
+  "bass": "Hear damping factor differences",
+  "overload": "Hear power limits on musical peaks",
+  "stereo": "Hear changes to the stereo image",
+  "start": "Hear a small volume difference",
+  "mask": "Same gear change, different music",
+  "stack": "Hear small gear changes together",
+  "transparency": "Is your system revealing enough? (Guide)",
+  "room": "Gear changes vs. listening position",
+  "context": "Hear headphone amp matching"
 };
 const cats = {
   'profiles': 'AMPLIFIER COMPARISON',
@@ -313,6 +313,8 @@ function show(i) {
   position = 0;
   $('category').textContent = cats[p.id];
   for (let k of ['title', 'sub', 'how', 'stat', 'listen', 'technical', 'question', 'purpose', 'method', 'validation']) $(k).textContent = p[k];
+  // The subtitle describes the actual audio comparison, not just the buying question.
+  $('title').textContent = p.mode === 'discussion' ? 'A guide to testing your own setup' : labels[p.id];
   for (const d of $('lesson').querySelectorAll('details')) d.open = d.id === 'downloads' && !!preload;
   const reveal = $('changeReveal');
   reveal.hidden = !p.reveal;
@@ -329,7 +331,7 @@ function show(i) {
   }
   $('notice').textContent = p.notice || 'You may hear a difference, or you may not.';
   $('nav').replaceChildren();
-  const sections = [['Choosing equipment', ['profiles', 'thd', 'snr', 'tone', 'nos', 'crossover', 'load', 'bass', 'overload', 'stereo', 'start']], ['Can you hear the difference?', ['mask', 'stack', 'transparency', 'room', 'context']]];
+  const sections = [['Hear what equipment can change', ['profiles', 'thd', 'snr', 'tone', 'nos', 'crossover', 'load', 'bass', 'overload', 'stereo', 'start']], ['What affects what you hear?', ['mask', 'stack', 'transparency', 'room', 'context']]];
   for (let [name, ids] of sections) {
     let group = document.createElement('section');
     group.className = 'navgroup';
@@ -349,8 +351,8 @@ function show(i) {
   $('next').disabled = i === pages.length - 1;
   $('playbackControls').hidden = p.mode === 'discussion';
   $('transport').hidden = p.mode === 'discussion';
-  $('listenHeading').textContent = p.mode === 'discussion' ? 'How could you test it?' : 'Give it a listen';
-  $('methodHeading').textContent = p.mode === 'discussion' ? 'How we would test it' : 'How it was made';
+  $('listenHeading').textContent = p.mode === 'discussion' ? 'How to test it on your own gear' : 'Listen for yourself';
+  $('methodHeading').textContent = p.mode === 'discussion' ? 'How we would test it' : 'How we made the listening comparison';
   let f = figs[p.id];
   $('graphic').classList.toggle('hide', !f);
   if (f) {
@@ -358,7 +360,7 @@ function show(i) {
     $('graphic').alt = p.id === 'tone' ? 'Filter response versus frequency. The teaching filters reduce treble earlier than the two DAC examples.' : 'Headphone load impedance versus frequency. The variable 32 ohm example peaks at 64 ohms near 100 Hz.';
   }
   drawOptions();
-  $('status').textContent = 'Ready. Press Play.';
+  $('status').textContent = p.mode === 'discussion' ? '' : 'Ready. Press Play to hear the comparison.';
 }
 $('play').onclick = play;
 $('stop').onclick = stop;
