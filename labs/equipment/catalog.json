@@ -1817,21 +1817,32 @@
    "title": "Mystery Gear Change",
    "question": "Mystery Gear Change",
    "purpose": "Imagine we've swapped out a piece of gear in your system. We're not going to tell you what it is just yet. Have a listen and see what you think.",
-   "how": "Both versions use the same piece of music. See what stands out to you when you switch between them.",
-   "listen": "Play A, then switch to B. Go back and forth a few times. Does anything sound different? Do you prefer one over the other? Have a guess at what we changed before opening the reveal.",
+   "how": "We've given you two different pieces of music to try. Both have the same mystery change.",
+   "listen": "Pick a song and play A, then switch to B. Go back and forth a few times, then try the other song. Does anything sound different? Do you prefer one over the other? Have a guess at what we changed before opening the reveal.",
    "notice": "There is no right or wrong preference here. Go by what you hear, not what you think you should be hearing.",
    "stat": "One constant 0.5 dB gain difference.",
-   "technical": "Both options use the same lossless audio file. A plays at the reference level; B applies a constant 0.5 dB gain increase. Nothing else changes.",
+   "technical": "Each song uses its own lossless reference file for both versions. A plays at the reference level; B applies a constant 0.5 dB increase. Nothing else changes within either song.",
    "method": "The player applies a gain ratio of 10^(0.5/20), about 1.059, to version B. No change to waveform shape, frequency balance, distortion or stereo.",
-   "validation": "Both options use the same verified 24-bit, 44.1 kHz FLAC. The gain difference is applied during playback and is not removed by loudness matching.",
+   "validation": "Both songs use existing verified 24-bit, 44.1 kHz FLAC files. The player applies the same 0.5 dB increase to B in each case; it is not removed by matching. Playback peak headroom is checked.",
    "mode": "buttons",
-   "controls": null,
+   "controls": {
+    "songs": [
+     [
+      "seas",
+      "Take On The Seas"
+     ],
+     [
+      "karma",
+      "Karma · opening"
+     ]
+    ]
+   },
    "teaching": [],
    "base": "Original",
    "reveal": [
     {
      "label": "We didn't change any gear",
-     "description": "All we did was turn B up by 0.5 dB. Same music, same signal. Nothing else changed."
+     "description": "All we did was turn B up by 0.5 dB on both songs. Same music, same signal. Nothing else changed."
     },
     {
      "label": "Why does that matter?",
@@ -1871,6 +1882,20 @@
      "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
      "frames": 264600,
      "trim": -0.5000000000000036
+    },
+    "karma:A": {
+     "url": "audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+     "bytes": 2012667,
+     "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+     "frames": 529200,
+     "trim": 0.0
+    },
+    "karma:B": {
+     "url": "audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+     "bytes": 2012667,
+     "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+     "frames": 529200,
+     "trim": -0.5
     }
    }
   },

@@ -86,11 +86,11 @@ const speakerMedia = new Map([
 const labPrefix='labs/equipment/';
 const labCatalogPath=labPrefix+'catalog.json';
 const labCatalogBytes=readFileSync(path.join(root,labCatalogPath));
-const labCatalogDigest='2a744dff688d37e9e0f6d203b78959cd933c4308399686848cfdceef73e2a71b';
+const labCatalogDigest='f053a40a8efa562f63fb86373bf37c22bfc322e9b23f996be7c6123b8ea53724';
 if(createHash('sha256').update(labCatalogBytes).digest('hex')!==labCatalogDigest) throw new Error('Equipment Lab catalog digest changed');
 const labDoc=JSON.parse(labCatalogBytes);
 const equipmentLabMedia=new Map(), equipmentLabSizes=new Map();
-if(labDoc.pages.length!==16||labDoc.pages.reduce((n,p)=>n+Object.keys(p.options).length,0)!==230) throw new Error('Incomplete Equipment Lab');
+if(labDoc.pages.length!==16||labDoc.pages.reduce((n,p)=>n+Object.keys(p.options).length,0)!==232) throw new Error('Incomplete Equipment Lab');
 for(const p of labDoc.pages)for(const v of Object.values(p.options)){
   if(!/^[a-f0-9]{64}$/.test(v.sha256)||v.url!=='audio/'+v.sha256+'.flac'||!Number.isInteger(v.bytes)||v.bytes<=0||v.bytes>25*1024*1024||!Number.isInteger(v.frames)||v.frames<=0)throw new Error('Invalid Equipment Lab asset');
   const entry=labPrefix+v.url;

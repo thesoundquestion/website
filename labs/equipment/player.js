@@ -166,7 +166,11 @@ const listeningNotes = {
   context: 'Same music and voltage-divider model; different headphone and jack impedances. Match loudness to compare tonal balance, then restore the modeled level difference to hear attenuation.'
 };
 const estimatedSpl = watts => watts > 0 ? (88 + 10 * Math.log10(watts) - 20 * Math.log10(3) + 3).toFixed(1) + ' dB SPL' : '—';
+const mysterySong = key => key.startsWith('karma:') ? 'karma' : 'seas';
+const mysteryVersion = key => key === '0.5 dB louder' || key === 'karma:B' ? 'B' : 'A';
+const mysteryKey = (song, version) => song === 'karma' ? 'karma:' + version : version === 'A' ? 'Original' : '0.5 dB louder';
 function displayName() {
+  if (page().id === 'start') return page().controls.songs.find(([k]) => k === mysterySong(selected))[1] + ' · ' + mysteryVersion(selected);
   if (page().mode === 'headphone') {
     const [z, h, r] = selected.split(':');
     return z + ' Ω headphones · ' + page().controls.types.find(x => x[0] === h)[1] + ' · ' + page().controls.outputs.find(x => x[0] === r)[1];
@@ -242,7 +246,19 @@ function drawOptions() {
     for (const id of ['metrics', 'outcome', 'selected']) $(id).textContent = '';
     return;
   }
-  if (p.mode === 'headphone') {
+  if (p.id === 'start') {
+    const song = mysterySong(selected), version = mysteryVersion(selected);
+    const chooseSong = k => {
+      if (k === song) return;
+      const resume = playing || loading;
+      stop();
+      select(mysteryKey(k, version));
+      if (resume) play();
+    };
+    el.append(row('1. Choose the music', p.controls.songs.map(([k,label]) => button(label, k === song, () => chooseSong(k)))), row('2. Compare the two versions', ['A','B'].map(v => button(v, v === version, () => select(mysteryKey(song,v))))));
+    update();
+    return;
+  } else if (p.mode === 'headphone') {
     const [z, h, r] = selected.split(':');
     const shapeNote = document.createElement('p');
     shapeNote.className = 'muted';
@@ -319,7 +335,7 @@ function drawOptions() {
   update();
 }
 function reset() {
-  const restart = page().mode === 'musiccontext' && (playing || loading) && selected.split(':')[0] !== page().base.split(':')[0];
+  const restart = (playing || loading) && (page().id === 'start' ? mysterySong(selected) !== mysterySong(page().base) : page().mode === 'musiccontext' && selected.split(':')[0] !== page().base.split(':')[0]);
   if (restart) stop();
   if (isFixedVolume(page().base)) relative = false;
   bits = [0, 0, 0];
