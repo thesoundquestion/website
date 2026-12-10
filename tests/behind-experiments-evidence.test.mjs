@@ -16,10 +16,10 @@ const section = id => {
   return html.slice(start,next>=0?next:undefined);
 };
 
-test('the five experiment breakdowns and supporting method/source sections remain available',()=>{
+test('the six experiment breakdowns and supporting method/source sections remain available',()=>{
   const ids=[...html.matchAll(/<section class="section section-border" id="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(ids,['mixing','mastering','formats','abx','speakers','method','evidence']);
-  for(const id of ['mixing','mastering','formats','abx','speakers','method','evidence']){
+  assert.deepEqual(ids,['mixing','mastering','formats','abx','speakers','equipment','method','evidence']);
+  for(const id of ['mixing','mastering','formats','abx','speakers','equipment','method','evidence']){
     assert.match(html,new RegExp('href="#'+id+'"'),'On-page evidence navigation: '+id);
   }
   for(const token of ['−42.77 dB','−14.61 dB','−9.68 dB','−20 LUFS','FULL DYNAMIC','MODERATE MASTER','BRICKWALLED']){
@@ -108,6 +108,7 @@ test('ABX release matrix matches the actual browser and scored allowlist, withou
   'Mastering EQ','private practice Challenge; server-scored switching not yet validated',
   'MP3 at 128 kbps','10-trial scored Challenge',
   'MP3 at 320 kbps','20-trial scored Advanced',
+  'Equipment','21 selected pairs','no equipment scores are submitted',
   'Public versus preview','local and preview sites run private practice'
  ]){
   assert.ok(table.includes(phrase),'ABX visitor evidence needs current wording: '+phrase);
