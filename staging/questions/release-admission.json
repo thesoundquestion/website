@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "ownerApproval": "Owner explicitly approved release of the reviewed 21 private Equipment ABX comparisons in ChatGPT on 2026-12-10: “looks good, we can go live”. PR #57 candidate 70e0ee6 passed 1,737/1,737 exact-head Linux Node 22 tests and candidate build; prior Questions approval preserved. Physical device listening is not independently attested; no public Equipment scoring, Worker or D1 changes authorized.",
-  "reviewedHead": "70e0ee6c7a828bb61b2b9038339e6b3759ed7183",
-  "approvedTreeDigest": "5d8e47f756b6155316a7687ac78c421d32a182fd5ac565556df5e592de63b747"
+  "ownerApproval": "Owner explicitly approved release of the reviewed 21 private Equipment ABX comparisons in ChatGPT on 2026-12-10: “looks good, we can go live”. PR #57 candidate 70e0ee6 passed 1,737/1,737 exact-head Linux Node 22 tests and candidate build; prior Questions approval preserved. Physical device listening is not independently attested; no public Equipment scoring, Worker or D1 changes authorized. Release-only follow-up: legacy browser smoke selector now explicitly targets the comparison dropdown; no runtime or content change to approved candidate.",
+  "reviewedHead": "2443d8da602b286e79369f80c7a92a73f1c507c2",
+  "approvedTreeDigest": "5aa89f2fe2a9fc85baf33aa1526ca843828d6d70e37884cd5c0380fcdd285772"
 }
