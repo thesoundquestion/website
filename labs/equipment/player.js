@@ -403,7 +403,19 @@ function show(i) {
   refreshSizes();
   relative = false;
   let p = page();
-  selected = p.base;
+  const pairs = (window.TSQEquipmentTrials || []).filter(t => t.experiment === p.id);
+  const requested = new URLSearchParams(location.search).get('abx');
+  const returning = pairs.find(t => t.id === requested);
+  selected = returning?.options[0] || p.base;
+  $('blind').hidden = !pairs.length;
+  $('blindPairs').replaceChildren(...pairs.map(t => {
+    const li = document.createElement('li'), link = document.createElement('a');
+    link.href = '/labs/abx/?test=' + t.id + '&mode=training#abx-tests';
+    link.textContent = t.label;
+    if (t === returning) link.textContent += ' (your comparison)';
+    li.append(link);
+    return li;
+  }));
   bits = [0, 0, 0];
   position = 0;
   $('category').textContent = cats[p.id];
@@ -411,6 +423,7 @@ function show(i) {
   // The subtitle describes the actual audio comparison, not just the buying question.
   $('title').textContent = p.mode === 'discussion' ? 'A guide to testing your own setup' : labels[p.id];
   for (const d of $('lesson').querySelectorAll('details')) d.open = d.id === 'downloads' && !!preload;
+  $("blind").open = Boolean(returning);
   const reveal = $('changeReveal');
   const mystery = p.id === 'start';
   $('lesson').classList.toggle('mystery-comparison', mystery);

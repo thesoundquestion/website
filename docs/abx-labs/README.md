@@ -1,3 +1,5 @@
+**10 December 2026 development update.** See the [implemented equipment review and release gate](EQUIPMENT_REVIEW.md). All 21 curated pairs passed private playback checks. The nine original games remain. Public equipment scoring and production release are closed. Earlier checkpoints below are historical.
+
 # The Sound Question — ABX Lab implementation and future-lab handoff
 
 **Status, November 18, 2026: public baseline launched; next full-site update remains draft.** PR #15 was merged and deployed on November 17 Atlantic time, with a successful read-only public smoke run (see `docs/PRODUCTION_LAUNCH_2026-11-17.md`). The ABX Worker is live; its D1, signed-answer secret, rate limiters and daily cleanup cron are configured. A previous 10-round live service acceptance passed ([evidence](https://github.com/thesoundquestion/website/actions/runs/44220509527)) and its test records were removed. Current release candidate PR #32 remains unpublished. The ABX evidence matrix was reconciled with the client mode map, server scoring allowlist and read-only Cloudflare Worker flags; real-device scored audio fairness and the new release's owner acceptance remain mandatory.

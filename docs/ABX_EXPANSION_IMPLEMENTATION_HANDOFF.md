@@ -1,3 +1,5 @@
+**10 December 2026 development update.** See the [implemented equipment review and release gate](abx-labs/EQUIPMENT_REVIEW.md). All 21 curated pairs passed private playback checks. The nine original games remain. Public equipment scoring and production release are closed. Earlier checkpoints below are historical.
+
 # ABX expansion — implementation handoff
 Branch: abx-expansion-prep. Preparation only; no merge, Pages/Worker deployment, D1 changes or public scoring without explicit release approval. No paid services or duplicate media by default.
 

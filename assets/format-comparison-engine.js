@@ -22,6 +22,7 @@
       this.onEnded = onEnded;
       this.context = null;
       this.buffers = null;
+      this.originals = null;
       this.sources = null;
       this.gains = null;
       this.abort = null;
@@ -51,7 +52,7 @@
       return true;
     }
 
-    async prepare(song, urls, volumes) {
+    async prepare(song, urls, volumes, expectedFrames, expectedHashes) {
       if (!SynchronizedFormatBuffers.supported()) {
         throw new Error('Synchronized audio is not supported in this browser.');
       }
@@ -71,7 +72,7 @@
       const uniqueUrls = [...new Set(FORMATS.map(format => urls[format]))];
       const decodedByUrl = new Map();
       let downloaded = 0, downloadedBytes = 0, decodedBytes = 0;
-      const uniqueTracks = await Promise.all(uniqueUrls.map(async url => {
+      const uniqueTracks = await Promise.all(uniqueUrls.map(async (url, index) => {
         const res = await fetch(url, { signal, cache: 'force-cache' });
         if (!res.ok) throw new Error('HTTP ' + res.status + ' for audio preparation');
         const declared = Number(res.headers?.get?.('content-length') || 0);
@@ -80,11 +81,19 @@
         downloadedBytes += bytes.byteLength;
         if (downloadedBytes > MAX_DOWNLOAD_BYTES) throw new Error('Too much audio to prepare.');
         if (signal.aborted) throw new Error('Audio preparation was cancelled.');
+        if (expectedHashes) {
+          const digest = await crypto.subtle.digest('SHA-256', bytes);
+          const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+          if (hex !== expectedHashes[index]) throw new Error('Comparison audio changed.');
+        }
         downloaded++;
         if (token === this.version) this.onProgress(downloaded, uniqueUrls.length);
         const decoded = await this.context.decodeAudioData(bytes);
         if (decoded.numberOfChannels !== 2 || decoded.length < 44100) {
           throw new Error('Invalid stereo comparison source.');
+        }
+        if (expectedFrames && Math.abs(decoded.length - expectedFrames * decoded.sampleRate / 44100) > 1) {
+          throw new Error('Unexpected comparison length.');
         }
         decodedBytes += decoded.length * decoded.numberOfChannels * 4;
         if (decodedBytes > MAX_DECODED_BYTES) throw new Error('Decoded audio exceeds the preparation limit.');
@@ -92,9 +101,14 @@
       }));
       for (const [url, buffer] of uniqueTracks) decodedByUrl.set(url, buffer);
       const tracks = FORMATS.map(format => [format, decodedByUrl.get(urls[format])]);
+      if (expectedFrames && (uniqueTracks.length !== 2 ||
+          uniqueTracks[0][1].length !== uniqueTracks[1][1].length)) {
+        throw new Error('Comparison recordings are not aligned.');
+      }
       await resumePromise;
       if (token !== this.version || signal.aborted) return false;
       this.buffers = new Map(tracks);
+      this.originals = FORMATS.map(key => [this.buffers.get(key), this.volumes[key]]);
       // Use the shared excerpt duration, not one decoder's MP3 padding.
       this.duration = Math.min(Number(urls.duration) || Infinity,
         ...tracks.map(([, buffer]) => buffer.duration));
@@ -104,6 +118,18 @@
       this.abort = null;
       this.offset = 0;
       return true;
+    }
+
+    // Each visible label owns a separate gain path, even when X shares PCM.
+    // Remap only between rounds. No new decode, request or comparison on tap.
+    assignTrial(swapped, answer) {
+      if (this.running || !this.originals) throw new Error('Stop before assigning a trial');
+      const a = swapped ? 1 : 0, b = 1 - a;
+      [a, b, answer === 'A' ? a : b].forEach((index, i) => {
+        const [buffer, volume] = this.originals[index];
+        this.buffers.set(FORMATS[i], buffer);
+        this.volumes[FORMATS[i]] = volume;
+      });
     }
 
     isReady() { return Boolean(this.buffers); }
@@ -118,19 +144,23 @@
       if (!FORMATS.includes(format)) throw new Error('Unknown audio format');
       this.format = format;
       if (!this.running || !this.gains || !this.context) return;
+      // A tap inside the start lead must supersede the scheduled initial gain.
       const now = this.context.currentTime;
+      // Explicit anchors prevent a ramp from starting at the previous event
+      // (possibly seconds ago). If interrupted, continue from the precise
+      // intermediate mix on every path, including an identical X.
+      const at = Math.max(now, this.startedAt);
       for (const [key, node] of this.gains) {
-        const gain = node.gain;
-        // Cancel older fades for rapid A/B/A switching. Do not restart sources.
-        if (typeof gain.cancelAndHoldAtTime === 'function') {
-          gain.cancelAndHoldAtTime(now);
-        } else {
-          const from = gain.value;
-          gain.cancelScheduledValues(now);
-          gain.setValueAtTime(from, now);
-        }
-        gain.linearRampToValueAtTime(
-          key === format ? this.volumes[key] : 0, now + FADE_SECONDS);
+        const {from, to, time} = this.fades.get(key);
+        const fraction = Math.min(1, Math.max(0, (at - time) / FADE_SECONDS));
+        const current = from + (to - from) * fraction;
+        const target = key === format ? this.volumes[key] : 0;
+        const initial = now <= this.startedAt;
+        const start = initial ? target : current;
+        node.gain.cancelScheduledValues(at);
+        node.gain.setValueAtTime(start, at);
+        if (!initial) node.gain.linearRampToValueAtTime(target, at + FADE_SECONDS);
+        this.fades.set(key, {from:start, to:target, time:at});
       }
     }
 
@@ -145,12 +175,15 @@
       const start = this.context.currentTime + START_LEAD;
       const nodes = new Map();
       const gains = new Map();
+      this.fades = new Map();
       const token = this.version;
       for (const format of FORMATS) {
         const source = this.context.createBufferSource();
         source.buffer = this.buffers.get(format);
         const gain = this.context.createGain();
-        gain.gain.setValueAtTime(format === this.format ? this.volumes[format] : 0, start);
+        const level = format === this.format ? this.volumes[format] : 0;
+        gain.gain.setValueAtTime(level, start);
+        this.fades.set(format, {from:level, to:level, time:start});
         source.connect(gain);
         gain.connect(this.context.destination);
         nodes.set(format, source);
@@ -195,6 +228,7 @@
       this.running = false;
       this._stopNodes();
       this.buffers = null;
+      this.originals = null;
       this.duration = 0;
       this.offset = 0;
       this.song = null;

@@ -8,3 +8,14 @@
 .tsq-lab-abx-link{margin-block:18px 34px}
 
 .tsq-abx[hidden],.tsq-abx [hidden]{display:none!important}
+.tsq-abx>label:not(.tsq-abx-consent){display:block;font-weight:650;color:#a5e6ff}
+.tsq-abx select{min-width:0;max-width:100%;text-overflow:ellipsis;font-weight:400}
+.tsq-abx-meta{overflow-wrap:anywhere}
+.tsq-abx-guide{margin-bottom:0}
+.tsq-abx-player{flex-wrap:nowrap}
+.tsq-abx-player button{min-width:0;padding-inline:4px}
+@media(max-width:540px){.tsq-abx-tabs button{flex:1 1 100%;padding:9px}.tsq-abx select{font-size:16px}}
+@media(min-width:760px){
+ .tsq-abx>label:has(select){display:inline-block!important;vertical-align:top;width:48%;margin-right:1%}
+ .tsq-abx>label[hidden]:has(select){display:none!important}
+}

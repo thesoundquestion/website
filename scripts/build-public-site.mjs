@@ -193,7 +193,7 @@ const required = [
  'tools/chain-check-preview/index.html',
  'tools/chain-check-preview/preview.mjs',
  'tools/chain-check-preview/style.css', illustratedHandbook,
- 'labs/abx/index.html', 'assets/abx-lab.js', 'assets/abx-lab.css',
+ 'labs/abx/index.html', 'assets/abx-equipment.js', 'assets/abx-lab.js', 'assets/abx-lab.css',
  'labs/four-speaker-test/index.html', 'labs/four-speaker-test/player.css', 'labs/four-speaker-test/player.js',
  'assets/speaker-comparison/manifest.json', ...speakerMedia.keys(),
  'assets/lab-readiness.js', 'assets/lab-readiness.css',

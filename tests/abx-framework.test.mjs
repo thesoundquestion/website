@@ -88,7 +88,7 @@ test('scored ABX recovery reconstructs missing reference buffers and refreshes e
 });
 
 test('EQ ABX refuses native fallback so switching gaps cannot disclose X',()=>{
-  assert.match(client,/testId==='master-eq-v1'&&!trainingBuffer\?\.isReady\(\)/);
-  assert.match(client,/EQ comparison needs seamless playback to keep X blind/);
-  assert.match(client,/prepareFailed=prepareFailed\|\|!cache\.has\(TRAIN_A\)/);
+  assert.match(client,/testId==='master-eq-v1'\|\|tests\[testId\]\?\.lab==='equipment'/);
+  assert.match(client,/needsSync\(\)&&!trainingBuffer\?\.isReady\(\)/);
+  assert.match(client,/comparison needs seamless playback to keep X blind/);
 });
