@@ -285,7 +285,8 @@ try {
     if(await lessonPage.locator('[data-song="diva"]').getAttribute('aria-pressed')!=='true')throw new Error(device.name+' source overview did not select Diva');
     await lessonPage.close();
     await abx.locator('[data-mode="training"]').click();
-    if((await abx.getByLabel('Choose ABX comparison',{exact:true}).inputValue())!=='mix-narrow-reference-v1')throw new Error(device.name+' Training options missing');
+    if((await abx.getByLabel('Choose ABX comparison',{exact:true}).inputValue())!=='formats-diva-320-v1')throw new Error(device.name+' Training did not retain a valid comparison across mode changes');
+    await abx.getByLabel('Choose ABX comparison',{exact:true}).selectOption('mix-narrow-reference-v1');
     if(await backLink.getAttribute('href')!=='/lab/')throw new Error(device.name+' Mixing source lesson link broken');
     results.push(device.name+' ABX Training / Challenge / Advanced, contextual overview links OK');
     // Community boards share the free-tier D1 Worker. Mock only this API for
