@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080d15">
-  <meta name="description" content="The evidence, audio sources, measurements and limitations behind our Mixing, Mastering, MP3 vs FLAC, ABX and speaker listening experiments.">
+  <meta name="description" content="The evidence, audio sources, measurements and limitations behind our Mixing, Mastering, MP3 vs FLAC, ABX, speaker and equipment listening experiments.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="The Sound Question">
   <meta property="og:title" content="Behind the Experiments | The Sound Question">
@@ -32,7 +32,7 @@
 <h1>Behind the<br><span class="gradient-text">experiments.</span></h1>
 <p class="lead">What changed in a listening test, and what else could explain what you heard? Here are the methods, measurements and limitations behind our examples and blind comparisons. Use them to decide what each result establishes, rather than to declare a winner.</p>
 <p class="experiment-route"><a href="/labs/#recordings">Meet the recordings and contributors behind the labs →</a></p>
-<nav class="experiment-jumps" aria-label="On this page"><a href="#mixing">Mixing findings</a><a href="#mastering">Mastering comparisons</a><a href="#formats">MP3 vs FLAC: sources &amp; encoding</a><a href="#abx">ABX: method &amp; scoring</a><a href="#speakers">Speaker comparison: measurements &amp; listening</a><a href="#method">How we compare</a><a href="#evidence">Evidence &amp; sources</a></nav>
+<nav class="experiment-jumps" aria-label="On this page"><a href="#mixing">Mixing findings</a><a href="#mastering">Mastering comparisons</a><a href="#formats">MP3 vs FLAC: sources &amp; encoding</a><a href="#abx">ABX: method &amp; scoring</a><a href="#speakers">Speaker comparison: measurements &amp; listening</a><a href="#equipment">Equipment: models &amp; listening</a><a href="#method">How we compare</a><a href="#evidence">Evidence &amp; sources</a></nav>
 </section>
 <section class="section section-border" id="mixing"><div class="container narrow-content">
 <p class="section-kicker">01 / MIXING</p>
@@ -98,9 +98,9 @@
 <section class="section section-border" id="abx"><div class="container narrow-content">
 <p class="section-kicker">04 / ABX BLIND LISTENING</p>
 <h2>When the label disappears, can you still tell?</h2>
-<p>Our <a href="/labs/abx/">ABX Lab</a> adds a different question to the sighted Mixing, Mastering and MP3 comparisons. You can hear known references <strong>A</strong> and <strong>B</strong> as many times as you need. A mystery <strong>X</strong> is one of them. You identify whether X matches A or B. The aim is to separate an audible difference you can repeatedly identify from a preference or expectation caused by seeing which version is playing.</p>
+<p>Our <a href="/labs/abx/">ABX Lab</a> adds a different question to the sighted Mixing, Mastering, MP3 and Equipment comparisons. You can hear known references <strong>A</strong> and <strong>B</strong> as many times as you need. A mystery <strong>X</strong> is one of them. You identify whether X matches A or B. The aim is to separate an audible difference you can repeatedly identify from a preference or expectation caused by seeing which version is playing.</p>
 <h3>What is actually tested?</h3>
-<!-- RELEASE GATE: Reverify every status in the five-row ABX comparison table before production.
+<!-- RELEASE GATE: Reverify every status in the ABX comparison table before production.
      Check assets/abx-lab.js modes, workers/abx/index.mjs VALIDATED,
      actual Cloudflare Worker flags, fair switching on real devices, and
      preview-vs-canonical scoring. Update the table and accompanying mode
@@ -113,20 +113,24 @@
 <tr><th scope="row">Mastering EQ</th><td>EQ off / EQ on</td><td>Training and private practice Challenge; server-scored switching not yet validated</td></tr>
 <tr><th scope="row">MP3 at 128 kbps</th><td>Lossless vs 128 kbps, for Let The Light In or Diva</td><td>Training; eligible 10-trial scored Challenge on the canonical site</td></tr>
 <tr><th scope="row">MP3 at 320 kbps</th><td>Lossless vs 320 kbps, for Let The Light In or Diva</td><td>Training; eligible 20-trial scored Advanced on the canonical site</td></tr>
+<tr><th scope="row">Equipment</th><td>21 selected pairs from nine topics, including distortion, noise, damping factor, DACs, amplifier limits and headphone outputs</td><td>Training and private practice Challenge and Advanced; no equipment scores are submitted</td></tr>
 </tbody></table></div>
 <p>The deliberately <strong>unequal-volume mastering examples are not ABX score tests</strong>: it would be too easy to identify which was playing merely by loudness. The blind MP3 games reuse the same fixed FLAC and MP3 sources documented above, including the small decoded level difference of the 128 kbps files. Training applies a compensating playback level for those comparisons, but scored playback must not be mistaken for a calibrated laboratory test.</p>
+<h3>How do we switch between equipment examples?</h3>
+<p>We use the same recordings and playback levels as the original <a href="/labs/equipment/">Equipment Listening Lab</a> comparisons. Before the test starts, the browser checks both audio files and decodes them into memory. A, B and X all play at the same point in the music, using one audio clock. A short, identical transition between buttons avoids restarting the recording or downloading another file. If your device cannot prepare synchronized playback, the equipment test does not start. This matters when the difference you are listening for may be smaller than a playback interruption.</p>
+<p>We checked all 21 pairs after decoding, including the file identities, timing, gain, peak levels and whether the two signals were actually different. We also checked the digital output while rapidly switching A, B and X in a browser, with X assigned to either reference. These checks verify the prepared audio and switching, not whether a person can hear the modeled difference on their own system.</p>
 <h3>How do the three modes work?</h3>
 <div class="principle-list">
-<div><span>01</span><div><h3>Training: ten practice rounds</h3><p>Choose a comparison and explicitly prepare the recordings. The browser randomly chooses X as A or B for each round and gives immediate feedback. When supported, it uses two decoded source buffers sharing one audio clock so switching A, B and X does not require new downloads or a restart. When synchronized decoding is unavailable, regular cached audio may introduce a pause. Training results stay on the device and are not published.</p></div></div>
-<div><span>02</span><div><h3>Challenge: ten rounds</h3><p>Eligible 128 kbps format comparisons use ten server-scored guesses on the canonical site. You can replay A, B and X, but you are not told whether a guess was right until the session ends. The mastering EQ challenge remains a private practice game because the separate server-scored playback path has not passed its fairness checks.</p></div></div>
-<div><span>03</span><div><h3>Advanced: twenty rounds</h3><p>Eligible 320 kbps lossless-versus-MP3 comparisons use twenty guesses. This provides a longer run with a subtler encoding comparison. It does not certify anyone's hearing or guarantee that the material contains an audible difference.</p></div></div>
+<div><span>01</span><div><h3>Training: ten practice rounds</h3><p>Choose a comparison and explicitly prepare the recordings. The browser randomly chooses X as A or B for each round and gives immediate feedback. When supported, it uses two decoded source buffers sharing one audio clock so switching A, B and X does not require new downloads or a restart. When synchronized decoding is unavailable, some older comparisons can use regular cached audio, which may introduce a pause. Equipment and mastering EQ tests require synchronized playback. Training results stay on the device and are not published.</p></div></div>
+<div><span>02</span><div><h3>Challenge: ten rounds</h3><p>Eligible 128 kbps format comparisons use ten server-scored guesses on the canonical site. You can replay A, B and X, but you are not told whether a guess was right until the session ends. The mastering EQ and equipment challenges remain private practice games because their separate server-scored playback path has not passed its fairness checks.</p></div></div>
+<div><span>03</span><div><h3>Advanced: twenty rounds</h3><p>Eligible 320 kbps lossless-versus-MP3 comparisons use twenty guesses. Equipment comparisons can also be played for 20 rounds in private practice. For equipment, the number of rounds does not mean the difference is necessarily harder to hear. It does not certify anyone's hearing or guarantee that the material contains an audible difference.</p></div></div>
 </div>
 <h3>How do we prevent the browser from awarding itself points?</h3>
 <p>The scored service, rather than the web page, chooses which underlying file corresponds to A and B, determines X for each round, and issues a round-specific token. It checks the current answer and advances the score only once, so resubmitting a guess cannot count it again. The browser receives the final correct-answer count and a <strong>chance probability</strong>, calculated as the probability of that many correct guesses <em>or more</em> if each two-choice guess were random. That calculation does not account for repeated attempts, a self-selected audience, different equipment or uncontrolled listening conditions.</p>
 <p>Scored audio is played through a separate authenticated delivery route and cached for the session. However, the scored player still uses normal browser media switching. Network timing, playback gaps, codec characteristics, small level differences or someone deliberately inspecting downloaded files can compromise blinding. The service hides the answer and avoids revealing results between rounds, but <strong>this is an informal listening game, not a cheat-proof or scientifically controlled hearing study</strong>.</p>
 <h3>What happens to the scores?</h3>
 <p>On the canonical site, choosing to include a completed result in anonymous community statistics is <strong>optional and off by default</strong>. Results are grouped by the specific versioned comparison, game mode and trial count. A group is not shown publicly until at least <strong>10 completed, opted-in sessions</strong> exist. These are counts of sessions, not unique people, and there are no individual rankings. The score database does not require an account, name or email. Unfinished sessions expire after two hours; completed private results are scheduled for deletion after 24 hours, and opted-in results after 180 days, with a scheduled cleanup job.</p>
-<p><strong>Public versus preview:</strong> On thesoundquestion.com, eligible MP3 Challenge and Advanced games use the scoring service, with optional community sharing off by default. On local builds or preview URLs, those same games run as <em>private practice only</em> and send no scores. Mastering EQ Challenge is private practice on every host until its separate scored playback path is validated. A browser practice result is not evidence that live scoring or audio switching is fair on every device.</p>
+<p><strong>Public versus preview:</strong> On thesoundquestion.com, eligible MP3 Challenge and Advanced games use the scoring service, with optional community sharing off by default. On local builds or preview URLs, those same games run as <em>private practice only</em> and send no scores. Mastering EQ Challenge and all equipment comparisons remain private practice on every host until their separate scored playback path is validated. No equipment answers or scores are sent to the scoring service. A browser practice result is not evidence that live scoring or audio switching is fair on every device.</p>
 <p class="experiment-route"><a href="/labs/abx/">Try the ABX Lab →</a> <a href="/labs/formats/">Review the format sources →</a> <a href="/privacy/">See privacy and retention details →</a></p>
 </div></section>
 <section class="section section-border" id="speakers"><div class="container narrow-content">
@@ -169,8 +173,37 @@
 </details>
 <p class="experiment-route"><a href="/labs/four-speaker-test/">Return to the four-speaker listening experiment →</a> <a href="/decoder/speaker-frequency-response/">Learn to read frequency-response graphs →</a></p>
 </div></section>
+<section class="section section-border" id="equipment"><div class="container narrow-content">
+<p class="section-kicker">06 / EQUIPMENT</p>
+<h2>What does a change in equipment actually do to the music?</h2>
+<p>When we're comparing two amps on paper, the numbers can look quite different. But what do those differences sound like? In the <a href="/labs/equipment/">Equipment Listening Lab</a>, we start with the same music and model specific ways gear can change the signal. That lets you listen to one change at a time without also changing the recording, the speakers or the rest of the system.</p>
+<p>Some examples use measurements of real equipment to set the conditions for the model. Others deliberately make an effect larger so you can get a feel for what it sounds like. Neither is a recording of an entire commercial amp, DAC or pair of headphones.</p>
+<h3>What did we change?</h3>
+<div class="experiment-table-wrap"><table class="experiment-table">
+<caption>Examples of the changes we model. Follow the original comparison for its exact settings, method, measurements and limitations.</caption>
+<thead><tr><th scope="col">Comparison</th><th scope="col">What the model changes</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/labs/equipment/#thd">Distortion</a> and <a href="/labs/equipment/#crossover">crossover distortion</a></th><td>Change the waveform using a harmonic model calibrated with a test tone, or model an output-stage error as the current changes direction. A test-tone distortion rating is not the distortion percentage of the music.</td></tr>
+<tr><th scope="row"><a href="/labs/equipment/#snr">Background noise</a> and <a href="/labs/equipment/#profiles">amp specifications</a></th><td>Add a repeatable noise signal at selected ratings; the combined specification example changes both noise and distortion.</td></tr>
+<tr><th scope="row"><a href="/labs/equipment/#tone">DAC filters</a> and <a href="/labs/equipment/#nos">non-oversampling</a></th><td>Apply modeled reconstruction-filter or audible-band frequency responses to the same recording. This does not reproduce a complete DAC design.</td></tr>
+<tr><th scope="row"><a href="/labs/equipment/#load">Amp and speaker matching</a> and <a href="/labs/equipment/#overload">musical peaks</a></th><td>Calculate what happens when the requested voltage or current reaches the model's limit. The power settings represent the simulated amp, not the volume on your own stereo.</td></tr>
+<tr><th scope="row"><a href="/labs/equipment/#bass">Damping factor</a> and <a href="/labs/equipment/#context">headphone matching</a></th><td>Change the output resistance feeding the same frequency-dependent electrical load. We model the voltage that reaches the load, not mechanical woofer decay or the acoustic response of a particular headphone.</td></tr>
+<tr><th scope="row"><a href="/labs/equipment/#stereo">Stereo sound</a>, <a href="/labs/equipment/#mask">musical masking</a> and <a href="/labs/equipment/#stack">combined effects</a></th><td>Explore channel balance or leakage, how the same change stands out in different passages, and what happens when small changes are combined.</td></tr>
+<tr><th scope="row"><a href="/labs/equipment/#room">Listening position</a></th><td>Apply measured room responses from nearby microphone positions to the same music. These are examples of particular measured positions, not a prediction of your room.</td></tr>
+</tbody></table></div>
+<h3>Why don't we match the volume every time?</h3>
+<p>It depends on what we're trying to hear. If we want to compare tonal balance, it helps to match the listening levels so a louder version doesn't have an advantage. When we add background noise, we keep the guitar at the same level. When an amplifier runs out of headroom, the loss of level at musical peaks is part of what happens, so the relevant examples preserve it. The notes beside each player explain which approach applies. Keep your own playback volume at a comfortable setting.</p>
+<h3>What did we check, and what can you take from it?</h3>
+<p>The equipment audio uses 24-bit, 44.1 kHz FLAC files. We check the exported files after decoding, including their lengths, identities and playback gains. Where two modeled amps deliver identical audio, that is useful in the original experiment: it shows that the model did not produce a signal difference under those conditions. It is not useful as an ordinary blind identification game.</p>
+<p>We've selected 21 equipment comparisons for the <a href="#abx">ABX Lab</a> so you can try identifying a difference without knowing which version you're hearing. The selection concentrates on commonly discussed equipment specifications. The other examples remain available in the Equipment Listening Lab. Its mystery comparison is intentionally left to its own reveal.</p>
+<p>A difference you can identify applies to the particular music, modeled conditions and playback system you used. A difference you cannot identify does not mean it could never be audible. And identifying a difference does not tell you which sound you would prefer. The models help you explore those questions, not settle them for every piece of gear.</p>
+<details><summary>Source recordings and modeling detail</summary>
+<p>We use processed excerpts from Tom McKenzie's <em>Extraordinary</em> via <a href="https://zenodo.org/records/19683001">AlbumDB</a>. The room examples use measured responses from <a href="https://doi.org/10.5281/zenodo.10852693">MeshRIR v1.2</a>. Both datasets are listed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The headroom comparison also uses an excerpt of the US Army Band's 2005 <em>1812 Overture</em>, originally sourced as Ogg Vorbis; the FLAC export does not restore information lost in that source. See the Equipment Lab's music, measurements and credits for full attribution, source links and qualifications.</p>
+<p>The modeling uses Python, NumPy and SciPy for nonlinear waveform processing, filtering and electrical load calculations. Individual comparison notes document the test-tone calibration, model assumptions, sample-rate checks and measured or published inputs where relevant. These details remain with the individual experiments rather than being repeated here.</p>
+</details>
+<p class="experiment-route"><a href="/labs/equipment/">Try the equipment comparisons →</a> <a href="/labs/abx/">Try them blind in the ABX Lab →</a></p>
+</div></section>
 <section class="section section-border" id="method"><div class="container narrow-content">
-<p class="section-kicker">06 / THE METHOD</p>
+<p class="section-kicker">07 / THE METHOD</p>
 <h2>What makes a listening comparison useful?</h2>
 <div class="principle-list">
 <div><span>01</span><div><h3>Hold the right things constant</h3><p>Use the same performance, time range and starting file when testing a specific production decision. Label any exceptions rather than hiding them.</p></div></div>
@@ -180,7 +213,7 @@
 </div>
 </div></section>
 <section class="section section-border" id="evidence"><div class="container narrow-content">
-<p class="section-kicker">07 / CREDITS &amp; SOURCES</p>
+<p class="section-kicker">08 / CREDITS &amp; SOURCES</p>
 <h2>Where the performance came from</h2>
 <p>The mixing excerpt is from <em>“Let The Light In”</em> by Tom McKenzie, from <em>Extraordinary</em> (2025). The stems came from <a href="https://zenodo.org/records/19683001">AlbumDB: A multitrack dataset of a ten-song album with stereo and immersive 7.1.4 masters</a>, credited to Thomas McKenzie, Eloi Moliner Juanpere and Alec Wright. The dataset lists a CC BY 4.0 licence; see also the <a href="https://aes.org/publications/elibrary/elibrary-page/?id=23185">AlbumDB research paper (AES Paper 10278)</a>. Our educational edits are independent; no endorsement is implied.</p>
 <p>Our <em>Let The Light In</em> format reference is the educational stereo mix used in the Mixing Lab; our <em>Diva</em> reference is the educational dynamic master used in the Mastering Lab. The <a href="/assets/audio/formats/manifest.json">published MP3 comparison manifest</a> records exact input and encoded-output hashes, lengths, sample alignment, file sizes and decoded RMS/peak measurements. ABX scoring rules, source allowlists and retention are documented by the site implementation and in the <a href="/privacy/">privacy notice</a>; only supported, reviewed comparisons can use the score service.</p>
