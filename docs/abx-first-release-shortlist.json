@@ -165,7 +165,7 @@
     {
       "topic": "Headphone output impedance",
       "category": "Headphones",
-      "note": "Level-matched tonal comparisons of the same variable-impedance headphone model scaled to 32 and exactly 300 ohms. Hold headphone load and music constant within each pair. Compare the same amplifier output resistances across both headphone ratings. The 32-ohm / 10-ohm case has about 1.09 dB modeled change at 100 Hz relative to 1 kHz. These are electrical models, not measurements of particular headphones; 32-ohm output is a large illustrative contrast.",
+      "note": "Level-matched tonal comparisons of the same variable-impedance headphone model scaled to 32 and 250 ohms. Hold headphone load and music constant within each pair. Compare the same amplifier output resistances across both headphone ratings. The 32-ohm / 10-ohm case has about 1.09 dB modeled change at 100 Hz relative to 1 kHz. These are electrical models, not measurements of particular headphones; 32-ohm output is a large illustrative contrast.",
       "comparisons": [
         {
           "candidateId": "equipment-context-02-v1",
@@ -180,27 +180,15 @@
           "publicScoring": false
         },
         {
-          "candidateId": null,
-          "plannedId": "equipment-context-300-variable-0-vs-10-v1",
+          "candidateId": "equipment-context-08-v1",
           "proposedMode": "advanced",
-          "label": "0 Ω vs 10 Ω output · variable 300 Ω headphones",
-          "status": "pending-render-and-validation",
-          "requestedOptions": [
-            "300:variable:0",
-            "300:variable:10"
-          ],
+          "label": "0 Ω vs 10 Ω output · variable 250 Ω headphones",
           "publicScoring": false
         },
         {
-          "candidateId": null,
-          "plannedId": "equipment-context-300-variable-0-vs-32-v1",
+          "candidateId": "equipment-context-09-v1",
           "proposedMode": "advanced",
-          "label": "0 Ω vs 32 Ω output · variable 300 Ω headphones",
-          "status": "pending-render-and-validation",
-          "requestedOptions": [
-            "300:variable:0",
-            "300:variable:32"
-          ],
+          "label": "0 Ω vs 32 Ω output · variable 250 Ω headphones",
           "publicScoring": false
         }
       ]
@@ -210,8 +198,5 @@
     "speakerLab": "EP4 speaker profiles and room positioning in a separate next wave after buffer/gain checks; retain original six speaker pairs in inventory.",
     "equipment": "All other equipment pairs, including multiple load/drive combinations, masking, cumulative changes, stereo imbalance/leakage and redundant contexts. Keep original sighted experiments available.",
     "excluded": "Mystery Gear Change, discussion-only transparency and identical-source pairs remain excluded."
-  },
-  "pendingSourceWork": {
-    "headphone300": "Existing equipment catalog has 32, 80, 250 and 600 ohm baselines only. Extend the existing source model to exact 300 ohms using the same scaled complex impedance shape, passage, padding, signal processing and level matching; render only needed unique audio (reuse ideal 0 ohm reference if verified identical); generate true hashes, frame counts, gains and validation metrics. Do not relabel 250 ohm audio. Add to original Equipment Lab if required for direct comparison linkage; preserve 250 ohm and other choices, update method text, model generation, catalog integrity digest/completeness checks and regression tests deliberately. Register approved new candidate IDs only after artifacts exist and PCM QC; pending entries must never be shown or scored."
   }
 }
