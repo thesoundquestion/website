@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-first-release; no public scoring or automatic activation",
+  "candidateInventoryBlob": "1c6a748120817461170f4c148ae761933ca1e315",
+  "selectionRationale": "Commonly debated audio equipment specifications and audible mechanisms, not every configuration. Existing nine ABX tests remain. Proposed modes are game groupings, not validated difficulty; revise after PCM and listener QC. Each approved pair must be validated for synchronized playback before use. No inferred approval.",
+  "groups": [
+    {
+      "topic": "Harmonic distortion (THD)",
+      "category": "Amplifiers",
+      "note": "Test-tone calibrated harmonic model, not the distortion percentage of music; stronger examples are teaching examples.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-thd-05-v1",
+          "proposedMode": "training",
+          "label": "Reference vs 3% THD",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-thd-04-v1",
+          "proposedMode": "challenge",
+          "label": "Reference vs 1% THD",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-thd-03-v1",
+          "proposedMode": "challenge",
+          "label": "Reference vs 0.1% THD",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-thd-02-v1",
+          "proposedMode": "advanced",
+          "label": "Reference vs 0.01% THD",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-thd-01-v1",
+          "proposedMode": "advanced",
+          "label": "Reference vs 0.001% THD",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "Signal-to-noise ratio (SNR)",
+      "category": "Amplifiers",
+      "note": "Same isolated guitar and noise spectrum, 1 W into 8 ohms A-weighted reference as defined in original lab; preserve signal gain, not total RMS.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-snr-05-v1",
+          "proposedMode": "training",
+          "label": "Reference vs 40 dB SNR",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-snr-04-v1",
+          "proposedMode": "challenge",
+          "label": "Reference vs 60 dB SNR",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-snr-03-v1",
+          "proposedMode": "advanced",
+          "label": "Reference vs 83 dB SNR",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-snr-01-v1",
+          "proposedMode": "advanced",
+          "label": "Reference vs 95 dB SNR",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "Damping factor (DF)",
+      "category": "Amplifiers",
+      "note": "0.05 vs 1 ohm at nominal 8 ohms. Intentionally large teaching contrast; frequency-dependent electrical speaker load only, not woofer decay or measured room bass. No claim about DF 100 vs 1000.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-bass-01-v1",
+          "proposedMode": "challenge",
+          "label": "DF 160 vs DF 8",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "Crossover distortion",
+      "category": "Amplifiers",
+      "note": "Output-stage error model, not direct comparison of real Class A and AB amplifiers.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-crossover-02-v1",
+          "proposedMode": "training",
+          "label": "Reference vs 0.1% calibration",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-crossover-01-v1",
+          "proposedMode": "advanced",
+          "label": "Reference vs 0.01% calibration",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "DAC reconstruction filters",
+      "category": "DACs",
+      "note": "Modeled slow filter only. Omit exaggerated 8/14 kHz low-pass teaching examples from first release; not normal DAC settings.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-tone-01-v1",
+          "proposedMode": "advanced",
+          "label": "Reference vs slow filter",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "Oversampling vs NOS",
+      "category": "DACs",
+      "note": "Idealized treble response only; not a comparison of whole DACs, R2R vs delta-sigma or ultrasonic behavior.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-nos-01-v1",
+          "proposedMode": "challenge",
+          "label": "Oversampling vs NOS-style response",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "Amplifier specifications",
+      "category": "Amplifiers",
+      "note": "Hypothetical combined spec profiles, not recordings of actual amps; two variables change together.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-profiles-01-v1",
+          "proposedMode": "advanced",
+          "label": "0.001% THD / 95 dB SNR vs 0.1% THD / 83 dB SNR",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "Power and musical peaks",
+      "category": "Amplifiers",
+      "note": "8-ohm voltage ceiling models, same song and demand within each pair, preserve modeled relative level loss only if intentional and validated; not measured amplifier behavior. 1812 source was lossy before FLAC export.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-overload-05-v1",
+          "proposedMode": "training",
+          "label": "40 W vs 281.5 W burst · full band, 20 W reference",
+          "publicScoring": false
+        },
+        {
+          "candidateId": "equipment-overload-07-v1",
+          "proposedMode": "challenge",
+          "label": "40 W vs 281.5 W burst · 1812 finale, 2 W reference",
+          "publicScoring": false
+        }
+      ]
+    },
+    {
+      "topic": "Headphone output impedance",
+      "category": "Headphones",
+      "note": "Matched tonal comparison; illustrative electrical model, about 1.09 dB modeled bass/midrange relative change at 100 Hz versus 1 kHz.",
+      "comparisons": [
+        {
+          "candidateId": "equipment-context-02-v1",
+          "proposedMode": "challenge",
+          "label": "0 Ω vs 10 Ω output · variable 32 Ω headphones",
+          "publicScoring": false
+        }
+      ]
+    }
+  ],
+  "deferred": {
+    "speakerLab": "EP4 speaker profiles and room positioning in a separate next wave after buffer/gain checks; retain original six speaker pairs in inventory.",
+    "equipment": "All other equipment pairs, including multiple load/drive combinations, masking, cumulative changes, stereo imbalance/leakage and redundant contexts. Keep original sighted experiments available.",
+    "excluded": "Mystery Gear Change, discussion-only transparency and identical-source pairs remain excluded."
+  }
+}
