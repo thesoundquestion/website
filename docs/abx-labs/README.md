@@ -1,3 +1,5 @@
+**10 December 2026 development update.** See the [implemented equipment review and release gate](EQUIPMENT_REVIEW.md). All 21 curated pairs passed private playback checks. The nine original games remain. Public equipment scoring and production release are closed. Earlier checkpoints below are historical.
+
 # The Sound Question — ABX Lab implementation and future-lab handoff
 
 **Status, November 18, 2026: public baseline launched; next full-site update remains draft.** PR #15 was merged and deployed on November 17 Atlantic time, with a successful read-only public smoke run (see `docs/PRODUCTION_LAUNCH_2026-11-17.md`). The ABX Worker is live; its D1, signed-answer secret, rate limiters and daily cleanup cron are configured. A previous 10-round live service acceptance passed ([evidence](https://github.com/thesoundquestion/website/actions/runs/44220509527)) and its test records were removed. Current release candidate PR #32 remains unpublished. The ABX evidence matrix was reconciled with the client mode map, server scoring allowlist and read-only Cloudflare Worker flags; real-device scored audio fairness and the new release's owner acceptance remain mandatory.
@@ -14,14 +16,14 @@ This is a **fun, informal, voluntary community listening experiment**, not an ac
 
 ## Mandatory ABX evidence-status review before public release
 
-**Release blocker.** The five-row “What is actually tested?” matrix in `library/behind-the-experiments/index.html` (the `#abx` section) reflects the current **draft implementation**, not a promise of what will be available after final validation. Its “Available procedure” column must be reconciled with actual release conditions **immediately before merging or publishing**, because those statuses may change as comparisons complete fairness testing.
+**Release blocker.** The “What is actually tested?” matrix in `library/behind-the-experiments/index.html` (the `#abx` section) reflects the current **draft implementation**, not a promise of what will be available after final validation. Its “Available procedure” column must be reconciled with actual release conditions **immediately before merging or publishing**, because those statuses may change as comparisons complete fairness testing.
 
 - Verify both **Mixing/stereo-width** comparisons: are they still Training only, or have any additional modes and scored paths been implemented and verified?
 - Verify both **Mastering dynamics** comparisons: keep the intentionally unequal-volume mastering demonstrations excluded from scored ABX; inspect any new loudness-matched eligible tests.
 - Verify **Mastering EQ**: private synchronized Challenge remains the only validated non-Training option as of this draft. Do not promote it to server-scored until native scored playback's answer-correlated audio gaps, levels and timing have been assessed on real devices and the live worker allowlist updated.
 - Verify the two **128 kbps MP3** comparisons for Training and 10-trial Challenge, and both **320 kbps MP3** comparisons for Training and 20-trial Advanced. Confirm versioned source assets, source hashes, matching, actual server allowlist and Worker feature flag.
 - Compare the browser catalogue (`assets/abx-lab.js`), scoring allowlist (`workers/abx/index.mjs`), **deployed** Cloudflare Worker configuration/health, canonical-origin behavior and a clean preview/practice run. A GitHub commit alone does not update the Worker.
-- Update the **five table rows**, caption and surrounding “How do the three modes work?” explanations together. Update the Lab landing page and `docs/abx-labs/README.md` / `workers/abx/RELEASE.md` if any availability changes. Review the privacy and public-statistics statements if scoring or consent behavior changes.
+- Update **all table rows**, caption and surrounding “How do the three modes work?” explanations together. Update the Lab landing page and `docs/abx-labs/README.md` / `workers/abx/RELEASE.md` if any availability changes. Review the privacy and public-statistics statements if scoring or consent behavior changes.
 - Run the full site regression, ABX browser smoke and real desktop/mobile audio checks before release. Record the final supported modes and evidence in PR #32; do not infer “scored” from the presence of a mode button or working practice UI.
 
 Until that review is completed and the site owner approves publication, **do not merge the release-candidate branch or deploy production**.

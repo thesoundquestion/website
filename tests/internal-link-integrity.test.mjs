@@ -6,6 +6,10 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const excluded = new Set(['.git', '.github', 'staging', 'tests', 'docs', 'assets', 'deployment', 'scripts', 'site-dist', '.pages-dist']);
 const cache = new Map();
+// Equipment topics are hash routes rendered by player.js, not static HTML anchors.
+const equipmentTarget = path.resolve(root,'labs/equipment/index.html');
+const equipmentTopics = new Set(JSON.parse(readFileSync(path.join(root,'labs/equipment/catalog.json'),'utf8')).pages.map(p=>p.id));
+const equipmentPlayer = readFileSync(path.join(root,'labs/equipment/player.js'),'utf8');
 import {validateCatalogue,renderIndex,renderQuestion} from '../scripts/questions-preview-model.mjs';
 const questions=validateCatalogue(JSON.parse(readFileSync(path.join(root,'staging/questions/content.json'),'utf8')));
 const generated=new Map([['questions/index.html',renderIndex(questions)],...questions.articles.map(a=>['questions/'+a.slug+'/index.html',renderQuestion(questions,a.slug)])].map(([p,html])=>[path.resolve(root,p),html]));
@@ -53,6 +57,9 @@ test('every internal href/src from published page templates resolves to a staged
    if (u.hash && target.endsWith('.html')) {
     const fragment = decodeURIComponent(u.hash.slice(1));
     const targetHtml = read(target);
+    if (target===equipmentTarget && equipmentTopics.has(fragment) &&
+        equipmentPlayer.includes('pages.findIndex(p => p.id === location.hash.slice(1))') &&
+        equipmentPlayer.includes("addEventListener('hashchange', route)")) continue;
     if (!targetHtml.includes('id="' + fragment + '"') &&
         !targetHtml.includes("id='" + fragment + "'") &&
         !targetHtml.includes('name="' + fragment + '"') &&

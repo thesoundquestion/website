@@ -1,0 +1,3937 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Engineering inventory only; never load directly as live tests. IDs are provisional until validated and frozen. Every pairing requires PCM alignment, level/peak, listening and playback QC; release only a curated subset.",
+  "sourceBlobs": {
+    "equipment": "4293c9ce354daa1f4fecbca64d029ff7371d0d71",
+    "speakers": "8b3873c16a3f51d81ca4a7da6cab54c3dd57ef20"
+  },
+  "explicitlyExcludedExperiments": [
+    {
+      "id": "start",
+      "reason": "Mystery Gear Change deliberately changes playback gain; keep spoiler-free and outside ordinary ABX."
+    },
+    {
+      "id": "transparency",
+      "reason": "Discussion only."
+    }
+  ],
+  "counts": {
+    "profiles": 1,
+    "thd": 6,
+    "snr": 5,
+    "tone": 3,
+    "nos": 1,
+    "crossover": 2,
+    "load": 21,
+    "bass": 1,
+    "overload": 18,
+    "stereo": 2,
+    "mask": 18,
+    "stack": 7,
+    "room": 24,
+    "context": 12,
+    "four-speaker-test": 6
+  },
+  "excluded": [
+    {
+      "page": "load",
+      "a": "8:quiet:A",
+      "b": "8:quiet:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:quiet:A",
+      "b": "8:quiet:C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:quiet:C",
+      "b": "8:quiet:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:normal:A",
+      "b": "8:normal:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:normal:A",
+      "b": "8:normal:C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:normal:C",
+      "b": "8:normal:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:near:A",
+      "b": "8:near:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:near:A",
+      "b": "8:near:C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:near:C",
+      "b": "8:near:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "8:high:C",
+      "b": "8:high:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "4:normal:A",
+      "b": "4:normal:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "4:normal:A",
+      "b": "4:normal:C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "4:normal:C",
+      "b": "4:normal:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "4:near:C",
+      "b": "4:near:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "demanding:normal:A",
+      "b": "demanding:normal:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "demanding:normal:A",
+      "b": "demanding:normal:C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "demanding:normal:C",
+      "b": "demanding:normal:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "load",
+      "a": "demanding:near:C",
+      "b": "demanding:near:B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:0.5_A",
+      "b": "fixed_seas_sparse:0.5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:0.5_A",
+      "b": "fixed_seas_sparse:0.5_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:0.5_C",
+      "b": "fixed_seas_sparse:0.5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:2_A",
+      "b": "fixed_seas_sparse:2_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:2_A",
+      "b": "fixed_seas_sparse:2_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:2_C",
+      "b": "fixed_seas_sparse:2_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:5_A",
+      "b": "fixed_seas_sparse:5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:5_A",
+      "b": "fixed_seas_sparse:5_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:5_C",
+      "b": "fixed_seas_sparse:5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:10_A",
+      "b": "fixed_seas_sparse:10_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:10_A",
+      "b": "fixed_seas_sparse:10_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:10_C",
+      "b": "fixed_seas_sparse:10_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_sparse:20_C",
+      "b": "fixed_seas_sparse:20_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:0.5_A",
+      "b": "fixed_seas_dense:0.5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:0.5_A",
+      "b": "fixed_seas_dense:0.5_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:0.5_C",
+      "b": "fixed_seas_dense:0.5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:2_A",
+      "b": "fixed_seas_dense:2_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:2_A",
+      "b": "fixed_seas_dense:2_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:2_C",
+      "b": "fixed_seas_dense:2_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:5_A",
+      "b": "fixed_seas_dense:5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:5_A",
+      "b": "fixed_seas_dense:5_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:5_C",
+      "b": "fixed_seas_dense:5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:10_C",
+      "b": "fixed_seas_dense:10_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "fixed_seas_dense:20_C",
+      "b": "fixed_seas_dense:20_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "army_1812:0.5_A",
+      "b": "army_1812:0.5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "army_1812:0.5_A",
+      "b": "army_1812:0.5_C",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "overload",
+      "a": "army_1812:0.5_C",
+      "b": "army_1812:0.5_B",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "32:flat:0",
+      "b": "32:flat:0.5",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "32:flat:0",
+      "b": "32:flat:10",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "32:flat:0",
+      "b": "32:flat:32",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "80:flat:0",
+      "b": "80:flat:0.5",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "80:flat:0",
+      "b": "80:flat:10",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "80:flat:0",
+      "b": "80:flat:32",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "250:flat:0",
+      "b": "250:flat:0.5",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "250:flat:0",
+      "b": "250:flat:10",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "250:flat:0",
+      "b": "250:flat:32",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "600:flat:0",
+      "b": "600:flat:0.5",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "600:flat:0",
+      "b": "600:flat:10",
+      "reason": "identical source asset"
+    },
+    {
+      "page": "context",
+      "a": "600:flat:0",
+      "b": "600:flat:32",
+      "reason": "identical source asset"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "equipment-profiles-01-v1",
+      "lab": "equipment",
+      "experiment": "profiles",
+      "lessonUrl": "/labs/equipment/#profiles",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "A · 0.001% THD / 95 dB SNR",
+        "path": "/labs/equipment/audio/90ca2d14401b7e899e0ff232a6d712b4629baed89ab4bdc62f4ec22071293c3a.flac",
+        "sha256": "90ca2d14401b7e899e0ff232a6d712b4629baed89ab4bdc62f4ec22071293c3a",
+        "bytes": 1151257,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "B · 0.1% THD / 83 dB SNR",
+        "path": "/labs/equipment/audio/fe9a529dbf7143a39bd21e1b6880533525c1f5f7fdf6685f9d0973d129c1c2df.flac",
+        "sha256": "fe9a529dbf7143a39bd21e1b6880533525c1f5f7fdf6685f9d0973d129c1c2df",
+        "bytes": 1151258,
+        "frames": 264600,
+        "trimDb": 0.004973283500907755,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-thd-01-v1",
+      "lab": "equipment",
+      "experiment": "thd",
+      "lessonUrl": "/labs/equipment/#thd",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Linear reference",
+        "path": "/labs/equipment/audio/31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd.flac",
+        "sha256": "31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd",
+        "bytes": 1151256,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0.001% THD",
+        "path": "/labs/equipment/audio/7e75b0d5ef713d2c0b724564f6080a00084709c430ebc755062e19f6b3281e83.flac",
+        "sha256": "7e75b0d5ef713d2c0b724564f6080a00084709c430ebc755062e19f6b3281e83",
+        "bytes": 1151254,
+        "frames": 264600,
+        "trimDb": 0.00005024088842375818,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-thd-02-v1",
+      "lab": "equipment",
+      "experiment": "thd",
+      "lessonUrl": "/labs/equipment/#thd",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Linear reference",
+        "path": "/labs/equipment/audio/31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd.flac",
+        "sha256": "31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd",
+        "bytes": 1151256,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0.01% THD",
+        "path": "/labs/equipment/audio/52db304355aeb8fc25037798bb735a2093b5b34f02f2e799d16d1893544d66cc.flac",
+        "sha256": "52db304355aeb8fc25037798bb735a2093b5b34f02f2e799d16d1893544d66cc",
+        "bytes": 1151257,
+        "frames": 264600,
+        "trimDb": 0.0005024034366858388,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-thd-03-v1",
+      "lab": "equipment",
+      "experiment": "thd",
+      "lessonUrl": "/labs/equipment/#thd",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Linear reference",
+        "path": "/labs/equipment/audio/31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd.flac",
+        "sha256": "31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd",
+        "bytes": 1151256,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0.1% THD",
+        "path": "/labs/equipment/audio/036c2a0d3c91b6b3026abb397d6b9ae8c5e821c717555b070ecf0bf4bb605d5c.flac",
+        "sha256": "036c2a0d3c91b6b3026abb397d6b9ae8c5e821c717555b070ecf0bf4bb605d5c",
+        "bytes": 1151254,
+        "frames": 264600,
+        "trimDb": 0.005022622292891299,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-thd-04-v1",
+      "lab": "equipment",
+      "experiment": "thd",
+      "lessonUrl": "/labs/equipment/#thd",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Linear reference",
+        "path": "/labs/equipment/audio/31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd.flac",
+        "sha256": "31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd",
+        "bytes": 1151256,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1% THD",
+        "path": "/labs/equipment/audio/b0e60648772e26c506c95764344c617681ef075efb725a7fe590254c4664aee6.flac",
+        "sha256": "b0e60648772e26c506c95764344c617681ef075efb725a7fe590254c4664aee6",
+        "bytes": 1151265,
+        "frames": 264600,
+        "trimDb": 0.050081511425116965,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-thd-05-v1",
+      "lab": "equipment",
+      "experiment": "thd",
+      "lessonUrl": "/labs/equipment/#thd",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Linear reference",
+        "path": "/labs/equipment/audio/31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd.flac",
+        "sha256": "31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd",
+        "bytes": 1151256,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "3% THD",
+        "path": "/labs/equipment/audio/a30bad6a58b8b93b956020686d7e88e73dc3e8d0cd9d8ac4c1de1fc04ee2dd6c.flac",
+        "sha256": "a30bad6a58b8b93b956020686d7e88e73dc3e8d0cd9d8ac4c1de1fc04ee2dd6c",
+        "bytes": 1151288,
+        "frames": 264600,
+        "trimDb": 0.1492272860962247,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-thd-06-v1",
+      "lab": "equipment",
+      "experiment": "thd",
+      "lessonUrl": "/labs/equipment/#thd",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Linear reference",
+        "path": "/labs/equipment/audio/31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd.flac",
+        "sha256": "31272eb3e7c2009c28d7660a22058624831e4df952ac3b6dc649fc15a5a6d8bd",
+        "bytes": 1151256,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "10% THD",
+        "path": "/labs/equipment/audio/4226e6fe2289397ab33d6438f2a874a4f3d7482814896d460dd061a1a3b837cf.flac",
+        "sha256": "4226e6fe2289397ab33d6438f2a874a4f3d7482814896d460dd061a1a3b837cf",
+        "bytes": 1151642,
+        "frames": 264600,
+        "trimDb": 0.4835521248591972,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-snr-01-v1",
+      "lab": "equipment",
+      "experiment": "snr",
+      "lessonUrl": "/labs/equipment/#snr",
+      "context": "Same excerpt",
+      "policy": "preserve-noise-signal-level",
+      "a": {
+        "option": "No added noise",
+        "path": "/labs/equipment/audio/d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2.flac",
+        "sha256": "d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2",
+        "bytes": 957600,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "95 dB SNR",
+        "path": "/labs/equipment/audio/0fd3dce4c67dcabfc25c0b06ddb409b64aa46e287bea063592eac513f8443eb9.flac",
+        "sha256": "0fd3dce4c67dcabfc25c0b06ddb409b64aa46e287bea063592eac513f8443eb9",
+        "bytes": 957889,
+        "frames": 264600,
+        "trimDb": -0.000021476925947894188,
+        "playbackGain": 1.0000024726255334
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-snr-02-v1",
+      "lab": "equipment",
+      "experiment": "snr",
+      "lessonUrl": "/labs/equipment/#snr",
+      "context": "Same excerpt",
+      "policy": "preserve-noise-signal-level",
+      "a": {
+        "option": "No added noise",
+        "path": "/labs/equipment/audio/d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2.flac",
+        "sha256": "d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2",
+        "bytes": 957600,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "90 dB SNR",
+        "path": "/labs/equipment/audio/62a08e1410fe92b2284ba504aeab4966d71aac3929b1e88554607dcaf6ba777f.flac",
+        "sha256": "62a08e1410fe92b2284ba504aeab4966d71aac3929b1e88554607dcaf6ba777f",
+        "bytes": 958425,
+        "frames": 264600,
+        "trimDb": -0.00003862107230645506,
+        "playbackGain": 1.0000044464251536
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-snr-03-v1",
+      "lab": "equipment",
+      "experiment": "snr",
+      "lessonUrl": "/labs/equipment/#snr",
+      "context": "Same excerpt",
+      "policy": "preserve-noise-signal-level",
+      "a": {
+        "option": "No added noise",
+        "path": "/labs/equipment/audio/d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2.flac",
+        "sha256": "d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2",
+        "bytes": 957600,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "83 dB SNR",
+        "path": "/labs/equipment/audio/fc045c528f8a2c9ba62c5b35a0b4afe2b028460034fc2b3d8bd9ec8c405ef8be.flac",
+        "sha256": "fc045c528f8a2c9ba62c5b35a0b4afe2b028460034fc2b3d8bd9ec8c405ef8be",
+        "bytes": 961058,
+        "frames": 264600,
+        "trimDb": -0.00008918067185703649,
+        "playbackGain": 1.000010267356989
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-snr-04-v1",
+      "lab": "equipment",
+      "experiment": "snr",
+      "lessonUrl": "/labs/equipment/#snr",
+      "context": "Same excerpt",
+      "policy": "preserve-noise-signal-level",
+      "a": {
+        "option": "No added noise",
+        "path": "/labs/equipment/audio/d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2.flac",
+        "sha256": "d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2",
+        "bytes": 957600,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "60 dB SNR",
+        "path": "/labs/equipment/audio/704c6bc942b891c7185d93d6f50be387958415e102ac3bfa84b7b270d2b17459.flac",
+        "sha256": "704c6bc942b891c7185d93d6f50be387958415e102ac3bfa84b7b270d2b17459",
+        "bytes": 1034579,
+        "frames": 264600,
+        "trimDb": -0.002170373234225309,
+        "playbackGain": 1.0002499046737396
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-snr-05-v1",
+      "lab": "equipment",
+      "experiment": "snr",
+      "lessonUrl": "/labs/equipment/#snr",
+      "context": "Same excerpt",
+      "policy": "preserve-noise-signal-level",
+      "a": {
+        "option": "No added noise",
+        "path": "/labs/equipment/audio/d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2.flac",
+        "sha256": "d9174fc7aa114ae4ed4d282579725050ed67051fc64a86778595b616130da1b2",
+        "bytes": 957600,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "40 dB SNR",
+        "path": "/labs/equipment/audio/1a085d3474c8aa8859a23a5f7e3db02425264ef702ecffba5b97d924501c1417.flac",
+        "sha256": "1a085d3474c8aa8859a23a5f7e3db02425264ef702ecffba5b97d924501c1417",
+        "bytes": 1199006,
+        "frames": 264600,
+        "trimDb": 0.12802767182526154,
+        "playbackGain": 0.985368367630991
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-tone-01-v1",
+      "lab": "equipment",
+      "experiment": "tone",
+      "lessonUrl": "/labs/equipment/#tone",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Reference",
+        "path": "/labs/equipment/audio/0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37.flac",
+        "sha256": "0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37",
+        "bytes": 936664,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "Slow DAC model",
+        "path": "/labs/equipment/audio/0ea74a773a190716225ca9c844c717d325cf390b565a932d225090b77d737723.flac",
+        "sha256": "0ea74a773a190716225ca9c844c717d325cf390b565a932d225090b77d737723",
+        "bytes": 933926,
+        "frames": 264600,
+        "trimDb": 0.007356745401615683,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-tone-02-v1",
+      "lab": "equipment",
+      "experiment": "tone",
+      "lessonUrl": "/labs/equipment/#tone",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Reference",
+        "path": "/labs/equipment/audio/0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37.flac",
+        "sha256": "0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37",
+        "bytes": 936664,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "14 kHz low-pass",
+        "path": "/labs/equipment/audio/5ce6551d4e25f393c9f5e442882610e00aea21a7e149b206afa3b0974f80551f.flac",
+        "sha256": "5ce6551d4e25f393c9f5e442882610e00aea21a7e149b206afa3b0974f80551f",
+        "bytes": 851719,
+        "frames": 264600,
+        "trimDb": 0.34309513801137115,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-tone-03-v1",
+      "lab": "equipment",
+      "experiment": "tone",
+      "lessonUrl": "/labs/equipment/#tone",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Reference",
+        "path": "/labs/equipment/audio/0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37.flac",
+        "sha256": "0d8801389215c5bef4b2e9d75772015478f70794d6a6e028d2960eff15a22f37",
+        "bytes": 936664,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "8 kHz low-pass",
+        "path": "/labs/equipment/audio/d14fd1b1544b584ff71264ac50a2866dda5481e90a65a24bce9473187c434a32.flac",
+        "sha256": "d14fd1b1544b584ff71264ac50a2866dda5481e90a65a24bce9473187c434a32",
+        "bytes": 653382,
+        "frames": 264600,
+        "trimDb": 3.057830203574543,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-nos-01-v1",
+      "lab": "equipment",
+      "experiment": "nos",
+      "lessonUrl": "/labs/equipment/#nos",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Reference reconstruction",
+        "path": "/labs/equipment/audio/326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff.flac",
+        "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
+        "bytes": 1151247,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "Ideal NOS-style treble drop",
+        "path": "/labs/equipment/audio/b5a55b6e58746df828c4fc342e1d627d3d9139b2822f01956a62b6f7136b5e5c.flac",
+        "sha256": "b5a55b6e58746df828c4fc342e1d627d3d9139b2822f01956a62b6f7136b5e5c",
+        "bytes": 1138665,
+        "frames": 264600,
+        "trimDb": 0.02044731716642012,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-crossover-01-v1",
+      "lab": "equipment",
+      "experiment": "crossover",
+      "lessonUrl": "/labs/equipment/#crossover",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Reference",
+        "path": "/labs/equipment/audio/6ab3933a1332adbda9c8c4776006a98bf81fa0b2855bd489c5b494001b83d567.flac",
+        "sha256": "6ab3933a1332adbda9c8c4776006a98bf81fa0b2855bd489c5b494001b83d567",
+        "bytes": 331261,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0.01% calibration",
+        "path": "/labs/equipment/audio/1954d5e142625941daaaebace3a155abcf95e5db2cf372f36d5518df428afc8e.flac",
+        "sha256": "1954d5e142625941daaaebace3a155abcf95e5db2cf372f36d5518df428afc8e",
+        "bytes": 331318,
+        "frames": 264600,
+        "trimDb": 0.0275625672648232,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-crossover-02-v1",
+      "lab": "equipment",
+      "experiment": "crossover",
+      "lessonUrl": "/labs/equipment/#crossover",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Reference",
+        "path": "/labs/equipment/audio/6ab3933a1332adbda9c8c4776006a98bf81fa0b2855bd489c5b494001b83d567.flac",
+        "sha256": "6ab3933a1332adbda9c8c4776006a98bf81fa0b2855bd489c5b494001b83d567",
+        "bytes": 331261,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0.1% calibration",
+        "path": "/labs/equipment/audio/5f47ba86a77cca7a2e094ac83ca00f421fdd090aff102ad13d12123c5f09dec9.flac",
+        "sha256": "5f47ba86a77cca7a2e094ac83ca00f421fdd090aff102ad13d12123c5f09dec9",
+        "bytes": 331752,
+        "frames": 264600,
+        "trimDb": 0.2775154496475025,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-01-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "8:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "8:high:A",
+        "path": "/labs/equipment/audio/85fc6dcc7a5416f4ef532f30370b6164d1689077f2512c53ed54c7803d91945c.flac",
+        "sha256": "85fc6dcc7a5416f4ef532f30370b6164d1689077f2512c53ed54c7803d91945c",
+        "bytes": 1156573,
+        "frames": 264600,
+        "trimDb": 0.22246592437407475,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "8:high:B",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": -5.329070518200751e-15,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-02-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "8:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "8:high:A",
+        "path": "/labs/equipment/audio/85fc6dcc7a5416f4ef532f30370b6164d1689077f2512c53ed54c7803d91945c.flac",
+        "sha256": "85fc6dcc7a5416f4ef532f30370b6164d1689077f2512c53ed54c7803d91945c",
+        "bytes": 1156573,
+        "frames": 264600,
+        "trimDb": 0.22246592437407475,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "8:high:C",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": -5.329070518200751e-15,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-03-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "8:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "8:very_high:A",
+        "path": "/labs/equipment/audio/c64f41375b565f1957e5dc7c0e7eadfb6070cdf5f7240c0ec5c1853b1591a308.flac",
+        "sha256": "c64f41375b565f1957e5dc7c0e7eadfb6070cdf5f7240c0ec5c1853b1591a308",
+        "bytes": 1173917,
+        "frames": 264600,
+        "trimDb": 1.5585291149498532,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "8:very_high:B",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-04-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "8:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "8:very_high:A",
+        "path": "/labs/equipment/audio/c64f41375b565f1957e5dc7c0e7eadfb6070cdf5f7240c0ec5c1853b1591a308.flac",
+        "sha256": "c64f41375b565f1957e5dc7c0e7eadfb6070cdf5f7240c0ec5c1853b1591a308",
+        "bytes": 1173917,
+        "frames": 264600,
+        "trimDb": 1.5585291149498532,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "8:very_high:C",
+        "path": "/labs/equipment/audio/31b015b4b090d1794d6ea96487cf7bbb88912090e7d2bdd8118b4524fc4f2fc6.flac",
+        "sha256": "31b015b4b090d1794d6ea96487cf7bbb88912090e7d2bdd8118b4524fc4f2fc6",
+        "bytes": 1154811,
+        "frames": 264600,
+        "trimDb": 0.13875905419419343,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-05-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "8:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "8:very_high:C",
+        "path": "/labs/equipment/audio/31b015b4b090d1794d6ea96487cf7bbb88912090e7d2bdd8118b4524fc4f2fc6.flac",
+        "sha256": "31b015b4b090d1794d6ea96487cf7bbb88912090e7d2bdd8118b4524fc4f2fc6",
+        "bytes": 1154811,
+        "frames": 264600,
+        "trimDb": 0.13875905419419343,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "8:very_high:B",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-06-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:near",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:near:A",
+        "path": "/labs/equipment/audio/838f188b6595328f2ecaeab6463248f60dedfcee4168fb603f7586e8c6966dc4.flac",
+        "sha256": "838f188b6595328f2ecaeab6463248f60dedfcee4168fb603f7586e8c6966dc4",
+        "bytes": 1151322,
+        "frames": 264600,
+        "trimDb": 0.05457846023597401,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:near:B",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 0.053782770215627274,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-07-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:near",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:near:A",
+        "path": "/labs/equipment/audio/838f188b6595328f2ecaeab6463248f60dedfcee4168fb603f7586e8c6966dc4.flac",
+        "sha256": "838f188b6595328f2ecaeab6463248f60dedfcee4168fb603f7586e8c6966dc4",
+        "bytes": 1151322,
+        "frames": 264600,
+        "trimDb": 0.05457846023597401,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:near:C",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 0.053782770215627274,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-08-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:high:A",
+        "path": "/labs/equipment/audio/296c0167e80f9ed84dceba8f0a44fe9dd1624997c56b19db8a514ea47035c760.flac",
+        "sha256": "296c0167e80f9ed84dceba8f0a44fe9dd1624997c56b19db8a514ea47035c760",
+        "bytes": 1158016,
+        "frames": 264600,
+        "trimDb": 0.35762055886452426,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:high:B",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 0.053782770215627274,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-09-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:high:A",
+        "path": "/labs/equipment/audio/296c0167e80f9ed84dceba8f0a44fe9dd1624997c56b19db8a514ea47035c760.flac",
+        "sha256": "296c0167e80f9ed84dceba8f0a44fe9dd1624997c56b19db8a514ea47035c760",
+        "bytes": 1158016,
+        "frames": 264600,
+        "trimDb": 0.35762055886452426,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:high:C",
+        "path": "/labs/equipment/audio/0b1aa19b690dbdf01279fe7fd32eeca2176593cd3f025ed4b2ae73ca10627294.flac",
+        "sha256": "0b1aa19b690dbdf01279fe7fd32eeca2176593cd3f025ed4b2ae73ca10627294",
+        "bytes": 1151254,
+        "frames": 264600,
+        "trimDb": 0.05379307202463668,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-10-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:high:C",
+        "path": "/labs/equipment/audio/0b1aa19b690dbdf01279fe7fd32eeca2176593cd3f025ed4b2ae73ca10627294.flac",
+        "sha256": "0b1aa19b690dbdf01279fe7fd32eeca2176593cd3f025ed4b2ae73ca10627294",
+        "bytes": 1151254,
+        "frames": 264600,
+        "trimDb": 0.05379307202463668,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:high:B",
+        "path": "/labs/equipment/audio/4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524.flac",
+        "sha256": "4d32b14f024c5036fad7804ac2d8296ab7b126cf39029f177ac64215c6ce1524",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 0.053782770215627274,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-11-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:very_high:A",
+        "path": "/labs/equipment/audio/8f11ba859254c703b18df87f2e58115fe9448fcda9678f77cd1a7de4b24f26c5.flac",
+        "sha256": "8f11ba859254c703b18df87f2e58115fe9448fcda9678f77cd1a7de4b24f26c5",
+        "bytes": 1175928,
+        "frames": 264600,
+        "trimDb": 1.829909596690734,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:very_high:B",
+        "path": "/labs/equipment/audio/29fba41704339467cd06dfdc3ab89d64aa28b186a215451a23044f066c21df16.flac",
+        "sha256": "29fba41704339467cd06dfdc3ab89d64aa28b186a215451a23044f066c21df16",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 0.05386915405833559,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-12-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:very_high:A",
+        "path": "/labs/equipment/audio/8f11ba859254c703b18df87f2e58115fe9448fcda9678f77cd1a7de4b24f26c5.flac",
+        "sha256": "8f11ba859254c703b18df87f2e58115fe9448fcda9678f77cd1a7de4b24f26c5",
+        "bytes": 1175928,
+        "frames": 264600,
+        "trimDb": 1.829909596690734,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:very_high:C",
+        "path": "/labs/equipment/audio/dd1b7a036eef8732d3e83803647119aa668a15eaabdc8f7efff8dee3629085d8.flac",
+        "sha256": "dd1b7a036eef8732d3e83803647119aa668a15eaabdc8f7efff8dee3629085d8",
+        "bytes": 1159142,
+        "frames": 264600,
+        "trimDb": 0.4213294102441507,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-13-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "4:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "4:very_high:C",
+        "path": "/labs/equipment/audio/dd1b7a036eef8732d3e83803647119aa668a15eaabdc8f7efff8dee3629085d8.flac",
+        "sha256": "dd1b7a036eef8732d3e83803647119aa668a15eaabdc8f7efff8dee3629085d8",
+        "bytes": 1159142,
+        "frames": 264600,
+        "trimDb": 0.4213294102441507,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "4:very_high:B",
+        "path": "/labs/equipment/audio/29fba41704339467cd06dfdc3ab89d64aa28b186a215451a23044f066c21df16.flac",
+        "sha256": "29fba41704339467cd06dfdc3ab89d64aa28b186a215451a23044f066c21df16",
+        "bytes": 1151255,
+        "frames": 264600,
+        "trimDb": 0.05386915405833559,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-14-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:near",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:near:A",
+        "path": "/labs/equipment/audio/f61a6c85c863eef77d3f40bd3a389c7f6d8377053b57e25a9adc534cd1668a9f.flac",
+        "sha256": "f61a6c85c863eef77d3f40bd3a389c7f6d8377053b57e25a9adc534cd1668a9f",
+        "bytes": 1151582,
+        "frames": 264600,
+        "trimDb": 0.03196562946949477,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:near:B",
+        "path": "/labs/equipment/audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+        "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+        "bytes": 1151555,
+        "frames": 264600,
+        "trimDb": 0.03140104571162006,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-15-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:near",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:near:A",
+        "path": "/labs/equipment/audio/f61a6c85c863eef77d3f40bd3a389c7f6d8377053b57e25a9adc534cd1668a9f.flac",
+        "sha256": "f61a6c85c863eef77d3f40bd3a389c7f6d8377053b57e25a9adc534cd1668a9f",
+        "bytes": 1151582,
+        "frames": 264600,
+        "trimDb": 0.03196562946949477,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:near:C",
+        "path": "/labs/equipment/audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+        "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+        "bytes": 1151555,
+        "frames": 264600,
+        "trimDb": 0.03140104571162006,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-16-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:high:A",
+        "path": "/labs/equipment/audio/41689a871297f61ba1b0107b010550f3d4206d041ad8675cfdb6a1b55ad7734b.flac",
+        "sha256": "41689a871297f61ba1b0107b010550f3d4206d041ad8675cfdb6a1b55ad7734b",
+        "bytes": 1157778,
+        "frames": 264600,
+        "trimDb": 0.30659353646564735,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:high:B",
+        "path": "/labs/equipment/audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+        "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+        "bytes": 1151555,
+        "frames": 264600,
+        "trimDb": 0.031401045711616504,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-17-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:high:A",
+        "path": "/labs/equipment/audio/41689a871297f61ba1b0107b010550f3d4206d041ad8675cfdb6a1b55ad7734b.flac",
+        "sha256": "41689a871297f61ba1b0107b010550f3d4206d041ad8675cfdb6a1b55ad7734b",
+        "bytes": 1157778,
+        "frames": 264600,
+        "trimDb": 0.30659353646564735,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:high:C",
+        "path": "/labs/equipment/audio/711891f45d523c24aa8f2b6c0594ca963165bc79418f51802f74817d795ca544.flac",
+        "sha256": "711891f45d523c24aa8f2b6c0594ca963165bc79418f51802f74817d795ca544",
+        "bytes": 1151569,
+        "frames": 264600,
+        "trimDb": 0.031697357871835585,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-18-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:high:C",
+        "path": "/labs/equipment/audio/711891f45d523c24aa8f2b6c0594ca963165bc79418f51802f74817d795ca544.flac",
+        "sha256": "711891f45d523c24aa8f2b6c0594ca963165bc79418f51802f74817d795ca544",
+        "bytes": 1151569,
+        "frames": 264600,
+        "trimDb": 0.031697357871835585,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:high:B",
+        "path": "/labs/equipment/audio/8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c.flac",
+        "sha256": "8ab5773505140edf2e2a6c94e15e84c9e17642a946ccf646c07c1184819bfb0c",
+        "bytes": 1151555,
+        "frames": 264600,
+        "trimDb": 0.031401045711616504,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-19-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:very_high:A",
+        "path": "/labs/equipment/audio/fb710e18f5f7e36390a6ce32513daec91f7fede2a97d51c15b095b755730e34f.flac",
+        "sha256": "fb710e18f5f7e36390a6ce32513daec91f7fede2a97d51c15b095b755730e34f",
+        "bytes": 1175717,
+        "frames": 264600,
+        "trimDb": 1.7446563133881297,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:very_high:B",
+        "path": "/labs/equipment/audio/fb2c79ffe77b2ee0b53e99f3a84994e032e369f6a60f197815460395b05d2843.flac",
+        "sha256": "fb2c79ffe77b2ee0b53e99f3a84994e032e369f6a60f197815460395b05d2843",
+        "bytes": 1151571,
+        "frames": 264600,
+        "trimDb": 0.03171008992741342,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-20-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:very_high:A",
+        "path": "/labs/equipment/audio/fb710e18f5f7e36390a6ce32513daec91f7fede2a97d51c15b095b755730e34f.flac",
+        "sha256": "fb710e18f5f7e36390a6ce32513daec91f7fede2a97d51c15b095b755730e34f",
+        "bytes": 1175717,
+        "frames": 264600,
+        "trimDb": 1.7446563133881297,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:very_high:C",
+        "path": "/labs/equipment/audio/5c8285166e717969b08b337e3a174b8e46737cc6c86ab6e6abb531792a00c7a6.flac",
+        "sha256": "5c8285166e717969b08b337e3a174b8e46737cc6c86ab6e6abb531792a00c7a6",
+        "bytes": 1157876,
+        "frames": 264600,
+        "trimDb": 0.3207606044081244,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-load-21-v1",
+      "lab": "equipment",
+      "experiment": "load",
+      "lessonUrl": "/labs/equipment/#load",
+      "context": "demanding:very_high",
+      "policy": "exported-matched",
+      "a": {
+        "option": "demanding:very_high:C",
+        "path": "/labs/equipment/audio/5c8285166e717969b08b337e3a174b8e46737cc6c86ab6e6abb531792a00c7a6.flac",
+        "sha256": "5c8285166e717969b08b337e3a174b8e46737cc6c86ab6e6abb531792a00c7a6",
+        "bytes": 1157876,
+        "frames": 264600,
+        "trimDb": 0.3207606044081244,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "demanding:very_high:B",
+        "path": "/labs/equipment/audio/fb2c79ffe77b2ee0b53e99f3a84994e032e369f6a60f197815460395b05d2843.flac",
+        "sha256": "fb2c79ffe77b2ee0b53e99f3a84994e032e369f6a60f197815460395b05d2843",
+        "bytes": 1151571,
+        "frames": 264600,
+        "trimDb": 0.03171008992741342,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-bass-01-v1",
+      "lab": "equipment",
+      "experiment": "bass",
+      "lessonUrl": "/labs/equipment/#bass",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0.05 Ω (DF 160 at 8 Ω)",
+        "path": "/labs/equipment/audio/c5e75cc51c2dfa8299f3a33ace08aaf4fc81f21ccaef7d83fffb8e09ad394940.flac",
+        "sha256": "c5e75cc51c2dfa8299f3a33ace08aaf4fc81f21ccaef7d83fffb8e09ad394940",
+        "bytes": 1151561,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1 Ω (DF 8 at 8 Ω)",
+        "path": "/labs/equipment/audio/c64fbf2a007e4b4a601512d7119b629bfb48b6cee5ef1441d147084039022733.flac",
+        "sha256": "c64fbf2a007e4b4a601512d7119b629bfb48b6cee5ef1441d147084039022733",
+        "bytes": 1155809,
+        "frames": 264600,
+        "trimDb": 1.4360179144821101,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-01-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "seas_sparse; 20 W reference",
+      "policy": "fixed-volume-original",
+      "a": {
+        "option": "fixed_seas_sparse:20_A",
+        "path": "/labs/equipment/audio/98e6d043a9a383956696c54802a27a39c585ef38d18eae35a92bc8c517275b8c.flac",
+        "sha256": "98e6d043a9a383956696c54802a27a39c585ef38d18eae35a92bc8c517275b8c",
+        "bytes": 1916198,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "fixed_seas_sparse:20_B",
+        "path": "/labs/equipment/audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+        "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+        "bytes": 1916179,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-02-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "seas_sparse; 20 W reference",
+      "policy": "fixed-volume-original",
+      "a": {
+        "option": "fixed_seas_sparse:20_A",
+        "path": "/labs/equipment/audio/98e6d043a9a383956696c54802a27a39c585ef38d18eae35a92bc8c517275b8c.flac",
+        "sha256": "98e6d043a9a383956696c54802a27a39c585ef38d18eae35a92bc8c517275b8c",
+        "bytes": 1916198,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "fixed_seas_sparse:20_C",
+        "path": "/labs/equipment/audio/a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e.flac",
+        "sha256": "a988081b0500c9d36abb10bb025333734f99e809c272f7fa3dc1562a90bf978e",
+        "bytes": 1916179,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-03-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "seas_dense; 10 W reference",
+      "policy": "fixed-volume-original",
+      "a": {
+        "option": "fixed_seas_dense:10_A",
+        "path": "/labs/equipment/audio/4b890bddcf341b0f9c10bd984b4dc30211b13fb86eebaf9f02bdc6ebfbe6039c.flac",
+        "sha256": "4b890bddcf341b0f9c10bd984b4dc30211b13fb86eebaf9f02bdc6ebfbe6039c",
+        "bytes": 2236409,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "fixed_seas_dense:10_B",
+        "path": "/labs/equipment/audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+        "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+        "bytes": 2236098,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-04-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "seas_dense; 10 W reference",
+      "policy": "fixed-volume-original",
+      "a": {
+        "option": "fixed_seas_dense:10_A",
+        "path": "/labs/equipment/audio/4b890bddcf341b0f9c10bd984b4dc30211b13fb86eebaf9f02bdc6ebfbe6039c.flac",
+        "sha256": "4b890bddcf341b0f9c10bd984b4dc30211b13fb86eebaf9f02bdc6ebfbe6039c",
+        "bytes": 2236409,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "fixed_seas_dense:10_C",
+        "path": "/labs/equipment/audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+        "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+        "bytes": 2236098,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-05-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "seas_dense; 20 W reference",
+      "policy": "fixed-volume-original",
+      "a": {
+        "option": "fixed_seas_dense:20_A",
+        "path": "/labs/equipment/audio/88b09b2e5b3454938d006210ea93c2e7d86acfd543f391c7a9dc51002556ae7f.flac",
+        "sha256": "88b09b2e5b3454938d006210ea93c2e7d86acfd543f391c7a9dc51002556ae7f",
+        "bytes": 2241643,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "fixed_seas_dense:20_B",
+        "path": "/labs/equipment/audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+        "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+        "bytes": 2236098,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-06-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "seas_dense; 20 W reference",
+      "policy": "fixed-volume-original",
+      "a": {
+        "option": "fixed_seas_dense:20_A",
+        "path": "/labs/equipment/audio/88b09b2e5b3454938d006210ea93c2e7d86acfd543f391c7a9dc51002556ae7f.flac",
+        "sha256": "88b09b2e5b3454938d006210ea93c2e7d86acfd543f391c7a9dc51002556ae7f",
+        "bytes": 2241643,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "fixed_seas_dense:20_C",
+        "path": "/labs/equipment/audio/889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa.flac",
+        "sha256": "889712251f3c3ddbf40f0446e1b9249c5cefd1a5d2a4c6949e52d2cdf7f89efa",
+        "bytes": 2236098,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-07-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 2 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:2_A",
+        "path": "/labs/equipment/audio/d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532.flac",
+        "sha256": "d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532",
+        "bytes": 1574099,
+        "frames": 529200,
+        "trimDb": 0.026307213290399645,
+        "playbackGain": 1.0185198924285626
+      },
+      "b": {
+        "option": "army_1812:2_B",
+        "path": "/labs/equipment/audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+        "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+        "bytes": 1558879,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1.0216093903032768
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-08-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 2 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:2_A",
+        "path": "/labs/equipment/audio/d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532.flac",
+        "sha256": "d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532",
+        "bytes": 1574099,
+        "frames": 529200,
+        "trimDb": 0.026307213290399645,
+        "playbackGain": 1.0185198924285626
+      },
+      "b": {
+        "option": "army_1812:2_C",
+        "path": "/labs/equipment/audio/cf3fa38881dd8fdff24137a0feffda46124620a9f8d21263b5709294b147e085.flac",
+        "sha256": "cf3fa38881dd8fdff24137a0feffda46124620a9f8d21263b5709294b147e085",
+        "bytes": 1559334,
+        "frames": 529200,
+        "trimDb": 0.000007812699686304825,
+        "playbackGain": 1.0216084713963938
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-09-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 2 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:2_C",
+        "path": "/labs/equipment/audio/cf3fa38881dd8fdff24137a0feffda46124620a9f8d21263b5709294b147e085.flac",
+        "sha256": "cf3fa38881dd8fdff24137a0feffda46124620a9f8d21263b5709294b147e085",
+        "bytes": 1559334,
+        "frames": 529200,
+        "trimDb": 0.000007812699686304825,
+        "playbackGain": 1.0216084713963938
+      },
+      "b": {
+        "option": "army_1812:2_B",
+        "path": "/labs/equipment/audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+        "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+        "bytes": 1558879,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1.0216093903032768
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-10-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 5 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:5_A",
+        "path": "/labs/equipment/audio/fc226fa46a80cfe7c7e8978ce0158ab9473810a56540c43163f81f21748f41f0.flac",
+        "sha256": "fc226fa46a80cfe7c7e8978ce0158ab9473810a56540c43163f81f21748f41f0",
+        "bytes": 1619822,
+        "frames": 529200,
+        "trimDb": 0.17552677097229408,
+        "playbackGain": 1.0011716369730272
+      },
+      "b": {
+        "option": "army_1812:5_B",
+        "path": "/labs/equipment/audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+        "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+        "bytes": 1558879,
+        "frames": 529200,
+        "trimDb": 1.6431300764452317e-14,
+        "playbackGain": 1.0216093903032748
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-11-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 5 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:5_A",
+        "path": "/labs/equipment/audio/fc226fa46a80cfe7c7e8978ce0158ab9473810a56540c43163f81f21748f41f0.flac",
+        "sha256": "fc226fa46a80cfe7c7e8978ce0158ab9473810a56540c43163f81f21748f41f0",
+        "bytes": 1619822,
+        "frames": 529200,
+        "trimDb": 0.17552677097229408,
+        "playbackGain": 1.0011716369730272
+      },
+      "b": {
+        "option": "army_1812:5_C",
+        "path": "/labs/equipment/audio/d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532.flac",
+        "sha256": "d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532",
+        "bytes": 1574099,
+        "frames": 529200,
+        "trimDb": 0.02630721329036323,
+        "playbackGain": 1.0185198924285668
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-12-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 5 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:5_C",
+        "path": "/labs/equipment/audio/d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532.flac",
+        "sha256": "d0c241e3116eaad28be8d95e1c1198ece1184600962ad12e810b7d9969cbe532",
+        "bytes": 1574099,
+        "frames": 529200,
+        "trimDb": 0.02630721329036323,
+        "playbackGain": 1.0185198924285668
+      },
+      "b": {
+        "option": "army_1812:5_B",
+        "path": "/labs/equipment/audio/af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8.flac",
+        "sha256": "af719ba83490de992057a1163585e1fd76d2e30ed806370634ae6a39327220a8",
+        "bytes": 1558879,
+        "frames": 529200,
+        "trimDb": 1.6431300764452317e-14,
+        "playbackGain": 1.0216093903032748
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-13-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 10 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:10_A",
+        "path": "/labs/equipment/audio/7f43289ae9cfd42f622d0b11b73ae46e0dda6c1723c24d457c4fd52c9b8577f8.flac",
+        "sha256": "7f43289ae9cfd42f622d0b11b73ae46e0dda6c1723c24d457c4fd52c9b8577f8",
+        "bytes": 1759267,
+        "frames": 529200,
+        "trimDb": 0.3992943674513416,
+        "playbackGain": 0.975708655875979
+      },
+      "b": {
+        "option": "army_1812:10_B",
+        "path": "/labs/equipment/audio/2a9cf627861d59c51222c023922773028f7aaaf13db043b92a7834eaebd07b0b.flac",
+        "sha256": "2a9cf627861d59c51222c023922773028f7aaaf13db043b92a7834eaebd07b0b",
+        "bytes": 1570241,
+        "frames": 529200,
+        "trimDb": 0.0068223988873170605,
+        "playbackGain": 1.0208072743977714
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-14-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 10 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:10_A",
+        "path": "/labs/equipment/audio/7f43289ae9cfd42f622d0b11b73ae46e0dda6c1723c24d457c4fd52c9b8577f8.flac",
+        "sha256": "7f43289ae9cfd42f622d0b11b73ae46e0dda6c1723c24d457c4fd52c9b8577f8",
+        "bytes": 1759267,
+        "frames": 529200,
+        "trimDb": 0.3992943674513416,
+        "playbackGain": 0.975708655875979
+      },
+      "b": {
+        "option": "army_1812:10_C",
+        "path": "/labs/equipment/audio/b3f60f043ea8bda0a8508229eefbc3ad135fe6fad2651345fde7b35e016b2497.flac",
+        "sha256": "b3f60f043ea8bda0a8508229eefbc3ad135fe6fad2651345fde7b35e016b2497",
+        "bytes": 1593269,
+        "frames": 529200,
+        "trimDb": 0.1255488953846684,
+        "playbackGain": 1.006948899038446
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-15-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 10 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:10_C",
+        "path": "/labs/equipment/audio/b3f60f043ea8bda0a8508229eefbc3ad135fe6fad2651345fde7b35e016b2497.flac",
+        "sha256": "b3f60f043ea8bda0a8508229eefbc3ad135fe6fad2651345fde7b35e016b2497",
+        "bytes": 1593269,
+        "frames": 529200,
+        "trimDb": 0.1255488953846684,
+        "playbackGain": 1.006948899038446
+      },
+      "b": {
+        "option": "army_1812:10_B",
+        "path": "/labs/equipment/audio/2a9cf627861d59c51222c023922773028f7aaaf13db043b92a7834eaebd07b0b.flac",
+        "sha256": "2a9cf627861d59c51222c023922773028f7aaaf13db043b92a7834eaebd07b0b",
+        "bytes": 1570241,
+        "frames": 529200,
+        "trimDb": 0.0068223988873170605,
+        "playbackGain": 1.0208072743977714
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-16-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 20 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:20_A",
+        "path": "/labs/equipment/audio/1069de05a7a32705c25b5921e0886291fca4ff366c0a40558223e9c120775ce1.flac",
+        "sha256": "1069de05a7a32705c25b5921e0886291fca4ff366c0a40558223e9c120775ce1",
+        "bytes": 1928636,
+        "frames": 529200,
+        "trimDb": 0.8727860292581857,
+        "playbackGain": 0.923943840782006
+      },
+      "b": {
+        "option": "army_1812:20_B",
+        "path": "/labs/equipment/audio/bc220428fe37924f5bef50d797157260fa063b51683a9d706488149a3c57bf57.flac",
+        "sha256": "bc220428fe37924f5bef50d797157260fa063b51683a9d706488149a3c57bf57",
+        "bytes": 1578221,
+        "frames": 529200,
+        "trimDb": 0.06510372737545733,
+        "playbackGain": 1.0139807024236667
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-17-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 20 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:20_A",
+        "path": "/labs/equipment/audio/1069de05a7a32705c25b5921e0886291fca4ff366c0a40558223e9c120775ce1.flac",
+        "sha256": "1069de05a7a32705c25b5921e0886291fca4ff366c0a40558223e9c120775ce1",
+        "bytes": 1928636,
+        "frames": 529200,
+        "trimDb": 0.8727860292581857,
+        "playbackGain": 0.923943840782006
+      },
+      "b": {
+        "option": "army_1812:20_C",
+        "path": "/labs/equipment/audio/fc68ad622adda8df408fb6ffba7d19a951c13f54246cac736519e1ba1ee5a497.flac",
+        "sha256": "fc68ad622adda8df408fb6ffba7d19a951c13f54246cac736519e1ba1ee5a497",
+        "bytes": 1700671,
+        "frames": 529200,
+        "trimDb": 0.3115590890123072,
+        "playbackGain": 0.9856141315954114
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-overload-18-v1",
+      "lab": "equipment",
+      "experiment": "overload",
+      "lessonUrl": "/labs/equipment/#overload",
+      "context": "army_1812; 20 W reference",
+      "policy": "preserve-1812-relative",
+      "a": {
+        "option": "army_1812:20_C",
+        "path": "/labs/equipment/audio/fc68ad622adda8df408fb6ffba7d19a951c13f54246cac736519e1ba1ee5a497.flac",
+        "sha256": "fc68ad622adda8df408fb6ffba7d19a951c13f54246cac736519e1ba1ee5a497",
+        "bytes": 1700671,
+        "frames": 529200,
+        "trimDb": 0.3115590890123072,
+        "playbackGain": 0.9856141315954114
+      },
+      "b": {
+        "option": "army_1812:20_B",
+        "path": "/labs/equipment/audio/bc220428fe37924f5bef50d797157260fa063b51683a9d706488149a3c57bf57.flac",
+        "sha256": "bc220428fe37924f5bef50d797157260fa063b51683a9d706488149a3c57bf57",
+        "bytes": 1578221,
+        "frames": 529200,
+        "trimDb": 0.06510372737545733,
+        "playbackGain": 1.0139807024236667
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stereo-01-v1",
+      "lab": "equipment",
+      "experiment": "stereo",
+      "lessonUrl": "/labs/equipment/#stereo",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Original stereo",
+        "path": "/labs/equipment/audio/326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff.flac",
+        "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
+        "bytes": 1151247,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "One channel 0.6 dB lower",
+        "path": "/labs/equipment/audio/3a98243048c20859bdbc62dfb56584798b95ae2653677a96672b74335e9d0227.flac",
+        "sha256": "3a98243048c20859bdbc62dfb56584798b95ae2653677a96672b74335e9d0227",
+        "bytes": 1150777,
+        "frames": 264600,
+        "trimDb": 0.28381092635791116,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stereo-02-v1",
+      "lab": "equipment",
+      "experiment": "stereo",
+      "lessonUrl": "/labs/equipment/#stereo",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "Original stereo",
+        "path": "/labs/equipment/audio/326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff.flac",
+        "sha256": "326c2cc80adebc4e4a7f56a811adfa2f589ec9c4be70d769296f679623d6afff",
+        "bytes": 1151247,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "Strong channel leakage",
+        "path": "/labs/equipment/audio/4da7877834c19a789ebc59a8024622d945b816138f4b7727057911a70702a68a.flac",
+        "sha256": "4da7877834c19a789ebc59a8024622d945b816138f4b7727057911a70702a68a",
+        "bytes": 1143748,
+        "frames": 264600,
+        "trimDb": -0.6324845102090855,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-01-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_sparse",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_sparse:A",
+        "path": "/labs/equipment/audio/6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048.flac",
+        "sha256": "6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048",
+        "bytes": 2100679,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_sparse:B",
+        "path": "/labs/equipment/audio/9086bb9d9d6d48271548dedc37e93d0c5966c594a70c9bd54f6d2bb775cfdcbc.flac",
+        "sha256": "9086bb9d9d6d48271548dedc37e93d0c5966c594a70c9bd54f6d2bb775cfdcbc",
+        "bytes": 2094996,
+        "frames": 529200,
+        "trimDb": -0.00000784355923499902,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-02-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_sparse",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_sparse:A",
+        "path": "/labs/equipment/audio/6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048.flac",
+        "sha256": "6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048",
+        "bytes": 2100679,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_sparse:C",
+        "path": "/labs/equipment/audio/abf0b7187f2af16b68f3b20da105c00f0e547bc1e3828da18ff75a40f9784058.flac",
+        "sha256": "abf0b7187f2af16b68f3b20da105c00f0e547bc1e3828da18ff75a40f9784058",
+        "bytes": 2100685,
+        "frames": 529200,
+        "trimDb": 0.007489914074820803,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-03-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_sparse",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_sparse:A",
+        "path": "/labs/equipment/audio/6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048.flac",
+        "sha256": "6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048",
+        "bytes": 2100679,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_sparse:D",
+        "path": "/labs/equipment/audio/83179d8db729c2a4da1eaedb1c210173ca400248f91d62f39ba28fa51898fadf.flac",
+        "sha256": "83179d8db729c2a4da1eaedb1c210173ca400248f91d62f39ba28fa51898fadf",
+        "bytes": 2104304,
+        "frames": 529200,
+        "trimDb": 0.4037377962026234,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-04-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_sparse",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_sparse:A",
+        "path": "/labs/equipment/audio/6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048.flac",
+        "sha256": "6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048",
+        "bytes": 2100679,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_sparse:E",
+        "path": "/labs/equipment/audio/34ce85a7654747d4e909ff7ef8ed97024ddc79607ceb539408cec9db148090cc.flac",
+        "sha256": "34ce85a7654747d4e909ff7ef8ed97024ddc79607ceb539408cec9db148090cc",
+        "bytes": 2115260,
+        "frames": 529200,
+        "trimDb": 1.7402367536724377,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-05-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_sparse",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_sparse:A",
+        "path": "/labs/equipment/audio/6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048.flac",
+        "sha256": "6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048",
+        "bytes": 2100679,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_sparse:F",
+        "path": "/labs/equipment/audio/cb0ec04031a3a652364ff042073ff1a3cc28719d88331d2d2806b5b598884824.flac",
+        "sha256": "cb0ec04031a3a652364ff042073ff1a3cc28719d88331d2d2806b5b598884824",
+        "bytes": 2098711,
+        "frames": 529200,
+        "trimDb": 0.4112241399954435,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-06-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_sparse",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_sparse:A",
+        "path": "/labs/equipment/audio/6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048.flac",
+        "sha256": "6ece0204bb769db120b113047d66b2f527f37e125a12c93c33914d9b90237048",
+        "bytes": 2100679,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_sparse:G",
+        "path": "/labs/equipment/audio/d439cf360186e0ced0e43f117299eb9d5a2c4bb99125cc45d5b8dd381e5b152c.flac",
+        "sha256": "d439cf360186e0ced0e43f117299eb9d5a2c4bb99125cc45d5b8dd381e5b152c",
+        "bytes": 2100686,
+        "frames": 529200,
+        "trimDb": 0.07515156781668253,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-07-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_dense",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_dense:A",
+        "path": "/labs/equipment/audio/5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0.flac",
+        "sha256": "5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0",
+        "bytes": 2236706,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_dense:B",
+        "path": "/labs/equipment/audio/d597851b42298c0a46d4488bc300dc78ad35bd54c36d3618fa80b4cba5a51ee2.flac",
+        "sha256": "d597851b42298c0a46d4488bc300dc78ad35bd54c36d3618fa80b4cba5a51ee2",
+        "bytes": 2231852,
+        "frames": 529200,
+        "trimDb": -0.000020013137497443267,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-08-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_dense",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_dense:A",
+        "path": "/labs/equipment/audio/5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0.flac",
+        "sha256": "5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0",
+        "bytes": 2236706,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_dense:C",
+        "path": "/labs/equipment/audio/38048001b211f294dc4b3cf3f836d7ec626185a2f32cb465c0b925124c3a0cba.flac",
+        "sha256": "38048001b211f294dc4b3cf3f836d7ec626185a2f32cb465c0b925124c3a0cba",
+        "bytes": 2236708,
+        "frames": 529200,
+        "trimDb": 0.0051287643779573955,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-09-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_dense",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_dense:A",
+        "path": "/labs/equipment/audio/5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0.flac",
+        "sha256": "5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0",
+        "bytes": 2236706,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_dense:D",
+        "path": "/labs/equipment/audio/47093520b0137e745f001b04932654609a78fed0e84f09458ad809a2d59e6005.flac",
+        "sha256": "47093520b0137e745f001b04932654609a78fed0e84f09458ad809a2d59e6005",
+        "bytes": 2239002,
+        "frames": 529200,
+        "trimDb": 0.3346959286113851,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-10-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_dense",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_dense:A",
+        "path": "/labs/equipment/audio/5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0.flac",
+        "sha256": "5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0",
+        "bytes": 2236706,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_dense:E",
+        "path": "/labs/equipment/audio/261a285c16e92167ba1d141bc8122571b7c224adc66d198804145ca53a412bed.flac",
+        "sha256": "261a285c16e92167ba1d141bc8122571b7c224adc66d198804145ca53a412bed",
+        "bytes": 2245413,
+        "frames": 529200,
+        "trimDb": 1.451813613170252,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-11-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_dense",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_dense:A",
+        "path": "/labs/equipment/audio/5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0.flac",
+        "sha256": "5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0",
+        "bytes": 2236706,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_dense:F",
+        "path": "/labs/equipment/audio/a1b1d8ff03c83b2914f71662ab4bb332501d20f15552b22fdce5a00a0a9e46da.flac",
+        "sha256": "a1b1d8ff03c83b2914f71662ab4bb332501d20f15552b22fdce5a00a0a9e46da",
+        "bytes": 2234121,
+        "frames": 529200,
+        "trimDb": 0.3397965303993189,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-12-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "seas_dense",
+      "policy": "exported-matched",
+      "a": {
+        "option": "seas_dense:A",
+        "path": "/labs/equipment/audio/5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0.flac",
+        "sha256": "5a7fc3d728584be2441fe4d1f36707c7bc5c42a4747aa0f7e59cb0d0c940b8a0",
+        "bytes": 2236706,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "seas_dense:G",
+        "path": "/labs/equipment/audio/5febb1a90a2103befa1a22295b3eefd96033c9756c436cb96f5bf9956f4f9e0a.flac",
+        "sha256": "5febb1a90a2103befa1a22295b3eefd96033c9756c436cb96f5bf9956f4f9e0a",
+        "bytes": 2236732,
+        "frames": 529200,
+        "trimDb": 0.05115196745707706,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-13-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "karma_open",
+      "policy": "exported-matched",
+      "a": {
+        "option": "karma_open:A",
+        "path": "/labs/equipment/audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+        "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+        "bytes": 2012667,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "karma_open:B",
+        "path": "/labs/equipment/audio/7d538af3588ff2a33ee5b6b3d00d9cc955d8d4a7347538a652cd7ef5dd630d5a.flac",
+        "sha256": "7d538af3588ff2a33ee5b6b3d00d9cc955d8d4a7347538a652cd7ef5dd630d5a",
+        "bytes": 2007063,
+        "frames": 529200,
+        "trimDb": -0.00002768621331128429,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-14-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "karma_open",
+      "policy": "exported-matched",
+      "a": {
+        "option": "karma_open:A",
+        "path": "/labs/equipment/audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+        "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+        "bytes": 2012667,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "karma_open:C",
+        "path": "/labs/equipment/audio/0486bed830be8fbce37bcbf9f17efb44a58e666a26915e1bda19339fa6ace800.flac",
+        "sha256": "0486bed830be8fbce37bcbf9f17efb44a58e666a26915e1bda19339fa6ace800",
+        "bytes": 2012672,
+        "frames": 529200,
+        "trimDb": 0.006963159423342802,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-15-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "karma_open",
+      "policy": "exported-matched",
+      "a": {
+        "option": "karma_open:A",
+        "path": "/labs/equipment/audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+        "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+        "bytes": 2012667,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "karma_open:D",
+        "path": "/labs/equipment/audio/4e663e93a5239fae1254687bce71f413c3b6bcd85fc55afabb1c31c0e84f22a1.flac",
+        "sha256": "4e663e93a5239fae1254687bce71f413c3b6bcd85fc55afabb1c31c0e84f22a1",
+        "bytes": 2016522,
+        "frames": 529200,
+        "trimDb": 0.4095012517418297,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-16-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "karma_open",
+      "policy": "exported-matched",
+      "a": {
+        "option": "karma_open:A",
+        "path": "/labs/equipment/audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+        "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+        "bytes": 2012667,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "karma_open:E",
+        "path": "/labs/equipment/audio/ff259b3f035e19459b9ac7ebc3877c60f26fc397eaa3a5fbf4c4e17b671e8d39.flac",
+        "sha256": "ff259b3f035e19459b9ac7ebc3877c60f26fc397eaa3a5fbf4c4e17b671e8d39",
+        "bytes": 2028147,
+        "frames": 529200,
+        "trimDb": 1.7707298120453565,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-17-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "karma_open",
+      "policy": "exported-matched",
+      "a": {
+        "option": "karma_open:A",
+        "path": "/labs/equipment/audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+        "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+        "bytes": 2012667,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "karma_open:F",
+        "path": "/labs/equipment/audio/a29fce75bb494b7a5d3ed7559450e7a0869a02360c0ddb7a0e2d2eacd11eb0a5.flac",
+        "sha256": "a29fce75bb494b7a5d3ed7559450e7a0869a02360c0ddb7a0e2d2eacd11eb0a5",
+        "bytes": 2010974,
+        "frames": 529200,
+        "trimDb": 0.41643580662361757,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-mask-18-v1",
+      "lab": "equipment",
+      "experiment": "mask",
+      "lessonUrl": "/labs/equipment/#mask",
+      "context": "karma_open",
+      "policy": "exported-matched",
+      "a": {
+        "option": "karma_open:A",
+        "path": "/labs/equipment/audio/6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e.flac",
+        "sha256": "6f131a7f6b63ca18a98e6b3e541bae5772e631a826f934335e8ab8377ed40d0e",
+        "bytes": 2012667,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "karma_open:G",
+        "path": "/labs/equipment/audio/95cbd74bfa57e93e89002a76d0768be3b127c8c55004e023289bc17da10adf09.flac",
+        "sha256": "95cbd74bfa57e93e89002a76d0768be3b127c8c55004e023289bc17da10adf09",
+        "bytes": 2012689,
+        "frames": 529200,
+        "trimDb": 0.06980809975340208,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stack-01-v1",
+      "lab": "equipment",
+      "experiment": "stack",
+      "lessonUrl": "/labs/equipment/#stack",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "000",
+        "path": "/labs/equipment/audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+        "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+        "bytes": 3848262,
+        "frames": 882000,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "100",
+        "path": "/labs/equipment/audio/fc197c6f23cd84d9d3df01ab73e04be5294bf4f7e09b3c0ab2521cb5af23d972.flac",
+        "sha256": "fc197c6f23cd84d9d3df01ab73e04be5294bf4f7e09b3c0ab2521cb5af23d972",
+        "bytes": 3840409,
+        "frames": 882000,
+        "trimDb": 0.0000030135195210334587,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stack-02-v1",
+      "lab": "equipment",
+      "experiment": "stack",
+      "lessonUrl": "/labs/equipment/#stack",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "000",
+        "path": "/labs/equipment/audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+        "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+        "bytes": 3848262,
+        "frames": 882000,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "101",
+        "path": "/labs/equipment/audio/3caeef3bc4ae1e886387cc0270a8bbcf712b0f07252cd419d99892c80becc761.flac",
+        "sha256": "3caeef3bc4ae1e886387cc0270a8bbcf712b0f07252cd419d99892c80becc761",
+        "bytes": 3840430,
+        "frames": 882000,
+        "trimDb": 0.000007580580081878452,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stack-03-v1",
+      "lab": "equipment",
+      "experiment": "stack",
+      "lessonUrl": "/labs/equipment/#stack",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "000",
+        "path": "/labs/equipment/audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+        "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+        "bytes": 3848262,
+        "frames": 882000,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "110",
+        "path": "/labs/equipment/audio/49c10c5f3a740cdec1e3fed00abaecc5789178f8881eaf4852aafeccde9a5f3d.flac",
+        "sha256": "49c10c5f3a740cdec1e3fed00abaecc5789178f8881eaf4852aafeccde9a5f3d",
+        "bytes": 3840340,
+        "frames": 882000,
+        "trimDb": -0.007095121306059937,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stack-04-v1",
+      "lab": "equipment",
+      "experiment": "stack",
+      "lessonUrl": "/labs/equipment/#stack",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "000",
+        "path": "/labs/equipment/audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+        "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+        "bytes": 3848262,
+        "frames": 882000,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "111",
+        "path": "/labs/equipment/audio/d979f943431bfdd9bd7612d98df113c4e6281face38a8551ab9b8c86a2a7de9a.flac",
+        "sha256": "d979f943431bfdd9bd7612d98df113c4e6281face38a8551ab9b8c86a2a7de9a",
+        "bytes": 3840340,
+        "frames": 882000,
+        "trimDb": -0.007090554908495861,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stack-05-v1",
+      "lab": "equipment",
+      "experiment": "stack",
+      "lessonUrl": "/labs/equipment/#stack",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "000",
+        "path": "/labs/equipment/audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+        "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+        "bytes": 3848262,
+        "frames": 882000,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "010",
+        "path": "/labs/equipment/audio/4b65429c50dad97a62086ea68d8aefe1a41c27fafaf28dfda07f9d0d17d87998.flac",
+        "sha256": "4b65429c50dad97a62086ea68d8aefe1a41c27fafaf28dfda07f9d0d17d87998",
+        "bytes": 3848190,
+        "frames": 882000,
+        "trimDb": -0.007098118726768021,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stack-06-v1",
+      "lab": "equipment",
+      "experiment": "stack",
+      "lessonUrl": "/labs/equipment/#stack",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "000",
+        "path": "/labs/equipment/audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+        "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+        "bytes": 3848262,
+        "frames": 882000,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "001",
+        "path": "/labs/equipment/audio/3142ce5c90a3c279272f3acc8b9f531d4885825484b933bb1199a9fc3256a5f2.flac",
+        "sha256": "3142ce5c90a3c279272f3acc8b9f531d4885825484b933bb1199a9fc3256a5f2",
+        "bytes": 3848250,
+        "frames": 882000,
+        "trimDb": 0.000004566882873646705,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-stack-07-v1",
+      "lab": "equipment",
+      "experiment": "stack",
+      "lessonUrl": "/labs/equipment/#stack",
+      "context": "Same excerpt",
+      "policy": "exported-matched",
+      "a": {
+        "option": "000",
+        "path": "/labs/equipment/audio/3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9.flac",
+        "sha256": "3f83b94e96ed26ec57f3e0acfc0d7142fdb90301485c7882d96305d21a20e9b9",
+        "bytes": 3848262,
+        "frames": 882000,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "011",
+        "path": "/labs/equipment/audio/8609c64922664da974f908c4763d02e387f95e1477dc1e44b60fcb337d7eb784.flac",
+        "sha256": "8609c64922664da974f908c4763d02e387f95e1477dc1e44b60fcb337d7eb784",
+        "bytes": 3848177,
+        "frames": 882000,
+        "trimDb": -0.0070935525069977245,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-01-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 0",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0:001",
+        "path": "/labs/equipment/audio/016115fa177c28322e2e97757c7187c5cefaf0933d1ba8d803f5551178a85ca2.flac",
+        "sha256": "016115fa177c28322e2e97757c7187c5cefaf0933d1ba8d803f5551178a85ca2",
+        "bytes": 560430,
+        "frames": 264600,
+        "trimDb": -0.0000017039134796448252,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-02-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 0",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0:010",
+        "path": "/labs/equipment/audio/929b1b311d0c3d5b8e174a858010b0a179ea840849760831c71daf17a97a0a77.flac",
+        "sha256": "929b1b311d0c3d5b8e174a858010b0a179ea840849760831c71daf17a97a0a77",
+        "bytes": 560420,
+        "frames": 264600,
+        "trimDb": -0.0075251475524673594,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-03-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 0",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0:011",
+        "path": "/labs/equipment/audio/fec225d8f678f6142cedbf2c755d2cb2f60eaf67a75f134bd3794ae2b7503dcf.flac",
+        "sha256": "fec225d8f678f6142cedbf2c755d2cb2f60eaf67a75f134bd3794ae2b7503dcf",
+        "bytes": 560417,
+        "frames": 264600,
+        "trimDb": -0.007526854853969311,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-04-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 0",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0:100",
+        "path": "/labs/equipment/audio/2d6b53173e9c909853e3228b1ae3bba8aaab35e0d697429399750f170f48aa2e.flac",
+        "sha256": "2d6b53173e9c909853e3228b1ae3bba8aaab35e0d697429399750f170f48aa2e",
+        "bytes": 559662,
+        "frames": 264600,
+        "trimDb": -0.00007494572235344776,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-05-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 0",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0:101",
+        "path": "/labs/equipment/audio/648811cbbf2dcc93545be553eac2784f1fd2fefede0163b74c21fbae4141be59.flac",
+        "sha256": "648811cbbf2dcc93545be553eac2784f1fd2fefede0163b74c21fbae4141be59",
+        "bytes": 559668,
+        "frames": 264600,
+        "trimDb": -0.00007665721546779025,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-06-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 0",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0:110",
+        "path": "/labs/equipment/audio/5db9e997304a2bd617473fb72bf3fb2181c96017c8c3e813318f389828558b33.flac",
+        "sha256": "5db9e997304a2bd617473fb72bf3fb2181c96017c8c3e813318f389828558b33",
+        "bytes": 559649,
+        "frames": 264600,
+        "trimDb": -0.007600074034304072,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-07-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 0",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "0:111",
+        "path": "/labs/equipment/audio/a5ea3bad92efdfa2fb87ff8c07c8414a36434297b81da4aa054173ef94ea8c29.flac",
+        "sha256": "a5ea3bad92efdfa2fb87ff8c07c8414a36434297b81da4aa054173ef94ea8c29",
+        "bytes": 559654,
+        "frames": 264600,
+        "trimDb": -0.007601806065085981,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-08-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 1",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:001",
+        "path": "/labs/equipment/audio/8e973fbc57c7a586f2041398064e572920cd28a2e55ece3807978d0c68c080e9.flac",
+        "sha256": "8e973fbc57c7a586f2041398064e572920cd28a2e55ece3807978d0c68c080e9",
+        "bytes": 559161,
+        "frames": 264600,
+        "trimDb": -0.2255512515708311,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-09-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 1",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:010",
+        "path": "/labs/equipment/audio/1f67441c838d71542933624a262fcef2a8aa5b5094be244da013b7aea81dba81.flac",
+        "sha256": "1f67441c838d71542933624a262fcef2a8aa5b5094be244da013b7aea81dba81",
+        "bytes": 559135,
+        "frames": 264600,
+        "trimDb": -0.23319116373392923,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-10-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 1",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:011",
+        "path": "/labs/equipment/audio/817ea2c999756cfcb63ed9b83f0a506b1057e606d6a9d290126b1c3d2ad60760.flac",
+        "sha256": "817ea2c999756cfcb63ed9b83f0a506b1057e606d6a9d290126b1c3d2ad60760",
+        "bytes": 559150,
+        "frames": 264600,
+        "trimDb": -0.23319265799335653,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-11-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 1",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:100",
+        "path": "/labs/equipment/audio/86c5628a8e87aec55ef62ffc07f3a51d08c164bae6526a8a1e2e29cefd38fc79.flac",
+        "sha256": "86c5628a8e87aec55ef62ffc07f3a51d08c164bae6526a8a1e2e29cefd38fc79",
+        "bytes": 558334,
+        "frames": 264600,
+        "trimDb": -0.22562185325299744,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-12-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 1",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:101",
+        "path": "/labs/equipment/audio/72b7e04af12122c2e8691eef8f750c50be2bdc4452d8c959676a01aa2e38cacc.flac",
+        "sha256": "72b7e04af12122c2e8691eef8f750c50be2bdc4452d8c959676a01aa2e38cacc",
+        "bytes": 558336,
+        "frames": 264600,
+        "trimDb": -0.22562335606629524,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-13-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 1",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:110",
+        "path": "/labs/equipment/audio/8b47fa9d99f065857bc73d516d1fecf6d350ac9615c05773b123f6d5b46b5f43.flac",
+        "sha256": "8b47fa9d99f065857bc73d516d1fecf6d350ac9615c05773b123f6d5b46b5f43",
+        "bytes": 558312,
+        "frames": 264600,
+        "trimDb": -0.23326324039593693,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-14-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 1",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:111",
+        "path": "/labs/equipment/audio/e026c04ba26add6390d5ee9f270b924ec723824345accc6775ecff398dd23d88.flac",
+        "sha256": "e026c04ba26add6390d5ee9f270b924ec723824345accc6775ecff398dd23d88",
+        "bytes": 558322,
+        "frames": 264600,
+        "trimDb": -0.23326475277704795,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-15-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 2",
+      "policy": "exported-matched",
+      "a": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:001",
+        "path": "/labs/equipment/audio/bfffac3e5417ff9a4125fa23236f008c0edbddc15d7b27229b876deec4075993.flac",
+        "sha256": "bfffac3e5417ff9a4125fa23236f008c0edbddc15d7b27229b876deec4075993",
+        "bytes": 559172,
+        "frames": 264600,
+        "trimDb": -0.3815838919681305,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-16-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 2",
+      "policy": "exported-matched",
+      "a": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:010",
+        "path": "/labs/equipment/audio/47d99b74c9f07be4ead5dd0330a98927d57967a89c7febb15c0a1e126a1ad442.flac",
+        "sha256": "47d99b74c9f07be4ead5dd0330a98927d57967a89c7febb15c0a1e126a1ad442",
+        "bytes": 559144,
+        "frames": 264600,
+        "trimDb": -0.3894573982776173,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-17-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 2",
+      "policy": "exported-matched",
+      "a": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:011",
+        "path": "/labs/equipment/audio/82aad6aea74679c66345ab349618ee828ecdd6be34c58189351df6d87a443f1c.flac",
+        "sha256": "82aad6aea74679c66345ab349618ee828ecdd6be34c58189351df6d87a443f1c",
+        "bytes": 559147,
+        "frames": 264600,
+        "trimDb": -0.3894583685808328,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-18-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 2",
+      "policy": "exported-matched",
+      "a": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:100",
+        "path": "/labs/equipment/audio/92bf9d8f79d33e518ad24a1836f102b08d570ffeed43f1293bc091d77334a898.flac",
+        "sha256": "92bf9d8f79d33e518ad24a1836f102b08d570ffeed43f1293bc091d77334a898",
+        "bytes": 558383,
+        "frames": 264600,
+        "trimDb": -0.3816507479803626,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-19-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 2",
+      "policy": "exported-matched",
+      "a": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:101",
+        "path": "/labs/equipment/audio/6c96963156add0fe736124f9eb18eed625f9d92c976dca24b332d4ab1ceabfa3.flac",
+        "sha256": "6c96963156add0fe736124f9eb18eed625f9d92c976dca24b332d4ab1ceabfa3",
+        "bytes": 558378,
+        "frames": 264600,
+        "trimDb": -0.3816517489841864,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-20-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 2",
+      "policy": "exported-matched",
+      "a": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:110",
+        "path": "/labs/equipment/audio/54bc207d8eba5452a4b20ed7ac377ced5cfac1fed1b422d0b09b5b99b9856f6e.flac",
+        "sha256": "54bc207d8eba5452a4b20ed7ac377ced5cfac1fed1b422d0b09b5b99b9856f6e",
+        "bytes": 558361,
+        "frames": 264600,
+        "trimDb": -0.38952521120848616,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-21-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Same position 2",
+      "policy": "exported-matched",
+      "a": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:111",
+        "path": "/labs/equipment/audio/85a62bbb78e728a4ff4a30da382fa1e06ec79a5aedf6e15f90c42bcd0cf96cc6.flac",
+        "sha256": "85a62bbb78e728a4ff4a30da382fa1e06ec79a5aedf6e15f90c42bcd0cf96cc6",
+        "bytes": 558368,
+        "frames": 264600,
+        "trimDb": -0.38952620280420547,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-22-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Position only, electronics unchanged",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-23-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Position only, electronics unchanged",
+      "policy": "exported-matched",
+      "a": {
+        "option": "0:000",
+        "path": "/labs/equipment/audio/5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f.flac",
+        "sha256": "5fe0aa714cceee02e3cd494e139efcd43b527e589e13de2bae7279511b76f57f",
+        "bytes": 560437,
+        "frames": 264600,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-room-24-v1",
+      "lab": "equipment",
+      "experiment": "room",
+      "lessonUrl": "/labs/equipment/#room",
+      "context": "Position only, electronics unchanged",
+      "policy": "exported-matched",
+      "a": {
+        "option": "1:000",
+        "path": "/labs/equipment/audio/c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371.flac",
+        "sha256": "c82ca55987b2915cec36d2cb80e7aa27da71e1900f4b976ec5caf16920e74371",
+        "bytes": 559153,
+        "frames": 264600,
+        "trimDb": -0.22554975836103708,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "2:000",
+        "path": "/labs/equipment/audio/c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a.flac",
+        "sha256": "c17e492a2b4c1e27c25a597bf2d98da38da34363b5be027d4a788e0c0e6eaa5a",
+        "bytes": 559168,
+        "frames": 264600,
+        "trimDb": -0.3815829107356645,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-01-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "32 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "32:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "32:variable:0.5",
+        "path": "/labs/equipment/audio/694db5f038bb733a96007ea3270209dfa60585512025a40fe8ec6bc965414164.flac",
+        "sha256": "694db5f038bb733a96007ea3270209dfa60585512025a40fe8ec6bc965414164",
+        "bytes": 2104510,
+        "frames": 529200,
+        "trimDb": 0.12327031346079664,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-02-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "32 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "32:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "32:variable:10",
+        "path": "/labs/equipment/audio/943b83964d5930a0d05a71d5c5627efbfe189274679aa294d77e3c7dd35a6ee9.flac",
+        "sha256": "943b83964d5930a0d05a71d5c5627efbfe189274679aa294d77e3c7dd35a6ee9",
+        "bytes": 2101014,
+        "frames": 529200,
+        "trimDb": 2.183334291772386,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-03-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "32 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "32:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": 0,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "32:variable:32",
+        "path": "/labs/equipment/audio/5b03257e4d27141111ba3db191c55327eaf0020552ac5371c36c2121075c8cda.flac",
+        "sha256": "5b03257e4d27141111ba3db191c55327eaf0020552ac5371c36c2121075c8cda",
+        "bytes": 2096875,
+        "frames": 529200,
+        "trimDb": 5.640185444498549,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-04-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "80 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "80:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "80:variable:0.5",
+        "path": "/labs/equipment/audio/892595f191987030bd6c85e49b6a4b571dfd1a9922da4a7f712dad48f9313b78.flac",
+        "sha256": "892595f191987030bd6c85e49b6a4b571dfd1a9922da4a7f712dad48f9313b78",
+        "bytes": 2104677,
+        "frames": 529200,
+        "trimDb": 0.04951896112165244,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-05-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "80 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "80:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "80:variable:10",
+        "path": "/labs/equipment/audio/6fd9b31847e736c64eb67d6d1b4cfb387e91ce3e26e15622edf68778c79d5706.flac",
+        "sha256": "6fd9b31847e736c64eb67d6d1b4cfb387e91ce3e26e15622edf68778c79d5706",
+        "bytes": 2103021,
+        "frames": 529200,
+        "trimDb": 0.9402747221145304,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-06-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "80 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "80:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "80:variable:32",
+        "path": "/labs/equipment/audio/d8a2283c3c0a6d9a026d18ffe637fe10a2543d32480d107891bd8b4d25dc0bb6.flac",
+        "sha256": "d8a2283c3c0a6d9a026d18ffe637fe10a2543d32480d107891bd8b4d25dc0bb6",
+        "bytes": 2100249,
+        "frames": 529200,
+        "trimDb": 2.707617760817133,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-07-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "250 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "250:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "250:variable:0.5",
+        "path": "/labs/equipment/audio/88b2bac6671f087d42433db7d9e568cc51795623fa292135d410edca693696cb.flac",
+        "sha256": "88b2bac6671f087d42433db7d9e568cc51795623fa292135d410edca693696cb",
+        "bytes": 2104736,
+        "frames": 529200,
+        "trimDb": 0.01587690887715354,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-08-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "250 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "250:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "250:variable:10",
+        "path": "/labs/equipment/audio/f40031e13f66233fba558dea8e1e4178022bcfeebff9581c8cdeaf2c4a117e63.flac",
+        "sha256": "f40031e13f66233fba558dea8e1e4178022bcfeebff9581c8cdeaf2c4a117e63",
+        "bytes": 2104157,
+        "frames": 529200,
+        "trimDb": 0.3121345768657591,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-09-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "250 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "250:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "250:variable:32",
+        "path": "/labs/equipment/audio/e881c3f3af79c67df5d62498ab8f7dfe246cb7278fe50c6f5c1a4850ec83d695.flac",
+        "sha256": "e881c3f3af79c67df5d62498ab8f7dfe246cb7278fe50c6f5c1a4850ec83d695",
+        "bytes": 2102980,
+        "frames": 529200,
+        "trimDb": 0.9616335788994874,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-10-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "600 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "600:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "600:variable:0.5",
+        "path": "/labs/equipment/audio/c507fe73d26cbf15f601fcc98003ec0f9f41242146a4b5517e447669ab157382.flac",
+        "sha256": "c507fe73d26cbf15f601fcc98003ec0f9f41242146a4b5517e447669ab157382",
+        "bytes": 2104748,
+        "frames": 529200,
+        "trimDb": 0.006618918065605328,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-11-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "600 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "600:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "600:variable:10",
+        "path": "/labs/equipment/audio/225a538766314d883ca0773fb5533d605c3e90075b992221465357f352aa9133.flac",
+        "sha256": "225a538766314d883ca0773fb5533d605c3e90075b992221465357f352aa9133",
+        "bytes": 2104480,
+        "frames": 529200,
+        "trimDb": 0.13142626033060623,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "equipment-context-12-v1",
+      "lab": "equipment",
+      "experiment": "context",
+      "lessonUrl": "/labs/equipment/#context",
+      "context": "600 ohms; variable impedance",
+      "policy": "exported-matched",
+      "a": {
+        "option": "600:variable:0",
+        "path": "/labs/equipment/audio/1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80.flac",
+        "sha256": "1215cd3c4264ff07cf1488190aebb756272ab6ebf89d8769fa2505280f6e6b80",
+        "bytes": 2104763,
+        "frames": 529200,
+        "trimDb": -3.552713678800501e-15,
+        "playbackGain": 1
+      },
+      "b": {
+        "option": "600:variable:32",
+        "path": "/labs/equipment/audio/45028c8f56ac8e032dc40e7893152be6c046644097bace4e484497ac07659000.flac",
+        "sha256": "45028c8f56ac8e032dc40e7893152be6c046644097bace4e484497ac07659000",
+        "bytes": 2103956,
+        "frames": 529200,
+        "trimDb": 0.4137282999840366,
+        "playbackGain": 1
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "speaker-a-b-v1",
+      "lab": "speakers",
+      "experiment": "four-speaker-test",
+      "lessonUrl": "/labs/four-speaker-test/",
+      "context": "Same 60-second source; loudness-matched speaker profiles",
+      "policy": "speaker-manifest-matched",
+      "a": {
+        "option": "A",
+        "label": "Paradigm Phantom V1",
+        "path": "/assets/speaker-comparison/speaker-a.flac",
+        "sha256": "bf07c4743e2a137dbdbea8338185c6c395d6c9859bdb43a57479493c9c9e332b",
+        "bytes": 4225303,
+        "frames": 2880000,
+        "playbackGain": 1.3963683610559376
+      },
+      "b": {
+        "option": "B",
+        "label": "Edifier MR3",
+        "path": "/assets/speaker-comparison/speaker-b.flac",
+        "sha256": "d5109ee591e3ef70d704939ced0a02e41d7ef43913fbc4d54fc4d55ad9643c9c",
+        "bytes": 3888544,
+        "frames": 2880000,
+        "playbackGain": 2.51188643150958
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "speaker-a-c-v1",
+      "lab": "speakers",
+      "experiment": "four-speaker-test",
+      "lessonUrl": "/labs/four-speaker-test/",
+      "context": "Same 60-second source; loudness-matched speaker profiles",
+      "policy": "speaker-manifest-matched",
+      "a": {
+        "option": "A",
+        "label": "Paradigm Phantom V1",
+        "path": "/assets/speaker-comparison/speaker-a.flac",
+        "sha256": "bf07c4743e2a137dbdbea8338185c6c395d6c9859bdb43a57479493c9c9e332b",
+        "bytes": 4225303,
+        "frames": 2880000,
+        "playbackGain": 1.3963683610559376
+      },
+      "b": {
+        "option": "C",
+        "label": "PSB Image B5",
+        "path": "/assets/speaker-comparison/speaker-c.flac",
+        "sha256": "d38b6b44c5e8d8b2c31dd2e670dfe4730a1a731a7c928fc6d8f29560c2dcf4e6",
+        "bytes": 4378989,
+        "frames": 2880000,
+        "playbackGain": 1.135010815672315
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "speaker-a-d-v1",
+      "lab": "speakers",
+      "experiment": "four-speaker-test",
+      "lessonUrl": "/labs/four-speaker-test/",
+      "context": "Same 60-second source; loudness-matched speaker profiles",
+      "policy": "speaker-manifest-matched",
+      "a": {
+        "option": "A",
+        "label": "Paradigm Phantom V1",
+        "path": "/assets/speaker-comparison/speaker-a.flac",
+        "sha256": "bf07c4743e2a137dbdbea8338185c6c395d6c9859bdb43a57479493c9c9e332b",
+        "bytes": 4225303,
+        "frames": 2880000,
+        "playbackGain": 1.3963683610559376
+      },
+      "b": {
+        "option": "D",
+        "label": "Paradigm Titan V3",
+        "path": "/assets/speaker-comparison/speaker-d.flac",
+        "sha256": "9b92209dc6d1121c3b0caa94a2c7f368221041d449d53392d0c60cd001f8869f",
+        "bytes": 4327769,
+        "frames": 2880000,
+        "playbackGain": 1.7782794100389228
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "speaker-b-c-v1",
+      "lab": "speakers",
+      "experiment": "four-speaker-test",
+      "lessonUrl": "/labs/four-speaker-test/",
+      "context": "Same 60-second source; loudness-matched speaker profiles",
+      "policy": "speaker-manifest-matched",
+      "a": {
+        "option": "B",
+        "label": "Edifier MR3",
+        "path": "/assets/speaker-comparison/speaker-b.flac",
+        "sha256": "d5109ee591e3ef70d704939ced0a02e41d7ef43913fbc4d54fc4d55ad9643c9c",
+        "bytes": 3888544,
+        "frames": 2880000,
+        "playbackGain": 2.51188643150958
+      },
+      "b": {
+        "option": "C",
+        "label": "PSB Image B5",
+        "path": "/assets/speaker-comparison/speaker-c.flac",
+        "sha256": "d38b6b44c5e8d8b2c31dd2e670dfe4730a1a731a7c928fc6d8f29560c2dcf4e6",
+        "bytes": 4378989,
+        "frames": 2880000,
+        "playbackGain": 1.135010815672315
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "speaker-b-d-v1",
+      "lab": "speakers",
+      "experiment": "four-speaker-test",
+      "lessonUrl": "/labs/four-speaker-test/",
+      "context": "Same 60-second source; loudness-matched speaker profiles",
+      "policy": "speaker-manifest-matched",
+      "a": {
+        "option": "B",
+        "label": "Edifier MR3",
+        "path": "/assets/speaker-comparison/speaker-b.flac",
+        "sha256": "d5109ee591e3ef70d704939ced0a02e41d7ef43913fbc4d54fc4d55ad9643c9c",
+        "bytes": 3888544,
+        "frames": 2880000,
+        "playbackGain": 2.51188643150958
+      },
+      "b": {
+        "option": "D",
+        "label": "Paradigm Titan V3",
+        "path": "/assets/speaker-comparison/speaker-d.flac",
+        "sha256": "9b92209dc6d1121c3b0caa94a2c7f368221041d449d53392d0c60cd001f8869f",
+        "bytes": 4327769,
+        "frames": 2880000,
+        "playbackGain": 1.7782794100389228
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    },
+    {
+      "id": "speaker-c-d-v1",
+      "lab": "speakers",
+      "experiment": "four-speaker-test",
+      "lessonUrl": "/labs/four-speaker-test/",
+      "context": "Same 60-second source; loudness-matched speaker profiles",
+      "policy": "speaker-manifest-matched",
+      "a": {
+        "option": "C",
+        "label": "PSB Image B5",
+        "path": "/assets/speaker-comparison/speaker-c.flac",
+        "sha256": "d38b6b44c5e8d8b2c31dd2e670dfe4730a1a731a7c928fc6d8f29560c2dcf4e6",
+        "bytes": 4378989,
+        "frames": 2880000,
+        "playbackGain": 1.135010815672315
+      },
+      "b": {
+        "option": "D",
+        "label": "Paradigm Titan V3",
+        "path": "/assets/speaker-comparison/speaker-d.flac",
+        "sha256": "9b92209dc6d1121c3b0caa94a2c7f368221041d449d53392d0c60cd001f8869f",
+        "bytes": 4327769,
+        "frames": 2880000,
+        "playbackGain": 1.7782794100389228
+      },
+      "status": "candidate-only",
+      "publicScoring": false
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "ownerApproval": "Owner explicitly authorized production deployment of reviewed candidate c124dc7 in ChatGPT on 2026-12-08 at 01:18 Atlantic: Send it live. PR #56 final exact-head review passed; prior Questions approval preserved (PR #54 issuecomment-7447330764).",
-  "reviewedHead": "c124dc7955980ca9aaee76b40ea09faf548e215a",
-  "approvedTreeDigest": "4da86dd85fda32e556a3439eb4ed82e6167d5ceed12ae31bd8e5918dbe2fb5cf"
+  "ownerApproval": "Owner explicitly approved release of the reviewed 21 private Equipment ABX comparisons in ChatGPT on 2026-12-10: “looks good, we can go live”. PR #57 candidate 70e0ee6 passed 1,737/1,737 exact-head Linux Node 22 tests and candidate build; prior Questions approval preserved. Physical device listening is not independently attested; no public Equipment scoring, Worker or D1 changes authorized. Release-only follow-up: legacy browser smoke selector now explicitly targets the comparison dropdown; no runtime or content change to approved candidate. Also verify that switching modes retains a valid comparison; explicitly select Mixing to exercise its lesson link. Test-only changes.",
+  "reviewedHead": "5385f242dd366071f17e3407062281e11b75d17e",
+  "approvedTreeDigest": "da602ad31434209237282c69df227892747364be68ad9aadc5e85376ba6b4721"
 }

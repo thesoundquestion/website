@@ -14,6 +14,7 @@ function setup({ badStatus = false, failDecode = false, oversizedDownload = fals
     constructor() { this.value = 0; this.events = []; }
     setValueAtTime(value, time) { this.value = value; this.events.push(['set', value, time]); }
     linearRampToValueAtTime(value, time) { this.value = value; this.events.push(['ramp', value, time]); }
+    cancelScheduledValues(time) { this.events.push(['cancel',time]); }
     cancelAndHoldAtTime(time) { this.events.push(['cancel', time]); }
   }
   class FakeSource {

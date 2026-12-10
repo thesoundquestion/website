@@ -1,0 +1,60 @@
+PUBLIC_BUILD_OK trackedFiles=453 maxBytes=12018958 output=site-dist candidate={"questionRoutes":27,"htmlCount":90,"files":485,"maxBytes":12018958,"nonDeployable":true,"integration":{"pages":63,"nav":124,"home":1,"lesson":23}}
+ℹ tests 1737
+ℹ suites 0
+ℹ pass 1737
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8440.977297
+ABX_LOCAL_BETA_BROWSER_OK
+Challenge 10, repeat 10, Advanced 20, no scored Worker calls, 5 audio requests
+challenge 10 share True PASS recovery, opaque URL reuse, final score, consent reset, stats
+advanced 20 share False PASS recovery, opaque URL reuse, final score, consent reset, stats
+PASS loopback launcher, 320 px, cancellation, wrong FLAC rejected, retry, natural end and replay
+158.0.8127.0
+1280 equipment-thd-05-v1 PASS
+1280 equipment-thd-04-v1 PASS
+1280 equipment-thd-03-v1 PASS
+1280 equipment-thd-02-v1 PASS
+1280 equipment-thd-01-v1 PASS
+1280 equipment-snr-05-v1 PASS
+1280 equipment-snr-04-v1 PASS
+1280 equipment-snr-03-v1 PASS
+1280 equipment-snr-01-v1 PASS
+1280 equipment-bass-01-v1 PASS
+1280 equipment-crossover-02-v1 PASS
+1280 equipment-crossover-01-v1 PASS
+1280 equipment-tone-01-v1 PASS
+1280 equipment-nos-01-v1 PASS
+1280 equipment-profiles-01-v1 PASS
+1280 equipment-overload-05-v1 PASS
+1280 equipment-overload-07-v1 PASS
+1280 equipment-context-02-v1 PASS
+1280 equipment-context-03-v1 PASS
+1280 equipment-context-08-v1 PASS
+1280 equipment-context-09-v1 PASS
+1280 PASS modes, privacy, retry, focus, cleanup, sync refusal, legacy opt-in
+158.0.8127.0
+390 equipment-thd-05-v1 PASS
+390 equipment-thd-04-v1 PASS
+390 equipment-thd-03-v1 PASS
+390 equipment-thd-02-v1 PASS
+390 equipment-thd-01-v1 PASS
+390 equipment-snr-05-v1 PASS
+390 equipment-snr-04-v1 PASS
+390 equipment-snr-03-v1 PASS
+390 equipment-snr-01-v1 PASS
+390 equipment-bass-01-v1 PASS
+390 equipment-crossover-02-v1 PASS
+390 equipment-crossover-01-v1 PASS
+390 equipment-tone-01-v1 PASS
+390 equipment-nos-01-v1 PASS
+390 equipment-profiles-01-v1 PASS
+390 equipment-overload-05-v1 PASS
+390 equipment-overload-07-v1 PASS
+390 equipment-context-02-v1 PASS
+390 equipment-context-03-v1 PASS
+390 equipment-context-08-v1 PASS
+390 equipment-context-09-v1 PASS
+390 PASS modes, privacy, retry, focus, cleanup, sync refusal, legacy opt-in

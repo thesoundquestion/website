@@ -79,7 +79,7 @@ test('ABX Training shares one playback clock without additional public audio req
 });
 test('canonical site scores eligible games while local and EQ practice remain private',()=>{
  assert.match(abx,/const PRACTICE_ONLY = location\.origin !== /);
- assert.match(abx,/if\(localOnly\(\)\)\{await startPractice\(\);return\}/);
+ assert.match(abx,/if\(localOnly\(\)\)\{await prepareLocal\(true\);return\}/);
  assert.match(abx,/session=\{practice:true,total:mode==='advanced'\?20:10\}/);
  assert.match(read('labs/abx/index.html'),/private practice challenge/);
  assert.match(read('workers/abx/wrangler.toml'),/ABX_PUBLIC_ENABLED = "true"/);
