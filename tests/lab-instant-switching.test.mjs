@@ -8,8 +8,8 @@ const mixing=readFileSync(new URL('../assets/mixing-lab.js',import.meta.url),'ut
 const mixingHtml=readFileSync(new URL('../lab/index.html',import.meta.url),'utf8');
 const masteringHtml=readFileSync(new URL('../lab/mastering/index.html',import.meta.url),'utf8');
 
-function setup({fail=false,oversize=false}={}){
-  const fetches=[],starts=[],stops=[],fades=[];
+function setup({fail=false,oversize=false,nativeRate=44100}={}){
+  const fetches=[],starts=[],stops=[],fades=[],decodeRates=[];
   let ctx;
   class Param{
     constructor(){this.value=0}
@@ -30,25 +30,31 @@ function setup({fail=false,oversize=false}={}){
     disconnect(){}
   }
   class AudioContext{
-    constructor(){this.state='suspended';this.currentTime=0;this.destination={};ctx=this}
+    constructor(options={}){this.state='suspended';this.currentTime=0;this.destination={};this.sampleRate=options.sampleRate||192000;ctx=this}
     resume(){this.state='running';return Promise.resolve()}
     close(){this.state='closed';return Promise.resolve()}
     createBufferSource(){return new Source()}
     createGain(){return new Gain()}
-    decodeAudioData(){return Promise.resolve({
-      length:oversize?10*1024*1024:40*44100,
-      duration:40,
+  }
+  class OfflineAudioContext{
+    constructor(channels,frames,sampleRate){this.sampleRate=sampleRate}
+    decodeAudioData(){decodeRates.push(this.sampleRate);return Promise.resolve({
+      length:oversize?10*1024*1024:20*this.sampleRate,
+      duration:20,
+      sampleRate:this.sampleRate,
       numberOfChannels:2
     })}
   }
-  const window={AudioContext,fetch:()=>{}};
+  const window={AudioContext,OfflineAudioContext,fetch:()=>{}};
   const fetch=async(url,{signal})=>{
     fetches.push({url,signal});
     if(fail)throw Error('Network unavailable');
-    return {ok:true,headers:{get:()=>null},arrayBuffer:async()=>new ArrayBuffer(256)};
+    const bytes=new ArrayBuffer(42),view=new DataView(bytes);
+    view.setUint32(0,0x664c6143);view.setUint32(4,34);view.setUint32(18,nativeRate<<12);
+    return {ok:true,headers:{get:()=>null},arrayBuffer:async()=>bytes};
   };
-  runInNewContext(helper,{window,fetch,AbortController,console,Map,Set});
-  return {engine:new window.TSQLabInstantSwitch(),ctx:()=>ctx,fetches,starts,stops,fades};
+  runInNewContext(helper,{window,fetch,AbortController,console,Map,Set,DataView});
+  return {engine:new window.TSQLabInstantSwitch(),ctx:()=>ctx,fetches,starts,stops,fades,decodeRates};
 }
 const three=[
   {key:'narrow',url:'https://audio.example/narrow.flac',gain:1},
@@ -61,7 +67,7 @@ test('both labs expose optional Prepare, readiness, progress and fallback, not a
     assert.match(page,/id="prepareInstant"/);
     assert.match(page,/id="instantReadiness"/);
     assert.match(page,/id="instantProgress"/);
-    assert.match(page,/src="\/assets\/lab-instant-switch\.js"/);
+    assert.match(page,/src="\/assets\/lab-instant-switch\.js(?:\?v=[a-f0-9]+)?"/);
     assert.match(page,/Prepare instant switching \(optional\)/);
     assert.doesNotMatch(page,/<audio[^>]+src=/i);
   }
@@ -74,10 +80,12 @@ test('both labs expose optional Prepare, readiness, progress and fallback, not a
 });
 
 test('three mixing files download only on prepare and start on one audio clock',async()=>{
-  const {engine,fetches,starts}=setup();
+  const {engine,ctx,fetches,starts,decodeRates}=setup();
   assert.equal(fetches.length,0);
   assert.equal(await engine.prepare({id:'mixing',sources:three,duration:30}),true);
   assert.equal(fetches.length,3);
+  assert.equal(ctx().sampleRate,192000);
+  assert.deepEqual(decodeRates,[44100,44100,44100]);
   engine.select('reference');
   engine.play();
   assert.equal(starts.length,3);
@@ -150,5 +158,13 @@ test('clear cancels old prepared state before changing experiment or local file'
   assert.equal(engine.isReady(),false);
   assert.equal(engine.isPlaying(),false);
   assert.equal(engine.position(),0);
+  engine.dispose();
+});
+
+test('personal 96 kHz recordings retain native decoded rate within the memory budget',async()=>{
+  const {engine,ctx,decodeRates}=setup({nativeRate:96000});
+  assert.equal(await engine.prepare({id:'personal',sources:three.slice(0,2),duration:20}),true);
+  assert.equal(ctx().sampleRate,192000);
+  assert.deepEqual(decodeRates,[96000,96000]);
   engine.dispose();
 });

@@ -11,8 +11,10 @@
   const FORMATS = Object.freeze(['lossless', '128', '320']);
   const FADE_SECONDS = 0.004;
   const START_LEAD = 0.025;
-  // One deliberately chosen short song only. 40 s × 3 stereo PCM buffers
-  // at 48 kHz costs about 46 MB, before modest browser overhead.
+  // Approved Formats and ABX sources are native 44.1 kHz. Decode there,
+  // independent of the output device's rate (including 96/192 kHz).
+  const DECODE_SAMPLE_RATE = 44100;
+  // 40 s × 3 stereo buffers at 44.1 kHz is about 40.4 MiB.
   const MAX_DOWNLOAD_BYTES = 14 * 1024 * 1024;
   const MAX_DECODED_BYTES = 48 * 1024 * 1024;
 
@@ -47,7 +49,9 @@
     unlock() {
       if (!SynchronizedFormatBuffers.supported()) return false;
       const Ctor = window.AudioContext || window.webkitAudioContext;
-      if (!this.context) this.context = new Ctor({ latencyHint: 'interactive' });
+      const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!this.context) this.context = new Ctor(Offline ? { latencyHint: 'interactive' } :
+        { latencyHint: 'interactive', sampleRate: DECODE_SAMPLE_RATE });
       if (this.context.state !== 'running') this.context.resume().catch(() => {});
       return true;
     }
@@ -62,6 +66,9 @@
       this.volumes = { ...volumes };
       this.unlock();
       const resumePromise = this.context.resume();
+      const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const decoder = Offline ? new Offline(2, 1, DECODE_SAMPLE_RATE) : this.context;
+      if (decoder.sampleRate !== DECODE_SAMPLE_RATE) throw new Error('44.1 kHz decoding unavailable.');
       this.abort = new AbortController();
       const signal = this.abort.signal;
       // ABX supplies only two distinct recordings: the third format alias is
@@ -88,8 +95,8 @@
         }
         downloaded++;
         if (token === this.version) this.onProgress(downloaded, uniqueUrls.length);
-        const decoded = await this.context.decodeAudioData(bytes);
-        if (decoded.numberOfChannels !== 2 || decoded.length < 44100) {
+        const decoded = await decoder.decodeAudioData(bytes);
+        if (decoded.sampleRate !== DECODE_SAMPLE_RATE || decoded.numberOfChannels !== 2 || decoded.length < DECODE_SAMPLE_RATE) {
           throw new Error('Invalid stereo comparison source.');
         }
         if (expectedFrames && Math.abs(decoded.length - expectedFrames * decoded.sampleRate / 44100) > 1) {
