@@ -68,7 +68,7 @@
 
   function status(message) {
     ui.status.textContent = message ?? ('Speaker ' + selected + ' · ' + labels[mode] +
-      (running ? ' · Playing' : buffers ? ' · Ready' : ' · Load recordings to listen'));
+      (running ? ' · Playing' : buffers ? ' · Ready' : ' · Press Play to listen'));
   }
 
   function position() {
@@ -85,7 +85,7 @@
     ui.seek.setAttribute('aria-valuetext', clock(seconds) + ' of 1:00');
     ui.time.textContent = clock(seconds) + ' / 1:00';
     ui.play.textContent = running ? 'Pause' : 'Play';
-    ui.play.disabled = starting || !buffers;
+    ui.play.disabled = starting || Boolean(controller);
     ui.reset.disabled = !buffers;
     ui.seek.disabled = !buffers;
   }
@@ -136,7 +136,9 @@
   }
 
   async function play() {
-    if (!buffers || running || starting) return;
+    if (running || starting || controller) return;
+    if (!buffers && !(await prepare())) return;
+    if (running || starting) return;
     starting = true;
     setTransport();
     ui.sequence.pause();
@@ -173,45 +175,96 @@
     }
   }
 
+  // A failed or stale cached response must not permanently disable playback.
+  async function readMedia(url, signal, cache, type) {
+    const request = new AbortController();
+    const abort = () => request.abort();
+    if (signal.aborted) abort();
+    signal.addEventListener('abort', abort, {once: true});
+    const timer = setTimeout(abort, 20000);
+    try {
+      const response = await fetch(url, {signal: request.signal, cache});
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      return await response[type]();
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+    }
+  }
+
+  async function retry(label, signal, load) {
+    let failure;
+    for (const cache of ['default', 'reload']) {
+      if (signal.aborted) throw Error('Loading cancelled');
+      try { return await load(cache); }
+      catch (error) {
+        failure = error;
+        console.warn('Speaker comparison: ' + label + ' (' + cache + ')', error);
+        if (cache === 'default' && !signal.aborted) status('Retrying ' + label + '…');
+      }
+    }
+    throw Error(label + ': ' + (failure?.message || 'Could not load'));
+  }
+
   async function prepare() {
-    if (!manifest || buffers || controller) return;
+    if (buffers) return true;
+    if (controller) return false;
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) {
       status('This browser cannot switch recordings in sync. You can still play the original sequence below.');
-      return;
+      return false;
     }
     controller = new AbortController();
     const {signal} = controller;
     ui.prepare.disabled = true;
+    ui.prepare.textContent = 'Loading recordings…';
+    setTransport();
     let downloaded = 0, decoded = 0;
     const loaded = [];
     try {
       ctx ??= new Audio({latencyHint: 'interactive'});
+      // Resume directly from the click, before waiting for network requests.
       await ctx.resume();
+      if (!manifest) {
+        status('Checking the comparison recordings…');
+        manifest = await retry('recording information', signal, async cache => {
+          const data = await readMedia(root + 'manifest.json', signal, cache, 'json');
+          if (!validate(data)) throw Error('Invalid media catalog');
+          return data;
+        });
+      }
       for (const [i, letter] of letters.entries()) {
         status('Loading recording ' + (i + 1) + ' of 4…');
         const clip = manifest.speakers[letter];
-        const response = await fetch(clip.path, {signal, cache: 'force-cache'});
-        if (!response.ok) throw Error('Download failed');
-        const raw = await response.arrayBuffer();
-        downloaded += raw.byteLength;
-        if (raw.byteLength !== clip.bytes || downloaded > 32 * 1024 ** 2) throw Error('Unexpected file size');
-        const buffer = await ctx.decodeAudioData(raw);
+        const url = clip.path + (typeof clip.sha256 === 'string' ? '?v=' + encodeURIComponent(clip.sha256) : '');
+        const buffer = await retry('recording ' + (i + 1) + ' of 4', signal, async cache => {
+          const raw = await readMedia(url, signal, cache, 'arrayBuffer');
+          if (raw.byteLength !== clip.bytes) throw Error('Incomplete recording');
+          const audio = await ctx.decodeAudioData(raw);
+          if (audio.numberOfChannels !== 2 || Math.abs(audio.duration - duration) > .001)
+            throw Error('Unexpected audio format');
+          return audio;
+        });
+        downloaded += clip.bytes;
         decoded += buffer.length * buffer.numberOfChannels * 4;
-        if (buffer.numberOfChannels !== 2 || Math.abs(buffer.duration - duration) > .001 ||
-            decoded > 128 * 1024 ** 2) throw Error('Unexpected audio format');
+        if (downloaded > 32 * 1024 ** 2 || decoded > 128 * 1024 ** 2) throw Error('Audio memory limit');
         loaded.push(buffer);
       }
-      if (signal.aborted) return;
+      if (signal.aborted) return false;
       buffers = loaded;
       ui.prepare.textContent = 'Recordings ready';
-      setTransport();
       status();
-    } catch {
-      status('The comparison recordings could not load. Try again, or play the original sequence below.');
+      return true;
+    } catch (error) {
+      console.warn('Speaker comparison loading failed', error);
+      manifest = null;
+      ui.prepare.textContent = 'Retry loading';
+      status('The recordings could not load. Press Play or Retry loading to try again, or play the original sequence below.');
+      return false;
     } finally {
       controller = null;
       ui.prepare.disabled = Boolean(buffers);
+      setTransport();
     }
   }
 
@@ -251,13 +304,6 @@
 
   visual();
   setTransport();
-  fetch(root + 'manifest.json')
-    .then(response => response.ok ? response.json() : null)
-    .then(data => {
-      if (!validate(data)) throw Error('Invalid media catalog');
-      manifest = data;
-      ui.transport.hidden = false;
-      status();
-    })
-    .catch(() => status('The synchronized player could not load. The original sequence is available below.'));
+  ui.transport.hidden = false;
+  status();
 })();
