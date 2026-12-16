@@ -10,6 +10,28 @@ try {
     {name:'mobile',options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}
   ]) {
     const context = await browser.newContext(device.options);
+    await context.addInitScript(()=>{
+      const NativeAudioContext=window.AudioContext;
+      window.AudioContext=class extends NativeAudioContext {
+        constructor(options={}){super({...options,sampleRate:options.sampleRate||192000});window.__outputRate=this.sampleRate;}
+      };
+      window.__decodeRates=[];
+      const decode=BaseAudioContext.prototype.decodeAudioData;
+      BaseAudioContext.prototype.decodeAudioData=function(...args){window.__decodeRates.push(this.sampleRate);return decode.apply(this,args);};
+    });
+    const assertNativeDecodes=async (p,count,label)=>{
+      const result=await p.evaluate(()=>({output:window.__outputRate,rates:window.__decodeRates}));
+      if(result.output!==192000||result.rates.length!==count||result.rates.some(x=>x!==44100))
+        throw Error(device.name+' '+label+' incorrect output/decoded rates '+JSON.stringify(result));
+    };
+    const prepareInstant=async(p,count,label)=>{
+      await p.evaluate(()=>{window.__decodeRates=[]});
+      await p.locator('#prepareInstant').click();
+      await p.waitForFunction(()=>['ready','offline'].includes(document.querySelector('#instantReadiness')?.dataset.readiness),null,{timeout:55000});
+      if(await p.locator('#instantReadiness').getAttribute('data-readiness')!=='ready')
+        throw Error(device.name+' '+label+' failed '+await p.locator('#instantProgress').innerText());
+      await assertNativeDecodes(p,count,label);
+    };
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', err => errors.push(err.message));
@@ -70,6 +92,7 @@ try {
     const preparationMessage=await page.locator('#instantProgress').innerText();
     if(preparedState!=='ready')
       throw new Error(device.name+' synchronized mode could not decode real FLAC/MP3 sources: '+preparationMessage);
+    await assertNativeDecodes(page,3,'Light Formats');
     const newMediaRequests=[];
     const onPreparedRequest=req=>{
       if(/tsq-lab-audio\.thesoundquestion\.workers\.dev\/|\/assets\/audio\/formats\/[^/]+\.mp3/.test(req.url()))
@@ -113,6 +136,8 @@ try {
       },bitrate,{timeout:20000});
       results.push(device.name+' diva MP3 '+bitrate+' PLAYING');
     }
+    await prepareInstant(page,3,'Diva Formats');
+    await page.locator('#prepareInstant').click();
     if(await page.locator('[data-abx-lab]').count())throw new Error(device.name+' Formats lesson unexpectedly embeds a full ABX player');
     const lessonLink=page.locator('a[href^="/labs/abx/"]').first();
     if(await lessonLink.count()!==1)throw new Error(device.name+' missing link to dedicated ABX Lab');
@@ -149,6 +174,16 @@ try {
       return a&&a.currentTime>0.2&&!a.paused&&!a.error&&
         document.querySelector('.variant.is-selected strong')?.textContent.includes('Moderate');
     },null,{timeout:20000});
+    await prepareInstant(masterPage,3,'Mastering loud');
+    await masterPage.locator('#prepareInstant').click();
+    for(const [mode,count] of [['matched',3],['eq',2]]){
+      await masterPage.locator('[data-tab="'+mode+'"]').click();
+      await prepareInstant(masterPage,count,'Mastering '+mode);
+      await masterPage.locator('#prepareInstant').click();
+    }
+    await masterPage.locator('[data-tab="loud"]').click();
+    await masterPage.waitForFunction(()=>!document.querySelector('#playerAudio').paused,null,{timeout:20000});
+    results.push(device.name+' Mastering all three modes native-rate instant switching at 192 kHz output');
     // A visitor may compare arbitrary older/newer masters with ordinary
     // filenames. Verify the manual WAV slots, local-only playback, and that
     // the app stops describing the personal recordings as its measured demo.
@@ -225,6 +260,9 @@ try {
           document.querySelector('[data-mix="'+which+'"]')?.getAttribute('aria-pressed')==='true';
       },variant,{timeout:20000});
     }
+    await prepareInstant(mixingPage,3,'Mixing');
+    await mixingPage.locator('[data-mix="narrow"]').click();
+    if(await mixingPage.locator('#instantReadiness').getAttribute('data-readiness')!=='ready')throw Error('Mixing instant state lost');
     await mixingPage.close();
     results.push(device.name+' Mixing zero idle FLAC requests, plus source changes that resume on the original mobile tap');
 
@@ -237,6 +275,7 @@ try {
     if(!(await abx.locator('.tsq-abx-trial-readiness').isHidden()))throw new Error(device.name+' readiness appears before request');
     await abx.getByRole('button',{name:'Prepare recordings'}).click();
     await page.waitForFunction(()=>document.querySelector('[data-abx-lab="all"] .tsq-abx-trial-readiness')?.textContent==='Ready',null,{timeout:40000});
+    await assertNativeDecodes(page,2,'ABX Formats Training');
     if(await abx.locator('[data-slot] [data-readiness]').count())throw new Error(device.name+' ABX leaks A/B/X loading state');
     let workerRequestsAfterReady=0;
     page.on('request',req=>{if(req.url().includes('tsq-lab-audio.thesoundquestion.workers.dev'))workerRequestsAfterReady++});
@@ -288,7 +327,16 @@ try {
     if((await abx.getByLabel('Choose ABX comparison',{exact:true}).inputValue())!=='formats-diva-320-v1')throw new Error(device.name+' Training did not retain a valid comparison across mode changes');
     await abx.getByLabel('Choose ABX comparison',{exact:true}).selectOption('mix-narrow-reference-v1');
     if(await backLink.getAttribute('href')!=='/lab/')throw new Error(device.name+' Mixing source lesson link broken');
-    results.push(device.name+' ABX Training / Challenge / Advanced, contextual overview links OK');
+    for(const testId of ['mix-narrow-reference-v1','master-eq-v1']){
+      await abx.getByLabel('Choose ABX comparison',{exact:true}).selectOption(testId);
+      await page.evaluate(()=>{window.__decodeRates=[]});
+      await abx.getByRole('button',{name:'Prepare recordings'}).click();
+      await page.waitForFunction(()=>document.querySelector('[data-abx-lab="all"] .tsq-abx-trial-readiness')?.textContent==='Ready',null,{timeout:40000});
+      await assertNativeDecodes(page,2,'ABX '+testId);
+      if(await abx.getAttribute('data-playback-mode')!=='synchronized')throw Error('ABX '+testId+' lost synchronized playback');
+      await assertABXPlaying('A');await assertABXPlaying('X');
+    }
+    results.push(device.name+' ABX Training / Challenge / Advanced, contextual overview links OK; Mixing and EQ blind tests at 192 kHz output');
     // Community boards share the free-tier D1 Worker. Mock only this API for
     // browser UI tests; production submission stays disabled until release.
     await page.route('https://tsq-abx.thesoundquestion.workers.dev/v1/community/**',async route=>{
