@@ -8,6 +8,28 @@
   const FADE=0.004;
   const START_LEAD=0.025;
   const LIMIT=64*1024*1024;
+  const PUBLISHED_RATE=44100;
+  // FLAC STREAMINFO and RIFF/WAVE fmt metadata identify the native rate.
+  // This also preserves the rate of personal files; do not silently reduce
+  // high-resolution uploads just to fit the prepared-audio budget.
+  function nativeRate(bytes){
+    const view=new DataView(bytes);
+    let rate=0;
+    if(view.byteLength>=42 && view.getUint32(0)===0x664c6143 &&
+        (view.getUint8(4)&0x7f)===0 && (view.getUint32(4)&0xffffff)===34){
+      rate=view.getUint32(18)>>>12;
+    }else if(view.byteLength>=12 && view.getUint32(0)===0x52494646 && view.getUint32(8)===0x57415645){
+      for(let at=12;at+8<=view.byteLength;){
+        const size=view.getUint32(at+4,true);
+        if(size>view.byteLength-at-8)break;
+        if(view.getUint32(at)===0x666d7420 && size>=16){rate=view.getUint32(at+12,true);break;}
+        at+=8+size+(size%2);
+      }
+    }
+    if(!Number.isInteger(rate)||rate<8000||rate>384000)
+      throw Error('Native recording rate unavailable. Use regular playback for this recording.');
+    return rate;
+  }
   class LabInstantSwitch {
     constructor({onProgress=()=>{},onEnded=()=>{},maxDownloadBytes=LIMIT,maxDecodedBytes=LIMIT}={}){
       this.onProgress=onProgress;
@@ -36,7 +58,9 @@
       if(!LabInstantSwitch.supported())return false;
       if(!this.context){
         const Context=window.AudioContext||window.webkitAudioContext;
-        this.context=new Context({latencyHint:'interactive'});
+        const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+        this.context=new Context(Offline?{latencyHint:'interactive'}:
+          {latencyHint:'interactive',sampleRate:PUBLISHED_RATE});
       }
       if(this.context.state!=='running')this.context.resume().catch(()=>{});
       return true;
@@ -57,6 +81,16 @@
       const controller=new AbortController();
       this.abort=controller;
       let downloaded=0,downloadedBytes=0,decodedBytes=0;
+      const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+      const decoders=new Map();
+      const decoderAt=rate=>{
+        if(!decoders.has(rate)){
+          const decoder=Offline?new Offline(2,1,rate):this.context;
+          if(decoder.sampleRate!==rate)throw Error('Native-rate instant decoding unavailable. Use regular playback.');
+          decoders.set(rate,decoder);
+        }
+        return decoders.get(rate);
+      };
       const urls=[...new Set(sources.map(x=>x.url))];
       const decoded=await Promise.all(urls.map(async url=>{
         const response=await fetch(url,{signal:controller.signal,cache:'force-cache'});
@@ -69,8 +103,9 @@
         if(controller.signal.aborted)throw Error('Audio preparation cancelled.');
         downloaded++;
         if(token===this.version)this.onProgress(downloaded,urls.length);
-        const buffer=await this.context.decodeAudioData(data);
-        if(buffer.numberOfChannels<1||buffer.numberOfChannels>2||buffer.length<44100){
+        const rate=nativeRate(data);
+        const buffer=await decoderAt(rate).decodeAudioData(data);
+        if(buffer.sampleRate!==rate||buffer.numberOfChannels<1||buffer.numberOfChannels>2||buffer.length<rate){
           throw Error('This comparison needs valid mono or stereo recordings.');
         }
         decodedBytes+=buffer.length*buffer.numberOfChannels*4;
