@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "ownerApproval": "Owner explicitly approved production publication of the speaker comparison playback recovery hotfix in ChatGPT on 2026-12-16: “go ahead and take it live”. Exact reviewed head 44005b339866009551c6451d0056299cac8d254a: site regression passed; live recording sizes verified; Chromium test with replacement script recovered from simulated HTTP 503 and played/switched speakers. Prior Questions and Equipment approvals preserved. No audio, scoring, Worker or D1 changes. Physical-device/browser-cache failure not independently reproduced.",
-  "reviewedHead": "44005b339866009551c6451d0056299cac8d254a",
-  "approvedTreeDigest": "ef9e363a86a67d6bcc4bf1cdc930f278d543e38960c3e5fefe1b6c2ee807ecb0"
+  "ownerApproval": "Owner explicitly approved production publication of the high sample-rate speaker comparison fix in ChatGPT on 2026-12-16: “We need to get it live”. PR #58 exact head 0d75507 passed site regression and Listening Labs desktop/mobile browser tests, including forced 192 kHz output, all four decodes at native 48 kHz, HTTP 503 recovery, synchronized switching and three gain modes. Merged tree verified identical to reviewed PR tree excluding admission record. Prior approvals preserved. No changes to original audio, gains, scoring, Workers or D1. Physical user device not independently verified.",
+  "reviewedHead": "aa708cb069f0e9e24fde07ecfb196ad45cafb76b",
+  "approvedTreeDigest": "e26b27e0d95c48a8ea6c9bc0117e1d2c9c5695dce79454bcf382bb71acbd2f1e"
 }
