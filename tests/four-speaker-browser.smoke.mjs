@@ -15,7 +15,7 @@ try {
     const tracks = new Set();
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => {
-      if (response.ok() && response.url().endsWith('.flac')) tracks.add(new URL(response.url()).pathname);
+      if (response.ok() && new URL(response.url()).pathname.endsWith('.flac')) tracks.add(new URL(response.url()).pathname);
     });
     await context.route('**/*', route => route.request().url().startsWith(base+'/') ? route.continue() : route.abort());
     await page.addInitScript(() => {
@@ -46,8 +46,19 @@ try {
     assert.ok(await page.locator('#speaker-reveal-image').isHidden());
     assert.equal(await page.locator('#speaker-reveal-image').getAttribute('src'),null);
     assert.equal(tracks.size,0);
-    await page.getByRole('button',{name:'Load recordings'}).click();
-    await page.getByRole('button',{name:'Recordings ready'}).waitFor({timeout:30000});
+    // Direct Play must work even when the first media download fails.
+    assert.equal(await play.isEnabled(),true);
+    let failedOnce = false;
+    await page.route('**/assets/speaker-comparison/speaker-a.flac*', route => {
+      if (!failedOnce) { failedOnce = true; return route.fulfill({status:503,body:'temporary failure'}); }
+      return route.continue();
+    });
+    await play.click();
+    await page.getByRole('button',{name:'Recordings ready'}).waitFor({timeout:60000});
+    await page.waitForFunction(()=>document.querySelector('#speaker-play').textContent==='Pause');
+    assert.equal(failedOnce,true);
+    await play.click();
+    await page.evaluate(()=>{window.timedStarts=[];window.gainChanges=[];});
     assert.equal(tracks.size,4);
     await seek.fill('36');
     assert.equal(Number(await seek.inputValue()),36);
