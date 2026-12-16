@@ -8,7 +8,7 @@ function setup({ badStatus = false, failDecode = false, oversizedDownload = fals
   const connections = [];
   const starts = [];
   const stops = [];
-  const fetches = [];
+  const fetches = [], decodeRates = [];
   let ctx;
   class FakeParam {
     constructor() { this.value = 0; this.events = []; }
@@ -30,35 +30,41 @@ function setup({ badStatus = false, failDecode = false, oversizedDownload = fals
     disconnect() {}
   }
   class FakeAudioContext {
-    constructor() { this.state = 'suspended'; this.currentTime = 1; this.destination = {}; ctx = this; }
+    constructor(options = {}) { this.state = 'suspended'; this.currentTime = 1; this.destination = {}; this.sampleRate=options.sampleRate||192000; ctx = this; }
     resume() { this.state = 'running'; return Promise.resolve(); }
     close() { this.state = 'closed'; return Promise.resolve(); }
     createBufferSource() { return new FakeSource(); }
     createGain() { return new FakeGain(); }
+  }
+  class FakeOfflineAudioContext {
+    constructor(channels, frames, sampleRate) { this.sampleRate=sampleRate; }
     decodeAudioData(bytes) {
+      decodeRates.push(this.sampleRate);
       if (failDecode) return Promise.reject(new Error('Unsupported FLAC'));
       assert.equal(bytes.byteLength, oversizedDownload ? 15 * 1024 * 1024 : 8);
-      return Promise.resolve({ numberOfChannels: 2, length: oversizedDecoded ? 6 * 1024 * 1024 : 30 * 44100, duration: 30 });
+      return Promise.resolve({ numberOfChannels: 2, length: oversizedDecoded ? 6 * 1024 * 1024 : 30 * this.sampleRate, sampleRate:this.sampleRate, duration: 30 });
     }
   }
   const urls = { duration: 30, lossless: 'https://audio.example/track.flac', '128': '/track-128.mp3', '320': '/track-320.mp3' };
   const volumes = { lossless: .95, '128': 1, '320': .95 };
-  const window = { AudioContext: FakeAudioContext, fetch: () => {} };
+  const window = { AudioContext: FakeAudioContext, OfflineAudioContext:FakeOfflineAudioContext, fetch: () => {} };
   const fetch = async (url, options) => {
     fetches.push({url, signal:options.signal});
     return { ok: !badStatus, status: badStatus ? 403 : 200, arrayBuffer: async()=>new ArrayBuffer(oversizedDownload ? 15 * 1024 * 1024 : 8) };
   };
   runInNewContext(engineScript, { window, fetch, AbortController, console });
   const engine = new window.TSQFormatBuffers();
-  return { engine, ctx:()=>ctx, urls, volumes, starts, stops, fetches };
+  return { engine, ctx:()=>ctx, urls, volumes, starts, stops, fetches, decodeRates };
 }
 
 test('three formats fully decode, then start simultaneously on one context clock and offset', async()=>{
-  const {engine,ctx,urls,volumes,starts,fetches} = setup();
+  const {engine,ctx,urls,volumes,starts,fetches,decodeRates} = setup();
   assert.equal(await engine.prepare('light',urls,volumes),true);
   assert.equal(engine.isReady(),true);
   assert.equal(fetches.length,3);
   assert.equal(ctx().state,'running');
+  assert.equal(ctx().sampleRate,192000);
+  assert.deepEqual(decodeRates,[44100,44100,44100]);
   engine.select('lossless');
   assert.equal(engine.play(),true);
   assert.equal(starts.length,3);
