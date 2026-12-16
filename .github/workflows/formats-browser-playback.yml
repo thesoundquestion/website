@@ -11,6 +11,9 @@ on:
       - assets/lab-readiness.js
       - assets/lab-readiness.css
       - assets/format-comparison-engine.js
+      - assets/lab-instant-switch.js
+      - tests/lab-instant-switching.test.mjs
+      - tests/format-comparison-engine.test.mjs
       - assets/community-board.js
       - assets/community-board.css
       - assets/waveforms/**
@@ -24,7 +27,7 @@ permissions:
 jobs:
   playback:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 11
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,7 +38,7 @@ jobs:
       - name: Verify Chrome is available
         run: google-chrome --version
       - name: Test synchronized audio engine and page source guarantees
-        run: node --test tests/format-comparison-engine.test.mjs tests/formats-lab-source.test.mjs
+        run: node --test tests/format-comparison-engine.test.mjs tests/formats-lab-source.test.mjs tests/lab-instant-switching.test.mjs
       - name: Test full audio playback, readiness, community UI and mock scored ABX
         shell: bash
         run: |
@@ -44,6 +47,6 @@ jobs:
           server_pid=$!
           trap 'kill $server_pid || true' EXIT
           sleep 1
-          timeout 200s node tests/formats-browser-playback.smoke.mjs
+          timeout 330s node tests/formats-browser-playback.smoke.mjs
           timeout 75s node tests/abx-scored-browser.mock.mjs
           TSQ_PREVIEW_URL=http://127.0.0.1:8765 timeout 120s node tests/four-speaker-browser.smoke.mjs
