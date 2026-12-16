@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "approved",
-  "ownerApproval": "Owner explicitly approved release of the reviewed 21 private Equipment ABX comparisons in ChatGPT on 2026-12-10: “looks good, we can go live”. PR #57 candidate 70e0ee6 passed 1,737/1,737 exact-head Linux Node 22 tests and candidate build; prior Questions approval preserved. Physical device listening is not independently attested; no public Equipment scoring, Worker or D1 changes authorized. Release-only follow-up: legacy browser smoke selector now explicitly targets the comparison dropdown; no runtime or content change to approved candidate. Also verify that switching modes retains a valid comparison; explicitly select Mixing to exercise its lesson link. Test-only changes.",
-  "reviewedHead": "5385f242dd366071f17e3407062281e11b75d17e",
-  "approvedTreeDigest": "da602ad31434209237282c69df227892747364be68ad9aadc5e85376ba6b4721"
+  "ownerApproval": "Owner explicitly approved production publication of the speaker comparison playback recovery hotfix in ChatGPT on 2026-12-16: “go ahead and take it live”. Exact reviewed head 44005b339866009551c6451d0056299cac8d254a: site regression passed; live recording sizes verified; Chromium test with replacement script recovered from simulated HTTP 503 and played/switched speakers. Prior Questions and Equipment approvals preserved. No audio, scoring, Worker or D1 changes. Physical-device/browser-cache failure not independently reproduced.",
+  "reviewedHead": "44005b339866009551c6451d0056299cac8d254a",
+  "approvedTreeDigest": "ef9e363a86a67d6bcc4bf1cdc930f278d543e38960c3e5fefe1b6c2ee807ecb0"
 }
