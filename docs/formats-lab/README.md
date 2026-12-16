@@ -1,3 +1,8 @@
+## 2026-12-16 · Required high sample-rate compatibility
+
+Follow the [mandatory native-rate audio playback and release gate](../lab-playback-free-tier/README.md) and website AGENTS.md for every future example. Decode at verified source rate, never the hardware-dependent default playback rate, budget unique float32 PCM, preserve synchronized gain paths and blind X fairness, and test actual source files at forced 192 kHz output before release. Formats/ABX currently require verified 44.1 kHz source assets; a new sample-rate class requires explicit engine support and regression coverage. Preserve ordinary playback fallback for sighted tests, not cue-leaking ABX fallback. PR #58 is live; PR #59 is the follow-up review candidate, not yet released.
+
+
 # MP3 vs lossless Listening Lab — actual source, encoding and publication record
 
 **Page:** `/labs/formats/`  
