@@ -336,7 +336,28 @@ try {
       if(await abx.getAttribute('data-playback-mode')!=='synchronized')throw Error('ABX '+testId+' lost synchronized playback');
       await assertABXPlaying('A');await assertABXPlaying('X');
     }
+    const equipmentPairs=await page.evaluate(()=>window.TSQEquipmentTrials.map(t=>t.id));
+    if(equipmentPairs.length!==21)throw Error('Unexpected Equipment ABX catalogue size; update coverage for admitted pairs');
+    for(const testId of equipmentPairs){
+      await page.goto('http://127.0.0.1:8765/labs/abx/?test='+encodeURIComponent(testId)+'&mode=training',{waitUntil:'domcontentloaded',timeout:30000});
+      await abx.getByRole('button',{name:'Prepare recordings'}).click();
+      await page.waitForFunction(()=>document.querySelector('[data-abx-lab="all"] .tsq-abx-trial-readiness')?.textContent==='Ready',null,{timeout:40000});
+      await assertNativeDecodes(page,2,'ABX '+testId);
+      if(await abx.getAttribute('data-playback-mode')!=='synchronized')throw Error('ABX '+testId+' lost synchronized playback');
+      await assertABXPlaying('A');await assertABXPlaying('X');
+    }
+    results.push(device.name+' all '+equipmentPairs.length+' Equipment ABX pairs synchronized at 192 kHz output');
     results.push(device.name+' ABX Training / Challenge / Advanced, contextual overview links OK; Mixing and EQ blind tests at 192 kHz output');
+    const equipmentPage=await context.newPage();
+    equipmentPage.on('pageerror',error=>errors.push('Equipment '+error.message));
+    await equipmentPage.goto('http://127.0.0.1:8765/labs/equipment/#thd',{waitUntil:'domcontentloaded',timeout:30000});
+    await equipmentPage.locator('#play').click();
+    await equipmentPage.waitForFunction(()=>document.querySelector('#status')?.textContent.startsWith('Playing'),null,{timeout:40000});
+    const equipmentRates=await equipmentPage.evaluate(()=>({output:window.__outputRate,rates:window.__decodeRates}));
+    if(equipmentRates.output!==44100||equipmentRates.rates.length<1||equipmentRates.rates.some(rate=>rate!==44100))throw Error('Equipment fixed source-rate context failed '+JSON.stringify(equipmentRates));
+    await equipmentPage.locator('#stop').click();
+    await equipmentPage.close();
+    results.push(device.name+' Equipment standalone explicit 44.1 kHz context plays with high-rate device default');
     // Community boards share the free-tier D1 Worker. Mock only this API for
     // browser UI tests; production submission stays disabled until release.
     await page.route('https://tsq-abx.thesoundquestion.workers.dev/v1/community/**',async route=>{
