@@ -67,7 +67,7 @@ test('both labs expose optional Prepare, readiness, progress and fallback, not a
     assert.match(page,/id="prepareInstant"/);
     assert.match(page,/id="instantReadiness"/);
     assert.match(page,/id="instantProgress"/);
-    assert.match(page,/src="\/assets\/lab-instant-switch\.js"/);
+    assert.match(page,/src="\/assets\/lab-instant-switch\.js(?:\?v=[a-f0-9]+)?"/);
     assert.match(page,/Prepare instant switching \(optional\)/);
     assert.doesNotMatch(page,/<audio[^>]+src=/i);
   }
