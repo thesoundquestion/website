@@ -16,6 +16,7 @@ on:
       - assets/waveforms/**
       - workers/abx/**
       - tests/formats-browser-playback.smoke.mjs
+      - tests/four-speaker-browser.smoke.mjs
       - tests/abx-scored-browser.mock.mjs
       - .github/workflows/formats-browser-playback.yml
 permissions:
@@ -45,3 +46,4 @@ jobs:
           sleep 1
           timeout 200s node tests/formats-browser-playback.smoke.mjs
           timeout 75s node tests/abx-scored-browser.mock.mjs
+          TSQ_PREVIEW_URL=http://127.0.0.1:8765 timeout 120s node tests/four-speaker-browser.smoke.mjs

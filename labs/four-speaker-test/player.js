@@ -8,6 +8,7 @@
   const profiles = {"A":"Warm / full-bodied","B":"Relatively neutral / balanced","C":"Forward / midrange presence","D":"Recessed lower mids / lifted upper treble"};
   const root = '/assets/speaker-comparison/';
   const duration = 60;
+  const recordingSampleRate = 48000;
   const buttons = [...document.querySelectorAll('[data-speaker]')];
   const modes = [...document.querySelectorAll('[data-mode]')];
   const ui = {
@@ -27,7 +28,7 @@
   function validate(data) {
     const validPath = (clip, name) => clip?.path === root + name + '.flac' &&
       Number.isInteger(clip.bytes) && clip.bytes > 0 && clip.bytes <= 12 * 1024 ** 2;
-    if (data?.durationSeconds !== duration || data.commonPlaybackGainDb !== 8 ||
+    if (data?.durationSeconds !== duration || data.sampleRate !== recordingSampleRate || data.commonPlaybackGainDb !== 8 ||
         !validPath(data.sequence, 'episode-sequence')) return false;
     return letters.every(letter => {
       const clip = data.speakers?.[letter];
@@ -222,7 +223,10 @@
     let downloaded = 0, decoded = 0;
     const loaded = [];
     try {
-      ctx ??= new Audio({latencyHint: 'interactive'});
+      const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      // decodeAudioData resamples to its context rate. Decode at the recording's
+      // native 48 kHz regardless of the listener's 96/192 kHz output device.
+      ctx ??= new Audio(Offline ? {latencyHint: 'interactive'} : {latencyHint: 'interactive', sampleRate: recordingSampleRate});
       // Resume directly from the click, before waiting for network requests.
       await ctx.resume();
       if (!manifest) {
@@ -233,6 +237,8 @@
           return data;
         });
       }
+      const decoder = Offline ? new Offline(2, 1, recordingSampleRate) : ctx;
+      if (decoder.sampleRate !== recordingSampleRate) throw Error('48 kHz decoding unavailable');
       for (const [i, letter] of letters.entries()) {
         status('Loading recording ' + (i + 1) + ' of 4…');
         const clip = manifest.speakers[letter];
@@ -240,8 +246,8 @@
         const buffer = await retry('recording ' + (i + 1) + ' of 4', signal, async cache => {
           const raw = await readMedia(url, signal, cache, 'arrayBuffer');
           if (raw.byteLength !== clip.bytes) throw Error('Incomplete recording');
-          const audio = await ctx.decodeAudioData(raw);
-          if (audio.numberOfChannels !== 2 || Math.abs(audio.duration - duration) > .001)
+          const audio = await decoder.decodeAudioData(raw);
+          if (audio.sampleRate !== recordingSampleRate || audio.numberOfChannels !== 2 || Math.abs(audio.duration - duration) > .001)
             throw Error('Unexpected audio format');
           return audio;
         });
@@ -259,7 +265,8 @@
       console.warn('Speaker comparison loading failed', error);
       manifest = null;
       ui.prepare.textContent = 'Retry loading';
-      status('The recordings could not load. Press Play or Retry loading to try again, or play the original sequence below.');
+      const reason = error?.message || 'Unknown audio error';
+      status('Could not load recordings (' + reason + '). Press Play to retry, or use the original sequence below.');
       return false;
     } finally {
       controller = null;

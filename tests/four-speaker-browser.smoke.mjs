@@ -19,6 +19,18 @@ try {
     });
     await context.route('**/*', route => route.request().url().startsWith(base+'/') ? route.continue() : route.abort());
     await page.addInitScript(() => {
+      // Reproduce a high-resolution desktop output device. Decoding through this
+      // context would exceed the player's 128 MiB cap even at 96 kHz.
+      const NativeAudioContext = window.AudioContext;
+      window.AudioContext = class extends NativeAudioContext {
+        constructor(options) { super({...options,sampleRate:192000}); window.outputRate = this.sampleRate; }
+      };
+      window.decodedRates = [];
+      const decode = BaseAudioContext.prototype.decodeAudioData;
+      BaseAudioContext.prototype.decodeAudioData = function (...args) {
+        window.decodedRates.push(this.sampleRate);
+        return decode.apply(this,args);
+      };
       window.timedStarts = [];
       window.gainChanges = [];
       const start = AudioBufferSourceNode.prototype.start;
@@ -57,6 +69,8 @@ try {
     await page.getByRole('button',{name:'Recordings ready'}).waitFor({timeout:60000});
     await page.waitForFunction(()=>document.querySelector('#speaker-play').textContent==='Pause');
     assert.equal(failedOnce,true);
+    assert.equal(await page.evaluate(()=>window.outputRate),192000);
+    assert.deepEqual(await page.evaluate(()=>window.decodedRates),[48000,48000,48000,48000]);
     await play.click();
     await page.evaluate(()=>{window.timedStarts=[];window.gainChanges=[];});
     assert.equal(tracks.size,4);
